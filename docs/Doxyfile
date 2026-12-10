@@ -7,6 +7,8 @@ USE_MATHJAX            = YES
 MATHJAX_VERSION        = MathJax_3
 MATHJAX_FORMAT         = chtml
 MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3.2.2
+# Keep the full API index visible during the documentation migration.
+# EXTRACT_ALL disables undocumented-member warnings. Use VerifyApiDocumentation for coverage.
 EXTRACT_ALL            = YES
 EXTRACT_PRIVATE        = NO
 EXTRACT_STATIC         = YES
