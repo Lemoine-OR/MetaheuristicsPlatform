@@ -3,16 +3,28 @@ namespace MetaheuristicsPlatform.Trajectory.Moves;
 /// <summary>
 /// Move operator that can restore the exact pre-move solution without cloning it.
 /// </summary>
+/// <typeparam name="TSolution">Solution state modified by a move.</typeparam>
+/// <typeparam name="TMove">The sampled move description.</typeparam>
+/// <typeparam name="TUndo">Token that records the details needed to reverse one application.</typeparam>
+/// <remarks>Capture the token from the same solution state and move that will be passed to the inherited apply operation.</remarks>
 public interface IReversibleMoveOperator<
     TSolution,
     TMove,
     TUndo> :
     IMoveOperator<TSolution, TMove>
 {
+    /// <summary>Reads the pre-move state needed for rollback.</summary>
+    /// <param name="solution">Solution immediately before the move.</param>
+    /// <param name="move">Move about to be applied.</param>
+    /// <returns>Token paired with this state and move application.</returns>
     TUndo CaptureUndo(
         in TSolution solution,
         in TMove move);
 
+    /// <summary>Restores the solution to its state immediately before the corresponding move.</summary>
+    /// <param name="solution">Solution immediately after the move.</param>
+    /// <param name="move">Previously applied move.</param>
+    /// <param name="undo">Token captured immediately before applying that move.</param>
     void Undo(
         ref TSolution solution,
         in TMove move,

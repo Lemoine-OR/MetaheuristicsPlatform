@@ -13,7 +13,13 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 /// Improving and equal transitions are accepted.
 ///
 /// A worsening transition with positive degradation delta is accepted with
-/// probability exp(-delta / T).
+/// probability exp(-delta / T). In Metropolis et al. (1953, p. 1088) the increase
+/// in energy is the analogue of <c>degradation</c>, and the product of Boltzmann's
+/// constant and physical temperature corresponds to <c>Temperature</c>.
+/// Kirkpatrick et al. (1983, pp. 671–672) substitute objective cost for energy and
+/// use an effective temperature in cost units. The uniform draw is
+/// <c>random.NextDouble()</c>. The optimizer supplies its own neighborhood and
+/// level schedule, so this rule alone establishes no equilibrium or convergence guarantee.
 ///
 /// The degradation definition is sense-aware:
 /// - minimization: candidate - current;
@@ -28,6 +34,9 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class MetropolisAcceptancePolicy :
     ITrajectoryAcceptancePolicy
 {
+    /// <summary>Initializes a policy with the effective temperature of the first level.</summary>
+    /// <param name="temperature">Finite, positive temperature in objective units.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
     public MetropolisAcceptancePolicy(
         double temperature)
     {
@@ -35,8 +44,12 @@ public sealed class MetropolisAcceptancePolicy :
             temperature);
     }
 
+    /// <summary>Gets the effective temperature used for the next acceptance decision.</summary>
     public double Temperature { get; private set; }
 
+    /// <summary>Sets the effective temperature for subsequent acceptance decisions.</summary>
+    /// <param name="temperature">New finite, strictly positive temperature in objective units.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The temperature is nonfinite or nonpositive.</exception>
     public void SetTemperature(
         double temperature)
     {
@@ -51,24 +64,34 @@ public sealed class MetropolisAcceptancePolicy :
             temperature;
     }
 
+    /// <summary>Accepts a non-worsening transition or samples the Metropolis rule for a worsening one.</summary>
+    /// <param name="context">Supplies the transition quality, objective sense, and two objective values.</param>
+    /// <param name="random">Run-owned source for the uniform draw on a worsening transition.</param>
+    /// <returns>Whether the optimizer should retain the candidate.</returns>
+    /// <exception cref="ArgumentNullException">The random source is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">A worsening transition supplies an unsupported sense or nonfinite degradation.</exception>
+    /// <remarks>The supplied quality must describe the two objectives under the supplied sense.</remarks>
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context,
         IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(random);
 
+        // Skipping the draw here keeps the stream aligned with the worsening decisions.
         if (context.Quality !=
             TrajectoryTransitionQuality.Worsening)
         {
             return true;
         }
 
+        // Orient the objective change so that a worsening move has a positive loss.
         double degradation =
             ComputeDegradation(
                 context.Sense,
                 context.CurrentObjective,
                 context.CandidateObjective);
 
+        // Use the loss-to-temperature ratio as the dimensionless exponent.
         double probability =
             AcceptanceProbability(
                 degradation,
@@ -79,6 +102,12 @@ public sealed class MetropolisAcceptancePolicy :
             probability;
     }
 
+    /// <summary>Computes the objective loss in the direction opposite to improvement.</summary>
+    /// <param name="sense">Whether smaller or larger objective values are preferred.</param>
+    /// <param name="currentObjective">Objective before the move.</param>
+    /// <param name="candidateObjective">Objective at the proposed point.</param>
+    /// <returns>The objective loss, clamped to zero for finite equal or improving values.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The optimization sense is unsupported.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double ComputeDegradation(
         OptimizationSense sense,
@@ -92,6 +121,11 @@ public sealed class MetropolisAcceptancePolicy :
                 candidateObjective);
     }
 
+    /// <summary>Computes the Metropolis retention probability for a given objective loss.</summary>
+    /// <param name="degradation">Finite, nonnegative objective loss.</param>
+    /// <param name="temperature">Finite, positive effective temperature in the same units as the loss.</param>
+    /// <returns>One for zero loss, otherwise the exponential of minus the loss divided by temperature.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The loss or temperature is outside its domain.</exception>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double AcceptanceProbability(
         double degradation,
@@ -111,6 +145,7 @@ public sealed class MetropolisAcceptancePolicy :
                 nameof(temperature));
         }
 
+        // The zero-loss endpoint is exactly one and needs no exponential evaluation.
         if (degradation == 0.0)
         {
             return 1.0;

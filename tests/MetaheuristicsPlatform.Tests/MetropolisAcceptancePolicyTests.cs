@@ -6,6 +6,7 @@ namespace MetaheuristicsPlatform.Tests;
 public sealed class MetropolisAcceptancePolicyTests
 {
     [Fact]
+    // Equal loss and temperature make the expected exponent exactly -1.
     public void AcceptanceProbabilityMatchesMetropolisEquation()
     {
         double probability =
@@ -19,6 +20,7 @@ public sealed class MetropolisAcceptancePolicyTests
             precision: 12);
     }
 
+    // Mirrored comparisons verify sign reversal and zero loss for improving moves.
     [Theory]
     [InlineData(
         OptimizationSense.Minimize,
@@ -55,6 +57,7 @@ public sealed class MetropolisAcceptancePolicyTests
     }
 
     [Fact]
+    // Check temperature calibration by recovering the target probability at the same loss.
     public void TargetProbabilityTemperatureIsExactInverse()
     {
         double temperature =

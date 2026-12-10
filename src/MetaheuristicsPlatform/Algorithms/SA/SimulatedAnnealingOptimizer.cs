@@ -58,6 +58,13 @@ public sealed class SimulatedAnnealingOptimizer<
         TSolution,
         TMove>? _deltaEvaluator;
 
+    /// <summary>Composes simulated annealing with a problem-specific initializer and reversible neighborhood.</summary>
+    /// <param name="initialSolutionGenerator">Creates the initial point using the run's random stream.</param>
+    /// <param name="neighborhood">Samples moves against the current solution.</param>
+    /// <param name="moveOperator">Applies a sampled move and supplies the information required to undo it.</param>
+    /// <param name="deltaEvaluator">Optional exact evaluator for the objective at the proposed point.</param>
+    /// <exception cref="ArgumentNullException">A required search component is null.</exception>
+    /// <remarks>A successful delta evaluation must agree with the corresponding full objective evaluation.</remarks>
     public SimulatedAnnealingOptimizer(
         ISimulatedAnnealingInitialSolutionGenerator<TSolution>
             initialSolutionGenerator,
@@ -90,6 +97,7 @@ public sealed class SimulatedAnnealingOptimizer<
             deltaEvaluator;
     }
 
+    /// <summary>Gets the catalog identity, supported search spaces, and literature for this optimizer.</summary>
     public MetaheuristicDescriptor Descriptor { get; } =
         new()
         {
@@ -120,10 +128,31 @@ public sealed class SimulatedAnnealingOptimizer<
                 }
         };
 
+    /// <summary>Creates a fresh set of simulated-annealing parameters.</summary>
+    /// <returns>Default parameters ready for per-run customization.</returns>
     public SimulatedAnnealingParameters
         CreateDefaultParameters() =>
         new();
 
+    /// <summary>Runs a stochastic single-solution trajectory with Metropolis acceptance and scheduled cooling.</summary>
+    /// <param name="problem">Supplies the objective and its optimization sense.</param>
+    /// <param name="parameters">Configures cooling, level length, and the sampling-failure limit.</param>
+    /// <param name="solutionCloner">Creates independent snapshots for the optimization context.</param>
+    /// <param name="stoppingCriterion">Decides whether to continue at checkpoints exposed by the run.</param>
+    /// <param name="options">Optional run configuration, including the seed and random-source factory.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token checked by the search and its trajectory executor.</param>
+    /// <returns>The best tracked solution and objective, together with the reason for completion.</returns>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The configured annealing parameters are invalid.</exception>
+    /// <exception cref="OperationCanceledException">Cancellation is observed during the run.</exception>
+    /// <exception cref="InvalidOperationException">A cooling schedule produces an invalid temperature or statistical cooling encounters a nonfinite objective.</exception>
+    /// <remarks>
+    /// Initialization, move sampling, and probabilistic acceptance share the context's random stream.
+    /// Replay requires the same stream factory, seed, and deterministic behavior from supplied components.
+    /// The stochastic neighborhood controls reachability. Run cost depends on sampling, objective
+    /// evaluation, move application and undo, best-solution cloning, and callbacks.
+    /// </remarks>
     public OptimizationResult<TSolution> Optimize(
         IOptimizationProblem<TSolution> problem,
         SimulatedAnnealingParameters parameters,
@@ -150,6 +179,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 callback,
                 cancellationToken);
 
+        // Start the trajectory from a point drawn using the stream owned by this run.
         TSolution solution =
             _initialSolutionGenerator.Create(
                 problem,
@@ -165,6 +195,7 @@ public sealed class SimulatedAnnealingOptimizer<
         ISimulatedAnnealingCoolingSchedule coolingSchedule =
             parameters.CreateCoolingSchedule();
 
+        // Skip sample accumulation for schedules that depend only on temperature or counters.
         bool collectCoolingLevelStatistics =
             coolingSchedule is ISimulatedAnnealingStatisticalCoolingSchedule;
 
@@ -174,6 +205,7 @@ public sealed class SimulatedAnnealingOptimizer<
         long levelAttemptStart = 0;
         long levelAcceptedStart = 0;
 
+        // Keep move evaluation, acceptance, and rollback in the shared reversible executor.
         var executor =
             new ReversibleTrajectoryStepExecutor<
                 TSolution,
@@ -194,6 +226,7 @@ public sealed class SimulatedAnnealingOptimizer<
         int transitionsInLevel = 0;
         int consecutiveSamplingFailures = 0;
 
+        // Publish the pre-evaluation snapshot before the context has an incumbent objective.
         var initialState =
             new SimulatedAnnealingState(
                 CurrentObjective:
@@ -241,6 +274,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 in statistics,
                 consecutiveSamplingFailures);
 
+        // Give the caller a checkpoint after the initial objective, even for a run with no moves.
         StoppingDecision stop =
             context.EvaluateStopping(
                 state);
@@ -264,6 +298,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     context.Random,
                     out TMove move))
             {
+                // A failed sample consumes neither a transition index nor a cooling-level slot.
                 consecutiveSamplingFailures++;
 
                 state =
@@ -305,6 +340,7 @@ public sealed class SimulatedAnnealingOptimizer<
             consecutiveSamplingFailures = 0;
             transitionIndex++;
 
+            // Use one temperature throughout a level and publish cooling only after its last step.
             acceptancePolicy.SetTemperature(
                 temperature);
 
@@ -319,6 +355,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     context.Random,
                     cancellationToken);
 
+            // Account for candidate evaluations before publishing the new trajectory snapshot.
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
                 context,
                 solutionCloner,
@@ -333,6 +370,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
             if (collectCoolingLevelStatistics)
             {
+                // Sample the occupied state, so a rejection contributes the retained objective.
                 coolingLevelStatistics.Record(
                     currentObjective);
             }
@@ -344,6 +382,7 @@ public sealed class SimulatedAnnealingOptimizer<
             {
                 temperatureLevel++;
 
+                // Difference cumulative counters to give adaptive schedules statistics for this level.
                 var coolingContext =
                     new SimulatedAnnealingCoolingContext(
                         CompletedTemperatureLevels:
@@ -388,11 +427,13 @@ public sealed class SimulatedAnnealingOptimizer<
                         "The simulated-annealing cooling schedule returned a non-finite or negative temperature.");
                 }
 
+                // Clamp the validated schedule output to the configured minimum.
                 temperature =
                     Math.Max(
                         nextTemperature,
                         parameters.MinimumTemperature);
 
+                // Reset the local window while retaining the run-wide trajectory statistics.
                 transitionsInLevel = 0;
                 coolingLevelStatistics.Reset();
                 levelAttemptStart =
@@ -411,6 +452,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     in statistics,
                     consecutiveSamplingFailures);
 
+            // Report the completed transition before testing termination conditions.
             context.CompleteIteration(
                 currentObjective,
                 state);
@@ -441,6 +483,7 @@ public sealed class SimulatedAnnealingOptimizer<
         }
     }
 
+    // Capture the current trajectory point and the context-owned best point in one snapshot.
     private static SimulatedAnnealingState CreateState(
         double currentObjective,
         double bestObjective,
