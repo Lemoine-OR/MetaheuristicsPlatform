@@ -19,7 +19,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn Condition="'$(MSBuildProjectName)' != 'MetaheuristicsPlatform' Or '$(VerifyApiDocumentation)' != 'true'">$(NoWarn);1591</NoWarn>
+    <NoWarn Condition="'$(MSBuildProjectName)' != 'MetaheuristicsPlatform'">$(NoWarn);1591</NoWarn>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <LangVersion>latest</LangVersion>
 

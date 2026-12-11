@@ -6,6 +6,8 @@
     <PackageId>MetaheuristicsPlatform</PackageId>
     <IsPackable>true</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Report missing API documentation while the migration is in progress. -->
+    <WarningsNotAsErrors Condition="'$(VerifyApiDocumentation)' != 'true'">$(WarningsNotAsErrors);CS1591</WarningsNotAsErrors>
     <Description>High-performance generic C# platform for research-oriented metaheuristics.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>

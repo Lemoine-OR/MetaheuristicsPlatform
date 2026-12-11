@@ -15,9 +15,9 @@ Use `git ls-tree -r --name-only 6357e30010febf3eefc3f799f1b3d519c46d6c83` for th
 
 ## API coverage
 
-Run `dotnet build src/MetaheuristicsPlatform/MetaheuristicsPlatform.csproj -c Release -t:Rebuild -p:VerifyApiDocumentation=true` to enforce CS1591 for the library. The baseline emits 3,807 CS1591 errors and this change reduces the count to 3,778. This check is stricter than a text search because the compiler determines which declarations are externally visible. It checks the presence of XML comments. Review must still confirm parameter coverage, return contracts, exceptions, and the accuracy of the documentation.
+Run `dotnet build src/MetaheuristicsPlatform/MetaheuristicsPlatform.csproj -c Release -t:Rebuild -p:VerifyApiDocumentation=true` to enforce CS1591 for the library. The baseline emits 3,807 CS1591 diagnostics. The current build emits 3,768. The library reports these as warnings by default and treats them as errors in strict mode. Auxiliary projects retain their existing suppression. This check is stricter than a text search because the compiler determines which declarations are externally visible. It checks the presence of XML comments. Review must still confirm parameter coverage, return contracts, exceptions, and the accuracy of the documentation.
 
-Doxygen retains `EXTRACT_ALL = YES` during the migration so existing generated declarations remain discoverable. With this mode, Doxygen suppresses undocumented-member warnings. Use the compiler for coverage and Doxygen's existing diagnostic gate for generation. Enable the compiler check by default once the backlog is clear.
+Doxygen retains `EXTRACT_ALL = YES` during the migration so existing generated declarations remain discoverable. With this mode, Doxygen suppresses undocumented-member warnings. Use the compiler for coverage and Doxygen's existing diagnostic gate for generation. Remove the library-specific warning exemption once strict mode passes.
 
 ## Source equivalence
 
@@ -25,8 +25,8 @@ From the repository root, run `dotnet run --project tools/VerifySourceSyntax -- 
 
 ## Validation
 
-The Release solution build succeeded with zero warnings and zero errors. All 887 tests passed both at the baseline and after the documentation changes. The Roslyn check accounted for all 1,178 production, test, and benchmark C# paths and found zero differences after parsing the modified C# files. Dedicated performance benchmarks have not been run.
+The Release solution build succeeded with zero errors and 3,768 CS1591 warnings. All 887 tests passed both at the baseline and after the documentation changes. The Roslyn check accounted for all 1,178 production, test, and benchmark C# paths and found zero differences after parsing the modified C# files. Dedicated performance benchmarks have not been run.
 
 ## Remaining work
 
-This draft adds English documentation to eleven library C# files and one test file. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules and the delegate initializer adapter now has an English comment. That accounts for 95 source lines across three files. Repository-wide line coverage, API coverage, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to fifteen library C# files and one test file. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. That accounts for 196 source lines across seven files. Repository-wide line coverage, API coverage, test and script intent, and the literature and implementation review for the catalog remain open.
