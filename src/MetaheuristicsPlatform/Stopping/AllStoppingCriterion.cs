@@ -7,6 +7,11 @@ public sealed class AllStoppingCriterion : IStoppingCriterion
 {
     private readonly IReadOnlyList<IStoppingCriterion> _criteria;
 
+    /// <summary>Groups an ordered collection of child stopping criteria.</summary>
+    /// <param name="criteria">Nonempty array of non-null criteria evaluated in array order.</param>
+    /// <exception cref="ArgumentNullException">The array is null.</exception>
+    /// <exception cref="ArgumentException">The array is empty or contains a null entry.</exception>
+    /// <remarks>The array is retained directly. Keep its membership valid while this criterion is in use.</remarks>
     public AllStoppingCriterion(params IStoppingCriterion[] criteria)
     {
         ArgumentNullException.ThrowIfNull(criteria);
@@ -23,8 +28,13 @@ public sealed class AllStoppingCriterion : IStoppingCriterion
         _criteria = criteria;
     }
 
+    /// <summary>Gets the name of the composite criterion.</summary>
     public string Name => "All";
 
+    /// <summary>Continues as soon as one child asks to continue.</summary>
+    /// <param name="state">Checkpoint state shared across evaluated children.</param>
+    /// <param name="sense">Objective direction forwarded to each evaluated child.</param>
+    /// <returns>A composite stop when every child stops, otherwise a composite continue.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
     {
         foreach (IStoppingCriterion criterion in _criteria)

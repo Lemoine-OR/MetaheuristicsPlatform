@@ -5,6 +5,9 @@ namespace MetaheuristicsPlatform.Stopping;
 /// <summary>Stops after a maximum number of completed iterations without strict best-so-far improvement.</summary>
 public sealed class MaxIterationsWithoutImprovementStoppingCriterion : IStoppingCriterion
 {
+    /// <summary>Creates a criterion with a fixed limit for the run.</summary>
+    /// <param name="maxIterationsWithoutImprovement">Positive number of completed iterations to allow since the last strict improvement.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The iteration allowance is zero or negative.</exception>
     public MaxIterationsWithoutImprovementStoppingCriterion(long maxIterationsWithoutImprovement)
     {
         if (maxIterationsWithoutImprovement <= 0)
@@ -15,10 +18,16 @@ public sealed class MaxIterationsWithoutImprovementStoppingCriterion : IStopping
         MaxIterationsWithoutImprovement = maxIterationsWithoutImprovement;
     }
 
+    /// <summary>Gets the inclusive iteration allowance since the last strict improvement.</summary>
     public long MaxIterationsWithoutImprovement { get; }
 
+    /// <summary>Gets the criterion name reported in stopping decisions.</summary>
     public string Name => "MaxIterationsWithoutImprovement";
 
+    /// <summary>Stops when a best solution exists and the iteration count since its last strict improvement reaches the limit.</summary>
+    /// <param name="state">Run state at the current stopping checkpoint.</param>
+    /// <param name="sense">Optimization direction. The state already records strict improvement using the current objective sense.</param>
+    /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
     {
         if (!state.HasBestSolution)

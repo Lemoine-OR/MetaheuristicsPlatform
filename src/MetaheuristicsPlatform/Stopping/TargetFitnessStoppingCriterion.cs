@@ -5,6 +5,9 @@ namespace MetaheuristicsPlatform.Stopping;
 /// <summary>Stops when the target fitness has been reached.</summary>
 public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
 {
+    /// <summary>Creates a criterion with a fixed limit for the run.</summary>
+    /// <param name="targetFitness">Inclusive objective threshold. Infinity is accepted and NaN is rejected.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The threshold is NaN.</exception>
     public TargetFitnessStoppingCriterion(double targetFitness)
     {
         if (double.IsNaN(targetFitness))
@@ -15,10 +18,16 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
         TargetFitness = targetFitness;
     }
 
+    /// <summary>Gets the inclusive target objective.</summary>
     public double TargetFitness { get; }
 
+    /// <summary>Gets the criterion name reported in stopping decisions.</summary>
     public string Name => "TargetFitness";
 
+    /// <summary>Stops when the state has a best solution and its objective reaches the target.</summary>
+    /// <param name="state">Run state at the current stopping checkpoint.</param>
+    /// <param name="sense">Optimization direction. Determines whether reaching the target requires a lower or higher objective.</param>
+    /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense)
     {
         bool reached = state.HasBestSolution &&

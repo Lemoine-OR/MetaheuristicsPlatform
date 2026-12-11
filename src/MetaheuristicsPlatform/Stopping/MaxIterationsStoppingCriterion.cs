@@ -5,6 +5,9 @@ namespace MetaheuristicsPlatform.Stopping;
 /// <summary>Stops after a maximum number of completed iterations.</summary>
 public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
 {
+    /// <summary>Creates a criterion with a fixed limit for the run.</summary>
+    /// <param name="maxIterations">Positive number of completed iterations to allow.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The iteration limit is zero or negative.</exception>
     public MaxIterationsStoppingCriterion(long maxIterations)
     {
         if (maxIterations <= 0)
@@ -15,10 +18,16 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
         MaxIterations = maxIterations;
     }
 
+    /// <summary>Gets the inclusive iteration limit.</summary>
     public long MaxIterations { get; }
 
+    /// <summary>Gets the criterion name reported in stopping decisions.</summary>
     public string Name => "MaxIterations";
 
+    /// <summary>Stops when the completed iteration count reaches the limit.</summary>
+    /// <param name="state">Run state at the current stopping checkpoint.</param>
+    /// <param name="sense">Optimization direction. No objective comparison is needed.</param>
+    /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>
         state.Iteration >= MaxIterations
             ? StoppingDecision.Stop(Name, $"Maximum number of iterations ({MaxIterations}) reached.")
