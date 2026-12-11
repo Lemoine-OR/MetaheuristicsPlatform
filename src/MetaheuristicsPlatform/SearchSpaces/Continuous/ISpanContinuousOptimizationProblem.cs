@@ -10,6 +10,7 @@ public interface ISpanContinuousOptimizationProblem :
     IOptimizationProblem<double[]>,
     IEvaluationCharacteristicsProvider
 {
+    /// <summary>Gets the configured bounds and dimension of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; }
 
     /// <summary>
@@ -17,5 +18,8 @@ public interface ISpanContinuousOptimizationProblem :
     /// </summary>
     bool SupportsParallelEvaluation { get; }
 
+    /// <summary>Evaluates a candidate from caller-owned coordinates.</summary>
+    /// <param name="solution">Coordinates with the dimension required by the search space.</param>
+    /// <returns>The objective value in the problem’s configured optimization sense.</returns>
     double Evaluate(ReadOnlySpan<double> solution);
 }

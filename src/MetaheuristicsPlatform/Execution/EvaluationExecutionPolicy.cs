@@ -5,6 +5,15 @@ namespace MetaheuristicsPlatform.Execution;
 /// </summary>
 public static class EvaluationExecutionPolicy
 {
+    /// <summary>Resolves the requested execution mode against workload and problem constraints.</summary>
+    /// <param name="candidateCount">Number of independent candidate evaluations to schedule.</param>
+    /// <param name="representationDimension">Dimension used to estimate work in automatic mode.</param>
+    /// <param name="characteristics">Problem capability and relative cost information.</param>
+    /// <param name="options">Requested mode and execution limits.</param>
+    /// <param name="processorCount">Number of processors available to the policy.</param>
+    /// <returns>True when the caller should schedule evaluations in parallel.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">A parallel-eligible workload supplies invalid limits or an unsupported mode.</exception>
+    /// <remarks>A single candidate, a single available processor, or an incompatible objective selects sequential evaluation before option validation.</remarks>
     public static bool ShouldParallelize(
         int candidateCount,
         int representationDimension,
@@ -35,6 +44,13 @@ public static class EvaluationExecutionPolicy
         };
     }
 
+    /// <summary>Uses the objective-cost hint and a workload estimate to choose automatic scheduling.</summary>
+    /// <param name="candidateCount">Number of independent candidate evaluations.</param>
+    /// <param name="representationDimension">Dimension of the candidate representation. The workload estimate uses at least one.</param>
+    /// <param name="characteristics">Parallel capability and relative evaluation cost declared by the problem.</param>
+    /// <param name="processorCount">Number of processors available to the policy.</param>
+    /// <returns>True when the workload passes the threshold for its cost bucket.</returns>
+    /// <remarks>Heavy evaluations need only two eligible candidates. Medium and inexpensive work must amortize scheduling overhead across a larger batch.</remarks>
     public static bool ShouldAutoParallelize(
         int candidateCount,
         int representationDimension,
@@ -48,6 +64,7 @@ public static class EvaluationExecutionPolicy
             return false;
         }
 
+        // Widen before multiplication so the workload estimate survives large batches or dimensions.
         long work =
             (long)candidateCount *
             Math.Max(1, representationDimension);
@@ -80,6 +97,7 @@ public static class EvaluationExecutionPolicy
         };
     }
 
+    // Require both enough candidates to distribute and enough estimated work to amortize scheduling.
     private static bool PsoLikeCheapWorkRule(
         int candidateCount,
         long work,

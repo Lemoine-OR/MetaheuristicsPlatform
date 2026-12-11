@@ -6,6 +6,7 @@ namespace MetaheuristicsPlatform.Execution;
 /// </summary>
 public sealed class EvaluationExecutionOptions
 {
+    /// <summary>Gets the requested scheduling mode, with automatic selection by default.</summary>
     public EvaluationExecutionMode Mode { get; init; } =
         EvaluationExecutionMode.Auto;
 
@@ -19,8 +20,11 @@ public sealed class EvaluationExecutionOptions
     /// </summary>
     public int RangesPerWorker { get; init; } = 4;
 
+    /// <summary>Checks the worker limit and coarse-range configuration.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The worker limit is zero or below minus one, or the ranges per worker is nonpositive.</exception>
     public void Validate()
     {
+        // ParallelOptions accepts minus one as its runtime-defined limit and positive explicit caps.
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
         {
@@ -28,6 +32,7 @@ public sealed class EvaluationExecutionOptions
                 nameof(MaxDegreeOfParallelism));
         }
 
+        // Coarse partitioning requires a positive range budget per available worker.
         if (RangesPerWorker <= 0)
         {
             throw new ArgumentOutOfRangeException(

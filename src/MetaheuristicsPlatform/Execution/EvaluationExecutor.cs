@@ -7,6 +7,18 @@ namespace MetaheuristicsPlatform.Execution;
 /// </summary>
 public static class EvaluationExecutor
 {
+    /// <summary>Invokes an action over disjoint half-open ranges covering the candidate batch.</summary>
+    /// <param name="candidateCount">Positive number of candidate indices to visit.</param>
+    /// <param name="representationDimension">Positive dimension used by the automatic policy.</param>
+    /// <param name="characteristics">Parallel capability and workload characteristics of the evaluation.</param>
+    /// <param name="options">Scheduling mode, worker limit, and coarse-range budget.</param>
+    /// <param name="action">Callback for a range of candidate indices. It must support simultaneous calls when evaluated in parallel.</param>
+    /// <param name="cancellationToken">Token checked before sequential dispatch or passed to the parallel loop.</param>
+    /// <exception cref="ArgumentNullException">Options or the range action is null.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The count or dimension is nonpositive, or the policy rejects options for a parallel-eligible workload.</exception>
+    /// <exception cref="OperationCanceledException">Cancellation is observed by the executor.</exception>
+    /// <exception cref="OverflowException">The checked product of available workers and ranges per worker exceeds the supported range.</exception>
+    /// <remarks>Sequential dispatch invokes one callback for the entire batch. Parallel dispatch may invoke callbacks in an unspecified order. Exceptions thrown in parallel callbacks can be aggregated by the runtime.</remarks>
     public static void ForCandidates(
         int candidateCount,
         int representationDimension,
@@ -80,6 +92,7 @@ public static class EvaluationExecutor
             return;
         }
 
+        // Bound the coarse partitioning budget by the number of candidates that can be active.
         int maxWorkers =
             options.MaxDegreeOfParallelism > 0
                 ? Math.Min(
@@ -96,6 +109,7 @@ public static class EvaluationExecutor
                     maxWorkers *
                     options.RangesPerWorker));
 
+        // Use ceiling division for contiguous ranges and clip the last range at the batch boundary.
         int rangeSize =
             Math.Max(
                 1,
