@@ -1,10 +1,15 @@
 namespace MetaheuristicsPlatform.Evaluation.Caching;
 
+/// <summary>Adapts a caller-supplied snapshot function to the evaluation cache.</summary>
+/// <typeparam name="T">Value accepted and returned by the snapshot function.</typeparam>
 public sealed class DelegateEvaluationSnapshotCloner<T> :
     IEvaluationSnapshotCloner<T>
 {
     private readonly Func<T, T> _clone;
 
+    /// <summary>Stores the function used to capture snapshots.</summary>
+    /// <param name="clone">Function responsible for isolating mutable state.</param>
+    /// <exception cref="ArgumentNullException">The clone function is null.</exception>
     public DelegateEvaluationSnapshotCloner(
         Func<T, T> clone)
     {
@@ -14,6 +19,9 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
                 nameof(clone));
     }
 
+    /// <summary>Captures a snapshot through the configured function.</summary>
+    /// <param name="value">Value passed to the snapshot function.</param>
+    /// <returns>The snapshot function's result.</returns>
     public T Clone(T value) =>
         _clone(value);
 }

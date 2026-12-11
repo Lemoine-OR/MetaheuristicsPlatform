@@ -6,12 +6,16 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 /// Concurrent cache that suppresses duplicate evaluation work for equal keys.
 /// Faulted or cancelled factories are removed and may be retried later.
 /// </summary>
+/// <typeparam name="TKey">Non-null key used to identify an evaluation.</typeparam>
+/// <typeparam name="TValue">Outcome produced by an evaluation factory.</typeparam>
 public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     IEvaluationCache<TKey, TValue>
     where TKey : notnull
 {
     private readonly ConcurrentDictionary<TKey, Lazy<TValue>> _entries;
 
+    /// <summary>Creates an empty concurrent evaluation cache.</summary>
+    /// <param name="comparer">Optional equality comparer for lookup keys. The default comparer is used when omitted.</param>
     public ConcurrentEvaluationCache(
         IEqualityComparer<TKey>? comparer = null)
     {
@@ -21,9 +25,16 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 EqualityComparer<TKey>.Default);
     }
 
+    /// <summary>Gets the dictionary entry count, including pending evaluations.</summary>
     public int Count =>
         _entries.Count;
 
+    /// <summary>Looks up an entry and obtains its outcome.</summary>
+    /// <param name="key">Non-null lookup key.</param>
+    /// <param name="value">Outcome on a successful lookup, or the default value when no entry exists.</param>
+    /// <returns>True when the lookup found an entry and obtained its outcome.</returns>
+    /// <exception cref="ArgumentNullException">The key is null.</exception>
+    /// <remarks>A lookup can wait for an in-progress factory. Factory failures are propagated to the caller.</remarks>
     public bool TryGet(
         TKey key,
         out TValue value)
@@ -51,6 +62,12 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         return false;
     }
 
+    /// <summary>Obtains an outcome through the entry chosen by the concurrent dictionary.</summary>
+    /// <param name="key">Non-null lookup key.</param>
+    /// <param name="valueFactory">Function used if this call installs the selected entry.</param>
+    /// <returns>The selected outcome and whether this call reused an existing entry.</returns>
+    /// <exception cref="ArgumentNullException">The key or value factory is null.</exception>
+    /// <remarks>Concurrent calls can allocate multiple lazy wrappers for one key. Only the selected wrapper supplies the outcome to those calls.</remarks>
     public EvaluationCacheLookup<TValue> GetOrAdd(
         TKey key,
         Func<TKey, TValue> valueFactory)
@@ -69,6 +86,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 IsHit: true);
         }
 
+        // Competing callers can create wrappers, but each wrapper defers evaluation until its value is requested.
         var created =
             new Lazy<TValue>(
                 () =>
@@ -80,6 +98,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 key,
                 created);
 
+        // A caller whose wrapper lost the insertion race reuses the winning wrapper.
         bool isHit =
             !ReferenceEquals(
                 selected,
@@ -92,9 +111,12 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
             isHit);
     }
 
+    /// <summary>Removes the dictionary entries.</summary>
+    /// <remarks>This operation does not cancel factories already running in callers that obtained an entry.</remarks>
     public void Clear() =>
         _entries.Clear();
 
+    // Propagate the original exception after attempting to remove the failed entry.
     private TValue GetValueOrRemove(
         TKey key,
         Lazy<TValue> lazy)
@@ -113,6 +135,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         }
     }
 
+    // Compare the stored wrapper before attempting key-based removal.
     private void RemoveIfCurrent(
         TKey key,
         Lazy<TValue> lazy)
