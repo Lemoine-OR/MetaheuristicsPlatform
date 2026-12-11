@@ -2,9 +2,18 @@ using System.Diagnostics;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
+if (args is ["--line-comments"])
+{
+    var tracked = ReadGit("ls-files", "-z")
+        .Split('\0', StringSplitOptions.RemoveEmptyEntries)
+        .Where(path => path.EndsWith(".cs", StringComparison.OrdinalIgnoreCase));
+    LineCommentAudit.WriteReport(tracked);
+    return 0;
+}
+
 if (args.Length != 1)
 {
-    Console.Error.WriteLine("Usage: dotnet run --project tools/VerifySourceSyntax -- <base-commit>");
+    Console.Error.WriteLine("Usage: dotnet run --project tools/VerifySourceSyntax -- <base-commit> | --line-comments");
     return 2;
 }
 

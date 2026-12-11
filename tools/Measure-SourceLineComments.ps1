@@ -1,0 +1,71 @@
+[CmdletBinding()]
+param()
+
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+
+$root = Split-Path -Parent $PSScriptRoot
+Push-Location $root
+try {
+    $project = Join-Path $PSScriptRoot 'VerifySourceSyntax/VerifySourceSyntax.csproj'
+    & dotnet build $project --nologo -c Release -v:q | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'Could not build the C# line audit.' }
+
+    $assembly = Join-Path $PSScriptRoot 'VerifySourceSyntax/bin/Release/net10.0/VerifySourceSyntax.dll'
+    $csharp = & dotnet $assembly --line-comments
+    if ($LASTEXITCODE -ne 0) { throw 'Could not measure C# line coverage.' }
+
+    $files = & git -c core.quotepath=false ls-files '*.ps1' '.github/workflows/*.yml' '.github/workflows/*.yaml'
+    if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate tracked scripts and workflows.' }
+
+    $scripts = foreach ($path in $files | Where-Object { $_ -like '*.ps1' }) {
+        $tokens = $null
+        $errors = $null
+        $lines = [IO.File]::ReadAllLines((Join-Path $root $path))
+        [void][System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $root $path), [ref]$tokens, [ref]$errors)
+        if ($errors.Count -ne 0) {
+            throw "Could not parse '$path': $($errors[0].Message)"
+        }
+
+        $code = [Collections.Generic.HashSet[int]]::new()
+        $comments = [Collections.Generic.HashSet[int]]::new()
+        foreach ($token in $tokens) {
+            if ($token.Kind -in 'NewLine', 'EndOfInput') { continue }
+
+            $startingLine = $token.Extent.StartLineNumber
+            $endingLine = $token.Extent.EndLineNumber
+            if ($token.Extent.EndColumnNumber -eq 1) { $endingLine-- }
+            for ($line = $startingLine; $line -le $endingLine; $line++) {
+                if ($line -le 0 -or $line -gt $lines.Count -or
+                    [string]::IsNullOrWhiteSpace($lines[$line - 1])) { continue }
+
+                if ($token.Kind -eq 'Comment') {
+                    if ($token.Text.Trim('#', '<', '>', ' ', "`t", "`r", "`n").Length -ne 0) {
+                        [void]$comments.Add($line)
+                    }
+                }
+                else {
+                    [void]$code.Add($line)
+                }
+            }
+        }
+
+        $comments.IntersectWith($code)
+        [pscustomobject]@{
+            Path = $path
+            CodeLines = $code.Count
+            LinesWithInlineComment = $comments.Count
+            InactiveLines = 0
+        }
+    }
+
+    [pscustomobject]@{
+        CSharp = @($csharp | ConvertFrom-Json)
+        PowerShell = @($scripts)
+        WorkflowsForManualReview = @($files | Where-Object { $_ -like '*.yml' -or $_ -like '*.yaml' })
+    } | ConvertTo-Json -Depth 4
+}
+finally {
+    Pop-Location
+}
