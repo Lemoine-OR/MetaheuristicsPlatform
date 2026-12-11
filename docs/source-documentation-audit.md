@@ -29,8 +29,8 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 | Test C# | 224 | 30,341 | 40 |
 | Benchmark C# | 145 | 10,418 | 21 |
 | Tool C# | 2 | 149 | 0 |
-| PowerShell | 196 | 19,470 | 8 |
-| **Total** | **1,376** | **126,925** | **916** |
+| PowerShell | 196 | 19,470 | 63 |
+| **Total** | **1,376** | **126,925** | **971** |
 
 ### Cross-cutting contracts
 
@@ -42,7 +42,7 @@ This batch documents all 155 public algorithm keys against the names in the repo
 
 ### Evaluation, tests, and automation
 
-The evaluation batch documents cache identity, concurrent lookup, snapshot ownership, and replay of Lamarckian feedback. It also documents evaluation-stage interfaces and the catalog entry record. No CS1591 diagnostic remains in the 14 edited library files. Ten files gained English comments on all 106 of their code lines, including two tests, two benchmark files, the automation preflight, and five library files. Roslyn and a PowerShell token comparison confirmed that comments left the existing executable statements intact.
+The evaluation batch documents cache identity, concurrent lookup, snapshot ownership, and replay of Lamarckian feedback. It also documents evaluation-stage interfaces and the catalog entry record. No CS1591 diagnostic remains in the 14 edited library files. Ten files gained English comments on all 106 of their code lines, including two tests, two benchmark files, the automation preflight, and five library files. Three additional build and syntax-check scripts gained English comments on all 55 of their code lines. Roslyn and a PowerShell token comparison confirmed that comments left the existing executable statements intact.
 
 ## Source equivalence
 
