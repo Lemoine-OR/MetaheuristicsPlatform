@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,562 | 2,893 |
+| Library C# | 809 | 66,562 | 2,984 |
 | Test C# | 224 | 30,341 | 40 |
 | Benchmark C# | 145 | 10,418 | 21 |
 | Tool C# | 2 | 149 | 0 |
 | PowerShell | 196 | 19,470 | 63 |
-| **Total** | **1,376** | **126,940** | **3,017** |
+| **Total** | **1,376** | **126,940** | **3,108** |
 
 ### Cross-cutting contracts
 
@@ -46,7 +46,7 @@ The evaluation batch documents cache identity, concurrent lookup, snapshot owner
 
 ### Scientific reference declarations
 
-All 122 reference files flagged by the preceding compiler audit now have XML documentation on every public declaration and an English inline comment on all 2,046 code lines. The property summaries use the titles and years already stored in the repository. This batch preserves every bibliographic literal and does not establish independent verification of those publications. The strict check reports zero CS1591 diagnostics in the batch, down from 320. Five compact class declarations were split across lines to attach XML comments to both declarations.
+All 122 reference files flagged by the preceding compiler audit now have XML documentation on every public declaration and an English inline comment on all 2,046 code lines. The property summaries use the titles and years already stored in the repository. This batch preserves every bibliographic literal and does not establish independent verification of those publications. The strict check reports zero CS1591 diagnostics in the batch, down from 320. Five compact class declarations were split across lines to attach XML comments to both declarations. The five other reference files already passed CS1591 and were annotated line by line in the same migration. All 127 tracked `*References.cs` files now pass both checks, covering 2,137 code lines.
 
 ## Source equivalence
 
@@ -58,4 +58,4 @@ The Release solution build succeeded with zero errors and 3,081 CS1591 warnings.
 
 ## Remaining work
 
-This draft adds English documentation to 188 library C# files and three test files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, API coverage, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to 193 library C# files and three test files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, API coverage, test and script intent, and the literature and implementation review for the catalog remain open.
