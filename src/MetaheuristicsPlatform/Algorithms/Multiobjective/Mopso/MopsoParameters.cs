@@ -2,13 +2,17 @@ using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
 public sealed class MopsoParameters : IMetaheuristicParameters
 {
-    public int SwarmSize { get; init; } = 100;
-    public int ArchiveSize { get; init; } = 100;
-    public int MaximumIterations { get; init; } = 100;
+    /// <summary>Gets the configured number of particles in the swarm.</summary>
+    public int SwarmSize { get; init; } = 100; // Expose the particle count used when the swarm is initialized.
+    /// <summary>Gets the configured size of the algorithm archive.</summary>
+    public int ArchiveSize { get; init; } = 100; // Expose the archive size used by the algorithm.
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
     public int GridDivisions { get; init; } = 30;
     public double InertiaWeight { get; init; } = 0.4;
     public double MutationRate { get; init; } = 0.5;
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (SwarmSize < 4) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));

@@ -23,7 +23,8 @@ public sealed class FireflyParameters : IMetaheuristicParameters
     /// </summary>
     public double RandomizationAmplitude { get; init; } = 0.2;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 2)
         {

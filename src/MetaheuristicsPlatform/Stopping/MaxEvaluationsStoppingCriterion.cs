@@ -5,6 +5,9 @@ namespace MetaheuristicsPlatform.Stopping;
 /// <summary>Stops after a maximum number of objective evaluations.</summary>
 public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
 {
+    /// <summary>Creates a criterion with a fixed limit for the run.</summary>
+    /// <param name="maxEvaluations">Positive number of objective evaluations to allow.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The evaluation limit is zero or negative.</exception>
     public MaxEvaluationsStoppingCriterion(long maxEvaluations)
     {
         if (maxEvaluations <= 0)
@@ -15,10 +18,16 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
         MaxEvaluations = maxEvaluations;
     }
 
+    /// <summary>Gets the inclusive evaluation limit.</summary>
     public long MaxEvaluations { get; }
 
+    /// <summary>Gets the criterion name reported in stopping decisions.</summary>
     public string Name => "MaxEvaluations";
 
+    /// <summary>Stops when the recorded evaluation count reaches the limit.</summary>
+    /// <param name="state">Run state at the current stopping checkpoint.</param>
+    /// <param name="sense">Optimization direction. No objective comparison is needed.</param>
+    /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>
         EvaluateEvaluations(state.Evaluations);
 

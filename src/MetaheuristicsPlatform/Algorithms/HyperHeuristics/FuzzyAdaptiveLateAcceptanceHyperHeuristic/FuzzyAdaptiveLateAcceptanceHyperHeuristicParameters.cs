@@ -4,13 +4,15 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcc
 
 public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters : IMetaheuristicParameters
 {
-    public int MaximumIterations { get; init; } = 400;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 400; // Expose the iteration budget used by the search loop.
     public double LearningRate { get; init; } = 0.2;
     public double Exploration { get; init; } = 1.0;
     public int MinimumHistoryLength { get; init; } = 10;
     public int MaximumHistoryLength { get; init; } = 100;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa;
 
 public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstraintGaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.DebConstraintGa, Name = "Deb Feasibility Rules Genetic Algorithm", Acronym = "Deb-FR-GA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

@@ -6,14 +6,16 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
 {
     public int? SwarmSize { get; init; }
     public int ExpectedInformerCount { get; init; } = 3;
-    public int MaximumIterations { get; init; } = 1000;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     public double InertiaWeight { get; init; } = 1.0 / (2.0 * Math.Log(2.0));
     public double AccelerationCoefficient { get; init; } = 0.5 + Math.Log(2.0);
 
     public int ResolveSwarmSize(int dimension) =>
         SwarmSize ?? (10 + (int)Math.Floor(2.0 * Math.Sqrt(dimension)));
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (SwarmSize.HasValue && SwarmSize.Value <= 1)
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));

@@ -9,9 +9,21 @@ namespace MetaheuristicsPlatform.Algorithms.EquilibriumOptimizer;
 
 public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumOptimizerParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; }=new(){Id=MetaheuristicAlgorithmIds.EquilibriumOptimizer,Name="Equilibrium Optimizer",Acronym="EO",SolutionModel=MetaheuristicSolutionModel.Population,Families=MetaheuristicFamily.Other,Mechanisms=MetaheuristicMechanism.Adaptive,SearchSpaces=SearchSpaceKind.Continuous,IsStochastic=true,References=[EquilibriumOptimizerReferences.FaramarziHeidarinejadStephensMirjalili2020]};
-    public EquilibriumOptimizerParameters CreateDefaultParameters()=>new();
-    public OptimizationResult<double[]> Optimize(IOptimizationProblem<double[]> problem,EquilibriumOptimizerParameters parameters,ISolutionCloner<double[]> solutionCloner,IStoppingCriterion stoppingCriterion,OptimizationOptions? options=null,IOptimizationCallback<double[]>? callback=null,CancellationToken cancellationToken=default)
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; }=new(){Id=MetaheuristicAlgorithmIds.EquilibriumOptimizer,Name="Equilibrium Optimizer",Acronym="EO",SolutionModel=MetaheuristicSolutionModel.Population,Families=MetaheuristicFamily.Other,Mechanisms=MetaheuristicMechanism.Adaptive,SearchSpaces=SearchSpaceKind.Continuous,IsStochastic=true,References=[EquilibriumOptimizerReferences.FaramarziHeidarinejadStephensMirjalili2020]}; // Expose the metadata used to identify the optimizer in catalog and run results.
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public EquilibriumOptimizerParameters CreateDefaultParameters()=>new(); // Expose the default configuration separately from the active run.
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<double[]> Optimize(IOptimizationProblem<double[]> problem,EquilibriumOptimizerParameters parameters,ISolutionCloner<double[]> solutionCloner,IStoppingCriterion stoppingCriterion,OptimizationOptions? options=null,IOptimizationCallback<double[]>? callback=null,CancellationToken cancellationToken=default) // Start the platform lifecycle with the problem and policies chosen by the caller.
     {
         ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate();if(problem is not ISpanContinuousOptimizationProblem continuousProblem)throw new NotSupportedException("EO requires ISpanContinuousOptimizationProblem.");IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace;int d=searchSpace.Dimension;if(d<=0)throw new InvalidOperationException("EO requires a positive dimension.");int n=parameters.PopulationSize;double[][] x=CreatePopulation(n,d);double[] f=new double[n];var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken);var state=new EquilibriumOptimizerState(0,EquilibriumOptimizerPhase.Initialization,null);context.Start(state);
         for(int i=0;i<n;i++){searchSpace.Sample(context.Random,x[i]);f[i]=context.Evaluate(x[i],state);RequireFinite(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}

@@ -10,7 +10,8 @@ namespace MetaheuristicsPlatform.Algorithms.DE;
 public sealed class DifferentialEvolutionParameters :
     IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } =
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         50;
 
     /// <summary>Differential weight F.</summary>
@@ -36,7 +37,8 @@ public sealed class DifferentialEvolutionParameters :
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
         new();
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize <= 0)
         {

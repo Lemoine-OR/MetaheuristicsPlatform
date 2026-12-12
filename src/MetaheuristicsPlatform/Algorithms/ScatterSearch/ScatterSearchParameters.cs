@@ -46,7 +46,8 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
     /// </summary>
     public int RebuildDiversificationPopulationSize { get; init; } = 100;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (DiversificationPopulationSize <= 0)
             throw new ArgumentOutOfRangeException(nameof(DiversificationPopulationSize));

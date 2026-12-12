@@ -7,7 +7,8 @@ public readonly record struct DeControlParameters(
     double DifferentialWeight,
     double CrossoverProbability)
 {
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (!double.IsFinite(DifferentialWeight) ||
             DifferentialWeight <= 0.0 ||

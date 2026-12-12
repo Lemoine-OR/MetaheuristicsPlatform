@@ -11,7 +11,8 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea;
 public sealed class ThetaDeaOptimizer :
     IMultiobjectiveOptimizer<ThetaDeaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } =
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
         {
             Id = MetaheuristicAlgorithmIds.ThetaDea,

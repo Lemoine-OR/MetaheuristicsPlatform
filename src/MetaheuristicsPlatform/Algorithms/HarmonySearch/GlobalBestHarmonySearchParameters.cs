@@ -22,7 +22,8 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     /// <summary>Gets PAR_max.</summary>
     public double MaximumPitchAdjustmentRate { get; init; } = 0.99;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

@@ -26,7 +26,8 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
     /// <summary>Safety bound on construction decisions performed by one ant.</summary>
     public int MaximumConstructionSteps { get; init; } = 100000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (AntCount <= 0)
         {

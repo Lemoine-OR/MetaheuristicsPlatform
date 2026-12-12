@@ -6,6 +6,9 @@ namespace MetaheuristicsPlatform.Evaluation.Caching;
 /// <summary>
 /// Complete-outcome caching decorator for an evaluation pipeline.
 /// </summary>
+/// <typeparam name="TCandidate">Search representation submitted to evaluation.</typeparam>
+/// <typeparam name="TSolution">Decoded solution stored in each cached outcome.</typeparam>
+/// <typeparam name="TKey">Non-null identity used to compare candidates for reuse.</typeparam>
 public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     IEvaluationPipeline<TCandidate, TSolution>
     where TKey : notnull
@@ -19,6 +22,16 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     private readonly IEvaluationSnapshotCloner<TCandidate>? _candidateCloner;
     private readonly IEvaluationPipelineMetricsSink? _metricsSink;
 
+    /// <summary>Wraps a pipeline with outcome caching and ownership-safe snapshots.</summary>
+    /// <param name="inner">Pipeline used on a cache miss.</param>
+    /// <param name="keySelector">Selector that maps each pre-evaluation candidate to its cache identity.</param>
+    /// <param name="cache">Storage for complete evaluation outcomes.</param>
+    /// <param name="solutionCloner">Cloner used to isolate stored and returned solutions.</param>
+    /// <param name="candidateCloner">Cloner required when Lamarckian feedback updates the candidate.</param>
+    /// <param name="metricsSink">Optional observer of cache hits and misses.</param>
+    /// <exception cref="ArgumentNullException">The pipeline, key selector, cache, or solution cloner is null.</exception>
+    /// <exception cref="ArgumentException">The pipeline uses Lamarckian feedback and no candidate cloner is supplied.</exception>
+    /// <remarks>Callers using concurrent evaluation must provide thread-safe dependencies. Equal keys must have reusable outcomes and equivalent feedback.</remarks>
     public CachedEvaluationPipeline(
         IEvaluationPipeline<TCandidate, TSolution> inner,
         IEvaluationCacheKeySelector<TCandidate, TKey> keySelector,
@@ -62,22 +75,31 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         }
     }
 
+    /// <summary>Gets the feedback policy of the underlying evaluation pipeline.</summary>
     public ImprovementFeedbackMode FeedbackMode =>
         _inner.FeedbackMode;
 
+    /// <summary>Gets the evaluation scheduling characteristics declared by the underlying pipeline.</summary>
     public EvaluationCharacteristics
         EvaluationCharacteristics =>
         _inner.EvaluationCharacteristics;
 
+    /// <summary>Gets the current count reported by the configured cache.</summary>
     public int CachedOutcomeCount =>
         _cache.Count;
 
+    /// <summary>Evaluates or reuses the complete outcome associated with the candidate's key.</summary>
+    /// <param name="candidate">Candidate used for lookup. A stored Lamarckian snapshot replaces it when available.</param>
+    /// <param name="cancellationToken">Token checked before lookup and passed to a newly executed evaluation.</param>
+    /// <returns>Fitness, an isolated solution snapshot, and the original evaluation flags.</returns>
+    /// <exception cref="OperationCanceledException">Cancellation is observed during lookup or evaluation.</exception>
     public EvaluationPipelineResult<TSolution> Evaluate(
         ref TCandidate candidate,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
+        // Select the key before feedback can replace or modify the candidate.
         TKey key =
             _keySelector.GetKey(
                 candidate);
@@ -106,6 +128,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         EvaluationCacheEntry<TCandidate, TSolution> entry =
             lookup.Value;
 
+        // Replay feedback using a fresh clone so caller edits cannot mutate the stored candidate.
         if (entry.HasCandidateSnapshot)
         {
             candidate =
@@ -113,6 +136,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                     entry.CandidateSnapshot);
         }
 
+        // Isolate the returned solution even when this lookup just populated the cache.
         TSolution returnedSolution =
             _solutionCloner.Clone(
                 entry.SolutionSnapshot);
@@ -125,6 +149,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             entry.FeedbackApplied);
     }
 
+    /// <summary>Invokes the configured cache's clear operation.</summary>
     public void ClearCache() =>
         _cache.Clear();
 

@@ -24,7 +24,8 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         _shakingNeighborhoods = CopyShakingNeighborhoods(shakingNeighborhoods);
     }
 
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = "reduced-variable-neighborhood-search",
         Name = "Reduced Variable Neighborhood Search",
@@ -44,9 +45,20 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         }
     };
 
-    public ReducedVariableNeighborhoodSearchParameters CreateDefaultParameters() => new();
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public ReducedVariableNeighborhoodSearchParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
 
-    public OptimizationResult<TSolution> Optimize(
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
         IOptimizationProblem<TSolution> problem,
         ReducedVariableNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
@@ -217,7 +229,8 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         }
     }
 
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = "general-variable-neighborhood-search",
         Name = "General Variable Neighborhood Search",
@@ -236,9 +249,20 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         }
     };
 
-    public GeneralVariableNeighborhoodSearchParameters CreateDefaultParameters() => new();
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public GeneralVariableNeighborhoodSearchParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
 
-    public OptimizationResult<TSolution> Optimize(
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
         IOptimizationProblem<TSolution> problem,
         GeneralVariableNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
@@ -421,7 +445,8 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         _shakingNeighborhoods = CopyShakingNeighborhoods(shakingNeighborhoods);
     }
 
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = "skewed-variable-neighborhood-search-hansen-mladenovic-2001",
         Name = "Skewed Variable Neighborhood Search - Hansen-Mladenovic",
@@ -440,9 +465,20 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         }
     };
 
-    public SkewedVariableNeighborhoodSearchParameters CreateDefaultParameters() => new();
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public SkewedVariableNeighborhoodSearchParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
 
-    public OptimizationResult<TSolution> Optimize(
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
         IOptimizationProblem<TSolution> problem,
         SkewedVariableNeighborhoodSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,

@@ -2,14 +2,18 @@ using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
 public sealed class SmpsoParameters : IMetaheuristicParameters
 {
-    public int SwarmSize { get; init; } = 100;
-    public int ArchiveSize { get; init; } = 100;
-    public int MaximumIterations { get; init; } = 250;
+    /// <summary>Gets the configured number of particles in the swarm.</summary>
+    public int SwarmSize { get; init; } = 100; // Expose the particle count used when the swarm is initialized.
+    /// <summary>Gets the configured size of the algorithm archive.</summary>
+    public int ArchiveSize { get; init; } = 100; // Expose the archive size used by the algorithm.
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 250; // Expose the iteration budget used by the search loop.
     public double InertiaWeight { get; init; } = 0.2;
     public double MinAcceleration { get; init; } = 1.0;
     public double MaxAcceleration { get; init; } = 2.5;
     public double MutationDistributionIndex { get; init; } = 20.0;
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (SwarmSize < 4) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
         if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));

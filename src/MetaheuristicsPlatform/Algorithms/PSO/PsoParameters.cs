@@ -16,7 +16,8 @@ public sealed class PsoParameters :
     private PsoExecutionOptions _movementExecution =
         new();
 
-    public int SwarmSize { get; init; } = 40;
+    /// <summary>Gets the configured number of particles in the swarm.</summary>
+    public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
 
     public IPsoTopology Topology { get; init; } =
         new FullyConnectedTopology();
@@ -77,7 +78,8 @@ public sealed class PsoParameters :
     public bool EnableParallelObjectiveEvaluation { get; init; } =
         true;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (SwarmSize <= 0)
         {

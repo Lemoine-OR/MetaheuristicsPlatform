@@ -31,7 +31,8 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
     /// </summary>
     public int EliteCount { get; init; } = 0;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 2)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));

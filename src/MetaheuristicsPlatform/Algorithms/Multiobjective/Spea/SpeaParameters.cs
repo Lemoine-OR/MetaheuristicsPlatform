@@ -4,14 +4,20 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea;
 
 public sealed class SpeaParameters : IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } = 80;
-    public int ArchiveSize { get; init; } = 40;
-    public int MaximumGenerations { get; init; } = 200;
-    public double CrossoverProbability { get; init; } = 0.9;
-    public double MutationProbability { get; init; } = -1.0;
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = 80; // Pass the configured population budget to the algorithm.
+    /// <summary>Gets the configured size of the algorithm archive.</summary>
+    public int ArchiveSize { get; init; } = 40; // Expose the archive size used by the algorithm.
+    /// <summary>Gets the configured generation limit.</summary>
+    public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
+    /// <summary>Gets the configured probability of attempting crossover.</summary>
+    public double CrossoverProbability { get; init; } = 0.9; // Supply the probability used by the recombination decision.
+    /// <summary>Gets the configured probability of attempting mutation.</summary>
+    public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     public double DistributionIndex { get; init; } = 20.0;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 4)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));

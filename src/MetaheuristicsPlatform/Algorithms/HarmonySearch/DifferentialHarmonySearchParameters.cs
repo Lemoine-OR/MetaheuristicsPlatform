@@ -4,15 +4,18 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 public sealed class DifferentialHarmonySearchParameters : IMetaheuristicParameters
 {
-    public int HarmonyMemorySize { get; init; } = 10;
+    /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
+    public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     public int MaximumImprovisations { get; init; } = 1000;
-    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9;
+    /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
+    public double HarmonyMemoryConsiderationRate { get; init; } = 0.9; // Use this rate to choose between memory and exploration.
 
     // DHS replaces pitch adjustment entirely by differential mutation.
     public double ReportedPitchAdjustmentRate => 1.0;
     public double ReportedPitchAdjustmentBandwidth => 0.0;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

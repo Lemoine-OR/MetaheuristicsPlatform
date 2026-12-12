@@ -1,11 +1,17 @@
 namespace MetaheuristicsPlatform.Evaluation.Caching;
 
+/// <summary>Adapts a caller-supplied key function to the evaluation cache.</summary>
+/// <typeparam name="TCandidate">Candidate type accepted by the function.</typeparam>
+/// <typeparam name="TKey">Non-null cache key returned by the function.</typeparam>
 public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     IEvaluationCacheKeySelector<TCandidate, TKey>
     where TKey : notnull
 {
     private readonly Func<TCandidate, TKey> _selector;
 
+    /// <summary>Stores the function used for candidate lookup keys.</summary>
+    /// <param name="selector">Function that maps each candidate to its cache identity.</param>
+    /// <exception cref="ArgumentNullException">The selector is null.</exception>
     public DelegateEvaluationCacheKeySelector(
         Func<TCandidate, TKey> selector)
     {
@@ -15,6 +21,9 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
                 nameof(selector));
     }
 
+    /// <summary>Invokes the configured key function.</summary>
+    /// <param name="candidate">Candidate passed to the function.</param>
+    /// <returns>The function's cache key for this candidate.</returns>
     public TKey GetKey(TCandidate candidate) =>
         _selector(candidate);
 }

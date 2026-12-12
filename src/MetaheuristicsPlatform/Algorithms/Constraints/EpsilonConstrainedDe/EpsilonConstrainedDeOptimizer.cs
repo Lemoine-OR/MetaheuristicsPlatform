@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.EpsilonConstrainedDe;
 
 public sealed class EpsilonConstrainedDeOptimizer : IConstrainedOptimizer<EpsilonConstrainedDeParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.EpsilonConstrainedDe, Name = "Epsilon-Constrained Differential Evolution", Acronym = "epsilonDE",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

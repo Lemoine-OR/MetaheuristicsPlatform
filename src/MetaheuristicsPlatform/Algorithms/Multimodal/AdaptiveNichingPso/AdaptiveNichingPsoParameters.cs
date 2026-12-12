@@ -4,15 +4,19 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.AdaptiveNichingPso;
 
 public sealed class AdaptiveNichingPsoParameters : IMetaheuristicParameters
 {
-    public int SwarmSize { get; init; } = 80;
-    public int MaximumIterations { get; init; } = 180;
+    /// <summary>Gets the configured number of particles in the swarm.</summary>
+    public int SwarmSize { get; init; } = 80; // Expose the particle count used when the swarm is initialized.
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 180; // Expose the iteration budget used by the search loop.
     public double Inertia { get; init; } = 0.7;
     public double Cognitive { get; init; } = 1.5;
     public double Social { get; init; } = 1.5;
-    public double NicheRadius { get; init; } = 0.1;
+    /// <summary>Gets the configured radius used by the niching policy.</summary>
+    public double NicheRadius { get; init; } = 0.1; // Pass the configured distance threshold to niching decisions.
     public int MaximumOptima { get; init; } = 20;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (SwarmSize < 4)
             throw new ArgumentOutOfRangeException(nameof(SwarmSize));

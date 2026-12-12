@@ -4,11 +4,13 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching;
 
 public sealed class LocalBranchingMatheuristicParameters : IMetaheuristicParameters
 {
-    public int MaximumIterations { get; init; } = 8;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 8; // Expose the iteration budget used by the search loop.
     public int HammingRadius { get; init; } = 2;
     public int NodeLimit { get; init; } = 1000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

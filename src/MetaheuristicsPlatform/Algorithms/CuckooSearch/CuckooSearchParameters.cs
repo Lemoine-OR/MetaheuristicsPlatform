@@ -5,11 +5,13 @@ namespace MetaheuristicsPlatform.Algorithms.CuckooSearch;
 public sealed class CuckooSearchParameters : IMetaheuristicParameters
 {
     public int NestCount { get; init; } = 25;
-    public int MaximumIterations { get; init; } = 200;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     public double DiscoveryProbability { get; init; } = 0.25;
     public double LevyScale { get; init; } = 1.0;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (NestCount < 3)
             throw new ArgumentOutOfRangeException(nameof(NestCount));

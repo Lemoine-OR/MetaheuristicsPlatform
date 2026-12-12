@@ -11,6 +11,14 @@ public sealed class ContinuousOptimizationProblem :
 {
     private readonly ContinuousObjective _objective;
 
+    /// <summary>Creates a bounded continuous problem around a span-based objective.</summary>
+    /// <param name="searchSpace">Domain and dimension of the continuous candidates.</param>
+    /// <param name="sense">Whether lower or higher objective values are preferred.</param>
+    /// <param name="objective">Callback invoked with the candidate coordinates.</param>
+    /// <param name="supportsParallelEvaluation">Whether the objective and any shared state tolerate simultaneous evaluations.</param>
+    /// <param name="evaluationCostHint">Expected relative cost of one evaluation.</param>
+    /// <param name="evaluationVariabilityHint">Expected spread of evaluation durations.</param>
+    /// <exception cref="ArgumentNullException">The search space or objective is null.</exception>
     public ContinuousOptimizationProblem(
         IBoundedContinuousSearchSpace searchSpace,
         OptimizationSense sense,
@@ -40,23 +48,37 @@ public sealed class ContinuousOptimizationProblem :
                 evaluationVariabilityHint);
     }
 
+    /// <summary>Gets the domain and required candidate dimension.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }
 
+    /// <summary>Gets the direction used to compare objective values.</summary>
     public OptimizationSense Sense { get; }
 
+    /// <summary>Gets the scheduling capabilities and hints supplied at construction.</summary>
     public EvaluationCharacteristics
         EvaluationCharacteristics { get; }
 
+    /// <summary>Gets whether simultaneous objective evaluations were declared safe.</summary>
     public bool SupportsParallelEvaluation =>
         EvaluationCharacteristics
             .SupportsParallelEvaluation;
 
+    /// <summary>Evaluates an array through the span overload without copying its coordinates.</summary>
+    /// <param name="solution">Array containing exactly one value per search-space dimension.</param>
+    /// <returns>The objective callback's result.</returns>
+    /// <exception cref="ArgumentNullException">The array is null.</exception>
+    /// <exception cref="ArgumentException">The array length differs from the search-space dimension.</exception>
     public double Evaluate(double[] solution)
     {
         ArgumentNullException.ThrowIfNull(solution);
         return Evaluate(solution.AsSpan());
     }
 
+    /// <summary>Evaluates a coordinate span of the configured dimension.</summary>
+    /// <param name="solution">Candidate coordinates consumed by the objective callback.</param>
+    /// <returns>The objective callback's result.</returns>
+    /// <exception cref="ArgumentException">The span length differs from the search-space dimension.</exception>
+    /// <remarks>The wrapper checks the dimension. The caller supplies coordinates that satisfy the domain's bounds.</remarks>
     public double Evaluate(
         ReadOnlySpan<double> solution)
     {
@@ -69,6 +91,7 @@ public sealed class ContinuousOptimizationProblem :
                 nameof(solution));
         }
 
+        // Forward the original span once its dimension matches the objective contract.
         return _objective(solution);
     }
 }

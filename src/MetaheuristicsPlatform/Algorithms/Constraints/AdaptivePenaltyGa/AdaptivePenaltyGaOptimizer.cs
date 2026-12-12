@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.AdaptivePenaltyGa;
 
 public sealed class AdaptivePenaltyGaOptimizer : IConstrainedOptimizer<AdaptivePenaltyGaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.AdaptivePenaltyGa, Name = "Lemonge-Barbosa Adaptive Penalty Genetic Algorithm", Acronym = "APM-GA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

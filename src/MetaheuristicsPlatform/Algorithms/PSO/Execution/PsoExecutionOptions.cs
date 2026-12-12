@@ -20,7 +20,8 @@ public sealed class PsoExecutionOptions
 
     public int RangesPerWorker { get; init; } = 4;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (MaxDegreeOfParallelism == 0 ||
             MaxDegreeOfParallelism < -1)
