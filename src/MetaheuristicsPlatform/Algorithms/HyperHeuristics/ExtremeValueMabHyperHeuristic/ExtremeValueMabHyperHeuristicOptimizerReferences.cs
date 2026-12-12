@@ -1,14 +1,16 @@
-using MetaheuristicsPlatform.Classification;
+using MetaheuristicsPlatform.Classification; // Use the platform-wide bibliographic record type.
 
-namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic;
+namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.ExtremeValueMabHyperHeuristic; // Keep the citations next to the algorithm or component that uses them.
 
-public static class ExtremeValueMabHyperHeuristicOptimizerReferences
-{
-    public static ScientificReference Primary { get; } =
-        new(
-            "Fialho, Da Costa, Schoenauer & Sebag",
-            2009,
-            "Dynamic Multi-Armed Bandits and Extreme Value-Based Rewards for Adaptive Operator Selection in Evolutionary Algorithms",
-            "Learning and Intelligent Optimization",
-            "10.1007/978-3-642-11169-3_13");
-}
+/// <summary>Provides the bibliographic records associated with Extreme Value Mab Hyper Heuristic.</summary>
+public static class ExtremeValueMabHyperHeuristicOptimizerReferences // Expose the citation records shared by scientific descriptors.
+{ // Keep the bibliography separate from executable search state.
+    /// <summary>Gets the catalog reference for <i>Dynamic Multi-Armed Bandits and Extreme Value-Based Rewards for Adaptive Operator Selection in Evolutionary Algorithms</i> (2009).</summary>
+    public static ScientificReference Primary { get; } = // Expose the shared bibliographic record under a stable member name.
+        new( // Construct a complete citation once for reuse by descriptors.
+            "Fialho, Da Costa, Schoenauer & Sebag", // Preserve the author attribution and order used by this catalog record.
+            2009, // Store the year as a bibliographic field independently of the title.
+            "Dynamic Multi-Armed Bandits and Extreme Value-Based Rewards for Adaptive Operator Selection in Evolutionary Algorithms", // Use the publication title for human-readable provenance.
+            "Learning and Intelligent Optimization", // Carry the recorded venue or edition details for citation rendering.
+            "10.1007/978-3-642-11169-3_13"); // Carry the DOI field used to identify the publication when supplied.
+} // These records can be reused across runs of the associated method.
