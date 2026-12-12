@@ -6,13 +6,15 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
 {
     public int SubswarmCount { get; init; } = 6;
     public int SubswarmSize { get; init; } = 20;
-    public int MaximumIterations { get; init; } = 1000;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     public double InertiaWeight { get; init; } = 0.729844;
     public double CognitiveCoefficient { get; init; } = 1.49618;
     public double SocialCoefficient { get; init; } = 1.49618;
     public double InitialVelocityRangeFraction { get; init; } = 0.5;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (SubswarmCount <= 0) throw new ArgumentOutOfRangeException(nameof(SubswarmCount));
         if (SubswarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SubswarmSize));

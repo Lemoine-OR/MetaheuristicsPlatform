@@ -4,11 +4,14 @@ namespace MetaheuristicsPlatform.Algorithms.CrowSearch;
 
 public sealed class CrowSearchParameters : IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } = 20;
-    public int MaximumIterations { get; init; } = 200;
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = 20; // Pass the configured population budget to the algorithm.
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     public double FlightLength { get; init; } = 2.0;
     public double AwarenessProbability { get; init; } = 0.1;
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

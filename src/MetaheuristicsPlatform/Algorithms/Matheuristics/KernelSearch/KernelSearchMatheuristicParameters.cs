@@ -8,7 +8,8 @@ public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameter
     public int BucketSize { get; init; } = 2;
     public int NodeLimit { get; init; } = 1000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (KernelSize <= 0)
             throw new ArgumentOutOfRangeException(nameof(KernelSize));

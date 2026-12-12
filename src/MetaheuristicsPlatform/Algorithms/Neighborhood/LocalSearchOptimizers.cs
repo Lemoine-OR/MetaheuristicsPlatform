@@ -38,9 +38,20 @@ public abstract class LocalSearchOptimizerBase<
     }
 
     public abstract MetaheuristicDescriptor Descriptor { get; }
-    public LocalSearchParameters CreateDefaultParameters() => new();
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public LocalSearchParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
 
-    public OptimizationResult<TSolution> Optimize(
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<TSolution> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
         IOptimizationProblem<TSolution> problem,
         LocalSearchParameters parameters,
         ISolutionCloner<TSolution> solutionCloner,
@@ -111,7 +122,8 @@ public sealed class BestImprovementLocalSearchOptimizer<
             LocalSearchSelectionPolicy.BestImprovement,
             deltaEvaluator, moveApplicability) { }
 
-    public override MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = "local-search-best-improvement",
         Name = "Local Search - Best Improvement",
@@ -144,7 +156,8 @@ public sealed class FirstImprovementLocalSearchOptimizer<
             LocalSearchSelectionPolicy.FirstImprovement,
             deltaEvaluator, moveApplicability) { }
 
-    public override MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public override MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = "local-search-first-improvement",
         Name = "Local Search - First Improvement",

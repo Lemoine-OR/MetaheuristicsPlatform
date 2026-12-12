@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.HomomorphousMappingEa;
 
 public sealed class HomomorphousMappingEaOptimizer : IConstrainedOptimizer<HomomorphousMappingEaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.HomomorphousMappingEa, Name = "Homomorphous-Mapping Evolutionary Algorithm", Acronym = "HM-EA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

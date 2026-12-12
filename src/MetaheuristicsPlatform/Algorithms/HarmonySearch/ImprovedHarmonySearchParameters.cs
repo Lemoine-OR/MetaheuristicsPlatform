@@ -29,7 +29,8 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     /// <summary>Gets bw_max in absolute coordinate units.</summary>
     public double MaximumPitchAdjustmentBandwidth { get; init; } = 1.0;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

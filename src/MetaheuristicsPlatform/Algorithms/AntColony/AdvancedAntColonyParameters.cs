@@ -6,7 +6,8 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony;
 public sealed class AntColonySystemParameters : IMetaheuristicParameters
 {
     public int AntCount { get; init; } = 10;
-    public int MaximumIterations { get; init; } = 100;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
     public double Beta { get; init; } = 2.0;
     public double ExploitationProbability { get; init; } = 0.9;
     public double GlobalEvaporationRate { get; init; } = 0.1;
@@ -14,7 +15,8 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
     public double InitialPheromone { get; init; } = 0.1;
     public int MaximumConstructionSteps { get; init; } = 100000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
@@ -49,7 +51,8 @@ public enum MaxMinAntSystemBestSource
 public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
 {
     public int AntCount { get; init; } = 20;
-    public int MaximumIterations { get; init; } = 100;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 100; // Expose the iteration budget used by the search loop.
     public double Alpha { get; init; } = 1.0;
     public double Beta { get; init; } = 2.0;
     public double EvaporationRate { get; init; } = 0.2;
@@ -61,7 +64,8 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
     public int RestartAfterNonImprovingIterations { get; init; } = 0;
     public int MaximumConstructionSteps { get; init; } = 100000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

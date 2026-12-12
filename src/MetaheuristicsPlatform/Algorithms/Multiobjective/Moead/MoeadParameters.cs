@@ -2,12 +2,16 @@ using MetaheuristicsPlatform.Parameters;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moead;
 public sealed class MoeadParameters : IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } = 100;
-    public int MaximumGenerations { get; init; } = 200;
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = 100; // Pass the configured population budget to the algorithm.
+    /// <summary>Gets the configured generation limit.</summary>
+    public int MaximumGenerations { get; init; } = 200; // Expose the generation budget independently of the stopping criterion.
     public int NeighborhoodSize { get; init; } = 20;
     public double DifferentialWeight { get; init; } = 0.5;
-    public double CrossoverProbability { get; init; } = 1.0;
-    public void Validate()
+    /// <summary>Gets the configured probability of attempting crossover.</summary>
+    public double CrossoverProbability { get; init; } = 1.0; // Supply the probability used by the recombination decision.
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 5) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));

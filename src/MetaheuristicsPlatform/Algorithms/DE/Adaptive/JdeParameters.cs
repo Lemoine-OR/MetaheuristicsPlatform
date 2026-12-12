@@ -10,7 +10,8 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 public sealed class JdeParameters :
     IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } =
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         100;
 
     public double InitialDifferentialWeight { get; init; } =
@@ -47,7 +48,8 @@ public sealed class JdeParameters :
     public EvaluationExecutionOptions EvaluationExecution { get; init; } =
         new();
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 4)
         {

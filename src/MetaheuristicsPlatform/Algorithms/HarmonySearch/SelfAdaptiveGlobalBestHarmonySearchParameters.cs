@@ -43,7 +43,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     /// </summary>
     public double MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

@@ -11,7 +11,8 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 public sealed class FullyInformedParticleSwarmOptimizer :
     IMetaheuristic<double[], FullyInformedPsoParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } =
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
         {
             Id = MetaheuristicAlgorithmIds.FullyInformedParticleSwarm,
@@ -25,9 +26,20 @@ public sealed class FullyInformedParticleSwarmOptimizer :
             References = [FullyInformedPsoReferences.MendesKennedyNeves2004]
         };
 
-    public FullyInformedPsoParameters CreateDefaultParameters() => new();
+    /// <summary>Creates the default configuration for this optimizer.</summary>
+    /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>
+    public FullyInformedPsoParameters CreateDefaultParameters() => new(); // Expose the default configuration separately from the active run.
 
-    public OptimizationResult<double[]> Optimize(
+    /// <summary>Runs this optimizer against the supplied problem using the configured search and stopping policies.</summary>
+    /// <param name="problem">Problem that supplies the objective and its optimization direction.</param>
+    /// <param name="parameters">Algorithm-specific configuration for this run.</param>
+    /// <param name="solutionCloner">Cloner used to capture independent solution snapshots.</param>
+    /// <param name="stoppingCriterion">Criterion evaluated at the checkpoints defined by the implementation.</param>
+    /// <param name="options">Optional run-wide settings such as the random seed.</param>
+    /// <param name="callback">Optional observer of the optimization lifecycle.</param>
+    /// <param name="cancellationToken">Token the run can observe when cancellation is requested.</param>
+    /// <returns>The optimization result, including the best solution tracked by the run.</returns>
+    public OptimizationResult<double[]> Optimize( // Start the platform lifecycle with the problem and policies chosen by the caller.
         IOptimizationProblem<double[]> problem,
         FullyInformedPsoParameters parameters,
         ISolutionCloner<double[]> solutionCloner,

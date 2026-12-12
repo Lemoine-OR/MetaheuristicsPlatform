@@ -41,7 +41,8 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
 
     public int MemoryInitialCapacity { get; init; } = 256;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (MinimumTabuTenure <= 0)
         {

@@ -4,12 +4,14 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 
 public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicParameters
 {
-    public int HarmonyMemorySize { get; init; } = 10;
+    /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
+    public int HarmonyMemorySize { get; init; } = 10; // Expose the capacity used when harmony memory is initialized.
     public int MaximumImprovisations { get; init; } = 50000;
     public double FitnessStandardDeviationThreshold { get; init; } = 0.0001;
 
     // HMCR is dimension-derived in NSHS; this property is a state-report fallback.
-    public double HarmonyMemoryConsiderationRate { get; init; } = 0.5;
+    /// <summary>Gets the configured probability of drawing a coordinate from harmony memory.</summary>
+    public double HarmonyMemoryConsiderationRate { get; init; } = 0.5; // Use this rate to choose between memory and exploration.
     public double ReportedPitchAdjustmentRate => 0.0;
     public double ReportedPitchAdjustmentBandwidth => FitnessStandardDeviationThreshold;
 
@@ -22,7 +24,8 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
         return 1.0 - (1.0 / (dimension + 1.0));
     }
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

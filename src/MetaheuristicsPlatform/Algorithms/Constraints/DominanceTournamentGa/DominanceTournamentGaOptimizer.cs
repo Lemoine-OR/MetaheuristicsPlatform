@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.DominanceTournamentGa;
 
 public sealed class DominanceTournamentGaOptimizer : IConstrainedOptimizer<DominanceTournamentGaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.DominanceTournamentGa, Name = "Dominance-Based Tournament Genetic Algorithm", Acronym = "DBT-GA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

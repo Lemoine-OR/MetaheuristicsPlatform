@@ -4,8 +4,10 @@ namespace MetaheuristicsPlatform.Algorithms.BatAlgorithm;
 
 public sealed class BatAlgorithmParameters : IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } = 25;
-    public int MaximumIterations { get; init; } = 200;
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = 25; // Pass the configured population budget to the algorithm.
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     public double MinimumFrequency { get; init; } = 0.0;
     public double MaximumFrequency { get; init; } = 2.0;
     public double InitialLoudness { get; init; } = 1.0;
@@ -13,7 +15,8 @@ public sealed class BatAlgorithmParameters : IMetaheuristicParameters
     public double LoudnessDecay { get; init; } = 0.9;
     public double PulseGrowth { get; init; } = 0.9;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 2)
             throw new ArgumentOutOfRangeException(nameof(PopulationSize));

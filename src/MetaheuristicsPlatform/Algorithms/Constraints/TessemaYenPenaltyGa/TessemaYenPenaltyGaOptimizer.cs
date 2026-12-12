@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.TessemaYenPenaltyGa;
 
 public sealed class TessemaYenPenaltyGaOptimizer : IConstrainedOptimizer<TessemaYenPenaltyGaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.TessemaYenPenaltyGa, Name = "Tessema-Yen Adaptive Penalty Genetic Algorithm", Acronym = "TY-APF",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

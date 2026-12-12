@@ -9,7 +9,8 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FuzzyAdaptiveLateAcc
 public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer :
     IHyperHeuristicOptimizer<FuzzyAdaptiveLateAcceptanceHyperHeuristicParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } =
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
         new()
         {
             Id = MetaheuristicAlgorithmIds.FuzzyAdaptiveLateAcceptanceHyperHeuristic,

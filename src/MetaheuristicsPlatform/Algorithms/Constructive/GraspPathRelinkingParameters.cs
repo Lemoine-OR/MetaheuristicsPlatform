@@ -5,7 +5,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive;
 /// <summary>Parameters for GRASP with elite-memory path relinking.</summary>
 public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 {
-    public int MaximumIterations { get; set; } = 100;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; set; } = 100; // Expose the iteration budget used by the search loop.
 
     public double Alpha { get; set; } = 0.2;
 
@@ -71,7 +72,8 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
             EvolutionaryPathFraction,
             EvolutionaryPathRelinkingAlpha);
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (MaximumIterations <= 0)
         {

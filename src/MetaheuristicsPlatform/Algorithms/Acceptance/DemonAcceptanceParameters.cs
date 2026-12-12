@@ -12,7 +12,8 @@ public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
 
     public int MaximumConsecutiveSamplingFailures { get; init; } = 64;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (!double.IsFinite(InitialCredit) || InitialCredit < 0.0)
             throw new ArgumentOutOfRangeException(nameof(InitialCredit));

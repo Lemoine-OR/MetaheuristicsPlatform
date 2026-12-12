@@ -14,7 +14,8 @@ public sealed class IteratedGreedyParameters : IMetaheuristicParameters
     /// <summary>Maximum number of destroy-reconstruct-accept cycles.</summary>
     public int MaximumIterations { get; init; } = 1000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (DestructionSize <= 0)
             throw new ArgumentOutOfRangeException(nameof(DestructionSize));

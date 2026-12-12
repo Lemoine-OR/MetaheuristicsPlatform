@@ -5,7 +5,8 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicParameters
 {
     public int DestructionSize { get; init; } = 10;
-    public int MaximumIterations { get; init; } = 1000;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 1000; // Expose the iteration budget used by the search loop.
     public int SegmentLength { get; init; } = 100;
     public double ReactionFactor { get; init; } = 0.1;
     public double InitialOperatorWeight { get; init; } = 1.0;
@@ -15,7 +16,8 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
     public double InitialTemperature { get; init; } = 1.0;
     public double CoolingRate { get; init; } = 0.99975;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (DestructionSize <= 0) throw new ArgumentOutOfRangeException(nameof(DestructionSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

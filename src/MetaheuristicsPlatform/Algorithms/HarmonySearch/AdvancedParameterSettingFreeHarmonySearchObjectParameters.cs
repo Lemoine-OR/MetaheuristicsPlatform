@@ -9,7 +9,8 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     IMetaheuristicParameters
 {
-    public int HarmonyMemorySize { get; init; } = 50;
+    /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
+    public int HarmonyMemorySize { get; init; } = 50; // Expose the capacity used when harmony memory is initialized.
 
     /// <summary>
     /// Safety ceiling supplied by the platform. The scientific Object-PSF
@@ -38,7 +39,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     /// </summary>
     public double InitialPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

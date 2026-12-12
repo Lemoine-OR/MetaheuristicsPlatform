@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.HomaifarPenaltyGa;
 
 public sealed class HomaifarPenaltyGaOptimizer : IConstrainedOptimizer<HomaifarPenaltyGaParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.HomaifarPenaltyGa, Name = "Homaifar-Qi-Lai Penalty Genetic Algorithm", Acronym = "HQL-GA",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

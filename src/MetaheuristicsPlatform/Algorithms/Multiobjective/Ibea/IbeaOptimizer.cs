@@ -9,7 +9,8 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
 {
     private const int MaximumCachedPopulation = 256;
 
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.Ibea,
         Name = "Indicator-Based Evolutionary Algorithm",

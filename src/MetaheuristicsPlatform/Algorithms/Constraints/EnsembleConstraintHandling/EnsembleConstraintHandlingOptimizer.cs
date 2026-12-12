@@ -8,7 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constraints.EnsembleConstraintHandli
 
 public sealed class EnsembleConstraintHandlingOptimizer : IConstrainedOptimizer<EnsembleConstraintHandlingParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.EnsembleConstraintHandling, Name = "Ensemble of Constraint Handling Techniques", Acronym = "ECHT",
         SolutionModel = MetaheuristicSolutionModel.Population, Families = MetaheuristicFamily.Evolutionary,

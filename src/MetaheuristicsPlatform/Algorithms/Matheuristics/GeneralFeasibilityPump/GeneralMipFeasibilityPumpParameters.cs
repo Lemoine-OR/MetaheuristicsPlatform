@@ -4,11 +4,13 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump
 
 public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParameters
 {
-    public int MaximumIterations { get; init; } = 24;
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 24; // Expose the iteration budget used by the search loop.
     public double PerturbationFraction { get; init; } = 0.2;
     public int NodeLimit { get; init; } = 1000;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (MaximumIterations <= 0)
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

@@ -7,7 +7,8 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Mopso;
 public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.Mopso,
         Name = "Multiobjective Particle Swarm Optimizer",

@@ -6,7 +6,8 @@ using MetaheuristicsPlatform.Random;
 namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Smpso;
 public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
 {
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
     {
         Id = MetaheuristicAlgorithmIds.Smpso,
         Name = "Speed-Constrained Multiobjective PSO",

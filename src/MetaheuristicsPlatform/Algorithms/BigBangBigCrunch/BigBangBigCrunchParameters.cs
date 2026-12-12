@@ -4,10 +4,13 @@ namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch;
 
 public sealed class BigBangBigCrunchParameters : IMetaheuristicParameters
 {
-    public int PopulationSize { get; init; } = 30;
-    public int MaximumIterations { get; init; } = 200;
+    /// <summary>Gets the configured population size for the search.</summary>
+    public int PopulationSize { get; init; } = 30; // Pass the configured population budget to the algorithm.
+    /// <summary>Gets the configured limit on search iterations.</summary>
+    public int MaximumIterations { get; init; } = 200; // Expose the iteration budget used by the search loop.
     public double Alpha { get; init; } = 1.0;
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));

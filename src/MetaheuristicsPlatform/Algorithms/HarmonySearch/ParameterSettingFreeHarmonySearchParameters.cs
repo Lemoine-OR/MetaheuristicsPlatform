@@ -30,7 +30,8 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     public const double RehearsalHarmonyMemoryConsiderationRate = 0.5;
     public const double RehearsalPitchAdjustmentRate = 0.5;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (HarmonyMemorySize <= 0)
         {

@@ -15,7 +15,7 @@ Use `git ls-tree -r --name-only 6357e30010febf3eefc3f799f1b3d519c46d6c83` for th
 
 ## API coverage
 
-Run `dotnet build src/MetaheuristicsPlatform/MetaheuristicsPlatform.csproj -c Release -t:Rebuild -p:VerifyApiDocumentation=true` to enforce CS1591 for the library. The baseline emits 3,807 CS1591 diagnostics. The current build emits 3,081. The library reports these as warnings by default and treats them as errors in strict mode. Auxiliary projects retain their existing suppression. This check is stricter than a text search because the compiler determines which declarations are externally visible. It checks the presence of XML comments. Review must still confirm parameter coverage, return contracts, exceptions, and the accuracy of the documentation.
+Run `dotnet build src/MetaheuristicsPlatform/MetaheuristicsPlatform.csproj -c Release -t:Rebuild -p:VerifyApiDocumentation=true` to enforce CS1591 for the library. The baseline emits 3,807 CS1591 diagnostics. The current build emits 2,401. The library reports these as warnings by default and treats them as errors in strict mode. Auxiliary projects retain their existing suppression. This check is stricter than a text search because the compiler determines which declarations are externally visible. It checks the presence of XML comments. Review must still confirm parameter coverage, return contracts, exceptions, and the accuracy of the documentation.
 
 Doxygen retains `EXTRACT_ALL = YES` during the migration so existing generated declarations remain discoverable. With this mode, Doxygen suppresses undocumented-member warnings. Use the compiler for coverage and Doxygen's existing diagnostic gate for generation. Remove the library-specific warning exemption once strict mode passes.
 
@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,562 | 2,984 |
+| Library C# | 809 | 66,562 | 3,664 |
 | Test C# | 224 | 30,341 | 40 |
 | Benchmark C# | 145 | 10,418 | 21 |
 | Tool C# | 2 | 149 | 0 |
 | PowerShell | 196 | 19,470 | 63 |
-| **Total** | **1,376** | **126,940** | **3,108** |
+| **Total** | **1,376** | **126,940** | **3,788** |
 
 ### Cross-cutting contracts
 
@@ -48,14 +48,18 @@ The evaluation batch documents cache identity, concurrent lookup, snapshot owner
 
 All 122 reference files flagged by the preceding compiler audit now have XML documentation on every public declaration and an English inline comment on all 2,046 code lines. The property summaries use the titles and years already stored in the repository. This batch preserves every bibliographic literal and does not establish independent verification of those publications. The strict check reports zero CS1591 diagnostics in the batch, down from 320. Five compact class declarations were split across lines to attach XML comments to both declarations. The five other reference files already passed CS1591 and were annotated line by line in the same migration. All 127 tracked `*References.cs` files now pass both checks, covering 2,137 code lines.
 
+### Repeated optimizer and configuration contracts
+
+Across 278 library files, the batch adds XML documentation and a same-line English explanation to 680 declarations selected from the preceding compiler diagnostics. The documented declarations cover optimizer descriptors, execution signatures with known common parameter names, default settings, configuration validators, and frequently shared parameters. The compiler comparison matched diagnostics by file and symbol, ignoring line shifts, and found exactly 680 removed with no additions. Full optimizer implementations and their algorithm-specific scientific explanation remain open.
+
 ## Source equivalence
 
 From the repository root, run `dotnet run --project tools/VerifySourceSyntax -- 6357e30010febf3eefc3f799f1b3d519c46d6c83`. This compares tracked library, test, and benchmark C# trees with Roslyn, ignoring comments and whitespace. It checks preprocessor directives and disabled source text separately. The check does not measure throughput, allocations, or scheduling, and does not compare caller-line metadata, PDBs, or generated version metadata. PowerShell and build configuration also fall outside this C# check.
 
 ## Validation
 
-The Release solution build succeeded with zero errors and 3,081 CS1591 warnings. All 887 tests passed both at the baseline and after the documentation changes. The Roslyn check accounted for all 1,178 production, test, and benchmark C# paths and found zero differences after parsing the modified C# files. Dedicated performance benchmarks have not been run.
+The Release solution build succeeded with zero errors and 2,401 CS1591 warnings. All 887 tests passed both at the baseline and after the documentation changes. The Roslyn check accounted for all 1,178 production, test, and benchmark C# paths and found zero differences after parsing the modified C# files. Dedicated performance benchmarks have not been run.
 
 ## Remaining work
 
-This draft adds English documentation to 193 library C# files and three test files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, API coverage, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to 467 library C# files and three test files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, API coverage, test and script intent, and the literature and implementation review for the catalog remain open.

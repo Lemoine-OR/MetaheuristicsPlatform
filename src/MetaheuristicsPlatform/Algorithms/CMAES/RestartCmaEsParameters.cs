@@ -51,7 +51,8 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
     /// </summary>
     public double RestartConditionNumberThreshold { get; init; } = 1e14;
 
-    public void Validate()
+    /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
+    public void Validate() // Keep parameter checks at the configuration boundary.
     {
         if (InitialPopulationSize < 0)
         {
