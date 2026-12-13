@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class LShadeParameterAndScheduleTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeParameterAndScheduleTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TunedPaperDefaultsResolveForTenDimensions()
+    public void TunedPaperDefaultsResolveForTenDimensions() // Verify the scenario for tuned paper defaults resolve for ten dimensions.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new LShadeParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
@@ -39,9 +39,9 @@ public sealed class LShadeParameterAndScheduleTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LpsrHitsInitialMiddleAndMinimumSizes()
+    public void LpsrHitsInitialMiddleAndMinimumSizes() // Verify the scenario for lpsr hits initial middle and minimum sizes.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new LShadePopulationSchedule(); // Construct the value used for schedule before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -73,9 +73,9 @@ public sealed class LShadeParameterAndScheduleTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ScheduleNeverIncreasesCurrentPopulation()
+    public void ScheduleNeverIncreasesCurrentPopulation() // Verify the scenario for schedule never increases current population.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new LShadePopulationSchedule(); // Construct the value used for schedule before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

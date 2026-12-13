@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Parameters of the Brest et al. self-adaptive Differential Evolution algorithm.
 /// </summary>
 public sealed class JdeParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for JdeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
@@ -16,43 +16,43 @@ public sealed class JdeParameters :
 
     /// <summary>Gets the configured initial differential weight for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double InitialDifferentialWeight { get; init; } =
+    public double InitialDifferentialWeight { get; init; } = // Expose the initial differential weight through this member.
         0.5;
 
     /// <summary>Gets the configured initial crossover probability for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.9</c>.</remarks>
-    public double InitialCrossoverProbability { get; init; } =
+    public double InitialCrossoverProbability { get; init; } = // Expose the initial crossover probability through this member.
         0.9;
 
     /// <summary>F_l in the canonical update.</summary>
-    public double DifferentialWeightLowerBound { get; init; } =
+    public double DifferentialWeightLowerBound { get; init; } = // Expose the differential weight lower bound through this member.
         0.1;
 
     /// <summary>
     /// Width multiplied by U(0,1) in the canonical update.
     /// The Brest et al. defaults 0.1 + U * 0.9 generate F in [0.1, 1.0).
     /// </summary>
-    public double DifferentialWeightRange { get; init; } =
+    public double DifferentialWeightRange { get; init; } = // Expose the differential weight range through this member.
         0.9;
 
     /// <summary>tau1.</summary>
-    public double DifferentialWeightAdaptationProbability { get; init; } =
+    public double DifferentialWeightAdaptationProbability { get; init; } = // Expose the differential weight adaptation probability through this member.
         0.1;
 
     /// <summary>tau2.</summary>
-    public double CrossoverAdaptationProbability { get; init; } =
+    public double CrossoverAdaptationProbability { get; init; } = // Expose the crossover adaptation probability through this member.
         0.1;
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
-    public DeBoundaryHandling BoundaryHandling { get; init; } =
+    public DeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
         DeBoundaryHandling.Clamp;
 
     /// <summary>Execution options for candidate generation.</summary>
-    public DeExecutionOptions VariationExecution { get; init; } =
+    public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
-    public EvaluationExecutionOptions EvaluationExecution { get; init; } =
+    public EvaluationExecutionOptions EvaluationExecution { get; init; } = // Expose the evaluation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -78,7 +78,7 @@ public sealed class JdeParameters :
             CreateAdaptationPolicy(); // Use the result of CreateAdaptationPolicy to refresh the .
     } // Return normally once the applicable validation checks have passed.
 
-    internal JdeParameterAdaptationPolicy CreateAdaptationPolicy() =>
+    internal JdeParameterAdaptationPolicy CreateAdaptationPolicy() => // Construct the adaptation policy consumed by the caller.
         new( // Assemble the target-typed result using the ordered inputs below.
             InitialDifferentialWeight, // Supply InitialDifferentialWeight as input 1 to the enclosing constructor.
             InitialCrossoverProbability, // Supply InitialCrossoverProbability as input 2 to the enclosing constructor.

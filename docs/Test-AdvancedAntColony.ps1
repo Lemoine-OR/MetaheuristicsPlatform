@@ -19,7 +19,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.45.0") { # Check the repository version against the guard used by this validator.
@@ -27,25 +27,25 @@ if ([version]([string]$version.version) -lt [version]"0.45.0") { # Check the rep
 } # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AdvancedAntColonyParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AdvancedAntColonyState.cs",
-    "tests\MetaheuristicsPlatform.Tests\AdvancedAntColonyTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\AdvancedAntColonyBenchmarks.cs",
-    "docs\advanced-ant-colony-optimization-catalog.json",
-    "docs\Build-AdvancedAntColonyDocumentation.ps1",
-    "docs\pages\components\advanced-ant-colony-optimization.md",
-    "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md",
-    "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md"
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AdvancedAntColonyParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AdvancedAntColonyState.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\AdvancedAntColonyTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\AdvancedAntColonyBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-ant-colony-optimization-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedAntColonyDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\components\advanced-ant-colony-optimization.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced ACO validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$acs =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs"
+$acs = # Set the acs for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs" # Compute the value assigned to the acs.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.AntColonySystem",
@@ -60,8 +60,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$mmas =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs"
+$mmas = # Set the mmas for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs" # Compute the value assigned to the mmas.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.MaxMinAntSystem",
@@ -76,8 +76,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$engine =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs"
+$engine = # Set the engine for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs" # Compute the value assigned to the engine.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "exploitationProbability",
@@ -91,8 +91,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$memory =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs"
+$memory = # Set the memory for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs" # Compute the value assigned to the memory.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "minimum",
@@ -106,8 +106,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAntColonyTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAntColonyTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "AcsUsesExactlyOneObjectiveEvaluationPerConstructedAnt",
@@ -121,12 +121,12 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\advanced-ant-colony-optimization-catalog.json") |
+    (Read-Utf8 "docs\advanced-ant-colony-optimization-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries) # Collect the entries for the next processing step.
-$implemented = @($entries | Where-Object status -eq "implemented")
-$deferred = @($entries | Where-Object status -eq "reviewed-deferred")
+$implemented = @($entries | Where-Object status -eq "implemented") # Set the implemented for the operations that follow.
+$deferred = @($entries | Where-Object status -eq "reviewed-deferred") # Set the deferred for the operations that follow.
 
 if ($implemented.Count -ne 8 -or $deferred.Count -ne 2) { # Check the number of matching entries before using the result.
     throw "Advanced ACO validation: expected 8 implemented and 2 reviewed/deferred components." # Fail when the result count does not meet the contract.
@@ -134,15 +134,15 @@ if ($implemented.Count -ne 8 -or $deferred.Count -ne 2) { # Check the number of 
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     if ([string]::IsNullOrWhiteSpace([string]$entry.formulaMode) -or
-        [string]::IsNullOrWhiteSpace([string]$entry.formula)) {
+        [string]::IsNullOrWhiteSpace([string]$entry.formula)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
         throw "Advanced ACO validation: '$($entry.id)' lacks a scientific model." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 foreach ($pageRelative in @(
-    "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md",
-    "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md",
-    "docs\pages\components\advanced-ant-colony-optimization.md"
+    "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\components\advanced-ant-colony-optimization.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     $page = Read-Utf8 $pageRelative # Retain the page for rendering or validation.
 
@@ -155,6 +155,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

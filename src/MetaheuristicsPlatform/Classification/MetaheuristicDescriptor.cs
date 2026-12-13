@@ -30,6 +30,6 @@ public sealed record MetaheuristicDescriptor
     public bool IsStochastic { get; init; } // Whether stochastic decisions are intrinsic to the method.
 
     /// <summary>Scientific references used by this implementation.</summary>
-    public IReadOnlyList<ScientificReference> References { get; init; } =
+    public IReadOnlyList<ScientificReference> References { get; init; } = // Expose the references through this member.
         Array.Empty<ScientificReference>();
 } // End the scope of the members that make up MetaheuristicDescriptor.

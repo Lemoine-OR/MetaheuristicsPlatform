@@ -20,7 +20,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version][string]$version.version -lt [version]"0.57.0") { # Check the repository version against the guard used by this validator.
@@ -29,12 +29,12 @@ if ([version][string]$version.version -lt [version]"0.57.0") { # Check the repos
 
 $requiredFiles = # Collect the required files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchOptimizer.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchParameters.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchState.cs",
-        "tests\MetaheuristicsPlatform.Tests\GlobalBestHarmonySearchTests.cs",
-        "benchmarks\MetaheuristicsPlatform.Benchmarks\GlobalBestHarmonySearchBenchmarks.cs",
-        "docs\pages\algorithms\global-best-harmony-search-omran-mahdavi-2008.md"
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchState.cs", # Identify the source or generated artifact consumed by this operation.
+        "tests\MetaheuristicsPlatform.Tests\GlobalBestHarmonySearchTests.cs", # Identify the source or generated artifact consumed by this operation.
+        "benchmarks\MetaheuristicsPlatform.Benchmarks\GlobalBestHarmonySearchBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+        "docs\pages\algorithms\global-best-harmony-search-omran-mahdavi-2008.md" # Identify the source or generated artifact consumed by this operation.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
@@ -43,20 +43,20 @@ foreach ($relative in $requiredFiles) { # Handle each entry in the supplied coll
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchOptimizer.cs" # Compute the value assigned to the optimizer.
 
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchParameters.cs"
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchParameters.cs" # Compute the value assigned to the parameters.
 
-$state =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchState.cs"
+$state = # Set the state for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\GlobalBestHarmonySearchState.cs" # Compute the value assigned to the state.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\GlobalBestHarmonySearchTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\GlobalBestHarmonySearchTests.cs" # Compute the value assigned to the tests.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\global-best-harmony-search-omran-mahdavi-2008.md"
+    Read-Utf8 "docs\pages\algorithms\global-best-harmony-search-omran-mahdavi-2008.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.GlobalBestHarmonySearch",
@@ -78,8 +78,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ($parameters.Contains("Bandwidth") -or
-    $optimizer.Contains("PitchAdjustmentBandwidth") -or
-    $state.Contains("Bandwidth")) {
+    $optimizer.Contains("PitchAdjustmentBandwidth") -or # Look for the expected text or key in the selected input.
+    $state.Contains("Bandwidth")) { # Look for the expected text or key in the selected input.
 
     throw "Global-best Harmony Search validation: GHS must not reintroduce a bandwidth parameter/state." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -99,7 +99,7 @@ foreach ($testMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($identity in @(
@@ -109,9 +109,9 @@ foreach ($identity in @(
     "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
     "novel-global-harmony-search-zou-gao-wu-li-2010"
 )) { # Finish collecting the input list before processing its entries.
-    $matches =
+    $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            $catalog.algorithms |
+            $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq $identity
             } # Finish matching the requested catalog identity.
@@ -122,9 +122,9 @@ foreach ($identity in @(
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
-$ghs =
+$ghs = # Set the ghs for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "global-best-harmony-search-omran-mahdavi-2008"
@@ -144,8 +144,8 @@ if (-not ([string]$ghs.update).Contains("\begin{aligned}")) { # Check that this 
 } # Continue only after the expected content has been found.
 
 if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
     throw "Global-best Harmony Search validation: doubled Doxygen/TeX command escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -165,7 +165,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1016/j.amc.2007.09.004",
+    "10.1016/j.amc.2007.09.004", # Provide the recorded publication DOI for the current documentation entry.
     "x_i^{new}=x_k^{best}",
     "randomly selected decision-variable index",
     "no bandwidth parameter",
@@ -176,6 +176,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Global-best Harmony Search validation passed: Omran-Mahdavi 2008 dynamic PAR + bandwidth-free cross-coordinate pitch preserved; SGHS remains a separate catalog identity." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

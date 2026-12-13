@@ -40,22 +40,22 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
-        double[][] baseReferences = ReferenceDirectionUtilities.DasDennis(problem.ObjectiveCount, parameters.ReferenceDivisions);
-        double[][] references = baseReferences.Select(vector => (double[])vector.Clone()).ToArray();
-        double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
+        double[][] baseReferences = ReferenceDirectionUtilities.DasDennis(problem.ObjectiveCount, parameters.ReferenceDivisions); // Keep the base references local to the operation that uses it below.
+        double[][] references = baseReferences.Select(vector => (double[])vector.Clone()).ToArray(); // Keep the references local to the operation that uses it below.
+        double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability; // Keep the pm local to the operation that uses it below.
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
-            List<MoCandidate> children = new(parameters.PopulationSize);
+            List<MoCandidate> children = new(parameters.PopulationSize); // Keep the children local to the operation that uses it below.
             while (children.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate first = MultiobjectiveToolkit.Tournament(population, random);
-                MoCandidate second = MultiobjectiveToolkit.Tournament(population, random);
-                double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex);
+                MoCandidate first = MultiobjectiveToolkit.Tournament(population, random); // Keep the first local to the operation that uses it below.
+                MoCandidate second = MultiobjectiveToolkit.Tournament(population, random); // Keep the second local to the operation that uses it below.
+                double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
                 MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
-                problem.SearchSpace.Clamp(child);
-                children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
+                children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
             } // Return to the condition before attempting another pass.
             population.AddRange(children); // Append the supplied group of entries in one operation.
             population = Select( // Update the parent population for the current search step.
@@ -77,16 +77,16 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         double alpha, // Receive the alpha through the double contract.
         double progress) // Receive the progress through the double contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(candidates, senses);
+        double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(candidates, senses); // Keep the normalized local to the operation that uses it below.
         Dictionary<int, (MoCandidate Candidate, double Apd)> best = new(); // Keep the best available while comparing subsequent candidates.
         for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            var association = ReferenceDirectionUtilities.Associate(normalized[i], references);
-            double magnitude = Math.Sqrt(normalized[i].Sum(value => value * value));
-            double ratio = association.Distance / Math.Max(magnitude, 1e-12);
-            double angle = Math.Asin(Math.Clamp(ratio, 0.0, 1.0));
-            double gamma = ReferenceGamma(references, association.Reference);
-            double apd = magnitude * (
+            var association = ReferenceDirectionUtilities.Associate(normalized[i], references); // Keep the association local to the operation that uses it below.
+            double magnitude = Math.Sqrt(normalized[i].Sum(value => value * value)); // Keep the magnitude local to the operation that uses it below.
+            double ratio = association.Distance / Math.Max(magnitude, 1e-12); // Keep the ratio local to the operation that uses it below.
+            double angle = Math.Asin(Math.Clamp(ratio, 0.0, 1.0)); // Keep the angle local to the operation that uses it below.
+            double gamma = ReferenceGamma(references, association.Reference); // Keep the gamma local to the operation that uses it below.
+            double apd = magnitude * ( // Keep the apd local to the operation that uses it below.
                 1.0 + // Include this value in the accumulated sum.
                 senses.Count * // Use this value as a factor in the product.
                 Math.Pow(progress, alpha) * // Use this value as a factor in the product.
@@ -96,7 +96,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 apd < current.Apd)
                 best[association.Reference] = (candidates[i], apd); // Write the indexed entry from the best solution retained so far into its indexed slot.
         } // Finish the current indexed update before advancing i.
-        List<MoCandidate> selected = best.Values
+        List<MoCandidate> selected = best.Values // Keep the selected local to the operation that uses it below.
             .OrderBy(item => item.Apd) // Apply the stated ordering key to the sequence.
             .Select(item => item.Candidate) // Project each input entry to the form consumed by the next stage.
             .Take(size) // Restrict the sequence to the requested number of leading entries.
@@ -107,26 +107,26 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection(candidates, size, senses))
             { // Handle the current candidate from the input sequence.
                 if (!selected.Contains(candidate) && selected.Count < size) // Require all the stated predicates before taking this branch.
-                    selected.Add(candidate);
+                    selected.Add(candidate); // Retain the supplied entry in the destination collection.
             } // Finish the current candidate before advancing the sequence.
         } // Finish processing the size-dependent case.
         return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
     private static double ReferenceGamma(double[][] references, int index)
     { // Prepare the local state needed to produce the result of ReferenceGamma.
-        double[] first = references[index];
-        double firstNorm = Math.Sqrt(first.Sum(value => value * value));
+        double[] first = references[index]; // Keep the first local to the operation that uses it below.
+        double firstNorm = Math.Sqrt(first.Sum(value => value * value)); // Keep the first norm local to the operation that uses it below.
         double best = double.PositiveInfinity; // Keep the best available while comparing subsequent candidates.
         for (int j = 0; j < references.Length; j++) // Visit each element of references in index order.
         { // Process the current item selected by the j index.
             if (j == index) continue; // Apply the case that requires these values to match.
-            double[] second = references[j];
-            double secondNorm = Math.Sqrt(second.Sum(value => value * value));
-            double dot = 0.0;
+            double[] second = references[j]; // Keep the second local to the operation that uses it below.
+            double secondNorm = Math.Sqrt(second.Sum(value => value * value)); // Keep the second norm local to the operation that uses it below.
+            double dot = 0.0; // Keep the dot local to the operation that uses it below.
             for (int k = 0; k < first.Length; k++) // Visit each element of first in index order.
                 dot += first[k] * second[k]; // Accumulate this contribution in the dot.
-            double cosine = dot / Math.Max(firstNorm * secondNorm, 1e-12);
-            double angle = Math.Acos(Math.Clamp(cosine, -1.0, 1.0));
+            double cosine = dot / Math.Max(firstNorm * secondNorm, 1e-12); // Keep the cosine local to the operation that uses it below.
+            double angle = Math.Acos(Math.Clamp(cosine, -1.0, 1.0)); // Keep the angle local to the operation that uses it below.
             if (angle < best) best = angle; // Enter this case when the value reaches the lower side of the comparison boundary.
         } // Finish the current indexed update before advancing j.
         return double.IsFinite(best) ? best : Math.PI / 2.0; // Choose the caller-visible result according to the condition below.
@@ -136,26 +136,26 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Adapt.
-        int objectives = senses.Count;
-        double[] ranges = new double[objectives];
+        int objectives = senses.Count; // Keep the objectives local to the operation that uses it below.
+        double[] ranges = new double[objectives]; // Keep the ranges local to the operation that uses it below.
         for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
         { // Process the current item selected by the objective index.
-            double min = double.PositiveInfinity;
-            double max = double.NegativeInfinity;
+            double min = double.PositiveInfinity; // Keep the min local to the operation that uses it below.
+            double max = double.NegativeInfinity; // Keep the max local to the operation that uses it below.
             for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                double value = MultiobjectiveToolkit.Normalize(
+                double value = MultiobjectiveToolkit.Normalize( // Keep the value local to the operation that uses it below.
                     population[i].Objectives[objective], senses[objective]); // Pass the selected entry from population[i].Objectives to Normalize.
                 min = Math.Min(min, value); // Replace the min with the value returned by Min.
                 max = Math.Max(max, value); // Replace the max with the value returned by Max.
             } // Finish the current indexed update before advancing i.
             ranges[objective] = Math.Max(max - min, 1e-12); // Store this step's value in the selected entry of ranges.
         } // Finish the current indexed update before advancing objective.
-        double[][] adapted = new double[baseReferences.Length][];
+        double[][] adapted = new double[baseReferences.Length][]; // Keep the adapted local to the operation that uses it below.
         for (int i = 0; i < baseReferences.Length; i++) // Visit each element of baseReferences in index order.
         { // Process the current item selected by the i index.
             adapted[i] = new double[objectives]; // Store this step's value in the selected entry of adapted.
-            double norm = 0.0;
+            double norm = 0.0; // Keep the norm local to the operation that uses it below.
             for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
             { // Process the current item selected by the objective index.
                 adapted[i][objective] = baseReferences[i][objective] * ranges[objective]; // Store this step's value in the selected entry of adapted[i].

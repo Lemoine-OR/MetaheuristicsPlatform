@@ -37,7 +37,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        Span<int> order =
+        Span<int> order = // Keep the order local to the operation that uses it below.
             informers.Length <= 128 // Resolve order using the condition that selects the appropriate value.
                 ? stackalloc int[informers.Length] // Use this value when the preceding condition holds.
                 : new int[informers.Length]; // Use this alternative when the preceding condition fails.
@@ -51,8 +51,8 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         // and keeps the usual PSO neighborhood sizes allocation-free.
         for (int i = 1; i < order.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            int key = order[i];
-            int j = i - 1;
+            int key = order[i]; // Keep the key local to the operation that uses it below.
+            int j = i - 1; // Keep the j local to the operation that uses it below.
 
             while (j >= 0 && // Recheck the continuation condition before performing another pass.
                    ComesBefore( // Require this additional condition before taking the guarded path.
@@ -83,13 +83,13 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         ReadOnlySpan<int> informers, // Receive the informers through the ReadOnlySpan<int> contract.
         PsoSocialContext context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of ComesBefore.
-        int leftInformer = informers[leftOrderIndex];
-        int rightInformer = informers[rightOrderIndex];
+        int leftInformer = informers[leftOrderIndex]; // Keep the left informer local to the operation that uses it below.
+        int rightInformer = informers[rightOrderIndex]; // Keep the right informer local to the operation that uses it below.
 
-        double leftFitness =
+        double leftFitness = // Keep the left fitness local to the operation that uses it below.
             context.GetPersonalBestFitness(leftInformer); // Use the result of GetPersonalBestFitness as the left fitness for subsequent work.
 
-        double rightFitness =
+        double rightFitness = // Keep the right fitness local to the operation that uses it below.
             context.GetPersonalBestFitness(rightInformer); // Use the result of GetPersonalBestFitness as the right fitness for subsequent work.
 
         if (context.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.

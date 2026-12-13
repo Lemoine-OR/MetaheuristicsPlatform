@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// local-search procedures.
 /// </summary>
 public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
-    IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters>
+    IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters> // Provide the IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods;
@@ -43,7 +43,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     } // Complete VariableNeighborhoodDescentOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "variable-neighborhood-descent", // Set the id for later work on this path.
         Name = "Variable Neighborhood Descent", // Set the constructed object's name before using it.
@@ -62,7 +62,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public VariableNeighborhoodDescentParameters CreateDefaultParameters() => new();
+    public VariableNeighborhoodDescentParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -80,7 +80,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -89,7 +89,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         TSolution solution = _initialGenerator.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
         double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
@@ -100,11 +100,11 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
             return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
-        var procedure = new VariableNeighborhoodDescentProcedure<TSolution>(
+        var procedure = new VariableNeighborhoodDescentProcedure<TSolution>( // Keep the procedure local to the operation that uses it below.
             _neighborhoods, // Supply _neighborhoods as input 1 to VariableNeighborhoodDescentProcedure<TSolution>.
             parameters.MaximumNeighborhoodRestarts); // Use the configured maximum neighborhood restarts for this operation.
 
-        LocalSearchProcedureResult result = procedure.Improve(
+        LocalSearchProcedureResult result = procedure.Improve( // Keep the result local to the operation that uses it below.
             ref solution, // Pass the solution representation to Improve.
             fitness, // Pass the fitness data to Improve.
             context, // Pass the context carrying run state and services to Improve.
@@ -137,7 +137,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
 /// local-search procedure, and restarts at the first neighborhood after a strict improvement.
 /// </summary>
 public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
-    IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters>
+    IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ISolutionPerturbation<TSolution>[] _shakingNeighborhoods;
@@ -176,7 +176,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     } // Complete VariableNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "variable-neighborhood-search-mladenovic-hansen", // Set the id for later work on this path.
         Name = "Variable Neighborhood Search - Mladenovic-Hansen", // Set the constructed object's name before using it.
@@ -195,7 +195,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public VariableNeighborhoodSearchParameters CreateDefaultParameters() => new();
+    public VariableNeighborhoodSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -213,7 +213,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -222,7 +222,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
         double currentFitness = context.Evaluate(current); // Compute the current fitness once for the operations that follow.
@@ -233,8 +233,8 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
             return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
-        int acceptedCandidates = 0;
-        long acceptedLocalMoves = 0;
+        int acceptedCandidates = 0; // Keep the accepted candidates local to the operation that uses it below.
+        long acceptedLocalMoves = 0; // Keep the accepted local moves local to the operation that uses it below.
 
         for (int cycle = 1; cycle <= parameters.MaximumCycles; cycle++) // Process the indexed range using cycle to select the current entry.
         { // Process the current item selected by the cycle index.
@@ -244,7 +244,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                var state = new VariableNeighborhoodSearchState(
+                var state = new VariableNeighborhoodSearchState( // Keep the state local to the operation that uses it below.
                     CyclesCompleted: cycle - 1, // Set the cycles completed input explicitly for VariableNeighborhoodSearchState.
                     NeighborhoodIndex: neighborhoodIndex + 1, // Set the neighborhood index input explicitly for VariableNeighborhoodSearchState.
                     NeighborhoodCount: _shakingNeighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodSearchState.
@@ -266,7 +266,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 } // Keep the early return scoped to a positive stop decision.
 
-                LocalSearchProcedureResult localResult = _localSearch.Improve(
+                LocalSearchProcedureResult localResult = _localSearch.Improve( // Keep the local result local to the operation that uses it below.
                     ref candidate, // Pass the candidate solution to Improve.
                     candidateFitness, // Pass the proposed fitness to Improve.
                     context, // Pass the context carrying run state and services to Improve.
@@ -296,7 +296,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 state = new VariableNeighborhoodSearchState( // Update the current algorithm state for the current search step.
                     CyclesCompleted: cycle - 1, // Set the cycles completed input explicitly for VariableNeighborhoodSearchState.
                     NeighborhoodIndex: // Set the neighborhood index input explicitly for VariableNeighborhoodSearchState.
-                        Math.Min(neighborhoodIndex + 1, _shakingNeighborhoods.Length),
+                        Math.Min(neighborhoodIndex + 1, _shakingNeighborhoods.Length), // Resolve the extremum of the supplied values before using it below.
                     NeighborhoodCount: _shakingNeighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodSearchState.
                     AcceptedCandidates: acceptedCandidates, // Set the accepted candidates input explicitly for VariableNeighborhoodSearchState.
                     AcceptedLocalMoves: acceptedLocalMoves); // Set the accepted local moves input explicitly for VariableNeighborhoodSearchState.

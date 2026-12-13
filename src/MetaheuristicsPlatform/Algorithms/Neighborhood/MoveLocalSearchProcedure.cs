@@ -10,10 +10,10 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// Candidate objectives use exact deltas when available and reversible apply/evaluate/undo otherwise.
 /// </summary>
 public sealed class MoveLocalSearchProcedure<
-    TSolution,
-    TMove,
-    TUndo,
-    TEnumerator> : ILocalSearchProcedure<TSolution>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TEnumerator> : ILocalSearchProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for MoveLocalSearchProcedure within this type.
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
@@ -82,10 +82,10 @@ public sealed class MoveLocalSearchProcedure<
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            TEnumerator enumerator = _neighborhood.GetEnumerator(in solution);
-            bool selected = false;
-            TMove selectedMove = default!;
-            double selectedFitness = currentFitness;
+            TEnumerator enumerator = _neighborhood.GetEnumerator(in solution); // Keep the enumerator local to the operation that uses it below.
+            bool selected = false; // Keep the selected local to the operation that uses it below.
+            TMove selectedMove = default!; // Keep the selected move local to the operation that uses it below.
+            double selectedFitness = currentFitness; // Keep the selected fitness local to the operation that uses it below.
             long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
 
             while (enumerator.MoveNext(out TMove move)) // Recheck the continuation condition before performing another pass.
@@ -107,7 +107,7 @@ public sealed class MoveLocalSearchProcedure<
                 long evaluationIndex = // Record the evaluation index for later lookup or update.
                     context.RegisterExternalProbeEvaluation(candidateFitness); // Use the result of RegisterExternalProbeEvaluation as the evaluation index for subsequent work.
 
-                StoppingDecision probeStop = context.EvaluateStopping();
+                StoppingDecision probeStop = context.EvaluateStopping(); // Keep the probe stop local to the operation that uses it below.
                 if (probeStop.ShouldStop)
                 { // Honor the current stop decision before attempting more search work.
                     return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
@@ -156,7 +156,7 @@ public sealed class MoveLocalSearchProcedure<
 
             if (context.WouldImprove(currentFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
-                TSolution snapshot = solutionCloner.Clone(solution);
+                TSolution snapshot = solutionCloner.Clone(solution); // Keep the snapshot local to the operation that uses it below.
                 context.PromoteOwnedExternalProbeSnapshot(
                     snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                     currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
@@ -165,7 +165,7 @@ public sealed class MoveLocalSearchProcedure<
 
             context.CompleteIteration(currentFitness);
 
-            StoppingDecision stepStop = context.EvaluateStopping();
+            StoppingDecision stepStop = context.EvaluateStopping(); // Keep the step stop local to the operation that uses it below.
             if (stepStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
@@ -199,7 +199,7 @@ public sealed class MoveLocalSearchProcedure<
             return candidateFitness; // Return the proposed fitness to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        TUndo undo = _moveOperator.CaptureUndo(in solution, in move);
+        TUndo undo = _moveOperator.CaptureUndo(in solution, in move); // Keep the undo local to the operation that uses it below.
         _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
         try

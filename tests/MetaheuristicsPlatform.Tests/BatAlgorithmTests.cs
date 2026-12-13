@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class BAScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BAScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorAndFactoryUseCanonicalScientificIdentity()
+    public void DescriptorAndFactoryUseCanonicalScientificIdentity() // Check that the descriptor and factory use the same canonical algorithm identity.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new BatAlgorithmOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -57,7 +57,7 @@ public sealed class BAScientificTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneCompleteIterationHasExactEvaluationAccounting()
+    public void OneCompleteIterationHasExactEvaluationAccounting() // Verify the scenario for one complete iteration has exact evaluation accounting.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BatAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -83,7 +83,7 @@ public sealed class BAScientificTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationUsesObjectiveSenseWithoutFailure()
+    public void MaximizationUsesObjectiveSenseWithoutFailure() // Exercise the maximizing path with a problem that declares that objective direction.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BatAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -104,7 +104,7 @@ public sealed class BAScientificTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidScientificControlsAreRejected()
+    public void InvalidScientificControlsAreRejected() // Verify that invalid algorithm settings are rejected by validation.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -125,7 +125,7 @@ public sealed class BAScientificTests // Group the scenarios that exercise this 
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(
+    private static ContinuousOptimizationProblem CreateLinearMaximizationProblem( // Construct the linear maximization problem consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -135,7 +135,7 @@ public sealed class BAScientificTests // Group the scenarios that exercise this 
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
             static x => x[0]); // Provide the callback that supplies this argument's behavior when invoked.
 
-    private static ContinuousOptimizationProblem CreateSphere(
+    private static ContinuousOptimizationProblem CreateSphere( // Construct the sphere consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -157,10 +157,10 @@ public sealed class BAScientificTests // Group the scenarios that exercise this 
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
-        public string Name =>
-            "Never";
+        public string Name => // Expose the name through this member.
+            "Never"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.

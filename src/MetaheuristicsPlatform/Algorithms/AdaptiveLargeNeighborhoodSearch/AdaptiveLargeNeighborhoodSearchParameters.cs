@@ -53,7 +53,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
             throw new ArgumentOutOfRangeException(nameof(CoolingRate)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void ValidateReward(double reward, string name)
+    private static void ValidateReward(double reward, string name) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateReward.
         if (!double.IsFinite(reward) || reward < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.

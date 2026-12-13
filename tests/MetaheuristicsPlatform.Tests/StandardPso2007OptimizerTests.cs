@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class StandardPso2007ScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for StandardPso2007ScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new StandardPso2007Optimizer();
+        var optimizer = new StandardPso2007Optimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.StandardParticleSwarm2007, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/SIS.2007.368035"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<StandardPso2007Optimizer>(MetaheuristicAlgorithmIds.StandardParticleSwarm2007)); // Require a result to be available for the test.
@@ -31,9 +31,9 @@ public sealed class StandardPso2007ScientificTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublishedStandardParameterizationIsPreserved()
+    public void PublishedStandardParameterizationIsPreserved() // Verify the scenario for published standard parameterization is preserved.
     { // Set up the input and exercise the contract under test.
-        var parameters = new StandardPso2007Parameters();
+        var parameters = new StandardPso2007Parameters(); // Keep the parameters local to the operation that uses it below.
         Assert.Equal(1.0 / (2.0 * Math.Log(2.0)), parameters.InertiaWeight, 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal(0.5 + Math.Log(2.0), parameters.AccelerationCoefficient, 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal(14, parameters.ResolveSwarmSize(4)); // Compare the observed result with the fixture's expectation.

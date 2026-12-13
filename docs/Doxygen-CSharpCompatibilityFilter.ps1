@@ -1,6 +1,6 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [Parameter(Mandatory = $true, Position = 0)]
+    [Parameter(Mandatory = $true, Position = 0)] # Accept the input file input used by this script or helper.
     [string]$InputFile
 ) # Finish declaring the input parameters before running the script.
 
@@ -16,19 +16,19 @@ $text = # Keep the current input text available for the checks or transformation
 # constructs in this repository. This filter changes only Doxygen's input.
 # The compiled C# source remains untouched.
 $text = # Keep the current input text available for the checks or transformations below.
-    [regex]::Replace(
+    [regex]::Replace( # Compute the value assigned to the text.
         $text,
         '\brecord(?!\s+struct\b)\b',
         'class')
 
 $text = # Keep the current input text available for the checks or transformations below.
-    [regex]::Replace(
+    [regex]::Replace( # Compute the value assigned to the text.
         $text,
         '\brequired\s+',
         '')
 
 $text = # Keep the current input text available for the checks or transformations below.
-    [regex]::Replace(
+    [regex]::Replace( # Compute the value assigned to the text.
         $text,
         '\binit\s*;',
         'set;')
@@ -39,14 +39,14 @@ $text = # Keep the current input text available for the checks or transformation
 # Remove only this private helper from Doxygen's input stream while preserving
 # the real compiled C# source unchanged.
 if ($InputFile.EndsWith(
-    "GuidedLocalSearchOptimizer.cs",
+    "GuidedLocalSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
     [System.StringComparison]::OrdinalIgnoreCase)) {
 
-    $nestedHelperPattern =
-        '(?s)\r?\n    private readonly struct GuidedDescentResult\s*\{.*?\r?\n    \}[ \t]*(?://[^\r\n]*)?\r?\n\}[ \t]*(?://[^\r\n]*)?\s*$'
+    $nestedHelperPattern = # Set the nested helper pattern for the operations that follow.
+        '(?s)\r?\n    private readonly struct GuidedDescentResult\s*\{.*?\r?\n    \}[ \t]*(?://[^\r\n]*)?\r?\n\}[ \t]*(?://[^\r\n]*)?\s*$' # Compute the value assigned to the nested helper pattern.
 
-    $filtered =
-        [regex]::Replace(
+    $filtered = # Set the filtered for the operations that follow.
+        [regex]::Replace( # Compute the value assigned to the filtered.
             $text,
             $nestedHelperPattern,
             "`n}")
@@ -59,6 +59,6 @@ if ($InputFile.EndsWith(
 } # Return to the common path after the condition-dependent work.
 
 [Console]::OutputEncoding =
-    [System.Text.UTF8Encoding]::new($false)
+    [System.Text.UTF8Encoding]::new($false) # Run the new operation using the supplied arguments.
 
-[Console]::Write($text)
+[Console]::Write($text) # Run the Write operation using the supplied arguments.

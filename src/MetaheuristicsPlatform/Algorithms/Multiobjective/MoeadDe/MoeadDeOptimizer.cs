@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoeadDe; // Keep the 
 /// <summary>Implements MOEA/D-DE for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MoeadDeOptimizer :
-    IMultiobjectiveOptimizer<MoeadDeParameters>
+    IMultiobjectiveOptimizer<MoeadDeParameters> // Provide the IMultiobjectiveOptimizer<MoeadDeParameters> contract through this implementation.
 { // Keep the implementation and owned state for MoeadDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -49,8 +49,8 @@ public sealed class MoeadDeOptimizer :
                 out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        int n = parameters.PopulationSize;
-        int d = problem.SearchSpace.Dimension;
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
+        int d = problem.SearchSpace.Dimension; // Keep the d local to the operation that uses it below.
 
         List<MoCandidate> population = // Compute the parent population once for the operations that follow.
             MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
@@ -65,17 +65,17 @@ public sealed class MoeadDeOptimizer :
                 problem.ObjectiveCount, // Use problem's objective count as an input to CreateWeights.
                 random); // Continue sampling from the stream supplied by the caller.
 
-        int[][] neighborhoods =
+        int[][] neighborhoods = // Keep the neighborhoods local to the operation that uses it below.
             CreateNeighborhoods( // Compute neighborhoods from the inputs supplied in the following call.
                 weights, // Use the configured weight data when building the requested state or component.
                 parameters.NeighborhoodSize); // Use the configured neighborhood size for this operation.
 
-        double[] ideal =
+        double[] ideal = // Keep the ideal local to the operation that uses it below.
             MultiobjectiveAdvancedToolkit.IdealPoint( // Compute ideal from the inputs supplied in the following call.
                 population, // Pass the parent population to IdealPoint.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-        int[] allIndices =
+        int[] allIndices = // Keep the all indices local to the operation that uses it below.
             Enumerable.Range(0, n) // Use the result of ToArray as the all indices for subsequent work.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -89,19 +89,19 @@ public sealed class MoeadDeOptimizer :
                  subproblem < n; // Keep this pass within the range ending at n.
                  subproblem++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the subproblem index.
-                int[] pool =
+                int[] pool = // Keep the pool local to the operation that uses it below.
                     random.NextDouble() < // Resolve pool using the condition that selects the appropriate value.
                     parameters.NeighborhoodMatingProbability // Use this value on the right side of the range comparison.
                         ? neighborhoods[subproblem] // Use this value when the preceding condition holds.
                         : allIndices; // Use this alternative when the preceding condition fails.
 
-                int first =
-                    pool[
+                int first = // Keep the first local to the operation that uses it below.
+                    pool[ // Provide the initial value for the first.
                         random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             pool.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
-                int second =
-                    pool[
+                int second = // Keep the second local to the operation that uses it below.
+                    pool[ // Provide the initial value for the second.
                         random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             pool.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
@@ -111,10 +111,10 @@ public sealed class MoeadDeOptimizer :
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                                 pool.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
-                double[] child =
-                    (double[])population[subproblem].Position.Clone();
+                double[] child = // Keep the child local to the operation that uses it below.
+                    (double[])population[subproblem].Position.Clone(); // Provide the initial value for the child.
 
-                int forced =
+                int forced = // Keep the forced local to the operation that uses it below.
                     random.NextInt32(d); // Draw an integer from the current random source.
 
                 for (int coordinate = 0; // Walk the decision coordinates in representation order.
@@ -132,7 +132,7 @@ public sealed class MoeadDeOptimizer :
                                 population[second].Position[coordinate]); // Subtract this value from the first term.
                 } // Finish the current indexed update before advancing coordinate.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
                 MoCandidate candidate = // Compute the candidate solution once for the operations that follow.
                     MultiobjectiveToolkit.Evaluate( // Compute the candidate solution using the operation and inputs below.
@@ -150,7 +150,7 @@ public sealed class MoeadDeOptimizer :
                                 candidate.Objectives[objective], // Pass the selected entry from candidate.Objectives to Normalize.
                                 problem.ObjectiveSenses[objective])); // Pass the selected entry from problem.ObjectiveSenses to Normalize.
 
-                int replacements = 0;
+                int replacements = 0; // Keep the replacements local to the operation that uses it below.
 
                 foreach (int neighbor in neighborhoods[subproblem]) // Process each neighbor from the supplied sequence.
                 { // Handle the current neighbor from the input sequence.
@@ -158,14 +158,14 @@ public sealed class MoeadDeOptimizer :
                         parameters.MaximumReplacements) // Use this value on the right side of the range comparison.
                         break; // End the current traversal once this branch establishes its outcome.
 
-                    double candidateValue =
+                    double candidateValue = // Keep the candidate value local to the operation that uses it below.
                         MultiobjectiveToolkit.Tchebycheff( // Compute candidate value from the inputs supplied in the following call.
                             candidate.Objectives, // Use candidate's objectives as an input to Tchebycheff.
                             weights[neighbor], // Pass the selected entry from weights to Tchebycheff.
                             ideal, // Supply ideal as input 3 to Tchebycheff.
                             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-                    double currentValue =
+                    double currentValue = // Keep the current value local to the operation that uses it below.
                         MultiobjectiveToolkit.Tchebycheff( // Compute current value from the inputs supplied in the following call.
                             population[neighbor].Objectives, // Read the objectives value for Tchebycheff.
                             weights[neighbor], // Pass the selected entry from weights to Tchebycheff.
@@ -193,7 +193,7 @@ public sealed class MoeadDeOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreateWeights(
+    private static double[][] CreateWeights( // Construct the weights consumed by the caller.
         int count, // Receive the count through the int contract.
         int objectives, // Use the objective coordinates supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -205,7 +205,7 @@ public sealed class MoeadDeOptimizer :
         { // Process the current item selected by the i index.
             if (objectives == 2) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
-                double first =
+                double first = // Keep the first local to the operation that uses it below.
                     i / // Use this value as the numerator.
                     (double)Math.Max( // Use this denominator to scale the numerator.
                         count - 1, // Use this as the first value in the max comparison.
@@ -228,16 +228,16 @@ public sealed class MoeadDeOptimizer :
         return weights; // Return the configured weight data to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int[][] CreateNeighborhoods(
+    private static int[][] CreateNeighborhoods( // Construct the neighborhoods consumed by the caller.
         double[][] weights, // Use the configured weight data supplied by the caller.
         int size) // Receive the size through the int contract.
     { // Prepare the inputs and configuration assembled by CreateNeighborhoods.
-        int n = weights.Length;
-        int[][] result = new int[n][];
+        int n = weights.Length; // Keep the n local to the operation that uses it below.
+        int[][] result = new int[n][]; // Keep the result local to the operation that uses it below.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            int index = i;
+            int index = i; // Keep the index local to the operation that uses it below.
 
             result[i] = // Store this step's value in the selected entry of result.
                 Enumerable.Range(0, n) // Use the result of ToArray to refresh the selected buffer entry.
@@ -261,7 +261,7 @@ public sealed class MoeadDeOptimizer :
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
-            double delta = first[i] - second[i];
+            double delta = first[i] - second[i]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 

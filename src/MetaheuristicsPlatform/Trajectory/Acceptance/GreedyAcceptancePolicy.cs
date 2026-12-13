@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Trajectory.Acceptance; // Keep the following ty
 /// Accepts improving moves and, optionally, equal-objective moves.
 /// </summary>
 public sealed class GreedyAcceptancePolicy :
-    ITrajectoryAcceptancePolicy
+    ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for GreedyAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="acceptEqual">Whether objective ties are accepted by the greedy policy.</param>

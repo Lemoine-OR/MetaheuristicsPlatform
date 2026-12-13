@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types
 /// It never reimplements selection, crossover, mutation, elitism or common lifecycle logic.
 /// </summary>
 internal sealed class MemeticGeneticExecutionExtension<TSolution> :
-    IGeneticAlgorithmExecutionExtension<TSolution>
+    IGeneticAlgorithmExecutionExtension<TSolution> // Provide the IGeneticAlgorithmExecutionExtension<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for MemeticGeneticExecutionExtension within this type.
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
     private readonly IMemeticLocalSearchPolicy _localSearchPolicy;
@@ -51,7 +51,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         _lastLocalSearchProbability = 0.0; // Set the last local search probability for later work on this path.
     } // Complete the reset before another operation uses this state.
 
-    public object CreateAlgorithmState(
+    public object CreateAlgorithmState( // Construct the algorithm state consumed by the caller.
         in GeneticAlgorithmState state) => // Use the current algorithm state supplied by the caller.
         new MemeticAlgorithmState(
             state.Generation, // Read the generation value for MemeticAlgorithmState.
@@ -96,7 +96,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 "NoMemeticOffspring"); // Supply the literal text used by Continue on this path.
         } // Finish processing the size-dependent case.
 
-        int[]? ranks = null;
+        int[]? ranks = null; // Keep the ranks local to the operation that uses it below.
 
         if (_localSearchPolicy.RequiresRanking)
         { // Keep the work that depends on this condition within the guarded path.
@@ -118,19 +118,19 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         { // Process the current item selected by the index index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            GeneticPopulationMember<TSolution> member =
-                nextPopulation[index];
+            GeneticPopulationMember<TSolution> member = // Keep the member local to the operation that uses it below.
+                nextPopulation[index]; // Provide the initial value for the member.
 
             int offspringIndex = // Record the offspring index for later lookup or update.
                 index - // Use the index as the starting value of the difference.
                 firstOffspringIndex; // Subtract the first offspring index from the first term.
 
-            int offspringRank =
+            int offspringRank = // Keep the offspring rank local to the operation that uses it below.
                 ranks is null // Resolve offspring rank using the condition that selects the appropriate value.
                     ? offspringIndex // Use this value when the preceding condition holds.
                     : ranks[index]; // Use this alternative when the preceding condition fails.
 
-            var policyContext =
+            var policyContext = // Keep the policy context local to the operation that uses it below.
                 new MemeticLocalSearchCandidateContext( // Construct the value used for policy context before invoking its consumers.
                     state.Generation, // Read the generation value for MemeticLocalSearchCandidateContext.
                     offspringIndex, // Use the current offspring index for MemeticLocalSearchCandidateContext.
@@ -142,7 +142,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     _localSearchInvocations, // Supply _localSearchInvocations as input 8 to MemeticLocalSearchCandidateContext.
                     _successfulLocalSearches); // Supply _successfulLocalSearches as input 9 to MemeticLocalSearchCandidateContext.
 
-            MemeticLocalSearchDecision localSearchDecision =
+            MemeticLocalSearchDecision localSearchDecision = // Keep the local search decision local to the operation that uses it below.
                 _localSearchPolicy.Decide( // Compute local search decision from the inputs supplied in the following call.
                     policyContext, // Supply policyContext as input 1 to Decide.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -162,11 +162,11 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             if (!localSearchDecision.Apply) // Handle the case rejected by the predicate.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            TSolution phenotype =
+            TSolution phenotype = // Keep the phenotype local to the operation that uses it below.
                 solutionCloner.Clone( // Compute phenotype from the inputs supplied in the following call.
                     member.Solution); // Use member's solution as an input to Clone.
 
-            LocalSearchProcedureResult localResult =
+            LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
                 _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                     ref phenotype, // Allow Improve to update phenotype in the caller's storage.
                     member.Objective, // Use member's objective as an input to Improve.
@@ -186,7 +186,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     "A memetic local-search procedure returned a solution worse than its starting objective."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            bool improved =
+            bool improved = // Keep the improved local to the operation that uses it below.
                 context.Problem.Sense.IsBetter( // Compute improved from the inputs supplied in the following call.
                     localResult.Fitness, // Use localResult's fitness as an input to IsBetter.
                     member.Objective); // Use member's objective as an input to IsBetter.
@@ -208,13 +208,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 } // Finish handling numerical validity before rejoining the common path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            var learningContext =
+            var learningContext = // Keep the learning context local to the operation that uses it below.
                 new MemeticLearningContext( // Construct the value used for learning context before invoking its consumers.
                     member.Objective, // Read the objective value for MemeticLearningContext.
                     localResult.Fitness, // Read the fitness value for MemeticLearningContext.
                     improved); // Supply improved as input 3 to MemeticLearningContext.
 
-            MemeticLearningDecision learningDecision =
+            MemeticLearningDecision learningDecision = // Keep the learning decision local to the operation that uses it below.
                 _learningPolicy.Decide( // Compute learning decision from the inputs supplied in the following call.
                     learningContext); // Supply learningContext as input 1 to Decide.
 
@@ -283,7 +283,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     population[right].Objective, // Read the objective value for CompareObjectives.
                     sense)); // Use the objective direction as an input to the comparison.
 
-        var ranks =
+        var ranks = // Keep the ranks local to the operation that uses it below.
             new int[population.Count]; // Reserve the ordered storage for ranks before its entries are used.
 
         for (int rank = 0; // Process the indexed range using rank to select the current entry.

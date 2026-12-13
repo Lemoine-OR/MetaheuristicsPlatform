@@ -32,7 +32,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "random-connected", // Set the id for later work on this path.
         Name = "Random Connected", // Set the constructed object's name before using it.
@@ -50,15 +50,15 @@ public sealed class RandomConnectedTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        int n = context.SwarmSize;
-        var builder = new UndirectedGraphBuilder(n);
+        int n = context.SwarmSize; // Keep the n local to the operation that uses it below.
+        var builder = new UndirectedGraphBuilder(n); // Keep the builder local to the operation that uses it below.
 
-        int[] order = Enumerable.Range(0, n).ToArray();
+        int[] order = Enumerable.Range(0, n).ToArray(); // Keep the order local to the operation that uses it below.
         Shuffle(order, random);
 
         for (int i = 1; i < n; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            int parent = order[random.NextInt32(i)];
+            int parent = order[random.NextInt32(i)]; // Keep the parent local to the operation that uses it below.
             builder.AddEdge(order[i], parent);
         } // Finish the current indexed update before advancing i.
 
@@ -81,7 +81,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     { // Limit intermediate state for Shuffle to the current operation.
         for (int i = values.Length - 1; i > 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            int j = random.NextInt32(i + 1);
+            int j = random.NextInt32(i + 1); // Keep the j local to the operation that uses it below.
             (values[i], values[j]) = (values[j], values[i]);
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Shuffle completes.

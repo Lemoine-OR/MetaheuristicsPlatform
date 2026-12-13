@@ -16,11 +16,11 @@ public class ImprovedHarmonySearchDifferentialMutationBenchmarks // Keep the ben
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner = new(); // Reuse the snapshot policy that copies mutable decision vectors.
-    private readonly ImprovedHarmonySearchDifferentialMutationParameters _parameters = new ImprovedHarmonySearchDifferentialMutationParameters { HarmonyMemorySize = 10, MaximumImprovisations = 25 };
+    private readonly ImprovedHarmonySearchDifferentialMutationParameters _parameters = new ImprovedHarmonySearchDifferentialMutationParameters { HarmonyMemorySize = 10, MaximumImprovisations = 25 }; // Retain the fixture's parameters for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double ImprovedHarmonySearchDifferentialMutation() =>
-        new ImprovedHarmonySearchDifferentialMutationOptimizer()
+        new ImprovedHarmonySearchDifferentialMutationOptimizer() // Run the configured optimizer against the supplied problem.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 _parameters, // Pass the method-specific settings to Optimize.

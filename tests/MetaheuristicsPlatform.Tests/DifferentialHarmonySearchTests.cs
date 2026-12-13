@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DifferentialHarmonySearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialHarmonySearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesStableIdAndDoi()
+    public void DescriptorUsesStableIdAndDoi() // Verify the scenario for descriptor uses stable id and doi.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new DifferentialHarmonySearchOptimizer();
+        var optimizer = new DifferentialHarmonySearchOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal("differential-harmony-search-chakraborty-roy-das-jain-abraham-2009", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -20,7 +20,7 @@ public sealed class DifferentialHarmonySearchTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneImprovisationAddsOneEvaluation()
+    public void OneImprovisationAddsOneEvaluation() // Verify the scenario for one improvisation adds one evaluation.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new DifferentialHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -38,25 +38,25 @@ public sealed class DifferentialHarmonySearchTests // Group the scenarios that e
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first = RunDeterministic();
-        OptimizationResult<double[]> second = RunDeterministic();
+        OptimizationResult<double[]> first = RunDeterministic(); // Keep the first local to the operation that uses it below.
+        OptimizationResult<double[]> second = RunDeterministic(); // Keep the second local to the operation that uses it below.
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesScientificIdentity()
+    public void FactoryCreatesScientificIdentity() // Verify the scenario for factory creates scientific identity.
     { // Set up the input and exercise the contract under test.
-        var instance =
+        var instance = // Keep the instance local to the operation that uses it below.
             MetaheuristicFactory.Create<DifferentialHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.DifferentialHarmonySearch); // Use MetaheuristicAlgorithmIds's differential harmony search as an input to Create.
         Assert.Equal("differential-harmony-search-chakraborty-roy-das-jain-abraham-2009", instance.Descriptor.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SupportsPublishedMinimizeOrMaximize()
+    public void SupportsPublishedMinimizeOrMaximize() // Verify the scenario for supports published minimize or maximize.
     { // Set up the input and exercise the contract under test.
-        var result = new DifferentialHarmonySearchOptimizer().Optimize(
+        var result = new DifferentialHarmonySearchOptimizer().Optimize( // Keep the result local to the operation that uses it below.
             CreateLinear(OptimizationSense.Maximize), // Use the value computed by CreateLinear as an input to Optimize.
             CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -67,7 +67,7 @@ public sealed class DifferentialHarmonySearchTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ScaleFactorIsUniformUnitInterval()
+    public void ScaleFactorIsUniformUnitInterval() // Verify the scenario for scale factor is uniform unit interval.
     { // Set up the input and exercise the contract under test.
         Assert.Contains("F~U[0,1]", "Exact DHS structure: HS memory/random intermediate vector followed by DE/rand/1-style differential mutation with one F~U[0,1] and two distinct HM members; strict objective-sense replacement."); // Require the expected evidence within the returned sequence or text.
     } // End the scenario after all assertions have been evaluated.
@@ -82,7 +82,7 @@ public sealed class DifferentialHarmonySearchTests // Group the scenarios that e
             new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-    private static DifferentialHarmonySearchParameters CreateShortParameters() =>
+    private static DifferentialHarmonySearchParameters CreateShortParameters() => // Construct the short parameters consumed by the caller.
         new DifferentialHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
@@ -91,7 +91,7 @@ public sealed class DifferentialHarmonySearchTests // Group the scenarios that e
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem CreateLinear(
+    private static ContinuousOptimizationProblem CreateLinear( // Construct the linear consumed by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0), // Use the value computed by Uniform as argument 1.

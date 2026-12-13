@@ -32,14 +32,14 @@ function Require-Contains(
 } # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.33.0") { # Check the repository version against the guard used by this validator.
     throw "Threshold Accepting validation: expected repository version 0.33.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptancePolicy.cs" @( # Resolve this input relative to the repository before testing its content.
         "ITrajectoryAcceptancePolicy", # Require this specific source or documentation marker in the checked file.
         "TrajectoryTransitionQuality.Worsening", # Require this specific source or documentation marker in the checked file.
@@ -48,7 +48,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "Threshold" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingSchedules.cs" @( # Resolve this input relative to the repository before testing its content.
         "LinearThresholdSchedule", # Require this specific source or documentation marker in the checked file.
         "GeometricThresholdSchedule", # Require this specific source or documentation marker in the checked file.
@@ -57,7 +57,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "IThresholdAcceptingSchedule" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         'Id =', # Require this specific source or documentation marker in the checked file.
         '"threshold-accepting-dueck-scheuer-1990"', # Require this specific source or documentation marker in the checked file.
@@ -68,21 +68,21 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1016/0021-9991(90)90201-B" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Trajectory\TrajectoryStepEvaluationAccounting.cs" @( # Resolve this input relative to the repository before testing its content.
         "RegisterExternalProbeEvaluation", # Require this specific source or documentation marker in the checked file.
         "step.Accepted", # Require this specific source or documentation marker in the checked file.
         "WouldImprove", # Require this specific source or documentation marker in the checked file.
         "PromoteOwnedExternalProbeSnapshot" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Trajectory\TrajectoryObjectiveComparison.cs" @( # Resolve this input relative to the repository before testing its content.
         "ComputeDegradation", # Require this specific source or documentation marker in the checked file.
         "OptimizationSense.Minimize", # Require this specific source or documentation marker in the checked file.
         "OptimizationSense.Maximize" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\ThresholdAcceptingTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "AcceptancePolicyUsesDeterministicWorseningThreshold", # Require this specific source or documentation marker in the checked file.
         "AcceptancePolicyMirrorsMaximizationSense", # Require this specific source or documentation marker in the checked file.
@@ -94,13 +94,13 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "StableIdCatalogAndDescriptorExposeThresholdAccepting" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         "ThresholdAccepting", # Require this specific source or documentation marker in the checked file.
         '"threshold-accepting-dueck-scheuer-1990"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
         '"threshold-accepting-dueck-scheuer-1990"', # Require this specific source or documentation marker in the checked file.
         "ThresholdAcceptingOptimizer<TSolution,TMove,TUndo>", # Require this specific source or documentation marker in the checked file.
@@ -108,15 +108,15 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
     ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\threshold-accepting-schedule-catalog.json") |
+    (Read-Utf8 "docs\threshold-accepting-schedule-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$implemented =
-    @($catalog.entries |
+$implemented = # Set the implemented for the operations that follow.
+    @($catalog.entries | # Compute the value assigned to the implemented.
       Where-Object status -eq "implemented") # Keep only the entries matching the following predicate.
 
-$deferred =
-    @($catalog.entries |
+$deferred = # Set the deferred for the operations that follow.
+    @($catalog.entries | # Compute the value assigned to the deferred.
       Where-Object status -eq "reviewed-deferred") # Keep only the entries matching the following predicate.
 
 if ($implemented.Count -ne 3) { # Check the number of matching entries before using the result.
@@ -130,12 +130,12 @@ if ($deferred.Count -ne 1 -or
 
 foreach ($entry in $implemented) { # Process the current catalog entry before advancing the input collection.
     if ([string]$entry.formulaMode -ne "math" -or
-        [string]::IsNullOrWhiteSpace([string]$entry.formula)) {
+        [string]::IsNullOrWhiteSpace([string]$entry.formula)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
         throw "Threshold Accepting validation: implemented schedule '$($entry.id)' lacks mathematics." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current catalog entry before moving to the next item.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\threshold-accepting-schedules.md" @( # Resolve this input relative to the repository before testing its content.
         "@page threshold_accepting_schedules", # Require this specific source or documentation marker in the checked file.
         "## Deterministic acceptance rule", # Require the named section in the checked documentation.
@@ -147,7 +147,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "\f[" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\threshold-accepting-dueck-scheuer-1990.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
@@ -167,7 +167,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "threshold-accepting-dueck-scheuer-1990" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Threshold Accepting Schedules", # Require this specific source or documentation marker in the checked file.
         "threshold-accepting-schedules.html", # Require this specific source or documentation marker in the checked file.
@@ -176,17 +176,17 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\build-documentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Build-ThresholdAcceptingScheduleDocumentation.ps1" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "README.md" @( # Resolve this input relative to the repository before testing its content.
         "threshold-accepting-dueck-scheuer-1990", # Require this specific source or documentation marker in the checked file.
         "components/threshold-accepting-schedules.html" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Threshold Accepting validation passed: canonical deterministic acceptance + 3 executable monotone threshold schedules + Old Bachelor Acceptance reviewed/deferred + shared visited-candidate accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

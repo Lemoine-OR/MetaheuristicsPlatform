@@ -8,10 +8,10 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class RestartIteratedLocalSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for RestartIteratedLocalSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MultiStartRetainsBestSolutionAcrossIndependentStarts()
+    public void MultiStartRetainsBestSolutionAcrossIndependentStarts() // Verify the scenario for multi start retains best solution across independent starts.
     { // Set up the input and exercise the contract under test.
-        var generator = new SequenceGenerator(0, 4, 5);
-        var optimizer = new MultiStartLocalSearchOptimizer<int>(
+        var generator = new SequenceGenerator(0, 4, 5); // Keep the generator local to the operation that uses it below.
+        var optimizer = new MultiStartLocalSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             generator, // Supply generator as input 1 to MultiStartLocalSearchOptimizer<int>.
             new IdentityLocalSearch()); // Construct the value consumed as input 2 to MultiStartLocalSearchOptimizer<int>.
 
@@ -29,9 +29,9 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IlsPerturbationCanEscapeInitialBasin()
+    public void IlsPerturbationCanEscapeInitialBasin() // Verify the scenario for ils perturbation can escape initial basin.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new IteratedLocalSearchOptimizer<int>(
+        var optimizer = new IteratedLocalSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
             new TwoBasinLocalSearch(), // Construct the value consumed as input 2 to IteratedLocalSearchOptimizer<int>.
             new DelegateSolutionPerturbation<int>( // Construct the value consumed as input 3 to IteratedLocalSearchOptimizer<int>.
@@ -55,9 +55,9 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IlsAlwaysAcceptanceNeverLosesBestSoFar()
+    public void IlsAlwaysAcceptanceNeverLosesBestSoFar() // Verify the scenario for ils always acceptance never loses best so far.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new IteratedLocalSearchOptimizer<int>(
+        var optimizer = new IteratedLocalSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(10), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
             new IdentityLocalSearch(), // Construct the value consumed as input 2 to IteratedLocalSearchOptimizer<int>.
             new DelegateSolutionPerturbation<int>( // Construct the value consumed as input 3 to IteratedLocalSearchOptimizer<int>.
@@ -80,7 +80,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RestartAndIlsParametersRejectInvalidValues()
+    public void RestartAndIlsParametersRejectInvalidValues() // Verify the scenario for restart and ils parameters reject invalid values.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new MultiStartLocalSearchParameters { MaximumStarts = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -96,24 +96,24 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CatalogContainsRestartAndIlsStableIds()
+    public void CatalogContainsRestartAndIlsStableIds() // Verify the scenario for catalog contains restart and ils stable ids.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             "multi-start-local-search",
             "iterated-local-search-lourenco-martin-stutzle"
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         foreach (string id in ids) // Process each id from the supplied sequence.
         { // Handle the current id from the input sequence.
-            MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
+            MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id); // Keep the entry local to the operation that uses it below.
             Assert.Equal(id, entry.Id); // Compare the observed result with the fixture's expectation.
             Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
         } // Finish the current id before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublicAlgorithmIdsExposeRestartAndIls()
+    public void PublicAlgorithmIdsExposeRestartAndIls() // Verify the scenario for public algorithm ids expose restart and ils.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "multi-start-local-search", // Supply the expected value from the fixture's contract.
@@ -124,9 +124,9 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IlsDescriptorCarriesCanonicalScientificReference()
+    public void IlsDescriptorCarriesCanonicalScientificReference() // Verify the scenario for ils descriptor carries canonical scientific reference.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new IteratedLocalSearchOptimizer<int>(
+        var optimizer = new IteratedLocalSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
             new IdentityLocalSearch(), // Construct the value consumed as input 2 to IteratedLocalSearchOptimizer<int>.
             new DelegateSolutionPerturbation<int>( // Construct the value consumed as input 3 to IteratedLocalSearchOptimizer<int>.
@@ -143,16 +143,16 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
 
     private sealed class SequenceGenerator : INeighborhoodSearchInitialSolutionGenerator<int>
     { // Keep scenario setup and checks for SequenceGenerator together.
-        private readonly int[] _values;
-        private int _index;
+        private readonly int[] _values; // Retain the fixture's values for use across its operations.
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public SequenceGenerator(params int[] values) => _values = values;
 
-        public int Create(
+        public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
         { // Assemble the fixture supplied by Create.
-            int index = Math.Min(_index, _values.Length - 1);
+            int index = Math.Min(_index, _values.Length - 1); // Keep the index local to the operation that uses it below.
             _index++;
             return _values[index]; // Return the indexed entry from the coordinate values to the caller.
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
@@ -160,7 +160,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
 
     private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for IdentityLocalSearch together.
-        public LocalSearchProcedureResult Improve(
+        public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
@@ -175,14 +175,14 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
 
     private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for TwoBasinLocalSearch together.
-        public LocalSearchProcedureResult Improve(
+        public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
             ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
-            int localOptimum = solution >= 6 ? 10 : 0;
+            int localOptimum = solution >= 6 ? 10 : 0; // Keep the local optimum local to the operation that uses it below.
             if (solution == localOptimum) // Apply the case that requires these values to match.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
@@ -204,13 +204,13 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for QuadraticProblem together.
-        private readonly int _target;
+        private readonly int _target; // Retain the fixture's target for use across its operations.
 
         public QuadraticProblem(int target) => _target = target;
 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             (solution - _target) * (double)(solution - _target);
     } // End the fixture scope for QuadraticProblem.
 } // End the fixture scope for RestartIteratedLocalSearchTests.

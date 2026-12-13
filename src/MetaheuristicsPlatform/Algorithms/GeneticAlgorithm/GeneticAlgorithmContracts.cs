@@ -145,7 +145,7 @@ public delegate TSolution GeneticMutationDelegate<TSolution>(
 /// <summary>Adapts a caller&apos;s initialization delegate to the genetic population interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateGeneticPopulationInitializer<TSolution> :
-    IGeneticPopulationInitializer<TSolution>
+    IGeneticPopulationInitializer<TSolution> // Provide the IGeneticPopulationInitializer<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticPopulationInitializer within this type.
     private readonly GeneticPopulationInitializerDelegate<TSolution> _initializer;
 
@@ -173,7 +173,7 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
 /// <summary>Adapts a caller&apos;s selection delegate to the genetic parent-selection interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
-    IGeneticParentSelectionMethod<TSolution>
+    IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticParentSelectionMethod within this type.
     private readonly GeneticParentSelectionDelegate<TSolution> _selection;
 
@@ -203,7 +203,7 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
 /// <summary>Adapts a caller&apos;s crossover delegate to the genetic crossover interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateGeneticCrossoverMethod<TSolution> :
-    IGeneticCrossoverMethod<TSolution>
+    IGeneticCrossoverMethod<TSolution> // Provide the IGeneticCrossoverMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticCrossoverMethod within this type.
     private readonly GeneticCrossoverDelegate<TSolution> _crossover;
 
@@ -239,7 +239,7 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
 /// <summary>Adapts a caller&apos;s mutation delegate to the genetic mutation interface.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateGeneticMutationMethod<TSolution> :
-    IGeneticMutationMethod<TSolution>
+    IGeneticMutationMethod<TSolution> // Provide the IGeneticMutationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticMutationMethod within this type.
     private readonly GeneticMutationDelegate<TSolution> _mutation;
 

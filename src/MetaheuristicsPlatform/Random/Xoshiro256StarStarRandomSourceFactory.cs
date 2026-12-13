@@ -13,8 +13,8 @@ public sealed class Xoshiro256StarStarRandomSourceFactory : IRandomSourceFactory
     public static Xoshiro256StarStarRandomSourceFactory Instance { get; } = new(); // Gets the shared stateless factory.
 
     /// <inheritdoc />
-    public string Id => "xoshiro256starstar-splitmix64";
+    public string Id => "xoshiro256starstar-splitmix64"; // Expose the id through this member.
 
     /// <inheritdoc />
-    public IRandomSource Create(ulong seed) => new Xoshiro256StarStarRandomSource(seed);
+    public IRandomSource Create(ulong seed) => new Xoshiro256StarStarRandomSource(seed); // Construct the  consumed by the caller.
 } // End the scope of the members that make up Xoshiro256StarStarRandomSourceFactory.

@@ -9,47 +9,47 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
     /// Population size of the initial run. Zero selects
     /// 4 + floor(3 ln(n)).
     /// </summary>
-    public int InitialPopulationSize { get; init; }
+    public int InitialPopulationSize { get; init; } // Expose the initial population size through this member.
 
     /// <summary>
     /// Number of restarts after the initial run.
     /// Total run count is MaximumRestarts + 1.
     /// </summary>
-    public int MaximumRestarts { get; init; } = 5;
+    public int MaximumRestarts { get; init; } = 5; // Expose the maximum restarts through this member.
 
     /// <summary>
     /// Local generation limit of one CMA-ES run before a restart is requested.
     /// The global stopping criterion remains authoritative and may stop earlier.
     /// </summary>
-    public int MaximumGenerationsPerRestart { get; init; } = 200;
+    public int MaximumGenerationsPerRestart { get; init; } = 200; // Expose the maximum generations per restart through this member.
 
     /// <summary>
     /// IPOP population multiplier. The canonical setting is 2.
     /// </summary>
-    public double PopulationMultiplier { get; init; } = 2.0;
+    public double PopulationMultiplier { get; init; } = 2.0; // Expose the population multiplier through this member.
 
     /// <summary>
     /// Optional mean of the first run. Null selects the center of the box.
     /// Restart means are sampled uniformly in the bounded search space.
     /// </summary>
-    public double[]? InitialMean { get; init; }
+    public double[]? InitialMean { get; init; } // Expose the initial mean through this member.
 
     /// <summary>
     /// Optional default initial step size. Null selects 0.3 times
     /// the root-mean-square box width.
     /// </summary>
-    public double? InitialStepSize { get; init; }
+    public double? InitialStepSize { get; init; } // Expose the initial step size through this member.
 
     /// <summary>
     /// Numerical covariance eigenvalue floor.
     /// </summary>
-    public double MinimumCovarianceEigenvalue { get; init; } = 1e-30;
+    public double MinimumCovarianceEigenvalue { get; init; } = 1e-30; // Expose the minimum covariance eigenvalue through this member.
 
     /// <summary>
     /// A completed generation requests a restart when the estimated covariance
     /// condition number reaches this threshold.
     /// </summary>
-    public double RestartConditionNumberThreshold { get; init; } = 1e14;
+    public double RestartConditionNumberThreshold { get; init; } = 1e14; // Expose the restart condition number threshold through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

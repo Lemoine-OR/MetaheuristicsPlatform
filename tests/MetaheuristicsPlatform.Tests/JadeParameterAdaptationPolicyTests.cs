@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for JadeParameterAdaptationPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultsMatchCanonicalJadeValues()
+    public void DefaultsMatchCanonicalJadeValues() // Verify the scenario for defaults match canonical jade values.
     { // Set up the input and exercise the contract under test.
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JadeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -30,22 +30,22 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GeneratedParametersRespectJadeRanges()
+    public void GeneratedParametersRespectJadeRanges() // Verify the scenario for generated parameters respect jade ranges.
     { // Set up the input and exercise the contract under test.
-        const int populationSize = 256;
+        const int populationSize = 256; // Keep the population size local to the operation that uses it below.
 
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers( // Construct the value used for the search workspace before invoking its consumers.
                 populationSize); // Pass the active population size to DeParameterBuffers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JadeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             populationSize); // Use the active population size when building the requested state or component.
 
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
@@ -67,7 +67,7 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
              target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            DeControlParameters sampled =
+            DeControlParameters sampled = // Keep the sampled local to the operation that uses it below.
                 buffers.GetTrial( // Compute sampled from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
@@ -84,12 +84,12 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SuccessfulParametersUpdateArithmeticAndLehmerMeans()
+    public void SuccessfulParametersUpdateArithmeticAndLehmerMeans() // Verify the scenario for successful parameters update arithmetic and lehmer means.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(2); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 initialMeanDifferentialWeight: 0.5, // Set the initial mean differential weight input explicitly for JadeParameterAdaptationPolicy.
                 initialMeanCrossoverProbability: 0.5, // Set the initial mean crossover probability input explicitly for JadeParameterAdaptationPolicy.
@@ -100,21 +100,21 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
-        var first =
+        var first = // Keep the first local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for first before invoking its consumers.
                 0.2, // Supply this fixed value at argument 1 of DeControlParameters.
                 0.3); // Supply this fixed value at argument 2 of DeControlParameters.
 
-        var second =
+        var second = // Keep the second local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for second before invoking its consumers.
                 0.8, // Supply this fixed value at argument 1 of DeControlParameters.
                 0.9); // Supply this fixed value at argument 2 of DeControlParameters.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             0, // Use this fixed numeric input at argument 1 of SetTrial.
             in first); // Pass first by read-only reference to SetTrial.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             1, // Use this fixed numeric input at argument 1 of SetTrial.
             in second); // Pass second by read-only reference to SetTrial.
 
@@ -125,16 +125,16 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
                 FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
-        DeSelectionFeedback[] feedback =
+        DeSelectionFeedback[] feedback = // Keep the feedback local to the operation that uses it below.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
                     Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     1, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 12.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
@@ -163,12 +163,12 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void NoSuccessLeavesMeansUnchanged()
+    public void NoSuccessLeavesMeansUnchanged() // Verify the scenario for no success leaves means unchanged.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(1); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JadeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize( // Prepare state through Initialize before consuming it.
@@ -182,10 +182,10 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
                 FunctionEvaluations: 2, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
-        DeSelectionFeedback[] feedback =
+        DeSelectionFeedback[] feedback = // Keep the feedback local to the operation that uses it below.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: false, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 1.0, // Set the parent fitness input explicitly for DeSelectionFeedback.

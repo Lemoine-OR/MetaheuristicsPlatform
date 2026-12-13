@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class LShadeSuccessHistoryTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeSuccessHistoryTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MemoryInitializesToHalf()
+    public void MemoryInitializesToHalf() // Verify the scenario for memory initializes to half.
     { // Set up the input and exercise the contract under test.
-        var memory =
+        var memory = // Keep the memory local to the operation that uses it below.
             new LShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
                 capacity: 6); // Set the capacity input explicitly for LShadeSuccessHistoryMemory.
 
@@ -29,9 +29,9 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TerminalCrossoverStaysTerminalWhenItsSlotReturns()
+    public void TerminalCrossoverStaysTerminalWhenItsSlotReturns() // Verify the scenario for terminal crossover stays terminal when its slot returns.
     { // Set up the input and exercise the contract under test.
-        var memory =
+        var memory = // Keep the memory local to the operation that uses it below.
             new LShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
                 capacity: 1); // Set the capacity input explicitly for LShadeSuccessHistoryMemory.
 
@@ -57,12 +57,12 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SuccessfulCrAndFUseWeightedLehmerMeans()
+    public void SuccessfulCrAndFUseWeightedLehmerMeans() // Verify the scenario for successful cr and fuse weighted lehmer means.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(2); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new LShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 memorySize: 6); // Set the memory size input explicitly for LShadeParameterAdaptationPolicy.
 
@@ -70,21 +70,21 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
-        var first =
+        var first = // Keep the first local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for first before invoking its consumers.
                 DifferentialWeight: 0.2, // Set the differential weight input explicitly for DeControlParameters.
                 CrossoverProbability: 0.3); // Set the crossover probability input explicitly for DeControlParameters.
 
-        var second =
+        var second = // Keep the second local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for second before invoking its consumers.
                 DifferentialWeight: 0.8, // Set the differential weight input explicitly for DeControlParameters.
                 CrossoverProbability: 0.9); // Set the crossover probability input explicitly for DeControlParameters.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             0, // Use this fixed numeric input at argument 1 of SetTrial.
             in first); // Pass first by read-only reference to SetTrial.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             1, // Use this fixed numeric input at argument 1 of SetTrial.
             in second); // Pass second by read-only reference to SetTrial.
 
@@ -95,16 +95,16 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                 FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
-        DeSelectionFeedback[] feedback =
+        DeSelectionFeedback[] feedback = // Keep the feedback local to the operation that uses it below.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
                     Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     1, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
@@ -117,13 +117,13 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             buffers, // Pass the storage that separates current candidates from generation work.
             feedback); // Supply feedback as input 3 to CompleteGeneration.
 
-        double expectedCr =
+        double expectedCr = // Keep the expected cr local to the operation that uses it below.
             (0.25 * 0.3 * 0.3 + // Use this value as the numerator.
              0.75 * 0.9 * 0.9) / // Add this contribution to the preceding terms.
             (0.25 * 0.3 + // Use this denominator to scale the numerator.
              0.75 * 0.9); // Add this contribution to the preceding terms.
 
-        double expectedF =
+        double expectedF = // Keep the expected f local to the operation that uses it below.
             (0.25 * 0.2 * 0.2 + // Use this value as the numerator.
              0.75 * 0.8 * 0.8) / // Add this contribution to the preceding terms.
             (0.25 * 0.2 + // Use this denominator to scale the numerator.
@@ -145,12 +145,12 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AllZeroSuccessfulCrCreatesTerminalMemory()
+    public void AllZeroSuccessfulCrCreatesTerminalMemory() // Verify the scenario for all zero successful cr creates terminal memory.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(1); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new LShadeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 memorySize: 1); // Set the memory size input explicitly for LShadeParameterAdaptationPolicy.
 
@@ -158,12 +158,12 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 1); // Set the active population size input explicitly for Initialize.
 
-        var zeroCr =
+        var zeroCr = // Keep the zero cr local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for zero cr before invoking its consumers.
                 DifferentialWeight: 0.6, // Set the differential weight input explicitly for DeControlParameters.
                 CrossoverProbability: 0.0); // Set the crossover probability input explicitly for DeControlParameters.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             0, // Use this fixed numeric input at argument 1 of SetTrial.
             in zeroCr); // Pass zeroCr by read-only reference to SetTrial.
 
@@ -174,10 +174,10 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                 FunctionEvaluations: 2, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
-        DeSelectionFeedback[] feedback =
+        DeSelectionFeedback[] feedback = // Keep the feedback local to the operation that uses it below.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 2.0, // Set the parent fitness input explicitly for DeSelectionFeedback.

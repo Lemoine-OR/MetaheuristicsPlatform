@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.ThetaDea; // Keep the
 /// <summary>Implements Theta-Dominance Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class ThetaDeaOptimizer :
-    IMultiobjectiveOptimizer<ThetaDeaParameters>
+    IMultiobjectiveOptimizer<ThetaDeaParameters> // Provide the IMultiobjectiveOptimizer<ThetaDeaParameters> contract through this implementation.
 { // Keep the implementation and owned state for ThetaDeaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,12 +58,12 @@ public sealed class ThetaDeaOptimizer :
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double[][] references =
+        double[][] references = // Keep the references local to the operation that uses it below.
             ReferenceDirectionUtilities.DasDennis( // Compute references from the inputs supplied in the following call.
                 problem.ObjectiveCount, // Use problem's objective count as an input to DasDennis.
                 parameters.ReferenceDivisions); // Use the configured reference divisions for this operation.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -80,25 +80,25 @@ public sealed class ThetaDeaOptimizer :
                 parameters.Theta, // Use the configured theta for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            List<MoCandidate> offspring =
+            List<MoCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < // Recheck the continuation condition before performing another pass.
                    parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate first =
-                    population[
+                MoCandidate first = // Keep the first local to the operation that uses it below.
+                    population[ // Provide the initial value for the first.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                MoCandidate second =
-                    population[
+                MoCandidate second = // Keep the second local to the operation that uses it below.
+                    population[ // Provide the initial value for the second.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position, // Use first's position as an input to SbxChild.
                         second.Position, // Use second's position as an input to SbxChild.
@@ -114,16 +114,16 @@ public sealed class ThetaDeaOptimizer :
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            List<MoCandidate> union =
+            List<MoCandidate> union = // Keep the union local to the operation that uses it below.
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population); // Append the supplied group of entries in one operation.
@@ -158,7 +158,7 @@ public sealed class ThetaDeaOptimizer :
         double theta, // Receive the theta through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignThetaFitness to the current operation.
-        double[][] normalized =
+        double[][] normalized = // Keep the normalized local to the operation that uses it below.
             candidates // Use the result of ToArray as the normalized for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
@@ -168,12 +168,12 @@ public sealed class ThetaDeaOptimizer :
                             senses)) // Pass the directions for the objective coordinates to NormalizeObjectives.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        Dictionary<int, List<int>> clusters = new();
-        double[] pbi = new double[candidates.Count];
+        Dictionary<int, List<int>> clusters = new(); // Keep the clusters local to the operation that uses it below.
+        double[] pbi = new double[candidates.Count]; // Keep the pbi local to the operation that uses it below.
 
         for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            var association =
+            var association = // Keep the association local to the operation that uses it below.
                 ReferenceDirectionUtilities.Associate( // Compute association from the inputs supplied in the following call.
                     normalized[i], // Pass the selected entry from normalized to Associate.
                     references); // Supply references as input 2 to Associate.
@@ -192,12 +192,12 @@ public sealed class ThetaDeaOptimizer :
                 clusters[association.Reference] = indices; // Store this step's value in the selected entry of clusters.
             } // Rejoin the enclosing operation after handling this condition.
 
-            indices.Add(i);
+            indices.Add(i); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing i.
 
         foreach (List<int> cluster in clusters.Values) // Process each cluster from the supplied sequence.
         { // Handle the current cluster from the input sequence.
-            int rank = 0;
+            int rank = 0; // Keep the rank local to the operation that uses it below.
 
             foreach (int index in // Process each index from the supplied sequence.
                 cluster.OrderBy(

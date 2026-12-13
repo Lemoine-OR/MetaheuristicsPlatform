@@ -17,19 +17,19 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-$version = (Read-Utf8 "version.json") | ConvertFrom-Json
+$version = (Read-Utf8 "version.json") | ConvertFrom-Json # Set the version for the operations that follow.
 if ([version][string]$version.version -lt [version]"0.61.0") { # Check the repository version against the guard used by this validator.
     throw "Iteration APSF-HS validation requires repository version 0.61.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationOptimizer.cs"
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationParameters.cs"
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchIterationTests.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationOptimizer.cs" # Compute the value assigned to the optimizer.
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchIterationParameters.cs" # Compute the value assigned to the parameters.
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchIterationTests.cs" # Compute the value assigned to the tests.
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020.md"
+    Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.0 * improvisation /",
@@ -56,7 +56,7 @@ foreach ($forbidden in @(
     "LossObjective"
 )) { # Finish collecting the input list before processing its entries.
     if ($optimizer.Contains($forbidden) -or
-        $parameters.Contains($forbidden)) {
+        $parameters.Contains($forbidden)) { # Look for the expected text or key in the selected input.
         throw "Iteration APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
@@ -78,8 +78,8 @@ foreach ($testMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
-$ids = @(
+$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
+$ids = @( # Set the ids for the operations that follow.
     "harmony-search-geem-kim-loganathan-2001",
     "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
     "global-best-harmony-search-omran-mahdavi-2008",
@@ -96,7 +96,7 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
 } # Finish the per-entry work before advancing the enumeration.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @($catalog.algorithms | Where-Object {
+    @($catalog.algorithms | Where-Object { # Compute the value assigned to the entry.
         [string]$_.id -eq
             "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
     })[0]
@@ -106,14 +106,14 @@ if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validatio
 } # Continue only if this validation guard passes.
 
 if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "Iteration APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "iteration PSF scheme",
-    "10.3390/app10072586",
+    "10.3390/app10072586", # Provide the recorded publication DOI for the current documentation entry.
     "HMCR(t)",
     "PAR(t)",
     "right-hand dimensional limit",
@@ -125,6 +125,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

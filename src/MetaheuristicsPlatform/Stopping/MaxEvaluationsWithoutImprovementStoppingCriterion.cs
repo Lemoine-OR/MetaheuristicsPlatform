@@ -35,7 +35,7 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
             return StoppingDecision.Continue(Name); // Return the result produced by Continue directly to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        long stagnantEvaluations = state.Evaluations - state.LastImprovementEvaluation;
+        long stagnantEvaluations = state.Evaluations - state.LastImprovementEvaluation; // Keep the stagnant evaluations local to the operation that uses it below.
         return stagnantEvaluations >= MaxEvaluationsWithoutImprovement // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop( // Use this value when the preceding condition holds.
                 Name, // Supply Name as input 1 to Stop.

@@ -38,34 +38,34 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         parameters.Validate(); // Reject inconsistent search settings before using them.
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        int n = parameters.PopulationSize;
-        int m = problem.ObjectiveCount;
-        int d = problem.SearchSpace.Dimension;
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
+        int m = problem.ObjectiveCount; // Keep the m local to the operation that uses it below.
+        int d = problem.SearchSpace.Dimension; // Keep the d local to the operation that uses it below.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, n, random, ref evaluations); // Compute the parent population once for the operations that follow.
         double[][] weights = CreateWeights(n, m, random); // Compute the configured weight data once for the operations that follow.
-        int[][] neighborhoods = CreateNeighborhoods(weights, parameters.NeighborhoodSize);
-        double[] ideal = Enumerable.Repeat(double.PositiveInfinity, m).ToArray();
+        int[][] neighborhoods = CreateNeighborhoods(weights, parameters.NeighborhoodSize); // Keep the neighborhoods local to the operation that uses it below.
+        double[] ideal = Enumerable.Repeat(double.PositiveInfinity, m).ToArray(); // Keep the ideal local to the operation that uses it below.
         UpdateIdeal(population, ideal, problem.ObjectiveSenses); // Apply the change through UpdateIdeal before the following search work.
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                int[] neighbors = neighborhoods[i];
-                int r1 = neighbors[random.NextInt32(neighbors.Length)];
-                int r2 = neighbors[random.NextInt32(neighbors.Length)];
+                int[] neighbors = neighborhoods[i]; // Keep the neighbors local to the operation that uses it below.
+                int r1 = neighbors[random.NextInt32(neighbors.Length)]; // Keep the r1 local to the operation that uses it below.
+                int r2 = neighbors[random.NextInt32(neighbors.Length)]; // Keep the r2 local to the operation that uses it below.
                 while (r2 == r1) r2 = neighbors[random.NextInt32(neighbors.Length)]; // Recheck the continuation condition before performing another pass.
-                int r3 = neighbors[random.NextInt32(neighbors.Length)];
+                int r3 = neighbors[random.NextInt32(neighbors.Length)]; // Keep the r3 local to the operation that uses it below.
                 while (r3 == r1 || r3 == r2) r3 = neighbors[random.NextInt32(neighbors.Length)]; // Recheck the continuation condition before performing another pass.
-                double[] child = (double[])population[r1].Position.Clone();
-                int forced = random.NextInt32(d);
+                double[] child = (double[])population[r1].Position.Clone(); // Keep the child local to the operation that uses it below.
+                int forced = random.NextInt32(d); // Keep the forced local to the operation that uses it below.
                 for (int coordinate = 0; coordinate < d; coordinate++) // Walk the decision coordinates in representation order.
                     if (coordinate == forced || random.NextDouble() < parameters.CrossoverProbability) // Take this branch when any of the stated alternatives holds.
                         child[coordinate] = // Store this step's value in the selected entry of child.
                             population[r1].Position[coordinate] + // Include this value in the accumulated sum.
                             parameters.DifferentialWeight * // Use this value as a factor in the product.
                             (population[r2].Position[coordinate] - population[r3].Position[coordinate]); // Use this value as a factor in the product.
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
                 MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations); // Compute the candidate solution once for the operations that follow.
                 UpdateIdeal(new[] { candidate }, ideal, problem.ObjectiveSenses); // Apply the change through UpdateIdeal before the following search work.
                 foreach (int neighbor in neighbors) // Process each neighbor from the supplied sequence.
@@ -78,7 +78,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
-    private static double[][] CreateWeights(int n, int m, IRandomSource random)
+    private static double[][] CreateWeights(int n, int m, IRandomSource random) // Construct the weights consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateWeights.
         double[][] weights = new double[n][]; // Allocate storage for the configured weight data before filling its entries.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -102,13 +102,13 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         } // Finish the current indexed update before advancing i.
         return weights; // Return the configured weight data to the caller.
     } // Finish construction before returning the requested component or value.
-    private static int[][] CreateNeighborhoods(double[][] weights, int size)
+    private static int[][] CreateNeighborhoods(double[][] weights, int size) // Construct the neighborhoods consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateNeighborhoods.
-        int n = weights.Length;
-        int[][] result = new int[n][];
+        int n = weights.Length; // Keep the n local to the operation that uses it below.
+        int[][] result = new int[n][]; // Keep the result local to the operation that uses it below.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            int index = i;
+            int index = i; // Keep the index local to the operation that uses it below.
             result[i] = Enumerable.Range(0, n) // Store this step's value in the selected entry of result.
                 .OrderBy(j => SquaredDistance(weights[index], weights[j])) // Apply the stated ordering key to the sequence.
                 .Take(size) // Restrict the sequence to the requested number of leading entries.
@@ -121,12 +121,12 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
-            double delta = first[i] - second[i];
+            double delta = first[i] - second[i]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
         return sum; // Return the running sum to the caller.
     } // End SquaredDistance after resolving its result or failure path.
-    private static void UpdateIdeal(
+    private static void UpdateIdeal( // Apply the next ideal update within this operation.
         IEnumerable<MoCandidate> candidates, // Receive the candidates through the IEnumerable<MoCandidate> contract.
         double[] ideal, // Receive the ideal through the double[] contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.

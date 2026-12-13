@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// High-performance bounded continuous problem supporting allocation-free span evaluation.
 /// </summary>
 public interface ISpanContinuousOptimizationProblem :
-    IOptimizationProblem<double[]>,
-    IEvaluationCharacteristicsProvider
+    IOptimizationProblem<double[]>, // Provide the IOptimizationProblem<double[]> contract through this implementation.
+    IEvaluationCharacteristicsProvider // Provide the IEvaluationCharacteristicsProvider contract through this implementation.
 { // Keep the implementation and owned state for ISpanContinuousOptimizationProblem within this type.
     /// <summary>Gets the configured bounds and dimension of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; } // Gets the configured bounds and dimension of the problem.
@@ -16,7 +16,7 @@ public interface ISpanContinuousOptimizationProblem :
     /// <summary>
     /// Compatibility convenience property.
     /// </summary>
-    bool SupportsParallelEvaluation { get; }
+    bool SupportsParallelEvaluation { get; } // Expose the supports parallel evaluation through this member.
 
     /// <summary>Evaluates a candidate from caller-owned coordinates.</summary>
     /// <param name="solution">Coordinates with the dimension required by the search space.</param>

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossD
 /// <summary>Implements Late-Acceptance Cross-Domain Selection Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class LateAcceptanceCrossDomainHyperHeuristicOptimizer :
-    IHyperHeuristicOptimizer<LateAcceptanceCrossDomainHyperHeuristicParameters>
+    IHyperHeuristicOptimizer<LateAcceptanceCrossDomainHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<LateAcceptanceCrossDomainHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for LateAcceptanceCrossDomainHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -66,27 +66,27 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
         HyperHeuristicCandidate best = // Keep the best available while comparing subsequent candidates.
             new(current.Solution.Clone(), current.Objective); // Construct the value used for the best solution retained so far before invoking its consumers.
-        List<string> trace = new(parameters.MaximumIterations);
-        int count = domain.Heuristics.Count;
-        double[] history = Enumerable.Repeat(HyperHeuristicToolkit.Key(current.Objective, domain.Sense), parameters.HistoryLength).ToArray();
-        int activeHistoryLength = history.Length;
-        double[] scores = new double[count];
-        int[] lastUsed = Enumerable.Repeat(-1, count).ToArray();
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
+        int count = domain.Heuristics.Count; // Keep the count local to the operation that uses it below.
+        double[] history = Enumerable.Repeat(HyperHeuristicToolkit.Key(current.Objective, domain.Sense), parameters.HistoryLength).ToArray(); // Keep the history local to the operation that uses it below.
+        int activeHistoryLength = history.Length; // Keep the active history length local to the operation that uses it below.
+        double[] scores = new double[count]; // Keep the scores local to the operation that uses it below.
+        int[] lastUsed = Enumerable.Repeat(-1, count).ToArray(); // Keep the last used local to the operation that uses it below.
 
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int selected = ChoiceFunctionSelect(scores, lastUsed, iteration, parameters.ChoiceRecencyWeight, random);
+            int selected = ChoiceFunctionSelect(scores, lastUsed, iteration, parameters.ChoiceRecencyWeight, random); // Keep the selected local to the operation that uses it below.
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
                     domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
-            double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
-            int slot = iteration % activeHistoryLength;
-            double candidateKey = HyperHeuristicToolkit.Key(candidate.Objective, domain.Sense);
-            double currentKey = HyperHeuristicToolkit.Key(current.Objective, domain.Sense);
+            double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense); // Keep the reward local to the operation that uses it below.
+            int slot = iteration % activeHistoryLength; // Keep the slot local to the operation that uses it below.
+            double candidateKey = HyperHeuristicToolkit.Key(candidate.Objective, domain.Sense); // Keep the candidate key local to the operation that uses it below.
+            double currentKey = HyperHeuristicToolkit.Key(current.Objective, domain.Sense); // Keep the current key local to the operation that uses it below.
             if (LateAcceptance(candidateKey, currentKey, history[slot])) current = candidate; // Use the predicate's outcome to decide whether to enter the guarded work.
             history[slot] = HyperHeuristicToolkit.Key(current.Objective, domain.Sense); // Store this step's value in the selected entry of history.
             scores[selected] = (1.0 - parameters.LearningRate) * scores[selected] + parameters.LearningRate * reward; // Store this step's value in the selected entry of scores.
@@ -101,7 +101,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
-            trace.Add(domain.Heuristics[selected].Id);
+            trace.Add(domain.Heuristics[selected].Id); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing iteration.
 
         return HyperHeuristicToolkit.Result( // Return the result of the operation configured by the following arguments.
@@ -117,7 +117,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         double[] values = new double[scores.Count]; // Allocate storage for the coordinate values before filling its entries.
         for (int i = 0; i < values.Length; i++) // Visit each element of values in index order.
         { // Process the current item selected by the i index.
-            int age = lastUsed[i] < 0 ? iteration + 1 : iteration - lastUsed[i];
+            int age = lastUsed[i] < 0 ? iteration + 1 : iteration - lastUsed[i]; // Keep the age local to the operation that uses it below.
             values[i] = scores[i] + recency * age; // Write the indexed entry from the coordinate values into its indexed slot.
         } // Finish the current indexed update before advancing i.
         return HyperHeuristicToolkit.BestScoreIndex(values, random); // Return the result produced by BestScoreIndex directly to the caller.

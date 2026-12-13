@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Harmony Search scheme of Jeong, Park, Geem and Sim (2020).
 /// </summary>
 public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchIterationParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 50; // Gets Harmony Memory Size (HMS).
@@ -20,7 +20,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
     /// The 2020 paper explicitly states that object-dependent adaptive bandwidth is
     /// unavailable for the iteration-dependent HMCR scheme.
     /// </summary>
-    public double PitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001;
+    public double PitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001; // Expose the pitch adjustment bandwidth fraction of range through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -69,7 +69,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
             return 0.5;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double argument =
+        double argument = // Keep the argument local to the operation that uses it below.
             (10.0 * improvisation / // Use this value as the starting value of the difference.
              MaximumImprovisations) - // Use this denominator to scale the numerator.
             (5.0 / Math.Log(dimension)); // Subtract this value from the first term.
@@ -105,7 +105,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
                 2.0); // Subtract this value from the first term.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private void ValidateScheduleArguments(
+    private void ValidateScheduleArguments( // Check the supplied state or options before letting downstream operations use them.
         int improvisation, // Receive the improvisation through the int contract.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Check the preconditions handled by ValidateScheduleArguments.

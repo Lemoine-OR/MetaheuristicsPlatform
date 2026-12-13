@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Canonical SHADE configuration.
 /// </summary>
 public sealed class ShadeParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for ShadeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
@@ -17,41 +17,41 @@ public sealed class ShadeParameters :
     /// <summary>
     /// Canonical SHADE p-best fraction.
     /// </summary>
-    public double PBestFraction { get; init; } =
+    public double PBestFraction { get; init; } = // Expose the pbest fraction through this member.
         0.2;
 
     /// <summary>
     /// Number H of historical F/CR memory entries.
     /// </summary>
-    public int MemorySize { get; init; } =
+    public int MemorySize { get; init; } = // Expose the memory size through this member.
         100;
 
     /// <summary>Value assigned to the adaptation memory at initialization.</summary>
-    public double InitialMemoryValue { get; init; } =
+    public double InitialMemoryValue { get; init; } = // Expose the initial memory value through this member.
         0.5;
 
     /// <summary>Gets the configured distribution scale for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double DistributionScale { get; init; } =
+    public double DistributionScale { get; init; } = // Expose the distribution scale through this member.
         0.1;
 
     /// <summary>
     /// SHADE uses the external archive in its canonical configuration.
     /// This switch exists for controlled ablation experiments.
     /// </summary>
-    public bool UseExternalArchive { get; init; } =
+    public bool UseExternalArchive { get; init; } = // Expose the use external archive through this member.
         true;
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
-    public JadeBoundaryHandling BoundaryHandling { get; init; } =
+    public JadeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
         JadeBoundaryHandling.MidpointToTarget;
 
     /// <summary>Execution options for candidate generation.</summary>
-    public DeExecutionOptions VariationExecution { get; init; } =
+    public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
-    public EvaluationExecutionOptions EvaluationExecution { get; init; } =
+    public EvaluationExecutionOptions EvaluationExecution { get; init; } = // Expose the evaluation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -97,7 +97,7 @@ public sealed class ShadeParameters :
             CreateAdaptationPolicy(); // Use the result of CreateAdaptationPolicy to refresh the .
     } // Return normally once the applicable validation checks have passed.
 
-    internal ShadeParameterAdaptationPolicy
+    internal ShadeParameterAdaptationPolicy // Construct the adaptation policy consumed by the caller.
         CreateAdaptationPolicy() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             MemorySize, // Use the current memory size for the target-typed constructor.

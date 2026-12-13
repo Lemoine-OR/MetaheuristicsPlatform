@@ -34,17 +34,17 @@ internal static class ScientificCanonicalPsoRunner
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("Scientific PSO variants require ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
         double[] lower = searchSpace.LowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
         double[] upper = searchSpace.UpperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
 
         double[][] positions = CreateMatrix(swarmSize, dimension); // Compute the particle coordinates once for the operations that follow.
         double[][] velocities = CreateMatrix(swarmSize, dimension); // Compute the particle velocity data once for the operations that follow.
         double[][] personalBest = CreateMatrix(swarmSize, dimension); // Compute the particle's historical best state once for the operations that follow.
-        double[] personalBestFitness = new double[swarmSize];
+        double[] personalBestFitness = new double[swarmSize]; // Keep the personal best fitness local to the operation that uses it below.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double[]>.
             problem, // Pass the problem definition to OptimizationContext<double[]>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -53,7 +53,7 @@ internal static class ScientificCanonicalPsoRunner
             callback, // Pass the progress observer to OptimizationContext<double[]>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state = new ScientificCanonicalPsoState(0, variant, swarmSize, null);
+        var state = new ScientificCanonicalPsoState(0, variant, swarmSize, null); // Keep the state local to the operation that uses it below.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < swarmSize; particle++) // Index this pass using the number of particles in the swarm as its boundary.
@@ -62,7 +62,7 @@ internal static class ScientificCanonicalPsoRunner
 
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
-                double maxVelocity =
+                double maxVelocity = // Keep the max velocity local to the operation that uses it below.
                     (upper[d] - lower[d]) * // Use this value as a factor in the product.
                     initialVelocityRangeFraction; // Use the initial velocity range fraction as a factor in the product.
 
@@ -90,7 +90,7 @@ internal static class ScientificCanonicalPsoRunner
             int bestIndex = BestIndex(personalBestFitness, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             Array.Copy(personalBest[bestIndex], globalBest, dimension);
 
-            PsoVelocityCoefficients coefficients =
+            PsoVelocityCoefficients coefficients = // Keep the coefficients local to the operation that uses it below.
                 dynamics.GetCoefficients(iteration - 1L); // Use the result of GetCoefficients as the coefficients for subsequent work.
 
             state = new ScientificCanonicalPsoState( // Update the current algorithm state for the current search step.
@@ -103,7 +103,7 @@ internal static class ScientificCanonicalPsoRunner
             { // Process the current item selected by the particle index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    double attraction =
+                    double attraction = // Keep the attraction local to the operation that uses it below.
                         cognitiveCoefficient * // Use the cognitive coefficient as a factor in the product.
                             context.Random.NextDouble() * // Draw the stochastic input from the current random source.
                             (personalBest[particle][d] - positions[particle][d]) + // Use this value as a factor in the product.
@@ -145,8 +145,8 @@ internal static class ScientificCanonicalPsoRunner
 
             context.CompleteIteration(personalBestFitness[bestIndex], state);
 
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
-            if (iterationStop.ShouldStop)
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -157,9 +157,9 @@ internal static class ScientificCanonicalPsoRunner
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreateMatrix(int rows, int columns)
+    private static double[][] CreateMatrix(int rows, int columns) // Construct the matrix consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateMatrix.
-        double[][] result = new double[rows][];
+        double[][] result = new double[rows][]; // Keep the result local to the operation that uses it below.
         for (int row = 0; row < rows; row++) // Process the indexed range using row to select the current entry.
             result[row] = new double[columns]; // Store this step's value in the selected entry of result.
         return result; // Pass the resulting result back to the caller.
@@ -174,7 +174,7 @@ internal static class ScientificCanonicalPsoRunner
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Scientific PSO variants require finite objective values."); // Stop this path and report the exception instead of returning a partial result.

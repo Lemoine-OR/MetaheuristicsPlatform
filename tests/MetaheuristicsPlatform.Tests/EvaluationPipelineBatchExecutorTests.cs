@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineBatchExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ParallelLamarckianBatch_UpdatesCandidatesAndFitness()
+    public void ParallelLamarckianBatch_UpdatesCandidatesAndFitness() // Verify the scenario for parallel lamarckian batch updates candidates and fitness.
     { // Set up the input and exercise the contract under test.
-        int[] candidates =
+        int[] candidates = // Keep the candidates local to the operation that uses it below.
             Enumerable.Range(1, 64) // Use the result of ToArray as the candidates for subsequent work.
                 .Select(static value => value * 2) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
@@ -17,7 +17,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
         double[] fitness = // Allocate storage for the fitness data before filling its entries.
             new double[candidates.Length]; // Allocate the array that will hold the fitness data.
 
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -35,7 +35,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value /= 2; // Normalize the value by this divisor.
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                     ImprovementFeedbackMode.Lamarckian,
                 feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
@@ -49,7 +49,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
                                 solution.Value;
                         }));
 
-        EvaluationPipelineBatchExecutor.Evaluate(
+        EvaluationPipelineBatchExecutor.Evaluate( // Evaluate this input using the supplied objective contract.
             candidates, // Supply candidates as input 1 to Evaluate.
             fitness, // Supply the fitness data to the evaluation operation.
             representationDimension: 1, // Set the representation dimension input explicitly for Evaluate.
@@ -66,7 +66,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
              i < candidates.Length; // Keep this pass within the range ending at candidates.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            int expected = i + 1;
+            int expected = i + 1; // Keep the expected local to the operation that uses it below.
 
             Assert.Equal( // Compare the observed result with the value required by this scenario.
                 expected, // Supply the expected value from the fixture's contract.
@@ -85,6 +85,6 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
             Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.
 
-        internal int Value { get; set; }
+        internal int Value { get; set; } // Expose the value through this member.
     } // End the fixture scope for MutableSolution.
 } // End the fixture scope for EvaluationPipelineBatchExecutorTests.

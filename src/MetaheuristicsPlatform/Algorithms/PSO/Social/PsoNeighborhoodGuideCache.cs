@@ -26,7 +26,7 @@ internal static class PsoNeighborhoodGuideCache
         if (topology is FullyConnectedTopology)
         { // Keep the work that depends on this condition within the guarded path.
             int globalBest = 0; // Initialize the global best solution before accumulating contributions.
-            double globalBestFitness =
+            double globalBestFitness = // Keep the global best fitness local to the operation that uses it below.
                 context.GetPersonalBestFitness(0); // Use the result of GetPersonalBestFitness as the global best fitness for subsequent work.
 
             for (int particle = 1; // Process the particle at the current swarm index.

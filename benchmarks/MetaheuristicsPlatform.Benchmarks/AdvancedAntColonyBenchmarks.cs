@@ -9,10 +9,10 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AdvancedAntColonyBenchmarks together.
-    private readonly Model _model = new();
-    private readonly Problem _problem = new();
-    private readonly ImmutableSolutionCloner<int> _cloner = new();
-    private readonly ConstantAntSystemDepositPolicy<int> _deposit = new(0.1);
+    private readonly Model _model = new(); // Retain the fixture's model for use across its operations.
+    private readonly Problem _problem = new(); // Retain the fixture's problem for use across its operations.
+    private readonly ImmutableSolutionCloner<int> _cloner = new(); // Retain the fixture's cloner for use across its operations.
+    private readonly ConstantAntSystemDepositPolicy<int> _deposit = new(0.1); // Retain the fixture's deposit for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double AntColonySystem()
@@ -77,9 +77,9 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     } // End the fixture scope for Enumerator.
 
     private sealed class Model :
-        IAntColonyConstructionModel<int,int,int,Enumerator>
+        IAntColonyConstructionModel<int,int,int,Enumerator> // Provide the IAntColonyConstructionModel<int,int,int,Enumerator> contract through this implementation.
     { // Keep scenario setup and checks for Model together.
-        public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0;
+        public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0; // Construct the initial solution consumed by the caller.
         public bool IsComplete(in int solution, IOptimizationProblem<int> problem) => solution >= 100;
         public Enumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) => new();
         public int GetPheromoneKey(in int solution, in int component, IOptimizationProblem<int> problem) => (solution * 10) + component;

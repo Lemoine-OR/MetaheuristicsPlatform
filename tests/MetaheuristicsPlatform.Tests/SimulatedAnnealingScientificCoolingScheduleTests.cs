@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SimulatedAnnealingScientificCoolingScheduleTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LinearScheduleUsesFiniteAdditiveDecrement()
+    public void LinearScheduleUsesFiniteAdditiveDecrement() // Verify the scenario for linear schedule uses finite additive decrement.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new LinearCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 decrement: 2.5); // Set the decrement input explicitly for LinearCoolingSchedule.
 
@@ -40,9 +40,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void HajekScheduleUsesNormalizedLogarithmicLaw()
+    public void HajekScheduleUsesNormalizedLogarithmicLaw() // Verify the scenario for hajek schedule uses normalized logarithmic law.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new HajekLogarithmicCoolingSchedule(); // Construct the value used for schedule before invoking its consumers.
 
         SimulatedAnnealingCoolingContext context = // Compute the context carrying run state and services once for the operations that follow.
@@ -50,7 +50,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 completedLevels: 1, // Set the completed levels input explicitly for CreateContext.
                 currentTemperature: 10.0); // Set the current temperature input explicitly for CreateContext.
 
-        double expected =
+        double expected = // Keep the expected local to the operation that uses it below.
             10.0 * // Use this value as a factor in the product.
             Math.Log(2.0) / // Use this value as a factor in the product.
             Math.Log(3.0); // Use this denominator to scale the numerator.
@@ -63,9 +63,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SzuHartleyScheduleIsInverseLinear()
+    public void SzuHartleyScheduleIsInverseLinear() // Verify the scenario for szu hartley schedule is inverse linear.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new SzuHartleyFastCauchyCoolingSchedule(); // Construct the value used for schedule before invoking its consumers.
 
         SimulatedAnnealingCoolingContext context = // Compute the context carrying run state and services once for the operations that follow.
@@ -81,9 +81,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IngberScheduleUsesDimensionDependentExponent()
+    public void IngberScheduleUsesDimensionDependentExponent() // Verify the scenario for ingber schedule uses dimension dependent exponent.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new IngberVeryFastCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 dimension: 2, // Set the dimension input explicitly for IngberVeryFastCoolingSchedule.
                 c: 0.5); // Set the c input explicitly for IngberVeryFastCoolingSchedule.
@@ -102,13 +102,13 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TsallisQTwoRecoversFastCauchyCooling()
+    public void TsallisQTwoRecoversFastCauchyCooling() // Verify the scenario for tsallis qtwo recovers fast cauchy cooling.
     { // Set up the input and exercise the contract under test.
-        var generalized =
+        var generalized = // Keep the generalized local to the operation that uses it below.
             new TsallisStarioloGeneralizedCoolingSchedule( // Construct the value used for generalized before invoking its consumers.
                 visitingQ: 2.0); // Set the visiting q input explicitly for TsallisStarioloGeneralizedCoolingSchedule.
 
-        var fast =
+        var fast = // Keep the fast local to the operation that uses it below.
             new SzuHartleyFastCauchyCoolingSchedule(); // Construct the value used for fast before invoking its consumers.
 
         SimulatedAnnealingCoolingContext context = // Compute the context carrying run state and services once for the operations that follow.
@@ -125,13 +125,13 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TsallisQOneRecoversNormalizedLogarithmicCooling()
+    public void TsallisQOneRecoversNormalizedLogarithmicCooling() // Verify the scenario for tsallis qone recovers normalized logarithmic cooling.
     { // Set up the input and exercise the contract under test.
-        var generalized =
+        var generalized = // Keep the generalized local to the operation that uses it below.
             new TsallisStarioloGeneralizedCoolingSchedule( // Construct the value used for generalized before invoking its consumers.
                 visitingQ: 1.0); // Set the visiting q input explicitly for TsallisStarioloGeneralizedCoolingSchedule.
 
-        var logarithmic =
+        var logarithmic = // Keep the logarithmic local to the operation that uses it below.
             new HajekLogarithmicCoolingSchedule(); // Construct the value used for logarithmic before invoking its consumers.
 
         SimulatedAnnealingCoolingContext context = // Compute the context carrying run state and services once for the operations that follow.
@@ -148,9 +148,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AartsVanLaarhovenUsesLevelStandardDeviation()
+    public void AartsVanLaarhovenUsesLevelStandardDeviation() // Verify the scenario for aarts van laarhoven uses level standard deviation.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new AartsVanLaarhovenStatisticalCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 delta: 0.1); // Set the delta input explicitly for AartsVanLaarhovenStatisticalCoolingSchedule.
 
@@ -159,7 +159,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 currentTemperature: 10.0, // Set the current temperature input explicitly for CreateStatisticalContext.
                 variance: 4.0); // Set the variance input explicitly for CreateStatisticalContext.
 
-        double expected =
+        double expected = // Keep the expected local to the operation that uses it below.
             10.0 / // Use this value as the numerator.
             (1.0 + // Use this denominator to scale the numerator.
              10.0 * // Use this value as a factor in the product.
@@ -174,9 +174,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void HuangUsesPublishedExponentialStatisticalDecrement()
+    public void HuangUsesPublishedExponentialStatisticalDecrement() // Verify the scenario for huang uses published exponential statistical decrement.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new HuangStatisticalCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 lambda: 0.6); // Set the lambda input explicitly for HuangStatisticalCoolingSchedule.
 
@@ -194,9 +194,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TrikiUsesVarianceDrivenDecrement()
+    public void TrikiUsesVarianceDrivenDecrement() // Verify the scenario for triki uses variance driven decrement.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new TrikiAdaptiveCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 targetMeanObjectiveDecrease: 0.02); // Set the target mean objective decrease input explicitly for TrikiAdaptiveCoolingSchedule.
 
@@ -213,7 +213,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StatisticalSchedulesFreezeWhenVarianceIsZero()
+    public void StatisticalSchedulesFreezeWhenVarianceIsZero() // Verify the scenario for statistical schedules freeze when variance is zero.
     { // Set up the input and exercise the contract under test.
         SimulatedAnnealingCoolingContext context = // Compute the context carrying run state and services once for the operations that follow.
             CreateStatisticalContext( // Compute the context carrying run state and services using the operation and inputs below.
@@ -240,10 +240,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RuntimeCatalogContainsAllTenBuiltInCoolingLaws()
+    public void RuntimeCatalogContainsAllTenBuiltInCoolingLaws() // Verify the scenario for runtime catalog contains all ten built in cooling laws.
     { // Set up the input and exercise the contract under test.
-        IReadOnlyList<
-            SimulatedAnnealingCoolingScheduleDescriptor> catalog =
+        IReadOnlyList< // Keep the catalog local to the operation that uses it below.
+            SimulatedAnnealingCoolingScheduleDescriptor> catalog = // Bind IReadOnlyList's generic slot 1 to SimulatedAnnealingCoolingScheduleDescriptor.
             SimulatedAnnealingCoolingScheduleCatalog.All; // Read the current all into the local catalog.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -267,7 +267,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void NewBuiltInSchedulesExposeCanonicalCatalogIds()
+    public void NewBuiltInSchedulesExposeCanonicalCatalogIds() // Verify the scenario for new built in schedules expose canonical catalog ids.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             SimulatedAnnealingCoolingScheduleIds.Linear, // Supply the expected value from the fixture's contract.
@@ -303,7 +303,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void HistoricalScheduleInstanceIdsRemainBackwardCompatible()
+    public void HistoricalScheduleInstanceIdsRemainBackwardCompatible() // Verify the scenario for historical schedule instance ids remain backward compatible.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "geometric", // Supply the expected value from the fixture's contract.
@@ -315,7 +315,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExistingCoolingEnumNumericValuesRemainStable()
+    public void ExistingCoolingEnumNumericValuesRemainStable() // Verify the scenario for existing cooling enum numeric values remain stable.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
@@ -327,16 +327,16 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StatisticalCustomScheduleReceivesCompletedLevelStatistics()
+    public void StatisticalCustomScheduleReceivesCompletedLevelStatistics() // Verify the scenario for statistical custom schedule receives completed level statistics.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new CapturingStatisticalSchedule(); // Construct the value used for schedule before invoking its consumers.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new SimulatedAnnealingOptimizer< // Construct the value used for optimizer before invoking its consumers.
-                IntSolution,
-                AddMove,
-                int>(
+                IntSolution, // Bind SimulatedAnnealingOptimizer's generic slot 1 to IntSolution.
+                AddMove, // Bind SimulatedAnnealingOptimizer's generic slot 2 to AddMove.
+                int>( // Bind SimulatedAnnealingOptimizer's generic slot 3 to int.
                 new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>(
                     static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new IntSolution(4)),
@@ -386,7 +386,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StatisticalBuiltInRequiresAtLeastTwoTransitionsPerLevel()
+    public void StatisticalBuiltInRequiresAtLeastTwoTransitionsPerLevel() // Verify the scenario for statistical built in requires at least two transitions per level.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new SimulatedAnnealingParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -403,13 +403,13 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RuntimeCatalogResolvesStableIdAndKind()
+    public void RuntimeCatalogResolvesStableIdAndKind() // Verify the scenario for runtime catalog resolves stable id and kind.
     { // Set up the input and exercise the contract under test.
-        SimulatedAnnealingCoolingScheduleDescriptor byId =
+        SimulatedAnnealingCoolingScheduleDescriptor byId = // Keep the by id local to the operation that uses it below.
             SimulatedAnnealingCoolingScheduleCatalog.Get( // Compute by id from the inputs supplied in the following call.
                 SimulatedAnnealingCoolingScheduleIds.Hajek1988); // Use SimulatedAnnealingCoolingScheduleIds's hajek1988 as an input to Get.
 
-        SimulatedAnnealingCoolingScheduleDescriptor byKind =
+        SimulatedAnnealingCoolingScheduleDescriptor byKind = // Keep the by kind local to the operation that uses it below.
             SimulatedAnnealingCoolingScheduleCatalog.Get( // Compute by kind from the inputs supplied in the following call.
                 SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic); // Use SimulatedAnnealingCoolingScheduleKind's hajek logarithmic as an input to Get.
 
@@ -419,7 +419,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidScientificParametersAreRejected()
+    public void InvalidScientificParametersAreRejected() // Verify the scenario for invalid scientific parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -450,10 +450,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         int Delta); // Receive the delta through the int contract.
 
     private sealed class QuadraticProblem :
-        IOptimizationProblem<IntSolution>
+        IOptimizationProblem<IntSolution> // Provide the IOptimizationProblem<IntSolution> contract through this implementation.
     { // Keep scenario setup and checks for QuadraticProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(
             IntSolution solution) => // Use the solution representation supplied by the caller.
@@ -463,10 +463,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
     private sealed class TowardZeroNeighborhood :
         IStochasticNeighborhood<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IStochasticNeighborhood's generic slot 1 to IntSolution.
+            AddMove> // Bind IStochasticNeighborhood's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for TowardZeroNeighborhood together.
-        public bool TrySampleMove(
+        public bool TrySampleMove( // Attempt sample move and expose the outcome to the caller.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out AddMove move) // Return the move through this output parameter.
@@ -485,9 +485,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
     private sealed class AddMoveOperator :
         IReversibleMoveOperator<
-            IntSolution,
-            AddMove,
-            int>
+            IntSolution, // Bind IReversibleMoveOperator's generic slot 1 to IntSolution.
+            AddMove, // Bind IReversibleMoveOperator's generic slot 2 to AddMove.
+            int> // Bind IReversibleMoveOperator's generic slot 3 to int.
     { // Keep scenario setup and checks for AddMoveOperator together.
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
@@ -517,16 +517,16 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
     private sealed class QuadraticDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
+            AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move, // Receive the move through the AddMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            int value =
+            int value = // Keep the value local to the operation that uses it below.
                 solution.Value + // Include this value in the accumulated sum.
                 move.Delta; // Include this value in the accumulated sum.
 
@@ -539,14 +539,14 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
     private sealed class CapturingStatisticalSchedule :
-        ISimulatedAnnealingStatisticalCoolingSchedule
+        ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
     { // Keep scenario setup and checks for CapturingStatisticalSchedule together.
-        public string Id =>
-            "test.statistical.capture";
+        public string Id => // Expose the id through this member.
+            "test.statistical.capture"; // Resolve the value returned as the id.
 
-        public int CallCount { get; private set; }
+        public int CallCount { get; private set; } // Expose the call count through this member.
 
-        public SimulatedAnnealingCoolingContext LastContext { get; private set; }
+        public SimulatedAnnealingCoolingContext LastContext { get; private set; } // Expose the last context through this member.
 
         public double GetNextTemperature(
             in SimulatedAnnealingCoolingContext context) // Use the context carrying run state and services supplied by the caller.
@@ -560,7 +560,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         } // End the lookup after resolving the requested value or its failure path.
     } // End the fixture scope for CapturingStatisticalSchedule.
 
-    private static SimulatedAnnealingCoolingContext
+    private static SimulatedAnnealingCoolingContext // Construct the context consumed by the caller.
         CreateContext(
             long completedLevels, // Receive the completed levels through the long contract.
             double currentTemperature) => // Receive the current temperature through the double contract.
@@ -576,7 +576,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             CurrentTemperature: // Set the current temperature input explicitly for the target-typed constructor.
                 currentTemperature);
 
-    private static SimulatedAnnealingCoolingContext
+    private static SimulatedAnnealingCoolingContext // Construct the statistical context consumed by the caller.
         CreateStatisticalContext(
             double currentTemperature, // Receive the current temperature through the double contract.
             double variance) => // Receive the variance through the double contract.

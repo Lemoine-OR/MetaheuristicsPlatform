@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.BareBones; // Keep the following
 /// <summary>Implements Bare Bones Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous optimization using velocity-free Gaussian sampling around personal/global best positions</remarks>
 public sealed class BareBonesParticleSwarmOptimizer :
-    IMetaheuristic<double[], BareBonesPsoParameters>
+    IMetaheuristic<double[], BareBonesPsoParameters> // Provide the IMetaheuristic<double[], BareBonesPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for BareBonesParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,21 +58,21 @@ public sealed class BareBonesParticleSwarmOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("Bare Bones PSO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
-        int n = parameters.SwarmSize;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
+        int n = parameters.SwarmSize; // Keep the n local to the operation that uses it below.
 
         double[][] positions = CreateMatrix(n, dimension); // Compute the particle coordinates once for the operations that follow.
         double[][] personalBest = CreateMatrix(n, dimension); // Compute the particle's historical best state once for the operations that follow.
-        double[] personalBestFitness = new double[n];
+        double[] personalBestFitness = new double[n]; // Keep the personal best fitness local to the operation that uses it below.
         double[] globalBest = new double[dimension]; // Allocate storage for the global best solution before filling its entries.
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new BareBonesPsoState(0, n, null);
+        var state = new BareBonesPsoState(0, n, null); // Keep the state local to the operation that uses it below.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
@@ -101,7 +101,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
             { // Process the current item selected by the particle index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    BareBonesPsoDistribution distribution =
+                    BareBonesPsoDistribution distribution = // Keep the distribution local to the operation that uses it below.
                         BareBonesPsoDistribution.From( // Compute distribution from the inputs supplied in the following call.
                             personalBest[particle][d], // Pass the selected entry from personalBest[particle] to From.
                             globalBest[d]); // Pass the selected entry from globalBest to From.
@@ -133,7 +133,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
                 iteration, n, personalBestFitness[globalBestIndex]); // Capture the current iteration index in the state snapshot.
             context.CompleteIteration(personalBestFitness[globalBestIndex], state);
 
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
         } // Finish the current indexed update before advancing iteration.
 
@@ -144,13 +144,13 @@ public sealed class BareBonesParticleSwarmOptimizer :
 
     private static double NextStandardNormal(double u1, double u2)
     { // Prepare the local state needed to produce the result of NextStandardNormal.
-        double safeU1 = Math.Max(u1, double.Epsilon);
+        double safeU1 = Math.Max(u1, double.Epsilon); // Keep the safe u1 local to the operation that uses it below.
         return Math.Sqrt(-2.0 * Math.Log(safeU1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.
     } // End NextStandardNormal after resolving its result or failure path.
 
-    private static double[][] CreateMatrix(int rows, int columns)
+    private static double[][] CreateMatrix(int rows, int columns) // Construct the matrix consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateMatrix.
-        double[][] result = new double[rows][];
+        double[][] result = new double[rows][]; // Keep the result local to the operation that uses it below.
         for (int row = 0; row < rows; row++) result[row] = new double[columns]; // Process the indexed range using row to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
@@ -163,7 +163,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Bare Bones PSO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

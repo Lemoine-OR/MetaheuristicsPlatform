@@ -20,7 +20,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.50.0") { # Check the repository version against the guard used by this validator.
@@ -28,13 +28,13 @@ if ([version]([string]$version.version) -lt [version]"0.50.0") { # Check the rep
 } # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
-    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\CrossEntropyReferences.cs",
-    "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\ContinuousCrossEntropyBenchmarks.cs",
-    "docs\pages\algorithms\cross-entropy-continuous-kroese-porotsky-rubinstein-2006.md"
+    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\CrossEntropyReferences.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\ContinuousCrossEntropyBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\cross-entropy-continuous-kroese-porotsky-rubinstein-2006.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Continuous Cross-Entropy validation: missing '$relative'." # Report the missing path as a validation failure.
@@ -42,7 +42,7 @@ foreach ($relative in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 $source = # Keep the current input text available for the checks or transformations below.
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyOptimizer.cs"
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "eliteStandardDeviation",
@@ -59,21 +59,21 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\CrossEntropyReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\CrossEntropyReferences.cs" # Compute the value assigned to the references.
 
 foreach ($doi in @(
-    "10.1023/A:1010091220143",
-    "10.1007/s10479-005-5724-z",
-    "10.1007/s11009-006-9753-0"
+    "10.1023/A:1010091220143", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1007/s10479-005-5724-z", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1007/s11009-006-9753-0" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Continuous Cross-Entropy validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "TwoCompleteIterationsUseExactlyTwoSamplePopulations",
@@ -88,12 +88,12 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "cross-entropy-continuous-kroese-porotsky-rubinstein-2006"
@@ -113,7 +113,7 @@ if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Check that 
 } # Continue only after the expected content has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\cross-entropy-continuous-kroese-porotsky-rubinstein-2006.md"
+    Read-Utf8 "docs\pages\algorithms\cross-entropy-continuous-kroese-porotsky-rubinstein-2006.md" # Compute the value assigned to the page.
 
 if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
     throw "Continuous Cross-Entropy validation: page contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Continuous Cross-Entropy validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Continuous Cross-Entropy validation passed: elite normal updating + dynamic sigma smoothing + exact partial-iteration accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

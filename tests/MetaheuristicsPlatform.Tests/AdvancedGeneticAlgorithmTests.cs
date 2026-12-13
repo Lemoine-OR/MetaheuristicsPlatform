@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedGeneticAlgorithmTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ComponentIdsAreStableAndDistinct()
+    public void ComponentIdsAreStableAndDistinct() // Verify the scenario for component ids are stable and distinct.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             GeneticAlgorithmComponentIds.TournamentSelection,
             GeneticAlgorithmComponentIds.TruncationSelection,
@@ -30,21 +30,21 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             GeneticAlgorithmComponentIds.BoundedPolynomialMutation,
             GeneticAlgorithmComponentIds.GenerationalElitistReplacement,
             GeneticAlgorithmComponentIds.SteadyStateReplacement
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal(ids.Length, ids.Distinct().Count()); // Compare the observed result with the fixture's expectation.
-        Assert.All(ids, id => Assert.StartsWith("ga.", id));
+        Assert.All(ids, id => Assert.StartsWith("ga.", id)); // Require every entry to satisfy the supplied condition.
         Assert.Equal("ga.crossover.pmx", GeneticAlgorithmComponentIds.PartiallyMappedCrossover); // Compare the observed result with the fixture's expectation.
         Assert.Equal("ga.crossover.ox1", GeneticAlgorithmComponentIds.OrderCrossover); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TruncationSelectionHonorsMinimization()
+    public void TruncationSelectionHonorsMinimization() // Verify the scenario for truncation selection honors minimization.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new TruncationGeneticParentSelectionMethod<int>(0.5); // Construct the value used for selector before invoking its consumers.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 Population(9.0, 1.0, 5.0, 2.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -54,12 +54,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TruncationSelectionHonorsMaximization()
+    public void TruncationSelectionHonorsMaximization() // Verify the scenario for truncation selection honors maximization.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new TruncationGeneticParentSelectionMethod<int>(0.5); // Construct the value used for selector before invoking its consumers.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 Population(9.0, 1.0, 5.0, 2.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
@@ -69,12 +69,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LinearRankingPrefersBestAtLowThreshold()
+    public void LinearRankingPrefersBestAtLowThreshold() // Verify the scenario for linear ranking prefers best at low threshold.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new LinearRankingGeneticParentSelectionMethod<int>(2.0); // Construct the value used for selector before invoking its consumers.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 Population(10.0, 1.0, 5.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -84,12 +84,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LinearRankingSupportsMaximization()
+    public void LinearRankingSupportsMaximization() // Verify the scenario for linear ranking supports maximization.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new LinearRankingGeneticParentSelectionMethod<int>(2.0); // Construct the value used for selector before invoking its consumers.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 Population(10.0, 1.0, 5.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
@@ -99,12 +99,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExponentialRankingUsesObjectiveRankNotRawMagnitude()
+    public void ExponentialRankingUsesObjectiveRankNotRawMagnitude() // Verify the scenario for exponential ranking uses objective rank not raw magnitude.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new ExponentialRankingGeneticParentSelectionMethod<int>(1.0); // Construct the value used for selector before invoking its consumers.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 Population(-1000000.0, -2.0, -1.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
@@ -114,13 +114,13 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExplicitFitnessProportionateUsesSuppliedWeights()
+    public void ExplicitFitnessProportionateUsesSuppliedWeights() // Verify the scenario for explicit fitness proportionate uses supplied weights.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new ExplicitFitnessProportionateGeneticParentSelectionMethod<int>( // Construct the value used for selector before invoking its consumers.
                 (member, sense) => member.Solution == 2 ? 10.0 : 0.0); // Provide the callback that supplies this argument's behavior when invoked.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 Population(100.0, -100.0, 0.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -130,9 +130,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExplicitFitnessProportionateRejectsInvalidWeights()
+    public void ExplicitFitnessProportionateRejectsInvalidWeights() // Verify the scenario for explicit fitness proportionate rejects invalid weights.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new ExplicitFitnessProportionateGeneticParentSelectionMethod<int>( // Construct the value used for selector before invoking its consumers.
                 (member, sense) => -1.0); // Provide the callback that supplies this argument's behavior when invoked.
 
@@ -144,11 +144,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OnePointCrossoverExchangesSuffix()
+    public void OnePointCrossoverExchangesSuffix() // Verify the scenario for one point crossover exchanges suffix.
     { // Set up the input and exercise the contract under test.
-        var method = new OnePointGeneticCrossoverMethod<int>();
+        var method = new OnePointGeneticCrossoverMethod<int>(); // Keep the method local to the operation that uses it below.
 
-        GeneticOffspringPair<int[]> pair =
+        GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 [1, 2, 3, 4],
                 [9, 8, 7, 6],
@@ -160,11 +160,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TwoPointCrossoverExchangesSelectedSegment()
+    public void TwoPointCrossoverExchangesSelectedSegment() // Verify the scenario for two point crossover exchanges selected segment.
     { // Set up the input and exercise the contract under test.
-        var method = new TwoPointGeneticCrossoverMethod<int>();
+        var method = new TwoPointGeneticCrossoverMethod<int>(); // Keep the method local to the operation that uses it below.
 
-        GeneticOffspringPair<int[]> pair =
+        GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 [1, 2, 3, 4, 5],
                 [9, 8, 7, 6, 0],
@@ -176,12 +176,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void UniformCrossoverWithUnitProbabilitySwapsEveryLocus()
+    public void UniformCrossoverWithUnitProbabilitySwapsEveryLocus() // Verify the scenario for uniform crossover with unit probability swaps every locus.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new UniformGeneticCrossoverMethod<int>(1.0); // Construct the value used for method before invoking its consumers.
 
-        GeneticOffspringPair<int[]> pair =
+        GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 [1, 2, 3],
                 [4, 5, 6],
@@ -193,12 +193,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void UniformCrossoverWithZeroProbabilityCopiesParents()
+    public void UniformCrossoverWithZeroProbabilityCopiesParents() // Verify the scenario for uniform crossover with zero probability copies parents.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new UniformGeneticCrossoverMethod<int>(0.0); // Construct the value used for method before invoking its consumers.
 
-        GeneticOffspringPair<int[]> pair =
+        GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 [1, 2],
                 [3, 4],
@@ -210,9 +210,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequenceCrossoverRejectsLengthMismatch()
+    public void SequenceCrossoverRejectsLengthMismatch() // Verify the scenario for sequence crossover rejects length mismatch.
     { // Set up the input and exercise the contract under test.
-        var method = new OnePointGeneticCrossoverMethod<int>();
+        var method = new OnePointGeneticCrossoverMethod<int>(); // Keep the method local to the operation that uses it below.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
@@ -223,15 +223,15 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PmxPreservesPermutationAndCopiedSegment()
+    public void PmxPreservesPermutationAndCopiedSegment() // Verify the scenario for pmx preserves permutation and copied segment.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
-        int[] first = [1, 2, 3, 4, 5, 6];
-        int[] second = [4, 1, 2, 6, 5, 3];
+        int[] first = [1, 2, 3, 4, 5, 6]; // Keep the first local to the operation that uses it below.
+        int[] second = [4, 1, 2, 6, 5, 3]; // Keep the second local to the operation that uses it below.
 
-        GeneticOffspringPair<int[]> pair =
+        GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 first, // Supply first as input 1 to Crossover.
                 second, // Supply second as input 2 to Crossover.
@@ -244,9 +244,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PmxRejectsDuplicateAlleles()
+    public void PmxRejectsDuplicateAlleles() // Verify the scenario for pmx rejects duplicate alleles.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
@@ -258,9 +258,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PmxRejectsDifferentAlleleSets()
+    public void PmxRejectsDifferentAlleleSets() // Verify the scenario for pmx rejects different allele sets.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
@@ -272,15 +272,15 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OrderCrossoverPreservesPermutationAndSegment()
+    public void OrderCrossoverPreservesPermutationAndSegment() // Verify the scenario for order crossover preserves permutation and segment.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new OrderGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
-        int[] first = [1, 2, 3, 4, 5, 6];
-        int[] second = [4, 1, 2, 6, 5, 3];
+        int[] first = [1, 2, 3, 4, 5, 6]; // Keep the first local to the operation that uses it below.
+        int[] second = [4, 1, 2, 6, 5, 3]; // Keep the second local to the operation that uses it below.
 
-        GeneticOffspringPair<int[]> pair =
+        GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 first, // Supply first as input 1 to Crossover.
                 second, // Supply second as input 2 to Crossover.
@@ -293,16 +293,16 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BoundedSbxKeepsChildrenInsideBounds()
+    public void BoundedSbxKeepsChildrenInsideBounds() // Verify the scenario for bounded sbx keeps children inside bounds.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BoundedSimulatedBinaryGeneticCrossoverMethod( // Construct the value used for method before invoking its consumers.
                 [-1.0, -1.0],
                 [1.0, 1.0],
                 distributionIndex: 10.0, // Set the distribution index input explicitly for BoundedSimulatedBinaryGeneticCrossoverMethod.
                 perVariableCrossoverProbability: 1.0); // Set the per variable crossover probability input explicitly for BoundedSimulatedBinaryGeneticCrossoverMethod.
 
-        GeneticOffspringPair<double[]> pair =
+        GeneticOffspringPair<double[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 [-0.9, -0.2],
                 [0.9, 0.8],
@@ -310,20 +310,20 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ScriptedRandomSource( // Construct the value consumed as input 4 to Crossover.
                     doubles: [0.0, 0.25, 0.75, 0.0, 0.5, 0.25])); // Set the doubles input explicitly for ScriptedRandomSource.
 
-        Assert.All(pair.First, value => Assert.InRange(value, -1.0, 1.0));
-        Assert.All(pair.Second, value => Assert.InRange(value, -1.0, 1.0));
+        Assert.All(pair.First, value => Assert.InRange(value, -1.0, 1.0)); // Require every entry to satisfy the supplied condition.
+        Assert.All(pair.Second, value => Assert.InRange(value, -1.0, 1.0)); // Require every entry to satisfy the supplied condition.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BoundedSbxLeavesEqualParentsEqual()
+    public void BoundedSbxLeavesEqualParentsEqual() // Verify the scenario for bounded sbx leaves equal parents equal.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BoundedSimulatedBinaryGeneticCrossoverMethod( // Construct the value used for method before invoking its consumers.
                 [0.0],
                 [1.0],
                 perVariableCrossoverProbability: 1.0); // Set the per variable crossover probability input explicitly for BoundedSimulatedBinaryGeneticCrossoverMethod.
 
-        GeneticOffspringPair<double[]> pair =
+        GeneticOffspringPair<double[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
                 [0.25],
                 [0.25],
@@ -335,9 +335,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BoundedSbxRejectsParentOutsideBounds()
+    public void BoundedSbxRejectsParentOutsideBounds() // Verify the scenario for bounded sbx rejects parent outside bounds.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BoundedSimulatedBinaryGeneticCrossoverMethod( // Construct the value used for method before invoking its consumers.
                 [0.0],
                 [1.0]);
@@ -351,12 +351,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BitFlipMutationUsesPerBitProbability()
+    public void BitFlipMutationUsesPerBitProbability() // Verify the scenario for bit flip mutation uses per bit probability.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BitFlipGeneticMutationMethod(0.5); // Construct the value used for method before invoking its consumers.
 
-        bool[] solution = [false, false, true, true];
+        bool[] solution = [false, false, true, true]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -368,15 +368,15 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IntegerRandomResetStaysInsideBoundsAndChangesSelectedGene()
+    public void IntegerRandomResetStaysInsideBoundsAndChangesSelectedGene() // Verify the scenario for integer random reset stays inside bounds and changes selected gene.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new IntegerRandomResetGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
                 [0, 10],
                 [3, 13],
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for IntegerRandomResetGeneticMutationMethod.
 
-        int[] solution = [1, 11];
+        int[] solution = [1, 11]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -392,7 +392,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IntegerRandomResetRejectsIntervalWiderThanRandomContract()
+    public void IntegerRandomResetRejectsIntervalWiderThanRandomContract() // Verify the scenario for integer random reset rejects interval wider than random contract.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new IntegerRandomResetGeneticMutationMethod(
@@ -402,12 +402,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SwapMutationExchangesTwoDistinctPositions()
+    public void SwapMutationExchangesTwoDistinctPositions() // Verify the scenario for swap mutation exchanges two distinct positions.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new SwapGeneticMutationMethod<int>(); // Construct the value used for method before invoking its consumers.
 
-        int[] solution = [1, 2, 3, 4];
+        int[] solution = [1, 2, 3, 4]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -418,12 +418,12 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InversionMutationReversesSelectedSegment()
+    public void InversionMutationReversesSelectedSegment() // Verify the scenario for inversion mutation reverses selected segment.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new InversionGeneticMutationMethod<int>(); // Construct the value used for method before invoking its consumers.
 
-        int[] solution = [1, 2, 3, 4, 5];
+        int[] solution = [1, 2, 3, 4, 5]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -435,16 +435,16 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BoundedGaussianMutationProjectsToBounds()
+    public void BoundedGaussianMutationProjectsToBounds() // Verify the scenario for bounded gaussian mutation projects to bounds.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BoundedGaussianGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
                 [0.0],
                 [1.0],
                 standardDeviation: 100.0, // Set the standard deviation input explicitly for BoundedGaussianGeneticMutationMethod.
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for BoundedGaussianGeneticMutationMethod.
 
-        double[] solution = [0.5];
+        double[] solution = [0.5]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -456,16 +456,16 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BoundedPolynomialMutationStaysInsideBounds()
+    public void BoundedPolynomialMutationStaysInsideBounds() // Verify the scenario for bounded polynomial mutation stays inside bounds.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BoundedPolynomialGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
                 [0.0, -2.0],
                 [1.0, 2.0],
                 distributionIndex: 20.0, // Set the distribution index input explicitly for BoundedPolynomialGeneticMutationMethod.
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for BoundedPolynomialGeneticMutationMethod.
 
-        double[] solution = [0.5, 0.0];
+        double[] solution = [0.5, 0.0]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -478,15 +478,15 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BoundedPolynomialMutationWithZeroProbabilityIsNoOp()
+    public void BoundedPolynomialMutationWithZeroProbabilityIsNoOp() // Verify the scenario for bounded polynomial mutation with zero probability is no op.
     { // Set up the input and exercise the contract under test.
-        var method =
+        var method = // Keep the method local to the operation that uses it below.
             new BoundedPolynomialGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
                 [0.0],
                 [1.0],
                 perGeneProbability: 0.0); // Set the per gene probability input explicitly for BoundedPolynomialGeneticMutationMethod.
 
-        double[] solution = [0.25];
+        double[] solution = [0.25]; // Keep the solution local to the operation that uses it below.
 
         method.Mutate(
             solution, // Pass the solution representation to Mutate.
@@ -497,9 +497,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RealMutationsRejectSolutionOutsideBounds()
+    public void RealMutationsRejectSolutionOutsideBounds() // Verify the scenario for real mutations reject solution outside bounds.
     { // Set up the input and exercise the contract under test.
-        var gaussian =
+        var gaussian = // Keep the gaussian local to the operation that uses it below.
             new BoundedGaussianGeneticMutationMethod( // Construct the value used for gaussian before invoking its consumers.
                 [0.0],
                 [1.0],
@@ -514,7 +514,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedReferencesKeepVerifiedDoisAndExplicitNulls()
+    public void AdvancedReferencesKeepVerifiedDoisAndExplicitNulls() // Verify the scenario for advanced references keep verified dois and explicit nulls.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "10.1016/B978-0-08-050684-5.50008-2", // Supply the expected value from the fixture's contract.
@@ -559,42 +559,42 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     private sealed class ArrayProblem<T> :
-        IOptimizationProblem<T[]>
+        IOptimizationProblem<T[]> // Provide the IOptimizationProblem<T[]> contract through this implementation.
     { // Keep scenario setup and checks for ArrayProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(T[] solution) => 0.0;
     } // End the fixture scope for ArrayProblem.
 
     private sealed class IntArrayProblem :
-        IOptimizationProblem<int[]>
+        IOptimizationProblem<int[]> // Provide the IOptimizationProblem<int[]> contract through this implementation.
     { // Keep scenario setup and checks for IntArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int[] solution) => solution.Sum();
     } // End the fixture scope for IntArrayProblem.
 
     private sealed class BoolArrayProblem :
-        IOptimizationProblem<bool[]>
+        IOptimizationProblem<bool[]> // Provide the IOptimizationProblem<bool[]> contract through this implementation.
     { // Keep scenario setup and checks for BoolArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(bool[] solution) => solution.Count(value => value);
     } // End the fixture scope for BoolArrayProblem.
 
     private sealed class DoubleArrayProblem :
-        IOptimizationProblem<double[]>
+        IOptimizationProblem<double[]> // Provide the IOptimizationProblem<double[]> contract through this implementation.
     { // Keep scenario setup and checks for DoubleArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(double[] solution) => solution.Sum();
     } // End the fixture scope for DoubleArrayProblem.
 
     private sealed class ScriptedRandomSource :
-        IRandomSource
+        IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for ScriptedRandomSource together.
-        private readonly int[] _ints;
-        private readonly double[] _doubles;
-        private int _intIndex;
-        private int _doubleIndex;
+        private readonly int[] _ints; // Retain the fixture's ints for use across its operations.
+        private readonly double[] _doubles; // Retain the fixture's doubles for use across its operations.
+        private int _intIndex; // Retain the fixture's int index for use across its operations.
+        private int _doubleIndex; // Retain the fixture's double index for use across its operations.
 
         public ScriptedRandomSource(
             int[]? ints = null, // Receive the ints through the int[]? contract.
@@ -604,15 +604,15 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             _doubles = doubles ?? [0.0]; // Set the doubles for later work on this path.
         } // Complete ScriptedRandomSource construction after its initialization steps.
 
-        public ulong Seed => 0UL;
+        public ulong Seed => 0UL; // Expose the seed through this member.
 
         public ulong NextUInt64() =>
             (ulong)NextInt32(int.MaxValue);
 
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            double value =
-                _doubles[_doubleIndex % _doubles.Length];
+            double value = // Keep the value local to the operation that uses it below.
+                _doubles[_doubleIndex % _doubles.Length]; // Provide the initial value for the value.
 
             _doubleIndex++; // Advance the double index before processing the next candidate.
 
@@ -622,25 +622,25 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             return value; // Pass the resulting value back to the caller.
         } // End NextDouble after resolving its result or failure path.
 
-        public int NextInt32(
+        public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
-            int raw =
-                _ints[_intIndex % _ints.Length];
+            int raw = // Keep the raw local to the operation that uses it below.
+                _ints[_intIndex % _ints.Length]; // Provide the initial value for the raw.
 
             _intIndex++; // Advance the int index before processing the next candidate.
 
-            int value = raw % exclusiveMax;
+            int value = raw % exclusiveMax; // Keep the value local to the operation that uses it below.
             if (value < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 value += exclusiveMax; // Accumulate this contribution in the value.
 
             return value; // Pass the resulting value back to the caller.
         } // End NextInt32 after resolving its result or failure path.
 
-        public int NextInt32(
+        public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.

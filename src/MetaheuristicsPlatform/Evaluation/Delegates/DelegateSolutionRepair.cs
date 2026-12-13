@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 /// <summary>Adapts a caller&apos;s repair operation to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionRepair<TSolution> :
-    ISolutionRepair<TSolution>
+    ISolutionRepair<TSolution> // Provide the ISolutionRepair<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionRepair within this type.
     private readonly SolutionMutationDelegate<TSolution>? _byValueRepair;
     private readonly RefSolutionMutationDelegate<TSolution>? _byRefRepair;

@@ -18,22 +18,22 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-$version = (Read-Utf8 "version.json") | ConvertFrom-Json
+$version = (Read-Utf8 "version.json") | ConvertFrom-Json # Set the version for the operations that follow.
 if ([version][string]$version.version -lt [version]"0.62.0") { # Check the repository version against the guard used by this validator.
     throw "Object APSF-HS validation requires version 0.62.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchObjectOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchObjectOptimizer.cs" # Compute the value assigned to the optimizer.
 
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchObjectParameters.cs"
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\AdvancedParameterSettingFreeHarmonySearchObjectParameters.cs" # Compute the value assigned to the parameters.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchObjectTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedParameterSettingFreeHarmonySearchObjectTests.cs" # Compute the value assigned to the tests.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020.md"
+    Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.0 -",
@@ -63,7 +63,7 @@ foreach ($forbidden in @(
     "10.0 * improvisation /"
 )) { # Finish collecting the input list before processing its entries.
     if ($optimizer.Contains($forbidden) -or
-        $parameters.Contains($forbidden)) {
+        $parameters.Contains($forbidden)) { # Look for the expected text or key in the selected input.
         throw "Object APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
@@ -84,8 +84,8 @@ foreach ($testMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
-$ids = @(
+$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
+$ids = @( # Set the ids for the operations that follow.
     "harmony-search-geem-kim-loganathan-2001",
     "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
     "global-best-harmony-search-omran-mahdavi-2008",
@@ -105,7 +105,7 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
 } # Finish the per-entry work before advancing the enumeration.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @($catalog.algorithms | Where-Object {
+    @($catalog.algorithms | Where-Object { # Compute the value assigned to the entry.
         [string]$_.id -eq
             "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020"
     })[0]
@@ -127,7 +127,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "specific",
     "0.1% full-range",
     "coordinate-wise",
-    "10.3390/app10072586"
+    "10.3390/app10072586" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Object APSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -135,11 +135,11 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "Object APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Object APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (7),(8),(9), minimization target semantics and object-only adaptive bandwidth executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

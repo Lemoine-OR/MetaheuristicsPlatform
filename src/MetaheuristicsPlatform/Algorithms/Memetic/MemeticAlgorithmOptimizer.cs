@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types
 /// configurable local improvement and Lamarckian/Baldwinian learning.
 /// </summary>
 public sealed class MemeticAlgorithmOptimizer<TSolution> :
-    IMetaheuristic<TSolution,MemeticAlgorithmParameters>
+    IMetaheuristic<TSolution,MemeticAlgorithmParameters> // Provide the IMetaheuristic<TSolution,MemeticAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for MemeticAlgorithmOptimizer within this type.
     private readonly MemeticGeneticExecutionExtension<TSolution> _memeticExtension;
     private readonly GenerationalGeneticAlgorithmOptimizer<TSolution> _engine;

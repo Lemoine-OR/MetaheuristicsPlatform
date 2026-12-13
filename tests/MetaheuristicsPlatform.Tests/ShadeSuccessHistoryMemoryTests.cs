@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ShadeSuccessHistoryMemoryTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ShadeSuccessHistoryMemoryTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MemoryInitializesEveryEntryToHalf()
+    public void MemoryInitializesEveryEntryToHalf() // Verify the scenario for memory initializes every entry to half.
     { // Set up the input and exercise the contract under test.
-        var memory =
+        var memory = // Keep the memory local to the operation that uses it below.
             new ShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
                 capacity: 100); // Set the capacity input explicitly for ShadeSuccessHistoryMemory.
 
@@ -31,9 +31,9 @@ public sealed class ShadeSuccessHistoryMemoryTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void UpdateWritesCurrentSlotAndWrapsCircularly()
+    public void UpdateWritesCurrentSlotAndWrapsCircularly() // Verify the scenario for update writes current slot and wraps circularly.
     { // Set up the input and exercise the contract under test.
-        var memory =
+        var memory = // Keep the memory local to the operation that uses it below.
             new ShadeSuccessHistoryMemory( // Construct the value used for memory before invoking its consumers.
                 capacity: 2); // Set the capacity input explicitly for ShadeSuccessHistoryMemory.
 

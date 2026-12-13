@@ -26,9 +26,9 @@ public interface IGraspCandidateEnumerator<TCandidate>
 /// part of Greedy Randomized Adaptive Search Procedures.
 /// </summary>
 public interface IGraspConstructionModel<
-    TSolution,
-    TCandidate,
-    TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TCandidate, // Keep the implementation generic over TCandidate.
+    TEnumerator> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IGraspConstructionModel within this type.
     /// <summary>Gets whether lower or higher greedy scores are preferred.</summary>

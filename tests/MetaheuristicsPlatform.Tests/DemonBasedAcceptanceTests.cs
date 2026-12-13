@@ -13,11 +13,11 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DemonBasedAcceptanceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DemonBasedAcceptanceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MinimizationAcceptsWorseningCandidateWithinCredit()
+    public void MinimizationAcceptsWorseningCandidateWithinCredit() // Verify the scenario for minimization accepts worsening candidate within credit.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(3.0);
-        var random = new FixedRandomSource();
-        var context = new TrajectoryAcceptanceContext(
+        var policy = new DemonAcceptancePolicy(3.0); // Keep the policy local to the operation that uses it below.
+        var random = new FixedRandomSource(); // Keep the random local to the operation that uses it below.
+        var context = new TrajectoryAcceptanceContext( // Keep the context local to the operation that uses it below.
             OptimizationSense.Minimize, 1, 10.0, 12.5, 9.0); // Read the minimize value for TrajectoryAcceptanceContext.
 
         Assert.True(policy.ShouldAccept(in context, random)); // Require the predicate for this scenario to hold.
@@ -25,20 +25,20 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MinimizationRejectsWorseningCandidateBeyondCredit()
+    public void MinimizationRejectsWorseningCandidateBeyondCredit() // Verify the scenario for minimization rejects worsening candidate beyond credit.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(2.0);
-        var context = new TrajectoryAcceptanceContext(
+        var policy = new DemonAcceptancePolicy(2.0); // Keep the policy local to the operation that uses it below.
+        var context = new TrajectoryAcceptanceContext( // Keep the context local to the operation that uses it below.
             OptimizationSense.Minimize, 1, 10.0, 12.5, 9.0); // Read the minimize value for TrajectoryAcceptanceContext.
 
         Assert.False(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AcceptedImprovementReplenishesCredit()
+    public void AcceptedImprovementReplenishesCredit() // Verify the scenario for accepted improvement replenishes credit.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(2.0);
-        var step = new TrajectoryStepResult(
+        var policy = new DemonAcceptancePolicy(2.0); // Keep the policy local to the operation that uses it below.
+        var step = new TrajectoryStepResult( // Keep the step local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 7.0, 7.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
@@ -49,10 +49,10 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AcceptedWorseningMoveSpendsCredit()
+    public void AcceptedWorseningMoveSpendsCredit() // Verify the scenario for accepted worsening move spends credit.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(5.0);
-        var step = new TrajectoryStepResult(
+        var policy = new DemonAcceptancePolicy(5.0); // Keep the policy local to the operation that uses it below.
+        var step = new TrajectoryStepResult( // Keep the step local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 13.0, 13.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
@@ -63,10 +63,10 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RejectedCandidateLeavesCreditUnchanged()
+    public void RejectedCandidateLeavesCreditUnchanged() // Verify the scenario for rejected candidate leaves credit unchanged.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(2.0);
-        var step = new TrajectoryStepResult(
+        var policy = new DemonAcceptancePolicy(2.0); // Keep the policy local to the operation that uses it below.
+        var step = new TrajectoryStepResult( // Keep the step local to the operation that uses it below.
             false, true, false, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 13.0, 10.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
@@ -77,19 +77,19 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AcceptedMovesPreserveMinimizationEnergyInvariant()
+    public void AcceptedMovesPreserveMinimizationEnergyInvariant() // Verify the scenario for accepted moves preserve minimization energy invariant.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(4.0);
-        const double initialTotal = 10.0 + 4.0;
+        var policy = new DemonAcceptancePolicy(4.0); // Keep the policy local to the operation that uses it below.
+        const double initialTotal = 10.0 + 4.0; // Keep the initial total local to the operation that uses it below.
 
-        var improve = new TrajectoryStepResult(
+        var improve = new TrajectoryStepResult( // Keep the improve local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 8.0, 8.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
         policy.CompleteTransition(OptimizationSense.Minimize, in improve);
         Assert.Equal(initialTotal, 8.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
 
-        var worsen = new TrajectoryStepResult(
+        var worsen = new TrajectoryStepResult( // Keep the worsen local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             8.0, 11.0, 11.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
@@ -98,18 +98,18 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationMirrorsDemonEnergyOrientation()
+    public void MaximizationMirrorsDemonEnergyOrientation() // Verify the scenario for maximization mirrors demon energy orientation.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(3.0);
-        var accept = new TrajectoryAcceptanceContext(
+        var policy = new DemonAcceptancePolicy(3.0); // Keep the policy local to the operation that uses it below.
+        var accept = new TrajectoryAcceptanceContext( // Keep the accept local to the operation that uses it below.
             OptimizationSense.Maximize, 1, 10.0, 8.0, 12.0); // Read the maximize value for TrajectoryAcceptanceContext.
-        var reject = new TrajectoryAcceptanceContext(
+        var reject = new TrajectoryAcceptanceContext( // Keep the reject local to the operation that uses it below.
             OptimizationSense.Maximize, 1, 10.0, 6.0, 12.0); // Read the maximize value for TrajectoryAcceptanceContext.
 
         Assert.True(policy.ShouldAccept(in accept, new FixedRandomSource())); // Require the predicate for this scenario to hold.
         Assert.False(policy.ShouldAccept(in reject, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
 
-        var step = new TrajectoryStepResult(
+        var step = new TrajectoryStepResult( // Keep the step local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 8.0, 8.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
@@ -118,19 +118,19 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AcceptedMovesPreserveMaximizationEnergyInvariant()
+    public void AcceptedMovesPreserveMaximizationEnergyInvariant() // Verify the scenario for accepted moves preserve maximization energy invariant.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(4.0);
-        const double initialTotal = -10.0 + 4.0;
+        var policy = new DemonAcceptancePolicy(4.0); // Keep the policy local to the operation that uses it below.
+        const double initialTotal = -10.0 + 4.0; // Keep the initial total local to the operation that uses it below.
 
-        var improve = new TrajectoryStepResult(
+        var improve = new TrajectoryStepResult( // Keep the improve local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 12.0, 12.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
         policy.CompleteTransition(OptimizationSense.Maximize, in improve);
         Assert.Equal(initialTotal, -12.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
 
-        var worsen = new TrajectoryStepResult(
+        var worsen = new TrajectoryStepResult( // Keep the worsen local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             12.0, 9.0, 9.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
@@ -139,15 +139,15 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ZeroInitialCreditStillAcceptsImprovementsAndAccumulatesBudget()
+    public void ZeroInitialCreditStillAcceptsImprovementsAndAccumulatesBudget() // Verify the scenario for zero initial credit still accepts improvements and accumulates budget.
     { // Set up the input and exercise the contract under test.
-        var policy = new DemonAcceptancePolicy(0.0);
-        var context = new TrajectoryAcceptanceContext(
+        var policy = new DemonAcceptancePolicy(0.0); // Keep the policy local to the operation that uses it below.
+        var context = new TrajectoryAcceptanceContext( // Keep the context local to the operation that uses it below.
             OptimizationSense.Minimize, 1, 10.0, 7.0, 7.0); // Read the minimize value for TrajectoryAcceptanceContext.
 
         Assert.True(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this scenario to hold.
 
-        var step = new TrajectoryStepResult(
+        var step = new TrajectoryStepResult( // Keep the step local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 7.0, 7.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
@@ -156,16 +156,16 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExactDeltaRejectionDoesNotApplyMove()
+    public void ExactDeltaRejectionDoesNotApplyMove() // Verify the scenario for exact delta rejection does not apply move.
     { // Set up the input and exercise the contract under test.
-        var op = new CountingIntMoveOperator();
-        var algorithm = new DemonBasedAcceptanceOptimizer<int,int,int>(
+        var op = new CountingIntMoveOperator(); // Keep the op local to the operation that uses it below.
+        var algorithm = new DemonBasedAcceptanceOptimizer<int,int,int>( // Keep the algorithm local to the operation that uses it below.
             new ConstantInitial(0), // Construct the value consumed as input 1 to DemonBasedAcceptanceOptimizer<int,int,int>.
             new ConstantMove(+10), // Construct the value consumed as input 2 to DemonBasedAcceptanceOptimizer<int,int,int>.
             op, // Supply op as input 3 to DemonBasedAcceptanceOptimizer<int,int,int>.
             new IntDelta()); // Construct the value consumed as input 4 to DemonBasedAcceptanceOptimizer<int,int,int>.
 
-        var result = algorithm.Optimize(
+        var result = algorithm.Optimize( // Keep the result local to the operation that uses it below.
             new MinProblem(), // Construct the value consumed as input 1 to Optimize.
             new DemonAcceptanceParameters { InitialCredit = 1.0 }, // Construct the value consumed as input 2 to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -178,13 +178,13 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StableIdAndCatalogExposeDemonBasedAcceptance()
+    public void StableIdAndCatalogExposeDemonBasedAcceptance() // Verify the scenario for stable id and catalog expose demon based acceptance.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "demon-based-acceptance-talbi-2009", // Supply the expected value from the fixture's contract.
             MetaheuristicAlgorithmIds.DemonBasedAcceptance); // Read the observed result to compare against the expectation.
 
-        var entry = MetaheuristicCatalog.GetRequired(
+        var entry = MetaheuristicCatalog.GetRequired( // Keep the entry local to the operation that uses it below.
             MetaheuristicAlgorithmIds.DemonBasedAcceptance); // Use MetaheuristicAlgorithmIds's demon based acceptance as an input to GetRequired.
 
         Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
@@ -192,7 +192,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidCreditIsRejected()
+    public void InvalidCreditIsRejected() // Verify the scenario for invalid credit is rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new DemonAcceptanceParameters { InitialCredit = -1.0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -210,17 +210,17 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
 
     private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
     { // Keep scenario setup and checks for ConstantInitial together.
-        private readonly int _value;
+        private readonly int _value; // Retain the fixture's value for use across its operations.
         public ConstantInitial(int value) => _value = value;
-        public int Create(IOptimizationProblem<int> problem, IRandomSource random) => _value;
+        public int Create(IOptimizationProblem<int> problem, IRandomSource random) => _value; // Construct the  consumed by the caller.
     } // End the fixture scope for ConstantInitial.
 
     private sealed class ConstantMove : IStochasticNeighborhood<int,int>
     { // Keep scenario setup and checks for ConstantMove together.
-        private readonly int _move;
+        private readonly int _move; // Retain the fixture's move for use across its operations.
         public ConstantMove(int move) => _move = move;
 
-        public bool TrySampleMove(in int solution, IRandomSource random, out int move)
+        public bool TrySampleMove(in int solution, IRandomSource random, out int move) // Attempt sample move and expose the outcome to the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = _move; // Set the move for later work on this path.
             return true; // Report that the attempted operation succeeded.
@@ -229,8 +229,8 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
 
     private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
     { // Keep scenario setup and checks for CountingIntMoveOperator together.
-        public int ApplyCalls { get; private set; }
-        public int UndoCalls { get; private set; }
+        public int ApplyCalls { get; private set; } // Expose the apply calls through this member.
+        public int UndoCalls { get; private set; } // Expose the undo calls through this member.
 
         public int CaptureUndo(in int solution, in int move) => solution;
 
@@ -249,7 +249,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
 
     private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
     { // Keep scenario setup and checks for IntDelta together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move, // Receive the move through the int contract.
@@ -262,14 +262,14 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
 
     private sealed class FixedRandomSource : IRandomSource
     { // Keep scenario setup and checks for FixedRandomSource together.
-        public ulong Seed => 1UL;
-        public int NextDoubleCalls { get; private set; }
+        public ulong Seed => 1UL; // Expose the seed through this member.
+        public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
         public ulong NextUInt64() => 0UL;
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
             NextDoubleCalls++;
-            return 0.0;
+            return 0.0; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(int exclusiveMax) => 0;

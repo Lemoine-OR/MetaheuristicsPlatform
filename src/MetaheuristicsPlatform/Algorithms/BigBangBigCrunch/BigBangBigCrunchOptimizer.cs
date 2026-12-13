@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.BigBangBigCrunch; // Keep the follow
 /// <summary>Implements Big Bang-Big Crunch for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alternating random expansion and a shrinking Big-Crunch representative</remarks>
 public sealed class BigBangBigCrunchOptimizer :
-    IMetaheuristic<double[], BigBangBigCrunchParameters>
+    IMetaheuristic<double[], BigBangBigCrunchParameters> // Provide the IMetaheuristic<double[], BigBangBigCrunchParameters> contract through this implementation.
 { // Keep the implementation and owned state for BigBangBigCrunchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,23 +58,23 @@ public sealed class BigBangBigCrunchOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("BB-BC requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("BB-BC requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
-        int n = parameters.PopulationSize;
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
         double[][] population = CreatePopulation(n, dimension); // Compute the parent population once for the operations that follow.
-        double[][] nextPopulation = CreatePopulation(n, dimension);
+        double[][] nextPopulation = CreatePopulation(n, dimension); // Keep the next population local to the operation that uses it below.
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
-        double[] nextObjectives = new double[n];
-        double[] representative = new double[dimension];
+        double[] nextObjectives = new double[n]; // Keep the next objectives local to the operation that uses it below.
+        double[] representative = new double[dimension]; // Keep the representative local to the operation that uses it below.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new BigBangBigCrunchState(
+        var state = new BigBangBigCrunchState( // Keep the state local to the operation that uses it below.
             0, BigBangBigCrunchPhase.Initialization, n, 1.0, null); // Supply this fixed value at argument 1 of BigBangBigCrunchState.
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -82,7 +82,7 @@ public sealed class BigBangBigCrunchOptimizer :
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, population[i]);
             objectives[i] = context.Evaluate(population[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -94,7 +94,7 @@ public sealed class BigBangBigCrunchOptimizer :
 
             int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             Array.Copy(population[bestIndex], representative, dimension);
-            double radiusFactor = parameters.Alpha / iteration;
+            double radiusFactor = parameters.Alpha / iteration; // Keep the radius factor local to the operation that uses it below.
 
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
                 iteration - 1, // Pass the difference of these values to BigBangBigCrunchState.
@@ -103,14 +103,14 @@ public sealed class BigBangBigCrunchOptimizer :
                 radiusFactor, // Carry the computed radius factor into BigBangBigCrunchState.
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            ReadOnlySpan<double> lower = searchSpace.LowerBounds;
-            ReadOnlySpan<double> upper = searchSpace.UpperBounds;
+            ReadOnlySpan<double> lower = searchSpace.LowerBounds; // Keep the lower local to the operation that uses it below.
+            ReadOnlySpan<double> upper = searchSpace.UpperBounds; // Keep the upper local to the operation that uses it below.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    double z = NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble());
+                    double z = NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble()); // Keep the z local to the operation that uses it below.
                     nextPopulation[i][d] = // Store this step's value in the selected entry of nextPopulation[i].
                         representative[d] + // Include this value in the accumulated sum.
                         z * radiusFactor * (upper[d] - lower[d]); // Add this contribution to the preceding terms.
@@ -128,7 +128,7 @@ public sealed class BigBangBigCrunchOptimizer :
             (population, nextPopulation) = (nextPopulation, population);
             (objectives, nextObjectives) = (nextObjectives, objectives);
 
-            int currentBest = BestIndex(objectives, problem.Sense);
+            int currentBest = BestIndex(objectives, problem.Sense); // Keep the current best local to the operation that uses it below.
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
                 BigBangBigCrunchPhase.CompletedIteration, // Read the completed iteration value for BigBangBigCrunchState.
@@ -137,8 +137,8 @@ public sealed class BigBangBigCrunchOptimizer :
                 objectives[currentBest]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(state.RepresentativeFitness, state);
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
-            if (iterationStop.ShouldStop)
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -149,9 +149,9 @@ public sealed class BigBangBigCrunchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreatePopulation(int count, int dimension)
+    private static double[][] CreatePopulation(int count, int dimension) // Construct the population consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreatePopulation.
-        double[][] result = new double[count][];
+        double[][] result = new double[count][]; // Keep the result local to the operation that uses it below.
         for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
@@ -166,11 +166,11 @@ public sealed class BigBangBigCrunchOptimizer :
 
     private static double NextStandardNormal(double u1Raw, double u2)
     { // Prepare the local state needed to produce the result of NextStandardNormal.
-        double u1 = 1.0 - u1Raw;
+        double u1 = 1.0 - u1Raw; // Keep the u1 local to the operation that uses it below.
         return Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2); // Return the computed value without retaining local intermediate state.
     } // End NextStandardNormal after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("BB-BC requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

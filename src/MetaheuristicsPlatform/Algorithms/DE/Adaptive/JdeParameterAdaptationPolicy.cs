@@ -23,7 +23,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// DOI: 10.1109/TEVC.2006.872133.
 /// </remarks>
 public sealed class JdeParameterAdaptationPolicy :
-    IDeParameterAdaptationPolicy
+    IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for JdeParameterAdaptationPolicy within this type.
     private readonly DeControlParameters _initialParameters;
 
@@ -66,7 +66,7 @@ public sealed class JdeParameterAdaptationPolicy :
                 nameof(differentialWeightRange)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        double maximumDifferentialWeight =
+        double maximumDifferentialWeight = // Keep the maximum differential weight local to the operation that uses it below.
             differentialWeightLowerBound + // Include the differential weight lower bound in the accumulated sum.
             differentialWeightRange; // Include the differential weight range in the accumulated sum.
 
@@ -99,12 +99,12 @@ public sealed class JdeParameterAdaptationPolicy :
     } // Complete JdeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
-    public string Id =>
-        "jde-brest-2006";
+    public string Id => // Expose the id through this member.
+        "jde-brest-2006"; // Resolve the value returned as the id.
 
     /// <summary>Gets the adaptation strategy category.</summary>
-    public DeParameterAdaptationKind Kind =>
-        DeParameterAdaptationKind.SelfAdaptive;
+    public DeParameterAdaptationKind Kind => // Expose the kind through this member.
+        DeParameterAdaptationKind.SelfAdaptive; // Resolve the value returned as the kind.
 
     /// <summary>The lower endpoint used when resampling the differential weight.</summary>
     public double DifferentialWeightLowerBound { get; } // The lower endpoint used when resampling the differential weight.
@@ -119,8 +119,8 @@ public sealed class JdeParameterAdaptationPolicy :
     public double CrossoverAdaptationProbability { get; } // The probability of resampling a target's crossover probability.
 
     /// <summary>The differential weight and crossover probability used before per-target adaptation.</summary>
-    public DeControlParameters InitialParameters =>
-        _initialParameters;
+    public DeControlParameters InitialParameters => // Expose the initial parameters through this member.
+        _initialParameters; // Resolve the value returned as the initial parameters.
 
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
@@ -143,7 +143,7 @@ public sealed class JdeParameterAdaptationPolicy :
                 target, // Pass the target candidate index to SetParent.
                 in _initialParameters); // Pass _initialParameters by read-only reference to SetParent.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in _initialParameters); // Pass _initialParameters by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -169,7 +169,7 @@ public sealed class JdeParameterAdaptationPolicy :
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            DeControlParameters parent =
+            DeControlParameters parent = // Keep the parent local to the operation that uses it below.
                 buffers.GetParent( // Compute parent from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetParent.
 
@@ -178,19 +178,19 @@ public sealed class JdeParameterAdaptationPolicy :
                     target); // Pass the target candidate index to Get.
 
             // Consume the four paper variables in stable order.
-            double rand1 =
+            double rand1 = // Keep the rand1 local to the operation that uses it below.
                 random.NextDouble(); // Draw the stochastic input from the current random source.
 
-            double rand2 =
+            double rand2 = // Keep the rand2 local to the operation that uses it below.
                 random.NextDouble(); // Draw the stochastic input from the current random source.
 
-            double rand3 =
+            double rand3 = // Keep the rand3 local to the operation that uses it below.
                 random.NextDouble(); // Draw the stochastic input from the current random source.
 
-            double rand4 =
+            double rand4 = // Keep the rand4 local to the operation that uses it below.
                 random.NextDouble(); // Draw the stochastic input from the current random source.
 
-            double trialF =
+            double trialF = // Keep the trial f local to the operation that uses it below.
                 rand2 < // Resolve trial f using the condition that selects the appropriate value.
                     DifferentialWeightAdaptationProbability // Use the differential weight adaptation probability on the right side of the range comparison.
                     ? DifferentialWeightLowerBound + // Use this value when the preceding condition holds.
@@ -198,18 +198,18 @@ public sealed class JdeParameterAdaptationPolicy :
                         DifferentialWeightRange // Use the differential weight range as a factor in the product.
                     : parent.DifferentialWeight; // Use this alternative when the preceding condition fails.
 
-            double trialCr =
+            double trialCr = // Keep the trial cr local to the operation that uses it below.
                 rand4 < // Resolve trial cr using the condition that selects the appropriate value.
                     CrossoverAdaptationProbability // Use the crossover adaptation probability on the right side of the range comparison.
                     ? rand3 // Use this value when the preceding condition holds.
                     : parent.CrossoverProbability; // Use this alternative when the preceding condition fails.
 
-            var trial =
+            var trial = // Keep the trial local to the operation that uses it below.
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     trialF, // Supply trialF as input 1 to DeControlParameters.
                     trialCr); // Supply trialCr as input 2 to DeControlParameters.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -242,8 +242,8 @@ public sealed class JdeParameterAdaptationPolicy :
              target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            ref readonly DeSelectionFeedback item =
-                ref feedback[target];
+            ref readonly DeSelectionFeedback item = // Keep the item local to the operation that uses it below.
+                ref feedback[target]; // Provide the initial value for the item.
 
             if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -260,7 +260,7 @@ public sealed class JdeParameterAdaptationPolicy :
         } // Finish the current indexed update before advancing target.
     } // Finish publication of this operation's outcome.
 
-    private static void ValidateProbability(
+    private static void ValidateProbability( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
@@ -273,7 +273,7 @@ public sealed class JdeParameterAdaptationPolicy :
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void ValidateActivePopulation(
+    private static void ValidateActivePopulation( // Check the supplied state or options before letting downstream operations use them.
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.

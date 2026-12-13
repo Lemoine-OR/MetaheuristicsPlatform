@@ -76,18 +76,18 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Composition node IDs must be unique."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        HashSet<string> ids = Nodes.Select(x => x.NodeId).ToHashSet(StringComparer.Ordinal);
+        HashSet<string> ids = Nodes.Select(x => x.NodeId).ToHashSet(StringComparer.Ordinal); // Keep the ids local to the operation that uses it below.
         if (Edges.Any(x => !ids.Contains(x.FromNodeId) || !ids.Contains(x.ToNodeId))) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Composition edges must reference declared nodes."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        Dictionary<string, List<string>> graph =
+        Dictionary<string, List<string>> graph = // Keep the graph local to the operation that uses it below.
             ids.ToDictionary(x => x, _ => new List<string>(), StringComparer.Ordinal); // Use the result of ToDictionary as the graph for subsequent work.
         foreach (ReferenceCompositionEdge edge in Edges) // Process each edge from the supplied sequence.
-            graph[edge.FromNodeId].Add(edge.ToNodeId);
+            graph[edge.FromNodeId].Add(edge.ToNodeId); // Retain the supplied entry in the destination collection.
 
-        HashSet<string> visiting = new(StringComparer.Ordinal);
-        HashSet<string> visited = new(StringComparer.Ordinal);
+        HashSet<string> visiting = new(StringComparer.Ordinal); // Keep the visiting local to the operation that uses it below.
+        HashSet<string> visited = new(StringComparer.Ordinal); // Keep the visited local to the operation that uses it below.
 
         foreach (string id in ids) // Process each id from the supplied sequence.
             Visit(id, graph, visiting, visited);
@@ -108,7 +108,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         foreach (string next in graph[id]) // Process each next from the supplied sequence.
             Visit(next, graph, visiting, visited);
 
-        visiting.Remove(id);
-        visited.Add(id);
+        visiting.Remove(id); // Exclude the selected entry from the collection before later consumers inspect it.
+        visited.Add(id); // Retain the supplied entry in the destination collection.
     } // Return control to the caller after Visit completes.
 } // End the scope of the members that make up CrossFamilyCompositionContract.

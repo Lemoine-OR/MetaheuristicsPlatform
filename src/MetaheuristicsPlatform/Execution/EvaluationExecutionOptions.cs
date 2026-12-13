@@ -7,18 +7,18 @@ namespace MetaheuristicsPlatform.Execution; // Keep the following types in the M
 public sealed class EvaluationExecutionOptions
 { // Keep the implementation and owned state for EvaluationExecutionOptions within this type.
     /// <summary>Gets the requested scheduling mode, with automatic selection by default.</summary>
-    public EvaluationExecutionMode Mode { get; init; } =
+    public EvaluationExecutionMode Mode { get; init; } = // Expose the mode through this member.
         EvaluationExecutionMode.Auto;
 
     /// <summary>
     /// -1 delegates worker count to .NET; positive values cap concurrency.
     /// </summary>
-    public int MaxDegreeOfParallelism { get; init; } = -1;
+    public int MaxDegreeOfParallelism { get; init; } = -1; // Expose the max degree of parallelism through this member.
 
     /// <summary>
     /// Number of coarse ranges per worker for low-variability evaluation.
     /// </summary>
-    public int RangesPerWorker { get; init; } = 4;
+    public int RangesPerWorker { get; init; } = 4; // Expose the ranges per worker through this member.
 
     /// <summary>Checks the worker limit and coarse-range configuration.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The worker limit is zero or below minus one, or the ranges per worker is nonpositive.</exception>

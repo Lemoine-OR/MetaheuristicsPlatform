@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ImprovedHarmonySearchDifferentialMutationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesStableIdAndDoi()
+    public void DescriptorUsesStableIdAndDoi() // Verify the scenario for descriptor uses stable id and doi.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new ImprovedHarmonySearchDifferentialMutationOptimizer();
+        var optimizer = new ImprovedHarmonySearchDifferentialMutationOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -20,7 +20,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneImprovisationAddsOneEvaluation()
+    public void OneImprovisationAddsOneEvaluation() // Verify the scenario for one improvisation adds one evaluation.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchDifferentialMutationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -38,35 +38,35 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first = RunDeterministic();
-        OptimizationResult<double[]> second = RunDeterministic();
+        OptimizationResult<double[]> first = RunDeterministic(); // Keep the first local to the operation that uses it below.
+        OptimizationResult<double[]> second = RunDeterministic(); // Keep the second local to the operation that uses it below.
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesScientificIdentity()
+    public void FactoryCreatesScientificIdentity() // Verify the scenario for factory creates scientific identity.
     { // Set up the input and exercise the contract under test.
-        var instance =
+        var instance = // Keep the instance local to the operation that uses it below.
             MetaheuristicFactory.Create<ImprovedHarmonySearchDifferentialMutationOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ImprovedHarmonySearchDifferentialMutation); // Use MetaheuristicAlgorithmIds's improved harmony search differential mutation as an input to Create.
         Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", instance.Descriptor.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ScaleFactorRangeIsPointSixToOne()
+    public void ScaleFactorRangeIsPointSixToOne() // Verify the scenario for scale factor range is point six to one.
     { // Set up the input and exercise the contract under test.
-        var random = new MetaheuristicsPlatform.Random.Xoshiro256StarStarRandomSource(456UL);
+        var random = new MetaheuristicsPlatform.Random.Xoshiro256StarStarRandomSource(456UL); // Keep the random local to the operation that uses it below.
 
         for (int i = 0; i < 1000; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double scaleFactor = 0.6 + (0.4 * random.NextDouble());
+            double scaleFactor = 0.6 + (0.4 * random.NextDouble()); // Keep the scale factor local to the operation that uses it below.
             Assert.InRange(scaleFactor, 0.6, 1.0); // Verify that the observed value lies within the specified interval.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationIsRejected()
+    public void MaximizationIsRejected() // Verify the scenario for maximization is rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<NotSupportedException>(() => // Check how the operation rejects this invalid input or state.
             new ImprovedHarmonySearchDifferentialMutationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -88,7 +88,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
             new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-    private static ImprovedHarmonySearchDifferentialMutationParameters CreateShortParameters() =>
+    private static ImprovedHarmonySearchDifferentialMutationParameters CreateShortParameters() => // Construct the short parameters consumed by the caller.
         new ImprovedHarmonySearchDifferentialMutationParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
@@ -97,7 +97,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem CreateLinear(
+    private static ContinuousOptimizationProblem CreateLinear( // Construct the linear consumed by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform(4, -5.0, 5.0), // Use the value computed by Uniform as argument 1.

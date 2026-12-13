@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning; // Keep t
 /// <summary>Implements Comprehensive Learning Particle Swarm Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Multimodal bounded continuous global optimization using dimension-wise exemplars learned from different particles</remarks>
 public sealed class ComprehensiveLearningParticleSwarmOptimizer :
-    IMetaheuristic<double[], ComprehensiveLearningPsoParameters>
+    IMetaheuristic<double[], ComprehensiveLearningPsoParameters> // Provide the IMetaheuristic<double[], ComprehensiveLearningPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for ComprehensiveLearningParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,24 +58,24 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("CLPSO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
-        int n = parameters.SwarmSize;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
+        int n = parameters.SwarmSize; // Keep the n local to the operation that uses it below.
         double[] lower = searchSpace.LowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
         double[] upper = searchSpace.UpperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
 
         double[][] positions = CreateMatrix(n, dimension); // Compute the particle coordinates once for the operations that follow.
         double[][] velocities = CreateMatrix(n, dimension); // Compute the particle velocity data once for the operations that follow.
         double[][] personalBest = CreateMatrix(n, dimension); // Compute the particle's historical best state once for the operations that follow.
-        double[] personalBestFitness = new double[n];
-        int[][] exemplar = CreateIndexMatrix(n, dimension);
-        int[] stagnation = new int[n];
+        double[] personalBestFitness = new double[n]; // Keep the personal best fitness local to the operation that uses it below.
+        int[][] exemplar = CreateIndexMatrix(n, dimension); // Keep the exemplar local to the operation that uses it below.
+        int[] stagnation = new int[n]; // Keep the stagnation local to the operation that uses it below.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new ComprehensiveLearningPsoState(0, n, null);
+        var state = new ComprehensiveLearningPsoState(0, n, null); // Keep the state local to the operation that uses it below.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
@@ -84,7 +84,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
-                double maxVelocity =
+                double maxVelocity = // Keep the max velocity local to the operation that uses it below.
                     (upper[d] - lower[d]) * // Use this value as a factor in the product.
                     parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
@@ -111,7 +111,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double inertia =
+            double inertia = // Keep the inertia local to the operation that uses it below.
                 ComprehensiveLearningPsoSchedule.InertiaWeight( // Compute inertia from the inputs supplied in the following call.
                     iteration - 1, // Pass the difference of these values to InertiaWeight.
                     parameters.MaximumIterations, // Pass the configured iteration limit to InertiaWeight.
@@ -134,7 +134,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    int guide = exemplar[particle][d];
+                    int guide = exemplar[particle][d]; // Keep the guide local to the operation that uses it below.
                     velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                         inertia * velocities[particle][d] + // Compute the next selected buffer entry from the following expression.
                         parameters.AccelerationCoefficient * // Use this value as a factor in the product.
@@ -167,7 +167,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
             state = new ComprehensiveLearningPsoState(iteration, n, personalBestFitness[bestIndex]); // Update the current algorithm state for the current search step.
             context.CompleteIteration(personalBestFitness[bestIndex], state);
 
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
         } // Finish the current indexed update before advancing iteration.
 
@@ -185,18 +185,18 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Limit intermediate state for RefreshExemplars to the current operation.
-        double pc =
+        double pc = // Keep the pc local to the operation that uses it below.
             ComprehensiveLearningPsoSchedule.LearningProbability( // Use the result of LearningProbability as the pc for subsequent work.
                 particle, swarmSize); // Pass the index of the particle being processed to LearningProbability.
 
-        bool learnsFromOther = false;
+        bool learnsFromOther = false; // Keep the learns from other local to the operation that uses it below.
 
         for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
             if (context.Random.NextDouble() < pc) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
-                int first = RandomOtherParticle(particle, swarmSize, context);
-                int second = RandomOtherParticle(particle, swarmSize, context);
+                int first = RandomOtherParticle(particle, swarmSize, context); // Keep the first local to the operation that uses it below.
+                int second = RandomOtherParticle(particle, swarmSize, context); // Keep the second local to the operation that uses it below.
                 while (second == first) // Recheck the continuation condition before performing another pass.
                     second = RandomOtherParticle(particle, swarmSize, context); // Replace the second with the value returned by RandomOtherParticle.
 
@@ -217,11 +217,11 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
         if (!learnsFromOther) // Handle the case rejected by the predicate.
         { // Keep the work that depends on this condition within the guarded path.
-            int d = (int)(context.Random.NextDouble() * dimension);
+            int d = (int)(context.Random.NextDouble() * dimension); // Keep the d local to the operation that uses it below.
             if (d >= dimension) d = dimension - 1; // Enter this case when the value reaches the upper side of the comparison boundary.
 
-            int first = RandomOtherParticle(particle, swarmSize, context);
-            int second = RandomOtherParticle(particle, swarmSize, context);
+            int first = RandomOtherParticle(particle, swarmSize, context); // Keep the first local to the operation that uses it below.
+            int second = RandomOtherParticle(particle, swarmSize, context); // Keep the second local to the operation that uses it below.
             while (second == first) // Recheck the continuation condition before performing another pass.
                 second = RandomOtherParticle(particle, swarmSize, context); // Replace the second with the value returned by RandomOtherParticle.
 
@@ -240,26 +240,26 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         OptimizationContext<double[]> context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of RandomOtherParticle.
         int candidate;
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             candidate = (int)(context.Random.NextDouble() * swarmSize); // Update the candidate solution for the current search step.
             if (candidate >= swarmSize) candidate = swarmSize - 1; // Enter this case when the value reaches the upper side of the comparison boundary.
         } // Evaluate the continuation rule after completing this attempt.
-        while (candidate == particle);
+        while (candidate == particle); // Use the condition to decide whether to repeat after the completed pass.
 
         return candidate; // Return the candidate solution to the caller.
     } // End RandomOtherParticle after resolving its result or failure path.
 
-    private static double[][] CreateMatrix(int rows, int columns)
+    private static double[][] CreateMatrix(int rows, int columns) // Construct the matrix consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateMatrix.
-        double[][] result = new double[rows][];
+        double[][] result = new double[rows][]; // Keep the result local to the operation that uses it below.
         for (int row = 0; row < rows; row++) result[row] = new double[columns]; // Process the indexed range using row to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int[][] CreateIndexMatrix(int rows, int columns)
+    private static int[][] CreateIndexMatrix(int rows, int columns) // Construct the index matrix consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateIndexMatrix.
-        int[][] result = new int[rows][];
+        int[][] result = new int[rows][]; // Keep the result local to the operation that uses it below.
         for (int row = 0; row < rows; row++) result[row] = new int[columns]; // Process the indexed range using row to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
@@ -272,7 +272,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("CLPSO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

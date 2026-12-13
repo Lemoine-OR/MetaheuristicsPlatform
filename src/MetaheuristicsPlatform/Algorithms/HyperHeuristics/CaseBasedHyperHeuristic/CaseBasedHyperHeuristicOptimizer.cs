@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.CaseBasedHyperHeuris
 /// <summary>Implements Case-Based Heuristic Selection for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class CaseBasedHyperHeuristicOptimizer :
-    IHyperHeuristicOptimizer<CaseBasedHyperHeuristicParameters>
+    IHyperHeuristicOptimizer<CaseBasedHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<CaseBasedHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for CaseBasedHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -66,22 +66,22 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
         HyperHeuristicCandidate best = // Keep the best available while comparing subsequent candidates.
             new(current.Solution.Clone(), current.Objective); // Construct the value used for the best solution retained so far before invoking its consumers.
-        List<string> trace = new(parameters.MaximumIterations);
-        int count = domain.Heuristics.Count;
-        List<CaseRecord> cases = new();
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
+        int count = domain.Heuristics.Count; // Keep the count local to the operation that uses it below.
+        List<CaseRecord> cases = new(); // Keep the cases local to the operation that uses it below.
 
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int selected = RetrieveCase(cases, domain.Describe(current.Solution), count, random);
+            int selected = RetrieveCase(cases, domain.Describe(current.Solution), count, random); // Keep the selected local to the operation that uses it below.
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
                     domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
-            double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
-            cases.Add(new CaseRecord(domain.Describe(current.Solution), selected, reward));
+            double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense); // Keep the reward local to the operation that uses it below.
+            cases.Add(new CaseRecord(domain.Describe(current.Solution), selected, reward)); // Retain the supplied entry in the destination collection.
             if (cases.Count > parameters.MaximumCases) cases.RemoveAt(0); // Enter this case when the value reaches the upper side of the comparison boundary.
             if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
 
@@ -94,7 +94,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
-            trace.Add(domain.Heuristics[selected].Id);
+            trace.Add(domain.Heuristics[selected].Id); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing iteration.
 
         return HyperHeuristicToolkit.Result( // Return the result of the operation configured by the following arguments.

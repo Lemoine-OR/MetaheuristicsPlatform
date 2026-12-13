@@ -10,12 +10,12 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoFlatSocialContextTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoFlatSocialContextTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FlatContext_ReadsParticleMajorBuffersWithoutCopy()
+    public void FlatContext_ReadsParticleMajorBuffersWithoutCopy() // Verify the scenario for flat context reads particle major buffers without copy.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new PsoSwarmBuffers(3, 2); // Construct the value used for the search workspace before invoking its consumers.
 
-        buffers.GetPosition(1)
+        buffers.GetPosition(1) // Access the selected particle's live coordinate storage.
             .CopyFrom(new[] { 4.0, 5.0 });
 
         buffers.GetPersonalBestPosition(2)
@@ -25,10 +25,10 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
         buffers.PersonalBestFitness[1] = 2.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
         buffers.PersonalBestFitness[2] = 1.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
 
-        var topology =
+        var topology = // Keep the topology local to the operation that uses it below.
             new FullyConnectedTopology(); // Construct the value used for topology before invoking its consumers.
 
-        NeighborhoodGraph graph =
+        NeighborhoodGraph graph = // Keep the graph local to the operation that uses it below.
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.

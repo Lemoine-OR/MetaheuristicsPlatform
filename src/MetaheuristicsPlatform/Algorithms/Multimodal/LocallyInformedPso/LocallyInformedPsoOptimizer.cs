@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso; // Ke
 /// <summary>Implements Distance-Based Locally Informed Particle Swarm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class LocallyInformedPsoOptimizer :
-    IMultimodalOptimizer<LocallyInformedPsoParameters>
+    IMultimodalOptimizer<LocallyInformedPsoParameters> // Provide the IMultimodalOptimizer<LocallyInformedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for LocallyInformedPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -52,17 +52,17 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-    List<MultimodalCandidate> swarm =
+    List<MultimodalCandidate> swarm = // Keep the swarm local to the operation that uses it below.
         MultimodalToolkit.Initialize( // Compute swarm from the inputs supplied in the following call.
             problem, // Provide the objective and representation used to prepare the algorithm state.
             parameters.SwarmSize, // Use the configured swarm size for this operation.
             random, // Use the caller's random stream when building the requested state or component.
             ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-    ReadOnlySpan<double> lower =
+    ReadOnlySpan<double> lower = // Read the lower endpoints through a non-owning view of the configured bounds.
         problem.SearchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
-    ReadOnlySpan<double> upper =
+    ReadOnlySpan<double> upper = // Read the upper endpoints through a non-owning view of the configured bounds.
         problem.SearchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
     for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
@@ -75,7 +75,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double[] leaderPosition =
+            double[] leaderPosition = // Keep the leader position local to the operation that uses it below.
                 LocallyInformedBest(swarm, i, parameters.NeighborhoodSize, problem.Sense, random); // Use the result of LocallyInformedBest as the leader position for subsequent work.
 
             for (int d = 0; // Process the indexed range using d to select the current entry.
@@ -132,7 +132,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-    double resultRadius =
+    double resultRadius = // Keep the result radius local to the operation that uses it below.
         parameters.NicheRadius; // Read the current niche radius into the local result radius.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
@@ -153,21 +153,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LocallyInformedBest.
-        int[] nearest =
+        int[] nearest = // Keep the nearest local to the operation that uses it below.
             MultimodalToolkit.NearestIndices( // Compute nearest from the inputs supplied in the following call.
                 swarm, // Supply swarm as input 1 to NearestIndices.
                 index, // Supply index as input 2 to NearestIndices.
                 neighborhoodSize); // Use the current neighborhood size for NearestIndices.
 
-        double[] informed =
+        double[] informed = // Keep the informed local to the operation that uses it below.
             new double[ // Reserve the ordered storage for informed before its entries are used.
-                swarm[index].Position.Length];
+                swarm[index].Position.Length]; // Use this size when allocating the corresponding dimension of the array.
 
-        double weightSum = 0.0;
+        double weightSum = 0.0; // Keep the weight sum local to the operation that uses it below.
 
         foreach (int neighbor in nearest) // Process each neighbor from the supplied sequence.
         { // Handle the current neighbor from the input sequence.
-            double quality =
+            double quality = // Keep the quality local to the operation that uses it below.
                 1.0 / // Use this value as the numerator.
                 (1.0 + // Use this denominator to scale the numerator.
                  Math.Abs( // Use the magnitude so the sign does not affect this quantity.
@@ -175,7 +175,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                          swarm[neighbor].PersonalBestObjective, // Read the personal best objective value for Key.
                          sense))); // Pass the objective direction to Key.
 
-            double weight =
+            double weight = // Keep the weight local to the operation that uses it below.
                 quality * // Use the quality as a factor in the product.
                 (0.5 + random.NextDouble()); // Use this value as a factor in the product.
 

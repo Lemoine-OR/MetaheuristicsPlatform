@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.CrowSearch; // Keep the following ty
 /// <summary>Implements Crow Search Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using personal hiding-place memory, crow following, flight length and awareness-controlled random relocation</remarks>
 public sealed class CrowSearchOptimizer :
-    IMetaheuristic<double[], CrowSearchParameters>
+    IMetaheuristic<double[], CrowSearchParameters> // Provide the IMetaheuristic<double[], CrowSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for CrowSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,24 +58,24 @@ public sealed class CrowSearchOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("CSA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("CSA requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
-        int n = parameters.PopulationSize;
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
         double[][] positions = CreatePopulation(n, dimension); // Compute the particle coordinates once for the operations that follow.
-        double[][] nextPositions = CreatePopulation(n, dimension);
-        double[][] memories = CreatePopulation(n, dimension);
+        double[][] nextPositions = CreatePopulation(n, dimension); // Keep the next positions local to the operation that uses it below.
+        double[][] memories = CreatePopulation(n, dimension); // Keep the memories local to the operation that uses it below.
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
-        double[] nextObjectives = new double[n];
-        double[] memoryObjectives = new double[n];
+        double[] nextObjectives = new double[n]; // Keep the next objectives local to the operation that uses it below.
+        double[] memoryObjectives = new double[n]; // Keep the memory objectives local to the operation that uses it below.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new CrowSearchState(
+        var state = new CrowSearchState( // Keep the state local to the operation that uses it below.
             0, CrowSearchPhase.Initialization, n, 0, null); // Supply this fixed value at argument 1 of CrowSearchState.
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -83,7 +83,7 @@ public sealed class CrowSearchOptimizer :
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, positions[i]);
             objectives[i] = context.Evaluate(positions[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             Array.Copy(positions[i], memories[i], dimension);
             memoryObjectives[i] = objectives[i]; // Store this step's value in the selected entry of memoryObjectives.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -91,7 +91,7 @@ public sealed class CrowSearchOptimizer :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        int randomRelocations = 0;
+        int randomRelocations = 0; // Keep the random relocations local to the operation that uses it below.
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -108,10 +108,10 @@ public sealed class CrowSearchOptimizer :
                 int followedCrow;
                 do { followedCrow = context.Random.NextInt32(n); } while (followedCrow == i);
 
-                double awarenessDraw = context.Random.NextDouble();
+                double awarenessDraw = context.Random.NextDouble(); // Keep the awareness draw local to the operation that uses it below.
                 if (awarenessDraw >= parameters.AwarenessProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that requires this condition separate from its alternative.
-                    double r = context.Random.NextDouble();
+                    double r = context.Random.NextDouble(); // Keep the r local to the operation that uses it below.
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         nextPositions[i][d] = // Store this step's value in the selected entry of nextPositions[i].
@@ -153,8 +153,8 @@ public sealed class CrowSearchOptimizer :
                 bestMemory); // Carry the computed best memory into CrowSearchState.
 
             context.CompleteIteration(bestMemory, state);
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
-            if (iterationStop.ShouldStop)
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -165,9 +165,9 @@ public sealed class CrowSearchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreatePopulation(int count, int dimension)
+    private static double[][] CreatePopulation(int count, int dimension) // Construct the population consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreatePopulation.
-        double[][] result = new double[count][];
+        double[][] result = new double[count][]; // Keep the result local to the operation that uses it below.
         for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
@@ -180,7 +180,7 @@ public sealed class CrowSearchOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestObjective after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("CSA requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

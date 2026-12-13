@@ -24,7 +24,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "constriction-particle-swarm-clerc-kennedy-2002"
         } # Finish matching the requested catalog identity.
@@ -52,10 +52,10 @@ $page = # Hold the rendered page text for the checks or updates below.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($requiredText in @(
-    "10.1109/4235.985692",
+    "10.1109/4235.985692", # Provide the recorded publication DOI for the current documentation entry.
     "constriction-particle-swarm-clerc-kennedy-2002",
     "## API example", # Require a usage example in the checked material.
-    "### Update equations / iterations"
+    "### Update equations / iterations" # Use this heading to identify and organize the associated documentation section.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $page.Contains($requiredText)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific page lacks required text '$requiredText'." # Report the missing marker so the affected input can be identified.

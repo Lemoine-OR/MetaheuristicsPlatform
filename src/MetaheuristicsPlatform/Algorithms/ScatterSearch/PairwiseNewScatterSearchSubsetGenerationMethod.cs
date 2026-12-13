@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 /// one reference point that is new since the preceding subset-generation round.
 /// </summary>
 public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
-    IScatterSearchSubsetGenerationMethod<TSolution>
+    IScatterSearchSubsetGenerationMethod<TSolution> // Provide the IScatterSearchSubsetGenerationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for PairwiseNewScatterSearchSubsetGenerationMethod within this type.
     /// <summary>Generates subsets from the current reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -15,7 +15,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
     { // Prepare the local state needed to produce the result of Generate.
         ArgumentNullException.ThrowIfNull(referenceSet); // Apply the ThrowIfNull guard before using the current inputs.
 
-        var subsets =
+        var subsets = // Keep the subsets local to the operation that uses it below.
             new List<ScatterSearchSubset<TSolution>>(); // Construct the value used for subsets before invoking its consumers.
 
         for (int i = 0; i < referenceSet.Count; i++) // Process the indexed range using i to select the current entry.
@@ -28,7 +28,7 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
-                subsets.Add(
+                subsets.Add( // Retain the supplied entry in the destination collection.
                     new ScatterSearchSubset<TSolution>( // Construct the value consumed as input 1 to Add.
                         new[] // Build the sequence from the typed elements supplied below.
                         { // List the values in the order expected by the receiving operation.

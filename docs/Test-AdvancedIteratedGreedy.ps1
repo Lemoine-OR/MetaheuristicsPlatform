@@ -27,14 +27,14 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
 } # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if([version]([string]$version.version) -lt [version]"0.38.0") { # Check the repository version against the guard used by this validator.
     throw "Advanced Iterated Greedy validation: expected version 0.38.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\AdvancedIteratedGreedyStrategies.cs" @( # Resolve this input relative to the repository before testing its content.
         "IIteratedGreedyDestructionSizePolicy", # Require this specific source or documentation marker in the checked file.
         "FixedIteratedGreedyDestructionSizePolicy", # Require this specific source or documentation marker in the checked file.
@@ -43,7 +43,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "DelegateIteratedGreedyPartialSolutionImprovement" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "_destructionSizePolicy", # Require this specific source or documentation marker in the checked file.
         "_partialSolutionImprovement", # Require this specific source or documentation marker in the checked file.
@@ -55,7 +55,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "improvementCountBeforeIteration" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\AdvancedIteratedGreedyTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "StagnationEscalatingDestructionSizeIncreasesAndCaps", # Require this specific source or documentation marker in the checked file.
         "LegacyConstructorKeepsFixedParameterDestructionSize", # Require this specific source or documentation marker in the checked file.
@@ -65,23 +65,23 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "ReviewedReferenceAuthorsAreExact" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyReferences.cs" # Compute the value assigned to the references.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "Kuo-Ching Ying; Shih-Wei Lin; Chen-Yang Cheng; Cheng-Ding He",
     "Xue-Lei Jing; Quan-Ke Pan; Liang Gao; Yu-Long Wang",
     "Yuan-Zhen Li; Quan-Ke Pan; Jun-Qing Li; Liang Gao; Mehmet Fatih Tasgetiren",
     "Sen Zhang; Bin Qian; Rong Hu; Kun Li; Jian-Bo Yang",
-    "10.1080/00207543.2014.948578",
-    "10.1016/j.asoc.2015.02.006",
-    "10.1016/j.cor.2016.12.021",
-    "10.1016/j.cie.2017.06.025",
-    "10.1016/j.omega.2018.03.004",
-    "10.1016/j.cor.2019.104767",
-    "10.1016/j.asoc.2020.106629",
-    "10.1016/j.swevo.2021.100874",
-    "10.1016/j.eswa.2025.130422"
+    "10.1080/00207543.2014.948578", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.asoc.2015.02.006", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.cor.2016.12.021", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.cie.2017.06.025", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.omega.2018.03.004", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.cor.2019.104767", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.asoc.2020.106629", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.swevo.2021.100874", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.eswa.2025.130422" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if(-not $references.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced Iterated Greedy validation: reference source is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -89,16 +89,16 @@ foreach($marker in @( # Check each required content marker against the generated
 } # Finish checking this marker before advancing the required list.
 
 if($references.Contains("Reviewed advanced Iterated Greedy lineage") -or
-   $references.Contains("Reviewed adaptive Iterated Greedy lineage")) {
+   $references.Contains("Reviewed adaptive Iterated Greedy lineage")) { # Look for the expected text or key in the selected input.
     throw "Advanced Iterated Greedy validation: placeholder bibliographic authors remain." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\advanced-iterated-greedy-catalog.json") |
+    (Read-Utf8 "docs\advanced-iterated-greedy-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = # Collect the records to inspect or render in the next stage.
-    @($catalog.entries)
+    @($catalog.entries) # Compute the value assigned to the entries.
 
 if([int]$catalog.implementedCount -ne 5 -or
    [int]$catalog.reviewedDeferredCount -ne 9 -or
@@ -106,8 +106,8 @@ if([int]$catalog.implementedCount -ne 5 -or
     throw "Advanced Iterated Greedy validation: expected 5 implemented + 9 reviewed/deferred = 14 entries." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-$ids =
-    @($entries | ForEach-Object { [string]$_.id })
+$ids = # Set the ids for the operations that follow.
+    @($entries | ForEach-Object { [string]$_.id }) # Compute the value assigned to the ids.
 
 foreach($id in @(
     "ig.destruction.fixed",
@@ -130,7 +130,7 @@ foreach($id in @(
     } # Continue only if this validation guard passes.
 } # Complete the work for the current stable identifier before moving to the next item.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-iterated-greedy-strategies.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_iterated_greedy_strategies", # Require this specific source or documentation marker in the checked file.
         "## Executable generic components", # Require the named section in the checked documentation.
@@ -139,7 +139,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1016/j.eswa.2025.130422" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedIteratedGreedyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "advanced-iterated-greedy-catalog.json", # Require this specific source or documentation marker in the checked file.
         "advanced-iterated-greedy-strategies.html", # Require this specific source or documentation marker in the checked file.
@@ -152,22 +152,22 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "Insert(" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-$documentationBuilder =
-    Read-Utf8 "docs\Build-AdvancedIteratedGreedyDocumentation.ps1"
+$documentationBuilder = # Set the documentation builder for the operations that follow.
+    Read-Utf8 "docs\Build-AdvancedIteratedGreedyDocumentation.ps1" # Compute the value assigned to the documentation builder.
 
-$legacyRenderedMarker =
-    '<div class="section"><h2>Mathematical details</h2>'
+$legacyRenderedMarker = # Set the legacy rendered marker for the operations that follow.
+    '<div class="section"><h2>Mathematical details</h2>' # Compute the value assigned to the legacy rendered marker.
 
 if($documentationBuilder.Contains($legacyRenderedMarker)) { # Check that this source or generated artifact contains the required marker.
     throw "Advanced Iterated Greedy validation: legacy one-line mathematical-details marker remains in the rendered-portal builder." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @( # Resolve this input relative to the repository before testing its content.
         "@subpage advanced_iterated_greedy_strategies" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "README.md" @(
+Require-Contains "README.md" @( # Invoke Require-Contains with the inputs selected on this path.
     "Advanced Iterated Greedy Strategies", # Require this specific source or documentation marker in the checked file.
     "components/advanced-iterated-greedy-strategies.html", # Require this specific source or documentation marker in the checked file.
     "ig.*" # Require this specific source or documentation marker in the checked file.

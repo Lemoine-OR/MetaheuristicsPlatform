@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Knea; // Keep the fol
 /// <summary>Implements Knee Point Driven Evolutionary Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class KneaOptimizer :
-    IMultiobjectiveOptimizer<KneaParameters>
+    IMultiobjectiveOptimizer<KneaParameters> // Provide the IMultiobjectiveOptimizer<KneaParameters> contract through this implementation.
 { // Keep the implementation and owned state for KneaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -57,7 +57,7 @@ public sealed class KneaOptimizer :
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -74,25 +74,25 @@ public sealed class KneaOptimizer :
                 parameters.KneePreference, // Use the configured knee preference for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            List<MoCandidate> offspring =
+            List<MoCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < // Recheck the continuation condition before performing another pass.
                    parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate first =
-                    population[
+                MoCandidate first = // Keep the first local to the operation that uses it below.
+                    population[ // Provide the initial value for the first.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                MoCandidate second =
-                    population[
+                MoCandidate second = // Keep the second local to the operation that uses it below.
+                    population[ // Provide the initial value for the second.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position, // Use first's position as an input to SbxChild.
                         second.Position, // Use second's position as an input to SbxChild.
@@ -108,16 +108,16 @@ public sealed class KneaOptimizer :
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            List<MoCandidate> union =
+            List<MoCandidate> union = // Keep the union local to the operation that uses it below.
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population); // Append the supplied group of entries in one operation.
@@ -148,12 +148,12 @@ public sealed class KneaOptimizer :
         double preference, // Receive the preference through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
-        List<List<MoCandidate>> fronts =
+        List<List<MoCandidate>> fronts = // Keep the fronts local to the operation that uses it below.
             MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
                 candidates, // Supply candidates as input 1 to SortFronts.
                 senses); // Pass the directions for the objective coordinates to SortFronts.
 
-        List<MoCandidate> selected = new(size);
+        List<MoCandidate> selected = new(size); // Keep the selected local to the operation that uses it below.
 
         foreach (List<MoCandidate> front in fronts) // Process each front from the supplied sequence.
         { // Handle the current front from the input sequence.
@@ -193,7 +193,7 @@ public sealed class KneaOptimizer :
             candidates, // Supply candidates as input 1 to SortFronts.
             senses); // Pass the directions for the objective coordinates to SortFronts.
 
-        double[][] normalized =
+        double[][] normalized = // Keep the normalized local to the operation that uses it below.
             candidates // Use the result of ToArray as the normalized for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
@@ -205,7 +205,7 @@ public sealed class KneaOptimizer :
 
         for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double convergence =
+            double convergence = // Keep the convergence local to the operation that uses it below.
                 normalized[i].Sum(); // Use the result of Sum as the convergence for subsequent work.
 
             int neighborCount = // Track the neighbor count separately from the candidate data.
@@ -215,7 +215,7 @@ public sealed class KneaOptimizer :
                         candidates.Count - 1, // Use this as the first value in the max comparison.
                         0)); // Compare against this second value before choosing the max.
 
-            int[] nearest =
+            int[] nearest = // Keep the nearest local to the operation that uses it below.
                 Enumerable.Range(0, candidates.Count) // Use the result of ToArray as the nearest for subsequent work.
                     .Where(index => index != i) // Keep only entries that satisfy the specified predicate.
                     .OrderBy( // Apply the stated ordering key to the sequence.
@@ -226,14 +226,14 @@ public sealed class KneaOptimizer :
                     .Take(neighborCount) // Restrict the sequence to the requested number of leading entries.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-            bool knee =
-                nearest.Length > 0;
+            bool knee = // Keep the knee local to the operation that uses it below.
+                nearest.Length > 0; // Provide the initial value for the knee.
 
-            double localGain = 0.0;
+            double localGain = 0.0; // Keep the local gain local to the operation that uses it below.
 
             foreach (int neighbor in nearest) // Process each neighbor from the supplied sequence.
             { // Handle the current neighbor from the input sequence.
-                double neighborConvergence =
+                double neighborConvergence = // Keep the neighbor convergence local to the operation that uses it below.
                     normalized[neighbor].Sum(); // Use the result of Sum as the neighbor convergence for subsequent work.
 
                 if (convergence > // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -252,7 +252,7 @@ public sealed class KneaOptimizer :
                     nearest.Length, // Use this as the first value in the max comparison.
                     1); // Compare against this second value before choosing the max.
 
-            double kneeBonus =
+            double kneeBonus = // Keep the knee bonus local to the operation that uses it below.
                 knee // Resolve knee bonus using the condition that selects the appropriate value.
                     ? 1.0 + localGain // Use this value when the preceding condition holds.
                     : 0.0; // Use this alternative when the preceding condition fails.
@@ -274,7 +274,7 @@ public sealed class KneaOptimizer :
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
-            double delta = first[i] - second[i];
+            double delta = first[i] - second[i]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 

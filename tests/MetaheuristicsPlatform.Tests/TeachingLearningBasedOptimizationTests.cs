@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class TLBOScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for TLBOScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorAndFactoryUseCanonicalScientificIdentity()
+    public void DescriptorAndFactoryUseCanonicalScientificIdentity() // Check that the descriptor and factory use the same canonical algorithm identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new TeachingLearningBasedOptimizationOptimizer();
+        var optimizer = new TeachingLearningBasedOptimizationOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.cad.2010.12.015"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<TeachingLearningBasedOptimizationOptimizer>(MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization)); // Require a result to be available for the test.
@@ -30,7 +30,7 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneCompleteIterationHasValidatedEvaluationAccounting()
+    public void OneCompleteIterationHasValidatedEvaluationAccounting() // Verify the scenario for one complete iteration has validated evaluation accounting.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new TeachingLearningBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -45,7 +45,7 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationUsesObjectiveSenseWithoutFailure()
+    public void MaximizationUsesObjectiveSenseWithoutFailure() // Exercise the maximizing path with a problem that declares that objective direction.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new TeachingLearningBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -60,7 +60,7 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidScientificControlsAreRejected()
+    public void InvalidScientificControlsAreRejected() // Verify that invalid algorithm settings are rejected by validation.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => new TeachingLearningBasedOptimizationParameters { PopulationSize = 1 }.Validate()); // Require the API to reject the out-of-range configuration.
     } // End the scenario after all assertions have been evaluated.
@@ -74,7 +74,7 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
             new OptimizationOptions { Seed = seed }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-    private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(int dimension) =>
+    private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(int dimension) => // Construct the linear maximization problem consumed by the caller.
         new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Maximize, static x => x[0]);
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
@@ -90,7 +90,7 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
     private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
-        public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>
+        public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Expose this fixture's decision at the optimizer's stopping checkpoint.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for TLBOScientificTests.

@@ -10,17 +10,17 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 
 public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for V1PublicApiFreezeTests together.
-    private const string GenerateVariable =
-        "METAHEURISTICSPLATFORM_GENERATE_V1_API_BASELINE";
+    private const string GenerateVariable = // Retain the fixture's generate variable for use across its operations.
+        "METAHEURISTICSPLATFORM_GENERATE_V1_API_BASELINE"; // Provide the initial value for the generate variable.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void V1_public_api_baseline_is_preserved()
+    public void V1_public_api_baseline_is_preserved() // Verify the scenario for v1 public api baseline is preserved.
     { // Set up the input and exercise the contract under test.
-        var root = FindRepositoryRoot();
-        var baselinePath =
+        var root = FindRepositoryRoot(); // Keep the root local to the operation that uses it below.
+        var baselinePath = // Keep the baseline path local to the operation that uses it below.
             Path.Combine(root, "docs", "v1-public-api-baseline.json"); // Use the result of Combine as the baseline path for subsequent work.
 
-        var signatures =
+        var signatures = // Keep the signatures local to the operation that uses it below.
             V1PublicApiSurface.Capture(typeof(IMetaheuristic<>).Assembly); // Use the result of Capture as the signatures for subsequent work.
 
         if (string.Equals( // Use the predicate's outcome to decide whether to enter the guarded work.
@@ -28,7 +28,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 "1", // Supply the fixture text expected by Equals.
                 StringComparison.Ordinal)) // Use StringComparison's ordinal as an input to Equals.
         { // Keep the work that depends on this condition within the guarded path.
-            var payload = new
+            var payload = new // Keep the payload local to the operation that uses it below.
             {
                 schemaVersion = 1,
                 baselineRelease = "1.0.0",
@@ -36,7 +36,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 signatures
             };
 
-            var json =
+            var json = // Keep the json local to the operation that uses it below.
                 JsonSerializer.Serialize( // Compute json from the inputs supplied in the following call.
                     payload, // Supply payload as input 1 to Serialize.
                     new JsonSerializerOptions // Construct the value consumed as input 2 to Serialize.
@@ -56,10 +56,10 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
             File.Exists(baselinePath), // Use the value computed by Exists as an input to True.
             "The v1 public API baseline is missing."); // Supply the fixture text expected by True.
 
-        using var document =
+        using var document = // Keep the document local to the operation that uses it below.
             JsonDocument.Parse(File.ReadAllText(baselinePath)); // Use the result of Parse as the document for subsequent work.
 
-        var rootElement = document.RootElement;
+        var rootElement = document.RootElement; // Keep the root element local to the operation that uses it below.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "1.0.0", // Supply the expected value from the fixture's contract.
@@ -69,7 +69,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
             "7ac478247fc88052296565f22a2eb2d2809f0b5f", // Supply the expected value from the fixture's contract.
             rootElement.GetProperty("sourceCommit").GetString()); // Read the observed result to compare against the expectation.
 
-        var baseline =
+        var baseline = // Keep the baseline local to the operation that uses it below.
             rootElement // Use the result of ToArray as the baseline for subsequent work.
                 .GetProperty("signatures")
                 .EnumerateArray()
@@ -85,10 +85,10 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
             baseline.Length, // Supply the expected value from the fixture's contract.
             baseline.Distinct(StringComparer.Ordinal).Count()); // Read the observed result to compare against the expectation.
 
-        var actual =
+        var actual = // Keep the actual local to the operation that uses it below.
             signatures.ToHashSet(StringComparer.Ordinal); // Use the result of ToHashSet as the actual for subsequent work.
 
-        var missing =
+        var missing = // Keep the missing local to the operation that uses it below.
             baseline // Use the result of ToArray as the missing for subsequent work.
                 .Where(signature => !actual.Contains(signature)) // Keep only entries that satisfy the specified predicate.
                 .Take(40) // Restrict the sequence to the requested number of leading entries.
@@ -103,7 +103,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
 
     private static string FindRepositoryRoot()
     { // Prepare the local state needed to produce the result of FindRepositoryRoot.
-        DirectoryInfo? directory =
+        DirectoryInfo? directory = // Keep the directory local to the operation that uses it below.
             new DirectoryInfo(AppContext.BaseDirectory); // Construct the value used for directory before invoking its consumers.
 
         while (directory is not null) // Recheck the continuation condition before performing another pass.

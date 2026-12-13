@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialEvolutionOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SameSeed_ProducesSameResult()
+    public void SameSeed_ProducesSameResult() // Verify the scenario for same seed produces same result.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run( // Compute first from the inputs supplied in the following call.
@@ -40,9 +40,9 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequentialAndParallelVariation_AreDeterministicallyEquivalent()
+    public void SequentialAndParallelVariation_AreDeterministicallyEquivalent() // Verify the scenario for sequential and parallel variation are deterministically equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 123456UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
@@ -50,7 +50,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 DeMutationStrategy.Rand1, // Use DeMutationStrategy's rand1 as an input to Run.
                 DeCrossoverStrategy.Binomial); // Use DeCrossoverStrategy's binomial as an input to Run.
 
-        OptimizationResult<double[]> parallel =
+        OptimizationResult<double[]> parallel = // Keep the parallel local to the operation that uses it below.
             Run( // Compute parallel from the inputs supplied in the following call.
                 123456UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
@@ -86,7 +86,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
     [InlineData( // Supply one fixed input case to the parameterized test.
         DeMutationStrategy.Best1,
         DeCrossoverStrategy.Exponential)]
-    public void ClassicalStrategies_RunAndRemainInsideBounds(
+    public void ClassicalStrategies_RunAndRemainInsideBounds( // Verify the scenario for classical strategies run and remain inside bounds.
         DeMutationStrategy mutation, // Receive the mutation through the DeMutationStrategy contract.
         DeCrossoverStrategy crossover) // Receive the crossover through the DeCrossoverStrategy contract.
     { // Set up the input and exercise the contract under test.
@@ -112,15 +112,15 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OptimizerImprovesSphereFromInitialPopulationInTypicalRun()
+    public void OptimizerImprovesSphereFromInitialPopulationInTypicalRun() // Verify the scenario for optimizer improves sphere from initial population in typical run.
     { // Set up the input and exercise the contract under test.
-        const int populationSize = 64;
-        const ulong seed = 20260814UL;
+        const int populationSize = 64; // Keep the population size local to the operation that uses it below.
+        const ulong seed = 20260814UL; // Keep the seed local to the operation that uses it below.
 
         ContinuousOptimizationProblem problem = // Compute the problem definition once for the operations that follow.
             CreateSphereProblem(); // Compute the problem definition using the operation and inputs below.
 
-        double initialBest =
+        double initialBest = // Keep the initial best local to the operation that uses it below.
             ComputeInitialPopulationBest( // Compute initial best from the inputs supplied in the following call.
                 problem, // Pass the problem definition to ComputeInitialPopulationBest.
                 populationSize, // Pass the active population size to ComputeInitialPopulationBest.
@@ -142,7 +142,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                     CrossoverStrategy = // Set the constructed object's crossover strategy before using it.
                         DeCrossoverStrategy.Binomial,
                     VariationExecution = // Set the constructed object's variation execution before using it.
-                        new DeExecutionOptions
+                        new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
                                 DeExecutionMode.Sequential
@@ -171,12 +171,12 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
             $"Initial={initialBest:R}, Final={result.BestFitness:R}."); // Include this value in the accumulated sum.
     } // End the scenario after all assertions have been evaluated.
 
-    private static double ComputeInitialPopulationBest(
+    private static double ComputeInitialPopulationBest( // Calculate the initial population best from the supplied inputs.
         ContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Perform this calculation using local intermediate values.
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 seed, // Pass the seed controlling the stochastic sequence to DeTargetRandomStreams.
@@ -187,7 +187,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[ // Allocate the array that will hold the candidate solution.
-                problem.SearchSpace.Dimension];
+                problem.SearchSpace.Dimension]; // Use this size when allocating the corresponding dimension of the array.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize; // Keep this pass within the range ending at populationSize.
@@ -236,7 +236,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 BoundaryHandling = // Set the constructed object's boundary handling before using it.
                     DeBoundaryHandling.Reflect,
                 VariationExecution = // Set the constructed object's variation execution before using it.
-                    new DeExecutionOptions
+                    new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = // Select the behavior branch that this fixture is intended to exercise.
                             variationMode,
@@ -260,7 +260,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     } // End Run after resolving its result or failure path.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere problem consumed by the caller.
         CreateSphereProblem() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -282,10 +282,10 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for the target-typed constructor.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for the target-typed constructor.
-                EvaluationCostHint.Light,
+                EvaluationCostHint.Light, // Treat individual objective evaluations as inexpensive for the execution policy.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for the target-typed constructor.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 } // End the fixture scope for DifferentialEvolutionOptimizerTests.

@@ -13,11 +13,11 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI: 10.1287/moor.13.2.311.
 /// </remarks>
 public sealed class HajekLogarithmicCoolingSchedule :
-    ISimulatedAnnealingCoolingSchedule
+    ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for HajekLogarithmicCoolingSchedule within this type.
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.Hajek1988;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.Hajek1988; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
@@ -25,7 +25,7 @@ public sealed class HajekLogarithmicCoolingSchedule :
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             Math.Log( // Compute denominator from the inputs supplied in the following call.
                 context.CompletedTemperatureLevels + // Include this value in the accumulated sum.
                 2.0); // Include this value in the accumulated sum.

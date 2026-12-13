@@ -9,25 +9,25 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// selection. ACS uses the pseudo-random proportional rule with q0>0.
 /// </summary>
 internal sealed class AntSystemConstructionEngine<
-    TSolution,
-    TComponent,
-    TPheromoneKey,
-    TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TComponent, // Keep the implementation generic over TComponent.
+    TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
+    TEnumerator> // Keep the implementation generic over TEnumerator.
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemConstructionEngine within this type.
     private readonly IAntColonyConstructionModel<
-        TSolution,
-        TComponent,
-        TPheromoneKey,
-        TEnumerator> _model;
+        TSolution, // Bind IAntColonyConstructionModel's generic slot 1 to TSolution.
+        TComponent, // Bind IAntColonyConstructionModel's generic slot 2 to TComponent.
+        TPheromoneKey, // Bind IAntColonyConstructionModel's generic slot 3 to TPheromoneKey.
+        TEnumerator> _model; // Bind IAntColonyConstructionModel's generic slot 4 to TEnumerator.
 
     public AntSystemConstructionEngine(
         IAntColonyConstructionModel<
-            TSolution,
-            TComponent,
-            TPheromoneKey,
-            TEnumerator> model)
+            TSolution, // Bind IAntColonyConstructionModel's generic slot 1 to TSolution.
+            TComponent, // Bind IAntColonyConstructionModel's generic slot 2 to TComponent.
+            TPheromoneKey, // Bind IAntColonyConstructionModel's generic slot 3 to TPheromoneKey.
+            TEnumerator> model) // Bind IAntColonyConstructionModel's generic slot 4 to TEnumerator.
     { // Establish the initial state of AntSystemConstructionEngine.
         _model = model ?? throw new ArgumentNullException(nameof(model)); // Set the model for later work on this path.
     } // Complete AntSystemConstructionEngine construction after its initialization steps.
@@ -53,11 +53,11 @@ internal sealed class AntSystemConstructionEngine<
         TSolution solution = // Compute the solution representation once for the operations that follow.
             _model.CreateInitialSolution(problem, random); // Compute the solution representation using the operation and inputs below.
 
-        var path =
+        var path = // Keep the path local to the operation that uses it below.
             new List<TPheromoneKey>(); // Construct the value used for path before invoking its consumers.
 
-        int steps = 0;
-        long transitionEvaluations = 0;
+        int steps = 0; // Keep the steps local to the operation that uses it below.
+        long transitionEvaluations = 0; // Keep the transition evaluations local to the operation that uses it below.
 
         while (!_model.IsComplete(in solution, problem)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -69,24 +69,24 @@ internal sealed class AntSystemConstructionEngine<
                     "Ant construction exceeded MaximumConstructionSteps before producing a complete solution."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            TEnumerator enumerator =
+            TEnumerator enumerator = // Keep the enumerator local to the operation that uses it below.
                 _model.GetCandidateEnumerator(in solution, problem); // Use the result of GetCandidateEnumerator as the enumerator for subsequent work.
 
-            var components = new List<TComponent>();
-            var keys = new List<TPheromoneKey>();
-            var logWeights = new List<double>();
+            var components = new List<TComponent>(); // Keep the components local to the operation that uses it below.
+            var keys = new List<TPheromoneKey>(); // Keep the keys local to the operation that uses it below.
+            var logWeights = new List<double>(); // Keep the log weights local to the operation that uses it below.
 
             while (enumerator.MoveNext(out TComponent component)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                TPheromoneKey key =
+                TPheromoneKey key = // Keep the key local to the operation that uses it below.
                     _model.GetPheromoneKey( // Compute key from the inputs supplied in the following call.
                         in solution, // Pass the solution representation to GetPheromoneKey.
                         in component, // Pass component by read-only reference to GetPheromoneKey.
                         problem); // Pass the problem definition to GetPheromoneKey.
 
-                double tau =
+                double tau = // Keep the tau local to the operation that uses it below.
                     pheromones.Get(key); // Use the result of Get as the tau for subsequent work.
 
                 if (!double.IsFinite(tau) || tau <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
@@ -95,14 +95,14 @@ internal sealed class AntSystemConstructionEngine<
                         "Ant Colony Optimization requires finite strictly-positive pheromone values."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Keep the validation failure inside the guard condition.
 
-                double logWeight =
+                double logWeight = // Keep the log weight local to the operation that uses it below.
                     alpha == 0.0 // Resolve log weight using the condition that selects the appropriate value.
                         ? 0.0 // Use this value when the preceding condition holds.
                         : alpha * Math.Log(tau); // Use this alternative when the preceding condition fails.
 
                 if (beta > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.
-                    double eta =
+                    double eta = // Keep the eta local to the operation that uses it below.
                         _model.EvaluateHeuristic( // Compute eta from the inputs supplied in the following call.
                             in solution, // Supply the solution representation to the evaluation operation.
                             in component, // Pass component by read-only reference to EvaluateHeuristic.
@@ -118,9 +118,9 @@ internal sealed class AntSystemConstructionEngine<
                         beta * Math.Log(eta); // Compute the next log weight from the following expression.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                components.Add(component);
-                keys.Add(key);
-                logWeights.Add(logWeight);
+                components.Add(component); // Retain the supplied entry in the destination collection.
+                keys.Add(key); // Retain the supplied entry in the destination collection.
+                logWeights.Add(logWeight); // Retain the supplied entry in the destination collection.
                 transitionEvaluations++;
             } // Return to the condition before attempting another pass.
 
@@ -150,11 +150,11 @@ internal sealed class AntSystemConstructionEngine<
                 // Gumbel-max is exactly equivalent to proportional categorical
                 // sampling while remaining numerically stable in log space.
                 selectedIndex = 0; // Set the selected index for later work on this path.
-                double selectedScore = double.NegativeInfinity;
+                double selectedScore = double.NegativeInfinity; // Keep the selected score local to the operation that uses it below.
 
                 for (int i = 0; i < logWeights.Count; i++) // Process the indexed range using i to select the current entry.
                 { // Process the current item selected by the i index.
-                    double u = random.NextDouble();
+                    double u = random.NextDouble(); // Keep the u local to the operation that uses it below.
 
                     if (!double.IsFinite(u) || u < 0.0 || u >= 1.0) // Reject the invalid input or state before the remaining operation can use it.
                     { // Reject values that fail the numeric validity check before further arithmetic.
@@ -164,11 +164,11 @@ internal sealed class AntSystemConstructionEngine<
 
                     u = Math.Max(double.Epsilon, u); // Replace the u with the value returned by Max.
 
-                    double gumbel =
+                    double gumbel = // Keep the gumbel local to the operation that uses it below.
                         -Math.Log(-Math.Log(u)); // Compute the initial gumbel with the indicated sign or logical test.
 
-                    double score =
-                        logWeights[i] + gumbel;
+                    double score = // Keep the score local to the operation that uses it below.
+                        logWeights[i] + gumbel; // Provide the initial value for the score.
 
                     if (score > selectedScore) // Enter this case when the value reaches the upper side of the comparison boundary.
                     { // Keep the work that depends on this condition within the guarded path.
@@ -178,18 +178,18 @@ internal sealed class AntSystemConstructionEngine<
                 } // Finish the current indexed update before advancing i.
             } // Finish the alternative path before continuing.
 
-            TComponent selectedComponent =
-                components[selectedIndex];
+            TComponent selectedComponent = // Keep the selected component local to the operation that uses it below.
+                components[selectedIndex]; // Provide the initial value for the selected component.
 
-            TPheromoneKey selectedKey =
-                keys[selectedIndex];
+            TPheromoneKey selectedKey = // Keep the selected key local to the operation that uses it below.
+                keys[selectedIndex]; // Provide the initial value for the selected key.
 
             _model.ApplyComponent( // Apply the prepared operation through ApplyComponent at this point.
                 ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedComponent, // Pass selectedComponent by read-only reference to ApplyComponent.
                 problem); // Pass the problem definition to the update or repair operation.
 
-            path.Add(selectedKey);
+            path.Add(selectedKey); // Retain the supplied entry in the destination collection.
             selectedKeyUpdate?.Invoke(selectedKey);
             steps++;
         } // Return to the condition before attempting another pass.

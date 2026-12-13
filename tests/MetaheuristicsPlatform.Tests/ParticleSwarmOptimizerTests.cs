@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ParticleSwarmOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SameSeed_ProducesSameResult()
+    public void SameSeed_ProducesSameResult() // Verify the scenario for same seed produces same result.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run( // Compute first from the inputs supplied in the following call.
@@ -34,14 +34,14 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequentialAndParallelSynchronousRuns_AreEquivalent()
+    public void SequentialAndParallelSynchronousRuns_AreEquivalent() // Verify the scenario for sequential and parallel synchronous runs are equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
-        OptimizationResult<double[]> parallel =
+        OptimizationResult<double[]> parallel = // Keep the parallel local to the operation that uses it below.
             Run( // Compute parallel from the inputs supplied in the following call.
                 PsoExecutionMode.Parallel, // Use PsoExecutionMode's parallel as an input to Run.
                 parallelObjective: true); // Set the parallel objective input explicitly for Run.
@@ -56,7 +56,7 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SphereFitnessImprovesFromFiniteInitialization()
+    public void SphereFitnessImprovesFromFiniteInitialization() // Verify the scenario for sphere fitness improves from finite initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             Run( // Compute result from the inputs supplied in the following call.
@@ -79,7 +79,7 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
         PsoExecutionMode executionMode, // Receive the execution mode through the PsoExecutionMode contract.
         bool parallelObjective) // Receive the parallel objective through the bool contract.
     { // Prepare the local state needed to produce the result of Run.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     5, // Size this bounded fixture to the required number of coordinates.
@@ -100,7 +100,7 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         var parameters = // Collect the settings used to define this fixture's search behavior.

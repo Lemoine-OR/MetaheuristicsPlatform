@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 /// Adapts a trajectory acceptance policy to the LNS/ALNS acceptance contract.
 /// </summary>
 public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
-    ILargeNeighborhoodAcceptancePolicy
+    ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for TrajectoryAcceptanceLargeNeighborhoodAdapter within this type.
     private readonly ITrajectoryAcceptancePolicy _policy;
 
@@ -35,7 +35,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        var trajectoryContext =
+        var trajectoryContext = // Keep the trajectory context local to the operation that uses it below.
             new TrajectoryAcceptanceContext( // Construct the value used for trajectory context before invoking its consumers.
                 context.Sense, // Pass the configured optimization direction to TrajectoryAcceptanceContext.
                 context.Iteration, // Read the iteration value for TrajectoryAcceptanceContext.

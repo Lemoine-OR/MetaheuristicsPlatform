@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 /// <summary>Adapts a caller&apos;s objective function to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionEvaluator<TSolution> :
-    ISolutionEvaluator<TSolution>
+    ISolutionEvaluator<TSolution> // Provide the ISolutionEvaluator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionEvaluator within this type.
     private readonly SolutionEvaluatorDelegate<TSolution> _evaluate;
 

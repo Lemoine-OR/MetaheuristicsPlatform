@@ -6,18 +6,18 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoParallelDeterminismTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoParallelDeterminismTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ParticleOwnedRandomStreams_MakeSchedulingIrrelevant()
+    public void ParticleOwnedRandomStreams_MakeSchedulingIrrelevant() // Verify the scenario for particle owned random streams make scheduling irrelevant.
     { // Set up the input and exercise the contract under test.
-        const int swarmSize = 256;
-        const int dimension = 32;
+        const int swarmSize = 256; // Keep the swarm size local to the operation that uses it below.
+        const int dimension = 32; // Keep the dimension local to the operation that uses it below.
 
-        double[] sequential =
+        double[] sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 swarmSize, // Pass the number of particles in the swarm to Run.
                 dimension); // Pass the number of decision coordinates to Run.
 
-        double[] parallel =
+        double[] parallel = // Keep the parallel local to the operation that uses it below.
             Run( // Compute parallel from the inputs supplied in the following call.
                 PsoExecutionMode.Parallel, // Use PsoExecutionMode's parallel as an input to Run.
                 swarmSize, // Pass the number of particles in the swarm to Run.
@@ -31,13 +31,13 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Prepare the local state needed to produce the result of Run.
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
                 swarmSize, // Pass the number of particles in the swarm to PsoParticleRandomStreams.
                 20260814UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for PsoParticleRandomStreams.
 
-        double[] result =
+        double[] result = // Keep the result local to the operation that uses it below.
             new double[swarmSize]; // Reserve the ordered storage for result before its entries are used.
 
         PsoRangeExecutor.ForParticles(
@@ -68,7 +68,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
 
                     result[particle] = sum; // Store this step's value in the selected entry of result.
                 } // Finish the current indexed update before advancing particle.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         return result; // Pass the resulting result back to the caller.

@@ -40,7 +40,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     public double TotalAccelerationCoefficient { get; } // Total acceleration distributed across informers.
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
-    public PsoInfluenceDescriptor Descriptor { get; } = new()
+    public PsoInfluenceDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "fips-equal-informer", // Set the id for later work on this path.
         Name = "Fully Informed Particle Swarm (FIPS)", // Set the constructed object's name before using it.
@@ -77,7 +77,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
                 nameof(destination)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        ReadOnlySpan<int> informers =
+        ReadOnlySpan<int> informers = // Keep the informers local to the operation that uses it below.
             context.Graph.GetNeighbors(particle); // Use the result of GetNeighbors as the informers for subsequent work.
 
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
@@ -88,15 +88,15 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         destination.Clear(); // Discard the previous contents before this storage is reused.
 
-        double coefficientPerInformer =
-            TotalAccelerationCoefficient / informers.Length;
+        double coefficientPerInformer = // Keep the coefficient per informer local to the operation that uses it below.
+            TotalAccelerationCoefficient / informers.Length; // Provide the initial value for the coefficient per informer.
 
         ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
             context.GetPosition(particle); // Compute the incumbent solution using the operation and inputs below.
 
         foreach (int informer in informers) // Process each informer from the supplied sequence.
         { // Handle the current informer from the input sequence.
-            ReadOnlySpan<double> informerBest =
+            ReadOnlySpan<double> informerBest = // Keep the informer best local to the operation that uses it below.
                 context.GetPersonalBestPosition(informer); // Use the result of GetPersonalBestPosition as the informer best for subsequent work.
 
             for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.

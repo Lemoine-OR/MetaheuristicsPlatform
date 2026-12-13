@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// adaptation to coordinate-wise variances and linear internal complexity.
 /// </summary>
 public sealed class SeparableCmaEsOptimizer :
-    IMetaheuristic<double[], CmaEsParameters>
+    IMetaheuristic<double[], CmaEsParameters> // Provide the IMetaheuristic<double[], CmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for SeparableCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -57,7 +57,7 @@ public sealed class SeparableCmaEsOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) => // Token the run can observe when cancellation is requested.
-        AdvancedCmaEsKernel.Optimize(
+        AdvancedCmaEsKernel.Optimize( // Run the configured optimizer against the supplied problem.
             Descriptor, // Supply Descriptor as input 1 to Optimize.
             AdvancedCmaEsMode.SeparableCovariance, // Use AdvancedCmaEsMode's separable covariance as an input to Optimize.
             problem, // Supply the objective, search space, and optimization sense for this run.

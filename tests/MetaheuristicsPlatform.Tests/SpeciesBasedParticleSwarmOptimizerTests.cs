@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SpeciesBasedPsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new SpeciesBasedParticleSwarmOptimizer();
+        var optimizer = new SpeciesBasedParticleSwarmOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2005.859468"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<SpeciesBasedParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm)); // Require a result to be available for the test.
@@ -31,17 +31,17 @@ public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BetterSeedClaimsNearbyParticleInsideSpeciesRadius()
+    public void BetterSeedClaimsNearbyParticleInsideSpeciesRadius() // Verify the scenario for better seed claims nearby particle inside species radius.
     { // Set up the input and exercise the contract under test.
-        double[][] positions =
+        double[][] positions = // Keep the positions local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             [0.0, 0.0],
             [0.1, 0.0],
             [3.0, 3.0]
-        ];
-        double[] fitness = [0.0, 1.0, 2.0];
+        ]; // Complete the sequence of values supplied as this input.
+        double[] fitness = [0.0, 1.0, 2.0]; // Keep the fitness local to the operation that uses it below.
 
-        int[] seeds = SpeciesPartitioner.AssignSpeciesSeeds(
+        int[] seeds = SpeciesPartitioner.AssignSpeciesSeeds( // Keep the seeds local to the operation that uses it below.
             positions, // Pass the particle coordinates to AssignSpeciesSeeds.
             fitness, // Pass the fitness data to AssignSpeciesSeeds.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.

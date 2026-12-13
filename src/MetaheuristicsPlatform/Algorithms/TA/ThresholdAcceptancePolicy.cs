@@ -14,7 +14,7 @@ namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in t
 /// threshold. No acceptance random draw and no exponential evaluation are required.
 /// </remarks>
 public sealed class ThresholdAcceptancePolicy :
-    ITrajectoryAcceptancePolicy
+    ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ThresholdAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="threshold">Acceptance threshold used when the policy starts.</param>
@@ -57,7 +57,7 @@ public sealed class ThresholdAcceptancePolicy :
             return true; // Report the affirmative outcome for this path.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double degradation =
+        double degradation = // Keep the degradation local to the operation that uses it below.
             TrajectoryObjectiveComparison.ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.

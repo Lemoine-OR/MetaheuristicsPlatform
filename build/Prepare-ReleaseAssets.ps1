@@ -2,7 +2,7 @@
 param( # Allow callers to select the inputs used by the documentation script.
     [string]$Root = (Split-Path -Parent $PSScriptRoot), # Default source lookup to the repository containing the script.
 
-    [string]$CommitId = ""
+    [string]$CommitId = "" # Accept the commit id input used by this script or helper.
 ) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -12,25 +12,25 @@ function Resolve-NativeExecutable(
     [Parameter(Mandatory = $true)]
     [string]$CommandName
 ) {
-    $commandObjects =
+    $commandObjects = # Set the command objects for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-Command `
-                -Name $CommandName `
-                -CommandType Application `
-                -All `
-                -ErrorAction Stop
+            Get-Command <# Invoke Get-Command with the inputs selected on this path. #> <# Invoke Get-Command with the inputs selected on this path. #> `
+                -Name $CommandName <# Supply the name option for this command. #> <# Supply the name option for this command. #> `
+                -CommandType Application <# Supply the command type option for this command. #> <# Supply the command type option for this command. #> `
+                -All <# Supply the all option for this command. #> <# Supply the all option for this command. #> `
+                -ErrorAction Stop # Supply the error action option for this command.
         ) # Finish collecting the inputs for the next operation.
 
-    $resolvedPaths =
-        New-Object System.Collections.Generic.List[string]
+    $resolvedPaths = # Set the resolved paths for the operations that follow.
+        New-Object System.Collections.Generic.List[string] # Compute the value assigned to the resolved paths.
 
     foreach ($commandObject in $commandObjects) { # Handle each entry in the supplied collection before moving to the next one.
         $candidatePath = # Resolve the candidate path for the file operation that follows.
-            [string]$commandObject.Path
+            [string]$commandObject.Path # Compute the value assigned to the candidate path.
 
         if ([string]::IsNullOrWhiteSpace($candidatePath)) { # Choose this path based on whether the required text is present.
             $candidatePath = # Resolve the candidate path for the file operation that follows.
-                [string]$commandObject.Source
+                [string]$commandObject.Source # Compute the value assigned to the candidate path.
         } # Complete the actions selected by whether the required text is present.
 
         if ([string]::IsNullOrWhiteSpace($candidatePath)) { # Choose this path based on whether the required text is present.
@@ -38,7 +38,7 @@ function Resolve-NativeExecutable(
         } # Complete the actions selected by whether the required text is present.
 
         $fullPath = # Resolve the full path for the file operation that follows.
-            [System.IO.Path]::GetFullPath($candidatePath)
+            [System.IO.Path]::GetFullPath($candidatePath) # Compute the value assigned to the full path.
 
         if (-not [System.IO.File]::Exists($fullPath)) { # Choose this path based on the path existence check.
             continue
@@ -62,12 +62,12 @@ function Resolve-RepositoryCommit(
     [Parameter(Mandatory = $true)]
     [string]$RepositoryRoot
 ) {
-    $gitExe =
-        Resolve-NativeExecutable `
-            -CommandName "git.exe"
+    $gitExe = # Set the git exe for the operations that follow.
+        Resolve-NativeExecutable <# Compute the value assigned to the git exe. #> <# Compute the value assigned to the git exe. #> `
+            -CommandName "git.exe" # Supply the command name option for this command.
 
-    $gitStartInfo =
-        New-Object System.Diagnostics.ProcessStartInfo
+    $gitStartInfo = # Set the git start info for the operations that follow.
+        New-Object System.Diagnostics.ProcessStartInfo # Compute the value assigned to the git start info.
 
     $gitStartInfo.FileName =
         $gitExe
@@ -76,7 +76,7 @@ function Resolve-RepositoryCommit(
         "rev-parse HEAD"
 
     $gitStartInfo.WorkingDirectory =
-        [System.IO.Path]::GetFullPath($RepositoryRoot)
+        [System.IO.Path]::GetFullPath($RepositoryRoot) # Run the GetFullPath operation using the supplied arguments.
 
     $gitStartInfo.UseShellExecute =
         $false
@@ -90,8 +90,8 @@ function Resolve-RepositoryCommit(
     $gitStartInfo.CreateNoWindow =
         $true
 
-    $gitProcess =
-        New-Object System.Diagnostics.Process
+    $gitProcess = # Set the git process for the operations that follow.
+        New-Object System.Diagnostics.Process # Compute the value assigned to the git process.
 
     $gitProcess.StartInfo =
         $gitStartInfo
@@ -101,19 +101,19 @@ function Resolve-RepositoryCommit(
             throw "Unable to start git.exe for release commit proof." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
 
-        $gitOutputTask =
-            $gitProcess.StandardOutput.ReadToEndAsync()
+        $gitOutputTask = # Set the git output task for the operations that follow.
+            $gitProcess.StandardOutput.ReadToEndAsync() # Compute the value assigned to the git output task.
 
-        $gitErrorTask =
-            $gitProcess.StandardError.ReadToEndAsync()
+        $gitErrorTask = # Set the git error task for the operations that follow.
+            $gitProcess.StandardError.ReadToEndAsync() # Compute the value assigned to the git error task.
 
-        $gitProcess.WaitForExit()
+        $gitProcess.WaitForExit() # Run the WaitForExit operation using the supplied arguments.
 
-        $gitOutput =
-            ([string]$gitOutputTask.Result).Trim()
+        $gitOutput = # Set the git output for the operations that follow.
+            ([string]$gitOutputTask.Result).Trim() # Compute the value assigned to the git output.
 
-        $gitError =
-            ([string]$gitErrorTask.Result).Trim()
+        $gitError = # Set the git error for the operations that follow.
+            ([string]$gitErrorTask.Result).Trim() # Compute the value assigned to the git error.
 
         if ($gitProcess.ExitCode -ne 0) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -133,30 +133,30 @@ function Resolve-RepositoryCommit(
         } # Continue only if this validation guard passes.
 
         return $gitOutput.ToLowerInvariant() # Return the stated value or end the helper on this control path.
-    }
+    } # Finish this protected step before applying the associated handlers.
     finally {
-        $gitProcess.Dispose()
+        $gitProcess.Dispose() # Run the Dispose operation using the supplied arguments.
     } # Finish cleanup before control returns to the caller.
 } # Return control to the caller after Resolve-RepositoryCommit completes.
 
-$rootFull =
-    [System.IO.Path]::GetFullPath($Root)
+$rootFull = # Set the root full for the operations that follow.
+    [System.IO.Path]::GetFullPath($Root) # Compute the value assigned to the root full.
 
-$versionJson =
+$versionJson = # Set the version json for the operations that follow.
     Get-Content (Join-Path $rootFull "version.json") -Raw | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$releaseVersion =
-    [string]$versionJson.version
+$releaseVersion = # Set the release version for the operations that follow.
+    [string]$versionJson.version # Compute the value assigned to the release version.
 
-$tag =
-    "v$releaseVersion"
+$tag = # Set the tag for the operations that follow.
+    "v$releaseVersion" # Compute the value assigned to the tag.
 
-$release =
+$release = # Set the release for the operations that follow.
     Join-Path $rootFull "Documentation\release" # Resolve the child location relative to the selected base path.
 
 if (Test-Path $release) { # Choose this path based on the path existence check.
-    Remove-Item $release -Recurse -Force
+    Remove-Item $release -Recurse -Force # Remove the selected generated item as part of this script operation.
 } # Complete the actions selected by the path existence check.
 
 New-Item -ItemType Directory -Force -Path $release | Out-Null # Prepare the requested file or directory before consumers access it.
@@ -168,20 +168,20 @@ if (-not (Test-Path $binaryRoot)) { # Check that the required path exists before
     throw "Release binary directory does not exist. Run build/Build-All.ps1 first." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$binaryZip =
+$binaryZip = # Set the binary zip for the operations that follow.
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-binaries.zip" # Resolve the child location relative to the selected base path.
 
-$documentationZip =
+$documentationZip = # Set the documentation zip for the operations that follow.
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip" # Resolve the child location relative to the selected base path.
 
-Compress-Archive `
-    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-    -DestinationPath $binaryZip `
+Compress-Archive <# Invoke Compress-Archive with the inputs selected on this path. #> <# Invoke Compress-Archive with the inputs selected on this path. #> `
+    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+    -DestinationPath $binaryZip <# Supply the destination path option for this command. #> <# Supply the destination path option for this command. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
-Compress-Archive `
-    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-    -DestinationPath $documentationZip `
+Compress-Archive <# Invoke Compress-Archive with the inputs selected on this path. #> <# Invoke Compress-Archive with the inputs selected on this path. #> `
+    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+    -DestinationPath $documentationZip <# Supply the destination path option for this command. #> <# Supply the destination path option for this command. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $files = # Collect the files for the next processing step.
@@ -191,18 +191,18 @@ $files = # Collect the files for the next processing step.
 
 foreach ($file in $files) { # Process the current file before advancing the input collection.
     $hash = # Retain the hash for the later comparison.
-        (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() # Compute the value assigned to the hash.
 
-    "$hash  $($file.Name)" |
-        Set-Content <# Write the prepared text as the destination content. #> `
-            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+    "$hash  $($file.Name)" | # Pass the selected output into the pipeline ending in Set-Content.
+        Set-Content <# Write the prepared text as the destination content. #> <# Write the prepared text as the destination content. #> <# Write the prepared text as the destination content. #> `
+            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
             -Encoding utf8 # Use the selected text encoding for this transfer.
 } # Complete the work for the current file before moving to the next item.
 
 if ([string]::IsNullOrWhiteSpace($CommitId)) { # Choose this path based on whether the required text is present.
-    $commit =
-        Resolve-RepositoryCommit `
-            -RepositoryRoot $rootFull
+    $commit = # Set the commit for the operations that follow.
+        Resolve-RepositoryCommit <# Compute the value assigned to the commit. #> <# Compute the value assigned to the commit. #> `
+            -RepositoryRoot $rootFull # Supply the repository root option for this command.
 } # Complete the actions selected by whether the required text is present.
 else {
     if (-not [regex]::IsMatch(
@@ -214,14 +214,14 @@ else {
             $CommitId)
     } # Continue only if this validation guard passes.
 
-    $commit =
-        $CommitId.ToLowerInvariant()
-}
+    $commit = # Set the commit for the operations that follow.
+        $CommitId.ToLowerInvariant() # Compute the value assigned to the commit.
+} # Finish the condition-dependent work before resuming the surrounding operation.
 
 [pscustomobject]@{
-    ReleaseVersion = $releaseVersion
-    BuildVersion = $releaseVersion
-    Tag = $tag
-    CommitId = $commit
-    Prerelease = $releaseVersion.Contains("-")
+    ReleaseVersion = $releaseVersion # Supply the release version field for the record or options passed downstream.
+    BuildVersion = $releaseVersion # Supply the build version field for the record or options passed downstream.
+    Tag = $tag # Supply the tag field for the record or options passed downstream.
+    CommitId = $commit # Supply the commit id field for the record or options passed downstream.
+    Prerelease = $releaseVersion.Contains("-") # Supply the prerelease field for the record or options passed downstream.
 } # Finish the mapping of field names to values before publishing this record or option set.

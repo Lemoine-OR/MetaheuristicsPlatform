@@ -5,15 +5,15 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class NeighborhoodGraphTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for NeighborhoodGraphTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Builder_CreatesSortedSymmetricNeighborhoods()
+    public void Builder_CreatesSortedSymmetricNeighborhoods() // Verify the scenario for builder creates sorted symmetric neighborhoods.
     { // Set up the input and exercise the contract under test.
-        var builder = new UndirectedGraphBuilder(4);
+        var builder = new UndirectedGraphBuilder(4); // Keep the builder local to the operation that uses it below.
         builder.AddEdge(0, 3);
         builder.AddEdge(0, 1);
         builder.AddEdge(0, 1);
         builder.AddEdge(2, 2);
 
-        NeighborhoodGraph graph = builder.Build();
+        NeighborhoodGraph graph = builder.Build(); // Keep the graph local to the operation that uses it below.
 
         Assert.Equal(new[] { 1, 3 }, graph.GetNeighbors(0).ToArray()); // Compare the observed result with the fixture's expectation.
         Assert.Equal(new[] { 0 }, graph.GetNeighbors(1).ToArray()); // Compare the observed result with the fixture's expectation.

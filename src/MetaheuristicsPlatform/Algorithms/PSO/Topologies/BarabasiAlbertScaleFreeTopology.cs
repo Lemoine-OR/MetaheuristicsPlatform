@@ -47,7 +47,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "scale-free-barabasi-albert", // Set the id for later work on this path.
         Name = "Scale Free (Barabasi-Albert style)", // Set the constructed object's name before using it.
@@ -65,7 +65,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        int n = context.SwarmSize;
+        int n = context.SwarmSize; // Keep the n local to the operation that uses it below.
 
         if (InitialCliqueSize > n) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -73,8 +73,8 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                 "Initial clique size cannot exceed swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        var builder = new UndirectedGraphBuilder(n);
-        int[] degrees = new int[n];
+        var builder = new UndirectedGraphBuilder(n); // Keep the builder local to the operation that uses it below.
+        int[] degrees = new int[n]; // Keep the degrees local to the operation that uses it below.
 
         for (int i = 0; i < InitialCliqueSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -89,7 +89,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         for (int node = InitialCliqueSize; node < n; node++) // Process the indexed range using node to select the current entry.
         { // Process the current item selected by the node index.
             int targetCount = Math.Min(EdgesPerNewNode, node); // Track the target count separately from the candidate data.
-            HashSet<int> selected = [];
+            HashSet<int> selected = []; // Keep the selected local to the operation that uses it below.
 
             while (selected.Count < targetCount) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
@@ -99,7 +99,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                     selected, // Carry the computed selected into SelectPreferentialTarget.
                     random); // Continue sampling from the stream supplied by the caller.
 
-                selected.Add(target);
+                selected.Add(target); // Retain the supplied entry in the destination collection.
             } // Return to the condition before attempting another pass.
 
             foreach (int target in selected) // Process each target from the supplied sequence.
@@ -120,7 +120,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         HashSet<int> excluded, // Receive the excluded through the HashSet<int> contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        long totalWeight = 0;
+        long totalWeight = 0; // Keep the total weight local to the operation that uses it below.
 
         for (int i = 0; i < exclusiveUpperBound; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -130,8 +130,8 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
-        double draw = random.NextDouble() * totalWeight;
-        long cumulative = 0;
+        double draw = random.NextDouble() * totalWeight; // Keep the draw local to the operation that uses it below.
+        long cumulative = 0; // Keep the cumulative local to the operation that uses it below.
 
         for (int i = 0; i < exclusiveUpperBound; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.

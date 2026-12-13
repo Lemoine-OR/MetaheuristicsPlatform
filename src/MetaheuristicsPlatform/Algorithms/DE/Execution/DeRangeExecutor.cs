@@ -40,7 +40,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
-        int processors =
+        int processors = // Keep the processors local to the operation that uses it below.
             options.MaxDegreeOfParallelism > 0 // Resolve processors using the condition that selects the appropriate value.
                 ? Math.Min( // Use this value when the preceding condition holds.
                     options.MaxDegreeOfParallelism, // Use this as the first value in the min comparison.
@@ -49,14 +49,14 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                     Environment.ProcessorCount, // Use this as the first value in the min comparison.
                     populationSize); // Pass the active population size to Min.
 
-        int requestedRanges =
+        int requestedRanges = // Keep the requested ranges local to the operation that uses it below.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 populationSize, // Pass the active population size to Min.
                 checked( // Compare against this second value before choosing the min.
                     processors * // Use the processors as a factor in the product.
                     options.RangesPerWorker)); // Use this value as a factor in the product.
 
-        int rangeSize =
+        int rangeSize = // Keep the range size local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (populationSize + // Compare against this second value before choosing the max.
@@ -68,7 +68,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                 rangeSize - 1) / // Include the range size in the accumulated sum.
             rangeSize; // Use this denominator to scale the numerator.
 
-        var parallelOptions =
+        var parallelOptions = // Keep the parallel options local to the operation that uses it below.
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 CancellationToken = // Set the constructed object's cancellation token before using it.
@@ -83,11 +83,11 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             parallelOptions, // Supply parallelOptions as input 3 to For.
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
-                int start =
+                int start = // Keep the start local to the operation that uses it below.
                     rangeIndex * // Use the range index as a factor in the product.
                     rangeSize; // Use the range size as a factor in the product.
 
-                int end =
+                int end = // Keep the end local to the operation that uses it below.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         populationSize, // Pass the active population size to Min.
                         start + rangeSize); // Compare against this second value before choosing the min.

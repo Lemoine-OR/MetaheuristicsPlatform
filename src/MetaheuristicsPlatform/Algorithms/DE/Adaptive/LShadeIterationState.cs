@@ -24,8 +24,8 @@ public readonly record struct LShadeIterationState(
     long MaximumFunctionEvaluations) // Objective-evaluation budget supplied to the schedule.
 { // Keep the implementation and owned state for LShadeIterationState within this type.
     /// <summary>Fraction of the evaluation budget consumed, clamped to the unit interval.</summary>
-    public double EvaluationProgress =>
-        MaximumFunctionEvaluations <= 0
+    public double EvaluationProgress => // Expose the evaluation progress through this member.
+        MaximumFunctionEvaluations <= 0 // Resolve the value returned as the evaluation progress.
             ? 0.0 // Use this value when the preceding condition holds.
             : Math.Clamp( // Use this alternative when the preceding condition fails.
                 (double)FunctionEvaluations / // Project this proposed value into the permitted interval.

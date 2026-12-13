@@ -49,8 +49,8 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double candidateObjective) // Use the proposed candidate objective supplied by the caller.
     { // Perform this calculation using local intermediate values.
-        double degradation =
-            sense switch
+        double degradation = // Keep the degradation local to the operation that uses it below.
+            sense switch // Provide the initial value for the degradation.
             { // Choose an outcome according to the incoming mode or category.
                 OptimizationSense.Minimize => // Resolve the result for this explicit selection case.
                     candidateObjective - // Use the proposed candidate objective as the starting value of the difference.

@@ -10,14 +10,14 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <typeparam name="TSolution">Decoded solution stored in each cached outcome.</typeparam>
 /// <typeparam name="TKey">Non-null identity used to compare candidates for reuse.</typeparam>
 public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
-    IEvaluationPipeline<TCandidate, TSolution>
+    IEvaluationPipeline<TCandidate, TSolution> // Provide the IEvaluationPipeline<TCandidate, TSolution> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CachedEvaluationPipeline within this type.
     private readonly IEvaluationPipeline<TCandidate, TSolution> _inner;
     private readonly IEvaluationCacheKeySelector<TCandidate, TKey> _keySelector;
     private readonly IEvaluationCache<
-        TKey,
-        EvaluationCacheEntry<TCandidate, TSolution>> _cache;
+        TKey, // Bind IEvaluationCache's generic slot 1 to TKey.
+        EvaluationCacheEntry<TCandidate, TSolution>> _cache; // Bind IEvaluationCache's generic slot 2 to EvaluationCacheEntry<TCandidate, TSolution>.
     private readonly IEvaluationSnapshotCloner<TSolution> _solutionCloner;
     private readonly IEvaluationSnapshotCloner<TCandidate>? _candidateCloner;
     private readonly IEvaluationPipelineMetricsSink? _metricsSink;
@@ -37,7 +37,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         IEvaluationCacheKeySelector<TCandidate, TKey> keySelector, // Selector that maps each pre-evaluation candidate to its cache identity.
         IEvaluationCache< // Storage for complete evaluation outcomes.
             TKey, // Storage for complete evaluation outcomes.
-            EvaluationCacheEntry<TCandidate, TSolution>> cache,
+            EvaluationCacheEntry<TCandidate, TSolution>> cache, // Bind IEvaluationCache's generic slot 2 to EvaluationCacheEntry<TCandidate, TSolution>.
         IEvaluationSnapshotCloner<TSolution> solutionCloner, // Cloner used to isolate stored and returned solutions.
         IEvaluationSnapshotCloner<TCandidate>? candidateCloner = null, // Cloner required when Lamarckian feedback updates the candidate.
         IEvaluationPipelineMetricsSink? metricsSink = null) // Optional observer of cache hits and misses.
@@ -76,17 +76,17 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     } // Complete CachedEvaluationPipeline construction after its initialization steps.
 
     /// <summary>Gets the feedback policy of the underlying evaluation pipeline.</summary>
-    public ImprovementFeedbackMode FeedbackMode =>
-        _inner.FeedbackMode;
+    public ImprovementFeedbackMode FeedbackMode => // Expose the feedback mode through this member.
+        _inner.FeedbackMode; // Resolve the value returned as the feedback mode.
 
     /// <summary>Gets the evaluation scheduling characteristics declared by the underlying pipeline.</summary>
-    public EvaluationCharacteristics
+    public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
         EvaluationCharacteristics =>
-        _inner.EvaluationCharacteristics;
+        _inner.EvaluationCharacteristics; // Resolve the value returned as the evaluation characteristics.
 
     /// <summary>Gets the current count reported by the configured cache.</summary>
-    public int CachedOutcomeCount =>
-        _cache.Count;
+    public int CachedOutcomeCount => // Expose the cached outcome count through this member.
+        _cache.Count; // Resolve the value returned as the cached outcome count.
 
     /// <summary>Evaluates or reuses the complete outcome associated with the candidate's key.</summary>
     /// <param name="candidate">Candidate used for lookup. A stored Lamarckian snapshot replaces it when available.</param>
@@ -100,15 +100,15 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         // Select the key before feedback can replace or modify the candidate.
-        TKey key =
+        TKey key = // Keep the key local to the operation that uses it below.
             _keySelector.GetKey( // Compute key from the inputs supplied in the following call.
                 candidate); // Pass the candidate solution to GetKey.
 
-        TCandidate inputCandidate =
+        TCandidate inputCandidate = // Keep the input candidate local to the operation that uses it below.
             candidate; // Keep candidate as the initial input candidate for this operation.
 
-        EvaluationCacheLookup<
-            EvaluationCacheEntry<TCandidate, TSolution>> lookup =
+        EvaluationCacheLookup< // Keep the lookup local to the operation that uses it below.
+            EvaluationCacheEntry<TCandidate, TSolution>> lookup = // Bind EvaluationCacheLookup's generic slot 1 to EvaluationCacheEntry<TCandidate, TSolution>.
             _cache.GetOrAdd( // Compute lookup from the inputs supplied in the following call.
                 key, // Supply key as input 1 to GetOrAdd.
                 _ => // Supply a callback that the enclosing operation invokes with its current input.
@@ -125,7 +125,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             _metricsSink?.RecordCacheMiss();
         } // Finish the alternative path before continuing.
 
-        EvaluationCacheEntry<TCandidate, TSolution> entry =
+        EvaluationCacheEntry<TCandidate, TSolution> entry = // Keep the entry local to the operation that uses it below.
             lookup.Value; // Read the current value into the local entry.
 
         // Replay feedback using a fresh clone so caller edits cannot mutate the stored candidate.
@@ -137,7 +137,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         } // Rejoin the enclosing operation after handling this condition.
 
         // Isolate the returned solution even when this lookup just populated the cache.
-        TSolution returnedSolution =
+        TSolution returnedSolution = // Keep the returned solution local to the operation that uses it below.
             _solutionCloner.Clone( // Compute returned solution from the inputs supplied in the following call.
                 entry.SolutionSnapshot); // Use entry's solution snapshot as an input to Clone.
 
@@ -158,27 +158,27 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
             TCandidate inputCandidate, // Receive the input candidate through the TCandidate contract.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
-        TCandidate workingCandidate =
+        TCandidate workingCandidate = // Keep the working candidate local to the operation that uses it below.
             FeedbackMode == // Resolve working candidate using the condition that selects the appropriate value.
                 ImprovementFeedbackMode.Lamarckian // Compare the preceding value against this reference.
                 ? _candidateCloner!.Clone( // Use this value when the preceding condition holds.
                     inputCandidate) // Supply inputCandidate as input 1 to Clone.
                 : inputCandidate; // Use this alternative when the preceding condition fails.
 
-        EvaluationPipelineResult<TSolution> result =
+        EvaluationPipelineResult<TSolution> result = // Keep the result local to the operation that uses it below.
             _inner.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref workingCandidate, // Allow Evaluate to update workingCandidate in the caller's storage.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        TSolution solutionSnapshot =
+        TSolution solutionSnapshot = // Keep the solution snapshot local to the operation that uses it below.
             _solutionCloner.Clone( // Compute solution snapshot from the inputs supplied in the following call.
                 result.Solution); // Use result's solution as an input to Clone.
 
-        bool hasCandidateSnapshot =
-            FeedbackMode ==
+        bool hasCandidateSnapshot = // Keep the has candidate snapshot local to the operation that uses it below.
+            FeedbackMode == // Provide the initial value for the has candidate snapshot.
             ImprovementFeedbackMode.Lamarckian; // Compare the preceding value against this reference.
 
-        TCandidate candidateSnapshot =
+        TCandidate candidateSnapshot = // Keep the candidate snapshot local to the operation that uses it below.
             hasCandidateSnapshot // Resolve candidate snapshot using the condition that selects the appropriate value.
                 ? _candidateCloner!.Clone( // Use this value when the preceding condition holds.
                     workingCandidate) // Supply workingCandidate as input 1 to Clone.

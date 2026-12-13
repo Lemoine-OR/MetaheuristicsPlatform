@@ -8,9 +8,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class CallbackTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CallbackTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ConvergenceTrace_RecordsOnlySelectedEvents()
+    public void ConvergenceTrace_RecordsOnlySelectedEvents() // Verify the scenario for convergence trace records only selected events.
     { // Set up the input and exercise the contract under test.
-        var descriptor = new MetaheuristicDescriptor
+        var descriptor = new MetaheuristicDescriptor // Keep the descriptor local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             Id = "test", // Set the id for later work on this path.
             Name = "Test Algorithm", // Set the constructed object's name before using it.
@@ -19,26 +19,26 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
             SearchSpaces = SearchSpaceKind.Continuous // Set the constructed object's search spaces before using it.
         }; // Keep the completed fixture settings together as one input.
 
-        var trace = new ConvergenceTraceCallback<double>(
+        var trace = new ConvergenceTraceCallback<double>( // Keep the trace local to the operation that uses it below.
             OptimizationCallbackEvents.BestImproved |
             OptimizationCallbackEvents.Completed);
 
-        var context = new OptimizationContext<double>(
+        var context = new OptimizationContext<double>( // Keep the context local to the operation that uses it below.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             new ScalarProblem(), // Construct the value consumed as input 2 to OptimizationContext<double>.
             new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
             new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to OptimizationContext<double>.
             callback: trace); // Set the callback input explicitly for OptimizationContext<double>.
 
-        context.Start();
-        context.Evaluate(5.0);
-        context.Evaluate(3.0);
+        context.Start(); // Publish the start of the run before its search steps proceed.
+        context.Evaluate(5.0); // Evaluate this input using the supplied objective contract.
+        context.Evaluate(3.0); // Evaluate this input using the supplied objective contract.
         context.CompleteIteration();
 
         StoppingDecision decision = context.EvaluateStopping(); // Compute the checkpoint decision once for the operations that follow.
         context.Complete(decision);
 
-        IReadOnlyList<ConvergencePoint> points = trace.GetSnapshot();
+        IReadOnlyList<ConvergencePoint> points = trace.GetSnapshot(); // Keep the points local to the operation that uses it below.
 
         Assert.Equal(3, points.Count); // Compare the observed result with the fixture's expectation.
         Assert.Equal(OptimizationEventKind.BestImproved, points[0].EventKind); // Compare the observed result with the fixture's expectation.

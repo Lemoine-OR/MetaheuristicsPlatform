@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.LocalBranching; // Kee
 /// <summary>Implements Local Branching for the platform.</summary>
 /// <remarks>Catalog applicability: Generic binary or mixed-integer improvement when an incumbent and exact restricted solve are available.</remarks>
 public sealed class LocalBranchingMatheuristicOptimizer :
-    IExactRepairMatheuristicOptimizer<LocalBranchingMatheuristicParameters>
+    IExactRepairMatheuristicOptimizer<LocalBranchingMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<LocalBranchingMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for LocalBranchingMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,33 +63,33 @@ public sealed class LocalBranchingMatheuristicOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(parameters.MaximumIterations);
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
 
         int iteration;
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
-            ExactRepairRequest request =
+            ExactRepairRequest request = // Keep the request local to the operation that uses it below.
                 BuildLocalBranchingRequest( // Compute request from the inputs supplied in the following call.
                     best, // Pass the best solution retained so far to BuildLocalBranchingRequest.
                     parameters.HammingRadius, // Use the configured hamming radius for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
-            MatheuristicSolveResult result =
+            MatheuristicSolveResult result = // Keep the result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     request, // Supply request as input 2 to SolveExact.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("local-branching");
+            trace.Add("local-branching"); // Retain the supplied entry in the destination collection.
 
             if (!result.HasSolution) // Handle the case rejected by the predicate.
                 break; // End the current traversal once this branch establishes its outcome.
 
-            MatheuristicPoint candidate =
-                result.Point ??
+            MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                result.Point ?? // Provide the initial value for the candidate.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Local Branching exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 

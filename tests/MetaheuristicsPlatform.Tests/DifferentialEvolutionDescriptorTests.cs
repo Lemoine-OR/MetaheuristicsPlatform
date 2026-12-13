@@ -6,9 +6,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialEvolutionDescriptorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Descriptor_ClassifiesDeAsEvolutionaryPopulationMethod()
+    public void Descriptor_ClassifiesDeAsEvolutionaryPopulationMethod() // Verify the scenario for descriptor classifies de as evolutionary population method.
     { // Set up the input and exercise the contract under test.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             new DifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
@@ -30,9 +30,9 @@ public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Descriptor_ContainsStornPriceReference()
+    public void Descriptor_ContainsStornPriceReference() // Verify the scenario for descriptor contains storn price reference.
     { // Set up the input and exercise the contract under test.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             new DifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 

@@ -9,7 +9,7 @@ internal static class HypervolumeUtilities
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Contribution.
         double total = Hypervolume(front, senses); // Compute the running sum once for the operations that follow.
-        List<MoCandidate> reduced = new(front.Count - 1);
+        List<MoCandidate> reduced = new(front.Count - 1); // Keep the reduced local to the operation that uses it below.
         for (int i = 0; i < front.Count; i++) // Process the indexed range using i to select the current entry.
             if (i != index) reduced.Add(front[i]); // Handle the case where the compared values differ.
         return Math.Max(0.0, total - Hypervolume(reduced, senses)); // Return the result produced by Max directly to the caller.
@@ -19,9 +19,9 @@ internal static class HypervolumeUtilities
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Hypervolume.
         if (points.Count == 0) return 0.0; // Apply the case that requires these values to match.
-        int dimensions = senses.Count;
-        double[][] normalized = new double[points.Count][];
-        double[] reference = new double[dimensions];
+        int dimensions = senses.Count; // Keep the dimensions local to the operation that uses it below.
+        double[][] normalized = new double[points.Count][]; // Keep the normalized local to the operation that uses it below.
+        double[] reference = new double[dimensions]; // Keep the reference local to the operation that uses it below.
         for (int i = 0; i < points.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             normalized[i] = new double[dimensions]; // Store this step's value in the selected entry of normalized.
@@ -31,8 +31,8 @@ internal static class HypervolumeUtilities
         } // Finish the current indexed update before advancing i.
         for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the objective index.
-            double min = double.PositiveInfinity;
-            double max = double.NegativeInfinity;
+            double min = double.PositiveInfinity; // Keep the min local to the operation that uses it below.
+            double max = double.NegativeInfinity; // Keep the max local to the operation that uses it below.
             for (int i = 0; i < normalized.Length; i++) // Visit each element of normalized in index order.
             { // Process the current item selected by the i index.
                 min = Math.Min(min, normalized[i][objective]); // Replace the min with the value returned by Min.
@@ -50,22 +50,22 @@ internal static class HypervolumeUtilities
             double best = points.Min(point => point[0]); // Compute the best solution retained so far once for the operations that follow.
             return Math.Max(0.0, reference[0] - best); // Return the result produced by Max directly to the caller.
         } // Rejoin the enclosing operation after handling this condition.
-        double volume = 0.0;
-        double bound = reference[dimensions - 1];
-        double[][] ordered = points.OrderBy(point => point[dimensions - 1]).ToArray();
+        double volume = 0.0; // Keep the volume local to the operation that uses it below.
+        double bound = reference[dimensions - 1]; // Keep the bound local to the operation that uses it below.
+        double[][] ordered = points.OrderBy(point => point[dimensions - 1]).ToArray(); // Keep the ordered local to the operation that uses it below.
         for (int i = ordered.Length - 1; i >= 0; i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double value = ordered[i][dimensions - 1];
-            double height = bound - value;
+            double value = ordered[i][dimensions - 1]; // Keep the value local to the operation that uses it below.
+            double height = bound - value; // Keep the height local to the operation that uses it below.
             if (height > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                double[][] slice = new double[i + 1][];
+                double[][] slice = new double[i + 1][]; // Keep the slice local to the operation that uses it below.
                 for (int row = 0; row <= i; row++) // Process the indexed range using row to select the current entry.
                 { // Process the current item selected by the row index.
                     slice[row] = new double[dimensions - 1]; // Store this step's value in the selected entry of slice.
                     Array.Copy(ordered[row], slice[row], dimensions - 1);
                 } // Finish the current indexed update before advancing row.
-                double[] subReference = new double[dimensions - 1];
+                double[] subReference = new double[dimensions - 1]; // Keep the sub reference local to the operation that uses it below.
                 Array.Copy(reference, subReference, dimensions - 1);
                 volume += Recursive(slice, subReference, dimensions - 1) * height; // Accumulate this contribution in the volume.
                 bound = value; // Set the bound for later work on this path.

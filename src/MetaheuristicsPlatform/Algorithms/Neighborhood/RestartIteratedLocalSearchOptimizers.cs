@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// evaluation accounting, callbacks, stopping and best-so-far ownership.
 /// </summary>
 public sealed class MultiStartLocalSearchOptimizer<TSolution> :
-    IMetaheuristic<TSolution, MultiStartLocalSearchParameters>
+    IMetaheuristic<TSolution, MultiStartLocalSearchParameters> // Provide the IMetaheuristic<TSolution, MultiStartLocalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for MultiStartLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
@@ -26,7 +26,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     } // Complete MultiStartLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "multi-start-local-search", // Set the id for later work on this path.
         Name = "Multi-Start Local Search", // Set the constructed object's name before using it.
@@ -45,7 +45,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public MultiStartLocalSearchParameters CreateDefaultParameters() => new();
+    public MultiStartLocalSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -63,7 +63,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -72,7 +72,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
@@ -92,7 +92,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
                 return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the early return scoped to a positive stop decision.
 
-            LocalSearchProcedureResult localResult = _localSearch.Improve(
+            LocalSearchProcedureResult localResult = _localSearch.Improve( // Keep the local result local to the operation that uses it below.
                 ref solution, // Pass the solution representation to Improve.
                 fitness, // Pass the fitness data to Improve.
                 context, // Pass the context carrying run state and services to Improve.
@@ -127,7 +127,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 /// initial solution, local search, perturbation, local search and acceptance criterion.
 /// </summary>
 public sealed class IteratedLocalSearchOptimizer<TSolution> :
-    IMetaheuristic<TSolution, IteratedLocalSearchParameters>
+    IMetaheuristic<TSolution, IteratedLocalSearchParameters> // Provide the IMetaheuristic<TSolution, IteratedLocalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for IteratedLocalSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
@@ -145,7 +145,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     } // Complete IteratedLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "iterated-local-search-lourenco-martin-stutzle", // Set the id for later work on this path.
         Name = "Iterated Local Search - Lourenço-Martin-Stützle", // Set the constructed object's name before using it.
@@ -164,7 +164,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public IteratedLocalSearchParameters CreateDefaultParameters() => new();
+    public IteratedLocalSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -182,7 +182,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -191,7 +191,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
         double currentFitness = context.Evaluate(current); // Compute the current fitness once for the operations that follow.
@@ -202,7 +202,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
-        LocalSearchProcedureResult initialLocalResult = _localSearch.Improve(
+        LocalSearchProcedureResult initialLocalResult = _localSearch.Improve( // Keep the initial local result local to the operation that uses it below.
             ref current, // Pass the incumbent solution to Improve.
             currentFitness, // Pass the current fitness to Improve.
             context, // Pass the context carrying run state and services to Improve.
@@ -215,8 +215,8 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             return context.Complete(initialLocalResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the termination handling within the positive stop branch.
 
-        long acceptedLocalMoves = initialLocalResult.AcceptedMoves;
-        int acceptedCandidates = 0;
+        long acceptedLocalMoves = initialLocalResult.AcceptedMoves; // Keep the accepted local moves local to the operation that uses it below.
+        int acceptedCandidates = 0; // Keep the accepted candidates local to the operation that uses it below.
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
@@ -225,7 +225,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
             _perturbation.Perturb(ref candidate, problem, context.Random);
 
-            var state = new IteratedLocalSearchState(
+            var state = new IteratedLocalSearchState( // Keep the state local to the operation that uses it below.
                 iteration, // Capture the current iteration index in the state snapshot.
                 acceptedCandidates, // Carry the computed accepted candidates into IteratedLocalSearchState.
                 acceptedLocalMoves, // Carry the computed accepted local moves into IteratedLocalSearchState.
@@ -239,7 +239,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the early return scoped to a positive stop decision.
 
-            LocalSearchProcedureResult localResult = _localSearch.Improve(
+            LocalSearchProcedureResult localResult = _localSearch.Improve( // Keep the local result local to the operation that uses it below.
                 ref candidate, // Pass the candidate solution to Improve.
                 candidateFitness, // Pass the proposed fitness to Improve.
                 context, // Pass the context carrying run state and services to Improve.

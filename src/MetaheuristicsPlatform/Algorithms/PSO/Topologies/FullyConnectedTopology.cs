@@ -19,7 +19,7 @@ public sealed class FullyConnectedTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "fully-connected", // Set the id for later work on this path.
         Name = "Fully Connected", // Set the constructed object's name before using it.
@@ -42,7 +42,7 @@ public sealed class FullyConnectedTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        var builder = new UndirectedGraphBuilder(context.SwarmSize);
+        var builder = new UndirectedGraphBuilder(context.SwarmSize); // Keep the builder local to the operation that uses it below.
 
         for (int i = 0; i < context.SwarmSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.

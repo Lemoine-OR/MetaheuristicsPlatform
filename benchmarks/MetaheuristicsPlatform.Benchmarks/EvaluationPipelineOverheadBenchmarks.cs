@@ -9,12 +9,12 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for EvaluationPipelineOverheadBenchmarks together.
-    private readonly EvaluationPipeline<int, Box> _plain;
-    private readonly EvaluationPipeline<int, Box> _instrumented;
+    private readonly EvaluationPipeline<int, Box> _plain; // Retain the fixture's plain for use across its operations.
+    private readonly EvaluationPipeline<int, Box> _instrumented; // Retain the fixture's instrumented for use across its operations.
 
     public EvaluationPipelineOverheadBenchmarks()
     { // Establish the initial state of EvaluationPipelineOverheadBenchmarks.
-        var characteristics =
+        var characteristics = // Keep the characteristics local to the operation that uses it below.
             new EvaluationCharacteristics( // Construct the value used for characteristics before invoking its consumers.
                 SupportsParallelEvaluation: false, // Set the supports parallel evaluation input explicitly for EvaluationCharacteristics.
                 CostHint: EvaluationCostHint.Trivial, // Set the cost hint input explicitly for EvaluationCharacteristics.
@@ -46,10 +46,10 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double PlainPipeline()
     { // Enter the measured operation after fixture setup.
-        int candidate = 17;
+        int candidate = 17; // Keep the candidate local to the operation that uses it below.
 
         return _plain // Expose the resulting fitness to the caller.
-            .Evaluate(
+            .Evaluate( // Evaluate this input using the supplied objective contract.
                 ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
     } // Finish the measurement workload after returning its observable result.
@@ -57,10 +57,10 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
     [Benchmark] // Include this operation in the benchmark workload.
     public double InstrumentedPipeline()
     { // Enter the measured operation after fixture setup.
-        int candidate = 17;
+        int candidate = 17; // Keep the candidate local to the operation that uses it below.
 
         return _instrumented // Expose the resulting fitness to the caller.
-            .Evaluate(
+            .Evaluate( // Evaluate this input using the supplied objective contract.
                 ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
     } // Finish the measurement workload after returning its observable result.
@@ -72,6 +72,6 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
             Value = value; // Set the value for later work on this path.
         } // Complete Box construction after its initialization steps.
 
-        internal int Value { get; }
+        internal int Value { get; } // Expose the value through this member.
     } // End the fixture scope for Box.
 } // End the fixture scope for EvaluationPipelineOverheadBenchmarks.

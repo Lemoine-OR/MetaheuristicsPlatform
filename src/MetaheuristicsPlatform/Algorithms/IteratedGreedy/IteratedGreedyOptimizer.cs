@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the followin
 /// changing the canonical stable algorithm identity.
 /// </summary>
 public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
-    IMetaheuristic<TSolution,IteratedGreedyParameters>
+    IMetaheuristic<TSolution,IteratedGreedyParameters> // Provide the IMetaheuristic<TSolution,IteratedGreedyParameters> contract through this implementation.
 { // Keep the implementation and owned state for IteratedGreedyOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial;
     private readonly IIteratedGreedyDestruction<TSolution,TRemoved> _destruction;
@@ -133,7 +133,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -142,13 +142,13 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        long acceptedCandidates = 0;
-        long rejectedCandidates = 0;
-        long localSearchInvocations = 0;
-        long acceptedLocalSearchMoves = 0;
-        int consecutiveNonImprovingIterations = 0;
+        long acceptedCandidates = 0; // Keep the accepted candidates local to the operation that uses it below.
+        long rejectedCandidates = 0; // Keep the rejected candidates local to the operation that uses it below.
+        long localSearchInvocations = 0; // Keep the local search invocations local to the operation that uses it below.
+        long acceptedLocalSearchMoves = 0; // Keep the accepted local search moves local to the operation that uses it below.
+        int consecutiveNonImprovingIterations = 0; // Keep the consecutive non improving iterations local to the operation that uses it below.
 
-        var initialState = new IteratedGreedyState(
+        var initialState = new IteratedGreedyState( // Keep the initial state local to the operation that uses it below.
             0, // Supply this fixed value at argument 1 of IteratedGreedyState.
             double.NaN, // Read the na n value for IteratedGreedyState.
             problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to IteratedGreedyState.
@@ -170,7 +170,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
         if (_localSearch is not null)
         { // Use the optional input only after verifying that it was supplied.
-            LocalSearchProcedureResult initialImprovement =
+            LocalSearchProcedureResult initialImprovement = // Keep the initial improvement local to the operation that uses it below.
                 _localSearch.Improve( // Compute initial improvement from the inputs supplied in the following call.
                     ref current, // Pass the incumbent solution to Improve.
                     currentObjective, // Pass the incumbent objective to Improve.
@@ -224,10 +224,10 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            long improvementCountBeforeIteration =
+            long improvementCountBeforeIteration = // Keep the improvement count before iteration local to the operation that uses it below.
                 context.State.ImprovementCount; // Read the current improvement count into the local improvement count before iteration.
 
-            var sizeContext =
+            var sizeContext = // Keep the size context local to the operation that uses it below.
                 new IteratedGreedyDestructionSizeContext( // Construct the value used for size context before invoking its consumers.
                     problem.Sense, // Pass the configured optimization direction to IteratedGreedyDestructionSizeContext.
                     iteration, // Pass the current iteration index to IteratedGreedyDestructionSizeContext.
@@ -236,7 +236,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     currentObjective, // Pass the incumbent objective to IteratedGreedyDestructionSizeContext.
                     context.State.BestFitness); // Pass the best recorded fitness to IteratedGreedyDestructionSizeContext.
 
-            int destructionSize =
+            int destructionSize = // Keep the destruction size local to the operation that uses it below.
                 _destructionSizePolicy.SelectDestructionSize( // Compute destruction size from the inputs supplied in the following call.
                     in sizeContext); // Pass sizeContext by read-only reference to SelectDestructionSize.
 
@@ -249,7 +249,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             TSolution candidate = // Compute the candidate solution once for the operations that follow.
                 solutionCloner.Clone(current); // Compute the candidate solution using the operation and inputs below.
 
-            TRemoved removed =
+            TRemoved removed = // Keep the removed local to the operation that uses it below.
                 _destruction.Destroy( // Compute removed from the inputs supplied in the following call.
                     ref candidate, // Pass the candidate solution to Destroy.
                     destructionSize, // Use the current destruction size for Destroy.
@@ -308,7 +308,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
             if (_localSearch is not null)
             { // Use the optional input only after verifying that it was supplied.
-                LocalSearchProcedureResult localResult =
+                LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
                     _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                         ref candidate, // Pass the candidate solution to Improve.
                         candidateObjective, // Pass the proposed candidate objective to Improve.
@@ -340,7 +340,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 } // Keep the termination handling within the positive stop branch.
             } // Rejoin the common path after processing the available optional input.
 
-            var acceptanceContext =
+            var acceptanceContext = // Keep the acceptance context local to the operation that uses it below.
                 new IteratedGreedyAcceptanceContext( // Construct the value used for acceptance context before invoking its consumers.
                     problem.Sense, // Pass the configured optimization direction to IteratedGreedyAcceptanceContext.
                     iteration, // Pass the current iteration index to IteratedGreedyAcceptanceContext.
@@ -420,7 +420,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static IteratedGreedyState CreateState(
+    private static IteratedGreedyState CreateState( // Construct the state consumed by the caller.
         int iterationsCompleted, // Receive the iterations completed through the int contract.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.

@@ -14,8 +14,8 @@ public readonly record struct JdeIterationState(
     double MeanCrossoverProbability) // Mean crossover probability recorded for the iteration.
 { // Keep the implementation and owned state for JdeIterationState within this type.
     /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
-    public double AcceptanceRatio =>
-        PopulationSize == 0
+    public double AcceptanceRatio => // Expose the acceptance ratio through this member.
+        PopulationSize == 0 // Resolve the value returned as the acceptance ratio.
             ? 0.0 // Use this value when the preceding condition holds.
             : (double)AcceptedTrials / // Use this alternative when the preceding condition fails.
               PopulationSize; // Use this denominator to scale the numerator.

@@ -9,7 +9,7 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
     [InlineData(DeMutationStrategy.Best1, 4)] // Supply one fixed input case to the parameterized test.
     [InlineData(DeMutationStrategy.CurrentToBest1, 4)] // Supply one fixed input case to the parameterized test.
     [InlineData(DeMutationStrategy.Rand2, 6)] // Supply one fixed input case to the parameterized test.
-    public void MutationStrategy_HasExpectedMinimumPopulation(
+    public void MutationStrategy_HasExpectedMinimumPopulation( // Verify the scenario for mutation strategy has expected minimum population.
         DeMutationStrategy strategy, // Receive the strategy through the DeMutationStrategy contract.
         int expected) // Receive the expected through the int contract.
     { // Set up the input and exercise the contract under test.
@@ -21,7 +21,7 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Rand2RejectsPopulationBelowSix()
+    public void Rand2RejectsPopulationBelowSix() // Verify the scenario for rand2 rejects population below six.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new DifferentialEvolutionParameters // Construct the value used for the method-specific settings before invoking its consumers.

@@ -18,14 +18,14 @@ namespace MetaheuristicsPlatform.Trajectory; // Keep the following types in the 
 /// The executor also attempts to undo if evaluation or acceptance throws.
 /// </remarks>
 public sealed class ReversibleTrajectoryStepExecutor<
-    TSolution,
-    TMove,
-    TUndo>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo> // Keep the implementation generic over TUndo.
 { // Keep the implementation and owned state for ReversibleTrajectoryStepExecutor within this type.
     private readonly IReversibleMoveOperator<
-        TSolution,
-        TMove,
-        TUndo> _moveOperator;
+        TSolution, // Bind IReversibleMoveOperator's generic slot 1 to TSolution.
+        TMove, // Bind IReversibleMoveOperator's generic slot 2 to TMove.
+        TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
     private readonly TrajectoryObjectiveEvaluator<TSolution>
         _objectiveEvaluator;
@@ -34,8 +34,8 @@ public sealed class ReversibleTrajectoryStepExecutor<
         _acceptancePolicy;
 
     private readonly IMoveObjectiveDeltaEvaluator<
-        TSolution,
-        TMove>? _deltaEvaluator;
+        TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
+        TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
@@ -47,14 +47,14 @@ public sealed class ReversibleTrajectoryStepExecutor<
         IReversibleMoveOperator< // Operator responsible for applying a proposed move.
             TSolution, // Operator responsible for applying a proposed move.
             TMove, // Operator responsible for applying a proposed move.
-            TUndo> moveOperator,
+            TUndo> moveOperator, // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
         TrajectoryObjectiveEvaluator<TSolution> // Component used to evaluate a candidate objective.
             objectiveEvaluator,
         ITrajectoryAcceptancePolicy // Policy that decides whether to retain a proposed transition.
             acceptancePolicy,
         IMoveObjectiveDeltaEvaluator< // Optional evaluator for objective changes attributable to a move.
             TSolution, // Optional evaluator for objective changes attributable to a move.
-            TMove>? deltaEvaluator = null)
+            TMove>? deltaEvaluator = null) // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
     { // Establish the initial state of ReversibleTrajectoryStepExecutor.
         _moveOperator = // Set the move operator for later work on this path.
             moveOperator ?? // Compute the next move operator from the following expression.
@@ -106,7 +106,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 out double deltaCandidateObjective)) // Receive the delta candidate objective produced by TryEvaluateCandidateObjective in this scope.
         { // Keep the work that depends on this condition within the guarded path.
-            var deltaContext =
+            var deltaContext = // Keep the delta context local to the operation that uses it below.
                 new TrajectoryAcceptanceContext( // Construct the value used for delta context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                     iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
@@ -114,7 +114,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     deltaCandidateObjective, // Supply deltaCandidateObjective as input 4 to TrajectoryAcceptanceContext.
                     bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
-            bool accepted =
+            bool accepted = // Keep the accepted local to the operation that uses it below.
                 _acceptancePolicy.ShouldAccept( // Compute accepted from the inputs supplied in the following call.
                     in deltaContext, // Pass deltaContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.
@@ -144,7 +144,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                         deltaContext.Quality);
         } // Rejoin the enclosing operation after handling this condition.
 
-        TUndo undo =
+        TUndo undo = // Keep the undo local to the operation that uses it below.
             _moveOperator.CaptureUndo( // Compute undo from the inputs supplied in the following call.
                 in solution, // Pass the solution representation to CaptureUndo.
                 in move); // Pass move by read-only reference to CaptureUndo.
@@ -153,8 +153,8 @@ public sealed class ReversibleTrajectoryStepExecutor<
             ref solution, // Pass the solution representation to the update or repair operation.
             in move); // Pass move by read-only reference to Apply.
 
-        bool keepAppliedMove = false;
-        bool undoAttempted = false;
+        bool keepAppliedMove = false; // Keep the keep applied move local to the operation that uses it below.
+        bool undoAttempted = false; // Keep the undo attempted local to the operation that uses it below.
 
         try
         { // Protect this work with the cleanup that follows.
@@ -164,7 +164,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 _objectiveEvaluator( // Compute the proposed candidate objective using the operation and inputs below.
                     in solution); // Pass the solution representation to _objectiveEvaluator.
 
-            var fullContext =
+            var fullContext = // Keep the full context local to the operation that uses it below.
                 new TrajectoryAcceptanceContext( // Construct the value used for full context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
                     iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
@@ -172,7 +172,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     candidateObjective, // Pass the proposed candidate objective to TrajectoryAcceptanceContext.
                     bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
-            bool accepted =
+            bool accepted = // Keep the accepted local to the operation that uses it below.
                 _acceptancePolicy.ShouldAccept( // Compute accepted from the inputs supplied in the following call.
                     in fullContext, // Pass fullContext by read-only reference to ShouldAccept.
                     random); // Pass the caller's random stream to ShouldAccept.

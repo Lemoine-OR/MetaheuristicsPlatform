@@ -27,7 +27,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for TabuSearchParameters within this type.
     /// <summary>Gets the configured tenure policy kind for the search.</summary>
     /// <remarks>The property initializer supplies <c>TabuTenurePolicyKind.Fixed</c>.</remarks>
-    public TabuTenurePolicyKind TenurePolicyKind { get; init; } =
+    public TabuTenurePolicyKind TenurePolicyKind { get; init; } = // Expose the tenure policy kind through this member.
         TabuTenurePolicyKind.Fixed;
 
     /// <summary>Gets the configured fixed tabu tenure for the search.</summary>
@@ -46,7 +46,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     public ITabuTenurePolicy? CustomTenurePolicy { get; init; } // An optional override for the standard tabu tenure policy.
 
     /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
-    public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } =
+    public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } = // Expose the aspiration criterion kind through this member.
         TabuAspirationCriterionKind.BestSoFar;
 
     /// <summary>Optional aspiration policy supplied by the caller.</summary>

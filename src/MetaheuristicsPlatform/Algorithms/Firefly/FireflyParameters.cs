@@ -21,7 +21,7 @@ public sealed class FireflyParameters : IMetaheuristicParameters
     /// Additive randomization amplitude alpha in the original movement equation.
     /// The random term is alpha * (U(0,1) - 1/2) per coordinate.
     /// </summary>
-    public double RandomizationAmplitude { get; init; } = 0.2;
+    public double RandomizationAmplitude { get; init; } = 0.2; // Expose the randomization amplitude through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

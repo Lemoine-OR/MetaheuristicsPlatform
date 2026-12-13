@@ -19,33 +19,33 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class MissingTrajectoryBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for MissingTrajectoryBenchmarks together.
-    private const int DomainSize = 4096;
-    private const int MoveCount = 16;
-    private const int InitialSolution = 3500;
+    private const int DomainSize = 4096; // Retain the fixture's domain size for use across its operations.
+    private const int MoveCount = 16; // Retain the fixture's move count for use across its operations.
+    private const int InitialSolution = 3500; // Retain the fixture's initial solution for use across its operations.
 
-    private readonly RuggedRingProblem _problem = new();
-    private readonly ImmutableSolutionCloner<int> _cloner = new();
-    private readonly OptimizationOptions _options = new() { Seed = 123456UL };
-    private readonly RingNeighborhood _neighborhood = new();
-    private readonly RingMoves _moves = new();
-    private readonly RingTabuAttributes _attributes = new();
-    private readonly SimulatedAnnealingParameters _annealing = new()
+    private readonly RuggedRingProblem _problem = new(); // Retain the fixture's problem for use across its operations.
+    private readonly ImmutableSolutionCloner<int> _cloner = new(); // Retain the fixture's cloner for use across its operations.
+    private readonly OptimizationOptions _options = new() { Seed = 123456UL }; // Retain the fixture's options for use across its operations.
+    private readonly RingNeighborhood _neighborhood = new(); // Retain the fixture's neighborhood for use across its operations.
+    private readonly RingMoves _moves = new(); // Retain the fixture's moves for use across its operations.
+    private readonly RingTabuAttributes _attributes = new(); // Retain the fixture's attributes for use across its operations.
+    private readonly SimulatedAnnealingParameters _annealing = new() // Retain the fixture's annealing for use across its operations.
     { // Supply the configuration values before the constructed object is used.
         InitialTemperature = 100, // Set the constructed object's initial temperature before using it.
         StopAtMinimumTemperature = false // Set the constructed object's stop at minimum temperature before using it.
     }; // Keep the completed fixture settings together as one input.
-    private readonly ThresholdAcceptingParameters _threshold = new()
+    private readonly ThresholdAcceptingParameters _threshold = new() // Retain the fixture's threshold for use across its operations.
     { // Supply the configuration values before the constructed object is used.
         InitialThreshold = 80, // Set the constructed object's initial threshold before using it.
         StopAtMinimumThreshold = false // Set the constructed object's stop at minimum threshold before using it.
     }; // Keep the completed fixture settings together as one input.
-    private readonly GreatDelugeParameters _deluge = new();
-    private readonly RecordToRecordTravelParameters _record = new() { Deviation = 80 };
-    private readonly LateAcceptanceParameters _late = new() { HistoryLength = 32 };
-    private readonly DemonAcceptanceParameters _demon = new() { InitialCredit = 80 };
-    private readonly TabuSearchParameters _tabu = new();
-    private readonly ReactiveTabuSearchParameters _reactive = new() { MaximumTabuTenure = 12 };
-    private MaxEvaluationsStoppingCriterion _stopping = null!;
+    private readonly GreatDelugeParameters _deluge = new(); // Retain the fixture's deluge for use across its operations.
+    private readonly RecordToRecordTravelParameters _record = new() { Deviation = 80 }; // Retain the fixture's record for use across its operations.
+    private readonly LateAcceptanceParameters _late = new() { HistoryLength = 32 }; // Retain the fixture's late for use across its operations.
+    private readonly DemonAcceptanceParameters _demon = new() { InitialCredit = 80 }; // Retain the fixture's demon for use across its operations.
+    private readonly TabuSearchParameters _tabu = new(); // Retain the fixture's tabu for use across its operations.
+    private readonly ReactiveTabuSearchParameters _reactive = new() { MaximumTabuTenure = 12 }; // Retain the fixture's reactive for use across its operations.
+    private MaxEvaluationsStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
 
     [Params(1024, 8192)] // Measure separate cases for the supplied parameter values.
     public int EvaluationBudget { get; set; }
@@ -128,16 +128,16 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
             // The ring wraps both moves and distance. The bounded ripple creates local minima near the target.
             int distance = Math.Abs(solution - 777); // Compute the computed distance once for the operations that follow.
             distance = Math.Min(distance, DomainSize - distance); // Update the computed distance for the current search step.
-            int ripple = ((1031 * solution) % 257) * 32;
+            int ripple = ((1031 * solution) % 257) * 32; // Keep the ripple local to the operation that uses it below.
             return (distance * distance) + ripple; // Return the computed value without retaining local intermediate state.
         } // End Objective after resolving its result or failure path.
     } // End the fixture scope for RuggedRingProblem.
 
     private sealed class RingNeighborhood :
-        IStochasticNeighborhood<int, int>,
-        IEnumeratedNeighborhood<int, int, RingEnumerator>
+        IStochasticNeighborhood<int, int>, // Provide the IStochasticNeighborhood<int, int> contract through this implementation.
+        IEnumeratedNeighborhood<int, int, RingEnumerator> // Provide the IEnumeratedNeighborhood<int, int, RingEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for RingNeighborhood together.
-        public bool TrySampleMove(in int solution, IRandomSource random, out int move)
+        public bool TrySampleMove(in int solution, IRandomSource random, out int move) // Attempt sample move and expose the outcome to the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = Step(random.NextInt32(MoveCount)); // Replace the move with the value returned by Step.
             return true; // Report that the attempted operation succeeded.
@@ -148,7 +148,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
 
     private struct RingEnumerator : INeighborhoodEnumerator<int>
     { // Keep scenario setup and checks for RingEnumerator together.
-        private int _index;
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
@@ -171,7 +171,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
 
         public void Undo(ref int solution, in int move, in int undo) => solution = undo;
 
-        public bool TryEvaluateCandidateObjective(in int solution, double currentObjective, in int move,
+        public bool TryEvaluateCandidateObjective(in int solution, double currentObjective, in int move, // Attempt evaluate candidate objective and expose the outcome to the caller.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = RuggedRingProblem.Objective(Candidate(solution, move)); // Update the proposed candidate objective for the current search step.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Jaya; // Keep the following types in
 /// <summary>Implements Jaya Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free population optimization that moves every variable toward the current best and away from the current worst without algorithm-specific control parameters</remarks>
 public sealed class JayaOptimizer :
-    IMetaheuristic<double[], JayaParameters>
+    IMetaheuristic<double[], JayaParameters> // Provide the IMetaheuristic<double[], JayaParameters> contract through this implementation.
 { // Keep the implementation and owned state for JayaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,30 +58,30 @@ public sealed class JayaOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("Jaya requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("Jaya requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
-        int n = parameters.PopulationSize;
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
         double[][] population = CreatePopulation(n, dimension); // Compute the parent population once for the operations that follow.
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
         double[] best = new double[dimension]; // Allocate storage for the best solution retained so far before filling its entries.
-        double[] worst = new double[dimension];
+        double[] worst = new double[dimension]; // Keep the worst local to the operation that uses it below.
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new JayaState(0, JayaPhase.Initialization, n, null, null);
+        var state = new JayaState(0, JayaPhase.Initialization, n, null, null); // Keep the state local to the operation that uses it below.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, population[i]);
             objectives[i] = context.Evaluate(population[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -107,9 +107,9 @@ public sealed class JayaOptimizer :
             { // Process the current item selected by the i index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    double r1 = context.Random.NextDouble();
-                    double r2 = context.Random.NextDouble();
-                    double magnitude = Math.Abs(population[i][d]);
+                    double r1 = context.Random.NextDouble(); // Keep the r1 local to the operation that uses it below.
+                    double r2 = context.Random.NextDouble(); // Keep the r2 local to the operation that uses it below.
+                    double magnitude = Math.Abs(population[i][d]); // Keep the magnitude local to the operation that uses it below.
                     candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                         population[i][d] + // Include the indexed entry from the indexed entry from the parent population as an additive contribution.
                         r1 * (best[d] - magnitude) - // Add this contribution to the preceding terms.
@@ -141,8 +141,8 @@ public sealed class JayaOptimizer :
                 objectives[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(state.BestFitness, state);
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
-            if (iterationStop.ShouldStop)
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -153,16 +153,16 @@ public sealed class JayaOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreatePopulation(int count, int dimension)
+    private static double[][] CreatePopulation(int count, int dimension) // Construct the population consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreatePopulation.
-        double[][] result = new double[count][];
+        double[][] result = new double[count][]; // Keep the result local to the operation that uses it below.
         for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of BestIndex.
-        int index = 0;
+        int index = 0; // Keep the index local to the operation that uses it below.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
             if (sense.IsBetter(values[i], values[index])) index = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return index; // Pass the resulting index back to the caller.
@@ -170,13 +170,13 @@ public sealed class JayaOptimizer :
 
     private static int WorstIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     { // Prepare the local state needed to produce the result of WorstIndex.
-        int index = 0;
+        int index = 0; // Keep the index local to the operation that uses it below.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
             if (sense.IsBetter(values[index], values[i])) index = i; // Use the predicate's outcome to decide whether to enter the guarded work.
         return index; // Pass the resulting index back to the caller.
     } // End WorstIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Jaya requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

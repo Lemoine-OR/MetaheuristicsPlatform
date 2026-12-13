@@ -38,7 +38,7 @@ public sealed record ReproducibilityManifest(
     { // Prepare the local state needed to produce the result of CanonicalFingerprint.
         Validate();
 
-        var canonical = new SortedDictionary<string, string>(StringComparer.Ordinal)
+        var canonical = new SortedDictionary<string, string>(StringComparer.Ordinal) // Keep the canonical local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             ["algorithmId"] = AlgorithmId.Trim(),
             ["datasetFingerprint"] = DatasetFingerprint.Trim(),
@@ -49,7 +49,7 @@ public sealed record ReproducibilityManifest(
             ["seed"] = Seed.ToString(System.Globalization.CultureInfo.InvariantCulture)
         }; // Complete the initialized value before exposing it to subsequent work.
 
-        byte[] payload =
+        byte[] payload = // Keep the payload local to the operation that uses it below.
             JsonSerializer.SerializeToUtf8Bytes(canonical); // Use the result of SerializeToUtf8Bytes as the payload for subsequent work.
 
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.

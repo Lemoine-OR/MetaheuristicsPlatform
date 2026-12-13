@@ -20,7 +20,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.51.0") { # Check the repository version against the guard used by this validator.
@@ -28,13 +28,13 @@ if ([version]([string]$version.version) -lt [version]"0.51.0") { # Check the rep
 } # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
-    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyReferences.cs",
-    "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\FireflyAlgorithmBenchmarks.cs",
-    "docs\pages\algorithms\firefly-algorithm-yang-2009.md"
+    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyReferences.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\FireflyAlgorithmBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\firefly-algorithm-yang-2009.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Firefly validation: missing '$relative'." # Report the missing path as a validation failure.
@@ -42,7 +42,7 @@ foreach ($relative in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 $source = # Keep the current input text available for the checks or transformations below.
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs"
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "SquaredDistance(",
@@ -59,20 +59,20 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyReferences.cs" # Compute the value assigned to the references.
 
 foreach ($doi in @(
-    "10.1007/978-3-642-04944-6_14",
-    "10.1504/IJBIC.2010.032124"
+    "10.1007/978-3-642-04944-6_14", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1504/IJBIC.2010.032124" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Firefly validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "TwoFirefliesWithPureAttractionPerformExactlyOneMove",
@@ -88,12 +88,12 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "firefly-algorithm-yang-2009"
@@ -113,7 +113,7 @@ if (-not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Check that 
 } # Continue only after the expected content has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\firefly-algorithm-yang-2009.md"
+    Read-Utf8 "docs\pages\algorithms\firefly-algorithm-yang-2009.md" # Compute the value assigned to the page.
 
 if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
     throw "Firefly validation: page contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Firefly validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Firefly validation passed: distance-decaying attraction + canonical randomization + exact partial-sweep accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

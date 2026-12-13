@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SpeciesBasedPsoOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SpeciesBasedPsoOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Optimize_ReturnsDistinctOptima_AndFactoryCreatesCanonicalType()
+    public void Optimize_ReturnsDistinctOptima_AndFactoryCreatesCanonicalType() // Verify the scenario for optimize returns distinct optima and factory creates canonical type.
     { // Set up the input and exercise the contract under test.
-        ContinuousMultimodalOptimizationProblem problem =
+        ContinuousMultimodalOptimizationProblem problem = // Keep the problem local to the operation that uses it below.
             new( // Construct the value that holds the problem definition.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     2, // Size this bounded fixture to the required number of coordinates.
@@ -24,7 +24,7 @@ public sealed class SpeciesBasedPsoOptimizerTests // Group the scenarios that ex
                     Math.Sin(3.0 * Math.PI * x[1]) * // Compute the problem definition using the operation and inputs below.
                     Math.Sin(3.0 * Math.PI * x[1])); // Compute the problem definition using the operation and inputs below.
 
-        MultimodalOptimizationResult result =
+        MultimodalOptimizationResult result = // Keep the result local to the operation that uses it below.
             new SpeciesBasedPsoOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 new SpeciesBasedPsoParameters { MaximumIterations = 4, SwarmSize = 24 }, // Bound the search effort so the fixture exercises a small, known run.
@@ -52,7 +52,7 @@ public sealed class SpeciesBasedPsoOptimizerTests // Group the scenarios that ex
                     result.Optima[j].Solution) > 0.0); // Check the two reported solutions are at positive distance.
     } // End the scenario after all assertions have been evaluated.
 
-    private static double MultimodalDistance(
+    private static double MultimodalDistance( // Compare the reported solution coordinates to detect coincident optima.
         IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
         IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of MultimodalDistance.
@@ -60,7 +60,7 @@ public sealed class SpeciesBasedPsoOptimizerTests // Group the scenarios that ex
 
         for (int i = 0; i < first.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double delta = first[i] - second[i];
+            double delta = first[i] - second[i]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 

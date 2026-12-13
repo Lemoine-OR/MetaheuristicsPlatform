@@ -9,10 +9,10 @@ if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { # Check the stated
     throw "Doxygen is missing and Chocolatey is unavailable." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-choco install doxygen.install -y --no-progress
+choco install doxygen.install -y --no-progress # Invoke choco with the inputs selected on this path.
 
 if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) { # Apply this part of the workflow only when its input or state condition holds.
-    $possible =
+    $possible = # Set the possible for the operations that follow.
         Get-ChildItem "C:\ProgramData\chocolatey\lib" -Recurse -File -Filter "doxygen.exe" -ErrorAction SilentlyContinue | # Collect the matching file-system entries before applying downstream filters.
         Select-Object -First 1 # Select the properties or entries needed by the next operation.
 

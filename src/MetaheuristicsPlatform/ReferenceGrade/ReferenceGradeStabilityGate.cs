@@ -63,11 +63,11 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Reference-grade gate requires at least one locked scientific reference."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        string provenance = input.Provenance.ComputeFingerprint();
-        string reproducibility = input.Reproducibility.CanonicalFingerprint();
-        string references = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(input.References);
+        string provenance = input.Provenance.ComputeFingerprint(); // Keep the provenance local to the operation that uses it below.
+        string reproducibility = input.Reproducibility.CanonicalFingerprint(); // Keep the reproducibility local to the operation that uses it below.
+        string references = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(input.References); // Keep the references local to the operation that uses it below.
 
-        string[] checks =
+        string[] checks = // Keep the checks local to the operation that uses it below.
         { // Initialize array storage in representation order.
             "scientific-provenance",
             "reproducibility-manifest",

@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequentialEvaluation_VisitsEveryCandidateOnce()
+    public void SequentialEvaluation_VisitsEveryCandidateOnce() // Verify the scenario for sequential evaluation visits every candidate once.
     { // Set up the input and exercise the contract under test.
-        int[] visits = new int[100];
+        int[] visits = new int[100]; // Keep the visits local to the operation that uses it below.
 
         EvaluationExecutor.ForCandidates(
             100, // Use this fixed numeric input at argument 1 of ForCandidates.
@@ -27,7 +27,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
                 { // Process the current item selected by the i index.
                     visits[i]++;
                 } // Finish the current indexed update before advancing i.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All( // Apply the property being tested to every returned element.
@@ -37,9 +37,9 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void HeavyVariableParallelEvaluation_VisitsEveryCandidateOnce()
+    public void HeavyVariableParallelEvaluation_VisitsEveryCandidateOnce() // Verify the scenario for heavy variable parallel evaluation visits every candidate once.
     { // Set up the input and exercise the contract under test.
-        int[] visits = new int[100];
+        int[] visits = new int[100]; // Keep the visits local to the operation that uses it below.
 
         EvaluationExecutor.ForCandidates(
             100, // Use this fixed numeric input at argument 1 of ForCandidates.
@@ -61,7 +61,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
                     Interlocked.Increment(
                         ref visits[i]); // Pass the selected entry from visits to Increment.
                 } // Finish the current indexed update before advancing i.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All( // Apply the property being tested to every returned element.

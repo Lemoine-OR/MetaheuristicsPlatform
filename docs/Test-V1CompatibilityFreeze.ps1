@@ -1,6 +1,6 @@
 [CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param( # Allow callers to select the inputs used by the documentation script.
-    [string]$Root = ""
+    [string]$Root = "" # Accept the root input used by this script or helper.
 ) # Finish declaring the input parameters before running the script.
 
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
@@ -12,49 +12,49 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
     } # Continue only if this validation guard passes.
 
     $Root = # Resolve the root for the file operation that follows.
-        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
-            -Parent `
-            $PSScriptRoot
+        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
+            -Parent <# Supply the parent option for this command. #> <# Supply the parent option for this command. #> `
+            $PSScriptRoot # Pass the psscript root value to this command.
 } # Complete the actions selected by whether the required text is present.
 
 $Root = # Resolve the root for the file operation that follows.
-    [System.IO.Path]::GetFullPath(
+    [System.IO.Path]::GetFullPath( # Compute the value assigned to the root.
         $Root)
 
 # CANONICAL-TEXT-SHA256-CONTRACT
 function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and temporary values for Get-CanonicalTextSha256FromText local to this helper.
-    $canonical =
-        $Text.Replace(
+    $canonical = # Set the canonical for the operations that follow.
+        $Text.Replace( # Compute the value assigned to the canonical.
             "`r`n",
             "`n")
 
-    $canonical =
-        $canonical.Replace(
+    $canonical = # Set the canonical for the operations that follow.
+        $canonical.Replace( # Compute the value assigned to the canonical.
             "`r",
             "`n")
 
-    $encoding =
-        New-Object System.Text.UTF8Encoding(
+    $encoding = # Set the encoding for the operations that follow.
+        New-Object System.Text.UTF8Encoding( # Compute the value assigned to the encoding.
             $false)
 
-    $bytes =
-        $encoding.GetBytes(
+    $bytes = # Set the bytes for the operations that follow.
+        $encoding.GetBytes( # Compute the value assigned to the bytes.
             $canonical)
 
-    $sha256 =
-        [System.Security.Cryptography.SHA256]::Create()
+    $sha256 = # Set the sha256 for the operations that follow.
+        [System.Security.Cryptography.SHA256]::Create() # Compute the value assigned to the sha256.
 
     try { # Keep this operation under the cleanup that follows.
-        $hashBytes =
-            $sha256.ComputeHash(
+        $hashBytes = # Set the hash bytes for the operations that follow.
+            $sha256.ComputeHash( # Compute the value assigned to the hash bytes.
                 $bytes)
-    }
+    } # Finish this protected step before applying the associated handlers.
     finally {
-        $sha256.Dispose()
+        $sha256.Dispose() # Run the Dispose operation using the supplied arguments.
     } # Finish cleanup before control returns to the caller.
 
     return ( # Return the stated value or end the helper on this control path.
-        [System.BitConverter]::ToString(
+        [System.BitConverter]::ToString( # Run the ToLowerInvariant operation using the supplied arguments.
             $hashBytes
         ).Replace(
             "-",
@@ -68,30 +68,30 @@ function Get-CanonicalTextSha256([string]$Path) { # Keep the work and temporary 
             $Path,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    return Get-CanonicalTextSha256FromText <# Return the stated value or end the helper on this control path. #> `
-        -Text $text
+    return Get-CanonicalTextSha256FromText <# Return the stated value or end the helper on this control path. #> <# Return the stated value or end the helper on this control path. #> <# Return the stated value or end the helper on this control path. #> `
+        -Text $text # Supply the text option for this command.
 } # Return control to the caller after Get-CanonicalTextSha256 completes.
 
-$canonicalLfProbe =
-    "alpha`nbeta`n"
+$canonicalLfProbe = # Set the canonical lf probe for the operations that follow.
+    "alpha`nbeta`n" # Compute the value assigned to the canonical lf probe.
 
-$canonicalCrlfProbe =
-    "alpha`r`nbeta`r`n"
+$canonicalCrlfProbe = # Set the canonical crlf probe for the operations that follow.
+    "alpha`r`nbeta`r`n" # Compute the value assigned to the canonical crlf probe.
 
-$canonicalCrProbe =
-    "alpha`rbeta`r"
+$canonicalCrProbe = # Set the canonical cr probe for the operations that follow.
+    "alpha`rbeta`r" # Compute the value assigned to the canonical cr probe.
 
 $canonicalLfHash = # Retain the canonical lf hash for the later comparison.
-    Get-CanonicalTextSha256FromText `
-        -Text $canonicalLfProbe
+    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical lf hash. #> <# Compute the value assigned to the canonical lf hash. #> `
+        -Text $canonicalLfProbe # Supply the text option for this command.
 
 $canonicalCrlfHash = # Retain the canonical crlf hash for the later comparison.
-    Get-CanonicalTextSha256FromText `
-        -Text $canonicalCrlfProbe
+    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical crlf hash. #> <# Compute the value assigned to the canonical crlf hash. #> `
+        -Text $canonicalCrlfProbe # Supply the text option for this command.
 
 $canonicalCrHash = # Retain the canonical cr hash for the later comparison.
-    Get-CanonicalTextSha256FromText `
-        -Text $canonicalCrProbe
+    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical cr hash. #> <# Compute the value assigned to the canonical cr hash. #> `
+        -Text $canonicalCrProbe # Supply the text option for this command.
 
 if ($canonicalLfHash -ne $canonicalCrlfHash -or
     $canonicalLfHash -ne $canonicalCrHash) {
@@ -113,39 +113,39 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
 } # Return control to the caller after Read-Json completes.
 
 $manifestPath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root `
-        "docs\v1-compatibility-freeze-manifest.json"
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+        "docs\v1-compatibility-freeze-manifest.json" # Identify the source or generated artifact consumed by this operation.
 
 $catalogBaselinePath = # Resolve the catalog baseline path for the file operation that follows.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root `
-        "docs\v1-scientific-catalog-baseline.json"
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+        "docs\v1-scientific-catalog-baseline.json" # Identify the source or generated artifact consumed by this operation.
 
 $apiBaselinePath = # Resolve the api baseline path for the file operation that follows.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root `
-        "docs\v1-public-api-baseline.json"
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+        "docs\v1-public-api-baseline.json" # Identify the source or generated artifact consumed by this operation.
 
 $currentCatalogPath = # Resolve the current catalog path for the file operation that follows.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root `
-        "docs\algorithm-catalog.json"
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+        "docs\algorithm-catalog.json" # Identify the source or generated artifact consumed by this operation.
 
-$manifest =
-    Read-Json `
+$manifest = # Set the manifest for the operations that follow.
+    Read-Json <# Compute the value assigned to the manifest. #> <# Compute the value assigned to the manifest. #> `
         -Path $manifestPath # Use this path as the location for the file operation.
 
-$catalogBaseline =
-    Read-Json `
+$catalogBaseline = # Set the catalog baseline for the operations that follow.
+    Read-Json <# Compute the value assigned to the catalog baseline. #> <# Compute the value assigned to the catalog baseline. #> `
         -Path $catalogBaselinePath # Use this path as the location for the file operation.
 
-$apiBaseline =
-    Read-Json `
+$apiBaseline = # Set the api baseline for the operations that follow.
+    Read-Json <# Compute the value assigned to the api baseline. #> <# Compute the value assigned to the api baseline. #> `
         -Path $apiBaselinePath # Use this path as the location for the file operation.
 
-$currentCatalog =
-    Read-Json `
+$currentCatalog = # Set the current catalog for the operations that follow.
+    Read-Json <# Compute the value assigned to the current catalog. #> <# Compute the value assigned to the current catalog. #> `
         -Path $currentCatalogPath # Use this path as the location for the file operation.
 
 if ([string]$manifest.baselineRelease -ne "1.0.0") { # Check the stated validation precondition.
@@ -157,8 +157,8 @@ if ([string]$manifest.sourceCommit -ne
 
     throw "Unexpected v1 freeze source commit." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
-$hashSemanticsProperty =
-    $manifest.PSObject.Properties["hashSemantics"]
+$hashSemanticsProperty = # Set the hash semantics property for the operations that follow.
+    $manifest.PSObject.Properties["hashSemantics"] # Compute the value assigned to the hash semantics property.
 
 if ($null -eq $hashSemanticsProperty -or
     [string]$hashSemanticsProperty.Value -ne
@@ -179,22 +179,22 @@ if ([string]$manifest.publicApiBaselineSha256 -ne
     throw "Public API baseline SHA-256 mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$baselineAlgorithms =
+$baselineAlgorithms = # Set the baseline algorithms for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalogBaseline.algorithms
     ) # Finish collecting the inputs for the next operation.
 
-$baselineFamilies =
+$baselineFamilies = # Set the baseline families for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalogBaseline.families
     ) # Finish collecting the inputs for the next operation.
 
-$currentAlgorithms =
+$currentAlgorithms = # Set the current algorithms for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $currentCatalog.algorithms
     ) # Finish collecting the inputs for the next operation.
 
-$currentFamilies =
+$currentFamilies = # Set the current families for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $currentCatalog.families
     ) # Finish collecting the inputs for the next operation.
@@ -223,10 +223,10 @@ if ([int]$manifest.familyCount -ne
     throw "Freeze manifest family count mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$duplicateCurrentIds =
+$duplicateCurrentIds = # Set the duplicate current ids for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $currentAlgorithms |
-        Group-Object id |
+        $currentAlgorithms | # Pass the selected output into the pipeline ending in Where-Object.
+        Group-Object id | # Collect records by the selected key before reporting or rendering them.
         Where-Object { # Keep only the entries matching the following predicate.
             @($_.Group).Length -ne 1
         }
@@ -237,9 +237,9 @@ if (@($duplicateCurrentIds).Length -ne 0) { # Check the stated validation precon
 } # Continue only if this validation guard passes.
 
 foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied collection before moving to the next one.
-    $matches =
+    $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            $currentAlgorithms |
+            $currentAlgorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
                 [string]$baseline.id
@@ -252,8 +252,8 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
             [string]$baseline.id)
     } # Continue only if this validation guard passes.
 
-    $current =
-        $matches[0]
+    $current = # Set the current for the operations that follow.
+        $matches[0] # Compute the value assigned to the current.
 
     foreach ($propertyName in @(
         "class",
@@ -262,11 +262,11 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
         "factoryMode",
         "page"
     )) { # Finish collecting the input list before processing its entries.
-        $baselineValue =
-            [string]$baseline.$propertyName
+        $baselineValue = # Set the baseline value for the operations that follow.
+            [string]$baseline.$propertyName # Compute the value assigned to the baseline value.
 
-        $currentValue =
-            [string]$current.$propertyName
+        $currentValue = # Set the current value for the operations that follow.
+            [string]$current.$propertyName # Compute the value assigned to the current value.
 
         if ($baselineValue -ne
             $currentValue) {
@@ -282,9 +282,9 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supplied collection before moving to the next one.
-    $matches =
+    $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            $currentFamilies |
+            $currentFamilies | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
                 [string]$baselineFamily.id
@@ -306,7 +306,7 @@ foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supp
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-$apiSignatures =
+$apiSignatures = # Set the api signatures for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $apiBaseline.signatures
     ) # Finish collecting the inputs for the next operation.
@@ -321,18 +321,18 @@ if ([int]$manifest.publicApiSignatureCount -ne
     throw "Freeze manifest public API signature count mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$apiStability =
+$apiStability = # Set the api stability for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "API-STABILITY.md"),
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-$readme =
+$readme = # Set the readme for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "README.md"),
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($markerText in @(
-    "## v1.0.0 - stable compatibility baseline",
+    "## v1.0.0 - stable compatibility baseline", # Use this heading to identify and organize the associated documentation section.
     "155 scientific catalog identities",
     "Semantic Versioning"
 )) { # Finish collecting the input list before processing its entries.
@@ -347,34 +347,34 @@ foreach ($markerText in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 if ($readme.IndexOf(
-        "## v1.0 stability contract",
+        "## v1.0 stability contract", # Use this heading to identify and organize the associated documentation section.
         [System.StringComparison]::Ordinal) -lt 0) {
 
     throw "README v1 stability section is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$documentationParity =
+$documentationParity = # Set the documentation parity for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         (Join-Path $Root "docs\Test-DocumentationParity.ps1"),
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($documentationParity.IndexOf(
-        "# CURRENT-RELEASE-VERSION-CONTRACT",
+        "# CURRENT-RELEASE-VERSION-CONTRACT", # Use this heading to identify and organize the associated documentation section.
         [System.StringComparison]::Ordinal) -lt 0) {
 
     throw "Documentation parity current-release version contract is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$legacyParityLock =
-    'version.version -ne "0.173.0"'
+$legacyParityLock = # Set the legacy parity lock for the operations that follow.
+    'version.version -ne "0.173.0"' # Compute the value assigned to the legacy parity lock.
 
-$legacyParityMessage =
-    "version.json must be 0.173.0 for this release"
+$legacyParityMessage = # Set the legacy parity message for the operations that follow.
+    "version.json must be 0.173.0 for this release" # Compute the value assigned to the legacy parity message.
 
 if ($documentationParity.IndexOf(
         $legacyParityLock,
         [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-    $documentationParity.IndexOf(
+    $documentationParity.IndexOf( # Locate the marker used to anchor the next operation.
         $legacyParityMessage,
         [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
 

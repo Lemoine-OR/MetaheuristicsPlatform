@@ -7,9 +7,9 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
 { // Keep scenario setup and checks for MetropolisAcceptancePolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     // Equal loss and temperature make the expected exponent exactly -1.
-    public void AcceptanceProbabilityMatchesMetropolisEquation()
+    public void AcceptanceProbabilityMatchesMetropolisEquation() // Verify the scenario for acceptance probability matches metropolis equation.
     { // Set up the input and exercise the contract under test.
-        double probability =
+        double probability = // Keep the probability local to the operation that uses it below.
             MetropolisAcceptancePolicy.AcceptanceProbability( // Compute probability from the inputs supplied in the following call.
                 degradation: 2.0, // Set the degradation input explicitly for AcceptanceProbability.
                 temperature: 2.0); // Set the temperature input explicitly for AcceptanceProbability.
@@ -42,7 +42,7 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
         10.0,
         13.0,
         0.0)]
-    public void DegradationIsSenseAware(
+    public void DegradationIsSenseAware( // Verify the scenario for degradation is sense aware.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double current, // Use the incumbent solution supplied by the caller.
         double candidate, // Use the candidate solution supplied by the caller.
@@ -58,7 +58,7 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
 
     [Fact] // Run this scenario once with its fixed fixture.
     // Check temperature calibration by recovering the target probability at the same loss.
-    public void TargetProbabilityTemperatureIsExactInverse()
+    public void TargetProbabilityTemperatureIsExactInverse() // Verify the scenario for target probability temperature is exact inverse.
     { // Set up the input and exercise the contract under test.
         double temperature = // Compute the current temperature once for the operations that follow.
             SimulatedAnnealingTemperature // Compute the current temperature using the operation and inputs below.
@@ -66,7 +66,7 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
                     degradation: 5.0, // Set the degradation input explicitly for FromWorseningAcceptanceProbability.
                     targetAcceptanceProbability: 0.8); // Set the target acceptance probability input explicitly for FromWorseningAcceptanceProbability.
 
-        double recovered =
+        double recovered = // Keep the recovered local to the operation that uses it below.
             MetropolisAcceptancePolicy // Use the result of AcceptanceProbability as the recovered for subsequent work.
                 .AcceptanceProbability(
                     degradation: 5.0, // Set the degradation input explicitly for AcceptanceProbability.

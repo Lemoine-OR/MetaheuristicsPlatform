@@ -24,12 +24,12 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// Scientific basis: Glover (1986), Glover (1989), Glover (1990), and Glover &amp; Laguna (1997).
 /// </remarks>
 public sealed class TabuSearchOptimizer<
-    TSolution,
-    TMove,
-    TUndo,
-    TAttribute,
-    TEnumerator> :
-    IMetaheuristic<TSolution, TabuSearchParameters>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TAttribute, // Keep the implementation generic over TAttribute.
+    TEnumerator> : // Keep the implementation generic over TEnumerator.
+    IMetaheuristic<TSolution, TabuSearchParameters> // Provide the IMetaheuristic<TSolution, TabuSearchParameters> contract through this implementation.
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for TabuSearchOptimizer within this type.
@@ -130,7 +130,7 @@ public sealed class TabuSearchOptimizer<
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -140,26 +140,26 @@ public sealed class TabuSearchOptimizer<
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         TSolution solution = _initialSolutionGenerator.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
-        ITabuTenurePolicy tenurePolicy = parameters.CreateTenurePolicy();
-        ITabuAspirationCriterion aspirationCriterion = parameters.CreateAspirationCriterion();
-        ITabuMemory<TAttribute> tabuMemory =
-            _memoryFactory(parameters.MemoryInitialCapacity) ??
+        ITabuTenurePolicy tenurePolicy = parameters.CreateTenurePolicy(); // Keep the tenure policy local to the operation that uses it below.
+        ITabuAspirationCriterion aspirationCriterion = parameters.CreateAspirationCriterion(); // Keep the aspiration criterion local to the operation that uses it below.
+        ITabuMemory<TAttribute> tabuMemory = // Keep the tabu memory local to the operation that uses it below.
+            _memoryFactory(parameters.MemoryInitialCapacity) ?? // Provide the initial value for the tabu memory.
             throw new InvalidOperationException("The tabu-memory factory returned null."); // Supply the fallback when the preferred value is unavailable.
 
-        long movesExamined = 0;
-        long applicableMoves = 0;
+        long movesExamined = 0; // Keep the moves examined local to the operation that uses it below.
+        long applicableMoves = 0; // Keep the applicable moves local to the operation that uses it below.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
-        long deltaEvaluations = 0;
-        long fullEvaluations = 0;
-        long tabuRejections = 0;
-        long aspirationOverrides = 0;
-        long selectedMoves = 0;
-        long improvingMoves = 0;
-        long equalMoves = 0;
-        long worseningMoves = 0;
-        int lastTabuTenure = 0;
+        long deltaEvaluations = 0; // Keep the delta evaluations local to the operation that uses it below.
+        long fullEvaluations = 0; // Keep the full evaluations local to the operation that uses it below.
+        long tabuRejections = 0; // Keep the tabu rejections local to the operation that uses it below.
+        long aspirationOverrides = 0; // Keep the aspiration overrides local to the operation that uses it below.
+        long selectedMoves = 0; // Keep the selected moves local to the operation that uses it below.
+        long improvingMoves = 0; // Keep the improving moves local to the operation that uses it below.
+        long equalMoves = 0; // Keep the equal moves local to the operation that uses it below.
+        long worseningMoves = 0; // Keep the worsening moves local to the operation that uses it below.
+        int lastTabuTenure = 0; // Keep the last tabu tenure local to the operation that uses it below.
 
-        var initialState = CreateState(
+        var initialState = CreateState( // Keep the initial state local to the operation that uses it below.
             double.NaN, // Read the na n value for CreateState.
             problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to CreateState.
             movesExamined, // Carry the computed moves examined into CreateState.
@@ -207,18 +207,18 @@ public sealed class TabuSearchOptimizer<
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            long iteration = context.State.Iteration + 1;
+            long iteration = context.State.Iteration + 1; // Keep the iteration local to the operation that uses it below.
             tabuMemory.Advance(iteration);
 
-            TEnumerator enumerator = _neighborhood.GetEnumerator(in solution);
+            TEnumerator enumerator = _neighborhood.GetEnumerator(in solution); // Keep the enumerator local to the operation that uses it below.
 
-            bool selected = false;
-            TMove selectedMove = default!;
-            TAttribute selectedAttributeToForbid = default!;
-            double selectedObjective = problem.Sense.WorstValue();
+            bool selected = false; // Keep the selected local to the operation that uses it below.
+            TMove selectedMove = default!; // Keep the selected move local to the operation that uses it below.
+            TAttribute selectedAttributeToForbid = default!; // Keep the selected attribute to forbid local to the operation that uses it below.
+            double selectedObjective = problem.Sense.WorstValue(); // Keep the selected objective local to the operation that uses it below.
             long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
-            int applicableThisIteration = 0;
-            int admissibleThisIteration = 0;
+            int applicableThisIteration = 0; // Keep the applicable this iteration local to the operation that uses it below.
+            int admissibleThisIteration = 0; // Keep the admissible this iteration local to the operation that uses it below.
 
             while (enumerator.MoveNext(out TMove move)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
@@ -234,15 +234,15 @@ public sealed class TabuSearchOptimizer<
                 applicableMoves++;
                 applicableThisIteration++;
 
-                TAttribute candidateAttribute =
+                TAttribute candidateAttribute = // Keep the candidate attribute local to the operation that uses it below.
                     _attributeProvider.GetCandidateAttribute(in solution, in move); // Use the result of GetCandidateAttribute as the candidate attribute for subsequent work.
 
-                bool isTabu = tabuMemory.IsTabu(in candidateAttribute, iteration);
-                bool aspirationGrantedBeforeEvaluation = false;
+                bool isTabu = tabuMemory.IsTabu(in candidateAttribute, iteration); // Keep the is tabu local to the operation that uses it below.
+                bool aspirationGrantedBeforeEvaluation = false; // Keep the aspiration granted before evaluation local to the operation that uses it below.
 
                 if (isTabu && !aspirationCriterion.RequiresCandidateObjective) // Require all the stated predicates before taking this branch.
                 { // Keep the work that depends on this condition within the guarded path.
-                    var preEvaluationAspirationContext = new TabuAspirationContext(
+                    var preEvaluationAspirationContext = new TabuAspirationContext( // Keep the pre evaluation aspiration context local to the operation that uses it below.
                         iteration, // Pass the current iteration index to TabuAspirationContext.
                         evaluationIndex: 0, // Set the evaluation index input explicitly for TabuAspirationContext.
                         currentObjective, // Pass the incumbent objective to TabuAspirationContext.
@@ -306,7 +306,7 @@ public sealed class TabuSearchOptimizer<
 
                 if (isTabu && !aspirationGrantedBeforeEvaluation) // Require all the stated predicates before taking this branch.
                 { // Keep the work that depends on this condition within the guarded path.
-                    var aspirationContext = new TabuAspirationContext(
+                    var aspirationContext = new TabuAspirationContext( // Keep the aspiration context local to the operation that uses it below.
                         iteration, // Pass the current iteration index to TabuAspirationContext.
                         evaluationIndex, // Use the current evaluation index for TabuAspirationContext.
                         currentObjective, // Pass the incumbent objective to TabuAspirationContext.
@@ -357,11 +357,11 @@ public sealed class TabuSearchOptimizer<
                     tabuMemory.Count, // Use tabuMemory's count as an input to CreateState.
                     lastTabuTenure); // Carry the computed last tabu tenure into CreateState.
 
-                string code = applicableThisIteration == 0
+                string code = applicableThisIteration == 0 // Keep the code local to the operation that uses it below.
                     ? "NeighborhoodExhausted" // Use this value when the preceding condition holds.
                     : "NoAdmissibleMove"; // Use this alternative when the preceding condition fails.
 
-                string message = applicableThisIteration == 0
+                string message = applicableThisIteration == 0 // Keep the message local to the operation that uses it below.
                     ? "The enumerated neighborhood contained no applicable move." // Use this value when the preceding condition holds.
                     : "Every applicable move was tabu and no aspiration criterion released a candidate."; // Use this alternative when the preceding condition fails.
 
@@ -374,7 +374,7 @@ public sealed class TabuSearchOptimizer<
                     "A selected Tabu Search move requires at least one admissible candidate."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            double previousObjective = currentObjective;
+            double previousObjective = currentObjective; // Keep the previous objective local to the operation that uses it below.
 
             _moveOperator.Apply(ref solution, in selectedMove); // Apply the prepared operation through Apply at this point.
             currentObjective = selectedObjective; // Update the incumbent objective for the current search step.
@@ -395,14 +395,14 @@ public sealed class TabuSearchOptimizer<
 
             if (context.WouldImprove(currentObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
-                TSolution ownedSnapshot = solutionCloner.Clone(solution);
+                TSolution ownedSnapshot = solutionCloner.Clone(solution); // Keep the owned snapshot local to the operation that uses it below.
                 context.PromoteOwnedExternalProbeSnapshot(
                     ownedSnapshot, // Supply ownedSnapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                     currentObjective, // Pass the incumbent objective to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex); // Use the current selected evaluation index for PromoteOwnedExternalProbeSnapshot.
             } // Rejoin the enclosing operation after handling this condition.
 
-            var tenureContext = new TabuTenureContext(
+            var tenureContext = new TabuTenureContext( // Keep the tenure context local to the operation that uses it below.
                 iteration, // Pass the current iteration index to TabuTenureContext.
                 previousObjective, // Supply previousObjective as input 2 to TabuTenureContext.
                 currentObjective, // Pass the incumbent objective to TabuTenureContext.
@@ -411,7 +411,7 @@ public sealed class TabuSearchOptimizer<
                 tabuRejections, // Supply tabuRejections as input 6 to TabuTenureContext.
                 aspirationOverrides); // Supply aspirationOverrides as input 7 to TabuTenureContext.
 
-            int tenure = tenurePolicy.GetTenure(in tenureContext, context.Random);
+            int tenure = tenurePolicy.GetTenure(in tenureContext, context.Random); // Keep the tenure local to the operation that uses it below.
             if (tenure <= 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -419,7 +419,7 @@ public sealed class TabuSearchOptimizer<
             } // Continue into the operation only when the guard permits it.
 
             lastTabuTenure = tenure; // Set the last tabu tenure for later work on this path.
-            long tabuUntilIteration = checked(iteration + tenure);
+            long tabuUntilIteration = checked(iteration + tenure); // Keep the tabu until iteration local to the operation that uses it below.
             tabuMemory.Register(in selectedAttributeToForbid, tabuUntilIteration);
 
             state = CreateState( // Update the current algorithm state for the current search step.
@@ -468,7 +468,7 @@ public sealed class TabuSearchOptimizer<
         } // Rejoin the enclosing operation after handling this condition.
 
         usedDelta = false; // Set the used delta for later work on this path.
-        TUndo undo = _moveOperator.CaptureUndo(in solution, in move);
+        TUndo undo = _moveOperator.CaptureUndo(in solution, in move); // Keep the undo local to the operation that uses it below.
         _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
         try
@@ -481,7 +481,7 @@ public sealed class TabuSearchOptimizer<
         } // Complete cleanup before control leaves the protected operation.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static TabuSearchState CreateState(
+    private static TabuSearchState CreateState( // Construct the state consumed by the caller.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
         long movesExamined, // Receive the moves examined through the long contract.

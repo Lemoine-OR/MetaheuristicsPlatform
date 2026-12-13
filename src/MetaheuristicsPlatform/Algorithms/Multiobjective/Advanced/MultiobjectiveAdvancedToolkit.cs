@@ -11,17 +11,17 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of NormalizeObjectives.
-        int m = senses.Count;
-        double[] result = new double[m];
+        int m = senses.Count; // Keep the m local to the operation that uses it below.
+        double[] result = new double[m]; // Keep the result local to the operation that uses it below.
 
         for (int objective = 0; objective < m; objective++) // Process the indexed range using objective to select the current entry.
         { // Process the current item selected by the objective index.
-            double minimum = double.PositiveInfinity;
-            double maximum = double.NegativeInfinity;
+            double minimum = double.PositiveInfinity; // Keep the minimum local to the operation that uses it below.
+            double maximum = double.NegativeInfinity; // Keep the maximum local to the operation that uses it below.
 
             for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                double value =
+                double value = // Keep the value local to the operation that uses it below.
                     MultiobjectiveToolkit.Normalize( // Compute value from the inputs supplied in the following call.
                         population[i].Objectives[objective], // Pass the selected entry from population[i].Objectives to Normalize.
                         senses[objective]); // Pass the selected entry from senses to Normalize.
@@ -49,13 +49,13 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of ObjectiveDistance.
-        double[] a =
+        double[] a = // Keep the a local to the operation that uses it below.
             NormalizeObjectives( // Use the result of NormalizeObjectives as the a for subsequent work.
                 first, // Supply first as input 1 to NormalizeObjectives.
                 population, // Pass the parent population to NormalizeObjectives.
                 senses); // Pass the directions for the objective coordinates to NormalizeObjectives.
 
-        double[] b =
+        double[] b = // Keep the b local to the operation that uses it below.
             NormalizeObjectives( // Use the result of NormalizeObjectives as the b for subsequent work.
                 second, // Supply second as input 1 to NormalizeObjectives.
                 population, // Pass the parent population to NormalizeObjectives.
@@ -65,7 +65,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
         for (int objective = 0; objective < a.Length; objective++) // Visit each element of a in index order.
         { // Process the current item selected by the objective index.
-            double delta = a[objective] - b[objective];
+            double delta = a[objective] - b[objective]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing objective.
 
@@ -80,7 +80,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
         for (int coordinate = 0; coordinate < first.Length; coordinate++) // Visit each element of first in index order.
         { // Process the current item selected by the coordinate index.
-            double delta = first[coordinate] - second[coordinate];
+            double delta = first[coordinate] - second[coordinate]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing coordinate.
 
@@ -91,11 +91,11 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Nondominated.
-        List<MoCandidate> result = new();
+        List<MoCandidate> result = new(); // Keep the result local to the operation that uses it below.
 
         for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            bool dominated = false;
+            bool dominated = false; // Keep the dominated local to the operation that uses it below.
 
             for (int j = 0; j < candidates.Count; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
@@ -113,7 +113,7 @@ internal static class MultiobjectiveAdvancedToolkit
             } // Finish the current indexed update before advancing j.
 
             if (!dominated) // Handle the case rejected by the predicate.
-                result.Add(candidates[i]);
+                result.Add(candidates[i]); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing i.
 
         return result; // Pass the resulting result back to the caller.
@@ -124,7 +124,7 @@ internal static class MultiobjectiveAdvancedToolkit
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of TruncateByClustering.
-        List<List<MoCandidate>> clusters =
+        List<List<MoCandidate>> clusters = // Keep the clusters local to the operation that uses it below.
             candidates // Use the result of ToList as the clusters for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
@@ -136,8 +136,8 @@ internal static class MultiobjectiveAdvancedToolkit
 
         while (clusters.Count > size) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            int firstCluster = 0;
-            int secondCluster = 1;
+            int firstCluster = 0; // Keep the first cluster local to the operation that uses it below.
+            int secondCluster = 1; // Keep the second cluster local to the operation that uses it below.
             double bestDistance = double.PositiveInfinity; // Keep the best distance available while comparing subsequent candidates.
 
             for (int first = 0; first < clusters.Count; first++) // Process the indexed range using first to select the current entry.
@@ -165,16 +165,16 @@ internal static class MultiobjectiveAdvancedToolkit
             clusters[firstCluster].AddRange( // Append the supplied group of entries in one operation.
                 clusters[secondCluster]); // Pass the selected entry from clusters to AddRange.
 
-            clusters.RemoveAt(
+            clusters.RemoveAt( // Exclude the selected entry from the collection before later consumers inspect it.
                 secondCluster); // Supply secondCluster as input 1 to RemoveAt.
         } // Return to the condition before attempting another pass.
 
-        List<MoCandidate> representatives =
+        List<MoCandidate> representatives = // Keep the representatives local to the operation that uses it below.
             new(size); // Construct the value used for representatives before invoking its consumers.
 
         foreach (List<MoCandidate> cluster in clusters) // Process each cluster from the supplied sequence.
         { // Handle the current cluster from the input sequence.
-            MoCandidate representative =
+            MoCandidate representative = // Keep the representative local to the operation that uses it below.
                 cluster // Use the result of First as the representative for subsequent work.
                     .OrderBy( // Apply the stated ordering key to the sequence.
                         candidate => // Use the candidate solution supplied by the caller.
@@ -187,7 +187,7 @@ internal static class MultiobjectiveAdvancedToolkit
                                         senses))) // Use the directions for the objective coordinates as an input to the comparison.
                     .First();
 
-            representatives.Add(
+            representatives.Add( // Retain the supplied entry in the destination collection.
                 MultiobjectiveToolkit.Clone( // Capture a copy for use independently of subsequent updates.
                     representative)); // Supply representative as input 1 to Clone.
         } // Finish the current cluster before advancing the sequence.
@@ -200,7 +200,7 @@ internal static class MultiobjectiveAdvancedToolkit
         int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of TruncateByNearestNeighbor.
-        List<MoCandidate> working =
+        List<MoCandidate> working = // Keep the working local to the operation that uses it below.
             candidates // Use the result of ToList as the working for subsequent work.
                 .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
@@ -212,14 +212,14 @@ internal static class MultiobjectiveAdvancedToolkit
 
             for (int i = 0; i < working.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                List<double> distances = new();
+                List<double> distances = new(); // Keep the distances local to the operation that uses it below.
 
                 for (int j = 0; j < working.Count; j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
                     if (i == j) // Apply the case that requires these values to match.
                         continue; // Leave this entry out of the remaining work for the current pass.
 
-                    distances.Add(
+                    distances.Add( // Retain the supplied entry in the destination collection.
                         ObjectiveDistance( // Use the value computed by ObjectiveDistance as an input to Add.
                             working[i], // Pass the selected entry from working to ObjectiveDistance.
                             working[j], // Pass the selected entry from working to ObjectiveDistance.
@@ -228,7 +228,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 } // Finish the current indexed update before advancing j.
 
                 distances.Sort(); // Order the supplied entries before the next selection or lookup.
-                double[] signature = distances.ToArray();
+                double[] signature = distances.ToArray(); // Keep the signature local to the operation that uses it below.
 
                 if (bestSignature is null || // Take this branch when any of the stated alternatives holds.
                     LexicographicallySmaller( // Allow this alternative condition to satisfy the check.
@@ -240,7 +240,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current indexed update before advancing i.
 
-            working.RemoveAt(removeIndex);
+            working.RemoveAt(removeIndex); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Return to the condition before attempting another pass.
 
         return working; // Pass the resulting working back to the caller.
@@ -250,9 +250,9 @@ internal static class MultiobjectiveAdvancedToolkit
         ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of VectorAngle.
-        double dot = 0.0;
-        double firstNorm = 0.0;
-        double secondNorm = 0.0;
+        double dot = 0.0; // Keep the dot local to the operation that uses it below.
+        double firstNorm = 0.0; // Keep the first norm local to the operation that uses it below.
+        double secondNorm = 0.0; // Keep the second norm local to the operation that uses it below.
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
@@ -261,14 +261,14 @@ internal static class MultiobjectiveAdvancedToolkit
             secondNorm += second[i] * second[i]; // Accumulate this contribution in the second norm.
         } // Finish the current indexed update before advancing i.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             Math.Sqrt(firstNorm) * // Take the square root after computing the supplied expression.
             Math.Sqrt(secondNorm); // Take the square root after computing the supplied expression.
 
         if (denominator <= 1e-15) // Enter this case when the value reaches the lower side of the comparison boundary.
             return Math.PI / 2.0; // Return the computed value without retaining local intermediate state.
 
-        double cosine =
+        double cosine = // Keep the cosine local to the operation that uses it below.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 dot / denominator, // Project this proposed value into the permitted interval.
                 -1.0, // Supply the smallest value admitted by the projection.
@@ -282,13 +282,13 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of UnitDirection.
-        double[] vector =
+        double[] vector = // Keep the vector local to the operation that uses it below.
             NormalizeObjectives( // Compute vector from the inputs supplied in the following call.
                 candidate, // Pass the candidate solution to NormalizeObjectives.
                 population, // Pass the parent population to NormalizeObjectives.
                 senses); // Pass the directions for the objective coordinates to NormalizeObjectives.
 
-        double norm =
+        double norm = // Keep the norm local to the operation that uses it below.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 vector.Sum( // Use the value computed by Sum as an input to Sqrt.
                     value => // Supply a callback that the enclosing operation invokes with its current input.
@@ -308,16 +308,16 @@ internal static class MultiobjectiveAdvancedToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         bool smallerIsBetter = true) // Receive the smaller is better through the bool contract.
     { // Prepare the local state needed to produce the result of TournamentByFitness.
-        int first =
+        int first = // Keep the first local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 population.Count); // Set the exclusive upper endpoint of the integer draw.
 
-        int second =
+        int second = // Keep the second local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 population.Count); // Set the exclusive upper endpoint of the integer draw.
 
-        double a = population[first].Fitness;
-        double b = population[second].Fitness;
+        double a = population[first].Fitness; // Keep the a local to the operation that uses it below.
+        double b = population[second].Fitness; // Keep the b local to the operation that uses it below.
 
         if (a == b) // Apply the case that requires these values to match.
             return random.NextDouble() < 0.5 // Choose the caller-visible result according to the condition below.
@@ -343,7 +343,7 @@ internal static class MultiobjectiveAdvancedToolkit
              objective < objectives; // Keep this pass within the range ending at objectives.
              objective++) // Advance the objective value after accounting for the current item.
         { // Process the current item selected by the objective index.
-            double value =
+            double value = // Keep the value local to the operation that uses it below.
                 -Math.Log( // Compute the initial value with the indicated sign or logical test.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         random.NextDouble(), // Use this as the first value in the max comparison.
@@ -366,7 +366,7 @@ internal static class MultiobjectiveAdvancedToolkit
         ReadOnlySpan<double> direction, // Receive the direction through the ReadOnlySpan<double> contract.
         double theta) // Receive the theta through the double contract.
     { // Prepare the local state needed to produce the result of Pbi.
-        double norm = 0.0;
+        double norm = 0.0; // Keep the norm local to the operation that uses it below.
 
         for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
             norm += direction[i] * direction[i]; // Accumulate this contribution in the norm.
@@ -377,7 +377,7 @@ internal static class MultiobjectiveAdvancedToolkit
                     norm, // Use this as the first value in the max comparison.
                     1e-15)); // Compare against this second value before choosing the max.
 
-        double d1 = 0.0;
+        double d1 = 0.0; // Keep the d1 local to the operation that uses it below.
 
         for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
             d1 +=
@@ -385,16 +385,16 @@ internal static class MultiobjectiveAdvancedToolkit
                 direction[i] / // Use this value as a factor in the product.
                 norm; // Use this denominator to scale the numerator.
 
-        double d2Squared = 0.0;
+        double d2Squared = 0.0; // Keep the d2 squared local to the operation that uses it below.
 
         for (int i = 0; i < direction.Length; i++) // Visit each element of direction in index order.
         { // Process the current item selected by the i index.
-            double projection =
+            double projection = // Keep the projection local to the operation that uses it below.
                 d1 * // Use this value as a factor in the product.
                 direction[i] / // Use this value as a factor in the product.
                 norm; // Use this denominator to scale the numerator.
 
-            double delta =
+            double delta = // Keep the delta local to the operation that uses it below.
                 normalizedObjectives[i] - // Use this value as the starting value of the difference.
                 projection; // Subtract the projection from the first term.
 
@@ -410,7 +410,7 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of IdealPoint.
-        double[] ideal =
+        double[] ideal = // Keep the ideal local to the operation that uses it below.
             Enumerable.Repeat( // Compute ideal from the inputs supplied in the following call.
                 double.PositiveInfinity, // Read the positive infinity value for Repeat.
                 senses.Count) // Use senses's count as an input to Repeat.
@@ -435,7 +435,7 @@ internal static class MultiobjectiveAdvancedToolkit
         ReadOnlySpan<double> ideal, // Receive the ideal through the ReadOnlySpan<double> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of RelativeObjectives.
-        double[] result =
+        double[] result = // Keep the result local to the operation that uses it below.
             new double[senses.Count]; // Reserve the ordered storage for result before its entries are used.
 
         for (int objective = 0; // Process the indexed range using objective to select the current entry.
@@ -454,15 +454,15 @@ internal static class MultiobjectiveAdvancedToolkit
 
     public static double Determinant(double[,] matrix)
     { // Prepare the local state needed to produce the result of Determinant.
-        int n = matrix.GetLength(0);
-        double[,] work =
-            (double[,])matrix.Clone();
+        int n = matrix.GetLength(0); // Keep the n local to the operation that uses it below.
+        double[,] work = // Keep the work local to the operation that uses it below.
+            (double[,])matrix.Clone(); // Provide the initial value for the work.
 
-        double determinant = 1.0;
+        double determinant = 1.0; // Keep the determinant local to the operation that uses it below.
 
         for (int column = 0; column < n; column++) // Process the indexed range using column to select the current entry.
         { // Process the current item selected by the column index.
-            int pivot = column;
+            int pivot = column; // Keep the pivot local to the operation that uses it below.
 
             for (int row = column + 1; row < n; row++) // Process the indexed range using row to select the current entry.
                 if (Math.Abs(work[row, column]) > // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -476,8 +476,8 @@ internal static class MultiobjectiveAdvancedToolkit
             { // Keep the work that depends on this condition within the guarded path.
                 for (int j = 0; j < n; j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
-                    double temporary =
-                        work[column, j];
+                    double temporary = // Keep the temporary local to the operation that uses it below.
+                        work[column, j]; // Provide the initial value for the temporary.
 
                     work[column, j] = // Store this step's value in the selected entry of work.
                         work[pivot, j]; // Read the selected indexed value into the selected buffer entry.
@@ -490,14 +490,14 @@ internal static class MultiobjectiveAdvancedToolkit
                     -determinant;
             } // Rejoin the enclosing operation after handling this condition.
 
-            double diagonal =
-                work[column, column];
+            double diagonal = // Keep the diagonal local to the operation that uses it below.
+                work[column, column]; // Provide the initial value for the diagonal.
 
             determinant *= diagonal; // Scale the determinant before using it again.
 
             for (int row = column + 1; row < n; row++) // Process the indexed range using row to select the current entry.
             { // Process the current item selected by the row index.
-                double factor =
+                double factor = // Keep the factor local to the operation that uses it below.
                     work[row, column] / // Use this value as the numerator.
                     diagonal; // Use this denominator to scale the numerator.
 
@@ -513,7 +513,7 @@ internal static class MultiobjectiveAdvancedToolkit
 
     public static double[,] Cholesky(double[,] matrix)
     { // Prepare the local state needed to produce the result of Cholesky.
-        int n = matrix.GetLength(0);
+        int n = matrix.GetLength(0); // Keep the n local to the operation that uses it below.
         double[,] lower = new double[n, n]; // Allocate storage for the lower bound before filling its entries.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -521,7 +521,7 @@ internal static class MultiobjectiveAdvancedToolkit
             for (int j = 0; j <= i; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 double sum = // Read the running sum from the relevant indexed position.
-                    matrix[i, j];
+                    matrix[i, j]; // Provide the initial value for the sum.
 
                 for (int k = 0; k < j; k++) // Process the indexed range using k to select the current entry.
                     sum -= // Deduct this contribution from the running sum.
@@ -548,12 +548,12 @@ internal static class MultiobjectiveAdvancedToolkit
 
     public static double NextGaussian(IRandomSource random)
     { // Prepare the local state needed to produce the result of NextGaussian.
-        double u1 =
+        double u1 = // Keep the u1 local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 random.NextDouble(), // Use this as the first value in the max comparison.
                 1e-15); // Compare against this second value before choosing the max.
 
-        double u2 =
+        double u2 = // Keep the u2 local to the operation that uses it below.
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
         return // Return the computed value without retaining local intermediate state.
@@ -573,7 +573,7 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of AverageClusterDistance.
         double total = 0.0; // Initialize the running sum before accumulating contributions.
-        int count = 0;
+        int count = 0; // Keep the count local to the operation that uses it below.
 
         foreach (MoCandidate a in first) // Process each a from the supplied sequence.
             foreach (MoCandidate b in second) // Process each b from the supplied sequence.
@@ -598,7 +598,7 @@ internal static class MultiobjectiveAdvancedToolkit
         IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
         IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of LexicographicallySmaller.
-        int length =
+        int length = // Keep the length local to the operation that uses it below.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 first.Count, // Use this as the first value in the min comparison.
                 second.Count); // Compare against this second value before choosing the min.

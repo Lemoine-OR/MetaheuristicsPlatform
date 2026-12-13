@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 
 /// <summary>Classical one-point crossover for equal-length array representations.</summary>
 public sealed class OnePointGeneticCrossoverMethod<T> :
-    IGeneticCrossoverMethod<T[]>
+    IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for OnePointGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -21,13 +21,13 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
     { // Prepare the local state needed to produce the result of Crossover.
         ValidateParents(firstParent, secondParent, random);
 
-        T[] firstChild = (T[])firstParent.Clone();
-        T[] secondChild = (T[])secondParent.Clone();
+        T[] firstChild = (T[])firstParent.Clone(); // Keep the first child local to the operation that uses it below.
+        T[] secondChild = (T[])secondParent.Clone(); // Keep the second child local to the operation that uses it below.
 
         if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
 
-        int cut =
+        int cut = // Keep the cut local to the operation that uses it below.
             random.NextInt32(1, firstParent.Length); // Draw an integer from the current random source.
 
         for (int index = cut; // Process the indexed range using index to select the current entry.
@@ -41,7 +41,7 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
     } // End Crossover after resolving its result or failure path.
 
-    internal static void ValidateParents(
+    internal static void ValidateParents( // Check the supplied state or options before letting downstream operations use them.
         T[] firstParent, // Receive the first parent through the T[] contract.
         T[] secondParent, // Receive the second parent through the T[] contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -60,7 +60,7 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
 
 /// <summary>Classical two-point crossover for equal-length array representations.</summary>
 public sealed class TwoPointGeneticCrossoverMethod<T> :
-    IGeneticCrossoverMethod<T[]>
+    IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for TwoPointGeneticCrossoverMethod within this type.
     /// <summary>Combines two parent representations using the configured crossover.</summary>
     /// <param name="firstParent">First parent supplied to crossover.</param>
@@ -79,16 +79,16 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
             secondParent, // Supply secondParent as input 2 to ValidateParents.
             random); // Pass the caller's random stream to ValidateParents.
 
-        T[] firstChild = (T[])firstParent.Clone();
-        T[] secondChild = (T[])secondParent.Clone();
+        T[] firstChild = (T[])firstParent.Clone(); // Keep the first child local to the operation that uses it below.
+        T[] secondChild = (T[])secondParent.Clone(); // Keep the second child local to the operation that uses it below.
 
         if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
 
-        int left =
+        int left = // Keep the left local to the operation that uses it below.
             random.NextInt32(firstParent.Length - 1); // Draw an integer from the current random source.
 
-        int right =
+        int right = // Keep the right local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 left + 1, // Set the inclusive lower endpoint of the integer draw.
                 firstParent.Length + 1); // Set the exclusive upper endpoint of the integer draw.
@@ -107,7 +107,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
 
 /// <summary>Uniform crossover with an explicit per-locus exchange probability.</summary>
 public sealed class UniformGeneticCrossoverMethod<T> :
-    IGeneticCrossoverMethod<T[]>
+    IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for UniformGeneticCrossoverMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="exchangeProbability">Probability of exchanging a coordinate between parents.</param>
@@ -145,8 +145,8 @@ public sealed class UniformGeneticCrossoverMethod<T> :
             secondParent, // Supply secondParent as input 2 to ValidateParents.
             random); // Pass the caller's random stream to ValidateParents.
 
-        T[] firstChild = (T[])firstParent.Clone();
-        T[] secondChild = (T[])secondParent.Clone();
+        T[] firstChild = (T[])firstParent.Clone(); // Keep the first child local to the operation that uses it below.
+        T[] secondChild = (T[])secondParent.Clone(); // Keep the second child local to the operation that uses it below.
 
         for (int index = 0; // Process the indexed range using index to select the current entry.
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.

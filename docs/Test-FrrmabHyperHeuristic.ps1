@@ -5,8 +5,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        "docs\pages\algorithms\frrmab-li-fialho-kwong-zhang-2014.md"
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        "docs\pages\algorithms\frrmab-li-fialho-kwong-zhang-2014.md" # Identify the source or generated artifact consumed by this operation.
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Hyper-heuristic page missing for frrmab-li-fialho-kwong-zhang-2014." # Report the missing path as a validation failure.
@@ -33,7 +33,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "frrmab-li-fialho-kwong-zhang-2014",
-        "10.1109/TEVC.2013.2239648",
+        "10.1109/TEVC.2013.2239648", # Provide the recorded publication DOI for the current documentation entry.
         "## Reproduction mode", # Require the documentation to state how the result can be reproduced.
         "mechanism-preserving-platform-adaptation"
 )) {

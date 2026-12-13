@@ -27,9 +27,9 @@ internal static class CmaEsSymmetricEigenSolver
                 "CMA-ES eigensolver buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        const int maximumStackDimension = 32;
-        bool useStack = dimension <= maximumStackDimension;
-        Span<double> a = useStack
+        const int maximumStackDimension = 32; // Keep the maximum stack dimension local to the operation that uses it below.
+        bool useStack = dimension <= maximumStackDimension; // Keep the use stack local to the operation that uses it below.
+        Span<double> a = useStack // Keep the a local to the operation that uses it below.
             ? stackalloc double[matrix.Length] // Use this value when the preceding condition holds.
             : matrix.ToArray(); // Use this alternative when the preceding condition fails.
         if (useStack) // Use the use stack flag to select this path.
@@ -42,7 +42,7 @@ internal static class CmaEsSymmetricEigenSolver
             eigenvectors[(i * dimension) + i] = 1.0; // Store this step's value in the selected entry of eigenvectors.
         } // Finish the current indexed update before advancing i.
 
-        int maximumSweeps =
+        int maximumSweeps = // Keep the maximum sweeps local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 32, // Use this as the first value in the max comparison.
                 8 * dimension * dimension); // Compare against this second value before choosing the max.
@@ -51,29 +51,29 @@ internal static class CmaEsSymmetricEigenSolver
              sweep < maximumSweeps; // Keep this pass within the range ending at maximumSweeps.
              sweep++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the sweep index.
-            double offDiagonalMax = 0.0;
+            double offDiagonalMax = 0.0; // Keep the off diagonal max local to the operation that uses it below.
 
             for (int p = 0; p < dimension - 1; p++) // Process the indexed range using p to select the current entry.
             { // Process the current item selected by the p index.
-                int pOffset = p * dimension;
-                int pp = pOffset + p;
+                int pOffset = p * dimension; // Keep the p offset local to the operation that uses it below.
+                int pp = pOffset + p; // Keep the pp local to the operation that uses it below.
 
                 for (int q = p + 1; q < dimension; q++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the q index.
-                    int qOffset = q * dimension;
-                    int qq = qOffset + q;
-                    int pq = pOffset + q;
-                    double apq = a[pq];
+                    int qOffset = q * dimension; // Keep the q offset local to the operation that uses it below.
+                    int qq = qOffset + q; // Keep the qq local to the operation that uses it below.
+                    int pq = pOffset + q; // Keep the pq local to the operation that uses it below.
+                    double apq = a[pq]; // Keep the apq local to the operation that uses it below.
 
                     offDiagonalMax = // Replace the off diagonal max with the value returned by Max.
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             offDiagonalMax, // Use this as the first value in the max comparison.
                             Math.Abs(apq)); // Compare against this second value before choosing the max.
 
-                    double app = a[pp];
-                    double aqq = a[qq];
+                    double app = a[pp]; // Keep the app local to the operation that uses it below.
+                    double aqq = a[qq]; // Keep the aqq local to the operation that uses it below.
 
-                    double scale =
+                    double scale = // Keep the scale local to the operation that uses it below.
                         Math.Sqrt( // Take the square root of the expression assembled below.
                             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 minimumEigenvalue, // Use this as the first value in the max comparison.
@@ -85,12 +85,12 @@ internal static class CmaEsSymmetricEigenSolver
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
 
-                    double tau =
+                    double tau = // Keep the tau local to the operation that uses it below.
                         (aqq - app) / // Use this value as the numerator.
                         (2.0 * apq); // Use this denominator to scale the numerator.
 
-                    double t =
-                        tau >= 0.0
+                    double t = // Keep the t local to the operation that uses it below.
+                        tau >= 0.0 // Provide the initial value for the t.
                             ? 1.0 / // Use this value when the preceding condition holds.
                               (tau + // Use this denominator to scale the numerator.
                                Math.Sqrt(1.0 + (tau * tau))) // Take the square root after computing the supplied expression.
@@ -98,18 +98,18 @@ internal static class CmaEsSymmetricEigenSolver
                               (-tau + // Use this denominator to scale the numerator.
                                Math.Sqrt(1.0 + (tau * tau))); // Take the square root after computing the supplied expression.
 
-                    double c =
+                    double c = // Keep the c local to the operation that uses it below.
                         1.0 / // Use this value as the numerator.
                         Math.Sqrt(1.0 + (t * t)); // Take the square root after computing the supplied expression.
 
-                    double s =
-                        t * c;
+                    double s = // Keep the s local to the operation that uses it below.
+                        t * c; // Provide the initial value for the s.
 
-                    double newApp =
-                        app - (t * apq);
+                    double newApp = // Keep the new app local to the operation that uses it below.
+                        app - (t * apq); // Provide the initial value for the new app.
 
-                    double newAqq =
-                        aqq + (t * apq);
+                    double newAqq = // Keep the new aqq local to the operation that uses it below.
+                        aqq + (t * apq); // Provide the initial value for the new aqq.
 
                     a[pp] = newApp; // Store this step's value in the selected entry of a.
                     a[qq] = newAqq; // Store this step's value in the selected entry of a.
@@ -126,16 +126,16 @@ internal static class CmaEsSymmetricEigenSolver
                             continue; // Leave this entry out of the remaining work for the current pass.
                         } // Process only entries that survive this filter.
 
-                        int rp = rowOffset + p;
-                        int rq = rowOffset + q;
-                        double arp = a[rp];
-                        double arq = a[rq];
+                        int rp = rowOffset + p; // Keep the rp local to the operation that uses it below.
+                        int rq = rowOffset + q; // Keep the rq local to the operation that uses it below.
+                        double arp = a[rp]; // Keep the arp local to the operation that uses it below.
+                        double arq = a[rq]; // Keep the arq local to the operation that uses it below.
 
-                        double rotatedP =
-                            (c * arp) - (s * arq);
+                        double rotatedP = // Keep the rotated p local to the operation that uses it below.
+                            (c * arp) - (s * arq); // Provide the initial value for the rotated p.
 
-                        double rotatedQ =
-                            (s * arp) + (c * arq);
+                        double rotatedQ = // Keep the rotated q local to the operation that uses it below.
+                            (s * arp) + (c * arq); // Provide the initial value for the rotated q.
 
                         a[rp] = rotatedP; // Store this step's value in the selected entry of a.
                         a[pOffset + r] = rotatedP; // Store this step's value in the selected entry of a.
@@ -147,10 +147,10 @@ internal static class CmaEsSymmetricEigenSolver
                          r < dimension; // Keep this pass within the range ending at dimension.
                          r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
                     {
-                        int rp = rowOffset + p;
-                        int rq = rowOffset + q;
-                        double vrp = eigenvectors[rp];
-                        double vrq = eigenvectors[rq];
+                        int rp = rowOffset + p; // Keep the rp local to the operation that uses it below.
+                        int rq = rowOffset + q; // Keep the rq local to the operation that uses it below.
+                        double vrp = eigenvectors[rp]; // Keep the vrp local to the operation that uses it below.
+                        double vrq = eigenvectors[rq]; // Keep the vrq local to the operation that uses it below.
 
                         eigenvectors[rp] = (c * vrp) - (s * vrq); // Store this step's value in the selected entry of eigenvectors.
                         eigenvectors[rq] = (s * vrp) + (c * vrq); // Store this step's value in the selected entry of eigenvectors.
@@ -164,16 +164,16 @@ internal static class CmaEsSymmetricEigenSolver
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing sweep.
 
-        double minEigenvalue =
+        double minEigenvalue = // Keep the min eigenvalue local to the operation that uses it below.
             double.PositiveInfinity; // Read the current positive infinity into the local min eigenvalue.
 
-        double maxEigenvalue =
-            0.0;
+        double maxEigenvalue = // Keep the max eigenvalue local to the operation that uses it below.
+            0.0; // Provide the initial value for the max eigenvalue.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            double eigenvalue =
-                a[(i * dimension) + i];
+            double eigenvalue = // Keep the eigenvalue local to the operation that uses it below.
+                a[(i * dimension) + i]; // Provide the initial value for the eigenvalue.
 
             if (!double.IsFinite(eigenvalue)) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -210,7 +210,7 @@ internal static class CmaEsSymmetricEigenSolver
         ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
         Span<double> matrix) // Receive the matrix through the Span<double> contract.
     { // Limit intermediate state for ReconstructPositiveDefinite to the current operation.
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
@@ -226,7 +226,7 @@ internal static class CmaEsSymmetricEigenSolver
              column < dimension; // Keep this pass within the range ending at dimension.
              column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
-            double eigenvalue =
+            double eigenvalue = // Keep the eigenvalue local to the operation that uses it below.
                 axisScales[column] * // Use this value as a factor in the product.
                 axisScales[column]; // Use this value as a factor in the product.
 
@@ -234,8 +234,8 @@ internal static class CmaEsSymmetricEigenSolver
                  row < dimension; // Keep this pass within the range ending at dimension.
                  row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
-                double vr =
-                    eigenvectors[
+                double vr = // Keep the vr local to the operation that uses it below.
+                    eigenvectors[ // Provide the initial value for the vr.
                         (row * dimension) + // Include this value in the accumulated sum.
                         column]; // Include the column in the accumulated sum.
 
@@ -243,7 +243,7 @@ internal static class CmaEsSymmetricEigenSolver
                      other <= row; // Keep this pass within the range ending at row.
                      other++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the other index.
-                    double value =
+                    double value = // Keep the value local to the operation that uses it below.
                         matrix[ // Include this value in the accumulated sum.
                             (row * dimension) + // Include this value in the accumulated sum.
                             other] + // Include the other in the accumulated sum.
@@ -273,7 +273,7 @@ internal static class CmaEsSymmetricEigenSolver
         ReadOnlySpan<double> standardNormal, // Receive the standard normal through the ReadOnlySpan<double> contract.
         Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Limit intermediate state for Transform to the current operation.
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
@@ -290,7 +290,7 @@ internal static class CmaEsSymmetricEigenSolver
              column < dimension; // Keep this pass within the range ending at dimension.
              column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
-            double scaled =
+            double scaled = // Keep the scaled local to the operation that uses it below.
                 axisScales[column] * // Use this value as a factor in the product.
                 standardNormal[column]; // Use this value as a factor in the product.
 
@@ -313,7 +313,7 @@ internal static class CmaEsSymmetricEigenSolver
         ReadOnlySpan<double> vector, // Receive the vector through the ReadOnlySpan<double> contract.
         Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Apply the proposed operation to the supplied candidate or state.
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             axisScales.Length; // Read the current length into the local dimension.
 
         if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
@@ -324,14 +324,14 @@ internal static class CmaEsSymmetricEigenSolver
                 "CMA-ES inverse-square-root buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        double[] projected =
+        double[] projected = // Keep the projected local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension; // Keep this pass within the range ending at dimension.
              column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
-            double dot = 0.0;
+            double dot = 0.0; // Keep the dot local to the operation that uses it below.
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension; // Keep this pass within the range ending at dimension.
@@ -355,8 +355,8 @@ internal static class CmaEsSymmetricEigenSolver
              column < dimension; // Keep this pass within the range ending at dimension.
              column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
-            double coefficient =
-                projected[column];
+            double coefficient = // Keep the coefficient local to the operation that uses it below.
+                projected[column]; // Provide the initial value for the coefficient.
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension; // Keep this pass within the range ending at dimension.

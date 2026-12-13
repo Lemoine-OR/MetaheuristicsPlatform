@@ -14,7 +14,7 @@ public static class BestNeighborhoodGuideSelector
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
-        ReadOnlySpan<int> neighbors =
+        ReadOnlySpan<int> neighbors = // Keep the neighbors local to the operation that uses it below.
             context.Graph.GetNeighbors(particle); // Use the result of GetNeighbors as the neighbors for subsequent work.
 
         if (neighbors.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.

@@ -19,19 +19,19 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $requiredFiles = @( # Collect the required files for the next processing step.
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonyContracts.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemReferences.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonyComponentIds.cs",
-    "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\AntSystemBenchmarks.cs",
-    "docs\ant-colony-optimization-catalog.json",
-    "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md"
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonyContracts.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemReferences.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonyComponentIds.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\AntSystemBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\ant-colony-optimization-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md" # Identify the source or generated artifact consumed by this operation.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
@@ -40,8 +40,8 @@ foreach ($relative in $requiredFiles) { # Handle each entry in the supplied coll
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs" # Compute the value assigned to the optimizer.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.AntSystem",
@@ -58,8 +58,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$engine =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs"
+$engine = # Set the engine for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs" # Compute the value assigned to the engine.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "Gumbel-max",
@@ -74,8 +74,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$memory =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs"
+$memory = # Set the memory for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs" # Compute the value assigned to the memory.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "Evaporate()",
@@ -88,8 +88,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$deposit =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs"
+$deposit = # Set the deposit for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs" # Compute the value assigned to the deposit.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "ConstantAntSystemDepositPolicy",
@@ -102,8 +102,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "FullIterationsUseExactlyOneObjectiveEvaluationPerAnt",
@@ -118,7 +118,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\ant-colony-optimization-catalog.json") |
+    (Read-Utf8 "docs\ant-colony-optimization-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries) # Collect the entries for the next processing step.
@@ -131,8 +131,8 @@ foreach ($foundationId in @(
     "aco.deposit.constant",
     "aco.deposit.inverse-positive-objective"
 )) { # Finish collecting the input list before processing its entries.
-    $foundation =
-        @($entries | Where-Object { [string]$_.id -eq $foundationId })
+    $foundation = # Set the foundation for the operations that follow.
+        @($entries | Where-Object { [string]$_.id -eq $foundationId }) # Compute the value assigned to the foundation.
 
     if ($foundation.Count -ne 1 -or
         [string]$foundation[0].status -ne "implemented") {
@@ -154,7 +154,7 @@ foreach ($id in @(
 } # Complete the work for the current stable identifier before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md"
+    Read-Utf8 "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "@page ant_system_dorigo_maniezzo_colorni_1996",
@@ -172,9 +172,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1109/3477.484436",
-    "10.1109/4235.585892",
-    "10.1016/S0167-739X(00)00043-1"
+    "10.1109/3477.484436", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1109/4235.585892", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/S0167-739X(00)00043-1" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Ant System validation: scientific page is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -192,12 +192,12 @@ if ([regex]::IsMatch(
 if ([regex]::IsMatch(
         $page,
         '(?m)^[ \t]*\\\[[ \t]*$') -or
-    [regex]::IsMatch(
+    [regex]::IsMatch( # Run the IsMatch operation using the supplied arguments.
         $page,
         '(?m)^[ \t]*\\\][ \t]*$')) {
     throw "Ant System validation: scientific page contains legacy display Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

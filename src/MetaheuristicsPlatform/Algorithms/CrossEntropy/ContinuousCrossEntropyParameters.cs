@@ -20,32 +20,32 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
     /// Fixed smoothing coefficient for the elite mean update.
     /// Kroese et al. discuss values between 0.5 and 0.9.
     /// </summary>
-    public double MeanSmoothing { get; init; } = 0.70;
+    public double MeanSmoothing { get; init; } = 0.70; // Expose the mean smoothing through this member.
 
     /// <summary>
     /// Base coefficient beta of the dynamic standard-deviation smoothing law.
     /// </summary>
-    public double StandardDeviationSmoothingBase { get; init; } = 0.90;
+    public double StandardDeviationSmoothingBase { get; init; } = 0.90; // Expose the standard deviation smoothing base through this member.
 
     /// <summary>
     /// Exponent q of beta_t = beta - beta(1 - 1/t)^q.
     /// </summary>
-    public double DynamicSmoothingExponent { get; init; } = 5.0;
+    public double DynamicSmoothingExponent { get; init; } = 5.0; // Expose the dynamic smoothing exponent through this member.
 
     /// <summary>
     /// Initial coordinate standard deviation as a fraction of box width.
     /// </summary>
-    public double InitialStandardDeviationScale { get; init; } = 0.50;
+    public double InitialStandardDeviationScale { get; init; } = 0.50; // Expose the initial standard deviation scale through this member.
 
     /// <summary>
     /// Numerical floor and local distribution-collapse threshold.
     /// </summary>
-    public double MinimumStandardDeviation { get; init; } = 1e-8;
+    public double MinimumStandardDeviation { get; init; } = 1e-8; // Expose the minimum standard deviation through this member.
 
     /// <summary>
     /// Optional first mean. Null selects the center of the bounded box.
     /// </summary>
-    public double[]? InitialMean { get; init; }
+    public double[]? InitialMean { get; init; } // Expose the initial mean through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

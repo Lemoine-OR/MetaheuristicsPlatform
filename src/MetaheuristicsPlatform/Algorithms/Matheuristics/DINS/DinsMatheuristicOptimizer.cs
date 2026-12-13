@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.DINS; // Keep the foll
 /// <summary>Implements Distance Induced Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: Generic MIP incumbent improvement using a relaxation-guided distance neighborhood.</remarks>
 public sealed class DinsMatheuristicOptimizer :
-    IExactRepairMatheuristicOptimizer<DinsMatheuristicParameters>
+    IExactRepairMatheuristicOptimizer<DinsMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<DinsMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for DinsMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,14 +63,14 @@ public sealed class DinsMatheuristicOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(parameters.MaximumIterations);
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
 
         int iteration;
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
-            MatheuristicSolveResult relaxationResult =
+            MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
                 ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveRelaxation.
                     new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
@@ -80,12 +80,12 @@ public sealed class DinsMatheuristicOptimizer :
             if (!relaxationResult.HasSolution) // Handle the case rejected by the predicate.
                 break; // End the current traversal once this branch establishes its outcome.
 
-            MatheuristicPoint relaxation =
-                relaxationResult.Point ??
+            MatheuristicPoint relaxation = // Keep the relaxation local to the operation that uses it below.
+                relaxationResult.Point ?? // Provide the initial value for the relaxation.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "DINS relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-            ExactRepairRequest request =
+            ExactRepairRequest request = // Keep the request local to the operation that uses it below.
                 BuildDistanceInducedRequest( // Compute request from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to BuildDistanceInducedRequest.
                     best, // Use the best solution retained so far as an input to the comparison.
@@ -93,20 +93,20 @@ public sealed class DinsMatheuristicOptimizer :
                     parameters.AgreementTolerance, // Use the configured agreement tolerance for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
-            MatheuristicSolveResult exactResult =
+            MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     request, // Supply request as input 2 to SolveExact.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("dins");
+            trace.Add("dins"); // Retain the supplied entry in the destination collection.
 
             if (!exactResult.HasSolution) // Handle the case rejected by the predicate.
                 break; // End the current traversal once this branch establishes its outcome.
 
-            MatheuristicPoint candidate =
-                exactResult.Point ??
+            MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                exactResult.Point ?? // Provide the initial value for the candidate.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "DINS exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
@@ -132,7 +132,7 @@ public sealed class DinsMatheuristicOptimizer :
         double tolerance, // Receive the tolerance through the double contract.
         int nodeLimit) // Use the caller's node limit to scope this operation.
     { // Prepare the local state needed to produce the result of BuildDistanceInducedRequest.
-        Dictionary<int, double> fixings = new();
+        Dictionary<int, double> fixings = new(); // Keep the fixings local to the operation that uses it below.
 
         for (int index = 0; index < domain.VariableKinds.Count; index++) // Process the indexed range using index to select the current entry.
         { // Process the current item selected by the index index.

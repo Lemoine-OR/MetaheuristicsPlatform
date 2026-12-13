@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Ties are broken by population index.
 /// </summary>
 internal sealed class DeFitnessIndexComparer :
-    IComparer<int>
+    IComparer<int> // Provide the IComparer<int> contract through this implementation.
 { // Keep the implementation and owned state for DeFitnessIndexComparer within this type.
     private readonly DePopulationBuffers _population;
     private readonly OptimizationSense _sense;
@@ -34,10 +34,10 @@ internal sealed class DeFitnessIndexComparer :
             return 0;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double leftFitness =
+        double leftFitness = // Keep the left fitness local to the operation that uses it below.
             _population.GetFitness(left); // Use the result of GetFitness as the left fitness for subsequent work.
 
-        double rightFitness =
+        double rightFitness = // Keep the right fitness local to the operation that uses it below.
             _population.GetFitness(right); // Use the result of GetFitness as the right fitness for subsequent work.
 
         if (_sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.

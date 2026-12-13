@@ -48,20 +48,20 @@ public sealed class DeParameterBuffers
     public int Capacity { get; } // Number of entries the storage can hold.
 
     /// <summary>Differential weights stored for the parent population.</summary>
-    public Span<double> ParentDifferentialWeights =>
-        _parentF;
+    public Span<double> ParentDifferentialWeights => // Expose the parent differential weights through this member.
+        _parentF; // Resolve the value returned as the parent differential weights.
 
     /// <summary>Crossover probabilities stored for the parent population.</summary>
-    public Span<double> ParentCrossoverProbabilities =>
-        _parentCr;
+    public Span<double> ParentCrossoverProbabilities => // Expose the parent crossover probabilities through this member.
+        _parentCr; // Resolve the value returned as the parent crossover probabilities.
 
     /// <summary>Differential weights assigned to trial candidates.</summary>
-    public Span<double> TrialDifferentialWeights =>
-        _trialF;
+    public Span<double> TrialDifferentialWeights => // Expose the trial differential weights through this member.
+        _trialF; // Resolve the value returned as the trial differential weights.
 
     /// <summary>Crossover probabilities assigned to trial candidates.</summary>
-    public Span<double> TrialCrossoverProbabilities =>
-        _trialCr;
+    public Span<double> TrialCrossoverProbabilities => // Expose the trial crossover probabilities through this member.
+        _trialCr; // Resolve the value returned as the trial crossover probabilities.
 
     /// <summary>Reads the control parameters currently associated with a parent.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
@@ -137,7 +137,7 @@ public sealed class DeParameterBuffers
             _trialCr[target]; // Read the selected indexed value into the selected buffer entry.
     } // Return control to the caller after AcceptTrial completes.
 
-    private void ValidateTarget(int target)
+    private void ValidateTarget(int target) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateTarget.
         if ((uint)target >= // Reject the invalid input or state before the remaining operation can use it.
             (uint)Capacity) // Use this value on the right side of the range comparison.

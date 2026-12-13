@@ -12,10 +12,10 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// candidates are evaluated through reversible apply/evaluate/undo.
 /// </summary>
 public sealed class GreedyForwardPathRelinkingProcedure<
-    TSolution,
-    TMove,
-    TUndo,
-    TEnumerator> : IPathRelinkingProcedure<TSolution>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TEnumerator> : IPathRelinkingProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for GreedyForwardPathRelinkingProcedure within this type.
     private readonly IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
@@ -65,7 +65,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         TSolution current = // Compute the incumbent solution once for the operations that follow.
             solutionCloner.Clone(initiatingSolution); // Compute the incumbent solution using the operation and inputs below.
 
-        double currentFitness =
+        double currentFitness = // Keep the current fitness local to the operation that uses it below.
             initiatingFitness; // Keep initiatingFitness as the initial current fitness for this operation.
 
         TSolution best = // Compute the best solution retained so far once for the operations that follow.
@@ -80,7 +80,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 in guidingSolution, // Pass guidingSolution by read-only reference to GetValidatedDistance.
                 context.Problem); // Use context's problem as an input to GetValidatedDistance.
 
-        int pathSteps = 0;
+        int pathSteps = 0; // Keep the path steps local to the operation that uses it below.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         while (currentDistance > 0 && // Recheck the continuation condition before performing another pass.
@@ -88,15 +88,15 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            TEnumerator enumerator =
+            TEnumerator enumerator = // Keep the enumerator local to the operation that uses it below.
                 _neighborhood.GetEnumerator( // Compute enumerator from the inputs supplied in the following call.
                     in current, // Pass the incumbent solution to GetEnumerator.
                     in guidingSolution, // Pass guidingSolution by read-only reference to GetEnumerator.
                     context.Problem); // Use context's problem as an input to GetEnumerator.
 
-            bool selected = false;
-            TMove selectedMove = default!;
-            double selectedFitness = currentFitness;
+            bool selected = false; // Keep the selected local to the operation that uses it below.
+            TMove selectedMove = default!; // Keep the selected move local to the operation that uses it below.
+            double selectedFitness = currentFitness; // Keep the selected fitness local to the operation that uses it below.
             long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
 
             while (enumerator.MoveNext(out TMove move)) // Recheck the continuation condition before performing another pass.
@@ -116,7 +116,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
                 candidateEvaluations++; // Advance the number of candidate objective calls after accounting for the current item.
 
-                StoppingDecision probeStop =
+                StoppingDecision probeStop = // Keep the probe stop local to the operation that uses it below.
                     context.EvaluateStopping(); // Use the result of EvaluateStopping as the probe stop for subsequent work.
 
                 if (probeStop.ShouldStop)
@@ -172,7 +172,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
             if (context.WouldImprove(currentFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
-                TSolution globalSnapshot =
+                TSolution globalSnapshot = // Keep the global snapshot local to the operation that uses it below.
                     solutionCloner.Clone(current); // Capture a copy for use independently of subsequent updates.
 
                 context.PromoteOwnedExternalProbeSnapshot(
@@ -191,7 +191,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                     currentFitness;
             } // Keep the improvement update within the successful comparison branch.
 
-            StoppingDecision stepStop =
+            StoppingDecision stepStop = // Keep the step stop local to the operation that uses it below.
                 context.EvaluateStopping(); // Use the result of EvaluateStopping as the step stop for subsequent work.
 
             if (stepStop.ShouldStop)
@@ -260,7 +260,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             return candidateFitness; // Return the proposed fitness to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        TUndo undo =
+        TUndo undo = // Keep the undo local to the operation that uses it below.
             _moveOperator.CaptureUndo( // Compute undo from the inputs supplied in the following call.
                 in solution, // Pass the solution representation to CaptureUndo.
                 in move); // Pass move by read-only reference to CaptureUndo.
@@ -271,7 +271,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
         try
         { // Protect this work with the cleanup that follows.
-            double evaluatedFitness =
+            double evaluatedFitness = // Keep the evaluated fitness local to the operation that uses it below.
                 problem.Evaluate(solution); // Use the result of Evaluate as the evaluated fitness for subsequent work.
 
             if (double.IsNaN(evaluatedFitness)) // Reject the invalid input or state before the remaining operation can use it.

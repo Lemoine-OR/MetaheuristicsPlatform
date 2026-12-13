@@ -11,11 +11,11 @@ namespace MetaheuristicsPlatform.Algorithms.CuckooSearch; // Keep the following 
 /// <summary>Implements Cuckoo Search via Levy Flights for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with Levy-flight exploration and nest abandonment</remarks>
 public sealed class CuckooSearchOptimizer :
-    IMetaheuristic<double[], CuckooSearchParameters>
+    IMetaheuristic<double[], CuckooSearchParameters> // Provide the IMetaheuristic<double[], CuckooSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for CuckooSearchOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
     private const double MantegnaSigmaBeta15 =
-        0.6965745025576968;
+        0.6965745025576968; // Provide the initial value for the mantegna sigma beta15.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -64,20 +64,20 @@ public sealed class CuckooSearchOptimizer :
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "Cuckoo Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
-        IBoundedContinuousSearchSpace searchSpace =
+        IBoundedContinuousSearchSpace searchSpace = // Keep the search space local to the operation that uses it below.
             continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Cuckoo Search requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        int n =
+        int n = // Keep the n local to the operation that uses it below.
             parameters.NestCount; // Read the current nest count into the local n.
 
-        double[][] nests =
+        double[][] nests = // Keep the nests local to the operation that uses it below.
             new double[n][]; // Reserve the ordered storage for nests before its entries are used.
 
         double[] objectives = // Allocate storage for the objective coordinates before filling its entries.
@@ -96,7 +96,7 @@ public sealed class CuckooSearchOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state =
+        var state = // Keep the state local to the operation that uses it below.
             new CuckooSearchState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of CuckooSearchState.
                 CuckooSearchPhase.Initialization, // Read the initialization value for CuckooSearchState.
@@ -109,7 +109,7 @@ public sealed class CuckooSearchOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(
+            searchSpace.Sample( // Sample an initial candidate using the configured representation and bounds.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 nests[i]); // Pass the selected entry from nests to Sample.
 
@@ -118,7 +118,7 @@ public sealed class CuckooSearchOptimizer :
                     nests[i], // Pass the selected entry from nests to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -127,8 +127,8 @@ public sealed class CuckooSearchOptimizer :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        int levyFlights = 0;
-        int abandonedNests = 0;
+        int levyFlights = 0; // Keep the levy flights local to the operation that uses it below.
+        int abandonedNests = 0; // Keep the abandoned nests local to the operation that uses it below.
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
@@ -148,7 +148,7 @@ public sealed class CuckooSearchOptimizer :
                     abandonedNests, // Carry the computed abandoned nests into CuckooSearchState.
                     BestObjective(objectives, problem.Sense)); // Use the value computed by BestObjective as an input to CuckooSearchState.
 
-            int cuckoo =
+            int cuckoo = // Keep the cuckoo local to the operation that uses it below.
                 context.Random.NextInt32(n); // Draw an integer from the current random source.
 
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -193,7 +193,7 @@ public sealed class CuckooSearchOptimizer :
                     LevyFlights = levyFlights // Set the constructed object's levy flights before using it.
                 }; // Complete the initialized value before exposing it to subsequent work.
 
-            StoppingDecision cuckooStop =
+            StoppingDecision cuckooStop = // Keep the cuckoo stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (cuckooStop.ShouldStop)
@@ -205,17 +205,17 @@ public sealed class CuckooSearchOptimizer :
                     (int)Math.Ceiling( // Compare against this second value before choosing the max.
                         parameters.DiscoveryProbability * n)); // Use the scaled result as input 1 to Ceiling.
 
-            int[] worstFirst =
+            int[] worstFirst = // Keep the worst first local to the operation that uses it below.
                 RankWorstFirst( // Compute worst first from the inputs supplied in the following call.
                     objectives, // Pass the objective coordinates to RankWorstFirst.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             for (int k = 0; k < abandonCount; k++) // Process the indexed range using k to select the current entry.
             { // Process the current item selected by the k index.
-                int index =
-                    worstFirst[k];
+                int index = // Keep the index local to the operation that uses it below.
+                    worstFirst[k]; // Provide the initial value for the index.
 
-                searchSpace.Sample(
+                searchSpace.Sample( // Sample an initial candidate using the configured representation and bounds.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     nests[index]); // Pass the selected entry from nests to Sample.
 
@@ -254,10 +254,10 @@ public sealed class CuckooSearchOptimizer :
                 state.IterationBestFitness, // Use state's iteration best fitness as an input to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision iterationStop =
+            StoppingDecision iterationStop = // Keep the iteration stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (iterationStop.ShouldStop)
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -271,14 +271,14 @@ public sealed class CuckooSearchOptimizer :
     private static double LevyStep(
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LevyStep.
-        double u =
+        double u = // Keep the u local to the operation that uses it below.
             MantegnaSigmaBeta15 * // Use the mantegna sigma beta15 as a factor in the product.
             StandardNormal(random); // Use this value as a factor in the product.
 
-        double v =
+        double v = // Keep the v local to the operation that uses it below.
             StandardNormal(random); // Use the result of StandardNormal as the v for subsequent work.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             Math.Pow( // Apply the specified exponent to the supplied base.
                 Math.Abs(v), // Use the magnitude so the sign does not affect this quantity.
                 2.0 / 3.0); // Use the normalized result as input 2 to Pow.
@@ -292,12 +292,12 @@ public sealed class CuckooSearchOptimizer :
     private static double StandardNormal(
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of StandardNormal.
-        double u1 =
+        double u1 = // Keep the u1 local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 random.NextDouble(), // Use this as the first value in the max comparison.
                 1e-15); // Compare against this second value before choosing the max.
 
-        double u2 =
+        double u2 = // Keep the u2 local to the operation that uses it below.
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
         return // Return the computed value without retaining local intermediate state.
@@ -311,12 +311,12 @@ public sealed class CuckooSearchOptimizer :
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of RankWorstFirst.
-        int[] order =
+        int[] order = // Keep the order local to the operation that uses it below.
             Enumerable.Range( // Compute order from the inputs supplied in the following call.
                 0, // Use this fixed numeric input at argument 1 of Range.
                 values.Length).ToArray(); // Use values's length as an input to Range.
 
-        double[] snapshot =
+        double[] snapshot = // Keep the snapshot local to the operation that uses it below.
             values.ToArray(); // Materialize the current sequence as an array for subsequent use.
 
         Array.Sort( // Order the supplied entries before the next selection or lookup.
@@ -341,7 +341,7 @@ public sealed class CuckooSearchOptimizer :
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestObjective.
         double best = // Read the best solution retained so far from the relevant indexed position.
-            values[0];
+            values[0]; // Provide the initial value for the best.
 
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -352,7 +352,7 @@ public sealed class CuckooSearchOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestObjective after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

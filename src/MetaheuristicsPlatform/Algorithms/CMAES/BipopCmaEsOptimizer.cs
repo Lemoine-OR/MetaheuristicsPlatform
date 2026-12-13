@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// regimes by their cumulative objective-evaluation budgets.
 /// </summary>
 public sealed class BipopCmaEsOptimizer :
-    IMetaheuristic<double[], RestartCmaEsParameters>
+    IMetaheuristic<double[], RestartCmaEsParameters> // Provide the IMetaheuristic<double[], RestartCmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for BipopCmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -59,7 +59,7 @@ public sealed class BipopCmaEsOptimizer :
         OptimizationOptions? options = null, // Accept optional run-wide settings such as the random seed.
         IOptimizationCallback<double[]>? callback = null, // Optional observer of the optimization lifecycle.
         CancellationToken cancellationToken = default) => // Token the run can observe when cancellation is requested.
-        RestartCmaEsKernel.Optimize(
+        RestartCmaEsKernel.Optimize( // Run the configured optimizer against the supplied problem.
             Descriptor, // Supply Descriptor as input 1 to Optimize.
             RestartCmaEsStrategy.Bipop, // Use RestartCmaEsStrategy's bipop as an input to Optimize.
             problem, // Supply the objective, search space, and optimization sense for this run.

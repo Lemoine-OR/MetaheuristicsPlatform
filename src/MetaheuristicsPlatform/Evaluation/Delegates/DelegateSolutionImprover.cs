@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 /// <summary>Adapts a caller&apos;s improvement operation to the evaluation pipeline.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionImprover<TSolution> :
-    ISolutionImprover<TSolution>
+    ISolutionImprover<TSolution> // Provide the ISolutionImprover<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionImprover within this type.
     private readonly SolutionMutationDelegate<TSolution>? _byValueImprove;
     private readonly RefSolutionMutationDelegate<TSolution>? _byRefImprove;

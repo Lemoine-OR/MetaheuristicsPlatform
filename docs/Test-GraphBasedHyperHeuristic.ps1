@@ -5,8 +5,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        "docs\pages\algorithms\graph-based-hyperheuristic-burke-mccollum-meisels-petrovic-qu-2007.md"
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        "docs\pages\algorithms\graph-based-hyperheuristic-burke-mccollum-meisels-petrovic-qu-2007.md" # Identify the source or generated artifact consumed by this operation.
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Hyper-heuristic page missing for graph-based-hyperheuristic-burke-mccollum-meisels-petrovic-qu-2007." # Report the missing path as a validation failure.
@@ -33,7 +33,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "graph-based-hyperheuristic-burke-mccollum-meisels-petrovic-qu-2007",
-        "10.1016/j.ejor.2005.08.012",
+        "10.1016/j.ejor.2005.08.012", # Provide the recorded publication DOI for the current documentation entry.
         "## Reproduction mode", # Require the documentation to state how the result can be reproduced.
         "mechanism-preserving-platform-adaptation"
 )) {

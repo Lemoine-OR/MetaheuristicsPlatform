@@ -5,15 +5,15 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class CrossFamilyCompositionContractTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CrossFamilyCompositionContractTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ValidateAcyclic_RejectsCycles()
+    public void ValidateAcyclic_RejectsCycles() // Verify the scenario for validate acyclic rejects cycles.
     { // Set up the input and exercise the contract under test.
-        var nodes = new[]
+        var nodes = new[] // Keep the nodes local to the operation that uses it below.
         { // List the values in the order expected by the receiving operation.
             new ReferenceCompositionNode("search", "search-id", ReferenceCompositionRole.PrimarySearch),
             new ReferenceCompositionNode("repair", "repair-id", ReferenceCompositionRole.ExactRepair)
         }; // Complete the ordered fixture data before the next operation.
 
-        var valid = new CrossFamilyCompositionContract(
+        var valid = new CrossFamilyCompositionContract( // Keep the valid local to the operation that uses it below.
             nodes, // Supply nodes as input 1 to CrossFamilyCompositionContract.
             new[] { new ReferenceCompositionEdge("search", "repair") });
         valid.ValidateAcyclic();

@@ -34,15 +34,15 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequentialAndParallelAreDeterministicallyEquivalent()
+    public void SequentialAndParallelAreDeterministicallyEquivalent() // Verify the scenario for sequential and parallel are deterministically equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
-        OptimizationResult<double[]> parallel =
+        OptimizationResult<double[]> parallel = // Keep the parallel local to the operation that uses it below.
             Run( // Compute parallel from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
@@ -58,7 +58,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LShadeImprovesSphereInDeterministicRun()
+    public void LShadeImprovesSphereInDeterministicRun() // Verify the scenario for lshade improves sphere in deterministic run.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new LShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
@@ -69,7 +69,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                         InitialPopulationSize = 64, // Set the constructed object's initial population size before using it.
                         MaximumFunctionEvaluations = 10_000, // Set the constructed object's maximum function evaluations before using it.
                         VariationExecution = // Set the constructed object's variation execution before using it.
-                            new DeExecutionOptions
+                            new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
@@ -97,9 +97,9 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorContainsCanonicalReferenceAndVariablePopulationModel()
+    public void DescriptorContainsCanonicalReferenceAndVariablePopulationModel() // Verify the scenario for descriptor contains canonical reference and variable population model.
     { // Set up the input and exercise the contract under test.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             new LShadeOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
@@ -131,7 +131,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                     InitialPopulationSize = 64, // Set the constructed object's initial population size before using it.
                     MaximumFunctionEvaluations = 10_000, // Set the constructed object's maximum function evaluations before using it.
                     VariationExecution = // Set the constructed object's variation execution before using it.
-                        new DeExecutionOptions
+                        new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
@@ -153,7 +153,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     } // End Run after resolving its result or failure path.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere problem consumed by the caller.
         CreateSphereProblem() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -175,10 +175,10 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for the target-typed constructor.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for the target-typed constructor.
-                EvaluationCostHint.Light,
+                EvaluationCostHint.Light, // Treat individual objective evaluations as inexpensive for the execution policy.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for the target-typed constructor.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 } // End the fixture scope for LShadeOptimizerTests.

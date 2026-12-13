@@ -19,7 +19,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
 
         _callbacks = callbacks; // Set the callbacks for later work on this path.
 
-        OptimizationCallbackEvents events = OptimizationCallbackEvents.None;
+        OptimizationCallbackEvents events = OptimizationCallbackEvents.None; // Keep the events local to the operation that uses it below.
         foreach (IOptimizationCallback<TSolution> callback in callbacks) // Process each callback from the supplied sequence.
         { // Handle the current callback from the input sequence.
             events |= callback.Events;
@@ -29,12 +29,12 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     } // Complete CompositeOptimizationCallback construction after its initialization steps.
 
     /// <inheritdoc />
-    public OptimizationCallbackEvents Events { get; }
+    public OptimizationCallbackEvents Events { get; } // Expose the events through this member.
 
     /// <inheritdoc />
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
     { // Limit intermediate state for OnEvent to the current operation.
-        OptimizationCallbackEvents eventFlag = optimizationEvent.Kind.ToCallbackFlag();
+        OptimizationCallbackEvents eventFlag = optimizationEvent.Kind.ToCallbackFlag(); // Keep the event flag local to the operation that uses it below.
 
         foreach (IOptimizationCallback<TSolution> callback in _callbacks) // Process each callback from the supplied sequence.
         { // Handle the current callback from the input sequence.

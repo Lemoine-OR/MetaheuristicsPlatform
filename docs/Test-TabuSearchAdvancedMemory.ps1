@@ -6,27 +6,27 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$required = @(
-    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenurePolicy.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuReaction.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenureContext.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\IReactiveTabuTenurePolicy.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ConfigurationRepetitionMemory.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\AttributeFrequencyMemory.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuSearchSolutionSignatureProvider.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\DelegateTabuSearchSolutionSignatureProvider.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchRepetitionObservation.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentIds.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentDescriptor.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentCatalog.cs",
-    "docs\ts-memory-control-catalog.json",
-    "docs\pages\components\tabu-search-memory-control-strategies.md",
-    "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md",
-    "docs\Build-TabuSearchAdvancedDocumentation.ps1",
-    "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs"
+$required = @( # Set the required for the operations that follow.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenurePolicy.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuReaction.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenureContext.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\IReactiveTabuTenurePolicy.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ConfigurationRepetitionMemory.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\AttributeFrequencyMemory.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuSearchSolutionSignatureProvider.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\DelegateTabuSearchSolutionSignatureProvider.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchRepetitionObservation.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentIds.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentDescriptor.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentCatalog.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\ts-memory-control-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\components\tabu-search-memory-control-strategies.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-TabuSearchAdvancedDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs" # Identify the source or generated artifact consumed by this operation.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $required) { # Handle each entry in the supplied collection before moving to the next one.
@@ -40,8 +40,8 @@ $version = # Read the repository version associated with the documentation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version # Retain the version text for rendering or validation.
-$versionMatch =
-    [System.Text.RegularExpressions.Regex]::Match(
+$versionMatch = # Set the version match for the operations that follow.
+    [System.Text.RegularExpressions.Regex]::Match( # Compute the value assigned to the version match.
         $versionText,
         '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
 
@@ -49,8 +49,8 @@ if (-not $versionMatch.Success) { # Check the repository version against the gua
     throw "Tabu Search advanced memory: unsupported repository version '$versionText'." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$repositoryVersion =
-    [System.Version]::new(
+$repositoryVersion = # Set the repository version for the operations that follow.
+    [System.Version]::new( # Compute the value assigned to the repository version.
         [int]$versionMatch.Groups['major'].Value,
         [int]$versionMatch.Groups['minor'].Value,
         [int]$versionMatch.Groups['patch'].Value)
@@ -69,16 +69,16 @@ if ($entries.Count -lt 13) { # Check the number of matching entries before using
     throw "Tabu Search advanced memory: expected at least 13 reviewed component entries." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-$ids = @{}
-$implemented = 0
-$reviewed = 0
+$ids = @{} # Set the ids for the operations that follow.
+$implemented = 0 # Set the implemented for the operations that follow.
+$reviewed = 0 # Set the reviewed for the operations that follow.
 
-$idsSource =
+$idsSource = # Set the ids source for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentIds.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
 
-$runtimeCatalog =
+$runtimeCatalog = # Set the runtime catalog for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentCatalog.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
@@ -116,9 +116,9 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         "reference",
         "source"
     )) { # Finish collecting the input list before processing its entries.
-        $property = $entry.PSObject.Properties[$field]
+        $property = $entry.PSObject.Properties[$field] # Set the property for the operations that follow.
         if ($null -eq $property -or
-            [string]::IsNullOrWhiteSpace([string]$property.Value)) {
+            [string]::IsNullOrWhiteSpace([string]$property.Value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
             throw "Tabu Search advanced memory: '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
     } # Finish the per-entry work before advancing the enumeration.
@@ -127,14 +127,14 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         throw "Tabu Search advanced memory: component page is missing '$id'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $doiProperty = $entry.PSObject.Properties["doi"]
-    $doi =
+    $doiProperty = $entry.PSObject.Properties["doi"] # Set the doi property for the operations that follow.
+    $doi = # Set the doi for the operations that follow.
         if ($null -eq $doiProperty) { # Choose this path based on whether the optional input is available.
             ""
         } # Complete the actions selected by whether the optional input is available.
         else {
             [string]$doiProperty.Value
-        }
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
     if (-not [string]::IsNullOrWhiteSpace($doi) -and
         -not $page.Contains($doi)) {
@@ -146,15 +146,15 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             $implemented++
 
             foreach ($field in @("implementationClass", "sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
-                $property = $entry.PSObject.Properties[$field]
+                $property = $entry.PSObject.Properties[$field] # Set the property for the operations that follow.
                 if ($null -eq $property -or
-                    [string]::IsNullOrWhiteSpace([string]$property.Value)) {
+                    [string]::IsNullOrWhiteSpace([string]$property.Value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
                     throw "Tabu Search advanced memory: implemented '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
             } # Finish the per-entry work before advancing the enumeration.
 
-            $sourcePathValue =
-                [string]$entry.PSObject.Properties["sourcePath"].Value
+            $sourcePathValue = # Set the source path value for the operations that follow.
+                [string]$entry.PSObject.Properties["sourcePath"].Value # Compute the value assigned to the source path value.
             $sourcePath = # Resolve the input path used for the subsequent read or validation.
                 Join-Path $Root $sourcePathValue # Resolve the child location relative to the selected base path.
 
@@ -173,23 +173,23 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             if (-not $runtimeCatalog.Contains([string]$entry.name)) { # Check that this source or generated artifact contains the required marker.
                 throw "Tabu Search advanced memory: runtime component catalog is missing '$($entry.name)'." # Report the missing marker so the affected input can be identified.
             } # Continue only after the expected content has been found.
-        }
+        } # Finish producing the outcome of this selected case.
 
         "reviewed-composite" {
             $reviewed++
 
-            $sourcePathProperty =
-                $entry.PSObject.Properties["sourcePath"]
+            $sourcePathProperty = # Set the source path property for the operations that follow.
+                $entry.PSObject.Properties["sourcePath"] # Compute the value assigned to the source path property.
 
             if ($null -ne $sourcePathProperty -and
                 -not [string]::IsNullOrWhiteSpace([string]$sourcePathProperty.Value)) {
                 throw "Tabu Search advanced memory: reviewed component '$id' must not pretend to have a source path." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
-        }
+        } # Finish producing the outcome of this selected case.
 
         default {
             throw "Tabu Search advanced memory: unsupported availability '$($entry.availability)' for '$id'."
-        }
+        } # Finish producing the outcome of this selected case.
     }
 } # Complete the work for the current catalog entry before moving to the next item.
 
@@ -201,8 +201,8 @@ if ($reviewed -lt 3) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: expected at least 3 reviewed advanced strategies." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$implementedCountProperty = $catalog.PSObject.Properties["implementedCount"]
-$reviewedCountProperty = $catalog.PSObject.Properties["reviewedCompositeCount"]
+$implementedCountProperty = $catalog.PSObject.Properties["implementedCount"] # Set the implemented count property for the operations that follow.
+$reviewedCountProperty = $catalog.PSObject.Properties["reviewedCompositeCount"] # Set the reviewed count property for the operations that follow.
 
 if ($null -eq $implementedCountProperty -or
     [int]$implementedCountProperty.Value -ne $implemented) {
@@ -214,17 +214,17 @@ if ($null -eq $reviewedCountProperty -or
     throw "Tabu Search advanced memory: reviewedCompositeCount metadata does not match the catalog entries." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$algorithmIds =
+$algorithmIds = # Set the algorithm ids for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
 
-$metaCatalog =
+$metaCatalog = # Set the meta catalog for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
 
-$rtsId = "reactive-tabu-search-battiti-tecchiolli-1994"
+$rtsId = "reactive-tabu-search-battiti-tecchiolli-1994" # Set the rts id for the operations that follow.
 
 if (-not $algorithmIds.Contains('"' + $rtsId + '"')) { # Check that this source or generated artifact contains the required marker.
     throw "Tabu Search advanced memory: Reactive Tabu Search stable algorithm ID missing." # Report the missing marker so the affected input can be identified.
@@ -234,13 +234,13 @@ if (-not $metaCatalog.Contains('"' + $rtsId + '"')) { # Check that this source o
     throw "Tabu Search advanced memory: Reactive Tabu Search runtime catalog entry missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$docsCatalog =
+$docsCatalog = # Set the docs catalog for the operations that follow.
     Get-Content -LiteralPath (Join-Path $Root "docs\algorithm-catalog.json") -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $rtsEntries = # Collect the rts entries for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $docsCatalog.algorithms |
+        $docsCatalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object id -eq $rtsId # Keep only the entries matching the following predicate.
     ) # Finish collecting the inputs for the next operation.
 
@@ -252,7 +252,7 @@ if ([string]$rtsEntries[0].doi -ne "10.1287/ijoc.6.2.126") { # Check the stated 
     throw "Tabu Search advanced memory: RTS canonical DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$rtsOptimizer =
+$rtsOptimizer = # Set the rts optimizer for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
@@ -278,8 +278,8 @@ if ([System.Text.RegularExpressions.Regex]::IsMatch(
     throw "Tabu Search advanced memory: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$cancellationChecks =
-    [System.Text.RegularExpressions.Regex]::Matches(
+$cancellationChecks = # Set the cancellation checks for the operations that follow.
+    [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the cancellation checks.
         $rtsOptimizer,
         'cancellationToken\.ThrowIfCancellationRequested\(\)').Count
 
@@ -297,7 +297,7 @@ foreach ($fastPathMarker in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$reactivePolicy =
+$reactivePolicy = # Set the reactive policy for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenurePolicy.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
@@ -313,7 +313,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$reactiveReaction =
+$reactiveReaction = # Set the reactive reaction for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuReaction.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
@@ -329,7 +329,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$repetitionMemory =
+$repetitionMemory = # Set the repetition memory for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ConfigurationRepetitionMemory.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
@@ -358,7 +358,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1287/ijoc.6.2.126",
+    "10.1287/ijoc.6.2.126", # Provide the recorded publication DOI for the current documentation entry.
     $rtsId
 )) {
     if (-not $rtsPage.Contains([string]$marker)) { # Check that this source or generated artifact contains the required marker.
@@ -370,7 +370,7 @@ if ($rtsPage.Contains("\(") -or $rtsPage.Contains("\)")) { # Check that this sou
     throw "Tabu Search advanced memory: RTS Doxygen page contains raw parenthesized LaTeX delimiters." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$builder =
+$builder = # Set the builder for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\Build-TabuSearchAdvancedDocumentation.ps1" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
@@ -389,13 +389,13 @@ if (-not $builder.Contains("Get-OptionalPropertyString")) { # Check that this so
     throw "Tabu Search advanced memory: documentation builder is missing StrictMode-safe optional-property access." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$advancedTests =
+$advancedTests = # Set the advanced tests for the operations that follow.
     Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs" # Resolve the child location relative to the selected base path.
     ) -Raw -Encoding UTF8
 
 $factCount = # Keep the count for the later report or validation condition.
-    [System.Text.RegularExpressions.Regex]::Matches(
+    [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the fact count.
         $advancedTests,
         '\[Fact\]').Count
 
@@ -404,12 +404,12 @@ if ($factCount -lt 25) { # Check the stated validation precondition.
 } # Continue only if this validation guard passes.
 
 $optimizeCallCount = # Keep the count for the later report or validation condition.
-    [System.Text.RegularExpressions.Regex]::Matches(
+    [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the optimize call count.
         $advancedTests,
         'optimizer\.Optimize\(').Count
 
 $testCancellationTokenCount = # Keep the count for the later report or validation condition.
-    [System.Text.RegularExpressions.Regex]::Matches(
+    [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the test cancellation token count.
         $advancedTests,
         'TestContext\.Current\.CancellationToken').Count
 

@@ -6,6 +6,6 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vect
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 [MemoryDiagnoser] public class DominanceTournamentGaOptimizerBenchmarks
 { // Keep scenario setup and checks for DominanceTournamentGaOptimizerBenchmarks together.
- private readonly ContinuousConstrainedOptimizationProblem _problem=new(BoundedContinuousSearchSpace.Uniform(4,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];});
+ private readonly ContinuousConstrainedOptimizationProblem _problem=new(BoundedContinuousSearchSpace.Uniform(4,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];}); // Retain the fixture's problem for use across its operations.
  [Benchmark] public double Optimize()=>new DominanceTournamentGaOptimizer().Optimize(_problem,new DominanceTournamentGaParameters { MaximumGenerations = 2 },new OptimizationOptions{Seed=123456UL}).Best.Objective;
 } // End the fixture scope for DominanceTournamentGaOptimizerBenchmarks.

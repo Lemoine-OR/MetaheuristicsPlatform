@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// Useful when the domain supplies quality information outside the raw objective scale.
 /// </summary>
 public sealed class ConstantAntSystemDepositPolicy<TSolution> :
-    IAntSystemDepositPolicy<TSolution>
+    IAntSystemDepositPolicy<TSolution> // Provide the IAntSystemDepositPolicy<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ConstantAntSystemDepositPolicy within this type.
     private readonly double _deposit;
 
@@ -42,7 +42,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
 /// The explicit domain restriction prevents a misleading generic inversion of arbitrary objectives.
 /// </summary>
 public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
-    IAntSystemDepositPolicy<TSolution>
+    IAntSystemDepositPolicy<TSolution> // Provide the IAntSystemDepositPolicy<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for PositiveInverseObjectiveAntSystemDepositPolicy within this type.
     private readonly double _q;
 

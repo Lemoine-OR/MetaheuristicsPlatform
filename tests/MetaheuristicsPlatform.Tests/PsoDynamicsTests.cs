@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoDynamicsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoDynamicsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ClercKennedy_DefaultPhi_HasExpectedConstriction()
+    public void ClercKennedy_DefaultPhi_HasExpectedConstriction() // Verify the scenario for clerc kennedy default phi has expected constriction.
     { // Set up the input and exercise the contract under test.
-        double chi =
+        double chi = // Keep the chi local to the operation that uses it below.
             PsoConstrictionFactor.Compute(4.10); // Use the result of Compute as the chi for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -17,12 +17,12 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ConstantInertia_ReturnsExpectedMultipliers()
+    public void ConstantInertia_ReturnsExpectedMultipliers() // Verify the scenario for constant inertia returns expected multipliers.
     { // Set up the input and exercise the contract under test.
-        var dynamics =
+        var dynamics = // Keep the dynamics local to the operation that uses it below.
             new ConstantInertiaDynamics(0.7); // Construct the value used for dynamics before invoking its consumers.
 
-        PsoVelocityCoefficients coefficients =
+        PsoVelocityCoefficients coefficients = // Keep the coefficients local to the operation that uses it below.
             dynamics.GetCoefficients(100); // Use the result of GetCoefficients as the coefficients for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -35,9 +35,9 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LinearInertia_InterpolatesAndClamps()
+    public void LinearInertia_InterpolatesAndClamps() // Verify the scenario for linear inertia interpolates and clamps.
     { // Set up the input and exercise the contract under test.
-        var dynamics =
+        var dynamics = // Keep the dynamics local to the operation that uses it below.
             new LinearInertiaDynamics( // Construct the value used for dynamics before invoking its consumers.
                 0.9, // Supply this fixed value at argument 1 of LinearInertiaDynamics.
                 0.4, // Supply this fixed value at argument 2 of LinearInertiaDynamics.

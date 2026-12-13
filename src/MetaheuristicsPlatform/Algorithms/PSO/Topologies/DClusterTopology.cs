@@ -48,7 +48,7 @@ public sealed class DClusterTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "dcluster-exact", // Set the id for later work on this path.
         Name = "DCluster", // Set the constructed object's name before using it.
@@ -74,8 +74,8 @@ public sealed class DClusterTopology : IPsoTopology
                 "DCluster requires current fitness values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        int expectedSwarmSize =
-            checked(ClusterSize * (ClusterSize + 1));
+        int expectedSwarmSize = // Keep the expected swarm size local to the operation that uses it below.
+            checked(ClusterSize * (ClusterSize + 1)); // Provide the initial value for the expected swarm size.
 
         if (context.SwarmSize != expectedSwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -84,7 +84,7 @@ public sealed class DClusterTopology : IPsoTopology
                 $"{expectedSwarmSize} = p(p+1), but received {context.SwarmSize}."); // Include this value in the accumulated sum.
         } // Continue into the operation only when the guard permits it.
 
-        int[] ranked = Enumerable.Range(
+        int[] ranked = Enumerable.Range( // Keep the ranked local to the operation that uses it below.
             0, // Use this fixed numeric input at argument 1 of Range.
             context.SwarmSize).ToArray(); // Use context's swarm size as an input to Range.
 
@@ -95,16 +95,16 @@ public sealed class DClusterTopology : IPsoTopology
                 first, // Supply first as input 2 to CompareWorstFirst.
                 second)); // Supply second as input 3 to CompareWorstFirst.
 
-        var builder =
+        var builder = // Keep the builder local to the operation that uses it below.
             new UndirectedGraphBuilder(context.SwarmSize); // Construct the value used for builder before invoking its consumers.
 
-        int numberOfClusters = ClusterSize + 1;
+        int numberOfClusters = ClusterSize + 1; // Keep the number of clusters local to the operation that uses it below.
 
         for (int cluster = 0; // Process the indexed range using cluster to select the current entry.
              cluster < numberOfClusters; // Keep this pass within the range ending at numberOfClusters.
              cluster++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the cluster index.
-            ReadOnlySpan<int> members =
+            ReadOnlySpan<int> members = // Keep the members local to the operation that uses it below.
                 ranked.AsSpan( // Compute members from the inputs supplied in the following call.
                     cluster * ClusterSize, // Use the scaled result as input 1 to AsSpan.
                     ClusterSize); // Use the current cluster size for AsSpan.
@@ -119,9 +119,9 @@ public sealed class DClusterTopology : IPsoTopology
              outer < numberOfClusters; // Keep this pass within the range ending at numberOfClusters.
              outer++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the outer index.
-            int centralParticle = ranked[outer - 1];
-            int outerWorstParticle =
-                ranked[outer * ClusterSize];
+            int centralParticle = ranked[outer - 1]; // Keep the central particle local to the operation that uses it below.
+            int outerWorstParticle = // Keep the outer worst particle local to the operation that uses it below.
+                ranked[outer * ClusterSize]; // Provide the initial value for the outer worst particle.
 
             builder.AddEdge(
                 centralParticle, // Supply centralParticle as input 1 to AddEdge.
@@ -140,14 +140,14 @@ public sealed class DClusterTopology : IPsoTopology
         int first, // Receive the first through the int contract.
         int second) // Receive the second through the int contract.
     { // Prepare the local state needed to produce the result of CompareWorstFirst.
-        double firstFitness =
+        double firstFitness = // Keep the first fitness local to the operation that uses it below.
             context.GetCurrentFitness(first); // Use the result of GetCurrentFitness as the first fitness for subsequent work.
 
-        double secondFitness =
+        double secondFitness = // Keep the second fitness local to the operation that uses it below.
             context.GetCurrentFitness(second); // Use the result of GetCurrentFitness as the second fitness for subsequent work.
 
-        bool firstNaN = double.IsNaN(firstFitness);
-        bool secondNaN = double.IsNaN(secondFitness);
+        bool firstNaN = double.IsNaN(firstFitness); // Keep the first na n local to the operation that uses it below.
+        bool secondNaN = double.IsNaN(secondFitness); // Keep the second na n local to the operation that uses it below.
 
         if (firstNaN || secondNaN) // Take this branch when any of the stated alternatives holds.
         { // Keep the work that depends on this condition within the guarded path.
@@ -159,7 +159,7 @@ public sealed class DClusterTopology : IPsoTopology
             return firstNaN ? -1 : 1; // Choose the caller-visible result according to the condition below.
         } // Rejoin the enclosing operation after handling this condition.
 
-        int comparison =
+        int comparison = // Keep the comparison local to the operation that uses it below.
             firstFitness.CompareTo(secondFitness); // Use the result of CompareTo as the comparison for subsequent work.
 
         // Worst first:

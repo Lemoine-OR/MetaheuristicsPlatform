@@ -43,11 +43,11 @@ public interface IMemeticLocalSearchPolicy
 
 /// <summary>Applies local search to every newly generated offspring.</summary>
 public sealed class EveryOffspringMemeticLocalSearchPolicy :
-    IMemeticLocalSearchPolicy
+    IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for EveryOffspringMemeticLocalSearchPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.EveryOffspring;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.EveryOffspring; // Resolve the value returned as the id.
 
     /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false; // Whether the policy requires objective ranking of the offspring block.
@@ -67,7 +67,7 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
 /// Generation numbering starts at one.
 /// </summary>
 public sealed class PeriodicMemeticLocalSearchPolicy :
-    IMemeticLocalSearchPolicy
+    IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for PeriodicMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="period">Interval between applications of the periodic policy.</param>
@@ -85,8 +85,8 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
     public int Period { get; } // Interval between applications of the periodic policy.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.Periodic;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.Periodic; // Resolve the value returned as the id.
 
     /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false; // Whether the policy requires objective ranking of the offspring block.
@@ -99,8 +99,8 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Decide.
-        bool apply =
-            context.Generation % Period == 0;
+        bool apply = // Keep the apply local to the operation that uses it below.
+            context.Generation % Period == 0; // Provide the initial value for the apply.
 
         return new( // Package the values below in the result type declared by this method.
             apply, // Supply apply as input 1 to the enclosing constructor.
@@ -110,7 +110,7 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
 
 /// <summary>Applies local search independently with a fixed probability.</summary>
 public sealed class ProbabilisticMemeticLocalSearchPolicy :
-    IMemeticLocalSearchPolicy
+    IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for ProbabilisticMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="probability">Probability with which the policy attempts the operation.</param>
@@ -133,8 +133,8 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
     public double Probability { get; } // Probability used by the selection or activation policy.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.Probabilistic;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.Probabilistic; // Resolve the value returned as the id.
 
     /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false; // Whether the policy requires objective ranking of the offspring block.
@@ -164,7 +164,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
 /// offspring. Elites copied from the preceding generation are excluded by the engine.
 /// </summary>
 public sealed class TopFractionMemeticLocalSearchPolicy :
-    IMemeticLocalSearchPolicy
+    IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for TopFractionMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="fraction">Fraction of eligible candidates selected by the policy.</param>
@@ -187,8 +187,8 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
     public double Fraction { get; } // The fraction of the ranked population selected for local search.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.TopFraction;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.TopFraction; // Resolve the value returned as the id.
 
     /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => true; // Whether the policy requires objective ranking of the offspring block.
@@ -201,15 +201,15 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Decide.
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
                     context.OffspringCount * // Use this value as a factor in the product.
                     Fraction)); // Use the fraction as a factor in the product.
 
-        bool apply =
-            context.OffspringRank < selected;
+        bool apply = // Keep the apply local to the operation that uses it below.
+            context.OffspringRank < selected; // Provide the initial value for the apply.
 
         return new( // Package the values below in the result type declared by this method.
             apply, // Supply apply as input 1 to the enclosing constructor.
@@ -222,7 +222,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
 /// without a global improvement approaches <c>StagnationWindow</c>.
 /// </summary>
 public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
-    IMemeticLocalSearchPolicy
+    IMemeticLocalSearchPolicy // Provide the IMemeticLocalSearchPolicy contract through this implementation.
 { // Keep the implementation and owned state for StagnationAdaptiveMemeticLocalSearchPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="minimumProbability">Lower endpoint of the adaptive probability range.</param>
@@ -271,8 +271,8 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
     public int StagnationWindow { get; } // Number of non-improving steps considered by the stagnation rule.
 
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.AdaptiveStagnation;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.AdaptiveStagnation; // Resolve the value returned as the id.
 
     /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false; // Whether the policy requires objective ranking of the offspring block.
@@ -285,13 +285,13 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Decide.
-        double pressure =
+        double pressure = // Keep the pressure local to the operation that uses it below.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 1.0, // Use this as the first value in the min comparison.
                 (double)context.ConsecutiveNonImprovingGenerations / // Compare against this second value before choosing the min.
                 StagnationWindow); // Use this denominator to scale the numerator.
 
-        double probability =
+        double probability = // Keep the probability local to the operation that uses it below.
             MinimumProbability + // Include the minimum probability in the accumulated sum.
             (MaximumProbability - MinimumProbability) * // Use this value as a factor in the product.
             pressure; // Use the pressure as a factor in the product.

@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Fixed F/CR policy representing classical Differential Evolution.
 /// </summary>
 public sealed class FixedDeParameterAdaptationPolicy :
-    IDeParameterAdaptationPolicy
+    IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for FixedDeParameterAdaptationPolicy within this type.
     private readonly DeControlParameters _parameters;
 
@@ -26,12 +26,12 @@ public sealed class FixedDeParameterAdaptationPolicy :
     } // Complete FixedDeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
-    public string Id =>
-        "fixed";
+    public string Id => // Expose the id through this member.
+        "fixed"; // Resolve the value returned as the id.
 
     /// <summary>Gets the adaptation strategy category.</summary>
-    public DeParameterAdaptationKind Kind =>
-        DeParameterAdaptationKind.Fixed;
+    public DeParameterAdaptationKind Kind => // Expose the kind through this member.
+        DeParameterAdaptationKind.Fixed; // Resolve the value returned as the kind.
 
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
@@ -54,7 +54,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
                 target, // Pass the target candidate index to SetParent.
                 in _parameters); // Pass the method-specific settings to SetParent.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in _parameters); // Pass the method-specific settings to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -80,7 +80,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in _parameters); // Pass the method-specific settings to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -112,7 +112,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         // Classical fixed DE has no adaptive state to update.
     } // Finish publication of this operation's outcome.
 
-    private static void ValidateActivePopulation(
+    private static void ValidateActivePopulation( // Check the supplied state or options before letting downstream operations use them.
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.

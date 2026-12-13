@@ -9,24 +9,24 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoSocialContextTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoSocialContextTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Context_RejectsInconsistentDimensions()
+    public void Context_RejectsInconsistentDimensions() // Verify the scenario for context rejects inconsistent dimensions.
     { // Set up the input and exercise the contract under test.
-        double[][] positions =
+        double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0, 0.0 },
             new[] { 1.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[][] personalBest =
+        double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0, 0.0 },
             new[] { 1.0, 1.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        var topology =
+        var topology = // Keep the topology local to the operation that uses it below.
             new FullyConnectedTopology(); // Construct the value used for topology before invoking its consumers.
 
-        NeighborhoodGraph graph =
+        NeighborhoodGraph graph = // Keep the graph local to the operation that uses it below.
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     2, // Supply this fixed value at argument 1 of PsoTopologyContext.

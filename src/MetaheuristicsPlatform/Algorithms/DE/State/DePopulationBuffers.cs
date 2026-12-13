@@ -36,7 +36,7 @@ public sealed class DePopulationBuffers
         Dimension = dimension; // Set the dimension for later work on this path.
 
         int vectorCount = // Track the vector count separately from the candidate data.
-            checked(
+            checked( // Provide the initial value for the vector count.
                 populationSize * // Use the active population size as a factor in the product.
                 dimension); // Use the number of decision coordinates in the multiplicative term.
 
@@ -64,16 +64,16 @@ public sealed class DePopulationBuffers
     public int Dimension { get; } // Number of coordinates per solution.
 
     /// <summary>A writable view of the fitness values for the parent generation.</summary>
-    public Span<double> Fitness =>
-        _fitness;
+    public Span<double> Fitness => // Expose the fitness through this member.
+        _fitness; // Resolve the value returned as the fitness.
 
     /// <summary>Objective values stored for the trial candidates.</summary>
-    public Span<double> TrialFitness =>
-        _trialFitness;
+    public Span<double> TrialFitness => // Expose the trial fitness through this member.
+        _trialFitness; // Resolve the value returned as the trial fitness.
 
     /// <summary>A read-only view of the fitness values for the parent generation.</summary>
-    public ReadOnlySpan<double> FitnessReadOnly =>
-        _fitness;
+    public ReadOnlySpan<double> FitnessReadOnly => // Expose the fitness read only through this member.
+        _fitness; // Resolve the value returned as the fitness read only.
 
     /// <summary>Reads the parent fitness at a target index.</summary>
     /// <param name="target">The zero-based target index in the population.</param>

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SelfAdaptiveDifferentialEvolutionOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SameSeed_ProducesSameResult()
+    public void SameSeed_ProducesSameResult() // Verify the scenario for same seed produces same result.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run( // Compute first from the inputs supplied in the following call.
@@ -34,15 +34,15 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequentialAndParallel_AreDeterministicallyEquivalent()
+    public void SequentialAndParallel_AreDeterministicallyEquivalent() // Verify the scenario for sequential and parallel are deterministically equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
-        OptimizationResult<double[]> parallel =
+        OptimizationResult<double[]> parallel = // Keep the parallel local to the operation that uses it below.
             Run( // Compute parallel from the inputs supplied in the following call.
                 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
@@ -58,7 +58,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CanonicalJdeImprovesSphere()
+    public void CanonicalJdeImprovesSphere() // Verify the scenario for canonical jde improves sphere.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveDifferentialEvolutionOptimizer() // Use the result of Optimize as the result for subsequent work.
@@ -68,7 +68,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = 100, // Fix the initial population size for this scenario.
                         VariationExecution = // Set the constructed object's variation execution before using it.
-                            new DeExecutionOptions
+                            new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
@@ -95,9 +95,9 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Descriptor_ContainsBrestReferenceAndAdaptiveMechanism()
+    public void Descriptor_ContainsBrestReferenceAndAdaptiveMechanism() // Verify the scenario for descriptor contains brest reference and adaptive mechanism.
     { // Set up the input and exercise the contract under test.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             new SelfAdaptiveDifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
@@ -128,7 +128,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
                     VariationExecution = // Set the constructed object's variation execution before using it.
-                        new DeExecutionOptions
+                        new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
@@ -150,7 +150,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     } // End Run after resolving its result or failure path.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere problem consumed by the caller.
         CreateSphereProblem() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -172,10 +172,10 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for the target-typed constructor.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for the target-typed constructor.
-                EvaluationCostHint.Light,
+                EvaluationCostHint.Light, // Treat individual objective evaluations as inexpensive for the execution policy.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for the target-typed constructor.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 } // End the fixture scope for SelfAdaptiveDifferentialEvolutionOptimizerTests.

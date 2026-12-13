@@ -54,10 +54,10 @@ public static class EvaluationPipelineBatchExecutor
                      candidateIndex < end; // Keep this pass within the range ending at end.
                      candidateIndex++) // Advance the candidate index before processing the next candidate.
                 { // Process the current item selected by the candidateIndex index.
-                    ref TCandidate candidate =
-                        ref candidates[candidateIndex];
+                    ref TCandidate candidate = // Keep the candidate local to the operation that uses it below.
+                        ref candidates[candidateIndex]; // Provide the initial value for the candidate.
 
-                    EvaluationPipelineResult<TSolution> result =
+                    EvaluationPipelineResult<TSolution> result = // Keep the result local to the operation that uses it below.
                         pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                             ref candidate, // Supply the candidate solution to the evaluation operation.
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.

@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Pan, Suganthan, Tasgetiren and Liang (2010).
 /// </summary>
 public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
-    IMetaheuristic<double[], SelfAdaptiveGlobalBestHarmonySearchParameters>
+    IMetaheuristic<double[], SelfAdaptiveGlobalBestHarmonySearchParameters> // Provide the IMetaheuristic<double[], SelfAdaptiveGlobalBestHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for SelfAdaptiveGlobalBestHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -71,10 +71,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 "Self-Adaptive Global-best Harmony Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
-        IBoundedContinuousSearchSpace searchSpace =
+        IBoundedContinuousSearchSpace searchSpace = // Keep the search space local to the operation that uses it below.
             continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
@@ -83,20 +83,20 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 "Self-Adaptive Global-best Harmony Search requires a positive search-space dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        double[] coordinateSpans =
+        double[] coordinateSpans = // Keep the coordinate spans local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        double minimumMaximumBandwidth =
+        double minimumMaximumBandwidth = // Keep the minimum maximum bandwidth local to the operation that uses it below.
             double.PositiveInfinity; // Read the current positive infinity into the local minimum maximum bandwidth.
 
-        double maximumMaximumBandwidth =
+        double maximumMaximumBandwidth = // Keep the maximum maximum bandwidth local to the operation that uses it below.
             double.NegativeInfinity; // Read the current negative infinity into the local maximum maximum bandwidth.
 
         for (int coordinate = 0; // Index this pass using the number of decision coordinates as its boundary.
              coordinate < dimension; // Keep this pass within the range ending at dimension.
              coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
-            double span =
+            double span = // Keep the span local to the operation that uses it below.
                 searchSpace.UpperBounds[coordinate] - // Use this value as the starting value of the difference.
                 searchSpace.LowerBounds[coordinate]; // Subtract this value from the first term.
 
@@ -110,7 +110,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             coordinateSpans[coordinate] = // Store this step's value in the selected entry of coordinateSpans.
                 span;
 
-            double maximumBandwidth =
+            double maximumBandwidth = // Keep the maximum bandwidth local to the operation that uses it below.
                 parameters.MaximumPitchAdjustmentBandwidthFractionOfRange * // Use this value as a factor in the product.
                 span; // Use the span as a factor in the product.
 
@@ -133,10 +133,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     maximumBandwidth); // Compare against this second value before choosing the max.
         } // Finish the current indexed update before advancing coordinate.
 
-        int harmonyMemorySize =
+        int harmonyMemorySize = // Keep the harmony memory size local to the operation that uses it below.
             parameters.HarmonyMemorySize; // Read the current harmony memory size into the local harmony memory size.
 
-        double[][] harmonyMemory =
+        double[][] harmonyMemory = // Keep the harmony memory local to the operation that uses it below.
             new double[harmonyMemorySize][]; // Reserve the ordered storage for harmony memory before its entries are used.
 
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
@@ -158,25 +158,25 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        double meanHmcr =
+        double meanHmcr = // Keep the mean hmcr local to the operation that uses it below.
             parameters.InitialMeanHarmonyMemoryConsiderationRate; // Read the current initial mean harmony memory consideration rate into the local mean hmcr.
 
-        double meanPar =
+        double meanPar = // Keep the mean par local to the operation that uses it below.
             parameters.InitialMeanPitchAdjustmentRate; // Read the current initial mean pitch adjustment rate into the local mean par.
 
-        var successfulHmcr =
+        var successfulHmcr = // Keep the successful hmcr local to the operation that uses it below.
             new List<double>( // Construct the value used for successful hmcr before invoking its consumers.
                 parameters.LearningPeriod); // Use the configured learning period for this operation.
 
-        var successfulPar =
+        var successfulPar = // Keep the successful par local to the operation that uses it below.
             new List<double>( // Construct the value used for successful par before invoking its consumers.
                 parameters.LearningPeriod); // Use the configured learning period for this operation.
 
-        int learningPeriodPosition = 0;
-        int learningUpdates = 0;
-        int lastCompletedLearningPeriodSuccessfulSamples = 0;
+        int learningPeriodPosition = 0; // Keep the learning period position local to the operation that uses it below.
+        int learningUpdates = 0; // Keep the learning updates local to the operation that uses it below.
+        int lastCompletedLearningPeriodSuccessfulSamples = 0; // Keep the last completed learning period successful samples local to the operation that uses it below.
 
-        SelfAdaptiveGlobalBestHarmonySearchState state =
+        SelfAdaptiveGlobalBestHarmonySearchState state = // Keep the state local to the operation that uses it below.
             new( // Construct the value that holds the current algorithm state.
                 Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
                 Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
@@ -202,7 +202,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
 
         for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(
+            searchSpace.Sample( // Sample an initial candidate using the configured representation and bounds.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 harmonyMemory[i]); // Pass the selected entry from harmonyMemory to Sample.
 
@@ -211,10 +211,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     harmonyMemory[i], // Pass the selected entry from harmonyMemory to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFiniteObjective(
+            RequireFiniteObjective( // Check that the objective can participate in comparisons with finite values.
                 objectiveValues[i]); // Pass the selected entry from objectiveValues to RequireFiniteObjective.
 
-            StoppingDecision initializationStop =
+            StoppingDecision initializationStop = // Keep the initialization stop local to the operation that uses it below.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
@@ -226,7 +226,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing i.
 
-        double[] improvisedHarmony =
+        double[] improvisedHarmony = // Keep the improvised harmony local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
@@ -235,7 +235,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
         { // Process the current item selected by the improvisation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double hmcr =
+            double hmcr = // Keep the hmcr local to the operation that uses it below.
                 SampleTruncatedNormal( // Compute hmcr from the inputs supplied in the following call.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     meanHmcr, // Supply meanHmcr as input 2 to SampleTruncatedNormal.
@@ -246,7 +246,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's harmony memory consideration rate maximum as an input to SampleTruncatedNormal.
                         .HarmonyMemoryConsiderationRateMaximum);
 
-            double par =
+            double par = // Keep the par local to the operation that uses it below.
                 SampleTruncatedNormal( // Compute par from the inputs supplied in the following call.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     meanPar, // Supply meanPar as input 2 to SampleTruncatedNormal.
@@ -262,22 +262,22 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            int currentWorst =
+            int currentWorst = // Keep the current worst local to the operation that uses it below.
                 FindWorstIndex( // Compute current worst from the inputs supplied in the following call.
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            double currentMinimumBandwidth =
+            double currentMinimumBandwidth = // Keep the current minimum bandwidth local to the operation that uses it below.
                 double.PositiveInfinity; // Read the current positive infinity into the local current minimum bandwidth.
 
-            double currentMaximumBandwidth =
+            double currentMaximumBandwidth = // Keep the current maximum bandwidth local to the operation that uses it below.
                 double.NegativeInfinity; // Read the current negative infinity into the local current maximum bandwidth.
 
             for (int coordinate = 0; // Index this pass using the number of decision coordinates as its boundary.
                  coordinate < dimension; // Keep this pass within the range ending at dimension.
                  coordinate++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the coordinate index.
-                double bandwidth =
+                double bandwidth = // Keep the bandwidth local to the operation that uses it below.
                     parameters.GetPitchAdjustmentBandwidth( // Compute bandwidth from the inputs supplied in the following call.
                         improvisation, // Supply improvisation as input 1 to GetPitchAdjustmentBandwidth.
                         coordinateSpans[coordinate]); // Pass the selected entry from coordinateSpans to GetPitchAdjustmentBandwidth.
@@ -336,7 +336,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     improvisedHarmony, // Supply improvisedHarmony as input 1 to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFiniteObjective(
+            RequireFiniteObjective( // Check that the objective can participate in comparisons with finite values.
                 candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
             currentWorst = // Replace the current worst with the value returned by FindWorstIndex.
@@ -344,7 +344,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            bool replacedWorst =
+            bool replacedWorst = // Keep the replaced worst local to the operation that uses it below.
                 problem.Sense.IsBetter( // Compute replaced worst from the inputs supplied in the following call.
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
                     objectiveValues[currentWorst]); // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
@@ -357,10 +357,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 objectiveValues[currentWorst] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     candidateObjective;
 
-                successfulHmcr.Add(
+                successfulHmcr.Add( // Retain the supplied entry in the destination collection.
                     hmcr); // Supply hmcr as input 1 to Add.
 
-                successfulPar.Add(
+                successfulPar.Add( // Retain the supplied entry in the destination collection.
                     par); // Supply par as input 1 to Add.
             } // Rejoin the enclosing operation after handling this condition.
 
@@ -460,17 +460,17 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for ImproviseHarmony to the current operation.
-        ReadOnlySpan<double> lowerBounds =
+        ReadOnlySpan<double> lowerBounds = // Keep the lower bounds local to the operation that uses it below.
             searchSpace.LowerBounds; // Read the current lower bounds into the local lower bounds.
 
-        ReadOnlySpan<double> upperBounds =
+        ReadOnlySpan<double> upperBounds = // Keep the upper bounds local to the operation that uses it below.
             searchSpace.UpperBounds; // Read the current upper bounds into the local upper bounds.
 
         for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < destination.Length; // Keep this pass within the range ending at destination.Length.
              coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
-            bool memoryConsideration =
+            bool memoryConsideration = // Keep the memory consideration local to the operation that uses it below.
                 random.NextDouble() < // Draw the stochastic input from the current random source.
                 harmonyMemoryConsiderationRate; // Use the harmony memory consideration rate on the right side of the range comparison.
 
@@ -478,19 +478,19 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
 
             if (memoryConsideration) // Use the memory consideration flag to select this path.
             { // Keep the work that requires this condition separate from its alternative.
-                int sourceHarmony =
+                int sourceHarmony = // Keep the source harmony local to the operation that uses it below.
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         harmonyMemory.Length); // Set the exclusive upper endpoint of the integer draw.
 
                 value = // Refresh the value from the selected indexed value.
                     harmonyMemory[sourceHarmony][coordinate]; // Read the selected indexed value into the value.
 
-                double bandwidth =
+                double bandwidth = // Keep the bandwidth local to the operation that uses it below.
                     parameters.GetPitchAdjustmentBandwidth( // Compute bandwidth from the inputs supplied in the following call.
                         generation, // Pass the current generation index to GetPitchAdjustmentBandwidth.
                         coordinateSpans[coordinate]); // Pass the selected entry from coordinateSpans to GetPitchAdjustmentBandwidth.
 
-                double direction =
+                double direction = // Keep the direction local to the operation that uses it below.
                     random.NextDouble() < 0.5 // Resolve direction using the condition that selects the appropriate value.
                         ? -1.0 // Use this value when the preceding condition holds.
                         : 1.0; // Use this alternative when the preceding condition fails.
@@ -510,10 +510,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 double lower = // Read the lower bound from the relevant indexed position.
-                    lowerBounds[coordinate];
+                    lowerBounds[coordinate]; // Provide the initial value for the lower.
 
                 double upper = // Read the upper bound from the relevant indexed position.
-                    upperBounds[coordinate];
+                    upperBounds[coordinate]; // Provide the initial value for the upper.
 
                 value = // Set the value for later work on this path.
                     lower + // Include the lower bound as an additive contribution.
@@ -548,17 +548,17 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
         { // Perform one pass while the loop condition still permits progress.
             double firstUniform;
 
-            do
+            do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
                 firstUniform = // Replace the first uniform with the value returned by NextDouble.
                     random.NextDouble(); // Draw the stochastic input from the current random source.
             } // Evaluate the continuation rule after completing this attempt.
-            while (firstUniform <= 0.0);
+            while (firstUniform <= 0.0); // Use the condition to decide whether to repeat after the completed pass.
 
-            double secondUniform =
+            double secondUniform = // Keep the second uniform local to the operation that uses it below.
                 random.NextDouble(); // Draw the stochastic input from the current random source.
 
-            double standardNormal =
+            double standardNormal = // Keep the standard normal local to the operation that uses it below.
                 Math.Sqrt( // Take the square root of the expression assembled below.
                     -2.0 * // Use this value as a factor in the product.
                     Math.Log( // Use this value as a factor in the product.
@@ -568,7 +568,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     Math.PI * // Use this value as a factor in the product.
                     secondUniform); // Use the second uniform as a factor in the product.
 
-            double sample =
+            double sample = // Keep the sample local to the operation that uses it below.
                 mean + // Include the current mean as an additive contribution.
                 (standardDeviation * // Include this value in the accumulated sum.
                  standardNormal); // Use the standard normal as a factor in the product.

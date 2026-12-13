@@ -21,9 +21,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "genocop-iii-michalewicz-nazhiyath-1995",
-        "10.1109/ICEC.1995.487460"
+        "10.1109/ICEC.1995.487460" # Provide the recorded publication DOI for the current documentation entry.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for genocop-iii-michalewicz-nazhiyath-1995: {0}" -f $marker) } }
-$catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
+$catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "genocop-iii-michalewicz-nazhiyath-1995" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for genocop-iii-michalewicz-nazhiyath-1995." }
 if ([string]$entries[0].doi -ne "10.1109/ICEC.1995.487460") { throw "Scientific catalog DOI mismatch for genocop-iii-michalewicz-nazhiyath-1995." }

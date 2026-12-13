@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Moeadd; // Keep the f
 /// <summary>Implements MOEA/DD for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MoeaddOptimizer :
-    IMultiobjectiveOptimizer<MoeaddParameters>
+    IMultiobjectiveOptimizer<MoeaddParameters> // Provide the IMultiobjectiveOptimizer<MoeaddParameters> contract through this implementation.
 { // Keep the implementation and owned state for MoeaddOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,12 +58,12 @@ public sealed class MoeaddOptimizer :
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double[][] references =
+        double[][] references = // Keep the references local to the operation that uses it below.
             ReferenceDirectionUtilities.DasDennis( // Compute references from the inputs supplied in the following call.
                 problem.ObjectiveCount, // Use problem's objective count as an input to DasDennis.
                 parameters.ReferenceDivisions); // Use the configured reference divisions for this operation.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -78,23 +78,23 @@ public sealed class MoeaddOptimizer :
                 population, // Pass the parent population to SortFronts.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            List<MoCandidate> offspring =
+            List<MoCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < // Recheck the continuation condition before performing another pass.
                    parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate first =
+                MoCandidate first = // Keep the first local to the operation that uses it below.
                     MultiobjectiveToolkit.Tournament( // Compute first from the inputs supplied in the following call.
                         population, // Pass the parent population to Tournament.
                         random); // Pass the caller's random stream to Tournament.
 
-                MoCandidate second =
+                MoCandidate second = // Keep the second local to the operation that uses it below.
                     MultiobjectiveToolkit.Tournament( // Compute second from the inputs supplied in the following call.
                         population, // Pass the parent population to Tournament.
                         random); // Pass the caller's random stream to Tournament.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position, // Use first's position as an input to SbxChild.
                         second.Position, // Use second's position as an input to SbxChild.
@@ -110,16 +110,16 @@ public sealed class MoeaddOptimizer :
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            List<MoCandidate> union =
+            List<MoCandidate> union = // Keep the union local to the operation that uses it below.
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population); // Append the supplied group of entries in one operation.
@@ -150,12 +150,12 @@ public sealed class MoeaddOptimizer :
         double theta, // Receive the theta through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        List<List<MoCandidate>> fronts =
+        List<List<MoCandidate>> fronts = // Keep the fronts local to the operation that uses it below.
             MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
                 candidates, // Supply candidates as input 1 to SortFronts.
                 senses); // Pass the directions for the objective coordinates to SortFronts.
 
-        List<MoCandidate> selected =
+        List<MoCandidate> selected = // Keep the selected local to the operation that uses it below.
             new(size); // Construct the value used for selected before invoking its consumers.
 
         foreach (List<MoCandidate> front in fronts) // Process each front from the supplied sequence.
@@ -166,7 +166,7 @@ public sealed class MoeaddOptimizer :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
-            int needed =
+            int needed = // Keep the needed local to the operation that uses it below.
                 size - // Use the size as the starting value of the difference.
                 selected.Count; // Subtract this value from the first term.
 
@@ -195,23 +195,23 @@ public sealed class MoeaddOptimizer :
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         int needed) // Receive the needed through the int contract.
     { // Prepare the local state needed to produce the result of DecompositionPick.
-        Dictionary<int, List<(MoCandidate Candidate, double Value)>> regions =
+        Dictionary<int, List<(MoCandidate Candidate, double Value)>> regions = // Keep the regions local to the operation that uses it below.
             new(); // Construct the value used for regions before invoking its consumers.
 
         foreach (MoCandidate candidate in front) // Process each candidate from the supplied sequence.
         { // Handle the current candidate from the input sequence.
-            double[] normalized =
+            double[] normalized = // Keep the normalized local to the operation that uses it below.
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Compute normalized from the inputs supplied in the following call.
                     candidate, // Pass the candidate solution to NormalizeObjectives.
                     population, // Pass the parent population to NormalizeObjectives.
                     senses); // Pass the directions for the objective coordinates to NormalizeObjectives.
 
-            var association =
+            var association = // Keep the association local to the operation that uses it below.
                 ReferenceDirectionUtilities.Associate( // Compute association from the inputs supplied in the following call.
                     normalized, // Supply normalized as input 1 to Associate.
                     references); // Supply references as input 2 to Associate.
 
-            double value =
+            double value = // Keep the value local to the operation that uses it below.
                 MultiobjectiveAdvancedToolkit.Pbi( // Compute value from the inputs supplied in the following call.
                     normalized, // Supply normalized as input 1 to Pbi.
                     references[association.Reference], // Pass the selected entry from references to Pbi.
@@ -225,10 +225,10 @@ public sealed class MoeaddOptimizer :
                 regions[association.Reference] = list; // Store this step's value in the selected entry of regions.
             } // Rejoin the enclosing operation after handling this condition.
 
-            list.Add((candidate, value));
+            list.Add((candidate, value)); // Retain the supplied entry in the destination collection.
         } // Finish the current candidate before advancing the sequence.
 
-        List<MoCandidate> chosen = new();
+        List<MoCandidate> chosen = new(); // Keep the chosen local to the operation that uses it below.
 
         while (chosen.Count < needed && // Recheck the continuation condition before performing another pass.
                regions.Count > 0)
@@ -238,12 +238,12 @@ public sealed class MoeaddOptimizer :
                 if (chosen.Count >= needed) // Enter this case when the value reaches the upper side of the comparison boundary.
                     break; // End the current traversal once this branch establishes its outcome.
 
-                List<(MoCandidate Candidate, double Value)> list =
-                    regions[region];
+                List<(MoCandidate Candidate, double Value)> list = // Keep the list local to the operation that uses it below.
+                    regions[region]; // Provide the initial value for the list.
 
                 if (list.Count == 0) // Apply the case that requires these values to match.
                 { // Apply the case selected by the size of the inputs or current state.
-                    regions.Remove(region);
+                    regions.Remove(region); // Exclude the selected entry from the collection before later consumers inspect it.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Finish processing the size-dependent case.
 
@@ -252,13 +252,13 @@ public sealed class MoeaddOptimizer :
                         .OrderBy(index => list[index].Value) // Apply the stated ordering key to the sequence.
                         .First();
 
-                chosen.Add(
+                chosen.Add( // Retain the supplied entry in the destination collection.
                     list[best].Candidate); // Read the candidate value for Add.
 
-                list.RemoveAt(best);
+                list.RemoveAt(best); // Exclude the selected entry from the collection before later consumers inspect it.
 
                 if (list.Count == 0) // Apply the case that requires these values to match.
-                    regions.Remove(region);
+                    regions.Remove(region); // Exclude the selected entry from the collection before later consumers inspect it.
             } // Finish the current region before advancing the sequence.
         } // Return to the condition before attempting another pass.
 

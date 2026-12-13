@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation; // Keep the followin
 /// Species seeds are reconstructed each iteration from dominating personal bests.
 /// </summary>
 public sealed class SpeciesBasedParticleSwarmOptimizer :
-    IMetaheuristic<double[], SpeciesBasedPsoParameters>
+    IMetaheuristic<double[], SpeciesBasedPsoParameters> // Provide the IMetaheuristic<double[], SpeciesBasedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for SpeciesBasedParticleSwarmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -61,30 +61,30 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("Species-based PSO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
-        int n = parameters.SwarmSize;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
+        int n = parameters.SwarmSize; // Keep the n local to the operation that uses it below.
         double[] lower = searchSpace.LowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
         double[] upper = searchSpace.UpperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
 
         double[][] positions = CreateMatrix(n, dimension); // Compute the particle coordinates once for the operations that follow.
         double[][] velocities = CreateMatrix(n, dimension); // Compute the particle velocity data once for the operations that follow.
         double[][] personalBest = CreateMatrix(n, dimension); // Compute the particle's historical best state once for the operations that follow.
-        double[] personalBestFitness = new double[n];
+        double[] personalBestFitness = new double[n]; // Keep the personal best fitness local to the operation that uses it below.
 
-        double diagonal = 0.0;
+        double diagonal = 0.0; // Keep the diagonal local to the operation that uses it below.
         for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
-            double width = upper[d] - lower[d];
+            double width = upper[d] - lower[d]; // Keep the width local to the operation that uses it below.
             diagonal += width * width; // Accumulate this contribution in the diagonal.
         } // Finish the current indexed update before advancing d.
-        double speciesRadius = Math.Sqrt(diagonal) * parameters.SpeciesRadiusFraction;
+        double speciesRadius = Math.Sqrt(diagonal) * parameters.SpeciesRadiusFraction; // Keep the species radius local to the operation that uses it below.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new SpeciesBasedPsoState(0, n, 0, null);
+        var state = new SpeciesBasedPsoState(0, n, 0, null); // Keep the state local to the operation that uses it below.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
@@ -93,7 +93,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
 
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
-                double vmax =
+                double vmax = // Keep the vmax local to the operation that uses it below.
                     (upper[d] - lower[d]) * // Use this value as a factor in the product.
                     parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
@@ -114,7 +114,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int[] seedForParticle =
+            int[] seedForParticle = // Keep the seed for particle local to the operation that uses it below.
                 SpeciesPartitioner.AssignSpeciesSeeds( // Compute seed for particle from the inputs supplied in the following call.
                     personalBest, // Pass the particle's historical best state to AssignSpeciesSeeds.
                     personalBestFitness, // Supply personalBestFitness as input 2 to AssignSpeciesSeeds.
@@ -165,7 +165,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
                 iteration, n, speciesCount, personalBestFitness[globalBest]); // Capture the current iteration index in the state snapshot.
             context.CompleteIteration(personalBestFitness[globalBest], state);
 
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
         } // Finish the current indexed update before advancing iteration.
 
@@ -176,9 +176,9 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreateMatrix(int rows, int columns)
+    private static double[][] CreateMatrix(int rows, int columns) // Construct the matrix consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateMatrix.
-        double[][] result = new double[rows][];
+        double[][] result = new double[rows][]; // Keep the result local to the operation that uses it below.
         for (int row = 0; row < rows; row++) // Process the indexed range using row to select the current entry.
             result[row] = new double[columns]; // Store this step's value in the selected entry of result.
         return result; // Pass the resulting result back to the caller.
@@ -193,7 +193,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Species-based PSO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

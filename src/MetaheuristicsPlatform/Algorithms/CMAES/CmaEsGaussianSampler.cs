@@ -21,12 +21,12 @@ internal sealed class CmaEsGaussianSampler
             return _spare; // Pass the resulting spare back to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        double u1 =
+        double u1 = // Keep the u1 local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 double.Epsilon, // Use this as the first value in the max comparison.
                 random.NextDouble()); // Compare against this second value before choosing the max.
 
-        double u2 =
+        double u2 = // Keep the u2 local to the operation that uses it below.
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
         if (!double.IsFinite(u1) || // Reject the invalid input or state before the remaining operation can use it.
@@ -40,15 +40,15 @@ internal sealed class CmaEsGaussianSampler
                 "The random source returned an invalid uniform variate."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        double radius =
+        double radius = // Keep the radius local to the operation that uses it below.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 -2.0 * Math.Log(u1)); // Use the scaled result as input 1 to Sqrt.
 
-        double angle =
-            2.0 * Math.PI * u2;
+        double angle = // Keep the angle local to the operation that uses it below.
+            2.0 * Math.PI * u2; // Provide the initial value for the angle.
 
-        double first =
-            radius * Math.Cos(angle);
+        double first = // Keep the first local to the operation that uses it below.
+            radius * Math.Cos(angle); // Provide the initial value for the first.
 
         _spare = // Set the spare for later work on this path.
             radius * Math.Sin(angle); // Compute the next spare from the following expression.

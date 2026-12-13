@@ -42,7 +42,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
     public double TotalAccelerationCoefficient { get; } // Total acceleration distributed across informers.
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
-    public PsoInfluenceDescriptor Descriptor { get; } = new()
+    public PsoInfluenceDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "weighted-fully-informed-generic", // Set the id for later work on this path.
         Name = "Weighted Fully Informed (Generic)", // Set the constructed object's name before using it.
@@ -80,7 +80,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 nameof(destination)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        ReadOnlySpan<int> informers =
+        ReadOnlySpan<int> informers = // Keep the informers local to the operation that uses it below.
             context.Graph.GetNeighbors(particle); // Use the result of GetNeighbors as the informers for subsequent work.
 
         if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
@@ -89,7 +89,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 $"Particle {particle} has no informers.");
         } // Continue into the operation only when the guard permits it.
 
-        Span<double> weights =
+        Span<double> weights = // Keep the weights local to the operation that uses it below.
             informers.Length <= 128 // Resolve the configured weight data using the condition that selects the appropriate value.
                 ? stackalloc double[informers.Length] // Use this value when the preceding condition holds.
                 : new double[informers.Length]; // Use this alternative when the preceding condition fails.
@@ -100,7 +100,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
             informers, // Supply informers as input 3 to GetWeights.
             weights); // Pass the configured weight data to GetWeights.
 
-        double totalWeight = 0.0;
+        double totalWeight = 0.0; // Keep the total weight local to the operation that uses it below.
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         { // Process the current item selected by the i index.
@@ -132,7 +132,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
              informerIndex < informers.Length; // Keep this pass within the range ending at informers.Length.
              informerIndex++) // Advance the informer index before processing the next candidate.
         { // Process the current item selected by the informerIndex index.
-            double normalizedCoefficient =
+            double normalizedCoefficient = // Keep the normalized coefficient local to the operation that uses it below.
                 TotalAccelerationCoefficient * // Use the total acceleration coefficient as a factor in the product.
                 (weights[informerIndex] / totalWeight); // Use this value as a factor in the product.
 
@@ -141,7 +141,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            ReadOnlySpan<double> informerBest =
+            ReadOnlySpan<double> informerBest = // Keep the informer best local to the operation that uses it below.
                 context.GetPersonalBestPosition( // Compute informer best from the inputs supplied in the following call.
                     informers[informerIndex]); // Pass the selected entry from informers to GetPersonalBestPosition.
 

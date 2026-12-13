@@ -9,7 +9,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     [ // Provide the following sequence in the order expected by its consumer.
         0.0, 0.1, 0.2, 0.3, 0.4,
         0.5, 0.6, 0.7, 0.8, 0.9, 1.0
-    ];
+    ]; // Complete the sequence of values supplied as this input.
 
     /// <summary>Maximum number of complete construction + local-search iterations.</summary>
     public int MaximumIterations { get; set; } = 200; // Maximum number of complete construction + local-search iterations.
@@ -18,7 +18,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     /// Discrete alpha set sampled by the reactive controller.
     /// The default platform grid is 0.0, 0.1, ..., 1.0.
     /// </summary>
-    public double[] AlphaValues
+    public double[] AlphaValues // Expose the alpha values through this member.
     { // Keep the property's read and write policies with its declaration.
         get => _alphaValues;
         set => _alphaValues =
@@ -29,13 +29,13 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
     /// Number of completed Reactive GRASP observations between probability-update attempts.
     /// An update is performed only after every configured alpha has been observed.
     /// </summary>
-    public int ProbabilityUpdatePeriod { get; set; } = 10;
+    public int ProbabilityUpdatePeriod { get; set; } = 10; // Expose the probability update period through this member.
 
     /// <summary>Safety bound for construction components accepted in one GRASP construction.</summary>
     public int MaximumConstructionSteps { get; set; } = int.MaxValue; // Safety bound for construction components accepted in one GRASP construction.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -51,7 +51,7 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
 
         for (int i = 0; i < _alphaValues.Length; i++) // Visit each element of _alphaValues in index order.
         { // Process the current item selected by the i index.
-            double alpha = _alphaValues[i];
+            double alpha = _alphaValues[i]; // Keep the alpha local to the operation that uses it below.
 
             if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.

@@ -40,7 +40,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
 
         for (int i = 0; i < informers.Length; i++) // Visit each element of informers in index order.
         { // Process the current item selected by the i index.
-            double value = _weight(
+            double value = _weight( // Keep the value local to the operation that uses it below.
                 particle, // Pass the index of the particle being processed to _weight.
                 informers[i]); // Pass the selected entry from informers to _weight.
 

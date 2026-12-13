@@ -9,12 +9,12 @@ public sealed class CmaEsParameters : IMetaheuristicParameters
     /// Offspring population size lambda. Zero selects the canonical
     /// dimension-dependent default 4 + floor(3 ln(n)).
     /// </summary>
-    public int PopulationSize { get; init; }
+    public int PopulationSize { get; init; } // Expose the population size through this member.
 
     /// <summary>
     /// Number of selected parents mu. Zero selects floor(lambda / 2).
     /// </summary>
-    public int ParentCount { get; init; }
+    public int ParentCount { get; init; } // Expose the parent count through this member.
 
     /// <summary>Maximum number of complete generations.</summary>
     public int MaximumGenerations { get; init; } = 1000; // Maximum number of complete generations.
@@ -22,19 +22,19 @@ public sealed class CmaEsParameters : IMetaheuristicParameters
     /// <summary>
     /// Optional initial mean. Null selects the center of the bounded box.
     /// </summary>
-    public double[]? InitialMean { get; init; }
+    public double[]? InitialMean { get; init; } // Expose the initial mean through this member.
 
     /// <summary>
     /// Optional initial global step size sigma. Null selects 0.3 times
     /// the root-mean-square box width.
     /// </summary>
-    public double? InitialStepSize { get; init; }
+    public double? InitialStepSize { get; init; } // Expose the initial step size through this member.
 
     /// <summary>
     /// Smallest eigenvalue retained by the numerical covariance
     /// eigendecomposition.
     /// </summary>
-    public double MinimumCovarianceEigenvalue { get; init; } = 1e-30;
+    public double MinimumCovarianceEigenvalue { get; init; } = 1e-30; // Expose the minimum covariance eigenvalue through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

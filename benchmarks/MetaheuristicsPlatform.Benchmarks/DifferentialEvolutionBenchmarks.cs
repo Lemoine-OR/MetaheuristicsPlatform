@@ -11,19 +11,19 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class DifferentialEvolutionBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for DifferentialEvolutionBenchmarks together.
-    private readonly DifferentialEvolutionOptimizer _optimizer =
+    private readonly DifferentialEvolutionOptimizer _optimizer = // Retain the fixture's optimizer for use across its operations.
         new(); // Construct the value used for optimizer before invoking its consumers.
 
-    private ContinuousOptimizationProblem _problem = null!;
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
     public int PopulationSize { get; set; }
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
-    public int Dimension { get; set; }
+    public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
@@ -46,18 +46,18 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
                 evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
-                    EvaluationCostHint.Light,
+                    EvaluationCostHint.Light, // Treat individual objective evaluations as inexpensive for the execution policy.
                 evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
-                    EvaluationVariabilityHint.Uniform);
+                    EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double Sequential()
     { // Enter the measured operation after fixture setup.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             Run( // Compute result from the inputs supplied in the following call.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
@@ -68,7 +68,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
     [Benchmark] // Include this operation in the benchmark workload.
     public double Parallel()
     { // Enter the measured operation after fixture setup.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             Run( // Compute result from the inputs supplied in the following call.
                 DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
                 EvaluationExecutionMode.Parallel); // Use EvaluationExecutionMode's parallel as an input to Run.
@@ -79,7 +79,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
     private OptimizationResult<double[]> Run(
         DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
         EvaluationExecutionMode evaluationMode) => // Receive the evaluation mode through the EvaluationExecutionMode contract.
-        _optimizer.Optimize(
+        _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
@@ -93,7 +93,7 @@ public class DifferentialEvolutionBenchmarks // Keep the benchmark operation wit
                 BoundaryHandling = // Set the constructed object's boundary handling before using it.
                     DeBoundaryHandling.Reflect,
                 VariationExecution = // Set the constructed object's variation execution before using it.
-                    new DeExecutionOptions
+                    new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = variationMode // Select the behavior branch that this fixture is intended to exercise.
                     }, // Finish setting the selected fields before passing the constructed object onward.

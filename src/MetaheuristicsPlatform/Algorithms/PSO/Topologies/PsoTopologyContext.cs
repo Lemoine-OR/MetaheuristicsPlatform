@@ -116,7 +116,7 @@ public sealed class PsoTopologyContext
         return _positions[particle]; // Return the indexed entry from the particle coordinates to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private void ValidateParticle(int particle)
+    private void ValidateParticle(int particle) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateParticle.
         if ((uint)particle >= (uint)SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

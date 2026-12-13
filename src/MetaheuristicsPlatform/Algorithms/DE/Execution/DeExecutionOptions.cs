@@ -7,15 +7,15 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution; // Keep the following 
 public sealed class DeExecutionOptions
 { // Keep the implementation and owned state for DeExecutionOptions within this type.
     /// <summary>Mode selected for this component.</summary>
-    public DeExecutionMode Mode { get; init; } =
+    public DeExecutionMode Mode { get; init; } = // Expose the mode through this member.
         DeExecutionMode.Auto;
 
     /// <summary>Maximum concurrency requested for parallel work.</summary>
-    public int MaxDegreeOfParallelism { get; init; } =
+    public int MaxDegreeOfParallelism { get; init; } = // Expose the max degree of parallelism through this member.
         -1;
 
     /// <summary>Number of coarse ranges requested for each worker.</summary>
-    public int RangesPerWorker { get; init; } =
+    public int RangesPerWorker { get; init; } = // Expose the ranges per worker through this member.
         4;
 
     /// <summary>
@@ -24,7 +24,7 @@ public sealed class DeExecutionOptions
     /// A positive value makes Auto parallelize when
     /// populationSize * dimension reaches this value.
     /// </summary>
-    public int MinimumParallelWork { get; init; } =
+    public int MinimumParallelWork { get; init; } = // Expose the minimum parallel work through this member.
         0;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

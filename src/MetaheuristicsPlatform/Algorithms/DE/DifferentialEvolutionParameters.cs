@@ -8,40 +8,40 @@ namespace MetaheuristicsPlatform.Algorithms.DE; // Keep the following types in t
 /// Fixed-parameter classical Differential Evolution configuration.
 /// </summary>
 public sealed class DifferentialEvolutionParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for DifferentialEvolutionParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
         50;
 
     /// <summary>Differential weight F.</summary>
-    public double DifferentialWeight { get; init; } =
+    public double DifferentialWeight { get; init; } = // Expose the differential weight through this member.
         0.5;
 
     /// <summary>Crossover probability CR.</summary>
-    public double CrossoverProbability { get; init; } =
+    public double CrossoverProbability { get; init; } = // Expose the crossover probability through this member.
         0.9;
 
     /// <summary>Gets the configured mutation strategy for the search.</summary>
     /// <remarks>The property initializer supplies <c>DeMutationStrategy.Rand1</c>.</remarks>
-    public DeMutationStrategy MutationStrategy { get; init; } =
+    public DeMutationStrategy MutationStrategy { get; init; } = // Expose the mutation strategy through this member.
         DeMutationStrategy.Rand1;
 
     /// <summary>Gets the configured crossover strategy for the search.</summary>
     /// <remarks>The property initializer supplies <c>DeCrossoverStrategy.Binomial</c>.</remarks>
-    public DeCrossoverStrategy CrossoverStrategy { get; init; } =
+    public DeCrossoverStrategy CrossoverStrategy { get; init; } = // Expose the crossover strategy through this member.
         DeCrossoverStrategy.Binomial;
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
-    public DeBoundaryHandling BoundaryHandling { get; init; } =
+    public DeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
         DeBoundaryHandling.Clamp;
 
     /// <summary>Execution options for candidate generation.</summary>
-    public DeExecutionOptions VariationExecution { get; init; } =
+    public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
-    public EvaluationExecutionOptions EvaluationExecution { get; init; } =
+    public EvaluationExecutionOptions EvaluationExecution { get; init; } = // Expose the evaluation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -71,7 +71,7 @@ public sealed class DifferentialEvolutionParameters :
                 "CR must be finite and in [0, 1]."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        int minimum =
+        int minimum = // Keep the minimum local to the operation that uses it below.
             MinimumPopulationSizeFor( // Compute minimum from the inputs supplied in the following call.
                 MutationStrategy); // Supply MutationStrategy as input 1 to MinimumPopulationSizeFor.
 

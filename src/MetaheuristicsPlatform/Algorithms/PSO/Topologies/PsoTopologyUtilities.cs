@@ -15,7 +15,7 @@ internal static class PsoTopologyUtilities
         } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after AddOptionalSelfLoops completes.
 
-    internal static void ValidateSwarm(
+    internal static void ValidateSwarm( // Check the supplied state or options before letting downstream operations use them.
         PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
         IRandomSource? random = null) // Use the caller's random stream supplied by the caller.
     { // Check the preconditions handled by ValidateSwarm.

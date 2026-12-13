@@ -5,12 +5,12 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for TrajectoryStatisticsAccumulatorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StatisticsSeparateEvaluationAndTransitionKinds()
+    public void StatisticsSeparateEvaluationAndTransitionKinds() // Verify the scenario for statistics separate evaluation and transition kinds.
     { // Set up the input and exercise the contract under test.
-        var statistics =
+        var statistics = // Keep the statistics local to the operation that uses it below.
             new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
 
-        var improving =
+        var improving = // Keep the improving local to the operation that uses it below.
             new TrajectoryStepResult( // Construct the value used for improving before invoking its consumers.
                 Accepted: true, // Set the accepted input explicitly for TrajectoryStepResult.
                 UsedDeltaEvaluation: true, // Set the used delta evaluation input explicitly for TrajectoryStepResult.
@@ -22,7 +22,7 @@ public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios 
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.
                     TrajectoryTransitionQuality.Improving);
 
-        var worsening =
+        var worsening = // Keep the worsening local to the operation that uses it below.
             new TrajectoryStepResult( // Construct the value used for worsening before invoking its consumers.
                 Accepted: false, // Set the accepted input explicitly for TrajectoryStepResult.
                 UsedDeltaEvaluation: false, // Set the used delta evaluation input explicitly for TrajectoryStepResult.

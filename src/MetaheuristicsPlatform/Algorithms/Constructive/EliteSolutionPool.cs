@@ -57,7 +57,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// Ordinary online GRASP elite admission. When full, a better diverse candidate
     /// replaces the current worst retained elite.
     /// </summary>
-    public bool TryAdd(
+    public bool TryAdd( // Attempt add and expose the outcome to the caller.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness, // Use the fitness data supplied by the caller.
         out bool replaced) // Return the replaced through this output parameter.
@@ -65,7 +65,7 @@ public sealed class EliteSolutionPool<TSolution>
         ValidateFitness(fitness);
         replaced = false; // Set the replaced for later work on this path.
 
-        int exactDuplicate =
+        int exactDuplicate = // Keep the exact duplicate local to the operation that uses it below.
             FindExactDuplicate(in solution); // Use the result of FindExactDuplicate as the exact duplicate for subsequent work.
 
         if (exactDuplicate >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -120,7 +120,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// Evolutionary path-relinking population admission following the
     /// Resende-Werneck quality/diversity replacement policy.
     /// </summary>
-    public bool TryAddEvolutionary(
+    public bool TryAddEvolutionary( // Attempt add evolutionary and expose the outcome to the caller.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness, // Use the fitness data supplied by the caller.
         out bool replaced) // Return the replaced through this output parameter.
@@ -128,7 +128,7 @@ public sealed class EliteSolutionPool<TSolution>
         ValidateFitness(fitness);
         replaced = false; // Set the replaced for later work on this path.
 
-        int exactDuplicate =
+        int exactDuplicate = // Keep the exact duplicate local to the operation that uses it below.
             FindExactDuplicate(in solution); // Use the result of FindExactDuplicate as the exact duplicate for subsequent work.
 
         if (exactDuplicate >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -158,12 +158,12 @@ public sealed class EliteSolutionPool<TSolution>
         int worstIndex = // Record the worst index for later lookup or update.
             FindWorstIndex(); // Use the result of FindWorstIndex as the worst index for subsequent work.
 
-        bool improvesBest =
+        bool improvesBest = // Keep the improves best local to the operation that uses it below.
             _problem.Sense.IsBetter( // Compute improves best from the inputs supplied in the following call.
                 fitness, // Pass the fitness data to IsBetter.
                 _fitness[bestIndex]); // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
 
-        bool improvesWorst =
+        bool improvesWorst = // Keep the improves worst local to the operation that uses it below.
             _problem.Sense.IsBetter( // Compute improves worst from the inputs supplied in the following call.
                 fitness, // Pass the fitness data to IsBetter.
                 _fitness[worstIndex]); // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
@@ -231,7 +231,7 @@ public sealed class EliteSolutionPool<TSolution>
             return false; // Report that this attempt could not produce a usable result.
         } // Rejoin the enclosing operation after handling this condition.
 
-        int index =
+        int index = // Keep the index local to the operation that uses it below.
             FindBestIndex(); // Use the result of FindBestIndex as the index for subsequent work.
 
         solution = _solutions[index]; // Load the solution representation from the selected buffer position.
@@ -260,7 +260,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// Selects uniformly among elite solutions distinct from the initiating solution.
     /// Reservoir sampling avoids a temporary candidate list.
     /// </summary>
-    public bool TrySelectGuide(
+    public bool TrySelectGuide( // Attempt select guide and expose the outcome to the caller.
         in TSolution initiatingSolution, // Receive the initiating solution through the TSolution contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution) => // Return the guiding solution through this output parameter.
@@ -281,7 +281,7 @@ public sealed class EliteSolutionPool<TSolution>
     { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        int eligible = 0;
+        int eligible = 0; // Keep the eligible local to the operation that uses it below.
         int selectedIndex = -1; // Record the selected index for later lookup or update.
 
         for (int i = 0; i < _count; i++) // Process the indexed range using i to select the current entry.
@@ -313,7 +313,7 @@ public sealed class EliteSolutionPool<TSolution>
         return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
-    internal EliteSolutionPool<TSolution> CreateEmptySibling() =>
+    internal EliteSolutionPool<TSolution> CreateEmptySibling() => // Construct the empty sibling consumed by the caller.
         new( // Assemble the target-typed result using the ordered inputs below.
             Capacity, // Supply Capacity as input 1 to the enclosing constructor.
             _minimumDistance, // Supply _minimumDistance as input 2 to the enclosing constructor.
@@ -437,7 +437,7 @@ public sealed class EliteSolutionPool<TSolution>
         _fitness[index] = fitness; // Write the indexed entry from the fitness data into its indexed slot.
     } // Return control to the caller after ReplaceOwned completes.
 
-    private static void ValidateFitness(
+    private static void ValidateFitness( // Check the supplied state or options before letting downstream operations use them.
         double fitness) // Use the fitness data supplied by the caller.
     { // Check the preconditions handled by ValidateFitness.
         if (double.IsNaN(fitness)) // Reject the invalid input or state before the remaining operation can use it.

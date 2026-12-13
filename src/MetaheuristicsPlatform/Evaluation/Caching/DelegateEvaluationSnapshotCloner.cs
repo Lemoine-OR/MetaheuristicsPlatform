@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <summary>Adapts a caller-supplied snapshot function to the evaluation cache.</summary>
 /// <typeparam name="T">Value accepted and returned by the snapshot function.</typeparam>
 public sealed class DelegateEvaluationSnapshotCloner<T> :
-    IEvaluationSnapshotCloner<T>
+    IEvaluationSnapshotCloner<T> // Provide the IEvaluationSnapshotCloner<T> contract through this implementation.
 { // Keep the implementation and owned state for DelegateEvaluationSnapshotCloner within this type.
     private readonly Func<T, T> _clone;
 

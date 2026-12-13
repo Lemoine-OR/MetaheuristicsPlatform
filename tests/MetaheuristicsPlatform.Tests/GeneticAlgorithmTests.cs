@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class GeneticAlgorithmTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GeneticAlgorithmTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesStableIdAndEvolutionaryClassification()
+    public void DescriptorUsesStableIdAndEvolutionaryClassification() // Verify the scenario for descriptor uses stable id and evolutionary classification.
     { // Set up the input and exercise the contract under test.
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer =
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer = // Keep the optimizer local to the operation that uses it below.
             CreateIntOptimizer(); // Use the result of CreateIntOptimizer as the optimizer for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -41,13 +41,13 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultParametersAreValid()
+    public void DefaultParametersAreValid() // Verify the scenario for default parameters are valid.
     { // Set up the input and exercise the contract under test.
         new GeneticAlgorithmParameters().Validate();
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ParametersRejectInvalidValues()
+    public void ParametersRejectInvalidValues() // Verify the scenario for parameters reject invalid values.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GeneticAlgorithmParameters
@@ -82,9 +82,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TournamentSelectionHonorsMinimization()
+    public void TournamentSelectionHonorsMinimization() // Verify the scenario for tournament selection honors minimization.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new TournamentGeneticParentSelectionMethod<int>( // Construct the value used for selector before invoking its consumers.
                 tournamentSize: 2); // Set the tournament size input explicitly for TournamentGeneticParentSelectionMethod<int>.
 
@@ -95,7 +95,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 new GeneticPopulationMember<int>(1, 5.0)
             }; // Complete the ordered fixture data before the next operation.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 population, // Use the parent population when determining the next selection.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -105,9 +105,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TournamentSelectionHonorsMaximization()
+    public void TournamentSelectionHonorsMaximization() // Verify the scenario for tournament selection honors maximization.
     { // Set up the input and exercise the contract under test.
-        var selector =
+        var selector = // Keep the selector local to the operation that uses it below.
             new TournamentGeneticParentSelectionMethod<int>( // Construct the value used for selector before invoking its consumers.
                 tournamentSize: 2); // Set the tournament size input explicitly for TournamentGeneticParentSelectionMethod<int>.
 
@@ -118,7 +118,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 new GeneticPopulationMember<int>(1, 5.0)
             }; // Complete the ordered fixture data before the next operation.
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
                 population, // Use the parent population when determining the next selection.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
@@ -128,13 +128,13 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InitializationStopsAtEvaluationBudgetAndReturnsBest()
+    public void InitializationStopsAtEvaluationBudgetAndReturnsBest() // Verify the scenario for initialization stops at evaluation budget and returns best.
     { // Set up the input and exercise the contract under test.
-        var initializer =
+        var initializer = // Keep the initializer local to the operation that uses it below.
             new CountingInitializer( // Construct the value used for initializer before invoking its consumers.
                 5, 3, 8, 1, 7); // Supply this fixed value at argument 1 of CountingInitializer.
 
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer =
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer = // Keep the optimizer local to the operation that uses it below.
             CreateIntOptimizer(initializer); // Use the result of CreateIntOptimizer as the optimizer for subsequent work.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
@@ -156,9 +156,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneGenerationWithoutElitismEvaluatesFullOffspringPopulation()
+    public void OneGenerationWithoutElitismEvaluatesFullOffspringPopulation() // Verify the scenario for one generation without elitism evaluates full offspring population.
     { // Set up the input and exercise the contract under test.
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer =
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer = // Keep the optimizer local to the operation that uses it below.
             CreateIntOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new CountingInitializer(0, 1, 2, 3)); // Construct the value consumed as input 1 to CreateIntOptimizer.
 
@@ -173,9 +173,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ElitismCopiesMembersWithoutReevaluation()
+    public void ElitismCopiesMembersWithoutReevaluation() // Verify the scenario for elitism copies members without reevaluation.
     { // Set up the input and exercise the contract under test.
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer =
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer = // Keep the optimizer local to the operation that uses it below.
             CreateIntOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new CountingInitializer(0, 1, 2, 3)); // Construct the value consumed as input 1 to CreateIntOptimizer.
 
@@ -190,9 +190,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OddPopulationSizeIsFilledExactly()
+    public void OddPopulationSizeIsFilledExactly() // Verify the scenario for odd population size is filled exactly.
     { // Set up the input and exercise the contract under test.
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer =
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer = // Keep the optimizer local to the operation that uses it below.
             CreateIntOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new CountingInitializer(0, 1, 2, 3, 4)); // Construct the value consumed as input 1 to CreateIntOptimizer.
 
@@ -207,7 +207,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ZeroCrossoverProbabilitySkipsCrossover()
+    public void ZeroCrossoverProbabilitySkipsCrossover() // Verify the scenario for zero crossover probability skips crossover.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -234,7 +234,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ZeroMutationProbabilitySkipsMutation()
+    public void ZeroMutationProbabilitySkipsMutation() // Verify the scenario for zero mutation probability skips mutation.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -261,16 +261,16 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void UnitProbabilitiesInvokeExpectedVariationCounts()
+    public void UnitProbabilitiesInvokeExpectedVariationCounts() // Verify the scenario for unit probabilities invoke expected variation counts.
     { // Set up the input and exercise the contract under test.
-        var crossover =
+        var crossover = // Keep the crossover local to the operation that uses it below.
             new CountingCrossover(); // Construct the value used for crossover before invoking its consumers.
 
-        var mutation =
+        var mutation = // Keep the mutation local to the operation that uses it below.
             new CountingMutation( // Construct the value used for mutation before invoking its consumers.
                 static value => value - 1); // Provide the callback that supplies this argument's behavior when invoked.
 
-        var selection =
+        var selection = // Keep the selection local to the operation that uses it below.
             new FixedParentSelection(); // Construct the value used for selection before invoking its consumers.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
@@ -303,10 +303,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<int> first =
+        OptimizationResult<int> first = // Keep the first local to the operation that uses it below.
             RunSeeded(seed: 123456789UL); // Use the result of RunSeeded as the first for subsequent work.
 
-        OptimizationResult<int> second =
+        OptimizationResult<int> second = // Keep the second local to the operation that uses it below.
             RunSeeded(seed: 123456789UL); // Use the result of RunSeeded as the second for subsequent work.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
@@ -320,15 +320,15 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PopulationOwnsInitializerSnapshots()
+    public void PopulationOwnsInitializerSnapshots() // Verify the scenario for population owns initializer snapshots.
     { // Set up the input and exercise the contract under test.
-        var initializer =
+        var initializer = // Keep the initializer local to the operation that uses it below.
             new ReusingArrayInitializer(); // Construct the value used for initializer before invoking its consumers.
 
-        var selection =
+        var selection = // Keep the selection local to the operation that uses it below.
             new FixedArrayParentSelection(); // Construct the value used for selection before invoking its consumers.
 
-        var crossover =
+        var crossover = // Keep the crossover local to the operation that uses it below.
             new RecordingArrayCrossover(); // Construct the value used for crossover before invoking its consumers.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
@@ -351,7 +351,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             new MaxIterationsStoppingCriterion(1), // Construct the value consumed as input 4 to Optimize.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        int[] observedParents =
+        int[] observedParents = // Keep the observed parents local to the operation that uses it below.
             Assert.IsType<int[]>( // Verify that the returned instance has the expected concrete implementation type.
                 crossover.FirstObservedParents); // Use crossover's first observed parents as an input to IsType.
 
@@ -361,9 +361,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StableIdSupportsTypedFactoryRegistration()
+    public void StableIdSupportsTypedFactoryRegistration() // Verify the scenario for stable id supports typed factory registration.
     { // Set up the input and exercise the contract under test.
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer =
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer = // Keep the optimizer local to the operation that uses it below.
             CreateIntOptimizer(); // Use the result of CreateIntOptimizer as the optimizer for subsequent work.
 
         MetaheuristicFactory.Register(
@@ -371,9 +371,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             () => optimizer, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
 
-        GenerationalGeneticAlgorithmOptimizer<int> created =
+        GenerationalGeneticAlgorithmOptimizer<int> created = // Keep the created local to the operation that uses it below.
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
-                GenerationalGeneticAlgorithmOptimizer<int>>(
+                GenerationalGeneticAlgorithmOptimizer<int>>( // Bind Create's generic slot 1 to GenerationalGeneticAlgorithmOptimizer<int>.
                 MetaheuristicAlgorithmIds.GeneticAlgorithm); // Use MetaheuristicAlgorithmIds's genetic algorithm as an input to Create.
 
         Assert.Same(optimizer, created); // Verify that the operation preserves reference identity.
@@ -426,7 +426,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
     } // End RunSeeded after resolving its result or failure path.
 
-    private static GenerationalGeneticAlgorithmOptimizer<int> CreateIntOptimizer(
+    private static GenerationalGeneticAlgorithmOptimizer<int> CreateIntOptimizer( // Construct the int optimizer consumed by the caller.
         IGeneticPopulationInitializer<int>? initializer = null) => // Receive the initializer through the IGeneticPopulationInitializer<int>? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             initializer ??
@@ -436,24 +436,24 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             new NoOpMutation()); // Construct the value consumed as input 4 to the enclosing constructor.
 
     private sealed class LinearProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for LinearProblem together.
         public LinearProblem(
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             Sense = sense; // Set the sense for later work on this path.
 
-        public OptimizationSense Sense { get; }
+        public OptimizationSense Sense { get; } // Expose the sense through this member.
 
         public double Evaluate(
             int solution) => // Use the solution representation supplied by the caller.
-            solution;
+            solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for LinearProblem.
 
     private sealed class CountingInitializer :
-        IGeneticPopulationInitializer<int>
+        IGeneticPopulationInitializer<int> // Provide the IGeneticPopulationInitializer<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingInitializer together.
-        private readonly int[] _values;
-        private int _index;
+        private readonly int[] _values; // Retain the fixture's values for use across its operations.
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public CountingInitializer(
             params int[] values) // Use the coordinate values supplied by the caller.
@@ -461,12 +461,12 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             _values = values; // Update the coordinate values for the current search step.
         } // Complete CountingInitializer construction after its initialization steps.
 
-        public int Create(
+        public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Assemble the fixture supplied by Create.
-            int value =
-                _values[_index % _values.Length];
+            int value = // Keep the value local to the operation that uses it below.
+                _values[_index % _values.Length]; // Provide the initial value for the value.
 
             _index++;
 
@@ -475,28 +475,28 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for CountingInitializer.
 
     private sealed class RandomInitializer :
-        IGeneticPopulationInitializer<int>
+        IGeneticPopulationInitializer<int> // Provide the IGeneticPopulationInitializer<int> contract through this implementation.
     { // Keep scenario setup and checks for RandomInitializer together.
-        public int Create(
+        public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             random.NextInt32(-100, 101); // Draw an integer from the current random source.
     } // End the fixture scope for RandomInitializer.
 
     private sealed class FixedParentSelection :
-        IGeneticParentSelectionMethod<int>
+        IGeneticParentSelectionMethod<int> // Provide the IGeneticParentSelectionMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for FixedParentSelection together.
-        private int _next;
+        private int _next; // Retain the fixture's next for use across its operations.
 
-        public int Calls { get; private set; }
+        public int Calls { get; private set; } // Expose the calls through this member.
 
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int>> population, // Use the parent population supplied by the caller.
             OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Keep the selection criteria and candidate bookkeeping local to this decision.
-            int selected =
-                _next % Math.Min(2, population.Count);
+            int selected = // Keep the selected local to the operation that uses it below.
+                _next % Math.Min(2, population.Count); // Provide the initial value for the selected.
 
             _next++;
             Calls++;
@@ -506,9 +506,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for FixedParentSelection.
 
     private sealed class CountingCrossover :
-        IGeneticCrossoverMethod<int>
+        IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingCrossover together.
-        public int Calls { get; private set; }
+        public int Calls { get; private set; } // Expose the calls through this member.
 
         public GeneticOffspringPair<int> Crossover(
             int firstParent, // Receive the first parent through the int contract.
@@ -525,7 +525,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for CountingCrossover.
 
     private sealed class AveragingCrossover :
-        IGeneticCrossoverMethod<int>
+        IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for AveragingCrossover together.
         public GeneticOffspringPair<int> Crossover(
             int firstParent, // Receive the first parent through the int contract.
@@ -533,8 +533,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Crossover.
-            int midpoint =
-                (firstParent + secondParent) / 2;
+            int midpoint = // Keep the midpoint local to the operation that uses it below.
+                (firstParent + secondParent) / 2; // Provide the initial value for the midpoint.
 
             return new GeneticOffspringPair<int>( // Package this path's result using GeneticOffspringPair<int>.
                 midpoint, // Supply midpoint as input 1 to GeneticOffspringPair<int>.
@@ -543,7 +543,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for AveragingCrossover.
 
     private sealed class ThrowingCrossover :
-        IGeneticCrossoverMethod<int>
+        IGeneticCrossoverMethod<int> // Provide the IGeneticCrossoverMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for ThrowingCrossover together.
         public GeneticOffspringPair<int> Crossover(
             int firstParent, // Receive the first parent through the int contract.
@@ -555,7 +555,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for ThrowingCrossover.
 
     private sealed class NoOpMutation :
-        IGeneticMutationMethod<int>
+        IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for NoOpMutation together.
         public int Mutate(
             int solution, // Use the solution representation supplied by the caller.
@@ -565,15 +565,15 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for NoOpMutation.
 
     private sealed class CountingMutation :
-        IGeneticMutationMethod<int>
+        IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingMutation together.
-        private readonly Func<int,int> _mutation;
+        private readonly Func<int,int> _mutation; // Retain the fixture's mutation for use across its operations.
 
         public CountingMutation(
             Func<int,int> mutation) => // Receive the mutation through the Func<int,int> contract.
             _mutation = mutation; // Set the mutation for later work on this path.
 
-        public int Calls { get; private set; }
+        public int Calls { get; private set; } // Expose the calls through this member.
 
         public int Mutate(
             int solution, // Use the solution representation supplied by the caller.
@@ -587,7 +587,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for CountingMutation.
 
     private sealed class RandomStepMutation :
-        IGeneticMutationMethod<int>
+        IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for RandomStepMutation together.
         public int Mutate(
             int solution, // Use the solution representation supplied by the caller.
@@ -598,7 +598,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for RandomStepMutation.
 
     private sealed class ThrowingMutation :
-        IGeneticMutationMethod<int>
+        IGeneticMutationMethod<int> // Provide the IGeneticMutationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for ThrowingMutation together.
         public int Mutate(
             int solution, // Use the solution representation supplied by the caller.
@@ -609,12 +609,12 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for ThrowingMutation.
 
     private sealed class ReusingArrayInitializer :
-        IGeneticPopulationInitializer<int[]>
+        IGeneticPopulationInitializer<int[]> // Provide the IGeneticPopulationInitializer<int[]> contract through this implementation.
     { // Keep scenario setup and checks for ReusingArrayInitializer together.
-        private readonly int[] _shared = new int[1];
-        private int _next = 1;
+        private readonly int[] _shared = new int[1]; // Retain the fixture's shared for use across its operations.
+        private int _next = 1; // Retain the fixture's next for use across its operations.
 
-        public int[] Create(
+        public int[] Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int[]> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Assemble the fixture supplied by Create.
@@ -626,17 +626,17 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for ReusingArrayInitializer.
 
     private sealed class FixedArrayParentSelection :
-        IGeneticParentSelectionMethod<int[]>
+        IGeneticParentSelectionMethod<int[]> // Provide the IGeneticParentSelectionMethod<int[]> contract through this implementation.
     { // Keep scenario setup and checks for FixedArrayParentSelection together.
-        private int _next;
+        private int _next; // Retain the fixture's next for use across its operations.
 
         public int SelectParent(
             IReadOnlyList<GeneticPopulationMember<int[]>> population, // Use the parent population supplied by the caller.
             OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Keep the selection criteria and candidate bookkeeping local to this decision.
-            int index =
-                _next % 2;
+            int index = // Keep the index local to the operation that uses it below.
+                _next % 2; // Provide the initial value for the index.
 
             _next++;
 
@@ -645,9 +645,9 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for FixedArrayParentSelection.
 
     private sealed class RecordingArrayCrossover :
-        IGeneticCrossoverMethod<int[]>
+        IGeneticCrossoverMethod<int[]> // Provide the IGeneticCrossoverMethod<int[]> contract through this implementation.
     { // Keep scenario setup and checks for RecordingArrayCrossover together.
-        public int[]? FirstObservedParents { get; private set; }
+        public int[]? FirstObservedParents { get; private set; } // Expose the first observed parents through this member.
 
         public GeneticOffspringPair<int[]> Crossover(
             int[] firstParent, // Receive the first parent through the int[] contract.
@@ -659,7 +659,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             [ // Provide the following sequence in the order expected by its consumer.
                 firstParent[0],
                 secondParent[0]
-            ];
+            ]; // Complete the sequence of values supplied as this input.
 
             return new GeneticOffspringPair<int[]>( // Package this path's result using GeneticOffspringPair<int[]>.
                 firstParent, // Supply firstParent as input 1 to GeneticOffspringPair<int[]>.
@@ -668,7 +668,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for RecordingArrayCrossover.
 
     private sealed class NoOpArrayMutation :
-        IGeneticMutationMethod<int[]>
+        IGeneticMutationMethod<int[]> // Provide the IGeneticMutationMethod<int[]> contract through this implementation.
     { // Keep scenario setup and checks for NoOpArrayMutation together.
         public int[] Mutate(
             int[] solution, // Use the solution representation supplied by the caller.
@@ -678,10 +678,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for NoOpArrayMutation.
 
     private sealed class ArrayLinearProblem :
-        IOptimizationProblem<int[]>
+        IOptimizationProblem<int[]> // Provide the IOptimizationProblem<int[]> contract through this implementation.
     { // Keep scenario setup and checks for ArrayLinearProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(
             int[] solution) => // Use the solution representation supplied by the caller.
@@ -689,10 +689,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End the fixture scope for ArrayLinearProblem.
 
     private sealed class SequenceRandomSource :
-        IRandomSource
+        IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for SequenceRandomSource together.
-        private readonly int[] _values;
-        private int _index;
+        private readonly int[] _values; // Retain the fixture's values for use across its operations.
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public SequenceRandomSource(
             params int[] values) // Use the coordinate values supplied by the caller.
@@ -700,7 +700,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             _values = values; // Update the coordinate values for the current search step.
         } // Complete SequenceRandomSource construction after its initialization steps.
 
-        public ulong Seed => 0UL;
+        public ulong Seed => 0UL; // Expose the seed through this member.
 
         public ulong NextUInt64() =>
             (ulong)NextInt32(int.MaxValue);
@@ -708,21 +708,21 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         public double NextDouble() =>
             0.0;
 
-        public int NextInt32(
+        public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
             if (exclusiveMax <= 0) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
-            int raw =
-                _values[_index % _values.Length];
+            int raw = // Keep the raw local to the operation that uses it below.
+                _values[_index % _values.Length]; // Provide the initial value for the raw.
 
             _index++;
 
             return Math.Abs(raw % exclusiveMax); // Return the result produced by Abs directly to the caller.
         } // End NextInt32 after resolving its result or failure path.
 
-        public int NextInt32(
+        public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.

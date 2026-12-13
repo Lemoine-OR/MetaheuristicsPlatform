@@ -45,7 +45,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
-        double energyChange = ComputeEnergyChange(
+        double energyChange = ComputeEnergyChange( // Keep the energy change local to the operation that uses it below.
             context.Sense, // Pass the configured optimization direction to ComputeEnergyChange.
             context.CurrentObjective, // Use context's current objective as an input to ComputeEnergyChange.
             context.CandidateObjective); // Use context's candidate objective as an input to ComputeEnergyChange.
@@ -65,12 +65,12 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         if (!step.Accepted) // Handle the case rejected by the predicate.
             return; // Leave the operation without executing the remaining statements.
 
-        double energyChange = ComputeEnergyChange(
+        double energyChange = ComputeEnergyChange( // Keep the energy change local to the operation that uses it below.
             sense, // Pass the objective direction to ComputeEnergyChange.
             step.PreviousObjective, // Use step's previous objective as an input to ComputeEnergyChange.
             step.CandidateObjective); // Use step's candidate objective as an input to ComputeEnergyChange.
 
-        double next = Credit - energyChange;
+        double next = Credit - energyChange; // Keep the next local to the operation that uses it below.
         if (!double.IsFinite(next)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException("The Demon credit became non-finite."); // Stop this path and report the exception instead of returning a partial result.
 

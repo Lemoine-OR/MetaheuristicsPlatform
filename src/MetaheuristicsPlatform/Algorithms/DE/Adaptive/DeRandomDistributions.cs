@@ -36,20 +36,20 @@ public static class DeRandomDistributions
 
         double u1;
 
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             u1 = random.NextDouble(); // Replace the u1 with the value returned by NextDouble.
         } // Evaluate the continuation rule after completing this attempt.
-        while (u1 <= double.Epsilon);
+        while (u1 <= double.Epsilon); // Use the condition to decide whether to repeat after the completed pass.
 
-        double u2 =
+        double u2 = // Keep the u2 local to the operation that uses it below.
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
-        double radius =
+        double radius = // Keep the radius local to the operation that uses it below.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 -2.0 * Math.Log(u1)); // Use the scaled result as input 1 to Sqrt.
 
-        double z =
+        double z = // Keep the z local to the operation that uses it below.
             radius * // Use the radius as a factor in the product.
             Math.Cos( // Use this value as a factor in the product.
                 2.0 * Math.PI * u2); // Use the scaled result as input 1 to Cos.
@@ -85,7 +85,7 @@ public static class DeRandomDistributions
                 nameof(scale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        double u =
+        double u = // Keep the u local to the operation that uses it below.
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
         return // Return the computed value without retaining local intermediate state.

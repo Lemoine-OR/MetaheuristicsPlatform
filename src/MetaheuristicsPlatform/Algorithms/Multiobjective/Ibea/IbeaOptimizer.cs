@@ -42,20 +42,20 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
-        double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
+        double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability; // Keep the pm local to the operation that uses it below.
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
-            List<MoCandidate> children = new(parameters.PopulationSize);
+            List<MoCandidate> children = new(parameters.PopulationSize); // Keep the children local to the operation that uses it below.
             while (children.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate a = IndicatorTournament(population, random);
-                MoCandidate b = IndicatorTournament(population, random);
-                double[] child = MultiobjectiveToolkit.SbxChild(a.Position, b.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex);
+                MoCandidate a = IndicatorTournament(population, random); // Keep the a local to the operation that uses it below.
+                MoCandidate b = IndicatorTournament(population, random); // Keep the b local to the operation that uses it below.
+                double[] child = MultiobjectiveToolkit.SbxChild(a.Position, b.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
                 MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
-                problem.SearchSpace.Clamp(child);
-                children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
+                children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
             } // Return to the condition before attempting another pass.
             population.AddRange(children); // Append the supplied group of entries in one operation.
             if (problem is ContinuousMultiobjectiveOptimizationProblem standardProblem && // Require all the stated predicates before taking this branch.
@@ -69,10 +69,10 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             while (population.Count > parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
-                int worst = Enumerable.Range(0, population.Count)
+                int worst = Enumerable.Range(0, population.Count) // Keep the worst local to the operation that uses it below.
                     .OrderByDescending(index => population[index].Fitness)
                     .First();
-                population.RemoveAt(worst);
+                population.RemoveAt(worst); // Exclude the selected entry from the collection before later consumers inspect it.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
@@ -101,15 +101,15 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa) // Receive the kappa through the double contract.
     { // Limit intermediate state for TrimWithCachedContributions to the current operation.
-        int count = population.Count;
-        double[] contributions = ArrayPool<double>.Shared.Rent(count * count);
+        int count = population.Count; // Keep the count local to the operation that uses it below.
+        double[] contributions = ArrayPool<double>.Shared.Rent(count * count); // Keep the contributions local to the operation that uses it below.
         try
         { // Protect this work with the cleanup that follows.
-            Span<int> survivors = stackalloc int[count];
+            Span<int> survivors = stackalloc int[count]; // Keep the survivors local to the operation that uses it below.
             for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 survivors[i] = i; // Store this step's value in the selected entry of survivors.
-                int row = i * count;
+                int row = i * count; // Keep the row local to the operation that uses it below.
                 for (int j = 0; j < count; j++) // Process the indexed range using j to select the current entry.
                 { // Process the current item selected by the j index.
                     if (i != j) // Handle the case where the compared values differ.
@@ -119,11 +119,11 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
 
             while (survivors.Length > targetCount) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                int worst = 0;
-                double worstFitness = double.NaN;
+                int worst = 0; // Keep the worst local to the operation that uses it below.
+                double worstFitness = double.NaN; // Keep the worst fitness local to the operation that uses it below.
                 for (int i = 0; i < survivors.Length; i++) // Visit each element of survivors in index order.
                 { // Process the current item selected by the i index.
-                    int row = survivors[i] * count;
+                    int row = survivors[i] * count; // Keep the row local to the operation that uses it below.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     // Re-sum in population order to preserve floating-point rounding.
@@ -140,7 +140,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing i.
 
-                population.RemoveAt(worst);
+                population.RemoveAt(worst); // Exclude the selected entry from the collection before later consumers inspect it.
                 survivors[(worst + 1)..].CopyTo(survivors[worst..]); // Transfer the values in source order into the selected destination.
                 survivors = survivors[..^1]; // Refresh the survivors from the selected indexed value.
             } // Return to the condition before attempting another pass.
@@ -151,16 +151,16 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         } // Complete cleanup before control leaves the protected operation.
     } // Return control to the caller after TrimWithCachedContributions completes.
 
-    private static double ComputeContribution(
+    private static double ComputeContribution( // Calculate the contribution from the supplied inputs.
         MoCandidate candidate, // Use the candidate solution supplied by the caller.
         MoCandidate other, // Receive the other through the MoCandidate contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa) // Receive the kappa through the double contract.
     { // Perform this calculation using local intermediate values.
-        double indicator = double.NegativeInfinity;
+        double indicator = double.NegativeInfinity; // Keep the indicator local to the operation that uses it below.
         for (int objective = 0; objective < senses.Count; objective++) // Process the indexed range using objective to select the current entry.
         { // Process the current item selected by the objective index.
-            double value =
+            double value = // Keep the value local to the operation that uses it below.
                 MultiobjectiveToolkit.Normalize(other.Objectives[objective], senses[objective]) - // Use this value as the starting value of the difference.
                 MultiobjectiveToolkit.Normalize(candidate.Objectives[objective], senses[objective]); // Subtract this value from the first term.
             indicator = Math.Max(indicator, value); // Replace the indicator with the value returned by Max.
@@ -171,8 +171,8 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
 
     private static MoCandidate IndicatorTournament(IReadOnlyList<MoCandidate> population, IRandomSource random)
     { // Prepare the local state needed to produce the result of IndicatorTournament.
-        MoCandidate a = population[random.NextInt32(population.Count)];
-        MoCandidate b = population[random.NextInt32(population.Count)];
+        MoCandidate a = population[random.NextInt32(population.Count)]; // Keep the a local to the operation that uses it below.
+        MoCandidate b = population[random.NextInt32(population.Count)]; // Keep the b local to the operation that uses it below.
         return a.Fitness <= b.Fitness ? a : b; // Choose the caller-visible result according to the condition below.
     } // End IndicatorTournament after resolving its result or failure path.
 } // End the scope of the members that make up IbeaOptimizer.

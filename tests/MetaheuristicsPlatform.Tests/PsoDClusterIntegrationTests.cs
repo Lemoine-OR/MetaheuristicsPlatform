@@ -12,9 +12,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoDClusterIntegrationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoDClusterIntegrationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExactDCluster_RunsInsideOptimizer()
+    public void ExactDCluster_RunsInsideOptimizer() // Verify the scenario for exact dcluster runs inside optimizer.
     { // Set up the input and exercise the contract under test.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     3, // Size this bounded fixture to the required number of coordinates.

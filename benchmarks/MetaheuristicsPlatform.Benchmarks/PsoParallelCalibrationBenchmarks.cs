@@ -18,14 +18,14 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoParallelCalibrationBenchmarks together.
-    private ParticleSwarmOptimizer _optimizer = null!;
-    private ContinuousOptimizationProblem _problem = null!;
-    private PsoParameters _sequential = null!;
-    private PsoParameters _parallel = null!;
-    private OptimizationOptions _runtime = null!;
-    private IStoppingCriterion _stopping = null!;
-    private int _swarmSize;
-    private int _dimension;
+    private ParticleSwarmOptimizer _optimizer = null!; // Retain the fixture's optimizer for use across its operations.
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
+    private PsoParameters _sequential = null!; // Retain the fixture's sequential for use across its operations.
+    private PsoParameters _parallel = null!; // Retain the fixture's parallel for use across its operations.
+    private OptimizationOptions _runtime = null!; // Retain the fixture's runtime for use across its operations.
+    private IStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
+    private int _swarmSize; // Retain the fixture's swarm size for use across its operations.
+    private int _dimension; // Retain the fixture's dimension for use across its operations.
 
     [Params( // Measure separate cases for the supplied parameter values.
         "32x8",
@@ -37,9 +37,9 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
     public string Workload { get; set; } = null!;
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        string[] parts = Workload.Split('x');
+        string[] parts = Workload.Split('x'); // Keep the parts local to the operation that uses it below.
         _swarmSize = int.Parse(parts[0]); // Update the number of particles in the swarm for the current search step.
         _dimension = int.Parse(parts[1]); // Update the number of decision coordinates for the current search step.
 
@@ -61,7 +61,7 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         _sequential = CreateParameters( // Replace the sequential with the value returned by CreateParameters.
@@ -87,7 +87,7 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
     public OptimizationResult<double[]> Parallel() =>
         Run(_parallel);
 
-    private PsoParameters CreateParameters(
+    private PsoParameters CreateParameters( // Construct the parameters consumed by the caller.
         PsoExecutionMode mode) => // Receive the mode through the PsoExecutionMode contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
@@ -112,7 +112,7 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
 
     private OptimizationResult<double[]> Run(
         PsoParameters parameters) => // Use the method-specific settings supplied by the caller.
-        _optimizer.Optimize(
+        _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

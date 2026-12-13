@@ -15,9 +15,9 @@ public interface IGuidedLocalSearchFeatureEnumerator<TFeature>
 /// A feature is active when returned by <see cref="GetEnumerator"/> for the current solution.
 /// </summary>
 public interface IGuidedLocalSearchFeatureModel<
-    TSolution,
-    TFeature,
-    TFeatureEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TFeature, // Keep the implementation generic over TFeature.
+    TFeatureEnumerator> // Keep the implementation generic over TFeatureEnumerator.
     where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
     where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature> // Require TFeatureEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IGuidedLocalSearchFeatureModel within this type.
@@ -35,16 +35,16 @@ public interface IGuidedLocalSearchFeatureModel<
 /// Optional exact fast path for the unscaled GLS penalty sum after applying a move.
 /// </summary>
 public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
-    TSolution,
-    TMove,
-    TFeature>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TFeature> // Keep the implementation generic over TFeature.
     where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IGuidedLocalSearchPenaltyDeltaEvaluator within this type.
     /// <summary>
     /// Attempts to compute the candidate value of
     /// sum_i p_i I_i(x) without applying the move or rescanning all active features.
     /// </summary>
-    bool TryEvaluateCandidatePenaltySum(
+    bool TryEvaluateCandidatePenaltySum( // Attempt evaluate candidate penalty sum and expose the outcome to the caller.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         long currentPenaltySum, // Receive the current penalty sum through the long contract.
         in TMove move, // Receive the move through the TMove contract.

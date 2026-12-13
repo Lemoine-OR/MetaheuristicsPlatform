@@ -29,14 +29,14 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
 } # Return successfully once every required marker has been checked.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if([version]([string]$version.version) -lt [version]"0.39.0") { # Check the repository version against the guard used by this validator.
     throw "Scatter Search validation: expected version 0.39.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
         "IScatterSearchDiversificationGenerationMethod", # Require this specific source or documentation marker in the checked file.
         "IScatterSearchImprovementMethod", # Require this specific source or documentation marker in the checked file.
@@ -46,7 +46,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "IScatterSearchDistance" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ClassicalScatterSearchReferenceSetUpdateMethod.cs" @( # Resolve this input relative to the repository before testing its content.
         "qualityReferenceSetSize", # Require this specific source or documentation marker in the checked file.
         "MinimumDistance", # Require this specific source or documentation marker in the checked file.
@@ -55,14 +55,14 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "solutionCloner.Clone" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\PairwiseNewScatterSearchSubsetGenerationMethod.cs" @( # Resolve this input relative to the repository before testing its content.
         "referenceSet[i].IsNew", # Require this specific source or documentation marker in the checked file.
         "referenceSet[j].IsNew", # Require this specific source or documentation marker in the checked file.
         "ScatterSearchSubset" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "scatter-search-marti-laguna-glover-2006", # Require this specific source or documentation marker in the checked file.
         "MetaheuristicSolutionModel.Population", # Require this specific source or documentation marker in the checked file.
@@ -76,7 +76,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "ReferenceSetStable" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\ScatterSearch\ScatterSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "Rafael Martí; Manuel Laguna; Fred Glover", # Require this specific source or documentation marker in the checked file.
         "10.1016/j.ejor.2004.08.004", # Require the recorded publication DOI to remain present.
@@ -84,7 +84,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1007/978-3-540-39930-8_4" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\ScatterSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "InitialReferenceSetBlendsQualityAndMaxMinDiversity", # Require this specific source or documentation marker in the checked file.
         "PairwiseSubsetGenerationUsesAtLeastOneNewReferencePoint", # Require this specific source or documentation marker in the checked file.
@@ -95,7 +95,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "CombinationAliasingCannotMutateReferenceSetThroughImprovement" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\scatter-search-marti-laguna-glover-2006.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
@@ -116,24 +116,24 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "Advanced Scatter Search" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         'ScatterSearch =', # Require this specific source or documentation marker in the checked file.
         '"scatter-search-marti-laguna-glover-2006"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "README.md" @( # Resolve this input relative to the repository before testing its content.
         "Scatter Search", # Require this specific source or documentation marker in the checked file.
         "scatter-search-marti-laguna-glover-2006" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @($catalog.algorithms |
+    @($catalog.algorithms | # Compute the value assigned to the entry.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "scatter-search-marti-laguna-glover-2006"
         }) # Finish assembling the assigned value before the subsequent operations use it.

@@ -6,16 +6,16 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$required = @(
-    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuAttributeProvider.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuAspirationCriterion.cs",
-    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuTenurePolicy.cs",
-    "docs\pages\algorithms\tabu-search-glover.md",
-    "docs\pages\families\trajectory-based-methods.md",
-    "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs"
+$required = @( # Set the required for the operations that follow.
+    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuAttributeProvider.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuAspirationCriterion.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\TS\ITabuTenurePolicy.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\tabu-search-glover.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\families\trajectory-based-methods.md", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs" # Identify the source or generated artifact consumed by this operation.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $required) { # Handle each entry in the supplied collection before moving to the next one.
@@ -29,8 +29,8 @@ $version = # Read the repository version associated with the documentation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version # Retain the version text for rendering or validation.
-$versionMatch =
-    [System.Text.RegularExpressions.Regex]::Match(
+$versionMatch = # Set the version match for the operations that follow.
+    [System.Text.RegularExpressions.Regex]::Match( # Compute the value assigned to the version match.
         $versionText,
         '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
 
@@ -38,20 +38,20 @@ if (-not $versionMatch.Success) { # Check the repository version against the gua
     throw "Tabu Search foundation: version.json contains unsupported version '$versionText'." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$repositoryVersion =
-    [System.Version]::new(
+$repositoryVersion = # Set the repository version for the operations that follow.
+    [System.Version]::new( # Compute the value assigned to the repository version.
         [int]$versionMatch.Groups['major'].Value,
         [int]$versionMatch.Groups['minor'].Value,
         [int]$versionMatch.Groups['patch'].Value)
 
-$minimumSupportedVersion =
-    [System.Version]::new(0, 21, 0)
+$minimumSupportedVersion = # Set the minimum supported version for the operations that follow.
+    [System.Version]::new(0, 21, 0) # Compute the value assigned to the minimum supported version.
 
 if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated validation precondition.
     throw "Tabu Search foundation: requires repository version 0.21.0 or later." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$optimizer =
+$optimizer = # Set the optimizer for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
@@ -93,7 +93,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$ids =
+$ids = # Set the ids for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
@@ -102,7 +102,7 @@ if (-not $ids.Contains('"tabu-search-glover"')) { # Check that this source or ge
     throw "Tabu Search foundation: stable algorithm ID missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$runtimeCatalog =
+$runtimeCatalog = # Set the runtime catalog for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
@@ -111,7 +111,7 @@ if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) { # Check that this s
     throw "Tabu Search foundation: runtime catalog entry missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$docsCatalog =
+$docsCatalog = # Set the docs catalog for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
     ) -Raw |
@@ -119,7 +119,7 @@ $docsCatalog =
 
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $docsCatalog.algorithms |
+        $docsCatalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object id -eq "tabu-search-glover" # Keep only the entries matching the following predicate.
     ) # Finish collecting the inputs for the next operation.
 
@@ -131,7 +131,7 @@ if ([string]$entry[0].doi -ne "10.1287/ijoc.1.3.190") { # Check the stated valid
     throw "Tabu Search foundation: canonical DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$memory =
+$memory = # Set the memory for the operations that follow.
     Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
@@ -179,9 +179,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1287/ijoc.1.3.190",
-    "10.1287/ijoc.2.1.4",
-    "10.1287/ijoc.6.2.126",
+    "10.1287/ijoc.1.3.190", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1287/ijoc.2.1.4", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1287/ijoc.6.2.126", # Provide the recorded publication DOI for the current documentation entry.
     "implemented separately in v0.22"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
@@ -190,7 +190,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ($page.Contains("\(") -or
-    $page.Contains("\)")) {
+    $page.Contains("\)")) { # Look for the expected text or key in the selected input.
     throw "Tabu Search foundation: use Doxygen inline math delimiters instead of raw parenthesized LaTeX delimiters." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
@@ -201,16 +201,16 @@ if ($page.Contains('\\f$')) { # Check that this source or generated artifact con
 $foundationTestsPath = # Resolve the foundation tests path for the file operation that follows.
     Join-Path $Root "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs" # Resolve the child location relative to the selected base path.
 
-$foundationTests =
+$foundationTests = # Set the foundation tests for the operations that follow.
     Get-Content -LiteralPath $foundationTestsPath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
 $optimizeCallCount = # Keep the count for the later report or validation condition.
-    [System.Text.RegularExpressions.Regex]::Matches(
+    [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the optimize call count.
         $foundationTests,
         'optimizer\.Optimize\(').Count
 
 $testCancellationTokenCount = # Keep the count for the later report or validation condition.
-    [System.Text.RegularExpressions.Regex]::Matches(
+    [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the test cancellation token count.
         $foundationTests,
         'TestContext\.Current\.CancellationToken').Count
 

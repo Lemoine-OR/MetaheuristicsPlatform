@@ -69,7 +69,7 @@ public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>(
 
 /// <summary>Delegate-backed Iterated Greedy destruction operator.</summary>
 public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
-    IIteratedGreedyDestruction<TSolution,TRemoved>
+    IIteratedGreedyDestruction<TSolution,TRemoved> // Provide the IIteratedGreedyDestruction<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyDestruction within this type.
     private readonly IteratedGreedyDestructionDelegate<TSolution,TRemoved> _destruction;
 
@@ -98,7 +98,7 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
 
 /// <summary>Delegate-backed Iterated Greedy reconstruction operator.</summary>
 public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
-    IIteratedGreedyConstruction<TSolution,TRemoved>
+    IIteratedGreedyConstruction<TSolution,TRemoved> // Provide the IIteratedGreedyConstruction<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyConstruction within this type.
     private readonly IteratedGreedyConstructionDelegate<TSolution,TRemoved> _construction;
 

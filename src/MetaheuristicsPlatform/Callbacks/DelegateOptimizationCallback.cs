@@ -17,7 +17,7 @@ public sealed class DelegateOptimizationCallback<TSolution> : IOptimizationCallb
     } // Complete DelegateOptimizationCallback construction after its initialization steps.
 
     /// <inheritdoc />
-    public OptimizationCallbackEvents Events { get; }
+    public OptimizationCallbackEvents Events { get; } // Expose the events through this member.
 
     /// <inheritdoc />
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent) =>

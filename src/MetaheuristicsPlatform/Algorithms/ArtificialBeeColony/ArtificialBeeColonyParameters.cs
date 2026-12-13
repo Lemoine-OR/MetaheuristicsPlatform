@@ -9,19 +9,19 @@ public sealed class ArtificialBeeColonyParameters : IMetaheuristicParameters
     /// Number of food sources. The employed-bee count and the onlooker-bee count
     /// both equal this value.
     /// </summary>
-    public int FoodSourceCount { get; init; } = 20;
+    public int FoodSourceCount { get; init; } = 20; // Expose the food source count through this member.
 
     /// <summary>
     /// Number of complete ABC cycles before the local algorithm limit stops the run.
     /// The supplied platform stopping criterion remains globally authoritative.
     /// </summary>
-    public int MaximumCycles { get; init; } = 1000;
+    public int MaximumCycles { get; init; } = 1000; // Expose the maximum cycles through this member.
 
     /// <summary>
     /// Number of consecutive unsuccessful trials after which a food source is
     /// abandoned. Zero selects FoodSourceCount * dimension.
     /// </summary>
-    public int AbandonmentLimit { get; init; }
+    public int AbandonmentLimit { get; init; } // Expose the abandonment limit through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

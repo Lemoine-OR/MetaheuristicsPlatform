@@ -14,13 +14,13 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// objective, best-so-far state, accounting, callbacks and stopping.
 /// </summary>
 public sealed class GuidedLocalSearchOptimizer<
-    TSolution,
-    TMove,
-    TUndo,
-    TMoveEnumerator,
-    TFeature,
-    TFeatureEnumerator> :
-    IMetaheuristic<TSolution, GuidedLocalSearchParameters>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TMoveEnumerator, // Keep the implementation generic over TMoveEnumerator.
+    TFeature, // Keep the implementation generic over TFeature.
+    TFeatureEnumerator> : // Keep the implementation generic over TFeatureEnumerator.
+    IMetaheuristic<TSolution, GuidedLocalSearchParameters> // Provide the IMetaheuristic<TSolution, GuidedLocalSearchParameters> contract through this implementation.
     where TMoveEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TMoveEnumerator to satisfy the operations used by this generic implementation.
     where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
     where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature> // Require TFeatureEnumerator to satisfy the operations used by this generic implementation.
@@ -29,14 +29,14 @@ public sealed class GuidedLocalSearchOptimizer<
     private readonly IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> _neighborhood;
     private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
     private readonly IGuidedLocalSearchFeatureModel<
-        TSolution,
-        TFeature,
-        TFeatureEnumerator> _featureModel;
+        TSolution, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to TSolution.
+        TFeature, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to TFeature.
+        TFeatureEnumerator> _featureModel; // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to TFeatureEnumerator.
     private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _objectiveDeltaEvaluator;
     private readonly IGuidedLocalSearchPenaltyDeltaEvaluator<
-        TSolution,
-        TMove,
-        TFeature>? _penaltyDeltaEvaluator;
+        TSolution, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to TSolution.
+        TMove, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to TMove.
+        TFeature>? _penaltyDeltaEvaluator; // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to TFeature.
     private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability;
     private readonly IEqualityComparer<TFeature>? _featureComparer;
 
@@ -46,14 +46,14 @@ public sealed class GuidedLocalSearchOptimizer<
         IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> neighborhood, // Receive the neighborhood through the IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> contract.
         IReversibleMoveOperator<TSolution, TMove, TUndo> moveOperator, // Receive the move operator through the IReversibleMoveOperator<TSolution, TMove, TUndo> contract.
         IGuidedLocalSearchFeatureModel<
-            TSolution,
-            TFeature,
-            TFeatureEnumerator> featureModel,
+            TSolution, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to TSolution.
+            TFeature, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to TFeature.
+            TFeatureEnumerator> featureModel, // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to TFeatureEnumerator.
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? objectiveDeltaEvaluator = null, // Receive the objective delta evaluator through the IMoveObjectiveDeltaEvaluator<TSolution, TMove>? contract.
         IGuidedLocalSearchPenaltyDeltaEvaluator<
-            TSolution,
-            TMove,
-            TFeature>? penaltyDeltaEvaluator = null,
+            TSolution, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to TSolution.
+            TMove, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to TMove.
+            TFeature>? penaltyDeltaEvaluator = null, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to TFeature.
         IMoveApplicability<TSolution, TMove>? moveApplicability = null, // Receive the move applicability through the IMoveApplicability<TSolution, TMove>? contract.
         IEqualityComparer<TFeature>? featureComparer = null) // Receive the feature comparer through the IEqualityComparer<TFeature>? contract.
     { // Establish the initial state of GuidedLocalSearchOptimizer.
@@ -72,7 +72,7 @@ public sealed class GuidedLocalSearchOptimizer<
     } // Complete GuidedLocalSearchOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "guided-local-search-voudouris-tsang-1999", // Set the id for later work on this path.
         Name = "Guided Local Search - Voudouris-Tsang", // Set the constructed object's name before using it.
@@ -97,7 +97,7 @@ public sealed class GuidedLocalSearchOptimizer<
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public GuidedLocalSearchParameters CreateDefaultParameters() => new();
+    public GuidedLocalSearchParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -115,7 +115,7 @@ public sealed class GuidedLocalSearchOptimizer<
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -124,20 +124,20 @@ public sealed class GuidedLocalSearchOptimizer<
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
         double currentObjective = context.Evaluate(current); // Compute the incumbent objective once for the operations that follow.
 
-        var penalties = _featureComparer is null
+        var penalties = _featureComparer is null // Keep the penalties local to the operation that uses it below.
             ? new Dictionary<TFeature, int>() // Use this value when the preceding condition holds.
             : new Dictionary<TFeature, int>(_featureComparer); // Use this alternative when the preceding condition fails.
 
-        var maximumUtilityFeatures = new List<TFeature>();
+        var maximumUtilityFeatures = new List<TFeature>(); // Keep the maximum utility features local to the operation that uses it below.
 
-        long currentPenaltySum = 0;
+        long currentPenaltySum = 0; // Keep the current penalty sum local to the operation that uses it below.
         long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
-        long totalPenaltyIncrements = 0;
+        long totalPenaltyIncrements = 0; // Keep the total penalty increments local to the operation that uses it below.
 
         StoppingDecision stop = context.EvaluateStopping( // Check whether the current evaluation counters or state require termination.
             CreateState( // Compute the checkpoint decision using the operation and inputs below.
@@ -155,7 +155,7 @@ public sealed class GuidedLocalSearchOptimizer<
             return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
         } // Keep the early return scoped to a positive stop decision.
 
-        GuidedDescentResult initialDescent = Descend(
+        GuidedDescentResult initialDescent = Descend( // Keep the initial descent local to the operation that uses it below.
             ref current, // Pass the incumbent solution to Descend.
             currentObjective, // Pass the incumbent objective to Descend.
             currentPenaltySum, // Supply currentPenaltySum as input 3 to Descend.
@@ -184,7 +184,7 @@ public sealed class GuidedLocalSearchOptimizer<
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             maximumUtilityFeatures.Clear(); // Discard the previous contents before this storage is reused.
-            double maximumUtility = FindMaximumUtilityFeatures(
+            double maximumUtility = FindMaximumUtilityFeatures( // Keep the maximum utility local to the operation that uses it below.
                 in current, // Pass the incumbent solution to FindMaximumUtilityFeatures.
                 penalties, // Pass the penalties tracked by the search to FindMaximumUtilityFeatures.
                 maximumUtilityFeatures); // Supply maximumUtilityFeatures as input 3 to FindMaximumUtilityFeatures.
@@ -219,7 +219,7 @@ public sealed class GuidedLocalSearchOptimizer<
             totalPenaltyIncrements = checked( // Set the total penalty increments for later work on this path.
                 totalPenaltyIncrements + maximumUtilityFeatures.Count);
 
-            var penaltyState = CreateState(
+            var penaltyState = CreateState( // Keep the penalty state local to the operation that uses it below.
                 penaltyUpdate, // Carry the computed penalty update into CreateState.
                 acceptedMoves, // Capture the accepted-move count in the state snapshot.
                 penalties, // Capture the penalties tracked by the search in the state snapshot.
@@ -239,7 +239,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 return context.Complete(stop, penaltyState); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the early return scoped to a positive stop decision.
 
-            GuidedDescentResult descent = Descend(
+            GuidedDescentResult descent = Descend( // Keep the descent local to the operation that uses it below.
                 ref current, // Pass the incumbent solution to Descend.
                 currentObjective, // Pass the incumbent objective to Descend.
                 currentPenaltySum, // Supply currentPenaltySum as input 3 to Descend.
@@ -262,7 +262,7 @@ public sealed class GuidedLocalSearchOptimizer<
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing penaltyUpdate.
 
-        var finalState = CreateState(
+        var finalState = CreateState( // Keep the final state local to the operation that uses it below.
             parameters.MaximumPenaltyUpdates, // Use the configured maximum penalty updates for this operation.
             acceptedMoves, // Capture the accepted-move count in the state snapshot.
             penalties, // Capture the penalties tracked by the search in the state snapshot.
@@ -292,25 +292,25 @@ public sealed class GuidedLocalSearchOptimizer<
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the local state needed to produce the result of Descend.
-        int acceptedInPhase = 0;
+        int acceptedInPhase = 0; // Keep the accepted in phase local to the operation that uses it below.
 
         while (acceptedInPhase < parameters.MaximumAcceptedMovesPerPenaltyPhase) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double currentAugmented = Augment(
+            double currentAugmented = Augment( // Keep the current augmented local to the operation that uses it below.
                 currentObjective, // Pass the incumbent objective to Augment.
                 currentPenaltySum, // Supply currentPenaltySum as input 2 to Augment.
                 context.Problem.Sense, // Pass the configured optimization direction to Augment.
                 parameters.PenaltyWeight); // Use the configured penalty weight for this operation.
 
-            TMoveEnumerator enumerator = _neighborhood.GetEnumerator(in solution);
+            TMoveEnumerator enumerator = _neighborhood.GetEnumerator(in solution); // Keep the enumerator local to the operation that uses it below.
 
-            bool selected = false;
-            TMove selectedMove = default!;
-            double selectedObjective = currentObjective;
-            long selectedPenaltySum = currentPenaltySum;
-            double selectedAugmented = currentAugmented;
+            bool selected = false; // Keep the selected local to the operation that uses it below.
+            TMove selectedMove = default!; // Keep the selected move local to the operation that uses it below.
+            double selectedObjective = currentObjective; // Keep the selected objective local to the operation that uses it below.
+            long selectedPenaltySum = currentPenaltySum; // Keep the selected penalty sum local to the operation that uses it below.
+            double selectedAugmented = currentAugmented; // Keep the selected augmented local to the operation that uses it below.
 
             while (enumerator.MoveNext(out TMove move)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
@@ -337,7 +337,7 @@ public sealed class GuidedLocalSearchOptimizer<
                         "A GLS penalty-delta evaluator returned a negative penalty sum."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Continue into the operation only when the guard permits it.
 
-                var probeState = CreateState(
+                var probeState = CreateState( // Keep the probe state local to the operation that uses it below.
                     penaltyUpdates, // Carry the computed penalty updates into CreateState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
                     penalties, // Capture the penalties tracked by the search in the state snapshot.
@@ -354,7 +354,7 @@ public sealed class GuidedLocalSearchOptimizer<
 
                 if (context.WouldImprove(candidateObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Keep the work that depends on this condition within the guarded path.
-                    TUndo snapshotUndo =
+                    TUndo snapshotUndo = // Keep the snapshot undo local to the operation that uses it below.
                         _moveOperator.CaptureUndo(in solution, in move); // Use the result of CaptureUndo as the snapshot undo for subsequent work.
                     _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
@@ -378,7 +378,7 @@ public sealed class GuidedLocalSearchOptimizer<
                         probeState); // Supply probeState as input 4 to PromoteOwnedExternalProbeSnapshot.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                StoppingDecision probeStop =
+                StoppingDecision probeStop = // Keep the probe stop local to the operation that uses it below.
                     context.EvaluateStopping(probeState); // Use the result of EvaluateStopping as the probe stop for subsequent work.
                 if (probeStop.ShouldStop)
                 { // Honor the current stop decision before attempting more search work.
@@ -395,7 +395,7 @@ public sealed class GuidedLocalSearchOptimizer<
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
-                double candidateAugmented = Augment(
+                double candidateAugmented = Augment( // Keep the candidate augmented local to the operation that uses it below.
                     candidateObjective, // Pass the proposed candidate objective to Augment.
                     candidatePenaltySum, // Supply candidatePenaltySum as input 2 to Augment.
                     context.Problem.Sense, // Pass the configured optimization direction to Augment.
@@ -462,7 +462,7 @@ public sealed class GuidedLocalSearchOptimizer<
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision stepStop =
+            StoppingDecision stepStop = // Keep the step stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
             if (stepStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
@@ -492,18 +492,18 @@ public sealed class GuidedLocalSearchOptimizer<
         IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
         IOptimizationProblem<TSolution> problem) // Use the problem definition supplied by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
-        double candidateObjective = default;
-        bool hasObjective =
-            _objectiveDeltaEvaluator is not null &&
+        double candidateObjective = default; // Keep the candidate objective local to the operation that uses it below.
+        bool hasObjective = // Keep the has objective local to the operation that uses it below.
+            _objectiveDeltaEvaluator is not null && // Provide the initial value for the has objective.
             _objectiveDeltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 out candidateObjective); // Pass the proposed candidate objective to TryEvaluateCandidateObjective.
 
-        long candidatePenaltySum = default;
-        bool hasPenaltySum =
-            _penaltyDeltaEvaluator is not null &&
+        long candidatePenaltySum = default; // Keep the candidate penalty sum local to the operation that uses it below.
+        bool hasPenaltySum = // Keep the has penalty sum local to the operation that uses it below.
+            _penaltyDeltaEvaluator is not null && // Provide the initial value for the has penalty sum.
             _penaltyDeltaEvaluator.TryEvaluateCandidatePenaltySum( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidatePenaltySum.
                 currentPenaltySum, // Supply currentPenaltySum as input 2 to TryEvaluateCandidatePenaltySum.
@@ -516,7 +516,7 @@ public sealed class GuidedLocalSearchOptimizer<
             return (candidateObjective, candidatePenaltySum);
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        TUndo undo =
+        TUndo undo = // Keep the undo local to the operation that uses it below.
             _moveOperator.CaptureUndo(in solution, in move); // Use the result of CaptureUndo as the undo for subsequent work.
         _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
@@ -544,12 +544,12 @@ public sealed class GuidedLocalSearchOptimizer<
         } // Complete cleanup before control leaves the protected operation.
     } // Finish this evaluation path before returning control to the caller.
 
-    private long ComputePenaltySum(
+    private long ComputePenaltySum( // Calculate the penalty sum from the supplied inputs.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         IReadOnlyDictionary<TFeature, int> penalties) // Use the penalties tracked by the search supplied by the caller.
     { // Perform this calculation using local intermediate values.
         long sum = 0; // Initialize the running sum before accumulating contributions.
-        TFeatureEnumerator enumerator =
+        TFeatureEnumerator enumerator = // Keep the enumerator local to the operation that uses it below.
             _featureModel.GetEnumerator(in solution); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
         while (enumerator.MoveNext(out TFeature feature)) // Recheck the continuation condition before performing another pass.
@@ -568,13 +568,13 @@ public sealed class GuidedLocalSearchOptimizer<
         IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
         List<TFeature> maximumUtilityFeatures) // Receive the maximum utility features through the List<TFeature> contract.
     { // Prepare the local state needed to produce the result of FindMaximumUtilityFeatures.
-        double maximumUtility = double.NegativeInfinity;
-        TFeatureEnumerator enumerator =
+        double maximumUtility = double.NegativeInfinity; // Keep the maximum utility local to the operation that uses it below.
+        TFeatureEnumerator enumerator = // Keep the enumerator local to the operation that uses it below.
             _featureModel.GetEnumerator(in solution); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
         while (enumerator.MoveNext(out TFeature feature)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            double cost =
+            double cost = // Keep the cost local to the operation that uses it below.
                 _featureModel.GetFeatureCost(in solution, in feature); // Use the result of GetFeatureCost as the cost for subsequent work.
 
             if (!double.IsFinite(cost) || cost < 0.0) // Reject the invalid input or state before the remaining operation can use it.
@@ -584,17 +584,17 @@ public sealed class GuidedLocalSearchOptimizer<
             } // Keep the validation failure inside the guard condition.
 
             penalties.TryGetValue(feature, out int penalty); // Look up the requested key and use the success flag before reading its value.
-            double utility = cost / (1.0 + penalty);
+            double utility = cost / (1.0 + penalty); // Keep the utility local to the operation that uses it below.
 
             if (utility > maximumUtility) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 maximumUtility = utility; // Set the maximum utility for later work on this path.
                 maximumUtilityFeatures.Clear(); // Discard the previous contents before this storage is reused.
-                maximumUtilityFeatures.Add(feature);
+                maximumUtilityFeatures.Add(feature); // Retain the supplied entry in the destination collection.
             } // Finish the selected case before the common continuation.
             else if (utility.Equals(maximumUtility))
             { // Keep the work that depends on this condition within the guarded path.
-                maximumUtilityFeatures.Add(feature);
+                maximumUtilityFeatures.Add(feature); // Retain the supplied entry in the destination collection.
             } // Rejoin the enclosing operation after handling this condition.
         } // Return to the condition before attempting another pass.
 
@@ -607,14 +607,14 @@ public sealed class GuidedLocalSearchOptimizer<
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double penaltyWeight) // Receive the penalty weight through the double contract.
     { // Prepare the local state needed to produce the result of Augment.
-        double scaledPenalty = penaltyWeight * penaltySum;
+        double scaledPenalty = penaltyWeight * penaltySum; // Keep the scaled penalty local to the operation that uses it below.
 
         return sense == OptimizationSense.Minimize // Choose the caller-visible result according to the condition below.
             ? objective + scaledPenalty // Use this value when the preceding condition holds.
             : objective - scaledPenalty; // Use this alternative when the preceding condition fails.
     } // End Augment after resolving its result or failure path.
 
-    private static GuidedLocalSearchState CreateState(
+    private static GuidedLocalSearchState CreateState( // Construct the state consumed by the caller.
         int penaltyUpdates, // Receive the penalty updates through the int contract.
         long acceptedMoves, // Use the accepted-move count supplied by the caller.
         IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
@@ -651,14 +651,14 @@ public sealed class GuidedLocalSearchOptimizer<
             StoppingDecision = stoppingDecision; // Set the stopping decision for later work on this path.
         } // Complete GuidedDescentResult construction after its initialization steps.
 
-        public double Objective { get; }
+        public double Objective { get; } // Expose the objective through this member.
 
-        public long PenaltySum { get; }
+        public long PenaltySum { get; } // Expose the penalty sum through this member.
 
-        public long AcceptedMoves { get; }
+        public long AcceptedMoves { get; } // Expose the accepted moves through this member.
 
-        public bool IsLocalOptimum { get; }
+        public bool IsLocalOptimum { get; } // Expose the is local optimum through this member.
 
-        public StoppingDecision StoppingDecision { get; }
+        public StoppingDecision StoppingDecision { get; } // Expose the stopping decision through this member.
     } // End the scope of the members that make up GuidedDescentResult.
 } // End the scope of the members that make up GuidedLocalSearchOptimizer.

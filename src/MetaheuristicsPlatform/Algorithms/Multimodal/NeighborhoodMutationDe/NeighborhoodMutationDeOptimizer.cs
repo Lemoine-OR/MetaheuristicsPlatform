@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.NeighborhoodMutationDe; /
 /// <summary>Implements Neighborhood-Mutation Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class NeighborhoodMutationDeOptimizer :
-    IMultimodalOptimizer<NeighborhoodMutationDeParameters>
+    IMultimodalOptimizer<NeighborhoodMutationDeParameters> // Provide the IMultimodalOptimizer<NeighborhoodMutationDeParameters> contract through this implementation.
 { // Keep the implementation and owned state for NeighborhoodMutationDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,12 +63,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            List<MultimodalCandidate> next =
+            List<MultimodalCandidate> next = // Keep the next local to the operation that uses it below.
                 new(population); // Construct the value used for next before invoking its consumers.
 
             for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                int[] neighborhood =
+                int[] neighborhood = // Keep the neighborhood local to the operation that uses it below.
                     MultimodalToolkit.NearestIndices( // Compute neighborhood from the inputs supplied in the following call.
                         population, // Pass the parent population to NearestIndices.
                         i, // Supply i as input 2 to NearestIndices.
@@ -76,7 +76,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                             3, // Use this as the first value in the max comparison.
                             parameters.NeighborhoodSize)); // Use the configured neighborhood size for this operation.
 
-                double[] trialPosition =
+                double[] trialPosition = // Keep the trial position local to the operation that uses it below.
                     NeighborhoodMutation( // Compute trial position from the inputs supplied in the following call.
                         population, // Pass the parent population to NeighborhoodMutation.
                         i, // Supply i as input 2 to NeighborhoodMutation.

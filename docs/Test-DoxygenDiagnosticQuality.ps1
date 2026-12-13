@@ -19,7 +19,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [version]([string]$version.version) # Retain the version text for rendering or validation.
@@ -28,11 +28,11 @@ if ($versionText -lt [version]"0.27.1") { # Check the repository version against
     throw "Doxygen quality validation: expected repository version 0.27.1 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$doxyfile = Read-Utf8 "docs\Doxyfile"
+$doxyfile = Read-Utf8 "docs\Doxyfile" # Set the doxyfile for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     'FILTER_PATTERNS',
-    'Doxygen-CSharpCompatibilityFilter.ps1',
+    'Doxygen-CSharpCompatibilityFilter.ps1', # Identify the source or generated artifact consumed by this operation.
     'WARN_AS_ERROR',
     'FAIL_ON_WARNINGS',
     'WARN_LOGFILE',
@@ -82,8 +82,8 @@ if (-not $doxyfile.Contains('NUM_PROC_THREADS       = 0')) { # Check that this s
 
 # parallel input processing policy
 
-$filter =
-    Read-Utf8 "docs\Doxygen-CSharpCompatibilityFilter.ps1"
+$filter = # Set the filter for the operations that follow.
+    Read-Utf8 "docs\Doxygen-CSharpCompatibilityFilter.ps1" # Compute the value assigned to the filter.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     'record(?!\s+struct\b)',
@@ -96,8 +96,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$build =
-    Read-Utf8 "docs\build-documentation.ps1"
+$build = # Set the build for the operations that follow.
+    Read-Utf8 "docs\build-documentation.ps1" # Compute the value assigned to the build.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     'doxygen-build.log',
@@ -111,10 +111,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $markdownFiles = # Collect the markdown files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
             -Filter "*.md" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
@@ -125,14 +125,14 @@ if (Test-Path -LiteralPath $mainpage) { # Choose this path based on the path exi
     $markdownFiles += Get-Item -LiteralPath $mainpage # Collect the markdown files for the next processing step.
 } # Complete the actions selected by the path existence check.
 
-$bareDisplayOpen =
-    [regex]'(?m)^[ \t]*\\\[[ \t]*$'
+$bareDisplayOpen = # Set the bare display open for the operations that follow.
+    [regex]'(?m)^[ \t]*\\\[[ \t]*$' # Compute the value assigned to the bare display open.
 
-$bareDisplayClose =
-    [regex]'(?m)^[ \t]*\\\][ \t]*$'
+$bareDisplayClose = # Set the bare display close for the operations that follow.
+    [regex]'(?m)^[ \t]*\\\][ \t]*$' # Compute the value assigned to the bare display close.
 
-$legacyInline =
-    [regex]'\\\([^\r\n]*?\\\)'
+$legacyInline = # Set the legacy inline for the operations that follow.
+    [regex]'\\\([^\r\n]*?\\\)' # Compute the value assigned to the legacy inline.
 
 foreach ($file in $markdownFiles) { # Process the current file before advancing the input collection.
     $text = # Keep the current input text available for the checks or transformations below.
@@ -141,7 +141,7 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     if ($bareDisplayOpen.IsMatch($text) -or
-        $bareDisplayClose.IsMatch($text)) {
+        $bareDisplayClose.IsMatch($text)) { # Run the IsMatch operation using the supplied arguments.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Doxygen quality validation: legacy display-math delimiter remains in '{0}'." -f
             $file.FullName)
@@ -154,6 +154,6 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
     } # Continue only if this validation guard passes.
 } # Complete the work for the current file before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Doxygen quality validation passed: compatibility filter wired, strict diagnostics enabled, Markdown math normalized." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

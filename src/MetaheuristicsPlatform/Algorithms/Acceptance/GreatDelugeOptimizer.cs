@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// Scientific basis: Dueck (1993), DOI 10.1006/jcph.1993.1010.
 /// </summary>
 public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
-    IMetaheuristic<TSolution,GreatDelugeParameters>
+    IMetaheuristic<TSolution,GreatDelugeParameters> // Provide the IMetaheuristic<TSolution,GreatDelugeParameters> contract through this implementation.
 { // Keep the implementation and owned state for GreatDelugeOptimizer within this type.
     private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial;
     private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood;
@@ -82,22 +82,22 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken); // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
 
         TSolution solution = _initial.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
-        var statistics = new TrajectoryStatisticsAccumulator();
-        int failures = 0;
+        var statistics = new TrajectoryStatisticsAccumulator(); // Keep the statistics local to the operation that uses it below.
+        int failures = 0; // Keep the failures local to the operation that uses it below.
 
-        var initialState = new GreatDelugeState(
+        var initialState = new GreatDelugeState( // Keep the initial state local to the operation that uses it below.
             double.NaN, problem.Sense.WorstValue(), double.NaN, parameters.RainSpeed, // Read the na n value for GreatDelugeState.
             0,0,0,0,0,0,0,0); // Supply this fixed value at argument 5 of GreatDelugeState.
 
         context.Start(initialState);
         double current = context.Evaluate(solution, initialState); // Compute the incumbent solution once for the operations that follow.
 
-        var policy = new GreatDelugeAcceptancePolicy(current);
-        var executor = new ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>(
+        var policy = new GreatDelugeAcceptancePolicy(current); // Keep the policy local to the operation that uses it below.
+        var executor = new ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>( // Keep the executor local to the operation that uses it below.
             _moveOperator, // Supply _moveOperator as input 1 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
             (in TSolution candidate) => problem.Evaluate(candidate), // Provide the callback that supplies this argument's behavior when invoked.
             policy, // Supply policy as input 3 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
@@ -109,7 +109,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) return context.Complete(stop,state);
 
-        long transition = 0;
+        long transition = 0; // Keep the transition local to the operation that uses it below.
 
         while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
@@ -161,7 +161,7 @@ public sealed class GreatDelugeOptimizer<TSolution,TMove,TUndo> :
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
-    private static GreatDelugeState CreateState(
+    private static GreatDelugeState CreateState( // Construct the state consumed by the caller.
         double current, // Use the incumbent solution supplied by the caller.
         double best, // Use the best solution retained so far supplied by the caller.
         double level, // Receive the level through the double contract.

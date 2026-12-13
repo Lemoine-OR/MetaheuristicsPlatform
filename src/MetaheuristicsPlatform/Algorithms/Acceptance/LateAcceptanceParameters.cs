@@ -9,7 +9,7 @@ public sealed class LateAcceptanceParameters : IMetaheuristicParameters
     /// Number of objective values retained in the circular late-acceptance history.
     /// The default is a library convenience, not a universal value prescribed by the paper.
     /// </summary>
-    public int HistoryLength { get; init; } = 100;
+    public int HistoryLength { get; init; } = 100; // Expose the history length through this member.
 
     /// <summary>Limit on consecutive samples that produce no move.</summary>
     public int MaximumConsecutiveSamplingFailures { get; init; } = 64; // Limit on consecutive samples that produce no move.

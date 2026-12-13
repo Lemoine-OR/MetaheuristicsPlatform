@@ -43,15 +43,15 @@ public interface IMemeticLearningPolicy // Defines how a local improvement is in
 /// Lamarckian learning: the locally improved phenotype replaces the inherited genotype.
 /// </summary>
 public sealed class LamarckianMemeticLearningPolicy :
-    IMemeticLearningPolicy
+    IMemeticLearningPolicy // Provide the IMemeticLearningPolicy contract through this implementation.
 { // Keep the implementation and owned state for LamarckianMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.LamarckianLearning;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.LamarckianLearning; // Resolve the value returned as the id.
 
     /// <summary>Mode selected for this component.</summary>
-    public MemeticLearningMode Mode =>
-        MemeticLearningMode.Lamarckian;
+    public MemeticLearningMode Mode => // Expose the mode through this member.
+        MemeticLearningMode.Lamarckian; // Resolve the value returned as the mode.
 
     /// <summary>Computes the policy decision for the supplied state.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -68,15 +68,15 @@ public sealed class LamarckianMemeticLearningPolicy :
 /// phenotype objective.
 /// </summary>
 public sealed class BaldwinianMemeticLearningPolicy :
-    IMemeticLearningPolicy
+    IMemeticLearningPolicy // Provide the IMemeticLearningPolicy contract through this implementation.
 { // Keep the implementation and owned state for BaldwinianMemeticLearningPolicy within this type.
     /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
-    public string Id =>
-        MemeticAlgorithmComponentIds.BaldwinianLearning;
+    public string Id => // Expose the id through this member.
+        MemeticAlgorithmComponentIds.BaldwinianLearning; // Resolve the value returned as the id.
 
     /// <summary>Mode selected for this component.</summary>
-    public MemeticLearningMode Mode =>
-        MemeticLearningMode.Baldwinian;
+    public MemeticLearningMode Mode => // Expose the mode through this member.
+        MemeticLearningMode.Baldwinian; // Resolve the value returned as the mode.
 
     /// <summary>Computes the policy decision for the supplied state.</summary>
     /// <param name="context">Search state used by this operation.</param>

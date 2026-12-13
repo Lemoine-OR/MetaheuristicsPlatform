@@ -19,35 +19,35 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     long TotalTicks) // Receive the total ticks through the long contract.
 { // Keep the implementation and owned state for EvaluationPipelineMetricsSnapshot within this type.
     /// <summary>The fraction of cache lookups that found a stored evaluation.</summary>
-    public double CacheHitRatio =>
-        CacheHitCount + CacheMissCount == 0
+    public double CacheHitRatio => // Expose the cache hit ratio through this member.
+        CacheHitCount + CacheMissCount == 0 // Resolve the value returned as the cache hit ratio.
             ? 0.0 // Use this value when the preceding condition holds.
             : (double)CacheHitCount / // Use this alternative when the preceding condition fails.
               (CacheHitCount + CacheMissCount); // Use this denominator to scale the numerator.
 
     /// <summary>Accumulated duration of the recorded operations.</summary>
-    public TimeSpan TotalTime =>
-        FromStopwatchTicks(TotalTicks);
+    public TimeSpan TotalTime => // Expose the total time through this member.
+        FromStopwatchTicks(TotalTicks); // Resolve the value returned as the total time.
 
     /// <summary>The cumulative time spent decoding candidates.</summary>
-    public TimeSpan DecodeTime =>
-        FromStopwatchTicks(DecodeTicks);
+    public TimeSpan DecodeTime => // Expose the decode time through this member.
+        FromStopwatchTicks(DecodeTicks); // Resolve the value returned as the decode time.
 
     /// <summary>Accumulated time attributed to repair operations.</summary>
-    public TimeSpan RepairTime =>
-        FromStopwatchTicks(RepairTicks);
+    public TimeSpan RepairTime => // Expose the repair time through this member.
+        FromStopwatchTicks(RepairTicks); // Resolve the value returned as the repair time.
 
     /// <summary>The cumulative time spent applying candidate improvements.</summary>
-    public TimeSpan ImproveTime =>
-        FromStopwatchTicks(ImproveTicks);
+    public TimeSpan ImproveTime => // Expose the improve time through this member.
+        FromStopwatchTicks(ImproveTicks); // Resolve the value returned as the improve time.
 
     /// <summary>The cumulative time spent evaluating the objective.</summary>
-    public TimeSpan EvaluateTime =>
-        FromStopwatchTicks(EvaluateTicks);
+    public TimeSpan EvaluateTime => // Expose the evaluate time through this member.
+        FromStopwatchTicks(EvaluateTicks); // Resolve the value returned as the evaluate time.
 
     /// <summary>The cumulative time spent retrieving or computing evaluation feedback.</summary>
-    public TimeSpan FeedbackTime =>
-        FromStopwatchTicks(FeedbackTicks);
+    public TimeSpan FeedbackTime => // Expose the feedback time through this member.
+        FromStopwatchTicks(FeedbackTicks); // Resolve the value returned as the feedback time.
 
     private static TimeSpan FromStopwatchTicks(long ticks) =>
         TimeSpan.FromSeconds(

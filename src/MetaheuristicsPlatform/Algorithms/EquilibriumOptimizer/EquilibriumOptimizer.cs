@@ -29,7 +29,7 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate();if(problem is not ISpanContinuousOptimizationProblem continuousProblem)throw new NotSupportedException("EO requires ISpanContinuousOptimizationProblem.");IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace;int d=searchSpace.Dimension;if(d<=0)throw new InvalidOperationException("EO requires a positive dimension.");int n=parameters.PopulationSize;double[][] x=CreatePopulation(n,d);double[] f=new double[n];var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken);var state=new EquilibriumOptimizerState(0,EquilibriumOptimizerPhase.Initialization,null);context.Start(state); // Apply the ThrowIfNull guard before using the current inputs.
         for(int i=0;i<n;i++){searchSpace.Sample(context.Random,x[i]);f[i]=context.Evaluate(x[i],state);RequireFinite(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);} // Process the indexed range using i to select the current entry.
-        double[][] eq=CreatePopulation(4,d);double[] eqF=Enumerable.Repeat(problem.Sense==OptimizationSense.Minimize?double.PositiveInfinity:double.NegativeInfinity,4).ToArray();UpdatePool(x,f,eq,eqF,problem.Sense);double[] avg=new double[d],candidate=new double[d],old=new double[d];
+        double[][] eq=CreatePopulation(4,d);double[] eqF=Enumerable.Repeat(problem.Sense==OptimizationSense.Minimize?double.PositiveInfinity:double.NegativeInfinity,4).ToArray();UpdatePool(x,f,eq,eqF,problem.Sense);double[] avg=new double[d],candidate=new double[d],old=new double[d]; // Keep the eq local to the operation that uses it below.
         for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested();UpdatePool(x,f,eq,eqF,problem.Sense);for(int k=0;k<d;k++)avg[k]=0.25*(eq[0][k]+eq[1][k]+eq[2][k]+eq[3][k]);double tau=iteration-1.0;double time=Math.Pow(1.0-tau/parameters.MaximumIterations,parameters.ExploitationConstant*tau/parameters.MaximumIterations);state=new EquilibriumOptimizerState(iteration-1,EquilibriumOptimizerPhase.Search,Best(eqF,problem.Sense)); // Observe cancellation before doing more work at this point.
@@ -42,11 +42,11 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
         } // Finish the current indexed update before advancing iteration.
         return context.Complete(StoppingDecision.Stop("MaximumEOIterations","The configured EO iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
-    private static void UpdatePool(double[][] x,double[] f,double[][] eq,double[] eqF,OptimizationSense sense)
+    private static void UpdatePool(double[][] x,double[] f,double[][] eq,double[] eqF,OptimizationSense sense) // Apply the next pool update within this operation.
     { // Keep the intermediate state for UpdatePool local to this update.
         for(int i=0;i<x.Length;i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            int slot=-1;
+            int slot=-1; // Keep the slot local to the operation that uses it below.
             if(sense.IsBetter(f[i],eqF[0])) slot=0; // Use the predicate's outcome to decide whether to enter the guarded work.
             else if(IsWorse(f[i],eqF[0],sense)&&sense.IsBetter(f[i],eqF[1])) slot=1;
             else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&sense.IsBetter(f[i],eqF[2])) slot=2;
@@ -58,6 +58,6 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
     } // Finish the update before the next search step observes the resulting state.
     private static bool IsWorse(double value,double reference,OptimizationSense sense)=>sense.IsBetter(reference,value);
     private static double Best(ReadOnlySpan<double> f,OptimizationSense sense){double b=f[0];for(int i=1;i<f.Length;i++)if(sense.IsBetter(f[i],b))b=f[i];return b;}
-    private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;}
+    private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
     private static void RequireFinite(double v){if(!double.IsFinite(v))throw new InvalidOperationException("EO requires finite objective values.");}
 } // End the scope of the members that make up EquilibriumOptimizer.

@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class LocalSearchFoundationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LocalSearchFoundationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BestImprovementLocalSearchReachesLineOptimum()
+    public void BestImprovementLocalSearchReachesLineOptimum() // Verify the scenario for best improvement local search reaches line optimum.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -27,9 +27,9 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FirstImprovementLocalSearchReachesLineOptimum()
+    public void FirstImprovementLocalSearchReachesLineOptimum() // Verify the scenario for first improvement local search reaches line optimum.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3)); // Use the value computed by Initial as an input to FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -43,9 +43,9 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BestImprovementChoosesSteepestCandidateOnFirstStep()
+    public void BestImprovementChoosesSteepestCandidateOnFirstStep() // Verify the scenario for best improvement chooses steepest candidate on first step.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>(
+        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -59,9 +59,9 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FirstImprovementRespectsEnumerationOrder()
+    public void FirstImprovementRespectsEnumerationOrder() // Verify the scenario for first improvement respects enumeration order.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>(
+        var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2)); // Use the value computed by Initial as an input to FirstImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -75,10 +75,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DeltaPathAppliesOnlySelectedMove()
+    public void DeltaPathAppliesOnlySelectedMove() // Verify the scenario for delta path applies only selected move.
     { // Set up the input and exercise the contract under test.
-        var moveOperator = new StepMoveOperator();
-        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var moveOperator = new StepMoveOperator(); // Keep the move operator local to the operation that uses it below.
+        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(1)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
@@ -93,10 +93,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FullEvaluationFallbackRestoresCandidates()
+    public void FullEvaluationFallbackRestoresCandidates() // Verify the scenario for full evaluation fallback restores candidates.
     { // Set up the input and exercise the contract under test.
-        var moveOperator = new StepMoveOperator();
-        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var moveOperator = new StepMoveOperator(); // Keep the move operator local to the operation that uses it below.
+        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), moveOperator); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
@@ -111,10 +111,10 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetStopsInsideScanWithoutOvershoot()
+    public void EvaluationBudgetStopsInsideScanWithoutOvershoot() // Verify the scenario for evaluation budget stops inside scan without overshoot.
     { // Set up the input and exercise the contract under test.
-        var moveOperator = new StepMoveOperator();
-        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var moveOperator = new StepMoveOperator(); // Keep the move operator local to the operation that uses it below.
+        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(2)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -131,9 +131,9 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BestImprovementSupportsMaximization()
+    public void BestImprovementSupportsMaximization() // Verify the scenario for best improvement supports maximization.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new PeakDelta(2)); // Use the value computed by Initial as an input to BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -148,14 +148,14 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LocalSearchParametersRejectNonPositiveLimit()
+    public void LocalSearchParametersRejectNonPositiveLimit() // Verify the scenario for local search parameters reject non positive limit.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new LocalSearchParameters { MaximumAcceptedMoves = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MoveProcedureRejectsUnknownSelectionPolicy()
+    public void MoveProcedureRejectsUnknownSelectionPolicy() // Verify the scenario for move procedure rejects unknown selection policy.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new MoveLocalSearchProcedure<int, StepMove, int, LineEnumerator>(
@@ -165,28 +165,28 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CatalogContainsBothLocalSearchCoreIds()
+    public void CatalogContainsBothLocalSearchCoreIds() // Verify the scenario for catalog contains both local search core ids.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             "local-search-best-improvement",
             "local-search-first-improvement"
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         foreach (string id in ids) // Process each id from the supplied sequence.
         { // Handle the current id from the input sequence.
-            MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
+            MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id); // Keep the entry local to the operation that uses it below.
             Assert.Equal(id, entry.Id); // Compare the observed result with the fixture's expectation.
             Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
         } // Finish the current id before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LocalSearchDescriptorsRemainDistinct()
+    public void LocalSearchDescriptorsRemainDistinct() // Verify the scenario for local search descriptors remain distinct.
     { // Set up the input and exercise the contract under test.
         var best = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the best available while comparing subsequent candidates.
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1)); // Compute the best solution retained so far using the operation and inputs below.
-        var first = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
+        var first = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>( // Keep the first local to the operation that uses it below.
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1)); // Use the value computed by Initial as an input to FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>.
 
         Assert.NotEqual(best.Descriptor.Id, first.Descriptor.Id); // Check that the result differs from the excluded value.
@@ -195,7 +195,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublicAlgorithmIdsExposeLocalSearchCore()
+    public void PublicAlgorithmIdsExposeLocalSearchCore() // Verify the scenario for public algorithm ids expose local search core.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "local-search-best-improvement", // Supply the expected value from the fixture's contract.
@@ -211,12 +211,12 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     private readonly struct StepMove
     { // Keep scenario setup and checks for StepMove together.
         public StepMove(int delta) => Delta = delta;
-        public int Delta { get; }
+        public int Delta { get; } // Expose the delta through this member.
     } // End the fixture scope for StepMove.
 
     private struct LineEnumerator : INeighborhoodEnumerator<StepMove>
     { // Keep scenario setup and checks for LineEnumerator together.
-        private int _index;
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
@@ -243,7 +243,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
     private struct TwoStepEnumerator : INeighborhoodEnumerator<StepMove>
     { // Keep scenario setup and checks for TwoStepEnumerator together.
-        private int _index;
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
@@ -270,8 +270,8 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
     private sealed class StepMoveOperator : IReversibleMoveOperator<int, StepMove, int>
     { // Keep scenario setup and checks for StepMoveOperator together.
-        public int ApplyCount { get; private set; }
-        public int UndoCount { get; private set; }
+        public int ApplyCount { get; private set; } // Expose the apply count through this member.
+        public int UndoCount { get; private set; } // Expose the undo count through this member.
 
         public int CaptureUndo(in int solution, in StepMove move) => solution;
 
@@ -290,16 +290,16 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
     private sealed class QuadraticDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
     { // Keep scenario setup and checks for QuadraticDelta together.
-        private readonly int _target;
+        private readonly int _target; // Retain the fixture's target for use across its operations.
         public QuadraticDelta(int target) => _target = target;
 
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move, // Receive the move through the StepMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            int x = solution + move.Delta;
+            int x = solution + move.Delta; // Keep the x local to the operation that uses it below.
             candidateObjective = (x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -307,34 +307,34 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for QuadraticProblem together.
-        private readonly int _target;
+        private readonly int _target; // Retain the fixture's target for use across its operations.
         public QuadraticProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             (solution - _target) * (double)(solution - _target);
     } // End the fixture scope for QuadraticProblem.
 
     private sealed class PeakProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for PeakProblem together.
-        private readonly int _target;
+        private readonly int _target; // Retain the fixture's target for use across its operations.
         public PeakProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Maximize; // Define the fixture objective so larger values are preferred.
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             -(solution - _target) * (double)(solution - _target);
     } // End the fixture scope for PeakProblem.
 
     private sealed class PeakDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>
     { // Keep scenario setup and checks for PeakDelta together.
-        private readonly int _target;
+        private readonly int _target; // Retain the fixture's target for use across its operations.
         public PeakDelta(int target) => _target = target;
 
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move, // Receive the move through the StepMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            int x = solution + move.Delta;
+            int x = solution + move.Delta; // Keep the x local to the operation that uses it below.
             candidateObjective = -(x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.

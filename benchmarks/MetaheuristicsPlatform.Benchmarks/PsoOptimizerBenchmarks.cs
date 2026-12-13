@@ -13,17 +13,17 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoOptimizerBenchmarks together.
-    private ContinuousOptimizationProblem _problem = null!;
-    private ParticleSwarmOptimizer _optimizer = null!;
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
+    private ParticleSwarmOptimizer _optimizer = null!; // Retain the fixture's optimizer for use across its operations.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
-    public int Dimension { get; set; }
+    public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [Params(40, 256)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
@@ -46,7 +46,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         _optimizer = // Set the optimizer for later work on this path.
@@ -95,7 +95,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                 Seed = 123UL, // Fix the random stream for repeatable execution of this fixture.
                 CallbackEvents = // Set the constructed object's callback events before using it.
                     MetaheuristicsPlatform.Callbacks
-                        .OptimizationCallbackEvents.None
+                        .OptimizationCallbackEvents.None // Run the configured optimizer against the supplied problem.
             }); // Complete the initialized argument before invoking the surrounding operation.
     } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoOptimizerBenchmarks.

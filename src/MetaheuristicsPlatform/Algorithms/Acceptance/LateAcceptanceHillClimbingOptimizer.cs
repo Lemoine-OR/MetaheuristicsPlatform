@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// Scientific basis: Burke &amp; Bykov (2017), DOI 10.1016/j.ejor.2016.07.012.
 /// </summary>
 public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
-    IMetaheuristic<TSolution,LateAcceptanceParameters>
+    IMetaheuristic<TSolution,LateAcceptanceParameters> // Provide the IMetaheuristic<TSolution,LateAcceptanceParameters> contract through this implementation.
 { // Keep the implementation and owned state for LateAcceptanceHillClimbingOptimizer within this type.
     private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial;
     private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood;
@@ -82,14 +82,14 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken); // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
 
         TSolution solution = _initial.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
-        var statistics = new TrajectoryStatisticsAccumulator();
-        int failures = 0;
+        var statistics = new TrajectoryStatisticsAccumulator(); // Keep the statistics local to the operation that uses it below.
+        int failures = 0; // Keep the failures local to the operation that uses it below.
 
-        var initialState = new LateAcceptanceState(
+        var initialState = new LateAcceptanceState( // Keep the initial state local to the operation that uses it below.
             double.NaN, // Read the na n value for LateAcceptanceState.
             problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to LateAcceptanceState.
             double.NaN, // Read the na n value for LateAcceptanceState.
@@ -100,8 +100,8 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
         context.Start(initialState);
         double current = context.Evaluate(solution, initialState); // Compute the incumbent solution once for the operations that follow.
 
-        var policy = new LateAcceptancePolicy(parameters.HistoryLength, current);
-        var executor = new ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>(
+        var policy = new LateAcceptancePolicy(parameters.HistoryLength, current); // Keep the policy local to the operation that uses it below.
+        var executor = new ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>( // Keep the executor local to the operation that uses it below.
             _moveOperator, // Supply _moveOperator as input 1 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
             (in TSolution candidate) => problem.Evaluate(candidate), // Provide the callback that supplies this argument's behavior when invoked.
             policy, // Supply policy as input 3 to ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>.
@@ -118,7 +118,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
-        long transition = 0;
+        long transition = 0; // Keep the transition local to the operation that uses it below.
 
         while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
@@ -190,7 +190,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
-    private static LateAcceptanceState CreateState(
+    private static LateAcceptanceState CreateState( // Construct the state consumed by the caller.
         double current, // Use the incumbent solution supplied by the caller.
         double best, // Use the best solution retained so far supplied by the caller.
         LateAcceptancePolicy policy, // Receive the policy through the LateAcceptancePolicy contract.

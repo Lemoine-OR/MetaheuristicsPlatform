@@ -31,7 +31,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                 "DOI must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(value)); // Use the value computed by nameof as an input to ArgumentException.
 
-        string normalized = value.Trim();
+        string normalized = value.Trim(); // Keep the normalized local to the operation that uses it below.
         normalized = Regex.Replace( // Replace the normalized with the value returned by Replace.
             normalized, // Supply normalized as input 1 to Replace.
             @"^(https?://(dx\.)?doi\.org/|doi:\s*)", // Supply the literal text used by Replace on this path.
@@ -53,7 +53,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
         IEnumerable<LockedScientificReference> references) // The scientific references included in the fingerprint.
     { // Perform this calculation using local intermediate values.
         ArgumentNullException.ThrowIfNull(references); // Apply the ThrowIfNull guard before using the current inputs.
-        LockedScientificReference[] items = references.ToArray();
+        LockedScientificReference[] items = references.ToArray(); // Keep the items local to the operation that uses it below.
         if (items.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Reference set must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
@@ -65,7 +65,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Scientific reference identity fields must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        string[] canonical = items
+        string[] canonical = items // Keep the canonical local to the operation that uses it below.
             .Select(x => new // Project each input entry to the form consumed by the next stage.
             {
                 x.StableId,

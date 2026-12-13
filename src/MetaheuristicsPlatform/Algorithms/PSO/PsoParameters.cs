@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO; // Keep the following types in 
 /// Strongly typed parameters for continuous Particle Swarm Optimization.
 /// </summary>
 public sealed class PsoParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for PsoParameters within this type.
     private PsoExecutionOptions _movementExecution =
         new(); // Construct the value used for movement execution before invoking its consumers.
@@ -20,37 +20,37 @@ public sealed class PsoParameters :
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
 
     /// <summary>Topology used to determine particle neighborhoods.</summary>
-    public IPsoTopology Topology { get; init; } =
+    public IPsoTopology Topology { get; init; } = // Expose the topology through this member.
         new FullyConnectedTopology();
 
     /// <summary>The policy that selects the particle influences used in the velocity update.</summary>
-    public IPsoInfluencePolicy InfluencePolicy { get; init; } =
+    public IPsoInfluencePolicy InfluencePolicy { get; init; } = // Expose the influence policy through this member.
         new CanonicalBestInfluencePolicy(
             cognitiveCoefficient: 2.05, // Set the cognitive coefficient input explicitly for CanonicalBestInfluencePolicy.
             socialCoefficient: 2.05); // Set the social coefficient input explicitly for CanonicalBestInfluencePolicy.
 
     /// <summary>Policy used to compute velocity coefficients.</summary>
-    public IPsoVelocityDynamics VelocityDynamics { get; init; } =
+    public IPsoVelocityDynamics VelocityDynamics { get; init; } = // Expose the velocity dynamics through this member.
         new ClercKennedyConstrictionDynamics(
             phi: 4.10); // Set the phi input explicitly for ClercKennedyConstrictionDynamics.
 
     /// <summary>Fraction of the coordinate range used to initialize particle velocities.</summary>
-    public double InitialVelocityRangeFraction { get; init; } =
+    public double InitialVelocityRangeFraction { get; init; } = // Expose the initial velocity range fraction through this member.
         0.5;
 
     /// <summary>Gets the configured velocity limit range fraction for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double? VelocityLimitRangeFraction { get; init; } =
+    public double? VelocityLimitRangeFraction { get; init; } = // Expose the velocity limit range fraction through this member.
         1.0;
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
-    public PsoBoundaryHandling BoundaryHandling { get; init; } =
+    public PsoBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
         PsoBoundaryHandling.Clamp;
 
     /// <summary>
     /// Execution controls for homogeneous PSO movement/social kernels.
     /// </summary>
-    public PsoExecutionOptions MovementExecution
+    public PsoExecutionOptions MovementExecution // Expose the movement execution through this member.
     { // Keep the property's read and write policies with its declaration.
         get => _movementExecution;
         init =>
@@ -63,7 +63,7 @@ public sealed class PsoParameters :
     /// <summary>
     /// Backward-compatible alias for MovementExecution.
     /// </summary>
-    public PsoExecutionOptions Execution
+    public PsoExecutionOptions Execution // Expose the execution through this member.
     { // Keep the property's read and write policies with its declaration.
         get => _movementExecution;
         init =>
@@ -76,13 +76,13 @@ public sealed class PsoParameters :
     /// <summary>
     /// Generic objective/candidate evaluation execution policy.
     /// </summary>
-    public EvaluationExecutionOptions EvaluationExecution { get; init; } =
+    public EvaluationExecutionOptions EvaluationExecution { get; init; } = // Expose the evaluation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>
     /// Compatibility master switch. False forces sequential objective evaluation.
     /// </summary>
-    public bool EnableParallelObjectiveEvaluation { get; init; } =
+    public bool EnableParallelObjectiveEvaluation { get; init; } = // Expose the enable parallel objective evaluation through this member.
         true;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

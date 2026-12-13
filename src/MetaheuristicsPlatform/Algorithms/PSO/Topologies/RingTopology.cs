@@ -30,7 +30,7 @@ public sealed class RingTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "ring", // Set the id for later work on this path.
         Name = "Ring", // Set the constructed object's name before using it.
@@ -52,8 +52,8 @@ public sealed class RingTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        int n = context.SwarmSize;
-        var builder = new UndirectedGraphBuilder(n);
+        int n = context.SwarmSize; // Keep the n local to the operation that uses it below.
+        var builder = new UndirectedGraphBuilder(n); // Keep the builder local to the operation that uses it below.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
@@ -70,7 +70,7 @@ public sealed class RingTopology : IPsoTopology
 
     private static int Mod(int value, int modulus)
     { // Prepare the local state needed to produce the result of Mod.
-        int result = value % modulus;
+        int result = value % modulus; // Keep the result local to the operation that uses it below.
         return result < 0 ? result + modulus : result; // Choose the caller-visible result according to the condition below.
     } // End Mod after resolving its result or failure path.
 } // End the scope of the members that make up RingTopology.

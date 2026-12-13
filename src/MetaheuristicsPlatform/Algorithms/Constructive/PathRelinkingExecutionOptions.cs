@@ -40,7 +40,7 @@ public readonly record struct PathRelinkingExecutionOptions(
     double GreedyRandomizedAlpha) // Receive the greedy randomized alpha through the double contract.
 { // Keep the implementation and owned state for PathRelinkingExecutionOptions within this type.
     /// <summary>Canonical v0.30.x behavior.</summary>
-    public static PathRelinkingExecutionOptions CanonicalForward { get; } =
+    public static PathRelinkingExecutionOptions CanonicalForward { get; } = // Expose the canonical forward through this member.
         new( // Assemble the target-typed result using the ordered inputs below.
             PathRelinkingDirectionStrategy.Forward, // Read the forward value for the enclosing constructor.
             PathRelinkingMoveSelectionStrategy.Greedy, // Read the greedy value for the enclosing constructor.
@@ -48,8 +48,8 @@ public readonly record struct PathRelinkingExecutionOptions(
             GreedyRandomizedAlpha: 0.2); // Set the greedy randomized alpha input explicitly for the target-typed constructor.
 
     /// <summary>Whether this configuration is exactly the v0.30.x greedy forward policy.</summary>
-    public bool IsCanonicalGreedyForward =>
-        Direction == PathRelinkingDirectionStrategy.Forward &&
+    public bool IsCanonicalGreedyForward => // Expose the is canonical greedy forward through this member.
+        Direction == PathRelinkingDirectionStrategy.Forward && // Resolve the value returned as the is canonical greedy forward.
         MoveSelection == PathRelinkingMoveSelectionStrategy.Greedy &&
         PathFraction == 1.0;
 

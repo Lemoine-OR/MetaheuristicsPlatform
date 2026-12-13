@@ -9,16 +9,16 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class ShadeBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for ShadeBenchmarks together.
-    private ContinuousOptimizationProblem _problem = null!;
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
     public int PopulationSize { get; set; }
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
-    public int Dimension { get; set; }
+    public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
@@ -41,14 +41,14 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double Jade()
     { // Enter the measured operation after fixture setup.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new JadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
@@ -70,7 +70,7 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
     [Benchmark] // Include this operation in the benchmark workload.
     public double Shade()
     { // Enter the measured operation after fixture setup.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             new ShadeOptimizer() // Use the result of Optimize as the result for subsequent work.
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.

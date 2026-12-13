@@ -7,17 +7,17 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoRuntimeBenchmarks together.
-    private PsoSwarmBuffers _buffers = null!;
-    private double[] _result = null!;
+    private PsoSwarmBuffers _buffers = null!; // Retain the fixture's buffers for use across its operations.
+    private double[] _result = null!; // Retain the fixture's result for use across its operations.
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
-    public int Dimension { get; set; }
+    public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [Params(32, 256, 1024)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _buffers = // Update the search workspace for the current search step.
             new PsoSwarmBuffers(
@@ -31,7 +31,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
              particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
-            Span<double> position =
+            Span<double> position = // Keep the position local to the operation that uses it below.
                 _buffers.GetPosition(particle); // Use the result of GetPosition as the position for subsequent work.
 
             for (int d = 0; // Process the indexed range using d to select the current entry.
@@ -51,7 +51,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
              particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
-            ReadOnlySpan<double> position =
+            ReadOnlySpan<double> position = // Keep the position local to the operation that uses it below.
                 _buffers.GetPositionReadOnly( // Compute position from the inputs supplied in the following call.
                     particle); // Pass the index of the particle being processed to GetPositionReadOnly.
 
@@ -85,7 +85,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
                      particle < end; // Keep this pass within the range ending at end.
                      particle++) // Advance the index of the particle being processed after accounting for the current item.
                 { // Process the current item selected by the particle index.
-                    ReadOnlySpan<double> position =
+                    ReadOnlySpan<double> position = // Keep the position local to the operation that uses it below.
                         _buffers.GetPositionReadOnly( // Compute position from the inputs supplied in the following call.
                             particle); // Pass the index of the particle being processed to GetPositionReadOnly.
 

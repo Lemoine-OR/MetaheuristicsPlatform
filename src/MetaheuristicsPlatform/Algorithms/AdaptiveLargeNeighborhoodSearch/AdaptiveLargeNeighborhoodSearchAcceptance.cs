@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 
 /// <summary>Applies temperature-dependent acceptance to large-neighborhood proposals with geometric cooling.</summary>
 public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy :
-    ILargeNeighborhoodAcceptancePolicy
+    ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialTemperature">Temperature used when the acceptance policy starts.</param>
@@ -51,7 +51,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        double degradation =
+        double degradation = // Keep the degradation local to the operation that uses it below.
             TrajectoryObjectiveComparison.ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.

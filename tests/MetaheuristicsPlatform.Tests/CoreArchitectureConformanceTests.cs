@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class CoreArchitectureConformanceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CoreArchitectureConformanceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SingleSolutionSearch_UsesCommonContext()
+    public void SingleSolutionSearch_UsesCommonContext() // Verify the scenario for single solution search uses common context.
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "single-probe", // Supply the fixture text expected by Descriptor.
@@ -16,30 +16,30 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             MetaheuristicMechanism.Trajectory); // Use MetaheuristicMechanism's trajectory as an input to Descriptor.
 
         var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        double current = 8.0;
-        context.Evaluate(current);
+        double current = 8.0; // Keep the current local to the operation that uses it below.
+        context.Evaluate(current); // Evaluate this input using the supplied objective contract.
 
         while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
-                OptimizationResult<double> result = context.Complete(stop);
+                OptimizationResult<double> result = context.Complete(stop); // Keep the result local to the operation that uses it below.
                 Assert.Equal(5.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
                 Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
                 return; // Exit this path before performing the remaining work of the operation.
             } // Keep the early return scoped to a positive stop decision.
 
             current -= 1.0; // Deduct this contribution from the incumbent solution.
-            context.Evaluate(current);
+            context.Evaluate(current); // Evaluate this input using the supplied objective contract.
             context.CompleteIteration(current);
         } // Return to the condition before attempting another pass.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PopulationBasedSearch_UsesSameCommonContext()
+    public void PopulationBasedSearch_UsesSameCommonContext() // Verify the scenario for population based search uses same common context.
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "population-probe", // Supply the fixture text expected by Descriptor.
@@ -48,9 +48,9 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             MetaheuristicMechanism.EvolutionaryOperators); // Use MetaheuristicMechanism's evolutionary operators as an input to Descriptor.
 
         var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        double[][] populations =
+        double[][] populations = // Keep the populations local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 10.0, 8.0, 12.0 },
             new[] { 7.0, 6.0, 9.0 },
@@ -61,14 +61,14 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         { // Handle the current population from the input sequence.
             foreach (double candidate in population) // Process each candidate from the supplied sequence.
             { // Handle the current candidate from the input sequence.
-                context.Evaluate(candidate);
+                context.Evaluate(candidate); // Evaluate this input using the supplied objective contract.
             } // Finish the current candidate before advancing the sequence.
 
             context.CompleteIteration();
         } // Finish the current population before advancing the sequence.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
-        OptimizationResult<double> result = context.Complete(stop);
+        OptimizationResult<double> result = context.Complete(stop); // Keep the result local to the operation that uses it below.
 
         Assert.True(stop.ShouldStop); // Require the predicate for this scenario to hold.
         Assert.Equal(4.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
@@ -77,7 +77,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void NeighborhoodBasedSearch_UsesSameCommonContext()
+    public void NeighborhoodBasedSearch_UsesSameCommonContext() // Verify the scenario for neighborhood based search uses same common context.
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "neighborhood-probe", // Supply the fixture text expected by Descriptor.
@@ -86,25 +86,25 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory);
 
         var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        double current = 10.0;
-        context.Evaluate(current);
+        double current = 10.0; // Keep the current local to the operation that uses it below.
+        context.Evaluate(current); // Evaluate this input using the supplied objective contract.
 
         for (int iteration = 0; iteration < 3; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
-            double left = current - 1.0;
-            double right = current + 1.0;
+            double left = current - 1.0; // Keep the left local to the operation that uses it below.
+            double right = current + 1.0; // Keep the right local to the operation that uses it below.
 
-            double leftFitness = context.Evaluate(left);
-            double rightFitness = context.Evaluate(right);
+            double leftFitness = context.Evaluate(left); // Keep the left fitness local to the operation that uses it below.
+            double rightFitness = context.Evaluate(right); // Keep the right fitness local to the operation that uses it below.
 
             current = leftFitness <= rightFitness ? left : right; // Update the incumbent solution for the current search step.
             context.CompleteIteration(current);
         } // Finish the current indexed update before advancing iteration.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
-        OptimizationResult<double> result = context.Complete(stop);
+        OptimizationResult<double> result = context.Complete(stop); // Keep the result local to the operation that uses it below.
 
         Assert.True(stop.ShouldStop); // Require the predicate for this scenario to hold.
         Assert.Equal(7.0, result.BestFitness); // Compare the observed result with the fixture's expectation.

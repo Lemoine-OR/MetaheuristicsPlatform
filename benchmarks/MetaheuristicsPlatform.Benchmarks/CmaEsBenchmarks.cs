@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class CmaEsBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for CmaEsBenchmarks together.
-    private readonly CmaEsOptimizer _optimizer = new();
+    private readonly CmaEsOptimizer _optimizer = new(); // Retain the fixture's optimizer for use across its operations.
 
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new( // Construct the value that holds the problem definition.
@@ -20,13 +20,13 @@ public class CmaEsBenchmarks // Keep the benchmark operation with the reusable i
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private readonly ArraySolutionCloner<double> _cloner =
+    private readonly ArraySolutionCloner<double> _cloner = // Retain the cloning policy that gives mutable decision vectors independent snapshots.
         new(); // Construct the value that holds the solution snapshot policy.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double CanonicalFullCovarianceCmaEs()
     { // Enter the measured operation after fixture setup.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new CmaEsParameters // Construct the value consumed as input 2 to Optimize.

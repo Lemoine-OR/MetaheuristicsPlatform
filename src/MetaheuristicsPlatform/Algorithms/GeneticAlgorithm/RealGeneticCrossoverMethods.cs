@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// The bounded formulas follow the widely used NSGA-II form while preserving the original SBX semantics.
 /// </summary>
 public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
-    IGeneticCrossoverMethod<double[]>
+    IGeneticCrossoverMethod<double[]> // Provide the IGeneticCrossoverMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedSimulatedBinaryGeneticCrossoverMethod within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
@@ -98,11 +98,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         ValidateInsideBounds(firstParent);
         ValidateInsideBounds(secondParent);
 
-        double[] firstChild = (double[])firstParent.Clone();
-        double[] secondChild = (double[])secondParent.Clone();
+        double[] firstChild = (double[])firstParent.Clone(); // Keep the first child local to the operation that uses it below.
+        double[] secondChild = (double[])secondParent.Clone(); // Keep the second child local to the operation that uses it below.
 
-        double exponent =
-            1.0 / (DistributionIndex + 1.0);
+        double exponent = // Keep the exponent local to the operation that uses it below.
+            1.0 / (DistributionIndex + 1.0); // Provide the initial value for the exponent.
 
         for (int index = 0; // Process the indexed range using index to select the current entry.
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
@@ -111,8 +111,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             if (random.NextDouble() >= PerVariableCrossoverProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            double parentA = firstParent[index];
-            double parentB = secondParent[index];
+            double parentA = firstParent[index]; // Keep the parent a local to the operation that uses it below.
+            double parentB = secondParent[index]; // Keep the parent b local to the operation that uses it below.
             double lower = _lowerBounds[index]; // Read the lower bound from the relevant indexed position.
             double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
 
@@ -124,24 +124,24 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Rejoin the enclosing operation after handling this condition.
 
-            double y1 = Math.Min(parentA, parentB);
-            double y2 = Math.Max(parentA, parentB);
-            double randomValue = random.NextDouble();
+            double y1 = Math.Min(parentA, parentB); // Keep the y1 local to the operation that uses it below.
+            double y2 = Math.Max(parentA, parentB); // Keep the y2 local to the operation that uses it below.
+            double randomValue = random.NextDouble(); // Keep the random value local to the operation that uses it below.
 
-            double beta =
+            double beta = // Keep the beta local to the operation that uses it below.
                 1.0 + // Include this value in the accumulated sum.
                 2.0 * (y1 - lower) / (y2 - y1); // Add this contribution to the preceding terms.
 
-            double alpha =
+            double alpha = // Keep the alpha local to the operation that uses it below.
                 2.0 - // Use this value as the starting value of the difference.
                 Math.Pow(beta, -(DistributionIndex + 1.0)); // Subtract this value from the first term.
 
-            double betaQ =
+            double betaQ = // Keep the beta q local to the operation that uses it below.
                 randomValue <= 1.0 / alpha // Resolve beta q using the condition that selects the appropriate value.
                     ? Math.Pow(randomValue * alpha, exponent) // Use this value when the preceding condition holds.
                     : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent); // Use this alternative when the preceding condition fails.
 
-            double childLow =
+            double childLow = // Keep the child low local to the operation that uses it below.
                 0.5 * // Use this value as a factor in the product.
                 ((y1 + y2) - betaQ * (y2 - y1)); // Use this value as a factor in the product.
 
@@ -158,7 +158,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                     ? Math.Pow(randomValue * alpha, exponent) // Use this value when the preceding condition holds.
                     : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent); // Use this alternative when the preceding condition fails.
 
-            double childHigh =
+            double childHigh = // Keep the child high local to the operation that uses it below.
                 0.5 * // Use this value as a factor in the product.
                 ((y1 + y2) + betaQ * (y2 - y1)); // Use this value as a factor in the product.
 
@@ -180,14 +180,14 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
     } // End Crossover after resolving its result or failure path.
 
-    private void ValidateInsideBounds(
+    private void ValidateInsideBounds( // Check the supplied state or options before letting downstream operations use them.
         IReadOnlyList<double> values) // Use the coordinate values supplied by the caller.
     { // Check the preconditions handled by ValidateInsideBounds.
         for (int index = 0; // Process the indexed range using index to select the current entry.
              index < values.Count; // Keep this pass within the range ending at values.Count.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            double value = values[index];
+            double value = values[index]; // Keep the value local to the operation that uses it below.
 
             if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
                 value < _lowerBounds[index] ||

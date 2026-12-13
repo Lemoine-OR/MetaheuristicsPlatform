@@ -7,12 +7,12 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class OptimizationContextExternalEvaluationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for OptimizationContextExternalEvaluationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void NonImprovingExternalEvaluation_DoesNotNeedCandidate()
+    public void NonImprovingExternalEvaluation_DoesNotNeedCandidate() // Verify the scenario for non improving external evaluation does not need candidate.
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             CreateContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         context.RegisterExternalEvaluation(
             new[] { 1.0 },
@@ -31,12 +31,12 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ImprovingExternalEvaluation_WithoutCandidateIsRejected()
+    public void ImprovingExternalEvaluation_WithoutCandidateIsRejected() // Verify the scenario for improving external evaluation without candidate is rejected.
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             CreateContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -44,10 +44,10 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
                     1.0)); // Use this fixed numeric input at argument 1 of RegisterExternalEvaluation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationContext<double[]>
+    private static OptimizationContext<double[]> // Construct the context consumed by the caller.
         CreateContext()
     { // Assemble the fixture supplied by CreateContext.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             new MetaheuristicDescriptor // Construct the value used for the implementation descriptor before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Id = "test", // Set the id for later work on this path.
@@ -64,10 +64,10 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 
     private sealed class ArrayProblem :
-        IOptimizationProblem<double[]>
+        IOptimizationProblem<double[]> // Provide the IOptimizationProblem<double[]> contract through this implementation.
     { // Keep scenario setup and checks for ArrayProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(double[] solution) =>
             solution[0];

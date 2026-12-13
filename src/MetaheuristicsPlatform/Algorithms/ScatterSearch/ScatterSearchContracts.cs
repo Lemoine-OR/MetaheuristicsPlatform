@@ -208,7 +208,7 @@ public delegate IEnumerable<TSolution> ScatterSearchCombinationDelegate<TSolutio
 /// <summary>Adapts a caller&apos;s diversification delegate to scatter-search initialization.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSolution> :
-    IScatterSearchDiversificationGenerationMethod<TSolution>
+    IScatterSearchDiversificationGenerationMethod<TSolution> // Provide the IScatterSearchDiversificationGenerationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchDiversificationGenerationMethod within this type.
     private readonly ScatterSearchDiversificationDelegate<TSolution> _generator;
 
@@ -236,7 +236,7 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
 /// <summary>Adapts a caller&apos;s improvement delegate to the scatter-search improvement step.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
-    IScatterSearchImprovementMethod<TSolution>
+    IScatterSearchImprovementMethod<TSolution> // Provide the IScatterSearchImprovementMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchImprovementMethod within this type.
     private readonly ScatterSearchImprovementDelegate<TSolution> _improvement;
 
@@ -271,7 +271,7 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
 /// <summary>Adapts a caller&apos;s distance function to the scatter-search distance contract.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchDistance<TSolution> :
-    IScatterSearchDistance<TSolution>
+    IScatterSearchDistance<TSolution> // Provide the IScatterSearchDistance<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchDistance within this type.
     private readonly ScatterSearchDistanceDelegate<TSolution> _distance;
 
@@ -299,7 +299,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
 /// <summary>Adapts a caller&apos;s combination delegate to the scatter-search combination step.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
-    IScatterSearchSolutionCombinationMethod<TSolution>
+    IScatterSearchSolutionCombinationMethod<TSolution> // Provide the IScatterSearchSolutionCombinationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchSolutionCombinationMethod within this type.
     private readonly ScatterSearchCombinationDelegate<TSolution> _combination;
 

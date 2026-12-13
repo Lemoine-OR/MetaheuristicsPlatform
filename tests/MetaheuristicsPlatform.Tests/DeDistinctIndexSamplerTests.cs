@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DeDistinctIndexSamplerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Sample5_ReturnsFiveDistinctIndicesExcludingTarget()
+    public void Sample5_ReturnsFiveDistinctIndicesExcludingTarget() // Verify the scenario for sample5 returns five distinct indices excluding target.
     { // Set up the input and exercise the contract under test.
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.SpeciesBasedPso; // Keep 
 /// <summary>Implements Species-Based Particle Swarm Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class SpeciesBasedPsoOptimizer :
-    IMultimodalOptimizer<SpeciesBasedPsoParameters>
+    IMultimodalOptimizer<SpeciesBasedPsoParameters> // Provide the IMultimodalOptimizer<SpeciesBasedPsoParameters> contract through this implementation.
 { // Keep the implementation and owned state for SpeciesBasedPsoOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -52,17 +52,17 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-    List<MultimodalCandidate> swarm =
+    List<MultimodalCandidate> swarm = // Keep the swarm local to the operation that uses it below.
         MultimodalToolkit.Initialize( // Compute swarm from the inputs supplied in the following call.
             problem, // Provide the objective and representation used to prepare the algorithm state.
             parameters.SwarmSize, // Use the configured swarm size for this operation.
             random, // Use the caller's random stream when building the requested state or component.
             ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-    ReadOnlySpan<double> lower =
+    ReadOnlySpan<double> lower = // Read the lower endpoints through a non-owning view of the configured bounds.
         problem.SearchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
-    ReadOnlySpan<double> upper =
+    ReadOnlySpan<double> upper = // Read the upper endpoints through a non-owning view of the configured bounds.
         problem.SearchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
     for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
@@ -71,7 +71,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     { // Process the current item selected by the iteration index.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-        int[] leader =
+        int[] leader = // Keep the leader local to the operation that uses it below.
         BuildSpecies( // Compute leader from the inputs supplied in the following call.
             swarm, // Supply swarm as input 1 to BuildSpecies.
             parameters.NicheRadius, // Use the configured niche radius for this operation.
@@ -79,7 +79,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double[] leaderPosition =
+            double[] leaderPosition = // Keep the leader position local to the operation that uses it below.
                 swarm[leader[i]].PersonalBest; // Read the current personal best into the local leader position.
 
             for (int d = 0; // Process the indexed range using d to select the current entry.
@@ -136,7 +136,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     candidate.PersonalBestObjective)) // Read the personal best objective value for MultimodalCandidate.
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-    double resultRadius =
+    double resultRadius = // Keep the result radius local to the operation that uses it below.
         parameters.NicheRadius; // Read the current niche radius into the local result radius.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
@@ -155,11 +155,11 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double radius, // Receive the radius through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BuildSpecies.
-        int[] leader =
+        int[] leader = // Keep the leader local to the operation that uses it below.
             Enumerable.Repeat(-1, swarm.Count) // Use the result of ToArray as the leader for subsequent work.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        int[] order =
+        int[] order = // Keep the order local to the operation that uses it below.
             Enumerable.Range(0, swarm.Count) // Use the result of ToArray as the order for subsequent work.
                 .OrderBy(index => // Apply the stated ordering key to the sequence.
                     MultimodalToolkit.Key(
@@ -167,11 +167,11 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         sense)) // Pass the objective direction to Key.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        List<int> seeds = new();
+        List<int> seeds = new(); // Keep the seeds local to the operation that uses it below.
 
         foreach (int index in order) // Process each index from the supplied sequence.
         { // Handle the current index from the input sequence.
-            int chosenSeed = -1;
+            int chosenSeed = -1; // Keep the chosen seed local to the operation that uses it below.
 
             foreach (int seed in seeds) // Process each seed from the supplied sequence.
             { // Handle the current seed from the input sequence.
@@ -186,7 +186,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             if (chosenSeed < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                seeds.Add(index);
+                seeds.Add(index); // Retain the supplied entry in the destination collection.
                 chosenSeed = index; // Set the chosen seed for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 

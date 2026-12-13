@@ -43,7 +43,7 @@ public sealed class ThetaDeaOptimizerTests // Group the scenarios that exercise 
         } // Finish the current second before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
-    private static ContinuousMultiobjectiveOptimizationProblem CreateProblem()
+    private static ContinuousMultiobjectiveOptimizationProblem CreateProblem() // Construct the problem consumed by the caller.
     { // Assemble the fixture supplied by CreateProblem.
         return new ContinuousMultiobjectiveOptimizationProblem( // Combine the bounded representation, objective directions, and evaluator in one fixture.
             BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0), // Use four decision coordinates in the unit interval.

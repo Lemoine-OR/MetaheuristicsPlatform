@@ -59,7 +59,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
                     $"Lower bound must be strictly smaller than upper bound at dimension {i}.");
             } // Continue into the operation only when the guard permits it.
 
-            double width = upper - lower;
+            double width = upper - lower; // Keep the width local to the operation that uses it below.
             if (!double.IsFinite(width)) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -91,13 +91,13 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     } // End Uniform after resolving its result or failure path.
 
     /// <inheritdoc />
-    public int Dimension => _lowerBounds.Length;
+    public int Dimension => _lowerBounds.Length; // Expose the dimension through this member.
 
     /// <inheritdoc />
-    public ReadOnlySpan<double> LowerBounds => _lowerBounds;
+    public ReadOnlySpan<double> LowerBounds => _lowerBounds; // Expose the lower bounds through this member.
 
     /// <inheritdoc />
-    public ReadOnlySpan<double> UpperBounds => _upperBounds;
+    public ReadOnlySpan<double> UpperBounds => _upperBounds; // Expose the upper bounds through this member.
 
     /// <inheritdoc />
     public void Sample(IRandomSource random, Span<double> destination)
@@ -123,7 +123,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.
-            double value = position[i];
+            double value = position[i]; // Keep the value local to the operation that uses it below.
             if (double.IsNaN(value) || // Take this branch when any of the stated alternatives holds.
                 value < _lowerBounds[i] ||
                 value > _upperBounds[i])
@@ -142,7 +142,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.
-            double value = position[i];
+            double value = position[i]; // Keep the value local to the operation that uses it below.
 
             if (double.IsNaN(value)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -155,7 +155,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Clamp completes.
 
-    private void ValidateDimension(int dimension, string parameterName)
+    private void ValidateDimension(int dimension, string parameterName) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateDimension.
         if (dimension != _lowerBounds.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SimulatedAnnealingCoolingScheduleTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SimulatedAnnealingCoolingScheduleTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GeometricScheduleMultipliesTemperature()
+    public void GeometricScheduleMultipliesTemperature() // Verify the scenario for geometric schedule multiplies temperature.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new GeometricCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 alpha: 0.9); // Set the alpha input explicitly for GeometricCoolingSchedule.
 
@@ -27,9 +27,9 @@ public sealed class SimulatedAnnealingCoolingScheduleTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LundyMeesUsesPublishedRecurrence()
+    public void LundyMeesUsesPublishedRecurrence() // Verify the scenario for lundy mees uses published recurrence.
     { // Set up the input and exercise the contract under test.
-        var schedule =
+        var schedule = // Keep the schedule local to the operation that uses it below.
             new LundyMeesCoolingSchedule( // Construct the value used for schedule before invoking its consumers.
                 beta: 0.01); // Set the beta input explicitly for LundyMeesCoolingSchedule.
 

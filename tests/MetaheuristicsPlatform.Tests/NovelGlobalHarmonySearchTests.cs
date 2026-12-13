@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for NovelGlobalHarmonySearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesZouGaoWuLiStableIdAndPrimaryDoi()
+    public void DescriptorUsesZouGaoWuLiStableIdAndPrimaryDoi() // Verify the scenario for descriptor uses zou gao wu li stable id and primary doi.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new NovelGlobalHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -33,7 +33,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultsMatchCanonicalContinuousNghsSettings()
+    public void DefaultsMatchCanonicalContinuousNghsSettings() // Verify the scenario for defaults match canonical continuous nghs settings.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new NovelGlobalHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
@@ -49,9 +49,9 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublicParametersExcludeHmcrParAndBandwidth()
+    public void PublicParametersExcludeHmcrParAndBandwidth() // Verify the scenario for public parameters exclude hmcr par and bandwidth.
     { // Set up the input and exercise the contract under test.
-        string[] names =
+        string[] names = // Keep the names local to the operation that uses it below.
             typeof(NovelGlobalHarmonySearchParameters) // Use the result of ToArray as the names for subsequent work.
                 .GetProperties()
                 .Select(static property => property.Name) // Project each input entry to the form consumed by the next stage.
@@ -80,9 +80,9 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ReplacementIsUnconditionalEvenWithoutStrictImprovement()
+    public void ReplacementIsUnconditionalEvenWithoutStrictImprovement() // Verify the scenario for replacement is unconditional even without strict improvement.
     { // Set up the input and exercise the contract under test.
-        var callback =
+        var callback = // Keep the callback local to the operation that uses it below.
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ = // Replace the  with the value returned by Optimize.
@@ -120,9 +120,9 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MutationProbabilityOneMutatesEveryCoordinate()
+    public void MutationProbabilityOneMutatesEveryCoordinate() // Verify the scenario for mutation probability one mutates every coordinate.
     { // Set up the input and exercise the contract under test.
-        var callback =
+        var callback = // Keep the callback local to the operation that uses it below.
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ = // Replace the  with the value returned by Optimize.
@@ -150,7 +150,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
+    public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization() // Verify the scenario for one improvisation uses one evaluation after harmony memory initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -180,7 +180,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
+    public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization() // Verify the scenario for evaluation budget may stop during harmony memory initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -210,7 +210,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationIsSupported()
+    public void MaximizationIsSupported() // Verify the scenario for maximization is supported.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelGlobalHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -259,7 +259,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidMutationProbabilityIsRejected()
+    public void InvalidMutationProbabilityIsRejected() // Verify the scenario for invalid mutation probability is rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -277,9 +277,9 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesFiveDistinctHarmonySearchIdentities()
+    public void FactoryCreatesFiveDistinctHarmonySearchIdentities() // Verify the scenario for factory creates five distinct harmony search identities.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             MetaheuristicFactory
                 .Create<HarmonySearchOptimizer>(
@@ -301,7 +301,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 .Create<NovelGlobalHarmonySearchOptimizer>(
                     MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch) // Use MetaheuristicAlgorithmIds's novel global harmony search as an input to Create.
                 .Descriptor.Id
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             5, // Supply the expected value from the fixture's contract.
@@ -324,7 +324,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem CreateSphere(
+    private static ContinuousOptimizationProblem CreateSphere( // Construct the sphere consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -334,7 +334,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem CreateConstantProblem(
+    private static ContinuousOptimizationProblem CreateConstantProblem( // Construct the constant problem consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -344,7 +344,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static _ => 0.0); // Provide the callback that supplies this argument's behavior when invoked.
 
-    private static ContinuousOptimizationProblem CreateLinearProblem(
+    private static ContinuousOptimizationProblem CreateLinearProblem( // Construct the linear problem consumed by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -370,25 +370,25 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
-        public string Name =>
-            "Never";
+        public string Name => // Expose the name through this member.
+            "Never"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-            StoppingDecision.Continue(
+            StoppingDecision.Continue( // Allow this search to proceed until another applicable limit stops it.
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
     private sealed class StateCaptureCallback :
-        IOptimizationCallback<double[]>
+        IOptimizationCallback<double[]> // Provide the IOptimizationCallback<double[]> contract through this implementation.
     { // Keep scenario setup and checks for StateCaptureCallback together.
-        public OptimizationCallbackEvents Events =>
-            OptimizationCallbackEvents.IterationCompleted;
+        public OptimizationCallbackEvents Events => // Expose the events through this member.
+            OptimizationCallbackEvents.IterationCompleted; // Resolve the value returned as the events.
 
-        public List<NovelGlobalHarmonySearchState>
+        public List<NovelGlobalHarmonySearchState> // Expose the completed states through this member.
             CompletedStates { get; } =
             [];
 
@@ -400,7 +400,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
                 state.Phase ==
                     HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
-                CompletedStates.Add(
+                CompletedStates.Add( // Retain the supplied entry in the destination collection.
                     state); // Pass the current algorithm state to Add.
             } // Rejoin the enclosing operation after handling this condition.
         } // Return control to the caller after OnEvent completes.

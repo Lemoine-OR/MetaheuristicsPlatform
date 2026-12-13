@@ -19,17 +19,17 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
-$build =
-    Read-Utf8 ".github\workflows\build.yml"
+$build = # Set the build for the operations that follow.
+    Read-Utf8 ".github\workflows\build.yml" # Compute the value assigned to the build.
 
-$documentation =
-    Read-Utf8 ".github\workflows\documentation.yml"
+$documentation = # Set the documentation for the operations that follow.
+    Read-Utf8 ".github\workflows\documentation.yml" # Compute the value assigned to the documentation.
 
-$release =
-    Read-Utf8 ".github\workflows\release.yml"
+$release = # Set the release for the operations that follow.
+    Read-Utf8 ".github\workflows\release.yml" # Compute the value assigned to the release.
 
-$githubExpressionLiteral =
-    'ref: ${{ env.TARGET_SHA }}'
+$githubExpressionLiteral = # Set the github expression literal for the operations that follow.
+    'ref: ${{ env.TARGET_SHA }}' # Compute the value assigned to the github expression literal.
 
 if (-not $githubExpressionLiteral.Contains('${{')) { # Check that this source or generated artifact contains the required marker.
     throw "Release workflow topology self-test: GitHub expression literal was not preserved." # Report the missing marker so the affected input can be identified.
@@ -87,10 +87,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ($release.Contains("Build-All.ps1") -or
-    $release.Contains("Build-Validated.ps1") -or
-    $release.Contains("build-documentation.ps1") -or
-    $release.Contains("Install Doxygen") -or
-    $release.Contains("Install Graphviz")) {
+    $release.Contains("Build-Validated.ps1") -or # Look for the expected text or key in the selected input.
+    $release.Contains("build-documentation.ps1") -or # Look for the expected text or key in the selected input.
+    $release.Contains("Install Doxygen") -or # Look for the expected text or key in the selected input.
+    $release.Contains("Install Graphviz")) { # Look for the expected text or key in the selected input.
 
     throw "Release workflow topology: Create Release must consume exact-SHA validated artifacts and must not rebuild/retest/regenerate documentation." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -110,13 +110,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ($release.Contains('select(.name=="Build and Test")') -or
-    $release.Contains('select(.name=="Build Documentation")')) {
+    $release.Contains('select(.name=="Build Documentation")')) { # Look for the expected text or key in the selected input.
 
     throw "Release workflow topology: workflow runs must be identified by stable path, not display/run name." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$automaticPrerequisiteMatches =
-    [regex]::Matches(
+$automaticPrerequisiteMatches = # Set the automatic prerequisite matches for the operations that follow.
+    [regex]::Matches( # Compute the value assigned to the automatic prerequisite matches.
         $release,
         '(?m)^\s+- Build Documentation\s*$')
 
@@ -126,6 +126,6 @@ if ($automaticPrerequisiteMatches.Count -ne 1) { # Check the number of matching 
         "found $($automaticPrerequisiteMatches.Count).")
 } # Continue only with the expected number of matches.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Release workflow topology passed: Build -> Documentation -> artifact-only Release; no release-stage rebuild/retest/Doxygen." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

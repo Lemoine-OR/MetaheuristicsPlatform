@@ -19,7 +19,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.54.0") { # Check the repository version against the guard used by this validator.
@@ -27,23 +27,23 @@ if ([version]([string]$version.version) -lt [version]"0.54.0") { # Check the rep
 } # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
-    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodOperatorSelection.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs",
-    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSearchReferences.cs",
-    "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks.cs",
-    "docs\advanced-adaptive-large-neighborhood-search-catalog.json",
-    "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1",
-    "docs\pages\components\advanced-adaptive-large-neighborhood-search-components.md"
+    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodOperatorSelection.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSearchReferences.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-adaptive-large-neighborhood-search-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\components\advanced-adaptive-large-neighborhood-search-components.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced ALNS validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs" # Compute the value assigned to the optimizer.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "IAdaptiveLargeNeighborhoodOperatorSelectionStrategy",
@@ -57,8 +57,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$selection =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs"
+$selection = # Set the selection for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs" # Compute the value assigned to the selection.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "PairCoupledSegmentedRouletteOperatorSelectionStrategy",
@@ -72,8 +72,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$acceptance =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs"
+$acceptance = # Set the acceptance for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs" # Compute the value assigned to the acceptance.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "TrajectoryAcceptanceLargeNeighborhoodAdapter",
@@ -86,21 +86,21 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSearchReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSearchReferences.cs" # Compute the value assigned to the references.
 
 foreach ($doi in @(
-    "10.1002/net.21905",
-    "10.1007/s12532-021-00209-7",
-    "10.1007/s10732-018-9377-x"
+    "10.1002/net.21905", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1007/s12532-021-00209-7", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1007/s10732-018-9377-x" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "PairCoupledSegmentedRouletteLearnsJointPairWeight",
@@ -117,7 +117,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\advanced-adaptive-large-neighborhood-search-catalog.json") |
+    (Read-Utf8 "docs\advanced-adaptive-large-neighborhood-search-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([int]$catalog.implementedCount -ne 4 -or
@@ -131,19 +131,19 @@ foreach ($entry in @($catalog.entries | Where-Object formulaMode -eq "math")) { 
     } # Continue only if this validation guard passes.
 } # Complete the work for the current catalog entry before moving to the next item.
 
-$publicCatalog =
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+$publicCatalog = # Set the public catalog for the operations that follow.
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the public catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if (@($publicCatalog.algorithms).Count -lt 44) { # Check the number of matching entries before using the result.
     throw "Advanced ALNS validation: repositories at v0.54.0 or later must preserve at least the 44 public algorithms present when v0.54.0 was released." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-if (@($publicCatalog.algorithms |
+if (@($publicCatalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
     Where-Object id -eq "adaptive-large-neighborhood-search-ropke-pisinger-2006").Count -ne 1) { # Keep only the entries matching the following predicate.
     throw "Advanced ALNS validation: canonical v0.53 ALNS identity must remain unique." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Advanced ALNS validation passed: pair-coupled segmented roulette + alpha-UCB pair learning + Threshold/RTR acceptance composition; v0.54 public-algorithm floor preserved." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -15,7 +15,7 @@ public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>(
 /// <summary>Adapts a caller&apos;s initialization function to the tabu trajectory.</summary>
 /// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
-    ITabuSearchInitialSolutionGenerator<TSolution>
+    ITabuSearchInitialSolutionGenerator<TSolution> // Provide the ITabuSearchInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateTabuSearchInitialSolutionGenerator within this type.
     private readonly TabuSearchInitialSolutionFactory<TSolution> _factory;
 

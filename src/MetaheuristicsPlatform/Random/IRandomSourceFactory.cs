@@ -9,5 +9,5 @@ public interface IRandomSourceFactory
     string Id { get; } // Gets a stable implementation identifier for experiment metadata.
 
     /// <summary>Creates a new source initialized with <paramref name="seed"/>.</summary>
-    IRandomSource Create(ulong seed);
+    IRandomSource Create(ulong seed); // Construct the  consumed by the caller.
 } // End the scope of the members that make up IRandomSourceFactory.

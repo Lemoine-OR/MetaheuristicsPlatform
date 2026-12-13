@@ -246,7 +246,7 @@ public interface IExactRepairMatheuristicOptimizer<in TParameters>
 
 internal static class ExactRepairToolkit
 { // Keep the implementation and owned state for ExactRepairToolkit within this type.
-    public static IRandomSource CreateRandom(OptimizationOptions? options, out ulong seed)
+    public static IRandomSource CreateRandom(OptimizationOptions? options, out ulong seed) // Construct the random consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
@@ -254,7 +254,7 @@ internal static class ExactRepairToolkit
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    public static void ValidateDomain(IExactRepairMatheuristicDomain domain)
+    public static void ValidateDomain(IExactRepairMatheuristicDomain domain) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(domain.VariableKinds); // Apply the ThrowIfNull guard before using the current inputs.
@@ -269,7 +269,7 @@ internal static class ExactRepairToolkit
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the state consumed by the first search update.
-        MatheuristicPoint initial = domain.CreateInitial(random);
+        MatheuristicPoint initial = domain.CreateInitial(random); // Keep the initial local to the operation that uses it below.
         ValidatePoint(domain, initial, requireIntegerFeasible: true);
         return initial; // Pass the resulting initial back to the caller.
     } // End initialization after setting up the initial search state.
@@ -283,7 +283,7 @@ internal static class ExactRepairToolkit
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
 
-        MatheuristicSolveResult result =
+        MatheuristicSolveResult result = // Keep the result local to the operation that uses it below.
             domain.SolveRelaxation(request, cancellationToken); // Use the result of SolveRelaxation as the result for subsequent work.
 
         relaxationSolves++;
@@ -314,7 +314,7 @@ internal static class ExactRepairToolkit
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
 
-        MatheuristicSolveResult result =
+        MatheuristicSolveResult result = // Keep the result local to the operation that uses it below.
             domain.SolveExact(request, cancellationToken); // Use the result of SolveExact as the result for subsequent work.
 
         exactSolves++;
@@ -447,7 +447,7 @@ internal static class ExactRepairToolkit
             iterations, // Initialize the constructed value using the iteration count.
             seed); // Initialize the constructed value using the seed controlling the stochastic sequence.
 
-    private static void ValidatePoint(
+    private static void ValidatePoint( // Check the supplied state or options before letting downstream operations use them.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint point, // Receive the point through the MatheuristicPoint contract.
         bool requireIntegerFeasible) // Receive the require integer feasible through the bool contract.
@@ -469,7 +469,7 @@ internal static class ExactRepairToolkit
                 "Exact-repair point must be integer feasible."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void ValidateRequest(
+    private static void ValidateRequest( // Check the supplied state or options before letting downstream operations use them.
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         ExactRepairRequest request) // Receive the subproblem objective and restrictions imposed by the caller.
     { // Check the preconditions handled by ValidateRequest.

@@ -39,30 +39,30 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
-        double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
+        double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability; // Keep the pm local to the operation that uses it below.
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
-            MoCandidate first = MultiobjectiveToolkit.Tournament(population, random);
-            MoCandidate second = MultiobjectiveToolkit.Tournament(population, random);
-            double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex);
+            MoCandidate first = MultiobjectiveToolkit.Tournament(population, random); // Keep the first local to the operation that uses it below.
+            MoCandidate second = MultiobjectiveToolkit.Tournament(population, random); // Keep the second local to the operation that uses it below.
+            double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
             MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
-            problem.SearchSpace.Clamp(child);
-            population.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
-            List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
-            List<MoCandidate> worstFront = fronts[^1];
+            problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
+            population.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
+            List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses); // Keep the fronts local to the operation that uses it below.
+            List<MoCandidate> worstFront = fronts[^1]; // Keep the worst front local to the operation that uses it below.
             int removeIndex;
             if (worstFront.Count == 1) // Apply the case that requires these values to match.
                 removeIndex = population.IndexOf(worstFront[0]); // Refresh the remove index before downstream comparisons or updates.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                int local = Enumerable.Range(0, worstFront.Count)
+                int local = Enumerable.Range(0, worstFront.Count) // Keep the local local to the operation that uses it below.
                     .OrderBy(index => HypervolumeUtilities.Contribution(worstFront, index, problem.ObjectiveSenses)) // Apply the stated ordering key to the sequence.
                     .First();
                 removeIndex = population.IndexOf(worstFront[local]); // Refresh the remove index before downstream comparisons or updates.
             } // Finish the alternative path before continuing.
-            population.RemoveAt(removeIndex);
+            population.RemoveAt(removeIndex); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.

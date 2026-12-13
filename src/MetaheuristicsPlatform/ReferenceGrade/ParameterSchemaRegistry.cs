@@ -55,7 +55,7 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
 
         ArgumentNullException.ThrowIfNull(descriptors); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ReferenceParameterDescriptor[] items = descriptors.ToArray();
+        ReferenceParameterDescriptor[] items = descriptors.ToArray(); // Keep the items local to the operation that uses it below.
         foreach (ReferenceParameterDescriptor item in items) // Process each item from the supplied sequence.
             item.Validate();
 

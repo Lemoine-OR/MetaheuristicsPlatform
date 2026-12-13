@@ -7,11 +7,11 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// the minimum population according to consumed function evaluations.
 /// </summary>
 public sealed class LinearDePopulationSizeReductionPolicy :
-    IDePopulationSizePolicy
+    IDePopulationSizePolicy // Provide the IDePopulationSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for LinearDePopulationSizeReductionPolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>
-    public string Id =>
-        "linear-evaluation-budget";
+    public string Id => // Expose the id through this member.
+        "linear-evaluation-budget"; // Resolve the value returned as the id.
 
     /// <summary>Selects the target population size for the supplied run state.</summary>
     /// <param name="context">Run state available to the population-size schedule.</param>
@@ -22,24 +22,24 @@ public sealed class LinearDePopulationSizeReductionPolicy :
         Validate(
             in context); // Pass the context carrying run state and services to Validate.
 
-        long boundedEvaluations =
+        long boundedEvaluations = // Keep the bounded evaluations local to the operation that uses it below.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 context.FunctionEvaluations, // Project this proposed value into the permitted interval.
                 0L, // Supply the smallest value admitted by the projection.
                 context.MaximumFunctionEvaluations); // Supply the largest value admitted by the projection.
 
-        double progress =
+        double progress = // Keep the progress local to the operation that uses it below.
             (double)boundedEvaluations / // Use this value as the numerator.
             context.MaximumFunctionEvaluations; // Use this denominator to scale the numerator.
 
-        double interpolated =
+        double interpolated = // Keep the interpolated local to the operation that uses it below.
             context.InitialPopulationSize + // Include this value in the accumulated sum.
             (context.MinimumPopulationSize - // Use this value as a factor in the product.
                 context.InitialPopulationSize) * // Subtract this value from the first term.
             progress; // Use the progress as a factor in the product.
 
-        int target =
-            (int)Math.Round(
+        int target = // Keep the target local to the operation that uses it below.
+            (int)Math.Round( // Provide the initial value for the target.
                 interpolated, // Supply interpolated as input 1 to Round.
                 MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
@@ -49,7 +49,7 @@ public sealed class LinearDePopulationSizeReductionPolicy :
             context.InitialPopulationSize); // Supply the largest value admitted by the projection.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static void Validate(
+    private static void Validate( // Check the supplied state or options before letting downstream operations use them.
         in DePopulationSizeContext context) // Use the context carrying run state and services supplied by the caller.
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0) // Reject the invalid input or state before the remaining operation can use it.

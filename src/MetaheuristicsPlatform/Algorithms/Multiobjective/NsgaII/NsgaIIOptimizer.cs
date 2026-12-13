@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.NsgaII; // Keep the f
 /// <summary>Implements NSGA-II for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class NsgaIIOptimizer :
-    IMultiobjectiveOptimizer<NsgaIIParameters>
+    IMultiobjectiveOptimizer<NsgaIIParameters> // Provide the IMultiobjectiveOptimizer<NsgaIIParameters> contract through this implementation.
 { // Keep the implementation and owned state for NsgaIIOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -64,7 +64,7 @@ public sealed class NsgaIIOptimizer :
             population, // Pass the parent population to SortFronts.
             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0.0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -75,23 +75,23 @@ public sealed class NsgaIIOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            List<MoCandidate> offspring =
+            List<MoCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < // Recheck the continuation condition before performing another pass.
                    parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate firstParent =
+                MoCandidate firstParent = // Keep the first parent local to the operation that uses it below.
                     MultiobjectiveToolkit.Tournament( // Compute first parent from the inputs supplied in the following call.
                         population, // Pass the parent population to Tournament.
                         random); // Pass the caller's random stream to Tournament.
 
-                MoCandidate secondParent =
+                MoCandidate secondParent = // Keep the second parent local to the operation that uses it below.
                     MultiobjectiveToolkit.Tournament( // Compute second parent from the inputs supplied in the following call.
                         population, // Pass the parent population to Tournament.
                         random); // Pass the caller's random stream to Tournament.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         firstParent.Position, // Use firstParent's position as an input to SbxChild.
                         secondParent.Position, // Use secondParent's position as an input to SbxChild.
@@ -107,16 +107,16 @@ public sealed class NsgaIIOptimizer :
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.MutationDistributionIndex); // Use the configured mutation distribution index for this operation.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            List<MoCandidate> combined =
+            List<MoCandidate> combined = // Keep the combined local to the operation that uses it below.
                 new( // Construct the value used for combined before invoking its consumers.
                     population.Count + // Include this value in the accumulated sum.
                     offspring.Count); // Include this value in the accumulated sum.

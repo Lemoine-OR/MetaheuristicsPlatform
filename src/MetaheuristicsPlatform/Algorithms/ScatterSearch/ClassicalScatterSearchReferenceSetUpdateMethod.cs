@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 /// followed by strict quality replacement of the current worst distinct member.
 /// </summary>
 public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
-    IScatterSearchReferenceSetUpdateMethod<TSolution>
+    IScatterSearchReferenceSetUpdateMethod<TSolution> // Provide the IScatterSearchReferenceSetUpdateMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ClassicalScatterSearchReferenceSetUpdateMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
@@ -71,7 +71,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         referenceSet.Clear(); // Discard the previous contents before this storage is reused.
 
-        var ordered =
+        var ordered = // Keep the ordered local to the operation that uses it below.
             population // Use the result of ToList as the ordered for subsequent work.
                 .OrderBy( // Apply the stated ordering key to the sequence.
                     point => point, // Provide the callback that supplies this argument's behavior when invoked.
@@ -83,7 +83,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                                 sense))) // Use the objective direction as an input to the comparison.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-        var remaining =
+        var remaining = // Keep the remaining local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<TSolution>>(ordered); // Construct the value used for remaining before invoking its consumers.
 
         foreach (ScatterSearchReferencePoint<TSolution> candidate in ordered) // Process each candidate from the supplied sequence.
@@ -99,12 +99,12 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            referenceSet.Add(
+            referenceSet.Add( // Retain the supplied entry in the destination collection.
                 ClonePoint( // Use the value computed by ClonePoint as an input to Add.
                     candidate, // Pass the candidate solution to ClonePoint.
                     solutionCloner)); // Pass the solution snapshot policy to ClonePoint.
 
-            remaining.Remove(candidate);
+            remaining.Remove(candidate); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Finish the current candidate before advancing the sequence.
 
         if (referenceSet.Count < qualityReferenceSetSize) // Reject the invalid input or state before the remaining operation can use it.
@@ -115,8 +115,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
 
         while (referenceSet.Count < referenceSetSize) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            ScatterSearchReferencePoint<TSolution>? selected =
-                null;
+            ScatterSearchReferencePoint<TSolution>? selected = // Keep the selected local to the operation that uses it below.
+                null; // Provide the initial value for the selected.
 
             double selectedDistance = // Retain the selected distance for the comparison or update below.
                 double.NegativeInfinity; // Read the current negative infinity into the local selected distance.
@@ -162,12 +162,12 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     "The diversified population does not contain enough distinct solutions to fill the RefSet diversity tier."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            referenceSet.Add(
+            referenceSet.Add( // Retain the supplied entry in the destination collection.
                 ClonePoint( // Use the value computed by ClonePoint as an input to Add.
                     selected, // Supply selected as input 1 to ClonePoint.
                     solutionCloner)); // Pass the solution snapshot policy to ClonePoint.
 
-            remaining.Remove(selected);
+            remaining.Remove(selected); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Return to the condition before attempting another pass.
     } // End initialization after setting up the initial search state.
 
@@ -243,7 +243,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     { // Prepare the local state needed to produce the result of IsDuplicate.
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet) // Process each member from the supplied sequence.
         { // Handle the current member from the input sequence.
-            double value =
+            double value = // Keep the value local to the operation that uses it below.
                 CheckedDistance( // Compute value from the inputs supplied in the following call.
                     member.Solution, // Use member's solution as an input to CheckedDistance.
                     candidate, // Use the candidate solution as an input to the comparison.
@@ -261,12 +261,12 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         TSolution candidate, // Use the candidate solution supplied by the caller.
         IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
     { // Prepare the local state needed to produce the result of MinimumDistance.
-        double minimum =
+        double minimum = // Keep the minimum local to the operation that uses it below.
             double.PositiveInfinity; // Read the current positive infinity into the local minimum.
 
         foreach (ScatterSearchReferencePoint<TSolution> member in referenceSet) // Process each member from the supplied sequence.
         { // Handle the current member from the input sequence.
-            double value =
+            double value = // Keep the value local to the operation that uses it below.
                 CheckedDistance( // Compute value from the inputs supplied in the following call.
                     member.Solution, // Use member's solution as an input to CheckedDistance.
                     candidate, // Use the candidate solution as an input to the comparison.
@@ -284,7 +284,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         TSolution right, // Receive the right through the TSolution contract.
         IScatterSearchDistance<TSolution> distance) // Use the computed distance supplied by the caller.
     { // Prepare the local state needed to produce the result of CheckedDistance.
-        double value =
+        double value = // Keep the value local to the operation that uses it below.
             distance.Distance( // Compute value from the inputs supplied in the following call.
                 in left, // Pass left by read-only reference to Distance.
                 in right); // Pass right by read-only reference to Distance.

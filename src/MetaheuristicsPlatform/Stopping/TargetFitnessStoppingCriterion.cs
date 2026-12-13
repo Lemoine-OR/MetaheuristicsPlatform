@@ -30,7 +30,7 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when the state has a best solution and its objective reaches the target.
     { // Keep the evaluation state and temporary results scoped to this call.
-        bool reached = state.HasBestSolution &&
+        bool reached = state.HasBestSolution && // Keep the reached local to the operation that uses it below.
                        sense.IsTargetReached(state.BestFitness, TargetFitness); // Require this additional condition before taking the guarded path.
 
         return reached // Choose the caller-visible result according to the condition below.

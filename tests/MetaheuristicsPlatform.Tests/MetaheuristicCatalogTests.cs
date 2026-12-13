@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class MetaheuristicCatalogTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for MetaheuristicCatalogTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StableIdsAreUniqueAndNonEmpty()
+    public void StableIdsAreUniqueAndNonEmpty() // Verify the scenario for stable ids are unique and non empty.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
             MetaheuristicCatalog.All // Use the result of ToArray as the ids for subsequent work.
                 .Select(static entry => entry.Id) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
@@ -26,7 +26,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CurrentPublicAlgorithmsAreCatalogued()
+    public void CurrentPublicAlgorithmsAreCatalogued() // Verify the scenario for current public algorithms are catalogued.
     { // Set up the input and exercise the contract under test.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             MetaheuristicCatalog.All, // Supply the value or collection used by this containment assertion.
@@ -48,7 +48,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CompositionAlgorithmCanUseStableFactoryId()
+    public void CompositionAlgorithmCanUseStableFactoryId() // Verify the scenario for composition algorithm can use stable factory id.
     { // Set up the input and exercise the contract under test.
         MetaheuristicFactory.Register(
             MetaheuristicAlgorithmIds.SimulatedAnnealing, // Use MetaheuristicAlgorithmIds's simulated annealing as an input to Register.
@@ -56,7 +56,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
                 new DummyAlgorithm(),
             replace: true); // Set the replace input explicitly for Register.
 
-        DummyAlgorithm algorithm =
+        DummyAlgorithm algorithm = // Keep the algorithm local to the operation that uses it below.
             MetaheuristicFactory.Create<DummyAlgorithm>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SimulatedAnnealing); // Use MetaheuristicAlgorithmIds's simulated annealing as an input to Create.
 

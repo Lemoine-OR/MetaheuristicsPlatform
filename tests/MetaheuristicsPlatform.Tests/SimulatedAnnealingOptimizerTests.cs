@@ -10,12 +10,12 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SimulatedAnnealingOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GenericValueTypeSaFindsZeroOnSimpleQuadratic()
+    public void GenericValueTypeSaFindsZeroOnSimpleQuadratic() // Verify the scenario for generic value type sa finds zero on simple quadratic.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(); // Use the result of CreateOptimizer as the optimizer for subsequent work.
 
-        OptimizationResult<IntSolution> result =
+        OptimizationResult<IntSolution> result = // Keep the result local to the operation that uses it below.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new QuadraticProblem(), // Construct the value consumed as input 1 to Optimize.
                 new SimulatedAnnealingParameters // Construct the value consumed as input 2 to Optimize.
@@ -46,10 +46,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<IntSolution> first =
+        OptimizationResult<IntSolution> first = // Keep the first local to the operation that uses it below.
             Run(123456UL); // Use the result of Run as the first for subsequent work.
 
-        OptimizationResult<IntSolution> second =
+        OptimizationResult<IntSolution> second = // Keep the second local to the operation that uses it below.
             Run(123456UL); // Use the result of Run as the second for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -70,9 +70,9 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorIsGenericSingleSolutionTrajectoryAlgorithm()
+    public void DescriptorIsGenericSingleSolutionTrajectoryAlgorithm() // Verify the scenario for descriptor is generic single solution trajectory algorithm.
     { // Set up the input and exercise the contract under test.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             CreateOptimizer() // Compute the implementation descriptor using the operation and inputs below.
                 .Descriptor;
 
@@ -120,10 +120,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static SimulatedAnnealingOptimizer<
-        IntSolution,
-        AddMove,
-        int> CreateOptimizer() =>
+    private static SimulatedAnnealingOptimizer< // Construct the optimizer consumed by the caller.
+        IntSolution, // Bind SimulatedAnnealingOptimizer's generic slot 1 to IntSolution.
+        AddMove, // Bind SimulatedAnnealingOptimizer's generic slot 2 to AddMove.
+        int> CreateOptimizer() => // Bind SimulatedAnnealingOptimizer's generic slot 3 to int.
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>( // Construct the value consumed as input 1 to the enclosing constructor.
                 static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -139,10 +139,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         int Delta); // Receive the delta through the int contract.
 
     private sealed class QuadraticProblem :
-        IOptimizationProblem<IntSolution>
+        IOptimizationProblem<IntSolution> // Provide the IOptimizationProblem<IntSolution> contract through this implementation.
     { // Keep scenario setup and checks for QuadraticProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(
             IntSolution solution) => // Use the solution representation supplied by the caller.
@@ -152,10 +152,10 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
     private sealed class TowardZeroNeighborhood :
         IStochasticNeighborhood<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IStochasticNeighborhood's generic slot 1 to IntSolution.
+            AddMove> // Bind IStochasticNeighborhood's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for TowardZeroNeighborhood together.
-        public bool TrySampleMove(
+        public bool TrySampleMove( // Attempt sample move and expose the outcome to the caller.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out AddMove move) // Return the move through this output parameter.
@@ -173,9 +173,9 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
     private sealed class AddMoveOperator :
         IReversibleMoveOperator<
-            IntSolution,
-            AddMove,
-            int>
+            IntSolution, // Bind IReversibleMoveOperator's generic slot 1 to IntSolution.
+            AddMove, // Bind IReversibleMoveOperator's generic slot 2 to AddMove.
+            int> // Bind IReversibleMoveOperator's generic slot 3 to int.
     { // Keep scenario setup and checks for AddMoveOperator together.
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
@@ -205,16 +205,16 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
     private sealed class QuadraticDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
+            AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move, // Receive the move through the AddMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            int value =
+            int value = // Keep the value local to the operation that uses it below.
                 solution.Value + // Include this value in the accumulated sum.
                 move.Delta; // Include this value in the accumulated sum.
 

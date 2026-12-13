@@ -13,10 +13,10 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// <typeparam name="TUndo">Undo token produced when applying a move.</typeparam>
 /// <typeparam name="TEnumerator">Value-type cursor over proposed moves.</typeparam>
 public abstract class LocalSearchOptimizerBase<
-    TSolution,
-    TMove,
-    TUndo,
-    TEnumerator> : IMetaheuristic<TSolution, LocalSearchParameters>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TEnumerator> : IMetaheuristic<TSolution, LocalSearchParameters> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for LocalSearchOptimizerBase within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
@@ -79,11 +79,11 @@ public abstract class LocalSearchOptimizerBase<
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<TSolution>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
         TSolution solution = _initialGenerator.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
         double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
@@ -91,7 +91,7 @@ public abstract class LocalSearchOptimizerBase<
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             return context.Complete(stop); // Finalize optimization through the shared context so its accounting is retained.
 
-        var procedure = new MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>(
+        var procedure = new MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>( // Keep the procedure local to the operation that uses it below.
             _neighborhood, // Supply _neighborhood as input 1 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
             _moveOperator, // Supply _moveOperator as input 2 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
             _selectionPolicy, // Supply _selectionPolicy as input 3 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
@@ -99,7 +99,7 @@ public abstract class LocalSearchOptimizerBase<
             _moveApplicability, // Supply _moveApplicability as input 5 to MoveLocalSearchProcedure<TSolution, TMove, TUndo, TEnumerator>.
             parameters.MaximumAcceptedMoves); // Use the configured maximum accepted moves for this operation.
 
-        LocalSearchProcedureResult result = procedure.Improve(
+        LocalSearchProcedureResult result = procedure.Improve( // Keep the result local to the operation that uses it below.
             ref solution, // Pass the solution representation to Improve.
             fitness, // Pass the fitness data to Improve.
             context, // Pass the context carrying run state and services to Improve.
@@ -109,8 +109,8 @@ public abstract class LocalSearchOptimizerBase<
         if (result.StoppingDecision.ShouldStop)
             return context.Complete(result.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
 
-        string criterion = result.IsLocalOptimum ? "LocalOptimum" : "MaximumAcceptedMoves";
-        string message = result.IsLocalOptimum
+        string criterion = result.IsLocalOptimum ? "LocalOptimum" : "MaximumAcceptedMoves"; // Keep the criterion local to the operation that uses it below.
+        string message = result.IsLocalOptimum // Keep the message local to the operation that uses it below.
             ? "No strictly improving move remains in the configured neighborhood." // Use this value when the preceding condition holds.
             : "The configured accepted-move limit was reached."; // Use this alternative when the preceding condition fails.
         return context.Complete(StoppingDecision.Stop(criterion, message)); // Finalize optimization through the shared context so its accounting is retained.
@@ -119,10 +119,10 @@ public abstract class LocalSearchOptimizerBase<
 
 /// <summary>Steepest-descent / best-improvement local search.</summary>
 public sealed class BestImprovementLocalSearchOptimizer<
-    TSolution,
-    TMove,
-    TUndo,
-    TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for BestImprovementLocalSearchOptimizer within this type.
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
@@ -159,10 +159,10 @@ public sealed class BestImprovementLocalSearchOptimizer<
 
 /// <summary>First-descent / first-improvement local search.</summary>
 public sealed class FirstImprovementLocalSearchOptimizer<
-    TSolution,
-    TMove,
-    TUndo,
-    TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TEnumerator> : LocalSearchOptimizerBase<TSolution, TMove, TUndo, TEnumerator> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for FirstImprovementLocalSearchOptimizer within this type.
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>

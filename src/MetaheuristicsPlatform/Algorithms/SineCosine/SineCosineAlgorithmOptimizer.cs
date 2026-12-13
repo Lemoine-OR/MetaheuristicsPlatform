@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.SineCosine; // Keep the following ty
 /// <summary>Implements Sine Cosine Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization with sine/cosine oscillation around the best destination</remarks>
 public sealed class SineCosineAlgorithmOptimizer :
-    IMetaheuristic<double[], SineCosineAlgorithmParameters>
+    IMetaheuristic<double[], SineCosineAlgorithmParameters> // Provide the IMetaheuristic<double[], SineCosineAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for SineCosineAlgorithmOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,18 +58,18 @@ public sealed class SineCosineAlgorithmOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("SCA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
-        int n = parameters.PopulationSize;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("SCA requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
-        double[][] agents = CreatePopulation(n, dimension);
-        double[][] next = CreatePopulation(n, dimension);
+        double[][] agents = CreatePopulation(n, dimension); // Keep the agents local to the operation that uses it below.
+        double[][] next = CreatePopulation(n, dimension); // Keep the next local to the operation that uses it below.
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             problem, // Pass the problem definition to OptimizationContext<double[]>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
@@ -78,7 +78,7 @@ public sealed class SineCosineAlgorithmOptimizer :
             callback, // Pass the progress observer to OptimizationContext<double[]>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state = new SineCosineAlgorithmState(
+        var state = new SineCosineAlgorithmState( // Keep the state local to the operation that uses it below.
             0, // Supply this fixed value at argument 1 of SineCosineAlgorithmState.
             SineCosineAlgorithmPhase.Initialization, // Read the initialization value for SineCosineAlgorithmState.
             n, // Carry the computed n into SineCosineAlgorithmState.
@@ -91,7 +91,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, agents[i]);
             objectives[i] = context.Evaluate(agents[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -105,10 +105,10 @@ public sealed class SineCosineAlgorithmOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
-            double[] destination = (double[])agents[bestIndex].Clone();
+            double[] destination = (double[])agents[bestIndex].Clone(); // Keep the destination local to the operation that uses it below.
 
-            double sourceTime = iteration - 1.0;
-            double r1 =
+            double sourceTime = iteration - 1.0; // Keep the source time local to the operation that uses it below.
+            double r1 = // Keep the r1 local to the operation that uses it below.
                 parameters.InitialAmplitude * // Use this value as a factor in the product.
                 (1.0 - sourceTime / parameters.MaximumIterations); // Use this value as a factor in the product.
 
@@ -123,13 +123,13 @@ public sealed class SineCosineAlgorithmOptimizer :
             { // Process the current item selected by the i index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    double r2 = 2.0 * Math.PI * context.Random.NextDouble();
-                    double r3 = 2.0 * context.Random.NextDouble();
-                    double r4 = context.Random.NextDouble();
+                    double r2 = 2.0 * Math.PI * context.Random.NextDouble(); // Keep the r2 local to the operation that uses it below.
+                    double r3 = 2.0 * context.Random.NextDouble(); // Keep the r3 local to the operation that uses it below.
+                    double r4 = context.Random.NextDouble(); // Keep the r4 local to the operation that uses it below.
                     double distance = Math.Abs( // Compute the computed distance once for the operations that follow.
                         r3 * destination[d] - agents[i][d]); // Pass the difference of these values to Abs.
 
-                    double oscillation =
+                    double oscillation = // Keep the oscillation local to the operation that uses it below.
                         r4 < 0.5 // Resolve oscillation using the condition that selects the appropriate value.
                             ? Math.Sin(r2) // Use this value when the preceding condition holds.
                             : Math.Cos(r2); // Use this alternative when the preceding condition fails.
@@ -141,7 +141,7 @@ public sealed class SineCosineAlgorithmOptimizer :
 
                 searchSpace.Clamp(next[i]);
                 objectives[i] = context.Evaluate(next[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-                RequireFinite(objectives[i]);
+                RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -160,8 +160,8 @@ public sealed class SineCosineAlgorithmOptimizer :
 
             context.CompleteIteration(state.BestFitness, state);
 
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
-            if (iterationStop.ShouldStop)
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -172,7 +172,7 @@ public sealed class SineCosineAlgorithmOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreatePopulation(int count, int dimension)
+    private static double[][] CreatePopulation(int count, int dimension) // Construct the population consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreatePopulation.
         double[][] population = new double[count][]; // Allocate storage for the parent population before filling its entries.
         for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
@@ -191,7 +191,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("SCA requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

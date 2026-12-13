@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 
 /// <summary>Independent per-bit mutation for boolean arrays.</summary>
 public sealed class BitFlipGeneticMutationMethod :
-    IGeneticMutationMethod<bool[]>
+    IGeneticMutationMethod<bool[]> // Provide the IGeneticMutationMethod<bool[]> contract through this implementation.
 { // Keep the implementation and owned state for BitFlipGeneticMutationMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="perBitProbability">Probability of attempting to flip each bit.</param>
@@ -46,7 +46,7 @@ public sealed class BitFlipGeneticMutationMethod :
         return solution; // Return the solution representation to the caller.
     } // End Mutate after resolving its result or failure path.
 
-    internal static void ValidateProbability(
+    internal static void ValidateProbability( // Check the supplied state or options before letting downstream operations use them.
         double probability, // Receive the probability through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
@@ -64,7 +64,7 @@ public sealed class BitFlipGeneticMutationMethod :
 /// Bounds use an inclusive lower endpoint and an exclusive upper endpoint.
 /// </summary>
 public sealed class IntegerRandomResetGeneticMutationMethod :
-    IGeneticMutationMethod<int[]>
+    IGeneticMutationMethod<int[]> // Provide the IGeneticMutationMethod<int[]> contract through this implementation.
 { // Keep the implementation and owned state for IntegerRandomResetGeneticMutationMethod within this type.
     private readonly int[] _inclusiveLowerBounds;
     private readonly int[] _exclusiveUpperBounds;
@@ -106,7 +106,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
                     "Each integer mutation interval must be non-empty."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            long intervalWidth =
+            long intervalWidth = // Keep the interval width local to the operation that uses it below.
                 (long)_exclusiveUpperBounds[index] - // Use this value as the starting value of the difference.
                 _inclusiveLowerBounds[index]; // Subtract this value from the first term.
 
@@ -161,14 +161,14 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
             if (random.NextDouble() >= PerGeneProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            int range = checked(upper - lower);
+            int range = checked(upper - lower); // Keep the range local to the operation that uses it below.
 
             if (range <= 1) // Enter this case when the value reaches the lower side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            int currentOffset = current - lower;
-            int sampled = random.NextInt32(range - 1);
-            int newOffset =
+            int currentOffset = current - lower; // Keep the current offset local to the operation that uses it below.
+            int sampled = random.NextInt32(range - 1); // Keep the sampled local to the operation that uses it below.
+            int newOffset = // Keep the new offset local to the operation that uses it below.
                 sampled >= currentOffset // Resolve new offset using the condition that selects the appropriate value.
                     ? sampled + 1 // Use this value when the preceding condition holds.
                     : sampled; // Use this alternative when the preceding condition fails.
@@ -182,7 +182,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
 
 /// <summary>Swaps two distinct positions in an array once per mutation invocation.</summary>
 public sealed class SwapGeneticMutationMethod<T> :
-    IGeneticMutationMethod<T[]>
+    IGeneticMutationMethod<T[]> // Provide the IGeneticMutationMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for SwapGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -200,8 +200,8 @@ public sealed class SwapGeneticMutationMethod<T> :
         if (solution.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return solution; // Return the solution representation to the caller.
 
-        int first = random.NextInt32(solution.Length);
-        int second = random.NextInt32(solution.Length - 1);
+        int first = random.NextInt32(solution.Length); // Keep the first local to the operation that uses it below.
+        int second = random.NextInt32(solution.Length - 1); // Keep the second local to the operation that uses it below.
 
         if (second >= first) // Enter this case when the value reaches the upper side of the comparison boundary.
             second++;
@@ -215,7 +215,7 @@ public sealed class SwapGeneticMutationMethod<T> :
 
 /// <summary>Reverses one non-empty contiguous segment once per mutation invocation.</summary>
 public sealed class InversionGeneticMutationMethod<T> :
-    IGeneticMutationMethod<T[]>
+    IGeneticMutationMethod<T[]> // Provide the IGeneticMutationMethod<T[]> contract through this implementation.
 { // Keep the implementation and owned state for InversionGeneticMutationMethod within this type.
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
@@ -233,14 +233,14 @@ public sealed class InversionGeneticMutationMethod<T> :
         if (solution.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return solution; // Return the solution representation to the caller.
 
-        int left = random.NextInt32(solution.Length - 1);
-        int right =
+        int left = random.NextInt32(solution.Length - 1); // Keep the left local to the operation that uses it below.
+        int right = // Keep the right local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 left + 1, // Set the inclusive lower endpoint of the integer draw.
                 solution.Length + 1); // Set the exclusive upper endpoint of the integer draw.
 
-        int low = left;
-        int high = right - 1;
+        int low = left; // Keep the low local to the operation that uses it below.
+        int high = right - 1; // Keep the high local to the operation that uses it below.
 
         while (low < high) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -258,7 +258,7 @@ public sealed class InversionGeneticMutationMethod<T> :
 /// Independent bounded Gaussian mutation for real vectors, using projection to configured bounds.
 /// </summary>
 public sealed class BoundedGaussianGeneticMutationMethod :
-    IGeneticMutationMethod<double[]>
+    IGeneticMutationMethod<double[]> // Provide the IGeneticMutationMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedGaussianGeneticMutationMethod within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
@@ -325,7 +325,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Rejoin the enclosing operation after handling this condition.
 
-            double z =
+            double z = // Keep the z local to the operation that uses it below.
                 RealMutationUtilities.NextStandardNormal(random); // Use the result of NextStandardNormal as the z for subsequent work.
 
             solution[index] = // Write the indexed entry from the solution representation into its indexed slot.
@@ -341,7 +341,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
 
 /// <summary>Bounded polynomial mutation for real vectors.</summary>
 public sealed class BoundedPolynomialGeneticMutationMethod :
-    IGeneticMutationMethod<double[]>
+    IGeneticMutationMethod<double[]> // Provide the IGeneticMutationMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedPolynomialGeneticMutationMethod within this type.
     private readonly double[] _lowerBounds;
     private readonly double[] _upperBounds;
@@ -395,8 +395,8 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             _upperBounds, // Supply _upperBounds as input 3 to ValidateSolution.
             random); // Pass the caller's random stream to ValidateSolution.
 
-        double mutationPower =
-            1.0 / (DistributionIndex + 1.0);
+        double mutationPower = // Keep the mutation power local to the operation that uses it below.
+            1.0 / (DistributionIndex + 1.0); // Provide the initial value for the mutation power.
 
         for (int index = 0; // Process the indexed range using index to select the current entry.
              index < solution.Length; // Keep this pass within the range ending at solution.Length.
@@ -414,18 +414,18 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Rejoin the enclosing operation after handling this condition.
 
-            double value = solution[index];
-            double range = upper - lower;
-            double delta1 = (value - lower) / range;
-            double delta2 = (upper - value) / range;
-            double randomValue = random.NextDouble();
+            double value = solution[index]; // Keep the value local to the operation that uses it below.
+            double range = upper - lower; // Keep the range local to the operation that uses it below.
+            double delta1 = (value - lower) / range; // Keep the delta1 local to the operation that uses it below.
+            double delta2 = (upper - value) / range; // Keep the delta2 local to the operation that uses it below.
+            double randomValue = random.NextDouble(); // Keep the random value local to the operation that uses it below.
             double deltaQ;
 
             if (randomValue <= 0.5) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
-                double xy = 1.0 - delta1;
-                double term =
-                    2.0 * randomValue +
+                double xy = 1.0 - delta1; // Keep the xy local to the operation that uses it below.
+                double term = // Keep the term local to the operation that uses it below.
+                    2.0 * randomValue + // Provide the initial value for the term.
                     (1.0 - 2.0 * randomValue) * // Use this value as a factor in the product.
                     Math.Pow(xy, DistributionIndex + 1.0); // Use this value as a factor in the product.
 
@@ -434,9 +434,9 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                double xy = 1.0 - delta2;
-                double term =
-                    2.0 * (1.0 - randomValue) +
+                double xy = 1.0 - delta2; // Keep the xy local to the operation that uses it below.
+                double term = // Keep the term local to the operation that uses it below.
+                    2.0 * (1.0 - randomValue) + // Provide the initial value for the term.
                     2.0 * (randomValue - 0.5) * // Add this contribution to the preceding terms.
                     Math.Pow(xy, DistributionIndex + 1.0); // Use this value as a factor in the product.
 
@@ -489,7 +489,7 @@ internal static class RealMutationUtilities
         return (lower, upper);
     } // Finish the transfer before its destination is used by subsequent operations.
 
-    public static void ValidateSolution(
+    public static void ValidateSolution( // Check the supplied state or options before letting downstream operations use them.
         double[] solution, // Use the solution representation supplied by the caller.
         IReadOnlyList<double> lowerBounds, // Receive the lower bounds through the IReadOnlyList<double> contract.
         IReadOnlyList<double> upperBounds, // Receive the upper bounds through the IReadOnlyList<double> contract.
@@ -523,8 +523,8 @@ internal static class RealMutationUtilities
     public static double NextStandardNormal(
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of NextStandardNormal.
-        double u1 = 1.0 - random.NextDouble();
-        double u2 = random.NextDouble();
+        double u1 = 1.0 - random.NextDouble(); // Keep the u1 local to the operation that uses it below.
+        double u2 = random.NextDouble(); // Keep the u2 local to the operation that uses it below.
 
         return Math.Sqrt(-2.0 * Math.Log(u1)) * // Return the computed value without retaining local intermediate state.
                Math.Cos(2.0 * Math.PI * u2); // Use this value as a factor in the product.

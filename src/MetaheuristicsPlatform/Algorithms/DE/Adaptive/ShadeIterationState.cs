@@ -18,8 +18,8 @@ public readonly record struct ShadeIterationState(
     double MeanMemoryCrossoverProbability) // Mean crossover probability in adaptation memory.
 { // Keep the implementation and owned state for ShadeIterationState within this type.
     /// <summary>Fraction of trials classified as successful.</summary>
-    public double SuccessRatio =>
-        PopulationSize == 0
+    public double SuccessRatio => // Expose the success ratio through this member.
+        PopulationSize == 0 // Resolve the value returned as the success ratio.
             ? 0.0 // Use this value when the preceding condition holds.
             : (double)SuccessfulTrials / // Use this alternative when the preceding condition fails.
               PopulationSize; // Use this denominator to scale the numerator.

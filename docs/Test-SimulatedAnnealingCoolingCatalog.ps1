@@ -23,7 +23,7 @@ if ($entries.Count -lt 13) { # Check the number of matching entries before using
     throw "SA cooling catalog validation: expected at least 13 reviewed entries." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-$requiredFields = @(
+$requiredFields = @( # Set the required fields for the operations that follow.
     "id",
     "name",
     "availability",
@@ -37,9 +37,9 @@ $requiredFields = @(
     "source"
 ) # Finish collecting the inputs for the next operation.
 
-$ids = @{}
-$implemented = 0
-$reviewedComposite = 0
+$ids = @{} # Set the ids for the operations that follow.
+$implemented = 0 # Set the implemented for the operations that follow.
+$reviewedComposite = 0 # Set the reviewed composite for the operations that follow.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
     Join-Path $Root "docs\pages\components\simulated-annealing-cooling-schedules.md" # Resolve the child location relative to the selected base path.
@@ -52,7 +52,7 @@ $page = # Hold the rendered page text for the checks or updates below.
     Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
 if ($page.Contains("\(") -or
-    $page.Contains("\)")) {
+    $page.Contains("\)")) { # Look for the expected text or key in the selected input.
     throw "SA cooling catalog validation: Doxygen Markdown must use \f$...\f$ for inline mathematics, not \(...\)." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
@@ -63,7 +63,7 @@ if (-not (Test-Path -LiteralPath $coolingDocumentationBuilderPath)) { # Check th
     throw "SA cooling catalog validation: missing SA cooling documentation builder." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$coolingDocumentationBuilderSource =
+$coolingDocumentationBuilderSource = # Set the cooling documentation builder source for the operations that follow.
     Get-Content -LiteralPath $coolingDocumentationBuilderPath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
@@ -89,17 +89,17 @@ foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$opti
     } # Continue only after the required path has been found.
 } # Complete the work for the current source or artifact path before moving to the next item.
 
-$enumSource = Get-Content -LiteralPath $enumPath -Raw -Encoding UTF8
-$idsSource = Get-Content -LiteralPath $idsPath -Raw -Encoding UTF8
-$runtimeCatalogSource = Get-Content -LiteralPath $runtimeCatalogPath -Raw -Encoding UTF8
-$parametersSource = Get-Content -LiteralPath $parametersPath -Raw -Encoding UTF8
-$optimizerSource = Get-Content -LiteralPath $optimizerPath -Raw -Encoding UTF8
+$enumSource = Get-Content -LiteralPath $enumPath -Raw -Encoding UTF8 # Set the enum source for the operations that follow.
+$idsSource = Get-Content -LiteralPath $idsPath -Raw -Encoding UTF8 # Set the ids source for the operations that follow.
+$runtimeCatalogSource = Get-Content -LiteralPath $runtimeCatalogPath -Raw -Encoding UTF8 # Set the runtime catalog source for the operations that follow.
+$parametersSource = Get-Content -LiteralPath $parametersPath -Raw -Encoding UTF8 # Set the parameters source for the operations that follow.
+$optimizerSource = Get-Content -LiteralPath $optimizerPath -Raw -Encoding UTF8 # Set the optimizer source for the operations that follow.
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     foreach ($field in $requiredFields) { # Handle each entry in the supplied collection before moving to the next one.
-        $value = $entry.$field
+        $value = $entry.$field # Set the value for the operations that follow.
         if ($null -eq $value -or
-            [string]::IsNullOrWhiteSpace([string]$value)) {
+            [string]::IsNullOrWhiteSpace([string]$value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
             throw "SA cooling catalog validation: '$($entry.id)' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
     } # Finish the per-entry work before advancing the enumeration.
@@ -115,7 +115,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         throw "SA cooling catalog validation: scientific page is missing stable ID '$id'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $doi = [string]$entry.doi
+    $doi = [string]$entry.doi # Set the doi for the operations that follow.
     if (-not [string]::IsNullOrWhiteSpace($doi) -and
         -not $page.Contains($doi)) {
         throw "SA cooling catalog validation: scientific page is missing DOI '$doi' for '$id'." # Report the missing marker so the affected input can be identified.
@@ -126,9 +126,9 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             $implemented++
 
             foreach ($field in @("kind","implementationClass","sourcePath")) { # Handle each entry in the supplied collection before moving to the next one.
-                $value = $entry.$field
+                $value = $entry.$field # Set the value for the operations that follow.
                 if ($null -eq $value -or
-                    [string]::IsNullOrWhiteSpace([string]$value)) {
+                    [string]::IsNullOrWhiteSpace([string]$value)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
                     throw "SA cooling catalog validation: implemented entry '$id' is missing '$field'." # Stop before proceeding with invalid or incomplete inputs.
                 } # Continue only if this validation guard passes.
             } # Finish the per-entry work before advancing the enumeration.
@@ -140,15 +140,15 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
                 throw "SA cooling catalog validation: source path does not exist for '$id': '$($entry.sourcePath)'." # Report the missing path as a validation failure.
             } # Continue only after the required path has been found.
 
-            $implementationSource =
+            $implementationSource = # Set the implementation source for the operations that follow.
                 Get-Content -LiteralPath $sourcePath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
             if (-not $implementationSource.Contains("public string Id")) { # Check that this source or generated artifact contains the required marker.
                 throw "SA cooling catalog validation: implementation '$($entry.implementationClass)' does not expose the required cooling-schedule Id contract." # Report the missing marker so the affected input can be identified.
             } # Continue only after the expected content has been found.
 
-            $kindToken =
-                "SimulatedAnnealingCoolingScheduleKind.$([string]$entry.kind)"
+            $kindToken = # Set the kind token for the operations that follow.
+                "SimulatedAnnealingCoolingScheduleKind.$([string]$entry.kind)" # Compute the value assigned to the kind token.
 
             if (-not $parametersSource.Contains($kindToken)) { # Check that this source or generated artifact contains the required marker.
                 throw "SA cooling catalog validation: parameter factory is missing '$kindToken'." # Report the missing marker so the affected input can be identified.
@@ -169,7 +169,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             if (-not $idsSource.Contains('"' + $id + '"')) { # Check that this source or generated artifact contains the required marker.
                 throw "SA cooling catalog validation: stable ID '$id' is missing from SimulatedAnnealingCoolingScheduleIds." # Report the missing marker so the affected input can be identified.
             } # Continue only after the expected content has been found.
-        }
+        } # Finish producing the outcome of this selected case.
 
         "reviewed-composite" {
             $reviewedComposite++
@@ -177,11 +177,11 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             if (-not [string]::IsNullOrWhiteSpace([string]$entry.sourcePath)) { # Check the stated validation precondition.
                 throw "SA cooling catalog validation: reviewed-composite entry '$id' must not pretend to have an implementation source path." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
-        }
+        } # Finish producing the outcome of this selected case.
 
         default {
             throw "SA cooling catalog validation: unsupported availability '$($entry.availability)' for '$id'."
-        }
+        } # Finish producing the outcome of this selected case.
     }
 } # Complete the work for the current catalog entry before moving to the next item.
 
@@ -215,7 +215,7 @@ $version = # Read the repository version associated with the documentation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version # Retain the version text for rendering or validation.
-$versionMatch = [System.Text.RegularExpressions.Regex]::Match(
+$versionMatch = [System.Text.RegularExpressions.Regex]::Match( # Set the version match for the operations that follow.
     $versionText,
     '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
 
@@ -223,11 +223,11 @@ if (-not $versionMatch.Success) { # Check the repository version against the gua
     throw "SA cooling catalog validation: version.json contains unsupported version '$versionText'." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$repositoryVersion = [System.Version]::new(
+$repositoryVersion = [System.Version]::new( # Set the repository version for the operations that follow.
     [int]$versionMatch.Groups['major'].Value,
     [int]$versionMatch.Groups['minor'].Value,
     [int]$versionMatch.Groups['patch'].Value)
-$minimumSupportedVersion = [System.Version]::new(0, 20, 0)
+$minimumSupportedVersion = [System.Version]::new(0, 20, 0) # Set the minimum supported version for the operations that follow.
 
 if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated validation precondition.
     throw "SA cooling catalog validation: the scientific cooling catalog requires repository version 0.20.0 or later." # Stop before proceeding with invalid or incomplete inputs.

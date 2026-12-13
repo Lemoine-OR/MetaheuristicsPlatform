@@ -8,21 +8,21 @@ public sealed class GraspParameters : IMetaheuristicParameters
     /// <summary>
     /// Maximum number of complete construction + local-search GRASP iterations.
     /// </summary>
-    public int MaximumIterations { get; set; } = 100;
+    public int MaximumIterations { get; set; } = 100; // Expose the maximum iterations through this member.
 
     /// <summary>
     /// Threshold-RCL greediness/randomization parameter in [0,1].
     /// Alpha=0 keeps only greedily best ties; alpha=1 admits the complete candidate list.
     /// </summary>
-    public double Alpha { get; set; } = 0.2;
+    public double Alpha { get; set; } = 0.2; // Expose the alpha through this member.
 
     /// <summary>
     /// Safety limit for the number of components accepted during one construction phase.
     /// </summary>
-    public int MaximumConstructionSteps { get; set; } = int.MaxValue;
+    public int MaximumConstructionSteps { get; set; } = int.MaxValue; // Expose the maximum construction steps through this member.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
         { // Stop at the input or state boundary when the preceding guard fails.

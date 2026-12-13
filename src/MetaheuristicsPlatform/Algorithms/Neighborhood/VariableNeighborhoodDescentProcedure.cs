@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 /// restarts the sequence at the first neighborhood; otherwise the next neighborhood is tried.
 /// </summary>
 public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
-    ILocalSearchProcedure<TSolution>
+    ILocalSearchProcedure<TSolution> // Provide the ILocalSearchProcedure<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentProcedure within this type.
     private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods;
     private readonly int _maximumNeighborhoodRestarts;
@@ -49,7 +49,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
     public int NeighborhoodCount => _neighborhoods.Length; // Number of ordered local-search neighborhoods.
 
     /// <inheritdoc />
-    public LocalSearchProcedureResult Improve(
+    public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
@@ -60,16 +60,16 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
         int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
-        int restarts = 0;
+        int restarts = 0; // Keep the restarts local to the operation that uses it below.
         long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
         while (neighborhoodIndex < _neighborhoods.Length) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double beforeFitness = currentFitness;
+            double beforeFitness = currentFitness; // Keep the before fitness local to the operation that uses it below.
 
-            LocalSearchProcedureResult result =
+            LocalSearchProcedureResult result = // Keep the result local to the operation that uses it below.
                 _neighborhoods[neighborhoodIndex].Improve( // Compute result from the inputs supplied in the following call.
                     ref solution, // Pass the solution representation to Improve.
                     currentFitness, // Pass the current fitness to Improve.
@@ -109,7 +109,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
                 neighborhoodIndex++; // Advance the neighborhood index before processing the next candidate.
             } // Finish the alternative path before continuing.
 
-            var state = new VariableNeighborhoodDescentState(
+            var state = new VariableNeighborhoodDescentState( // Keep the state local to the operation that uses it below.
                 NeighborhoodIndex: // Set the neighborhood index input explicitly for VariableNeighborhoodDescentState.
                     Math.Min(neighborhoodIndex + 1, _neighborhoods.Length), // Compute the current algorithm state using the operation and inputs below.
                 NeighborhoodCount: _neighborhoods.Length, // Set the neighborhood count input explicitly for VariableNeighborhoodDescentState.

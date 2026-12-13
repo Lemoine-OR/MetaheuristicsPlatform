@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class InertiaWeightPsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for InertiaWeightPsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new InertiaWeightParticleSwarmOptimizer();
+        var optimizer = new InertiaWeightParticleSwarmOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/ICEC.1998.699146"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<InertiaWeightParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm)); // Require a result to be available for the test.

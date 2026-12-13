@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// the current temperature level.
 /// </remarks>
 public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
-    ISimulatedAnnealingStatisticalCoolingSchedule
+    ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for AartsVanLaarhovenStatisticalCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="delta">Parameter controlling the magnitude of the statistical temperature update.</param>
@@ -31,8 +31,8 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     public double Delta { get; } // The statistical-distance parameter controlling the cooling step.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.AartsVanLaarhoven1985;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.AartsVanLaarhoven1985; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
@@ -40,7 +40,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
-        double sigma =
+        double sigma = // Keep the sigma local to the operation that uses it below.
             RequireStandardDeviation( // Compute sigma from the inputs supplied in the following call.
                 in context); // Pass the context carrying run state and services to RequireStandardDeviation.
 
@@ -49,7 +49,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
             return 0.0;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             1.0 + // Include this value in the accumulated sum.
             context.CurrentTemperature * // Use this value as a factor in the product.
             Math.Log( // Use this value as a factor in the product.
@@ -72,7 +72,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
                 "Aarts-van Laarhoven cooling requires at least two objective samples in the completed temperature level."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        double variance =
+        double variance = // Keep the variance local to the operation that uses it below.
             context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.

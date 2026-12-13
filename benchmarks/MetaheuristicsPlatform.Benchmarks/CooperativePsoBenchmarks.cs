@@ -16,10 +16,10 @@ public class CooperativePsoScientificBenchmarks // Keep the benchmark operation 
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner = new(); // Reuse the snapshot policy that copies mutable decision vectors.
-    private readonly CooperativePsoParameters _parameters = new CooperativePsoParameters { SubswarmCount = 6, SubswarmSize = 10, MaximumIterations = 10 };
+    private readonly CooperativePsoParameters _parameters = new CooperativePsoParameters { SubswarmCount = 6, SubswarmSize = 10, MaximumIterations = 10 }; // Retain the fixture's parameters for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Optimize() =>
+    public double Optimize() => // Run the configured search and return the benchmark's numeric result.
         new CooperativeParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

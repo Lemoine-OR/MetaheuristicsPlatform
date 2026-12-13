@@ -8,40 +8,40 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
     { // Perform this calculation using local intermediate values.
         ArgumentNullException.ThrowIfNull(graph); // Apply the ThrowIfNull guard before using the current inputs.
 
-        int n = graph.NodeCount;
-        int[] degrees = new int[n];
-        int minDegree = int.MaxValue;
-        int maxDegree = int.MinValue;
-        long degreeSum = 0;
+        int n = graph.NodeCount; // Keep the n local to the operation that uses it below.
+        int[] degrees = new int[n]; // Keep the degrees local to the operation that uses it below.
+        int minDegree = int.MaxValue; // Keep the min degree local to the operation that uses it below.
+        int maxDegree = int.MinValue; // Keep the max degree local to the operation that uses it below.
+        long degreeSum = 0; // Keep the degree sum local to the operation that uses it below.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            int degree = StructuralDegree(graph, i);
+            int degree = StructuralDegree(graph, i); // Keep the degree local to the operation that uses it below.
             degrees[i] = degree; // Store this step's value in the selected entry of degrees.
             minDegree = Math.Min(minDegree, degree); // Replace the min degree with the value returned by Min.
             maxDegree = Math.Max(maxDegree, degree); // Replace the max degree with the value returned by Max.
             degreeSum += degree; // Accumulate this contribution in the degree sum.
         } // Finish the current indexed update before advancing i.
 
-        double averageDegree = degreeSum / (double)n;
+        double averageDegree = degreeSum / (double)n; // Keep the average degree local to the operation that uses it below.
 
-        double degreeVariance = 0.0;
+        double degreeVariance = 0.0; // Keep the degree variance local to the operation that uses it below.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            double delta = degrees[i] - averageDegree;
+            double delta = degrees[i] - averageDegree; // Keep the delta local to the operation that uses it below.
             degreeVariance += delta * delta; // Accumulate this contribution in the degree variance.
         } // Finish the current indexed update before advancing i.
         degreeVariance /= n; // Normalize the degree variance by this divisor.
 
-        int structuralEdges = graph.EdgeCount - graph.SelfLoopCount;
-        double maximumEdges = n <= 1 ? 0.0 : n * (n - 1) / 2.0;
-        double density = maximumEdges > 0.0 ? structuralEdges / maximumEdges : 0.0;
+        int structuralEdges = graph.EdgeCount - graph.SelfLoopCount; // Keep the structural edges local to the operation that uses it below.
+        double maximumEdges = n <= 1 ? 0.0 : n * (n - 1) / 2.0; // Keep the maximum edges local to the operation that uses it below.
+        double density = maximumEdges > 0.0 ? structuralEdges / maximumEdges : 0.0; // Keep the density local to the operation that uses it below.
 
-        int connectedComponents = CountConnectedComponents(graph);
+        int connectedComponents = CountConnectedComponents(graph); // Keep the connected components local to the operation that uses it below.
 
         (int diameter, double averagePathLength) = ComputePathMetrics(graph);
 
-        double clustering = ComputeAverageClustering(graph);
+        double clustering = ComputeAverageClustering(graph); // Keep the clustering local to the operation that uses it below.
 
         return new GraphMetrics( // Package this path's result using GraphMetrics.
             n, // Supply n as input 1 to GraphMetrics.
@@ -60,7 +60,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
     private static int StructuralDegree(NeighborhoodGraph graph, int node)
     { // Prepare the local state needed to produce the result of StructuralDegree.
-        int degree = 0;
+        int degree = 0; // Keep the degree local to the operation that uses it below.
         foreach (int neighbor in graph.GetNeighbors(node)) // Process each neighbor from the supplied sequence.
         { // Handle the current neighbor from the input sequence.
             if (neighbor != node) // Handle the case where the compared values differ.
@@ -74,10 +74,10 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
     private static int CountConnectedComponents(NeighborhoodGraph graph)
     { // Prepare the local state needed to produce the result of CountConnectedComponents.
-        int n = graph.NodeCount;
-        bool[] visited = new bool[n];
-        int components = 0;
-        Queue<int> queue = new();
+        int n = graph.NodeCount; // Keep the n local to the operation that uses it below.
+        bool[] visited = new bool[n]; // Keep the visited local to the operation that uses it below.
+        int components = 0; // Keep the components local to the operation that uses it below.
+        Queue<int> queue = new(); // Keep the queue local to the operation that uses it below.
 
         for (int start = 0; start < n; start++) // Process the indexed range using start to select the current entry.
         { // Process the current item selected by the start index.
@@ -110,16 +110,16 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         return components; // Pass the resulting components back to the caller.
     } // End CountConnectedComponents after resolving its result or failure path.
 
-    private static (int Diameter, double AveragePathLength) ComputePathMetrics(
+    private static (int Diameter, double AveragePathLength) ComputePathMetrics( // Calculate the path metrics from the supplied inputs.
         NeighborhoodGraph graph) // Receive the graph through the NeighborhoodGraph contract.
     { // Perform this calculation using local intermediate values.
-        int n = graph.NodeCount;
+        int n = graph.NodeCount; // Keep the n local to the operation that uses it below.
         long reachablePairCount = 0; // Track the reachable pair count separately from the candidate data.
-        long distanceSum = 0;
-        int diameter = 0;
+        long distanceSum = 0; // Keep the distance sum local to the operation that uses it below.
+        int diameter = 0; // Keep the diameter local to the operation that uses it below.
 
-        int[] distances = new int[n];
-        Queue<int> queue = new();
+        int[] distances = new int[n]; // Keep the distances local to the operation that uses it below.
+        Queue<int> queue = new(); // Keep the queue local to the operation that uses it below.
 
         for (int source = 0; source < n; source++) // Process the indexed range using source to select the current entry.
         { // Process the current item selected by the source index.
@@ -159,36 +159,36 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             } // Finish the current indexed update before advancing target.
         } // Finish the current indexed update before advancing source.
 
-        double average = reachablePairCount > 0
+        double average = reachablePairCount > 0 // Keep the average local to the operation that uses it below.
             ? distanceSum / (double)reachablePairCount // Use this value when the preceding condition holds.
             : 0.0; // Use this alternative when the preceding condition fails.
 
         return (diameter, average);
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static double ComputeAverageClustering(NeighborhoodGraph graph)
+    private static double ComputeAverageClustering(NeighborhoodGraph graph) // Calculate the average clustering from the supplied inputs.
     { // Perform this calculation using local intermediate values.
-        int n = graph.NodeCount;
+        int n = graph.NodeCount; // Keep the n local to the operation that uses it below.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int node = 0; node < n; node++) // Process the indexed range using node to select the current entry.
         { // Process the current item selected by the node index.
-            List<int> structuralNeighbors = [];
+            List<int> structuralNeighbors = []; // Keep the structural neighbors local to the operation that uses it below.
             foreach (int neighbor in graph.GetNeighbors(node)) // Process each neighbor from the supplied sequence.
             { // Handle the current neighbor from the input sequence.
                 if (neighbor != node) // Handle the case where the compared values differ.
                 { // Keep the work that depends on this condition within the guarded path.
-                    structuralNeighbors.Add(neighbor);
+                    structuralNeighbors.Add(neighbor); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current neighbor before advancing the sequence.
 
-            int degree = structuralNeighbors.Count;
+            int degree = structuralNeighbors.Count; // Keep the degree local to the operation that uses it below.
             if (degree < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            int connectedPairs = 0;
+            int connectedPairs = 0; // Keep the connected pairs local to the operation that uses it below.
             for (int i = 0; i < degree; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 for (int j = i + 1; j < degree; j++) // Process the indexed range using j to select the current entry.
@@ -202,7 +202,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 } // Finish the current indexed update before advancing j.
             } // Finish the current indexed update before advancing i.
 
-            double possiblePairs = degree * (degree - 1) / 2.0;
+            double possiblePairs = degree * (degree - 1) / 2.0; // Keep the possible pairs local to the operation that uses it below.
             sum += connectedPairs / possiblePairs; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing node.
 

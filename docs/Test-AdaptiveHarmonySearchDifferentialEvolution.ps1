@@ -8,15 +8,15 @@ function Read-Utf8File([string]$Relative) { # Keep the work and temporary values
     if(-not(Test-Path -LiteralPath $p -PathType Leaf)){throw "aHSDE validation: missing '$Relative'."}
     return [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Read-Utf8File completes.
-$optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\AdaptiveHarmonySearchDifferentialEvolutionOptimizer.cs"
-$parameters=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\AdaptiveHarmonySearchDifferentialEvolutionParameters.cs"
-$tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\AdaptiveHarmonySearchDifferentialEvolutionTests.cs"
+$optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\AdaptiveHarmonySearchDifferentialEvolutionOptimizer.cs" # Set the optimizer for the operations that follow.
+$parameters=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\AdaptiveHarmonySearchDifferentialEvolutionParameters.cs" # Set the parameters for the operations that follow.
+$tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\AdaptiveHarmonySearchDifferentialEvolutionTests.cs" # Set the tests for the operations that follow.
 $page=Read-Utf8File "docs\\pages\\algorithms\\adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020.md" # Retain the page for rendering or validation.
-$science=$optimizer+$parameters+$page
+$science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020",
-    "10.3390/app10082916",
+    "10.3390/app10082916", # Provide the recorded publication DOI for the current documentation entry.
     "AdaptiveHarmonySearchDifferentialEvolutionOptimizer",
     "DE/best/2",
     "WeightedLehmerMean",
@@ -40,8 +40,8 @@ foreach($marker in @( # Check each required content marker against the generated
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "## API example","### Problem formulation","### Update equations / iterations",
-    "### Assumptions","### Convergence conditions","### Scientific references"
+    "## API example","### Problem formulation","### Update equations / iterations", # Use this heading to identify and organize the associated documentation section.
+    "### Assumptions","### Convergence conditions","### Scientific references" # Use this heading to identify and organize the associated documentation section.
 )){
     if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
         throw "aHSDE validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.

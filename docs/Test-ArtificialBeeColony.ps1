@@ -20,7 +20,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.49.0") { # Check the repository version against the guard used by this validator.
@@ -28,13 +28,13 @@ if ([version]([string]$version.version) -lt [version]"0.49.0") { # Check the rep
 } # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
-    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyReferences.cs",
-    "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\ArtificialBeeColonyBenchmarks.cs",
-    "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md"
+    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyReferences.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\ArtificialBeeColonyBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Artificial Bee Colony validation: missing '$relative'." # Report the missing path as a validation failure.
@@ -42,7 +42,7 @@ foreach ($relative in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 $source = # Keep the current input text available for the checks or transformations below.
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs"
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "ArtificialBeeColonyPhase.EmployedBees",
@@ -61,20 +61,20 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyReferences.cs" # Compute the value assigned to the references.
 
 foreach ($doi in @(
-    "10.1007/s10898-007-9149-x",
-    "10.1016/j.asoc.2007.05.007"
+    "10.1007/s10898-007-9149-x", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.asoc.2007.05.007" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Artificial Bee Colony validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "OneCycleUsesInitializationEmployedAndOnlookerEvaluations",
@@ -89,7 +89,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md"
+    Read-Utf8 "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md" # Compute the value assigned to the page.
 
 if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
     throw "Artificial Bee Colony validation: page contains legacy inline Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
@@ -99,6 +99,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Artificial Bee Colony validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

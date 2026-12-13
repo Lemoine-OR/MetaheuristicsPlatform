@@ -14,8 +14,8 @@ public readonly record struct IteratedGreedyAcceptanceContext(
     double BestObjective) // Receive the best objective through the double contract.
 { // Keep the implementation and owned state for IteratedGreedyAcceptanceContext within this type.
     /// <summary>The signed change in objective expressed as deterioration in the optimization direction.</summary>
-    public double Degradation =>
-        TrajectoryObjectiveComparison.ComputeDegradation(
+    public double Degradation => // Expose the degradation through this member.
+        TrajectoryObjectiveComparison.ComputeDegradation( // Resolve the value returned as the degradation.
             Sense, // Supply Sense as input 1 to ComputeDegradation.
             CurrentObjective, // Supply CurrentObjective as input 2 to ComputeDegradation.
             CandidateObjective); // Supply CandidateObjective as input 3 to ComputeDegradation.
@@ -35,7 +35,7 @@ public interface IIteratedGreedyAcceptancePolicy // Acceptance policy for a comp
 
 /// <summary>Deterministic strict-improvement acceptance.</summary>
 public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
-    IIteratedGreedyAcceptancePolicy
+    IIteratedGreedyAcceptancePolicy // Provide the IIteratedGreedyAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ImprovingOnlyIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new(); // Shared instance exposed by the component.
@@ -69,7 +69,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
 /// when the supplied temperature has already been scaled for the application domain.
 /// </summary>
 public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
-    IIteratedGreedyAcceptancePolicy
+    IIteratedGreedyAcceptancePolicy // Provide the IIteratedGreedyAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ConstantTemperatureIteratedGreedyAcceptancePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="temperature">Temperature used by the acceptance rule.</param>
@@ -113,7 +113,7 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
             return true; // Report the affirmative outcome for this path.
         } // Keep the improvement update within the successful comparison branch.
 
-        double probability =
+        double probability = // Keep the probability local to the operation that uses it below.
             Math.Exp(-context.Degradation / Temperature); // Use the result of Exp as the probability for subsequent work.
 
         return random.NextDouble() < probability; // Use the comparison outcome as the method's result.

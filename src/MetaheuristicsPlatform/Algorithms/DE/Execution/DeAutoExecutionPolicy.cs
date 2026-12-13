@@ -32,18 +32,18 @@ public static class DeAutoExecutionPolicy
             return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
-        int minimumPopulation =
+        int minimumPopulation = // Keep the minimum population local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 16, // Use this as the first value in the max comparison.
                 checked( // Compare against this second value before choosing the max.
                     2 * processorCount));
 
-        long minimumWork =
+        long minimumWork = // Keep the minimum work local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 768L, // Use this as the first value in the max comparison.
                 96L * processorCount); // Compare against this second value before choosing the max.
 
-        long work =
+        long work = // Keep the work local to the operation that uses it below.
             (long)populationSize * // Use this value as a factor in the product.
             dimension; // Use the number of decision coordinates in the multiplicative term.
 

@@ -513,8 +513,8 @@ public static class MetaheuristicFactory
     } // Complete MetaheuristicFactory construction after its initialization steps.
 
     /// <summary>Identifiers currently registered in the factory.</summary>
-    public static IReadOnlyCollection<string> RegisteredIds =>
-        Registrations.Keys
+    public static IReadOnlyCollection<string> RegisteredIds => // Expose the registered ids through this member.
+        Registrations.Keys // Resolve the value returned as the registered ids.
             .OrderBy(static id => id, StringComparer.Ordinal) // Apply the stated ordering key to the sequence.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -534,8 +534,8 @@ public static class MetaheuristicFactory
 
         _ = MetaheuristicCatalog.GetRequired(id); // Replace the  with the value returned by GetRequired.
 
-        Func<object> boxedFactory =
-            () => factory();
+        Func<object> boxedFactory = // Keep the boxed factory local to the operation that uses it below.
+            () => factory(); // Provide the initial value for the boxed factory.
 
         if (replace) // Use the replace flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
@@ -564,14 +564,14 @@ public static class MetaheuristicFactory
     { // Prepare the inputs and configuration assembled by Create.
         ArgumentException.ThrowIfNullOrWhiteSpace(id); // Apply the ThrowIfNullOrWhiteSpace guard before using the current inputs.
 
-        MetaheuristicCatalogEntry metadata =
+        MetaheuristicCatalogEntry metadata = // Keep the metadata local to the operation that uses it below.
             MetaheuristicCatalog.GetRequired(id); // Use the result of GetRequired as the metadata for subsequent work.
 
         if (!Registrations.TryGetValue( // Handle the case rejected by the predicate.
                 id, // Supply id as input 1 to TryGetValue.
                 out Func<object>? factory)) // Receive the factory produced by TryGetValue in this scope.
         { // Keep the work that depends on this condition within the guarded path.
-            string compositionHint =
+            string compositionHint = // Keep the composition hint local to the operation that uses it below.
                 metadata.RequiresComposition // Resolve composition hint using the condition that selects the appropriate value.
                     ? " Register a typed factory after supplying the required neighborhood/move/domain components." // Use this value when the preceding condition holds.
                     : string.Empty; // Use this alternative when the preceding condition fails.
@@ -580,7 +580,7 @@ public static class MetaheuristicFactory
                 $"No runtime factory is registered for algorithm id '{id}'.{compositionHint}");
         } // Rejoin the enclosing operation after handling this condition.
 
-        object instance =
+        object instance = // Keep the instance local to the operation that uses it below.
             factory(); // Use the result of factory as the instance for subsequent work.
 
         if (instance is not TAlgorithm typed) // Reject the invalid input or state before the remaining operation can use it.
@@ -597,7 +597,7 @@ public static class MetaheuristicFactory
         string id,
         string fullTypeName) // Receive the full type name through the string contract.
     { // Limit intermediate state for RegisterAssemblyType to the current operation.
-        Type? type =
+        Type? type = // Keep the type local to the operation that uses it below.
             typeof(MetaheuristicFactory) // Use the result of GetType as the type for subsequent work.
                 .Assembly
                 .GetType(

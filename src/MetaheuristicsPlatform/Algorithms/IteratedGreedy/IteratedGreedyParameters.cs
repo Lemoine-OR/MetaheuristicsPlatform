@@ -10,7 +10,7 @@ public sealed class IteratedGreedyParameters : IMetaheuristicParameters
     /// The default 4 is a practical library default inspired by the classical
     /// permutation-flowshop literature, not a universal prescription.
     /// </summary>
-    public int DestructionSize { get; init; } = 4;
+    public int DestructionSize { get; init; } = 4; // Expose the destruction size through this member.
 
     /// <summary>Maximum number of destroy-reconstruct-accept cycles.</summary>
     public int MaximumIterations { get; init; } = 1000; // Maximum number of destroy-reconstruct-accept cycles.

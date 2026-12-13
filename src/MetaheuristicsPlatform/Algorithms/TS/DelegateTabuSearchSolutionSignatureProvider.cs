@@ -11,7 +11,7 @@ public delegate ulong TabuSearchSolutionSignatureFactory<TSolution>(
 /// Delegate adapter for reactive-search configuration signatures.
 /// </summary>
 public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
-    ITabuSearchSolutionSignatureProvider<TSolution>
+    ITabuSearchSolutionSignatureProvider<TSolution> // Provide the ITabuSearchSolutionSignatureProvider<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateTabuSearchSolutionSignatureProvider within this type.
     private readonly TabuSearchSolutionSignatureFactory<TSolution> _factory;
 

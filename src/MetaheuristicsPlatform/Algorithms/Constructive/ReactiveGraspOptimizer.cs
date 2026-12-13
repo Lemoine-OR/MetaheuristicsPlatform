@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// weights are periodically updated from the average locally improved solution quality.
 /// </summary>
 public sealed class ReactiveGraspOptimizer<TSolution> :
-    IMetaheuristic<TSolution, ReactiveGraspParameters>
+    IMetaheuristic<TSolution, ReactiveGraspParameters> // Provide the IMetaheuristic<TSolution, ReactiveGraspParameters> contract through this implementation.
 { // Keep the implementation and owned state for ReactiveGraspOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
@@ -29,7 +29,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
     } // Complete ReactiveGraspOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "reactive-grasp-prais-ribeiro-2000", // Set the id for later work on this path.
         Name = "Reactive GRASP - Prais-Ribeiro", // Set the constructed object's name before using it.
@@ -58,7 +58,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public ReactiveGraspParameters CreateDefaultParameters() => new();
+    public ReactiveGraspParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -77,7 +77,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -86,13 +86,13 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var controller =
+        var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
                 parameters.AlphaValues, // Use the configured alpha values for this operation.
                 parameters.ProbabilityUpdatePeriod, // Use the configured probability update period for this operation.
                 problem.Sense); // Pass the configured optimization direction to PraisRibeiroReactiveAlphaController.
 
-        var state = new ReactiveGraspState(
+        var state = new ReactiveGraspState( // Keep the state local to the operation that uses it below.
             OuterIterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
             ConstructionSteps: 0, // Set the construction steps input explicitly for ReactiveGraspState.
             GreedyScoreEvaluations: 0, // Supply the objective-call accounting for this operation or result.
@@ -103,9 +103,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
         context.Start(state); // Publish the initial state before advancing the search.
 
-        long totalConstructionSteps = 0;
-        long totalGreedyScoreEvaluations = 0;
-        long totalAcceptedLocalMoves = 0;
+        long totalConstructionSteps = 0; // Keep the total construction steps local to the operation that uses it below.
+        long totalGreedyScoreEvaluations = 0; // Keep the total greedy score evaluations local to the operation that uses it below.
+        long totalAcceptedLocalMoves = 0; // Keep the total accepted local moves local to the operation that uses it below.
 
         for (int outerIteration = 1; // Index this pass using the configured iteration limit as its boundary.
              outerIteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
@@ -116,10 +116,10 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             int alphaIndex = // Record the alpha index for later lookup or update.
                 controller.SelectAlphaIndex(context.Random); // Use the result of SelectAlphaIndex as the alpha index for subsequent work.
 
-            double alpha =
+            double alpha = // Keep the alpha local to the operation that uses it below.
                 controller.GetAlpha(alphaIndex); // Use the result of GetAlpha as the alpha for subsequent work.
 
-            GraspConstructionResult<TSolution> constructionResult =
+            GraspConstructionResult<TSolution> constructionResult = // Keep the construction result local to the operation that uses it below.
                 _construction.Construct( // Compute construction result from the inputs supplied in the following call.
                     problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -141,7 +141,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 controller.DistinctObserved, // Read the distinct observed value for ReactiveGraspState.
                 controller.ProbabilityUpdates); // Read the probability updates value for ReactiveGraspState.
 
-            TSolution solution =
+            TSolution solution = // Keep the solution local to the operation that uses it below.
                 constructionResult.Solution; // Read the current solution into the local solution.
 
             double fitness = // Compute the fitness data once for the operations that follow.
@@ -157,7 +157,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Keep the early return scoped to a positive stop decision.
 
-            LocalSearchProcedureResult localResult =
+            LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
                 _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                     ref solution, // Pass the solution representation to Improve.
                     fitness, // Pass the fitness data to Improve.

@@ -4,84 +4,84 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 
 /// <summary>Defines the settings passed to the Simulated Annealing implementation.</summary>
 public sealed class SimulatedAnnealingParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for SimulatedAnnealingParameters within this type.
     /// <summary>Effective temperature supplied at the start of cooling.</summary>
-    public double InitialTemperature { get; init; } =
+    public double InitialTemperature { get; init; } = // Expose the initial temperature through this member.
         1.0;
 
     /// <summary>Configured lower bound on temperature.</summary>
-    public double MinimumTemperature { get; init; } =
+    public double MinimumTemperature { get; init; } = // Expose the minimum temperature through this member.
         1e-9;
 
     /// <summary>Gets the configured transitions per temperature level for the search.</summary>
     /// <remarks>The property initializer supplies <c>100</c>.</remarks>
-    public int TransitionsPerTemperatureLevel { get; init; } =
+    public int TransitionsPerTemperatureLevel { get; init; } = // Expose the transitions per temperature level through this member.
         100;
 
     /// <summary>Gets the configured cooling schedule for the search.</summary>
     /// <remarks>The property initializer supplies <c>SimulatedAnnealingCoolingScheduleKind.Geometric</c>.</remarks>
-    public SimulatedAnnealingCoolingScheduleKind CoolingSchedule { get; init; } =
+    public SimulatedAnnealingCoolingScheduleKind CoolingSchedule { get; init; } = // Expose the cooling schedule through this member.
         SimulatedAnnealingCoolingScheduleKind.Geometric;
 
     /// <summary>
     /// Optional user-supplied schedule. When non-null, this overrides
     /// <see cref="CoolingSchedule"/> and all built-in schedule parameters.
     /// </summary>
-    public ISimulatedAnnealingCoolingSchedule? CustomCoolingSchedule { get; init; }
+    public ISimulatedAnnealingCoolingSchedule? CustomCoolingSchedule { get; init; } // Expose the custom cooling schedule through this member.
 
     /// <summary>Gets the configured geometric alpha for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.95</c>.</remarks>
-    public double GeometricAlpha { get; init; } =
+    public double GeometricAlpha { get; init; } = // Expose the geometric alpha through this member.
         0.95;
 
     /// <summary>Gets the configured lundy mees beta for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.001</c>.</remarks>
-    public double LundyMeesBeta { get; init; } =
+    public double LundyMeesBeta { get; init; } = // Expose the lundy mees beta through this member.
         0.001;
 
     /// <summary>Gets the configured linear decrement for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.01</c>.</remarks>
-    public double LinearDecrement { get; init; } =
+    public double LinearDecrement { get; init; } = // Expose the linear decrement through this member.
         0.01;
 
     /// <summary>Gets the configured ingber dimension for the search.</summary>
     /// <remarks>The property initializer supplies <c>1</c>.</remarks>
-    public int IngberDimension { get; init; } =
+    public int IngberDimension { get; init; } = // Expose the ingber dimension through this member.
         1;
 
     /// <summary>Gets the configured ingber c for the search.</summary>
     /// <remarks>The property initializer supplies <c>1.0</c>.</remarks>
-    public double IngberC { get; init; } =
+    public double IngberC { get; init; } = // Expose the ingber c through this member.
         1.0;
 
     /// <summary>Gets the configured tsallis visiting q for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.0</c>.</remarks>
-    public double TsallisVisitingQ { get; init; } =
+    public double TsallisVisitingQ { get; init; } = // Expose the tsallis visiting q through this member.
         2.0;
 
     /// <summary>Gets the configured aarts van laarhoven delta for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double AartsVanLaarhovenDelta { get; init; } =
+    public double AartsVanLaarhovenDelta { get; init; } = // Expose the aarts van laarhoven delta through this member.
         0.1;
 
     /// <summary>Gets the configured huang lambda for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.6</c>.</remarks>
-    public double HuangLambda { get; init; } =
+    public double HuangLambda { get; init; } = // Expose the huang lambda through this member.
         0.6;
 
     /// <summary>Gets the configured triki target mean objective decrease for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.001</c>.</remarks>
-    public double TrikiTargetMeanObjectiveDecrease { get; init; } =
+    public double TrikiTargetMeanObjectiveDecrease { get; init; } = // Expose the triki target mean objective decrease through this member.
         0.001;
 
     /// <summary>Gets the configured stop at minimum temperature for the search.</summary>
     /// <remarks>The property initializer supplies <c>true</c>.</remarks>
-    public bool StopAtMinimumTemperature { get; init; } =
+    public bool StopAtMinimumTemperature { get; init; } = // Expose the stop at minimum temperature through this member.
         true;
 
     /// <summary>Limit on consecutive samples that produce no move.</summary>
-    public int MaximumConsecutiveSamplingFailures { get; init; } =
+    public int MaximumConsecutiveSamplingFailures { get; init; } = // Expose the maximum consecutive sampling failures through this member.
         64;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -123,7 +123,7 @@ public sealed class SimulatedAnnealingParameters :
                 nameof(MaximumConsecutiveSamplingFailures)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ISimulatedAnnealingCoolingSchedule schedule =
+        ISimulatedAnnealingCoolingSchedule schedule = // Keep the schedule local to the operation that uses it below.
             CreateCoolingSchedule(); // Use the result of CreateCoolingSchedule as the schedule for subsequent work.
 
         if (schedule is ISimulatedAnnealingStatisticalCoolingSchedule && // Reject the invalid input or state before the remaining operation can use it.
@@ -135,7 +135,7 @@ public sealed class SimulatedAnnealingParameters :
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
-    internal ISimulatedAnnealingCoolingSchedule
+    internal ISimulatedAnnealingCoolingSchedule // Construct the cooling schedule consumed by the caller.
         CreateCoolingSchedule()
     { // Prepare the inputs and configuration assembled by CreateCoolingSchedule.
         if (CustomCoolingSchedule is not null)

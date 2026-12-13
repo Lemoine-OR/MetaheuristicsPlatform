@@ -54,9 +54,9 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         _entries = new Dictionary<TKey, Entry>(comparer); // Set the entries for later work on this path.
     } // Complete AntSystemPheromoneMemory construction after its initialization steps.
 
-    public int Count => _entries.Count;
+    public int Count => _entries.Count; // Expose the count through this member.
 
-    public int EvaporationRounds => _evaporationRounds;
+    public int EvaporationRounds => _evaporationRounds; // Expose the evaporation rounds through this member.
 
     public double Get(TKey key)
     { // Resolve the requested value from the available inputs and state.
@@ -67,10 +67,10 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             return entry.Value; // Expose the resulting value to the caller.
         } // Finish handling the existing entry before leaving the lookup branch.
 
-        double value =
+        double value = // Keep the value local to the operation that uses it below.
             Bound(Decay(_initialPheromone, _evaporationRounds)); // Use the result of Bound as the value for subsequent work.
 
-        _entries.Add(
+        _entries.Add( // Retain the supplied entry in the destination collection.
             key, // Supply key as input 1 to Add.
             new Entry(value, _evaporationRounds)); // Construct the value consumed as input 2 to Add.
 
@@ -113,7 +113,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
 
     private Entry Materialize(Entry entry)
     { // Prepare the local state needed to produce the result of Materialize.
-        int rounds =
+        int rounds = // Keep the rounds local to the operation that uses it below.
             _evaporationRounds - // Use the evaporation rounds as the starting value of the difference.
             entry.LastEvaporationRound; // Subtract this value from the first term.
 

@@ -36,7 +36,7 @@ public sealed class TrajectoryObjectiveComparisonTests // Group the scenarios th
         2.0,
         2.0,
         TrajectoryTransitionQuality.Equal)]
-    public void ClassificationIsSenseAware(
+    public void ClassificationIsSenseAware( // Verify the scenario for classification is sense aware.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate, // Use the candidate solution supplied by the caller.
         double current, // Use the incumbent solution supplied by the caller.

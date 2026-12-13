@@ -13,19 +13,19 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// ant contributes through the configured deposit policy.
 /// </summary>
 public sealed class AntSystemOptimizer<
-    TSolution,
-    TComponent,
-    TPheromoneKey,
-    TEnumerator> :
-    IMetaheuristic<TSolution, AntSystemParameters>
+    TSolution, // Keep the implementation generic over TSolution.
+    TComponent, // Keep the implementation generic over TComponent.
+    TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
+    TEnumerator> : // Keep the implementation generic over TEnumerator.
+    IMetaheuristic<TSolution, AntSystemParameters> // Provide the IMetaheuristic<TSolution, AntSystemParameters> contract through this implementation.
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemOptimizer within this type.
     private readonly AntSystemConstructionEngine<
-        TSolution,
-        TComponent,
-        TPheromoneKey,
-        TEnumerator> _construction;
+        TSolution, // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
+        TComponent, // Bind AntSystemConstructionEngine's generic slot 2 to TComponent.
+        TPheromoneKey, // Bind AntSystemConstructionEngine's generic slot 3 to TPheromoneKey.
+        TEnumerator> _construction; // Bind AntSystemConstructionEngine's generic slot 4 to TEnumerator.
 
     private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
     private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer;
@@ -40,16 +40,16 @@ public sealed class AntSystemOptimizer<
             TSolution, // Problem-specific model used to construct candidate solutions.
             TComponent, // Problem-specific model used to construct candidate solutions.
             TPheromoneKey, // Problem-specific model used to construct candidate solutions.
-            TEnumerator> constructionModel,
+            TEnumerator> constructionModel, // Bind IAntColonyConstructionModel's generic slot 4 to TEnumerator.
         IAntSystemDepositPolicy<TSolution> depositPolicy, // Policy that computes pheromone deposits.
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of AntSystemOptimizer.
         _construction = // Set the construction for later work on this path.
             new AntSystemConstructionEngine<
-                TSolution,
-                TComponent,
-                TPheromoneKey,
-                TEnumerator>(
+                TSolution, // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
+                TComponent, // Bind AntSystemConstructionEngine's generic slot 2 to TComponent.
+                TPheromoneKey, // Bind AntSystemConstructionEngine's generic slot 3 to TPheromoneKey.
+                TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 4 to TEnumerator.
                 constructionModel ??
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
@@ -126,13 +126,13 @@ public sealed class AntSystemOptimizer<
                 callback, // Pass the progress observer to OptimizationContext<TSolution>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var pheromones =
+        var pheromones = // Keep the pheromones local to the operation that uses it below.
             new AntSystemPheromoneMemory<TPheromoneKey>( // Construct the value used for pheromones before invoking its consumers.
                 parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
                 parameters.EvaporationRate, // Use the configured evaporation rate for this operation.
                 _pheromoneKeyComparer); // Supply _pheromoneKeyComparer as input 3 to AntSystemPheromoneMemory<TPheromoneKey>.
 
-        var state =
+        var state = // Keep the state local to the operation that uses it below.
             new AntSystemState( // Construct the value used for the current algorithm state before invoking its consumers.
                 IterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
                 AntsConstructed: 0, // Set the ants constructed input explicitly for AntSystemState.
@@ -145,10 +145,10 @@ public sealed class AntSystemOptimizer<
 
         context.Start(state); // Publish the initial state before advancing the search.
 
-        long antsConstructed = 0;
-        long constructionSteps = 0;
-        long transitionEvaluations = 0;
-        long depositApplications = 0;
+        long antsConstructed = 0; // Keep the ants constructed local to the operation that uses it below.
+        long constructionSteps = 0; // Keep the construction steps local to the operation that uses it below.
+        long transitionEvaluations = 0; // Keep the transition evaluations local to the operation that uses it below.
+        long depositApplications = 0; // Keep the deposit applications local to the operation that uses it below.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
@@ -156,11 +156,11 @@ public sealed class AntSystemOptimizer<
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            var colony =
+            var colony = // Keep the colony local to the operation that uses it below.
                 new List<CompletedAnt>( // Construct the value used for colony before invoking its consumers.
                     parameters.AntCount); // Use the configured ant count for this operation.
 
-            double? iterationBest = null;
+            double? iterationBest = null; // Keep the iteration best local to the operation that uses it below.
 
             for (int ant = 0; // Process the indexed range using ant to select the current entry.
                  ant < parameters.AntCount; // Keep this pass within the range ending at parameters.AntCount.
@@ -168,7 +168,7 @@ public sealed class AntSystemOptimizer<
             { // Process the current item selected by the ant index.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                AntColonyConstructionResult<TSolution, TPheromoneKey> construction =
+                AntColonyConstructionResult<TSolution, TPheromoneKey> construction = // Keep the construction local to the operation that uses it below.
                     _construction.Construct( // Compute construction from the inputs supplied in the following call.
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -217,7 +217,7 @@ public sealed class AntSystemOptimizer<
                         depositApplications, // Carry the computed deposit applications into AntSystemState.
                         iterationBest); // Carry the computed iteration best into AntSystemState.
 
-                colony.Add(
+                colony.Add( // Retain the supplied entry in the destination collection.
                     new CompletedAnt( // Construct the value consumed as input 1 to Add.
                         construction.Solution, // Read the solution value for CompletedAnt.
                         construction.PheromoneKeys, // Read the pheromone keys value for CompletedAnt.
@@ -238,10 +238,10 @@ public sealed class AntSystemOptimizer<
                  ant < colony.Count; // Keep this pass within the range ending at colony.Count.
                  ant++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the ant index.
-                CompletedAnt completed =
-                    colony[ant];
+                CompletedAnt completed = // Keep the completed local to the operation that uses it below.
+                    colony[ant]; // Provide the initial value for the completed.
 
-                double deposit =
+                double deposit = // Keep the deposit local to the operation that uses it below.
                     _depositPolicy.GetDeposit( // Compute deposit from the inputs supplied in the following call.
                         completed.Solution, // Use completed's solution as an input to GetDeposit.
                         completed.Objective, // Use completed's objective as an input to GetDeposit.
@@ -278,10 +278,10 @@ public sealed class AntSystemOptimizer<
                 iterationBest, // Supply iterationBest as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision iterationStop =
+            StoppingDecision iterationStop = // Keep the iteration stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (iterationStop.ShouldStop)
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.

@@ -32,7 +32,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     } // Complete ConvergenceTraceCallback construction after its initialization steps.
 
     /// <inheritdoc />
-    public OptimizationCallbackEvents Events { get; }
+    public OptimizationCallbackEvents Events { get; } // Expose the events through this member.
 
     /// <summary>Gets a snapshot of recorded convergence points.</summary>
     public IReadOnlyList<ConvergencePoint> GetSnapshot() // Gets a snapshot of recorded convergence points.
@@ -58,7 +58,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
                 return; // Exit this path before performing the remaining work of the operation.
             } // Finish processing the size-dependent case.
 
-            _points.Add(new ConvergencePoint(
+            _points.Add(new ConvergencePoint( // Retain the supplied entry in the destination collection.
                 optimizationEvent.Kind, // Read the kind value for ConvergencePoint.
                 optimizationEvent.State.Iteration, // Read the iteration value for ConvergencePoint.
                 optimizationEvent.State.Evaluations, // Read the evaluations value for ConvergencePoint.

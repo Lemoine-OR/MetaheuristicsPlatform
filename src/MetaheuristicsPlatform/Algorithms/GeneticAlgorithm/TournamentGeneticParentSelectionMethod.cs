@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// Objective-sense symmetric tournament selection with sampling with replacement.
 /// </summary>
 public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
-    IGeneticParentSelectionMethod<TSolution>
+    IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for TournamentGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="tournamentSize">Number of candidates compared in a selection tournament.</param>

@@ -22,7 +22,7 @@ function Assert-BalancedBraces(
     [string]$Field,
     [string]$Formula) {
 
-    $depth = 0
+    $depth = 0 # Set the depth for the operations that follow.
 
     foreach ($character in $Formula.ToCharArray()) { # Handle each entry in the supplied collection before moving to the next one.
         if ($character -eq '{') { # Apply this part of the workflow only when its input or state condition holds.
@@ -51,14 +51,14 @@ function Assert-TeXContent(
     } # Continue only if this validation guard passes.
 
     if ($Formula.Contains('\[') -or
-        $Formula.Contains('\]') -or
-        $Formula.Contains('\f[') -or
-        $Formula.Contains('\f]') -or
-        $Formula.Contains('$$')) {
+        $Formula.Contains('\]') -or # Look for the expected text or key in the selected input.
+        $Formula.Contains('\f[') -or # Look for the expected text or key in the selected input.
+        $Formula.Contains('\f]') -or # Look for the expected text or key in the selected input.
+        $Formula.Contains('$$')) { # Look for the expected text or key in the selected input.
         throw "Scientific formula quality: '$Id/$Field' must contain TeX content only, without outer delimiters." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    Assert-BalancedBraces -Id $Id -Field $Field -Formula $Formula
+    Assert-BalancedBraces -Id $Id -Field $Field -Formula $Formula # Invoke Assert-BalancedBraces with the inputs selected on this path.
 
     foreach ($rule in @(
         '(?i)\bmin\s+f\s*\(',
@@ -89,7 +89,7 @@ function Assert-TeXContent(
 function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and temporary values for Get-MarkdownApiExample local to this helper.
     $text = Read-Utf8 $RelativePage # Retain the text for rendering or validation.
 
-    $section = [regex]::Match(
+    $section = [regex]::Match( # Set the section for the operations that follow.
         $text,
         '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
 
@@ -97,7 +97,7 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
         throw "Scientific formula quality: '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $code = [regex]::Match(
+    $code = [regex]::Match( # Set the code for the operations that follow.
         $section.Groups["body"].Value,
         '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
 
@@ -109,31 +109,31 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
 } # Return control to the caller after Get-MarkdownApiExample completes.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$algorithms = @($catalog.algorithms)
+$algorithms = @($catalog.algorithms) # Set the algorithms for the operations that follow.
 
 if ($algorithms.Count -lt 44) { # Check the number of matching entries before using the result.
     throw "Scientific formula quality: expected at least 44 public algorithms." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
 foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
-    Assert-TeXContent `
-        -Id ([string]$algorithm.id) `
-        -Field "problem" `
-        -Formula ([string]$algorithm.problem)
+    Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+        -Id ([string]$algorithm.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
+        -Field "problem" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+        -Formula ([string]$algorithm.problem) # Supply the formula option for this command.
 
-    Assert-TeXContent `
-        -Id ([string]$algorithm.id) `
-        -Field "update" `
-        -Formula ([string]$algorithm.update)
+    Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+        -Id ([string]$algorithm.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
+        -Field "update" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+        -Formula ([string]$algorithm.update) # Supply the formula option for this command.
 
     if (-not ([string]$algorithm.update).Contains('\begin{aligned}')) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: '$($algorithm.id)' update mathematics must use an aligned display layout." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $apiExample = Get-MarkdownApiExample ([string]$algorithm.page)
+    $apiExample = Get-MarkdownApiExample ([string]$algorithm.page) # Set the api example for the operations that follow.
 
     if ($apiExample.Contains('MetaheuristicFactory.Create<...>')) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: '$($algorithm.id)' canonical API example still contains the generic placeholder." # Report the missing marker so the affected input can be identified.
@@ -144,43 +144,43 @@ $componentMathCount = 0 # Record the component math count for later validation o
 $componentProseCount = 0 # Record the component prose count for later validation or reporting.
 
 foreach ($catalogRelative in @(
-    "docs\sa-cooling-catalog.json",
-    "docs\threshold-accepting-schedule-catalog.json",
-    "docs\acceptance-based-trajectory-catalog.json",
-    "docs\ts-memory-control-catalog.json",
-    "docs\advanced-iterated-greedy-catalog.json",
-    "docs\advanced-scatter-search-catalog.json",
-    "docs\advanced-genetic-algorithm-catalog.json",
-    "docs\memetic-algorithm-catalog.json",
-    "docs\advanced-ant-colony-optimization-catalog.json",
-    "docs\cma-es-component-catalog.json",
-    "docs\large-neighborhood-search-component-catalog.json",
-    "docs\adaptive-large-neighborhood-search-component-catalog.json",
-    "docs\advanced-adaptive-large-neighborhood-search-catalog.json"
+    "docs\sa-cooling-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\threshold-accepting-schedule-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\acceptance-based-trajectory-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\ts-memory-control-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-iterated-greedy-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-scatter-search-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-genetic-algorithm-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\memetic-algorithm-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-ant-colony-optimization-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\cma-es-component-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\large-neighborhood-search-component-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\adaptive-large-neighborhood-search-component-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\advanced-adaptive-large-neighborhood-search-catalog.json" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
-    $componentCatalog =
-        (Read-Utf8 $catalogRelative) |
+    $componentCatalog = # Set the component catalog for the operations that follow.
+        (Read-Utf8 $catalogRelative) | # Compute the value assigned to the component catalog.
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
     foreach ($entry in @($componentCatalog.entries)) { # Process the current catalog entry before advancing the input collection.
-        $modeProperty =
-            $entry.PSObject.Properties["formulaMode"]
+        $modeProperty = # Set the mode property for the operations that follow.
+            $entry.PSObject.Properties["formulaMode"] # Compute the value assigned to the mode property.
 
         if ($null -eq $modeProperty) { # Check the stated validation precondition.
             throw "Scientific formula quality: '$($entry.id)' is missing formulaMode." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
 
-        $mode = [string]$modeProperty.Value
-        $formula = [string]$entry.formula
+        $mode = [string]$modeProperty.Value # Set the mode for the operations that follow.
+        $formula = [string]$entry.formula # Set the formula for the operations that follow.
 
         switch ($mode) {
             "math" {
-                Assert-TeXContent `
-                    -Id ([string]$entry.id) `
-                    -Field "formula" `
-                    -Formula $formula
+                Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+                    -Id ([string]$entry.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
+                    -Field "formula" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+                    -Formula $formula # Supply the formula option for this command.
                 $componentMathCount++
-            }
+            } # Finish producing the outcome of this selected case.
 
             "prose" {
                 if ([string]::IsNullOrWhiteSpace($formula)) { # Check the stated validation precondition.
@@ -188,41 +188,41 @@ foreach ($catalogRelative in @(
                 } # Continue only if this validation guard passes.
 
                 if ($formula.Contains('\begin') -or
-                    $formula.Contains('\frac') -or
-                    $formula.Contains('\sum')) {
+                    $formula.Contains('\frac') -or # Look for the expected text or key in the selected input.
+                    $formula.Contains('\sum')) { # Look for the expected text or key in the selected input.
                     throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
 
                 $componentProseCount++
-            }
+            } # Finish producing the outcome of this selected case.
 
             default {
                 throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
-            }
+            } # Finish producing the outcome of this selected case.
         }
     } # Complete the work for the current catalog entry before moving to the next item.
 } # Finish the per-entry work before advancing the enumeration.
 
-$pathRelinkingCatalog =
-    (Read-Utf8 "docs\path-relinking-strategy-catalog.json") |
+$pathRelinkingCatalog = # Set the path relinking catalog for the operations that follow.
+    (Read-Utf8 "docs\path-relinking-strategy-catalog.json") | # Compute the value assigned to the path relinking catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $pathRelinkingEntries = # Collect the path relinking entries for the next processing step.
-    @($pathRelinkingCatalog.implemented) +
+    @($pathRelinkingCatalog.implemented) + # Compute the value assigned to the path relinking entries.
     @($pathRelinkingCatalog.reviewedDeferred)
 
 foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry before advancing the input collection.
-    $mode = [string]$entry.formulaMode
-    $formula = [string]$entry.formula
+    $mode = [string]$entry.formulaMode # Set the mode for the operations that follow.
+    $formula = [string]$entry.formula # Set the formula for the operations that follow.
 
     switch ($mode) {
         "math" {
-            Assert-TeXContent `
-                -Id ([string]$entry.id) `
-                -Field "formula" `
-                -Formula $formula
+            Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+                -Id ([string]$entry.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
+                -Field "formula" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+                -Formula $formula # Supply the formula option for this command.
             $componentMathCount++
-        }
+        } # Finish producing the outcome of this selected case.
 
         "prose" {
             if ([string]::IsNullOrWhiteSpace($formula)) { # Check the stated validation precondition.
@@ -230,20 +230,20 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
             } # Continue only if this validation guard passes.
 
             if ($formula.Contains('\begin') -or
-                $formula.Contains('\frac') -or
-                $formula.Contains('\sum')) {
+                $formula.Contains('\frac') -or # Look for the expected text or key in the selected input.
+                $formula.Contains('\sum')) { # Look for the expected text or key in the selected input.
                 throw "Scientific formula quality: '$($entry.id)' is marked prose but still contains TeX mathematics." # Report the missing marker so the affected input can be identified.
             } # Continue only after the expected content has been found.
 
             $componentProseCount++
-        }
+        } # Finish producing the outcome of this selected case.
 
         default {
             throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
-        }
+        } # Finish producing the outcome of this selected case.
     }
 } # Complete the work for the current catalog entry before moving to the next item.
-$builder = Read-Utf8 "docs\build-documentation.ps1"
+$builder = Read-Utf8 "docs\build-documentation.ps1" # Set the builder for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     'Get-MarkdownApiExample',
@@ -260,7 +260,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $implementationCount = # Keep the count for the later report or validation condition.
-    [regex]::Matches(
+    [regex]::Matches( # Compute the value assigned to the implementation count.
         $builder,
         '\$algorithm\.implementation').Count
 
@@ -269,21 +269,21 @@ if ($implementationCount -ne 1) { # Check the stated validation precondition.
 } # Continue only if this validation guard passes.
 
 foreach ($specialBuilder in @(
-    "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1",
-    "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1",
-    "docs\Build-AcceptanceBasedTrajectoryDocumentation.ps1",
-    "docs\Build-TabuSearchAdvancedDocumentation.ps1",
-    "docs\Build-PathRelinkingStrategyDocumentation.ps1",
-    "docs\Build-AdvancedIteratedGreedyDocumentation.ps1",
-    "docs\Build-AdvancedScatterSearchDocumentation.ps1",
-    "docs\Build-AdvancedGeneticAlgorithmDocumentation.ps1",
-    "docs\Build-MemeticAlgorithmDocumentation.ps1",
-    "docs\Build-AdvancedAntColonyDocumentation.ps1",
-    "docs\Build-CmaEsDocumentation.ps1",
-    "docs\Build-AdaptiveLargeNeighborhoodSearchDocumentation.ps1",
-    "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1"
+    "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AcceptanceBasedTrajectoryDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-TabuSearchAdvancedDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-PathRelinkingStrategyDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedIteratedGreedyDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedScatterSearchDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedGeneticAlgorithmDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-MemeticAlgorithmDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedAntColonyDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-CmaEsDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdaptiveLargeNeighborhoodSearchDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
-    $specialSource = Read-Utf8 $specialBuilder
+    $specialSource = Read-Utf8 $specialBuilder # Set the special source for the operations that follow.
 
     foreach ($marker in @( # Check the required documentation markers one at a time.
         'formulaMode',
@@ -296,7 +296,7 @@ foreach ($specialBuilder in @(
     } # Finish checking this marker before advancing the required list.
 } # Finish the per-entry work before advancing the enumeration.
 
-$doxyfile = Read-Utf8 "docs\Doxyfile"
+$doxyfile = Read-Utf8 "docs\Doxyfile" # Set the doxyfile for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     'MATHJAX_VERSION        = MathJax_3',

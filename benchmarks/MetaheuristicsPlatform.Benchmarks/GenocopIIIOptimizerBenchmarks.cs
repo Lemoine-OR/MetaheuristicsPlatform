@@ -6,6 +6,6 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vect
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 [MemoryDiagnoser] public class GenocopIIIOptimizerBenchmarks
 { // Keep scenario setup and checks for GenocopIIIOptimizerBenchmarks together.
- private readonly ContinuousConstrainedOptimizationProblem _problem=new(BoundedContinuousSearchSpace.Uniform(4,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];});
+ private readonly ContinuousConstrainedOptimizationProblem _problem=new(BoundedContinuousSearchSpace.Uniform(4,0.0,1.0),OptimizationSense.Minimize,1,0,static x=>x[0]*x[0]+x[1]*x[1]+x[2]*x[2]+x[3]*x[3],static(ReadOnlySpan<double> x,Span<double> inequalities,Span<double> equalities)=>{inequalities[0]=1.0-x[0]-x[1];}); // Retain the fixture's problem for use across its operations.
  [Benchmark] public double Optimize()=>new GenocopIIIOptimizer().Optimize(_problem,new GenocopIIIParameters { MaximumGenerations = 2, PopulationSize = 20, ReferencePopulationSize = 5 },new OptimizationOptions{Seed=123456UL}).Best.Objective;
 } // End the fixture scope for GenocopIIIOptimizerBenchmarks.

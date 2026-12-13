@@ -52,11 +52,11 @@ public sealed class PraisRibeiroReactiveAlphaController
         _sense = sense; // Update the objective direction for the current search step.
         _probabilityUpdatePeriod = probabilityUpdatePeriod; // Set the probability update period for later work on this path.
 
-        double uniform = 1.0 / alphaValues.Count;
+        double uniform = 1.0 / alphaValues.Count; // Keep the uniform local to the operation that uses it below.
 
         for (int i = 0; i < alphaValues.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double alpha = alphaValues[i];
+            double alpha = alphaValues[i]; // Keep the alpha local to the operation that uses it below.
 
             if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -102,8 +102,8 @@ public sealed class PraisRibeiroReactiveAlphaController
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        double u = random.NextDouble();
-        double cumulative = 0.0;
+        double u = random.NextDouble(); // Keep the u local to the operation that uses it below.
+        double cumulative = 0.0; // Keep the cumulative local to the operation that uses it below.
 
         for (int i = 0; i < _probabilities.Length - 1; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -139,7 +139,7 @@ public sealed class PraisRibeiroReactiveAlphaController
                 "Reactive GRASP objective observations must be finite."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        long count = ++_counts[alphaIndex];
+        long count = ++_counts[alphaIndex]; // Keep the count local to the operation that uses it below.
 
         if (count == 1) // Apply the case that requires these values to match.
         { // Keep the work that requires this condition separate from its alternative.
@@ -184,11 +184,11 @@ public sealed class PraisRibeiroReactiveAlphaController
                 "Use an objective transformation at the problem boundary when the natural objective can be zero or negative."); // Include this value in the accumulated sum.
         } // Continue into the operation only when the guard permits it.
 
-        double qualitySum = 0.0;
+        double qualitySum = 0.0; // Keep the quality sum local to the operation that uses it below.
 
         for (int i = 0; i < _means.Length; i++) // Visit each element of _means in index order.
         { // Process the current item selected by the i index.
-            double average = _means[i];
+            double average = _means[i]; // Keep the average local to the operation that uses it below.
 
             if (!(average > 0.0)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -196,7 +196,7 @@ public sealed class PraisRibeiroReactiveAlphaController
                     "The canonical Prais-Ribeiro ratio update requires strictly positive per-alpha average objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            double quality =
+            double quality = // Keep the quality local to the operation that uses it below.
                 _sense == OptimizationSense.Minimize // Resolve quality using the condition that selects the appropriate value.
                     ? _bestObjective / average // Use this value when the preceding condition holds.
                     : average / _bestObjective; // Use this alternative when the preceding condition fails.
@@ -217,7 +217,7 @@ public sealed class PraisRibeiroReactiveAlphaController
                 "Reactive GRASP produced an invalid probability normalization constant."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        double inverse = 1.0 / qualitySum;
+        double inverse = 1.0 / qualitySum; // Keep the inverse local to the operation that uses it below.
 
         for (int i = 0; i < _probabilities.Length; i++) // Visit each element of _probabilities in index order.
         { // Process the current item selected by the i index.

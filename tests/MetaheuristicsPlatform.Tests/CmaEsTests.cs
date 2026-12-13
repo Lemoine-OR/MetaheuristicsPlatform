@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class CmaEsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CmaEsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesCanonicalStableIdAndReference()
+    public void DescriptorUsesCanonicalStableIdAndReference() // Verify the scenario for descriptor uses canonical stable id and reference.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -27,13 +27,13 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultParametersAreValid()
+    public void DefaultParametersAreValid() // Verify the scenario for default parameters are valid.
     { // Set up the input and exercise the contract under test.
         new CmaEsParameters().Validate();
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidParametersAreRejected()
+    public void InvalidParametersAreRejected() // Verify the scenario for invalid parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
@@ -61,7 +61,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CompleteGenerationsUseExactlyLambdaEvaluations()
+    public void CompleteGenerationsUseExactlyLambdaEvaluations() // Verify the scenario for complete generations use exactly lambda evaluations.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -90,7 +90,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot()
+    public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot() // Verify the scenario for evaluation budget stops inside generation without overshoot.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -135,9 +135,9 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CanonicalIdIsRegisteredByFactory()
+    public void CanonicalIdIsRegisteredByFactory() // Verify the scenario for canonical id is registered by factory.
     { // Set up the input and exercise the contract under test.
-        CmaEsOptimizer created =
+        CmaEsOptimizer created = // Keep the created local to the operation that uses it below.
             MetaheuristicFactory.Create<CmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.CmaEs); // Use MetaheuristicAlgorithmIds's cma es as an input to Create.
 
@@ -145,7 +145,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InitialMeanMustBelongToBoundedSearchSpace()
+    public void InitialMeanMustBelongToBoundedSearchSpace() // Verify the scenario for initial mean must belong to bounded search space.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -184,7 +184,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
         CreateSphere(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -208,7 +208,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 

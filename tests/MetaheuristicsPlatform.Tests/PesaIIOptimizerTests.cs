@@ -13,7 +13,7 @@ public sealed class PesaIIOptimizerTests // Group the scenarios that exercise th
     public void Optimize_ReturnsNondominatedFront_AndFactoryCreatesCanonicalType() // Check both that the reported front is nondominated and that the factory resolves the variant.
     { // Set up the input and exercise the contract under test.
         ContinuousMultiobjectiveOptimizationProblem problem = CreateProblem(); // Compute the problem definition once for the operations that follow.
-        PesaIIParameters parameters = new() { MaximumGenerations = 5 };
+        PesaIIParameters parameters = new() { MaximumGenerations = 5 }; // Keep the parameters local to the operation that uses it below.
 
         MultiobjectiveOptimizationResult result = // Retain the front and objective-call accounting returned by the run.
             new PesaIIOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -44,15 +44,15 @@ public sealed class PesaIIOptimizerTests // Group the scenarios that exercise th
         } // Finish the current second before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
-    private static ContinuousMultiobjectiveOptimizationProblem CreateProblem()
+    private static ContinuousMultiobjectiveOptimizationProblem CreateProblem() // Construct the problem consumed by the caller.
     { // Assemble the fixture supplied by CreateProblem.
         return new ContinuousMultiobjectiveOptimizationProblem( // Combine the bounded representation, objective directions, and evaluator in one fixture.
             BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0), // Use four decision coordinates in the unit interval.
-            new[] { OptimizationSense.Minimize, OptimizationSense.Minimize },
+            new[] { OptimizationSense.Minimize, OptimizationSense.Minimize }, // Minimize both objectives in the fixture's objective-vector order.
             static (ReadOnlySpan<double> x, Span<double> f) => // Read the decision vector and write objective values directly into the caller's buffer.
             { // Evaluate both objective slots directly from the decision vector.
                 f[0] = x[0]; // Use the first coordinate as the first objective in this trade-off fixture.
-                double g = 1.0 + 9.0 * (x[1] + x[2] + x[3]) / 3.0;
+                double g = 1.0 + 9.0 * (x[1] + x[2] + x[3]) / 3.0; // Keep the g local to the operation that uses it below.
                 f[1] = g * (1.0 - Math.Sqrt(x[0] / g)); // Use the scaled square-root curve to define the second objective trade-off.
             }); // Finish the evaluator after filling both objective slots.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.

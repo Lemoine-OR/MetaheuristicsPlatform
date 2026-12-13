@@ -19,7 +19,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// DOI: 10.1109/CEC.2013.6557555.
 /// </remarks>
 public sealed class ShadeParameterAdaptationPolicy :
-    IDeParameterAdaptationPolicy
+    IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for ShadeParameterAdaptationPolicy within this type.
     private readonly ShadeSuccessHistoryMemory _memory;
 
@@ -50,27 +50,27 @@ public sealed class ShadeParameterAdaptationPolicy :
     } // Complete ShadeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
-    public string Id =>
-        "shade-tanabe-fukunaga-2013";
+    public string Id => // Expose the id through this member.
+        "shade-tanabe-fukunaga-2013"; // Resolve the value returned as the id.
 
     /// <summary>Gets the adaptation strategy category.</summary>
-    public DeParameterAdaptationKind Kind =>
-        DeParameterAdaptationKind.SuccessHistory;
+    public DeParameterAdaptationKind Kind => // Expose the kind through this member.
+        DeParameterAdaptationKind.SuccessHistory; // Resolve the value returned as the kind.
 
     /// <summary>Number of entries in the adaptation memory.</summary>
-    public int MemorySize =>
-        _memory.Capacity;
+    public int MemorySize => // Expose the memory size through this member.
+        _memory.Capacity; // Resolve the value returned as the memory size.
 
     /// <summary>Current index in the adaptation memory.</summary>
-    public int MemoryPosition =>
-        _memory.Position;
+    public int MemoryPosition => // Expose the memory position through this member.
+        _memory.Position; // Resolve the value returned as the memory position.
 
     /// <summary>Scale of the configured sampling distribution.</summary>
     public double DistributionScale { get; } // Scale of the configured sampling distribution.
 
     /// <summary>The success-history memory used to sample control parameters.</summary>
-    public ShadeSuccessHistoryMemory Memory =>
-        _memory;
+    public ShadeSuccessHistoryMemory Memory => // Expose the memory through this member.
+        _memory; // Resolve the value returned as the memory.
 
     /// <summary>Initializes adaptation for a new run.</summary>
     /// <param name="buffers">Workspace for target-specific control parameters.</param>
@@ -85,7 +85,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
-        var initial =
+        var initial = // Keep the initial local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for initial before invoking its consumers.
                 _memory.GetDifferentialWeight(0), // Use the value computed by GetDifferentialWeight as an input to DeControlParameters.
                 _memory.GetCrossoverProbability(0)); // Use the value computed by GetCrossoverProbability as an input to DeControlParameters.
@@ -98,7 +98,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                 target, // Pass the target candidate index to SetParent.
                 in initial); // Pass initial by read-only reference to SetParent.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in initial); // Pass initial by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -131,15 +131,15 @@ public sealed class ShadeParameterAdaptationPolicy :
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     _memory.Capacity); // Set the exclusive upper endpoint of the integer draw.
 
-            double memoryCr =
+            double memoryCr = // Keep the memory cr local to the operation that uses it below.
                 _memory.GetCrossoverProbability( // Compute memory cr from the inputs supplied in the following call.
                     memoryIndex); // Use the current memory index for GetCrossoverProbability.
 
-            double memoryF =
+            double memoryF = // Keep the memory f local to the operation that uses it below.
                 _memory.GetDifferentialWeight( // Compute memory f from the inputs supplied in the following call.
                     memoryIndex); // Use the current memory index for GetDifferentialWeight.
 
-            double cr =
+            double cr = // Keep the cr local to the operation that uses it below.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                         random, // Continue sampling from the stream supplied by the caller.
@@ -150,7 +150,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             double f;
 
-            do
+            do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
                 f = // Replace the f with the value returned by SampleCauchy.
                     DeRandomDistributions.SampleCauchy( // Use the result of SampleCauchy to refresh the f.
@@ -158,7 +158,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                         memoryF, // Supply memoryF as input 2 to SampleCauchy.
                         DistributionScale); // Supply DistributionScale as input 3 to SampleCauchy.
             } // Evaluate the continuation rule after completing this attempt.
-            while (f <= 0.0 ||
+            while (f <= 0.0 || // Use the condition to decide whether to repeat after the completed pass.
                    double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
             if (f > 1.0 || // Take this branch when any of the stated alternatives holds.
@@ -167,12 +167,12 @@ public sealed class ShadeParameterAdaptationPolicy :
                 f = 1.0; // Set the f for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            var trial =
+            var trial = // Keep the trial local to the operation that uses it below.
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     f, // Supply f as input 1 to DeControlParameters.
                     cr); // Supply cr as input 2 to DeControlParameters.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -201,15 +201,15 @@ public sealed class ShadeParameterAdaptationPolicy :
                 nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        double totalImprovement = 0.0;
+        double totalImprovement = 0.0; // Keep the total improvement local to the operation that uses it below.
         int successCount = 0; // Track the success count separately from the candidate data.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            ref readonly DeSelectionFeedback item =
-                ref feedback[target];
+            ref readonly DeSelectionFeedback item = // Keep the item local to the operation that uses it below.
+                ref feedback[target]; // Provide the initial value for the item.
 
             if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -249,34 +249,34 @@ public sealed class ShadeParameterAdaptationPolicy :
                 "SHADE success weights require positive finite total improvement."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        double weightedCr = 0.0;
-        double weightedFSquared = 0.0;
-        double weightedF = 0.0;
+        double weightedCr = 0.0; // Keep the weighted cr local to the operation that uses it below.
+        double weightedFSquared = 0.0; // Keep the weighted fsquared local to the operation that uses it below.
+        double weightedF = 0.0; // Keep the weighted f local to the operation that uses it below.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            ref readonly DeSelectionFeedback item =
-                ref feedback[target];
+            ref readonly DeSelectionFeedback item = // Keep the item local to the operation that uses it below.
+                ref feedback[target]; // Provide the initial value for the item.
 
             if (!item.Accepted) // Handle the case rejected by the predicate.
             { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            double weight =
+            double weight = // Keep the weight local to the operation that uses it below.
                 item.Improvement / // Use this value as the numerator.
                 totalImprovement; // Use this denominator to scale the numerator.
 
-            DeControlParameters successful =
+            DeControlParameters successful = // Keep the successful local to the operation that uses it below.
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
-            double f =
+            double f = // Keep the f local to the operation that uses it below.
                 successful.DifferentialWeight; // Read the current differential weight into the local f.
 
-            double cr =
+            double cr = // Keep the cr local to the operation that uses it below.
                 successful.CrossoverProbability; // Read the current crossover probability into the local cr.
 
             weightedCr += // Accumulate this contribution in the weighted cr.
@@ -289,7 +289,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                 weight * f; // Use the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing target.
 
-        double weightedLehmerF =
+        double weightedLehmerF = // Keep the weighted lehmer f local to the operation that uses it below.
             weightedFSquared / // Use the weighted fsquared as the numerator.
             weightedF; // Use this denominator to scale the numerator.
 
@@ -304,7 +304,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                 1.0)); // Supply the largest value admitted by the projection.
     } // Finish publication of this operation's outcome.
 
-    private static void ValidateActivePopulation(
+    private static void ValidateActivePopulation( // Check the supplied state or options before letting downstream operations use them.
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.

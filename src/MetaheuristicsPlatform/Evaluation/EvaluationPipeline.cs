@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// Generic composable candidate evaluation pipeline.
 /// </summary>
 public sealed class EvaluationPipeline<TCandidate, TSolution> :
-    IEvaluationPipeline<TCandidate, TSolution>
+    IEvaluationPipeline<TCandidate, TSolution> // Provide the IEvaluationPipeline<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipeline within this type.
     private readonly ISolutionDecoder<TCandidate, TSolution> _decoder;
     private readonly ISolutionEvaluator<TSolution> _evaluator;
@@ -77,12 +77,12 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
     /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
     /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
-    public EvaluationCharacteristics
+    public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
         EvaluationCharacteristics { get; }
 
     /// <summary>Whether evaluation metrics collection is active.</summary>
-    public bool InstrumentationEnabled =>
-        _metricsSink is not null;
+    public bool InstrumentationEnabled => // Expose the instrumentation enabled through this member.
+        _metricsSink is not null; // Resolve the value returned as the instrumentation enabled.
 
     /// <summary>Evaluates one candidate using the configured stages and feedback.</summary>
     /// <param name="candidate">Search representation. The pipeline may update it when its feedback policy writes back an improvement.</param>
@@ -116,7 +116,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 candidate, // Pass the candidate solution to Decode.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        bool repaired = false;
+        bool repaired = false; // Keep the repaired local to the operation that uses it below.
 
         if (_repair is not null)
         { // Use the optional input only after verifying that it was supplied.
@@ -126,7 +126,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
         } // Rejoin the common path after processing the available optional input.
 
-        bool improved = false;
+        bool improved = false; // Keep the improved local to the operation that uses it below.
 
         if (FeedbackMode != // Handle the case where the compared values differ.
             ImprovementFeedbackMode.None) // Compare the preceding value against this reference.
@@ -142,7 +142,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 solution, // Supply the solution representation to the evaluation operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        bool feedbackApplied = false;
+        bool feedbackApplied = false; // Keep the feedback applied local to the operation that uses it below.
 
         if (FeedbackMode == // Apply the case that requires these values to match.
             ImprovementFeedbackMode.Lamarckian) // Compare the preceding value against this reference.
@@ -170,10 +170,10 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     { // Keep the evaluation state and temporary results scoped to this call.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-        long totalStart =
+        long totalStart = // Keep the total start local to the operation that uses it below.
             System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp as the total start for subsequent work.
 
-        long stageStart =
+        long stageStart = // Keep the stage start local to the operation that uses it below.
             System.Diagnostics.Stopwatch.GetTimestamp(); // Use the result of GetTimestamp as the stage start for subsequent work.
 
         TSolution solution = // Compute the solution representation once for the operations that follow.
@@ -181,12 +181,12 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 candidate, // Pass the candidate solution to Decode.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        long decodeTicks =
+        long decodeTicks = // Keep the decode ticks local to the operation that uses it below.
             System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
             stageStart; // Subtract the stage start from the first term.
 
-        bool repaired = false;
-        long repairTicks = 0;
+        bool repaired = false; // Keep the repaired local to the operation that uses it below.
+        long repairTicks = 0; // Keep the repair ticks local to the operation that uses it below.
 
         if (_repair is not null)
         { // Use the optional input only after verifying that it was supplied.
@@ -203,8 +203,8 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 stageStart; // Subtract the stage start from the first term.
         } // Rejoin the common path after processing the available optional input.
 
-        bool improved = false;
-        long improveTicks = 0;
+        bool improved = false; // Keep the improved local to the operation that uses it below.
+        long improveTicks = 0; // Keep the improve ticks local to the operation that uses it below.
 
         if (FeedbackMode != // Handle the case where the compared values differ.
             ImprovementFeedbackMode.None) // Compare the preceding value against this reference.
@@ -230,12 +230,12 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 solution, // Supply the solution representation to the evaluation operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        long evaluateTicks =
+        long evaluateTicks = // Keep the evaluate ticks local to the operation that uses it below.
             System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
             stageStart; // Subtract the stage start from the first term.
 
-        bool feedbackApplied = false;
-        long feedbackTicks = 0;
+        bool feedbackApplied = false; // Keep the feedback applied local to the operation that uses it below.
+        long feedbackTicks = 0; // Keep the feedback ticks local to the operation that uses it below.
 
         if (FeedbackMode == // Apply the case that requires these values to match.
             ImprovementFeedbackMode.Lamarckian) // Compare the preceding value against this reference.
@@ -255,11 +255,11 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
             feedbackApplied = true; // Set the feedback applied for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
 
-        long totalTicks =
+        long totalTicks = // Keep the total ticks local to the operation that uses it below.
             System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
             totalStart; // Subtract the total start from the first term.
 
-        var measurement =
+        var measurement = // Keep the measurement local to the operation that uses it below.
             new EvaluationPipelineMeasurement( // Construct the value used for measurement before invoking its consumers.
                 decodeTicks, // Supply decodeTicks as input 1 to EvaluationPipelineMeasurement.
                 repairTicks, // Supply repairTicks as input 2 to EvaluationPipelineMeasurement.

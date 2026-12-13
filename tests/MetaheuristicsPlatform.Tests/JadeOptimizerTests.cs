@@ -37,16 +37,16 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SequentialAndParallelAreDeterministicallyEquivalent()
+    public void SequentialAndParallelAreDeterministicallyEquivalent() // Verify the scenario for sequential and parallel are deterministically equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential, // Use EvaluationExecutionMode's sequential as an input to Run.
                 useArchive: true); // Set the use archive input explicitly for Run.
 
-        OptimizationResult<double[]> parallel =
+        OptimizationResult<double[]> parallel = // Keep the parallel local to the operation that uses it below.
             Run( // Compute parallel from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
@@ -65,16 +65,16 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     [Theory] // Run the scenario for each supplied input case.
     [InlineData(true)] // Supply one fixed input case to the parameterized test.
     [InlineData(false)] // Supply one fixed input case to the parameterized test.
-    public void OptionalArchiveModesRunAndImproveInitialPopulation(
+    public void OptionalArchiveModesRunAndImproveInitialPopulation( // Verify the scenario for optional archive modes run and improve initial population.
         bool useArchive) // Receive the use archive through the bool contract.
     { // Set up the input and exercise the contract under test.
-        const int populationSize = 64;
-        const ulong seed = 123456UL;
+        const int populationSize = 64; // Keep the population size local to the operation that uses it below.
+        const ulong seed = 123456UL; // Keep the seed local to the operation that uses it below.
 
         ContinuousOptimizationProblem problem = // Compute the problem definition once for the operations that follow.
             CreateSphereProblem(); // Compute the problem definition using the operation and inputs below.
 
-        double initialBest =
+        double initialBest = // Keep the initial best local to the operation that uses it below.
             ComputeInitialBest( // Compute initial best from the inputs supplied in the following call.
                 problem, // Pass the problem definition to ComputeInitialBest.
                 populationSize, // Pass the active population size to ComputeInitialBest.
@@ -89,7 +89,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                         PopulationSize = populationSize, // Fix the initial population size for this scenario.
                         UseExternalArchive = useArchive, // Set the constructed object's use external archive before using it.
                         VariationExecution = // Set the constructed object's variation execution before using it.
-                            new DeExecutionOptions
+                            new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
@@ -119,9 +119,9 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorContainsCanonicalReferenceAndAdaptiveMemoryMechanisms()
+    public void DescriptorContainsCanonicalReferenceAndAdaptiveMemoryMechanisms() // Verify the scenario for descriptor contains canonical reference and adaptive memory mechanisms.
     { // Set up the input and exercise the contract under test.
-        var descriptor =
+        var descriptor = // Keep the descriptor local to the operation that uses it below.
             new JadeOptimizer() // Read the current descriptor into the local descriptor.
                 .Descriptor;
 
@@ -158,7 +158,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                     PopulationSize = 64, // Fix the initial population size for this scenario.
                     UseExternalArchive = useArchive, // Set the constructed object's use external archive before using it.
                     VariationExecution = // Set the constructed object's variation execution before using it.
-                        new DeExecutionOptions
+                        new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
@@ -180,12 +180,12 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     } // End Run after resolving its result or failure path.
 
-    private static double ComputeInitialBest(
+    private static double ComputeInitialBest( // Calculate the initial best from the supplied inputs.
         ContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Perform this calculation using local intermediate values.
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
                 seed, // Pass the seed controlling the stochastic sequence to MetaheuristicsPlatform.Algorithms.DE.Random.DeTargetRandomStreams.
@@ -193,7 +193,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[ // Allocate the array that will hold the candidate solution.
-                problem.SearchSpace.Dimension];
+                problem.SearchSpace.Dimension]; // Use this size when allocating the corresponding dimension of the array.
 
         double best = // Keep the best available while comparing subsequent candidates.
             double.PositiveInfinity; // Read the current positive infinity into the local best.
@@ -219,7 +219,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
         return best; // Return the best solution retained so far to the caller.
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere problem consumed by the caller.
         CreateSphereProblem() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -241,10 +241,10 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for the target-typed constructor.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for the target-typed constructor.
-                EvaluationCostHint.Light,
+                EvaluationCostHint.Light, // Treat individual objective evaluations as inexpensive for the execution policy.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for the target-typed constructor.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 } // End the fixture scope for JadeOptimizerTests.

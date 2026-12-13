@@ -20,7 +20,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version][string]$version.version -lt [version]"0.58.0") { # Check the repository version against the guard used by this validator.
@@ -29,12 +29,12 @@ if ([version][string]$version.version -lt [version]"0.58.0") { # Check the repos
 
 $requiredFiles = # Collect the required files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchOptimizer.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchParameters.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchState.cs",
-        "tests\MetaheuristicsPlatform.Tests\SelfAdaptiveGlobalBestHarmonySearchTests.cs",
-        "benchmarks\MetaheuristicsPlatform.Benchmarks\SelfAdaptiveGlobalBestHarmonySearchBenchmarks.cs",
-        "docs\pages\algorithms\self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010.md"
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchState.cs", # Identify the source or generated artifact consumed by this operation.
+        "tests\MetaheuristicsPlatform.Tests\SelfAdaptiveGlobalBestHarmonySearchTests.cs", # Identify the source or generated artifact consumed by this operation.
+        "benchmarks\MetaheuristicsPlatform.Benchmarks\SelfAdaptiveGlobalBestHarmonySearchBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+        "docs\pages\algorithms\self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010.md" # Identify the source or generated artifact consumed by this operation.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
@@ -43,20 +43,20 @@ foreach ($relative in $requiredFiles) { # Handle each entry in the supplied coll
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchOptimizer.cs" # Compute the value assigned to the optimizer.
 
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchParameters.cs"
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchParameters.cs" # Compute the value assigned to the parameters.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\SelfAdaptiveGlobalBestHarmonySearchTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\SelfAdaptiveGlobalBestHarmonySearchTests.cs" # Compute the value assigned to the tests.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010.md"
+    Read-Utf8 "docs\pages\algorithms\self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010.md" # Compute the value assigned to the page.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs" # Compute the value assigned to the references.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch",
@@ -80,14 +80,14 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ($optimizer.Contains("globalBestCoordinate") -or
-    $optimizer.Contains("harmonyMemory[bestIndex][globalBestCoordinate]")) {
+    $optimizer.Contains("harmonyMemory[bestIndex][globalBestCoordinate]")) { # Look for the expected text or key in the selected input.
     throw "SGHS validation: GHS random cross-coordinate best assignment must not survive in SGHS." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 if ($optimizer.IndexOf("value +=") -lt 0 -or
-    $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]") -lt 0 -or
-    $optimizer.IndexOf("value +=") -gt
-        $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]")) {
+    $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]") -lt 0 -or # Locate the marker used to anchor the next operation.
+    $optimizer.IndexOf("value +=") -gt # Locate the marker used to anchor the next operation.
+        $optimizer.IndexOf("harmonyMemory[bestIndex][coordinate]")) { # Locate the marker used to anchor the next operation.
     throw "SGHS validation: memory perturbation must precede the corresponding-coordinate best overwrite." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -141,7 +141,7 @@ if (-not $references.Contains("10.1016/j.amc.2010.01.088")) { # Check that this 
 } # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($identity in @(
@@ -151,9 +151,9 @@ foreach ($identity in @(
     "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
     "novel-global-harmony-search-zou-gao-wu-li-2010"
 )) { # Finish collecting the input list before processing its entries.
-    $matches =
+    $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            $catalog.algorithms |
+            $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq $identity
             } # Finish matching the requested catalog identity.
@@ -164,9 +164,9 @@ foreach ($identity in @(
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
-$sghs =
+$sghs = # Set the sghs for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010"
@@ -186,8 +186,8 @@ if (-not ([string]$sghs.update).Contains("\begin{aligned}")) { # Check that this
 } # Continue only after the expected content has been found.
 
 if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "SGHS validation: doubled Doxygen/TeX command escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
@@ -206,7 +206,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1016/j.amc.2010.01.088",
+    "10.1016/j.amc.2010.01.088", # Provide the recorded publication DOI for the current documentation entry.
     "HMCR_t",
     "PAR_t",
     "BW_i(t)",
@@ -220,6 +220,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "SGHS validation passed: Pan-Suganthan-Tasgetiren-Liang 2010 adaptive HMCR/PAR learning, piecewise BW and corresponding-coordinate global-best pitch executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

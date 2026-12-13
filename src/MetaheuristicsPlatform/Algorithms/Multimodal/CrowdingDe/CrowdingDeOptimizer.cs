@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe; // Keep the f
 /// <summary>Implements Crowding Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class CrowdingDeOptimizer :
-    IMultimodalOptimizer<CrowdingDeParameters>
+    IMultimodalOptimizer<CrowdingDeParameters> // Provide the IMultimodalOptimizer<CrowdingDeParameters> contract through this implementation.
 { // Keep the implementation and owned state for CrowdingDeOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -57,7 +57,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        int[] fullPool =
+        int[] fullPool = // Keep the full pool local to the operation that uses it below.
             Enumerable.Range(0, population.Count) // Use the result of ToArray as the full pool for subsequent work.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -69,7 +69,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             for (int i = 0; i < population.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                double[] trialPosition =
+                double[] trialPosition = // Keep the trial position local to the operation that uses it below.
                     MultimodalToolkit.DifferentialTrial( // Compute trial position from the inputs supplied in the following call.
                         population, // Provide the population from which this generation reads or selects candidates.
                         i, // Supply i as input 2 to DifferentialTrial.
@@ -85,7 +85,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         trialPosition, // Supply trialPosition as input 2 to Evaluate.
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
-                int competitor =
+                int competitor = // Keep the competitor local to the operation that uses it below.
                     ClosestCompetitorIndex( // Compute competitor from the inputs supplied in the following call.
                         population, // Pass the parent population to ClosestCompetitorIndex.
                         trial.Position); // Use trial's position as an input to ClosestCompetitorIndex.

@@ -14,7 +14,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "moead-de-li-zhang-2009"
@@ -61,7 +61,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1109/TEVC.2008.925798"
+    "10.1109/TEVC.2008.925798" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $pageText.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific contract: page marker missing for moead-de-li-zhang-2009: $marker" # Report the missing marker so the affected input can be identified.

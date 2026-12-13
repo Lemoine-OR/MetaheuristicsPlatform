@@ -18,7 +18,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// the current worst harmony unconditionally, exactly as in the published NGHS.
 /// </remarks>
 public sealed class NovelGlobalHarmonySearchOptimizer :
-    IMetaheuristic<double[], NovelGlobalHarmonySearchParameters>
+    IMetaheuristic<double[], NovelGlobalHarmonySearchParameters> // Provide the IMetaheuristic<double[], NovelGlobalHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for NovelGlobalHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -76,10 +76,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 "Novel Global Harmony Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
-        IBoundedContinuousSearchSpace searchSpace =
+        IBoundedContinuousSearchSpace searchSpace = // Keep the search space local to the operation that uses it below.
             continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
@@ -88,10 +88,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 "Novel Global Harmony Search requires a positive search-space dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        int harmonyMemorySize =
+        int harmonyMemorySize = // Keep the harmony memory size local to the operation that uses it below.
             parameters.HarmonyMemorySize; // Read the current harmony memory size into the local harmony memory size.
 
-        double[][] harmonyMemory =
+        double[][] harmonyMemory = // Keep the harmony memory local to the operation that uses it below.
             new double[harmonyMemorySize][]; // Reserve the ordered storage for harmony memory before its entries are used.
 
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
@@ -113,7 +113,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        NovelGlobalHarmonySearchState state =
+        NovelGlobalHarmonySearchState state = // Keep the state local to the operation that uses it below.
             new( // Construct the value that holds the current algorithm state.
                 Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
                 Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
@@ -133,7 +133,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
         for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(
+            searchSpace.Sample( // Sample an initial candidate using the configured representation and bounds.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 harmonyMemory[i]); // Pass the selected entry from harmonyMemory to Sample.
 
@@ -142,10 +142,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     harmonyMemory[i], // Pass the selected entry from harmonyMemory to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFiniteObjective(
+            RequireFiniteObjective( // Check that the objective can participate in comparisons with finite values.
                 objectiveValues[i]); // Pass the selected entry from objectiveValues to RequireFiniteObjective.
 
-            StoppingDecision initializationStop =
+            StoppingDecision initializationStop = // Keep the initialization stop local to the operation that uses it below.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
@@ -157,7 +157,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             } // Keep the termination handling within the positive stop branch.
         } // Finish the current indexed update before advancing i.
 
-        double[] improvisedHarmony =
+        double[] improvisedHarmony = // Keep the improvised harmony local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int improvisation = 1; // Process the indexed range using improvisation to select the current entry.
@@ -195,7 +195,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[worstIndex]);
 
-            int mutatedCoordinates =
+            int mutatedCoordinates = // Keep the mutated coordinates local to the operation that uses it below.
                 ImproviseHarmony( // Compute mutated coordinates from the inputs supplied in the following call.
                     harmonyMemory[bestIndex], // Pass the selected entry from harmonyMemory to ImproviseHarmony.
                     harmonyMemory[worstIndex], // Pass the selected entry from harmonyMemory to ImproviseHarmony.
@@ -209,13 +209,13 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     improvisedHarmony, // Supply improvisedHarmony as input 1 to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFiniteObjective(
+            RequireFiniteObjective( // Check that the objective can participate in comparisons with finite values.
                 candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
-            double replacedWorstObjective =
-                objectiveValues[worstIndex];
+            double replacedWorstObjective = // Keep the replaced worst objective local to the operation that uses it below.
+                objectiveValues[worstIndex]; // Provide the initial value for the replaced worst objective.
 
-            bool candidateWasStrictlyBetter =
+            bool candidateWasStrictlyBetter = // Keep the candidate was strictly better local to the operation that uses it below.
                 problem.Sense.IsBetter( // Compute candidate was strictly better from the inputs supplied in the following call.
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
                     replacedWorstObjective); // Supply replacedWorstObjective as input 2 to IsBetter.
@@ -291,25 +291,25 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of ImproviseHarmony.
-        ReadOnlySpan<double> lowerBounds =
+        ReadOnlySpan<double> lowerBounds = // Keep the lower bounds local to the operation that uses it below.
             searchSpace.LowerBounds; // Read the current lower bounds into the local lower bounds.
 
-        ReadOnlySpan<double> upperBounds =
+        ReadOnlySpan<double> upperBounds = // Keep the upper bounds local to the operation that uses it below.
             searchSpace.UpperBounds; // Read the current upper bounds into the local upper bounds.
 
-        int mutatedCoordinates = 0;
+        int mutatedCoordinates = 0; // Keep the mutated coordinates local to the operation that uses it below.
 
         for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < destination.Length; // Keep this pass within the range ending at destination.Length.
              coordinate++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the coordinate index.
             double lower = // Read the lower bound from the relevant indexed position.
-                lowerBounds[coordinate];
+                lowerBounds[coordinate]; // Provide the initial value for the lower.
 
             double upper = // Read the upper bound from the relevant indexed position.
-                upperBounds[coordinate];
+                upperBounds[coordinate]; // Provide the initial value for the upper.
 
-            double reflectedBest =
+            double reflectedBest = // Keep the reflected best local to the operation that uses it below.
                 (2.0 * bestHarmony[coordinate]) - // Use this value as the starting value of the difference.
                 worstHarmony[coordinate]; // Subtract this value from the first term.
 
@@ -324,7 +324,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     lower;
             } // Rejoin the enclosing operation after handling this condition.
 
-            double value =
+            double value = // Keep the value local to the operation that uses it below.
                 worstHarmony[coordinate] + // Include this value in the accumulated sum.
                 (random.NextDouble() * // Include this value in the accumulated sum.
                  (reflectedBest - // Use this value as a factor in the product.

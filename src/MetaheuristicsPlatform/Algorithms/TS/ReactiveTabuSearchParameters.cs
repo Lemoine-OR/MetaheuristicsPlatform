@@ -42,16 +42,16 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// Linear penalty applied to long-term candidate-attribute frequency.
     /// Zero preserves pure objective ranking.
     /// </summary>
-    public double FrequencyPenaltyWeight { get; init; }
+    public double FrequencyPenaltyWeight { get; init; } // Expose the frequency penalty weight through this member.
 
     /// <summary>
     /// Optional elite restart after this many iterations without a new global best.
     /// Zero disables this generic intensification mechanism.
     /// </summary>
-    public int IntensificationAfterIterationsWithoutImprovement { get; init; }
+    public int IntensificationAfterIterationsWithoutImprovement { get; init; } // Expose the intensification after iterations without improvement through this member.
 
     /// <summary>Selects the default aspiration policy when a custom one is absent.</summary>
-    public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } =
+    public TabuAspirationCriterionKind AspirationCriterionKind { get; init; } = // Expose the aspiration criterion kind through this member.
         TabuAspirationCriterionKind.BestSoFar;
 
     /// <summary>Optional aspiration policy supplied by the caller.</summary>

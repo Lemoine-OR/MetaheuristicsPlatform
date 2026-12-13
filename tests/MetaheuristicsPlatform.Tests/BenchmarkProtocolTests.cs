@@ -5,13 +5,13 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class BenchmarkProtocolTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BenchmarkProtocolTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Protocol_AndResultEnvelope_ValidateReferenceGradeFields()
+    public void Protocol_AndResultEnvelope_ValidateReferenceGradeFields() // Verify the scenario for protocol and result envelope validate reference grade fields.
     { // Set up the input and exercise the contract under test.
-        var protocol = new BenchmarkProtocol(
+        var protocol = new BenchmarkProtocol( // Keep the protocol local to the operation that uses it below.
             "protocol-v1", "dataset-sha", new ulong[] { 1, 2, 3 }, 1, 5, TimeSpan.FromSeconds(30)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
         protocol.Validate();
 
-        var result = new BenchmarkResultEnvelope(
+        var result = new BenchmarkResultEnvelope( // Keep the result local to the operation that uses it below.
             protocol.ProtocolId, // Read the protocol id value for BenchmarkResultEnvelope.
             "algorithm-id", // Supply this fixed value at argument 2 of BenchmarkResultEnvelope.
             "0.169.0", // Supply this fixed value at argument 3 of BenchmarkResultEnvelope.
@@ -21,6 +21,6 @@ public sealed class BenchmarkProtocolTests // Group the scenarios that exercise 
         result.Validate();
 
         Assert.Equal(5, protocol.MeasuredRuns); // Compare the observed result with the fixture's expectation.
-        Assert.Single(result.Metrics);
+        Assert.Single(result.Metrics); // Check the expected observation from this scenario.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for BenchmarkProtocolTests.

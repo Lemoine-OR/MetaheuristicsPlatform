@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.KernelSearch; // Keep 
 /// <summary>Implements Kernel Search for the platform.</summary>
 /// <remarks>Catalog applicability: Binary-selection MILPs where relaxation values/reduced costs can rank promising active variables.</remarks>
 public sealed class KernelSearchMatheuristicOptimizer :
-    IExactRepairMatheuristicOptimizer<KernelSearchMatheuristicParameters>
+    IExactRepairMatheuristicOptimizer<KernelSearchMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<KernelSearchMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for KernelSearchMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,11 +63,11 @@ public sealed class KernelSearchMatheuristicOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new();
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(); // Keep the trace local to the operation that uses it below.
 
-        MatheuristicSolveResult relaxationResult =
+        MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain, // Supply domain as input 1 to SolveRelaxation.
                 new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
@@ -78,12 +78,12 @@ public sealed class KernelSearchMatheuristicOptimizer :
             return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
                 best, trace, exactSolves, relaxationSolves, 0, seed); // Pass the best solution retained so far to Result.
 
-        MatheuristicPoint relaxation =
-            relaxationResult.Point ??
+        MatheuristicPoint relaxation = // Keep the relaxation local to the operation that uses it below.
+            relaxationResult.Point ?? // Provide the initial value for the relaxation.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Kernel Search relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        List<int[]> buckets =
+        List<int[]> buckets = // Keep the buckets local to the operation that uses it below.
             BuildKernelBuckets( // Compute buckets from the inputs supplied in the following call.
                 domain, // Supply domain as input 1 to BuildKernelBuckets.
                 relaxation, // Supply relaxation as input 2 to BuildKernelBuckets.
@@ -95,12 +95,12 @@ public sealed class KernelSearchMatheuristicOptimizer :
 
         foreach (int[] bucket in buckets) // Process each bucket from the supplied sequence.
         { // Handle the current bucket from the input sequence.
-            HashSet<int> allowed =
+            HashSet<int> allowed = // Keep the allowed local to the operation that uses it below.
                 new(kernel); // Construct the value used for allowed before invoking its consumers.
 
             allowed.UnionWith(bucket);
 
-            MatheuristicSolveResult exactResult =
+            MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     new ExactRepairRequest // Construct the value consumed as input 2 to SolveExact.
@@ -111,14 +111,14 @@ public sealed class KernelSearchMatheuristicOptimizer :
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("kernel-search-bucket");
+            trace.Add("kernel-search-bucket"); // Retain the supplied entry in the destination collection.
             iteration++; // Advance the current iteration index after accounting for the current item.
 
             if (!exactResult.HasSolution) // Handle the case rejected by the predicate.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            MatheuristicPoint candidate =
-                exactResult.Point ??
+            MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                exactResult.Point ?? // Provide the initial value for the candidate.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Kernel Search exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
@@ -130,7 +130,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                     domain, // Supply domain as input 1 to ActiveBinaryIndices.
                     candidate)) // Pass the candidate solution to ActiveBinaryIndices.
                 if (allowed.Contains(active)) // Use the predicate's outcome to decide whether to enter the guarded work.
-                    kernel.Add(active);
+                    kernel.Add(active); // Retain the supplied entry in the destination collection.
         } // Finish the current bucket before advancing the sequence.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
@@ -149,10 +149,10 @@ public sealed class KernelSearchMatheuristicOptimizer :
         int bucketSize, // Use the caller's bucket size to scope this operation.
         out HashSet<int> kernel) // Return the kernel through this output parameter.
     { // Prepare the local state needed to produce the result of BuildKernelBuckets.
-        int[] binary =
+        int[] binary = // Keep the binary local to the operation that uses it below.
             ExactRepairToolkit.BinaryIndices(domain); // Use the result of BinaryIndices as the binary for subsequent work.
 
-        int[] ranked =
+        int[] ranked = // Keep the ranked local to the operation that uses it below.
             binary.OrderByDescending( // Compute ranked from the inputs supplied in the following call.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
                         relaxation.Values[index])
@@ -172,23 +172,23 @@ public sealed class KernelSearchMatheuristicOptimizer :
                         kernelSize, // Use this as the first value in the min comparison.
                         ranked.Length))); // Compare against this second value before choosing the min.
 
-        List<int[]> buckets = new();
+        List<int[]> buckets = new(); // Keep the buckets local to the operation that uses it below.
 
-        int offset = kernel.Count;
+        int offset = kernel.Count; // Keep the offset local to the operation that uses it below.
 
         while (offset < ranked.Length) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            int[] bucket =
+            int[] bucket = // Keep the bucket local to the operation that uses it below.
                 ranked.Skip(offset) // Use the result of ToArray as the bucket for subsequent work.
                     .Take(bucketSize) // Restrict the sequence to the requested number of leading entries.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-            buckets.Add(bucket);
+            buckets.Add(bucket); // Retain the supplied entry in the destination collection.
             offset += bucket.Length; // Accumulate this contribution in the offset.
         } // Return to the condition before attempting another pass.
 
         if (buckets.Count == 0) // Apply the case that requires these values to match.
-            buckets.Add(Array.Empty<int>());
+            buckets.Add(Array.Empty<int>()); // Retain the supplied entry in the destination collection.
 
         return buckets; // Pass the resulting buckets back to the caller.
     } // End BuildKernelBuckets after resolving its result or failure path.

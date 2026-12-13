@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class BareBonesPsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BareBonesPsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new BareBonesParticleSwarmOptimizer();
+        var optimizer = new BareBonesParticleSwarmOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.BareBonesParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/SIS.2003.1202251"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<BareBonesParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.BareBonesParticleSwarm)); // Require a result to be available for the test.
@@ -31,9 +31,9 @@ public sealed class BareBonesPsoScientificTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GaussianDistributionMatchesPublishedCenterAndSpread()
+    public void GaussianDistributionMatchesPublishedCenterAndSpread() // Verify the scenario for gaussian distribution matches published center and spread.
     { // Set up the input and exercise the contract under test.
-        BareBonesPsoDistribution distribution = BareBonesPsoDistribution.From(2.0, 8.0);
+        BareBonesPsoDistribution distribution = BareBonesPsoDistribution.From(2.0, 8.0); // Keep the distribution local to the operation that uses it below.
         Assert.Equal(5.0, distribution.Mean); // Compare the observed result with the fixture's expectation.
         Assert.Equal(6.0, distribution.StandardDeviation); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.

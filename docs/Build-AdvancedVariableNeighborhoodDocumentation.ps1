@@ -24,7 +24,7 @@ function Write-Utf8(
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
         $Content,
-        [System.Text.UTF8Encoding]::new($false))
+        [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 } # Finish writing the generated text before continuing with downstream checks.
 
 $catalogPath = # Resolve the catalog path before reading its records.
@@ -43,19 +43,19 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> `
-    -ItemType Directory `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
+New-Item <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> `
+    -ItemType Directory <# Supply the item type option for this command. #> <# Supply the item type option for this command. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $componentDirectory | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "advanced-variable-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "advanced-variable-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
-    New-Object System.Collections.Generic.List[string]
+    New-Object System.Collections.Generic.List[string] # Compute the value assigned to the cards.
 
 foreach ($entry in @($catalog.executable)) { # Process the current catalog entry before advancing the input collection.
     $cards.Add(@"
@@ -77,15 +77,15 @@ foreach ($entry in @($catalog.reviewedDeferred)) { # Process the current catalog
 "@)
 } # Complete the work for the current catalog entry before moving to the next item.
 
-$referenceLines =
-    New-Object System.Collections.Generic.List[string]
+$referenceLines = # Set the reference lines for the operations that follow.
+    New-Object System.Collections.Generic.List[string] # Compute the value assigned to the reference lines.
 
 foreach ($reference in @($catalog.references)) { # Handle each entry in the supplied collection before moving to the next one.
-    $referenceLines.Add(
+    $referenceLines.Add( # Add the prepared entry to the accumulated results.
         (Html ([string]$reference.publication)) +
         " &middot; DOI: <code>" +
         (Html ([string]$reference.doi)) +
-        "</code>")
+        "</code>") # Supply this markup fragment to the generated document.
 } # Finish the per-entry work before advancing the enumeration.
 
 $page = @"
@@ -130,7 +130,7 @@ $($cards -join "`n")
 $componentPage = # Retain the component page for rendering or validation.
     Join-Path $componentDirectory "advanced-variable-neighborhood-search-variants.html" # Resolve the child location relative to the selected base path.
 
-Write-Utf8 $componentPage $page
+Write-Utf8 $componentPage $page # Write the prepared text using the agreed UTF-8 encoding.
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
@@ -152,28 +152,28 @@ $homeCard = @"
 </div>
 "@
 
-$componentsMarker =
-    '<h2 id="components">Scientific components</h2>'
+$componentsMarker = # Set the components marker for the operations that follow.
+    '<h2 id="components">Scientific components</h2>' # Compute the value assigned to the components marker.
 
 if ($homeContent.Contains(
-    "components/advanced-variable-neighborhood-search-variants.html")) {
+    "components/advanced-variable-neighborhood-search-variants.html")) { # Identify the source or generated artifact consumed by this operation.
     # Idempotent no-op.
 } # Complete the actions selected by the expected content check.
 elseif ($homeContent.Contains($componentsMarker)) { # Choose this path based on the expected content check.
     $gridStart = # Locate the component grid within the target page.
-        $homeContent.IndexOf(
-            '<div class="grid">',
-            $homeContent.IndexOf($componentsMarker))
+        $homeContent.IndexOf( # Compute the value assigned to the grid start.
+            '<div class="grid">', # Supply this markup fragment to the generated document.
+            $homeContent.IndexOf($componentsMarker)) # Locate the marker used to anchor the next operation.
 
     if ($gridStart -lt 0) { # Check the stated validation precondition.
         throw "Advanced VNS documentation: scientific-components grid is missing." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     $insertAt = # Compute the insertion point relative to the matched page structure.
-        $gridStart + '<div class="grid">'.Length
+        $gridStart + '<div class="grid">'.Length # Compute the value assigned to the insert at.
 
     $homeContent = # Hold the home page text while updating its navigation.
-        $homeContent.Insert(
+        $homeContent.Insert( # Compute the value assigned to the home content.
             $insertAt,
             "`n" + $homeCard)
 } # Complete the actions selected by the expected content check.
@@ -190,18 +190,18 @@ $homeCard
 "@
 
     $homeContent = # Hold the home page text while updating its navigation.
-        $homeContent.Replace(
-            "</main>",
+        $homeContent.Replace( # Compute the value assigned to the home content.
+            "</main>", # Supply this markup fragment to the generated document.
             $newSection + "`n</main>")
-}
+} # Finish the condition-dependent work before resuming the surrounding operation.
 
-Write-Utf8 $homePath $homeContent
+Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
 
 foreach ($algorithmPageName in @(
-    "variable-neighborhood-search-mladenovic-hansen.html",
-    "reduced-variable-neighborhood-search.html",
-    "general-variable-neighborhood-search.html",
-    "skewed-variable-neighborhood-search-hansen-mladenovic-2001.html"
+    "variable-neighborhood-search-mladenovic-hansen.html", # Identify the source or generated artifact consumed by this operation.
+    "reduced-variable-neighborhood-search.html", # Identify the source or generated artifact consumed by this operation.
+    "general-variable-neighborhood-search.html", # Identify the source or generated artifact consumed by this operation.
+    "skewed-variable-neighborhood-search-hansen-mladenovic-2001.html" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     $algorithmPath = # Resolve the algorithm path for the file operation that follows.
         Join-Path $Site ("algorithms\" + $algorithmPageName) # Resolve the child location relative to the selected base path.
@@ -216,7 +216,7 @@ foreach ($algorithmPageName in @(
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     if (-not $content.Contains(
-        "components/advanced-variable-neighborhood-search-variants.html")) {
+        "components/advanced-variable-neighborhood-search-variants.html")) { # Identify the source or generated artifact consumed by this operation.
 
         $section = @"
 <div class="section">
@@ -230,11 +230,11 @@ foreach ($algorithmPageName in @(
         } # Continue only after the expected content has been found.
 
         $content = # Keep the current input text available for the checks or transformations below.
-            $content.Replace(
-                "</main>",
+            $content.Replace( # Compute the value assigned to the content.
+                "</main>", # Supply this markup fragment to the generated document.
                 $section + "`n</main>")
 
-        Write-Utf8 $algorithmPath $content
+        Write-Utf8 $algorithmPath $content # Write the prepared text using the agreed UTF-8 encoding.
     } # Complete the actions selected by the expected content check.
 } # Finish the per-entry work before advancing the enumeration.
 

@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedCmaEsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ActiveDescriptorUsesWeightedNegativeReference()
+    public void ActiveDescriptorUsesWeightedNegativeReference() // Verify the scenario for active descriptor uses weighted negative reference.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new ActiveCmaEsOptimizer();
+        var optimizer = new ActiveCmaEsOptimizer(); // Keep the optimizer local to the operation that uses it below.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "active-cma-es-hansen-ros-2010", // Supply the expected value from the fixture's contract.
@@ -26,9 +26,9 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SeparableDescriptorUsesRosHansenReference()
+    public void SeparableDescriptorUsesRosHansenReference() // Verify the scenario for separable descriptor uses ros hansen reference.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new SeparableCmaEsOptimizer();
+        var optimizer = new SeparableCmaEsOptimizer(); // Keep the optimizer local to the operation that uses it below.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "separable-cma-es-ros-hansen-2008", // Supply the expected value from the fixture's contract.
@@ -44,7 +44,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     [Theory] // Run the scenario for each supplied input case.
     [InlineData(true)] // Supply one fixed input case to the parameterized test.
     [InlineData(false)] // Supply one fixed input case to the parameterized test.
-    public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot(
+    public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot( // Verify the scenario for evaluation budget stops inside generation without overshoot.
         bool active) // Receive the active through the bool contract.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
@@ -83,7 +83,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ActiveDefaultOddPopulationCompletesOneGeneration()
+    public void ActiveDefaultOddPopulationCompletesOneGeneration() // Verify the scenario for active default odd population completes one generation.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -108,7 +108,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ActiveSameSeedProducesSameResult()
+    public void ActiveSameSeedProducesSameResult() // Verify the scenario for active same seed produces same result.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             RunActive(); // Use the result of RunActive as the first for subsequent work.
@@ -121,7 +121,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SeparableSameSeedProducesSameResult()
+    public void SeparableSameSeedProducesSameResult() // Verify the scenario for separable same seed produces same result.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             RunSeparable(); // Use the result of RunSeparable as the first for subsequent work.
@@ -134,13 +134,13 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedIdsAreRegisteredByFactory()
+    public void AdvancedIdsAreRegisteredByFactory() // Verify the scenario for advanced ids are registered by factory.
     { // Set up the input and exercise the contract under test.
-        ActiveCmaEsOptimizer active =
+        ActiveCmaEsOptimizer active = // Keep the active local to the operation that uses it below.
             MetaheuristicFactory.Create<ActiveCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ActiveCmaEs); // Use MetaheuristicAlgorithmIds's active cma es as an input to Create.
 
-        SeparableCmaEsOptimizer separable =
+        SeparableCmaEsOptimizer separable = // Keep the separable local to the operation that uses it below.
             MetaheuristicFactory.Create<SeparableCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SeparableCmaEs); // Use MetaheuristicAlgorithmIds's separable cma es as an input to Create.
 
@@ -149,7 +149,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ActiveRequiresAtLeastOneNonParentOffspring()
+    public void ActiveRequiresAtLeastOneNonParentOffspring() // Verify the scenario for active requires at least one non parent offspring.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ActiveCmaEsOptimizer().Optimize( // Defer the invalid call until the assertion can observe its exception.
@@ -200,7 +200,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
         CreateSphere(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -210,7 +210,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the rotated like quadratic consumed by the caller.
         CreateRotatedLikeQuadratic(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -240,7 +240,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
-            double coupled =
+            double coupled = // Keep the coupled local to the operation that uses it below.
                 x[i] + // Include this value in the accumulated sum.
                 (i == 0 // Include this value in the accumulated sum.
                     ? 0.0 // Use this value when the preceding condition holds.
@@ -256,7 +256,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     } // End RotatedLikeQuadratic after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 

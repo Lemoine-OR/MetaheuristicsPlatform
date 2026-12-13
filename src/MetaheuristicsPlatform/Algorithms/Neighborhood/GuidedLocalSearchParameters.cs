@@ -10,7 +10,7 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
     /// For maximization the implementation subtracts the penalty term so that
     /// penalized features remain unattractive under the common optimization sense.
     /// </summary>
-    public double PenaltyWeight { get; init; } = 1.0;
+    public double PenaltyWeight { get; init; } = 1.0; // Expose the penalty weight through this member.
 
     /// <summary>Maximum number of canonical feature-penalty updates.</summary>
     public int MaximumPenaltyUpdates { get; init; } = 100; // Maximum number of canonical feature-penalty updates.
@@ -18,14 +18,14 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
     /// <summary>
     /// Safety cap on accepted augmented-objective moves between two penalty updates.
     /// </summary>
-    public int MaximumAcceptedMovesPerPenaltyPhase { get; init; } = int.MaxValue;
+    public int MaximumAcceptedMovesPerPenaltyPhase { get; init; } = int.MaxValue; // Expose the maximum accepted moves per penalty phase through this member.
 
     /// <summary>First- or best-improvement selection under the augmented objective.</summary>
-    public LocalSearchSelectionPolicy SelectionPolicy { get; init; } =
+    public LocalSearchSelectionPolicy SelectionPolicy { get; init; } = // Expose the selection policy through this member.
         LocalSearchSelectionPolicy.BestImprovement;
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (!double.IsFinite(PenaltyWeight) || PenaltyWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.

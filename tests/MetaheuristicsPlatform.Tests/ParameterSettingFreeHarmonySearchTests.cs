@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ParameterSettingFreeHarmonySearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesGeemSimStableIdAndPrimaryDoi()
+    public void DescriptorUsesGeemSimStableIdAndPrimaryDoi() // Verify the scenario for descriptor uses geem sim stable id and primary doi.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ParameterSettingFreeHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -33,7 +33,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultsPreserveConventionalRehearsalSettings()
+    public void DefaultsPreserveConventionalRehearsalSettings() // Verify the scenario for defaults preserve conventional rehearsal settings.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new ParameterSettingFreeHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
@@ -60,7 +60,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RehearsalCountIsMemoryCyclesTimesHmsCappedByNi()
+    public void RehearsalCountIsMemoryCyclesTimesHmsCappedByNi() // Verify the scenario for rehearsal count is memory cycles times hms capped by ni.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             12, // Supply the expected value from the fixture's contract.
@@ -82,9 +82,9 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ConstantProblemLeavesInitialRandomOtmAndYieldsZeroAdaptiveRates()
+    public void ConstantProblemLeavesInitialRandomOtmAndYieldsZeroAdaptiveRates() // Verify the scenario for constant problem leaves initial random otm and yields zero adaptive rates.
     { // Set up the input and exercise the contract under test.
-        var callback =
+        var callback = // Keep the callback local to the operation that uses it below.
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ = // Replace the  with the value returned by Optimize.
@@ -107,8 +107,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             4, // Supply the expected value from the fixture's contract.
             callback.CompletedStates.Count); // Read the observed result to compare against the expectation.
 
-        ParameterSettingFreeHarmonySearchState performanceState =
-            callback.CompletedStates[^1];
+        ParameterSettingFreeHarmonySearchState performanceState = // Keep the performance state local to the operation that uses it below.
+            callback.CompletedStates[^1]; // Provide the initial value for the performance state.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             ParameterSettingFreeHarmonySearchStage.Performance, // Supply the expected value from the fixture's contract.
@@ -148,7 +148,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
+    public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization() // Verify the scenario for one improvisation uses one evaluation after harmony memory initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -179,7 +179,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
+    public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization() // Verify the scenario for evaluation budget may stop during harmony memory initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -205,7 +205,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationIsSupported()
+    public void MaximizationIsSupported() // Verify the scenario for maximization is supported.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -251,7 +251,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidParametersAreRejected()
+    public void InvalidParametersAreRejected() // Verify the scenario for invalid parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -270,9 +270,9 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesSixDistinctHarmonySearchIdentities()
+    public void FactoryCreatesSixDistinctHarmonySearchIdentities() // Verify the scenario for factory creates six distinct harmony search identities.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             MetaheuristicFactory
                 .Create<HarmonySearchOptimizer>(
@@ -298,7 +298,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 .Create<ParameterSettingFreeHarmonySearchOptimizer>(
                     MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch) // Use MetaheuristicAlgorithmIds's parameter setting free harmony search as an input to Create.
                 .Descriptor.Id
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             6, // Supply the expected value from the fixture's contract.
@@ -322,7 +322,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem CreateSphere(
+    private static ContinuousOptimizationProblem CreateSphere( // Construct the sphere consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -332,7 +332,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem CreateConstantProblem(
+    private static ContinuousOptimizationProblem CreateConstantProblem( // Construct the constant problem consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -342,7 +342,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static _ => 0.0); // Provide the callback that supplies this argument's behavior when invoked.
 
-    private static ContinuousOptimizationProblem CreateLinearProblem(
+    private static ContinuousOptimizationProblem CreateLinearProblem( // Construct the linear problem consumed by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -370,25 +370,25 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
-        public string Name =>
-            "Never";
+        public string Name => // Expose the name through this member.
+            "Never"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-            StoppingDecision.Continue(
+            StoppingDecision.Continue( // Allow this search to proceed until another applicable limit stops it.
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
     private sealed class StateCaptureCallback :
-        IOptimizationCallback<double[]>
+        IOptimizationCallback<double[]> // Provide the IOptimizationCallback<double[]> contract through this implementation.
     { // Keep scenario setup and checks for StateCaptureCallback together.
-        public OptimizationCallbackEvents Events =>
-            OptimizationCallbackEvents.IterationCompleted;
+        public OptimizationCallbackEvents Events => // Expose the events through this member.
+            OptimizationCallbackEvents.IterationCompleted; // Resolve the value returned as the events.
 
-        public List<ParameterSettingFreeHarmonySearchState>
+        public List<ParameterSettingFreeHarmonySearchState> // Expose the completed states through this member.
             CompletedStates { get; } =
             [];
 
@@ -400,7 +400,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
                 state.Phase ==
                     HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
-                CompletedStates.Add(
+                CompletedStates.Add( // Retain the supplied entry in the destination collection.
                     state); // Pass the current algorithm state to Add.
             } // Rejoin the enclosing operation after handling this condition.
         } // Return control to the caller after OnEvent completes.

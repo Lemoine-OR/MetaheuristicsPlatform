@@ -17,15 +17,15 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoSocialTopologyCalibrationBenchmarks together.
-    private ParticleSwarmOptimizer _optimizer = null!;
-    private ContinuousOptimizationProblem _problem = null!;
-    private OptimizationOptions _runtime = null!;
-    private IStoppingCriterion _stopping = null!;
+    private ParticleSwarmOptimizer _optimizer = null!; // Retain the fixture's optimizer for use across its operations.
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
+    private OptimizationOptions _runtime = null!; // Retain the fixture's runtime for use across its operations.
+    private IStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        const int dimension = 64;
+        const int dimension = 64; // Keep the dimension local to the operation that uses it below.
 
         _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
@@ -45,7 +45,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         _runtime = new OptimizationOptions // Set the runtime for later work on this path.
@@ -101,7 +101,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
         IPsoTopology topology, // Receive the topology through the IPsoTopology contract.
         IPsoInfluencePolicy influence) // Receive the influence through the IPsoInfluencePolicy contract.
     { // Prepare the local state needed to produce the result of Run.
-        var parameters = new PsoParameters
+        var parameters = new PsoParameters // Keep the parameters local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             SwarmSize = swarmSize, // Set the constructed object's swarm size before using it.
             Topology = topology, // Set the constructed object's topology before using it.

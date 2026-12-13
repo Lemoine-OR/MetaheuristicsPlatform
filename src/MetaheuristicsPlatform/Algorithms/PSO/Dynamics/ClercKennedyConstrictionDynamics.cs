@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// Clerc-Kennedy constriction dynamics.
 /// </summary>
 public sealed class ClercKennedyConstrictionDynamics :
-    IPsoVelocityDynamics
+    IPsoVelocityDynamics // Provide the IPsoVelocityDynamics contract through this implementation.
 { // Keep the implementation and owned state for ClercKennedyConstrictionDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="phi">Sum of the acceleration coefficients used in the constriction calculation.</param>
@@ -29,7 +29,7 @@ public sealed class ClercKennedyConstrictionDynamics :
     public double Chi { get; } // The resulting multiplier for the constricted velocity update.
 
     /// <summary>Gets the component identifier reported as <c>clerc-kennedy-constriction</c>.</summary>
-    public string Id => "clerc-kennedy-constriction";
+    public string Id => "clerc-kennedy-constriction"; // Expose the id through this member.
 
     /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>

@@ -5,14 +5,14 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class NeighborhoodContractsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for NeighborhoodContractsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EnumeratedNeighborhoodCanUseStructCursor()
+    public void EnumeratedNeighborhoodCanUseStructCursor() // Verify the scenario for enumerated neighborhood can use struct cursor.
     { // Set up the input and exercise the contract under test.
-        var neighborhood =
+        var neighborhood = // Keep the neighborhood local to the operation that uses it below.
             new IntegerNeighborhood(); // Construct the value used for neighborhood before invoking its consumers.
 
-        int solution = 3;
+        int solution = 3; // Keep the solution local to the operation that uses it below.
 
-        IntegerMoveEnumerator cursor =
+        IntegerMoveEnumerator cursor = // Keep the cursor local to the operation that uses it below.
             neighborhood.GetEnumerator( // Compute cursor from the inputs supplied in the following call.
                 in solution); // Pass the solution representation to GetEnumerator.
 
@@ -39,9 +39,9 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
 
     private sealed class IntegerNeighborhood :
         IEnumeratedNeighborhood<
-            int,
-            int,
-            IntegerMoveEnumerator>
+            int, // Bind IEnumeratedNeighborhood's generic slot 1 to int.
+            int, // Bind IEnumeratedNeighborhood's generic slot 2 to int.
+            IntegerMoveEnumerator> // Bind IEnumeratedNeighborhood's generic slot 3 to IntegerMoveEnumerator.
     { // Keep scenario setup and checks for IntegerNeighborhood together.
         public IntegerMoveEnumerator GetEnumerator(
             in int solution) => // Use the solution representation supplied by the caller.
@@ -49,9 +49,9 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
     } // End the fixture scope for IntegerNeighborhood.
 
     private struct IntegerMoveEnumerator :
-        INeighborhoodEnumerator<int>
+        INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for IntegerMoveEnumerator together.
-        private int _position;
+        private int _position; // Retain the fixture's position for use across its operations.
 
         public bool MoveNext(
             out int move) // Return the move through this output parameter.

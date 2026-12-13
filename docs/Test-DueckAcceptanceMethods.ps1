@@ -1,13 +1,13 @@
 ﻿[CmdletBinding()] # Enable standard PowerShell advanced-script binding.
 param([string]$Root = (Split-Path -Parent $PSScriptRoot)) # Default to the repository containing this script while allowing an explicit checkout.
 
-$ErrorActionPreference="Stop"
+$ErrorActionPreference="Stop" # Set the error action preference for the operations that follow.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 function Read-Utf8([string]$r){ # Define the UTF-8 reader shared by this script.
 $p=Join-Path $Root $r
 if(-not(Test-Path -LiteralPath $p)){throw "Dueck acceptance validation: missing '$r'."}
-[System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8)
+[System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8) # Read the entire input using the supplied encoding.
 } # Return to the caller after decoding the requested file.
 function C([string]$r,[string[]]$m){ # Keep the work and temporary values for C local to this helper.
 $t=Read-Utf8 $r
@@ -49,15 +49,15 @@ if(@($c.entries|Where-Object status -eq "reviewed-deferred").Count-lt2){throw "D
 
 C "docs\pages\components\acceptance-based-trajectory-methods.md" @(
 "@page acceptance_based_trajectory_methods","## Classical Great Deluge","## Classical Record-to-Record Travel",
-"## Extended Great Deluge","## Adaptive Flex-Deluge","10.1006/jcph.1993.1010","10.2298/YJOR0302139B","10.1287/ijoc.2015.0680"
+"## Extended Great Deluge","## Adaptive Flex-Deluge","10.1006/jcph.1993.1010","10.2298/YJOR0302139B","10.1287/ijoc.2015.0680" # Use this heading to identify and organize the associated documentation section.
 ) # Finish collecting the inputs for the next operation.
 foreach($p in @(
-"docs\pages\algorithms\great-deluge-dueck-1993.md",
-"docs\pages\algorithms\record-to-record-travel-dueck-1993.md"
+"docs\pages\algorithms\great-deluge-dueck-1993.md", # Identify the source or generated artifact consumed by this operation.
+"docs\pages\algorithms\record-to-record-travel-dueck-1993.md" # Identify the source or generated artifact consumed by this operation.
 )){ # Finish collecting the input list before processing its entries.
 C $p @("## General description","## Technical specifications","## Complexity","## Applicability","## Detailed operation",
-"## Parameters","## API example","## Stable factory ID","## Mathematical details","### Problem formulation",
-"### Update equations / iterations","### Assumptions","### Convergence conditions","### Scientific references",
+"## Parameters","## API example","## Stable factory ID","## Mathematical details","### Problem formulation", # Use this heading to identify and organize the associated documentation section.
+"### Update equations / iterations","### Assumptions","### Convergence conditions","### Scientific references", # Use this heading to identify and organize the associated documentation section.
 "@subpage acceptance_based_trajectory_methods","10.1006/jcph.1993.1010")
 } # Finish the per-entry work before advancing the enumeration.
 C "README.md" @("great-deluge-dueck-1993","record-to-record-travel-dueck-1993","components/acceptance-based-trajectory-methods.html")

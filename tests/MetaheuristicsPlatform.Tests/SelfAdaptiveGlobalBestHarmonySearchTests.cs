@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SelfAdaptiveGlobalBestHarmonySearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesPanSuganthanTasgetirenLiangStableIdAndPrimaryDoi()
+    public void DescriptorUsesPanSuganthanTasgetirenLiangStableIdAndPrimaryDoi() // Verify the scenario for descriptor uses pan suganthan tasgetiren liang stable id and primary doi.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -33,7 +33,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultsMatchPublishedSghsLearningSettings()
+    public void DefaultsMatchPublishedSghsLearningSettings() // Verify the scenario for defaults match published sghs learning settings.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new SelfAdaptiveGlobalBestHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
@@ -57,7 +57,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BandwidthScheduleMatchesPublishedPiecewiseRule()
+    public void BandwidthScheduleMatchesPublishedPiecewiseRule() // Verify the scenario for bandwidth schedule matches published piecewise rule.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new SelfAdaptiveGlobalBestHarmonySearchParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -67,10 +67,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 MaximumPitchAdjustmentBandwidthFractionOfRange = 0.1 // Set the constructed object's maximum pitch adjustment bandwidth fraction of range before using it.
             }; // Keep the completed fixture settings together as one input.
 
-        double maximum =
-            1.0;
+        double maximum = // Keep the maximum local to the operation that uses it below.
+            1.0; // Provide the initial value for the maximum.
 
-        double expectedAtOne =
+        double expectedAtOne = // Keep the expected at one local to the operation that uses it below.
             maximum - // Use the maximum as the starting value of the difference.
             (((maximum - 0.0005) / 100.0) * 2.0); // Subtract this value from the first term.
 
@@ -91,9 +91,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SampledRatesRemainInsidePublishedRanges()
+    public void SampledRatesRemainInsidePublishedRanges() // Verify the scenario for sampled rates remain inside published ranges.
     { // Set up the input and exercise the contract under test.
-        var callback =
+        var callback = // Keep the callback local to the operation that uses it below.
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ = // Replace the  with the value returned by Optimize.
@@ -131,9 +131,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EmptySuccessfulLearningPeriodPreservesMeans()
+    public void EmptySuccessfulLearningPeriodPreservesMeans() // Verify the scenario for empty successful learning period preserves means.
     { // Set up the input and exercise the contract under test.
-        var callback =
+        var callback = // Keep the callback local to the operation that uses it below.
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
         _ = // Replace the  with the value returned by Optimize.
@@ -155,8 +155,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             2, // Supply the expected value from the fixture's contract.
             callback.CompletedStates.Count); // Read the observed result to compare against the expectation.
 
-        SelfAdaptiveGlobalBestHarmonySearchState finalState =
-            callback.CompletedStates[^1];
+        SelfAdaptiveGlobalBestHarmonySearchState finalState = // Keep the final state local to the operation that uses it below.
+            callback.CompletedStates[^1]; // Provide the initial value for the final state.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             2, // Supply the expected value from the fixture's contract.
@@ -182,7 +182,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization()
+    public void OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization() // Verify the scenario for one improvisation uses one evaluation after harmony memory initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -213,7 +213,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization()
+    public void EvaluationBudgetMayStopDuringHarmonyMemoryInitialization() // Verify the scenario for evaluation budget may stop during harmony memory initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -265,13 +265,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesFourDistinctHarmonySearchIdentities()
+    public void FactoryCreatesFourDistinctHarmonySearchIdentities() // Verify the scenario for factory creates four distinct harmony search identities.
     { // Set up the input and exercise the contract under test.
-        HarmonySearchOptimizer canonical =
+        HarmonySearchOptimizer canonical = // Keep the canonical local to the operation that uses it below.
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.HarmonySearch); // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
 
-        ImprovedHarmonySearchOptimizer improved =
+        ImprovedHarmonySearchOptimizer improved = // Keep the improved local to the operation that uses it below.
             MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ImprovedHarmonySearch); // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
 
@@ -279,17 +279,17 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.GlobalBestHarmonySearch); // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
 
-        SelfAdaptiveGlobalBestHarmonySearchOptimizer selfAdaptive =
+        SelfAdaptiveGlobalBestHarmonySearchOptimizer selfAdaptive = // Keep the self adaptive local to the operation that uses it below.
             MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch); // Use MetaheuristicAlgorithmIds's self adaptive global best harmony search as an input to Create.
 
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             canonical.Descriptor.Id,
             improved.Descriptor.Id,
             globalBest.Descriptor.Id,
             selfAdaptive.Descriptor.Id
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             4, // Supply the expected value from the fixture's contract.
@@ -311,7 +311,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem CreateSphere(
+    private static ContinuousOptimizationProblem CreateSphere( // Construct the sphere consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -321,7 +321,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem CreateConstantProblem(
+    private static ContinuousOptimizationProblem CreateConstantProblem( // Construct the constant problem consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -347,25 +347,25 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
-        public string Name =>
-            "Never";
+        public string Name => // Expose the name through this member.
+            "Never"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-            StoppingDecision.Continue(
+            StoppingDecision.Continue( // Allow this search to proceed until another applicable limit stops it.
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 
     private sealed class StateCaptureCallback :
-        IOptimizationCallback<double[]>
+        IOptimizationCallback<double[]> // Provide the IOptimizationCallback<double[]> contract through this implementation.
     { // Keep scenario setup and checks for StateCaptureCallback together.
-        public OptimizationCallbackEvents Events =>
-            OptimizationCallbackEvents.IterationCompleted;
+        public OptimizationCallbackEvents Events => // Expose the events through this member.
+            OptimizationCallbackEvents.IterationCompleted; // Resolve the value returned as the events.
 
-        public List<SelfAdaptiveGlobalBestHarmonySearchState>
+        public List<SelfAdaptiveGlobalBestHarmonySearchState> // Expose the completed states through this member.
             CompletedStates { get; } =
             [];
 
@@ -377,7 +377,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 state.Phase ==
                     HarmonySearchPhase.CompletedImprovisation) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
-                CompletedStates.Add(
+                CompletedStates.Add( // Retain the supplied entry in the destination collection.
                     state); // Pass the current algorithm state to Add.
             } // Rejoin the enclosing operation after handling this condition.
         } // Return control to the caller after OnEvent completes.

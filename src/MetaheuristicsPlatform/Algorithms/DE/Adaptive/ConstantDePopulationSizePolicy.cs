@@ -2,11 +2,11 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 
 /// <summary>Keeps the differential-evolution population budget constant.</summary>
 public sealed class ConstantDePopulationSizePolicy :
-    IDePopulationSizePolicy
+    IDePopulationSizePolicy // Provide the IDePopulationSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for ConstantDePopulationSizePolicy within this type.
     /// <summary>Gets the stable identifier of the population-size policy.</summary>
-    public string Id =>
-        "constant";
+    public string Id => // Expose the id through this member.
+        "constant"; // Resolve the value returned as the id.
 
     /// <summary>Selects the target population size for the supplied run state.</summary>
     /// <param name="context">Run state available to the population-size schedule.</param>
@@ -20,7 +20,7 @@ public sealed class ConstantDePopulationSizePolicy :
         return context.InitialPopulationSize; // Expose the resulting initial population size to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static void Validate(
+    private static void Validate( // Check the supplied state or options before letting downstream operations use them.
         in DePopulationSizeContext context) // Use the context carrying run state and services supplied by the caller.
     { // Check the preconditions handled by Validate.
         if (context.InitialPopulationSize <= 0) // Reject the invalid input or state before the remaining operation can use it.

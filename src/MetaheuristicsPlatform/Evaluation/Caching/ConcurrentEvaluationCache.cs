@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <typeparam name="TKey">Non-null key used to identify an evaluation.</typeparam>
 /// <typeparam name="TValue">Outcome produced by an evaluation factory.</typeparam>
 public sealed class ConcurrentEvaluationCache<TKey, TValue> :
-    IEvaluationCache<TKey, TValue>
+    IEvaluationCache<TKey, TValue> // Provide the IEvaluationCache<TKey, TValue> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ConcurrentEvaluationCache within this type.
     private readonly ConcurrentDictionary<TKey, Lazy<TValue>> _entries;
@@ -26,8 +26,8 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     } // Complete ConcurrentEvaluationCache construction after its initialization steps.
 
     /// <summary>Gets the dictionary entry count, including pending evaluations.</summary>
-    public int Count =>
-        _entries.Count;
+    public int Count => // Expose the count through this member.
+        _entries.Count; // Resolve the value returned as the count.
 
     /// <summary>Looks up an entry and obtains its outcome.</summary>
     /// <param name="key">Non-null lookup key.</param>
@@ -87,19 +87,19 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         } // Finish handling the existing entry before leaving the lookup branch.
 
         // Competing callers can create wrappers, but each wrapper defers evaluation until its value is requested.
-        var created =
+        var created = // Keep the created local to the operation that uses it below.
             new Lazy<TValue>( // Construct the value used for created before invoking its consumers.
                 () => // Supply a callback that the enclosing operation invokes with its current input.
                     valueFactory(key),
                 LazyThreadSafetyMode.ExecutionAndPublication); // Read the execution and publication value for Lazy<TValue>.
 
-        Lazy<TValue> selected =
+        Lazy<TValue> selected = // Keep the selected local to the operation that uses it below.
             _entries.GetOrAdd( // Compute selected from the inputs supplied in the following call.
                 key, // Supply key as input 1 to GetOrAdd.
                 created); // Supply created as input 2 to GetOrAdd.
 
         // A caller whose wrapper lost the insertion race reuses the winning wrapper.
-        bool isHit =
+        bool isHit = // Keep the is hit local to the operation that uses it below.
             !ReferenceEquals( // Compute the initial is hit with the indicated sign or logical test.
                 selected, // Supply selected as input 1 to ReferenceEquals.
                 created); // Supply created as input 2 to ReferenceEquals.

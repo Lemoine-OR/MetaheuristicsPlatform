@@ -39,33 +39,33 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
-        List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations);
+        List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations); // Keep the swarm local to the operation that uses it below.
         List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList(); // Compute the particle's historical best state once for the operations that follow.
-        List<MoCandidate> archive = new();
+        List<MoCandidate> archive = new(); // Keep the archive local to the operation that uses it below.
         foreach (MoCandidate candidate in swarm) // Process each candidate from the supplied sequence.
             MultiobjectiveToolkit.InsertArchive(archive, candidate, parameters.ArchiveSize, problem.ObjectiveSenses);
         foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension]; // Process each candidate from the supplied sequence.
-        ReadOnlySpan<double> lower = problem.SearchSpace.LowerBounds;
-        ReadOnlySpan<double> upper = problem.SearchSpace.UpperBounds;
+        ReadOnlySpan<double> lower = problem.SearchSpace.LowerBounds; // Keep the lower local to the operation that uses it below.
+        ReadOnlySpan<double> upper = problem.SearchSpace.UpperBounds; // Keep the upper local to the operation that uses it below.
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.AssignCrowding(archive, problem.ObjectiveSenses);
             for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                MoCandidate leader = SelectLeader(archive, random);
-                double c1 = parameters.MinAcceleration +
+                MoCandidate leader = SelectLeader(archive, random); // Keep the leader local to the operation that uses it below.
+                double c1 = parameters.MinAcceleration + // Keep the c1 local to the operation that uses it below.
                     (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble(); // Add this contribution to the preceding terms.
-                double c2 = parameters.MinAcceleration +
+                double c2 = parameters.MinAcceleration + // Keep the c2 local to the operation that uses it below.
                     (parameters.MaxAcceleration - parameters.MinAcceleration) * random.NextDouble(); // Add this contribution to the preceding terms.
-                double phi = c1 + c2;
-                double chi = phi > 4.0
+                double phi = c1 + c2; // Keep the phi local to the operation that uses it below.
+                double chi = phi > 4.0 // Keep the chi local to the operation that uses it below.
                     ? 2.0 / Math.Abs(2.0 - phi - Math.Sqrt(phi * phi - 4.0 * phi)) // Use this value when the preceding condition holds.
                     : 1.0; // Use this alternative when the preceding condition fails.
-                double[] velocity = swarm[i].Velocity!;
+                double[] velocity = swarm[i].Velocity!; // Keep the velocity local to the operation that uses it below.
                 for (int coordinate = 0; coordinate < dimension; coordinate++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the coordinate index.
-                    double delta = 0.5 * (upper[coordinate] - lower[coordinate]);
+                    double delta = 0.5 * (upper[coordinate] - lower[coordinate]); // Keep the delta local to the operation that uses it below.
                     velocity[coordinate] = chi * ( // Write the indexed entry from the particle velocity data into its indexed slot.
                         parameters.InertiaWeight * velocity[coordinate] +
                         c1 * random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) + // Add this contribution to the preceding terms.
@@ -78,11 +78,11 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
                         swarm[i].Position, problem.SearchSpace, random, // Read the position value for PolynomialMutate.
                         1.0 / dimension, parameters.MutationDistributionIndex); // Use the normalized result as input 4 to PolynomialMutate.
                 problem.SearchSpace.Clamp(swarm[i].Position);
-                MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
+                MoCandidate evaluated = MultiobjectiveToolkit.Evaluate( // Keep the evaluated local to the operation that uses it below.
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
                 evaluated.Velocity = velocity; // Update the velocity on the existing instance.
                 swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
-                int comparison = ParetoDominance.Compare(
+                int comparison = ParetoDominance.Compare( // Keep the comparison local to the operation that uses it below.
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses); // Use evaluated's objectives as an input to Compare.
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5)) // Take this branch when any of the stated alternatives holds.
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
@@ -95,8 +95,8 @@ public sealed class SmpsoOptimizer : IMultiobjectiveOptimizer<SmpsoParameters>
     } // End the run after its result or stopping path has been resolved.
     private static MoCandidate SelectLeader(IReadOnlyList<MoCandidate> archive, IRandomSource random)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        int first = random.NextInt32(archive.Count);
-        int second = random.NextInt32(archive.Count);
+        int first = random.NextInt32(archive.Count); // Keep the first local to the operation that uses it below.
+        int second = random.NextInt32(archive.Count); // Keep the second local to the operation that uses it below.
         return archive[first].Crowding >= archive[second].Crowding // Choose the caller-visible result according to the condition below.
             ? archive[first] // Use this value when the preceding condition holds.
             : archive[second]; // Use this alternative when the preceding condition fails.

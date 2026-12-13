@@ -48,7 +48,7 @@ public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
 
 /// <summary>Delegate-backed LNS destruction operator.</summary>
 public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved> :
-    ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
+    ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> // Provide the ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLargeNeighborhoodDestroyOperator within this type.
     private readonly LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> _destroy;
 
@@ -90,7 +90,7 @@ public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
 
 /// <summary>Delegate-backed LNS repair operator.</summary>
 public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> :
-    ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
+    ILargeNeighborhoodRepairOperator<TSolution,TRemoved> // Provide the ILargeNeighborhoodRepairOperator<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLargeNeighborhoodRepairOperator within this type.
     private readonly LargeNeighborhoodRepairDelegate<TSolution,TRemoved> _repair;
 
@@ -149,10 +149,10 @@ public interface ILargeNeighborhoodAcceptancePolicy
 /// objective improvement.
 /// </summary>
 public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
-    ILargeNeighborhoodAcceptancePolicy
+    ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for ImprovingOnlyLargeNeighborhoodAcceptancePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
-    public static ImprovingOnlyLargeNeighborhoodAcceptancePolicy Instance { get; } =
+    public static ImprovingOnlyLargeNeighborhoodAcceptancePolicy Instance { get; } = // Expose the instance through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     private ImprovingOnlyLargeNeighborhoodAcceptancePolicy()

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 /// subset generation and solution combination.
 /// </summary>
 public sealed class ScatterSearchOptimizer<TSolution> :
-    IMetaheuristic<TSolution,ScatterSearchParameters>
+    IMetaheuristic<TSolution,ScatterSearchParameters> // Provide the IMetaheuristic<TSolution,ScatterSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for ScatterSearchOptimizer within this type.
     private readonly IScatterSearchDiversificationGenerationMethod<TSolution> _diversification;
     private readonly IScatterSearchImprovementMethod<TSolution>? _improvement;
@@ -178,14 +178,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 callback, // Pass the progress observer to OptimizationContext<TSolution>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        int diversificationEvaluated = 0;
-        long subsetsGenerated = 0;
-        long combinedEvaluated = 0;
-        long referenceSetUpdates = 0;
-        long improvementInvocations = 0;
-        int referenceSetRebuilds = 0;
+        int diversificationEvaluated = 0; // Keep the diversification evaluated local to the operation that uses it below.
+        long subsetsGenerated = 0; // Keep the subsets generated local to the operation that uses it below.
+        long combinedEvaluated = 0; // Keep the combined evaluated local to the operation that uses it below.
+        long referenceSetUpdates = 0; // Keep the reference set updates local to the operation that uses it below.
+        long improvementInvocations = 0; // Keep the improvement invocations local to the operation that uses it below.
+        int referenceSetRebuilds = 0; // Keep the reference set rebuilds local to the operation that uses it below.
 
-        var state =
+        var state = // Keep the state local to the operation that uses it below.
             new ScatterSearchState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of ScatterSearchState.
                 0, // Supply this fixed value at argument 2 of ScatterSearchState.
@@ -198,7 +198,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
         context.Start(state); // Publish the initial state before advancing the search.
 
-        var population =
+        var population = // Keep the population local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for the parent population before invoking its consumers.
                 parameters.DiversificationPopulationSize); // Use the configured diversification population size for this operation.
 
@@ -229,7 +229,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
             diversificationEvaluated++;
 
-            population.Add(
+            population.Add( // Retain the supplied entry in the destination collection.
                 new ScatterSearchReferencePoint<TSolution>( // Construct the value consumed as input 1 to Add.
                     solutionCloner.Clone(solution), // Capture a copy for use independently of subsequent updates.
                     objective, // Pass the objective value to ScatterSearchReferencePoint<TSolution>.
@@ -246,14 +246,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     referenceSetUpdates, // Carry the computed reference set updates into ScatterSearchState.
                     improvementInvocations); // Carry the computed improvement invocations into ScatterSearchState.
 
-            StoppingDecision initialStop =
+            StoppingDecision initialStop = // Keep the initial stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (initialStop.ShouldStop)
                 return context.Complete(initialStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing i.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for reference set before invoking its consumers.
                 parameters.ReferenceSetSize); // Use the configured reference set size for this operation.
 
@@ -288,7 +288,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            IReadOnlyList<ScatterSearchSubset<TSolution>> subsets =
+            IReadOnlyList<ScatterSearchSubset<TSolution>> subsets = // Keep the subsets local to the operation that uses it below.
                 _subsetGeneration.Generate(referenceSet); // Use the result of Generate as the subsets for subsequent work.
 
             subsetsGenerated += // Accumulate this contribution in the subsets generated.
@@ -316,15 +316,15 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Finish processing the size-dependent case.
 
-            long updatesBeforeIteration =
+            long updatesBeforeIteration = // Keep the updates before iteration local to the operation that uses it below.
                 referenceSetUpdates; // Keep referenceSetUpdates as the initial updates before iteration for this operation.
 
-            bool refreshImmediately = false;
+            bool refreshImmediately = false; // Keep the refresh immediately local to the operation that uses it below.
 
             foreach (ScatterSearchSubset<TSolution> subset in subsets) // Process each subset from the supplied sequence.
             { // Handle the current subset from the input sequence.
-                IEnumerable<TSolution> combined =
-                    _combination.Combine(
+                IEnumerable<TSolution> combined = // Keep the combined local to the operation that uses it below.
+                    _combination.Combine( // Provide the initial value for the combined.
                         subset, // Supply subset as input 1 to Combine.
                         problem, // Pass the problem definition to Combine.
                         context.Random) ?? // Use the run-owned random stream instead of drawing from unrelated state.
@@ -369,7 +369,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
                     combinedEvaluated++;
 
-                    var candidatePoint =
+                    var candidatePoint = // Keep the candidate point local to the operation that uses it below.
                         new ScatterSearchReferencePoint<TSolution>( // Construct the value used for candidate point before invoking its consumers.
                             candidate, // Pass the candidate solution to ScatterSearchReferencePoint<TSolution>.
                             objective, // Pass the objective value to ScatterSearchReferencePoint<TSolution>.
@@ -443,7 +443,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 if (_referenceSetRebuilding is not null && // Require all the stated predicates before taking this branch.
                     referenceSetRebuilds < parameters.MaximumReferenceSetRebuilds)
                 { // Keep the work that depends on this condition within the guarded path.
-                    var rebuildPopulation =
+                    var rebuildPopulation = // Keep the rebuild population local to the operation that uses it below.
                         new List<ScatterSearchReferencePoint<TSolution>>( // Construct the value used for rebuild population before invoking its consumers.
                             parameters.RebuildDiversificationPopulationSize); // Use the configured rebuild diversification population size for this operation.
 
@@ -453,7 +453,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     { // Process the current item selected by the rebuildIndex index.
                         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                        TSolution rebuildSolution =
+                        TSolution rebuildSolution = // Keep the rebuild solution local to the operation that uses it below.
                             _diversification.Generate( // Compute rebuild solution from the inputs supplied in the following call.
                                 problem, // Pass the problem definition to Generate.
                                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -469,14 +469,14 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             improvementInvocations++;
                         } // Rejoin the common path after processing the available optional input.
 
-                        double rebuildObjective =
+                        double rebuildObjective = // Keep the rebuild objective local to the operation that uses it below.
                             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                                 rebuildSolution, // Supply rebuildSolution as input 1 to Evaluate.
                                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                         diversificationEvaluated++;
 
-                        rebuildPopulation.Add(
+                        rebuildPopulation.Add( // Retain the supplied entry in the destination collection.
                             new ScatterSearchReferencePoint<TSolution>( // Construct the value consumed as input 1 to Add.
                                 solutionCloner.Clone(rebuildSolution), // Capture a copy for use independently of subsequent updates.
                                 rebuildObjective, // Supply rebuildObjective as input 2 to ScatterSearchReferencePoint<TSolution>.
@@ -492,7 +492,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                                 referenceSetUpdates, // Carry the computed reference set updates into CreateState.
                                 improvementInvocations); // Carry the computed improvement invocations into CreateState.
 
-                        StoppingDecision rebuildStop =
+                        StoppingDecision rebuildStop = // Keep the rebuild stop local to the operation that uses it below.
                             context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                         if (rebuildStop.ShouldStop)
@@ -537,7 +537,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ScatterSearchState CreateState(
+    private static ScatterSearchState CreateState( // Construct the state consumed by the caller.
         int iterationsCompleted, // Receive the iterations completed through the int contract.
         int diversificationEvaluated, // Receive the diversification evaluated through the int contract.
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet, // Receive the reference set through the IReadOnlyList<ScatterSearchReferencePoint<TSolution>> contract.
@@ -546,7 +546,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         long referenceSetUpdates, // Receive the reference set updates through the long contract.
         long improvementInvocations) // Receive the improvement invocations through the long contract.
     { // Prepare the inputs and configuration assembled by CreateState.
-        int newReferenceSolutions =
+        int newReferenceSolutions = // Keep the new reference solutions local to the operation that uses it below.
             referenceSet.Count( // Compute new reference solutions from the inputs supplied in the following call.
                 static point => point.IsNew); // Provide the callback that supplies this argument's behavior when invoked.
 

@@ -32,7 +32,7 @@ public interface IIteratedGreedyDestructionSizePolicy
 /// Preserves the canonical fixed destruction size supplied by IteratedGreedyParameters.
 /// </summary>
 public sealed class FixedIteratedGreedyDestructionSizePolicy :
-    IIteratedGreedyDestructionSizePolicy
+    IIteratedGreedyDestructionSizePolicy // Provide the IIteratedGreedyDestructionSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for FixedIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
     public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new(); // Shared instance exposed by the component.
@@ -60,7 +60,7 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
 /// it is not claimed to reproduce any one problem-specific published AIG formula.
 /// </summary>
 public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
-    IIteratedGreedyDestructionSizePolicy
+    IIteratedGreedyDestructionSizePolicy // Provide the IIteratedGreedyDestructionSizePolicy contract through this implementation.
 { // Keep the implementation and owned state for StagnationEscalatingIteratedGreedyDestructionSizePolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="minimumDestructionSize">Lower bound on the number of components selected for destruction.</param>
@@ -112,11 +112,11 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
                 nameof(context), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 "The stagnation counter cannot be negative."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
 
-        long levels =
+        long levels = // Keep the levels local to the operation that uses it below.
             context.ConsecutiveNonImprovingIterations / // Use this value as the numerator.
             (long)StagnationWindow; // Use this denominator to scale the numerator.
 
-        long requested =
+        long requested = // Keep the requested local to the operation that uses it below.
             MinimumDestructionSize + // Include the minimum destruction size in the accumulated sum.
             levels * Increment; // Add this contribution to the preceding terms.
 
@@ -166,7 +166,7 @@ public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
 
 /// <summary>Delegate-backed partial-solution improvement hook.</summary>
 public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> :
-    IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
+    IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> // Provide the IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyPartialSolutionImprovement within this type.
     private readonly IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> _improvement;
 

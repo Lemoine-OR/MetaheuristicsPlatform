@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class NeighborhoodMutationDeOptimizerBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for NeighborhoodMutationDeOptimizerBenchmarks together.
-    private readonly ContinuousMultimodalOptimizationProblem _problem =
+    private readonly ContinuousMultimodalOptimizationProblem _problem = // Reuse the bounded problem that has multiple candidate optima across invocations.
         new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 4, // Size this bounded fixture to the required number of coordinates.
@@ -35,6 +35,6 @@ public class NeighborhoodMutationDeOptimizerBenchmarks // Keep the benchmark ope
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 }) // Keep the completed fixture settings together as one input.
-            .Optima[0].Objective;
+            .Optima[0].Objective; // Expose the objective of the first retained optimum as the benchmark result.
     } // Finish the measurement workload after returning its observable result.
 } // End the fixture scope for NeighborhoodMutationDeOptimizerBenchmarks.

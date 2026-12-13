@@ -5,32 +5,32 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReferenceGradeStabilityGateTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Evaluate_ReturnsGreen_WhenAllReferenceContractsAreSatisfied()
+    public void Evaluate_ReturnsGreen_WhenAllReferenceContractsAreSatisfied() // Verify the scenario for evaluate returns green when all reference contracts are satisfied.
     { // Set up the input and exercise the contract under test.
-        var provenance = new ScientificProvenanceRecord(
+        var provenance = new ScientificProvenanceRecord( // Keep the provenance local to the operation that uses it below.
             "algorithm-id", "0.173.0", "10.1000/example", // Supply this fixed value at argument 1 of ScientificProvenanceRecord.
             "mechanism-preserving-platform-adaptation", // Supply this fixed value at argument 4 of ScientificProvenanceRecord.
             "The literature mechanism is preserved while lifecycle integration is adapted explicitly."); // Supply this fixed value at argument 5 of ScientificProvenanceRecord.
-        var reproducibility = new ReproducibilityManifest(
+        var reproducibility = new ReproducibilityManifest( // Keep the reproducibility local to the operation that uses it below.
             "algorithm-id", "0.173.0", 7UL, // Supply this fixed value at argument 1 of ReproducibilityManifest.
             "params", "dataset", provenance.ComputeFingerprint(), "net10.0"); // Supply this fixed value at argument 4 of ReproducibilityManifest.
-        ParameterSchemaRegistry registry = new();
+        ParameterSchemaRegistry registry = new(); // Keep the registry local to the operation that uses it below.
         registry.Register(
             "algorithm-id", // Supply the fixture text expected by Register.
             new[] { new ReferenceParameterDescriptor("iterations", "System.Int32", "10", "Maximum iterations.", 1, 100) });
-        var protocol = new BenchmarkProtocol(
+        var protocol = new BenchmarkProtocol( // Keep the protocol local to the operation that uses it below.
             "protocol", "dataset", new ulong[] { 7 }, 0, 1, TimeSpan.FromSeconds(10)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
-        var composition = new CrossFamilyCompositionContract(
+        var composition = new CrossFamilyCompositionContract( // Keep the composition local to the operation that uses it below.
             new[] { new ReferenceCompositionNode("search", "algorithm-id", ReferenceCompositionRole.PrimarySearch) },
             Array.Empty<ReferenceCompositionEdge>()); // Use the value computed by Empty as an input to CrossFamilyCompositionContract.
-        ReferenceRandomStreamTrace trace = new(7UL);
+        ReferenceRandomStreamTrace trace = new(7UL); // Keep the trace local to the operation that uses it below.
         trace.DeriveSeed("main");
-        var references = new[]
+        var references = new[] // Keep the references local to the operation that uses it below.
         { // List the values in the order expected by the receiving operation.
             new LockedScientificReference("algorithm-id", "10.1000/example", "Example reference.")
         }; // Complete the ordered fixture data before the next operation.
 
-        ReferenceGradeGateReport report = ReferenceGradeStabilityGate.Evaluate(
+        ReferenceGradeGateReport report = ReferenceGradeStabilityGate.Evaluate( // Keep the report local to the operation that uses it below.
             new ReferenceGradeGateInput( // Construct the value consumed as input 1 to Evaluate.
                 provenance, reproducibility, registry, protocol, // Supply provenance as input 1 to ReferenceGradeGateInput.
                 composition, trace, references)); // Supply composition as input 5 to ReferenceGradeGateInput.

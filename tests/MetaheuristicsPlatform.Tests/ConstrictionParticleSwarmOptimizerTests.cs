@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ConstrictionPsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ConstrictionPsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new ConstrictionParticleSwarmOptimizer();
+        var optimizer = new ConstrictionParticleSwarmOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.ConstrictionParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/4235.985692"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<ConstrictionParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.ConstrictionParticleSwarm)); // Require a result to be available for the test.
@@ -31,10 +31,10 @@ public sealed class ConstrictionPsoScientificTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultConstrictionIsFiniteAndNearPublishedValue()
+    public void DefaultConstrictionIsFiniteAndNearPublishedValue() // Verify the scenario for default constriction is finite and near published value.
     { // Set up the input and exercise the contract under test.
-        var parameters = new ConstrictionPsoParameters();
-        var dynamics = new MetaheuristicsPlatform.Algorithms.PSO.Dynamics.ClercKennedyConstrictionDynamics(parameters.Phi, parameters.Kappa);
+        var parameters = new ConstrictionPsoParameters(); // Keep the parameters local to the operation that uses it below.
+        var dynamics = new MetaheuristicsPlatform.Algorithms.PSO.Dynamics.ClercKennedyConstrictionDynamics(parameters.Phi, parameters.Kappa); // Keep the dynamics local to the operation that uses it below.
         Assert.InRange(dynamics.Chi, 0.729, 0.730); // Verify that the observed value lies within the specified interval.
     } // End the scenario after all assertions have been evaluated.
 

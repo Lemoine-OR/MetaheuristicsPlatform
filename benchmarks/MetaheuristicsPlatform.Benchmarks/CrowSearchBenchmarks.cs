@@ -12,10 +12,10 @@ public class CSAScientificBenchmarks // Keep the benchmark operation with the re
     private readonly ContinuousOptimizationProblem _problem = // Reuse one bounded continuous problem across benchmark invocations.
         new(BoundedContinuousSearchSpace.Uniform(30, -5.0, 5.0), OptimizationSense.Minimize, Sphere); // Construct the value used for the problem definition before invoking its consumers.
     private readonly ArraySolutionCloner<double> _cloner = new(); // Reuse the snapshot policy that copies mutable decision vectors.
-    private readonly CrowSearchParameters _parameters = new() { PopulationSize = 20, MaximumIterations = 10 };
+    private readonly CrowSearchParameters _parameters = new() { PopulationSize = 20, MaximumIterations = 10 }; // Retain the fixture's parameters for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Optimize() =>
+    public double Optimize() => // Run the configured search and return the benchmark's numeric result.
         new CrowSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

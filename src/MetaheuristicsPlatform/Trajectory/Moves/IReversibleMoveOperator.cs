@@ -8,10 +8,10 @@ namespace MetaheuristicsPlatform.Trajectory.Moves; // Keep the following types i
 /// <typeparam name="TUndo">Token that records the details needed to reverse one application.</typeparam>
 /// <remarks>Capture the token from the same solution state and move that will be passed to the inherited apply operation.</remarks>
 public interface IReversibleMoveOperator<
-    TSolution,
-    TMove,
-    TUndo> :
-    IMoveOperator<TSolution, TMove>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo> : // Keep the implementation generic over TUndo.
+    IMoveOperator<TSolution, TMove> // Provide the IMoveOperator<TSolution, TMove> contract through this implementation.
 { // Keep the implementation and owned state for IReversibleMoveOperator within this type.
     /// <summary>Reads the pre-move state needed for rollback.</summary>
     /// <param name="solution">Solution immediately before the move.</param>

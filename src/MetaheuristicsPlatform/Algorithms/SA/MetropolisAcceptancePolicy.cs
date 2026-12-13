@@ -32,7 +32,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI 10.1126/science.220.4598.671.
 /// </remarks>
 public sealed class MetropolisAcceptancePolicy :
-    ITrajectoryAcceptancePolicy
+    ITrajectoryAcceptancePolicy // Provide the ITrajectoryAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for MetropolisAcceptancePolicy within this type.
     /// <summary>Initializes a policy with the effective temperature of the first level.</summary>
     /// <param name="temperature">Finite, positive temperature in objective units.</param>
@@ -85,14 +85,14 @@ public sealed class MetropolisAcceptancePolicy :
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         // Orient the objective change so that a worsening move has a positive loss.
-        double degradation =
+        double degradation = // Keep the degradation local to the operation that uses it below.
             ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.
                 context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
         // Use the loss-to-temperature ratio as the dimensionless exponent.
-        double probability =
+        double probability = // Keep the probability local to the operation that uses it below.
             AcceptanceProbability( // Compute probability from the inputs supplied in the following call.
                 degradation, // Supply degradation as input 1 to AcceptanceProbability.
                 Temperature); // Supply Temperature as input 2 to AcceptanceProbability.

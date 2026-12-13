@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 public static class SimulatedAnnealingCoolingScheduleCatalog
 { // Keep the implementation and owned state for SimulatedAnnealingCoolingScheduleCatalog within this type.
     private static readonly ReadOnlyCollection<
-        SimulatedAnnealingCoolingScheduleDescriptor> Entries =
+        SimulatedAnnealingCoolingScheduleDescriptor> Entries = // Bind ReadOnlyCollection's generic slot 1 to SimulatedAnnealingCoolingScheduleDescriptor.
         Array.AsReadOnly( // Compute entries from the inputs supplied in the following call.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
@@ -134,9 +134,9 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
             }); // Complete the initialized argument before invoking the surrounding operation.
 
     /// <summary>All cooling schedules known to the catalog, indexed by kind.</summary>
-    public static IReadOnlyList<
-        SimulatedAnnealingCoolingScheduleDescriptor> All =>
-        Entries;
+    public static IReadOnlyList< // Expose the all through this member.
+        SimulatedAnnealingCoolingScheduleDescriptor> All => // Bind IReadOnlyList's generic slot 1 to SimulatedAnnealingCoolingScheduleDescriptor.
+        Entries; // Resolve the value returned as the all.
 
     /// <summary>Looks up a descriptor for a supported cooling schedule.</summary>
     /// <param name="kind">The cooling schedule kind used as the catalog key.</param>

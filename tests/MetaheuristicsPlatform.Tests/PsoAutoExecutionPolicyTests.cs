@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoAutoExecutionPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CalibratedPolicy_MatchesMeasuredCrossoverOnSixteenProcessors()
+    public void CalibratedPolicy_MatchesMeasuredCrossoverOnSixteenProcessors() // Verify the scenario for calibrated policy matches measured crossover on sixteen processors.
     { // Set up the input and exercise the contract under test.
-        const int processors = 16;
+        const int processors = 16; // Keep the processors local to the operation that uses it below.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             PsoAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to False.
@@ -23,9 +23,9 @@ public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CalibratedPolicy_IsShapeAwareAtEqualWork()
+    public void CalibratedPolicy_IsShapeAwareAtEqualWork() // Verify the scenario for calibrated policy is shape aware at equal work.
     { // Set up the input and exercise the contract under test.
-        const int processors = 16;
+        const int processors = 16; // Keep the processors local to the operation that uses it below.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             PsoAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to True.

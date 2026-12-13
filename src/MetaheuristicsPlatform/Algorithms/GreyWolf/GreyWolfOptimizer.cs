@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.GreyWolf; // Keep the following type
 /// <summary>Implements Grey Wolf Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using alpha/beta/delta leadership and encircling dynamics</remarks>
 public sealed class GreyWolfOptimizer :
-    IMetaheuristic<double[], GreyWolfOptimizerParameters>
+    IMetaheuristic<double[], GreyWolfOptimizerParameters> // Provide the IMetaheuristic<double[], GreyWolfOptimizerParameters> contract through this implementation.
 { // Keep the implementation and owned state for GreyWolfOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -59,23 +59,23 @@ public sealed class GreyWolfOptimizer :
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "GWO requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
-        IBoundedContinuousSearchSpace searchSpace =
+        IBoundedContinuousSearchSpace searchSpace = // Keep the search space local to the operation that uses it below.
             continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "GWO requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        int n =
+        int n = // Keep the n local to the operation that uses it below.
             parameters.PopulationSize; // Read the current population size into the local n.
 
-        double[][] wolves =
+        double[][] wolves = // Keep the wolves local to the operation that uses it below.
             new double[n][]; // Reserve the ordered storage for wolves before its entries are used.
 
-        double[][] next =
+        double[][] next = // Keep the next local to the operation that uses it below.
             new double[n][]; // Reserve the ordered storage for next before its entries are used.
 
         double[] objectives = // Allocate storage for the objective coordinates before filling its entries.
@@ -100,7 +100,7 @@ public sealed class GreyWolfOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state =
+        var state = // Keep the state local to the operation that uses it below.
             new GreyWolfOptimizerState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of GreyWolfOptimizerState.
                 GreyWolfOptimizerPhase.Initialization, // Read the initialization value for GreyWolfOptimizerState.
@@ -114,7 +114,7 @@ public sealed class GreyWolfOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(
+            searchSpace.Sample( // Sample an initial candidate using the configured representation and bounds.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 wolves[i]); // Pass the selected entry from wolves to Sample.
 
@@ -123,7 +123,7 @@ public sealed class GreyWolfOptimizer :
                     wolves[i], // Pass the selected entry from wolves to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -138,22 +138,22 @@ public sealed class GreyWolfOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int[] leaders =
+            int[] leaders = // Keep the leaders local to the operation that uses it below.
                 BestThree( // Compute leaders from the inputs supplied in the following call.
                     objectives, // Pass the objective coordinates to BestThree.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-            double[] alpha =
-                wolves[leaders[0]];
+            double[] alpha = // Keep the alpha local to the operation that uses it below.
+                wolves[leaders[0]]; // Provide the initial value for the alpha.
 
-            double[] beta =
-                wolves[leaders[1]];
+            double[] beta = // Keep the beta local to the operation that uses it below.
+                wolves[leaders[1]]; // Provide the initial value for the beta.
 
-            double[] delta =
-                wolves[leaders[2]];
+            double[] delta = // Keep the delta local to the operation that uses it below.
+                wolves[leaders[2]]; // Provide the initial value for the delta.
 
-            double a =
-                parameters.MaximumIterations == 1
+            double a = // Keep the a local to the operation that uses it below.
+                parameters.MaximumIterations == 1 // Provide the initial value for the a.
                     ? 0.0 // Use this value when the preceding condition holds.
                     : 2.0 - // Use this alternative when the preceding condition fails.
                       ( // Subtract this value from the first term.
@@ -176,7 +176,7 @@ public sealed class GreyWolfOptimizer :
             { // Process the current item selected by the i index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    double x1 =
+                    double x1 = // Keep the x1 local to the operation that uses it below.
                         Encircle( // Use the result of Encircle as the x1 for subsequent work.
                             alpha[d], // Pass the selected entry from alpha to Encircle.
                             wolves[i][d], // Pass the selected entry from wolves[i] to Encircle.
@@ -184,7 +184,7 @@ public sealed class GreyWolfOptimizer :
                             context.Random.NextDouble(), // Draw the stochastic input from the current random source.
                             context.Random.NextDouble()); // Draw the stochastic input from the current random source.
 
-                    double x2 =
+                    double x2 = // Keep the x2 local to the operation that uses it below.
                         Encircle( // Use the result of Encircle as the x2 for subsequent work.
                             beta[d], // Pass the selected entry from beta to Encircle.
                             wolves[i][d], // Pass the selected entry from wolves[i] to Encircle.
@@ -192,7 +192,7 @@ public sealed class GreyWolfOptimizer :
                             context.Random.NextDouble(), // Draw the stochastic input from the current random source.
                             context.Random.NextDouble()); // Draw the stochastic input from the current random source.
 
-                    double x3 =
+                    double x3 = // Keep the x3 local to the operation that uses it below.
                         Encircle( // Use the result of Encircle as the x3 for subsequent work.
                             delta[d], // Pass the selected entry from delta to Encircle.
                             wolves[i][d], // Pass the selected entry from wolves[i] to Encircle.
@@ -208,7 +208,7 @@ public sealed class GreyWolfOptimizer :
                 searchSpace.Clamp(
                     next[i].AsSpan()); // Project this proposed value into the permitted interval.
 
-                double nextObjective =
+                double nextObjective = // Keep the next objective local to the operation that uses it below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         next[i], // Pass the selected entry from next to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -247,10 +247,10 @@ public sealed class GreyWolfOptimizer :
                 state.AlphaFitness, // Use state's alpha fitness as an input to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision iterationStop =
+            StoppingDecision iterationStop = // Keep the iteration stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (iterationStop.ShouldStop)
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -268,12 +268,12 @@ public sealed class GreyWolfOptimizer :
         double r1,
         double r2)
     { // Prepare the local state needed to produce the result of Encircle.
-        double coefficientA =
+        double coefficientA = // Keep the coefficient a local to the operation that uses it below.
             (2.0 * a * r1) - // Use this value as the starting value of the difference.
             a; // Subtract this value from the first term.
 
-        double coefficientC =
-            2.0 * r2;
+        double coefficientC = // Keep the coefficient c local to the operation that uses it below.
+            2.0 * r2; // Provide the initial value for the coefficient c.
 
         double distance = // Compute the computed distance once for the operations that follow.
             Math.Abs( // Compute the computed distance using the operation and inputs below.
@@ -289,12 +289,12 @@ public sealed class GreyWolfOptimizer :
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestThree.
-        int[] order =
+        int[] order = // Keep the order local to the operation that uses it below.
             Enumerable.Range( // Compute order from the inputs supplied in the following call.
                 0, // Use this fixed numeric input at argument 1 of Range.
                 values.Length).ToArray(); // Use values's length as an input to Range.
 
-        double[] snapshot =
+        double[] snapshot = // Keep the snapshot local to the operation that uses it below.
             values.ToArray(); // Materialize the current sequence as an array for subsequent use.
 
         Array.Sort( // Order the supplied entries before the next selection or lookup.
@@ -316,10 +316,10 @@ public sealed class GreyWolfOptimizer :
             order[0],
             order[1],
             order[2]
-        ];
+        ]; // Complete the sequence of values supplied as this input.
     } // End BestThree after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

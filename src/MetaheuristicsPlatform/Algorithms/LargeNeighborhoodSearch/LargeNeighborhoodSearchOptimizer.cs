@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the
 /// large-neighborhood principle.
 /// </summary>
 public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
-    IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters>
+    IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for LargeNeighborhoodSearchOptimizer within this type.
     private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial;
     private readonly ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> _destroy;
@@ -131,12 +131,12 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 callback, // Pass the progress observer to OptimizationContext<TSolution>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        long destroyInvocations = 0;
-        long repairInvocations = 0;
-        long acceptedCandidates = 0;
-        long rejectedCandidates = 0;
+        long destroyInvocations = 0; // Keep the destroy invocations local to the operation that uses it below.
+        long repairInvocations = 0; // Keep the repair invocations local to the operation that uses it below.
+        long acceptedCandidates = 0; // Keep the accepted candidates local to the operation that uses it below.
+        long rejectedCandidates = 0; // Keep the rejected candidates local to the operation that uses it below.
 
-        var initialState =
+        var initialState = // Keep the initial state local to the operation that uses it below.
             new LargeNeighborhoodSearchState( // Construct the value used for initial state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of LargeNeighborhoodSearchState.
                 double.NaN, // Read the na n value for LargeNeighborhoodSearchState.
@@ -160,7 +160,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 current, // Supply the incumbent solution to the evaluation operation.
                 initialState); // Supply initialState as input 2 to Evaluate.
 
-        RequireFiniteObjective(
+        RequireFiniteObjective( // Check that the objective can participate in comparisons with finite values.
             currentObjective); // Pass the incumbent objective to RequireFiniteObjective.
 
         LargeNeighborhoodSearchState state = // Compute the current algorithm state once for the operations that follow.
@@ -196,7 +196,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 solutionCloner.Clone( // Compute the candidate solution using the operation and inputs below.
                     current); // Pass the incumbent solution to Clone.
 
-            TRemoved removed =
+            TRemoved removed = // Keep the removed local to the operation that uses it below.
                 _destroy.Destroy( // Compute removed from the inputs supplied in the following call.
                     ref candidate, // Pass the candidate solution to Destroy.
                     parameters.DestructionSize, // Use the configured destruction size for this operation.
@@ -230,7 +230,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     candidate, // Evaluate the proposed candidate through the run's accounting context.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFiniteObjective(
+            RequireFiniteObjective( // Check that the objective can participate in comparisons with finite values.
                 candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -258,7 +258,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the early return scoped to a positive stop decision.
 
-            var acceptanceContext =
+            var acceptanceContext = // Keep the acceptance context local to the operation that uses it below.
                 new LargeNeighborhoodAcceptanceContext( // Construct the value used for acceptance context before invoking its consumers.
                     problem.Sense, // Pass the configured optimization direction to LargeNeighborhoodAcceptanceContext.
                     iteration, // Pass the current iteration index to LargeNeighborhoodAcceptanceContext.
@@ -318,7 +318,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static LargeNeighborhoodSearchState CreateState(
+    private static LargeNeighborhoodSearchState CreateState( // Construct the state consumed by the caller.
         int iterationsCompleted, // Receive the iterations completed through the int contract.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.

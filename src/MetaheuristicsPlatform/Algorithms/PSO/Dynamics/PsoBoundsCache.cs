@@ -12,6 +12,6 @@ internal sealed class PsoBoundsCache // Cached array form of immutable continuou
         Upper = searchSpace.UpperBounds.ToArray(); // Replace the upper with the value returned by ToArray.
     } // Complete PsoBoundsCache construction after its initialization steps.
 
-    internal double[] Lower { get; }
-    internal double[] Upper { get; }
+    internal double[] Lower { get; } // Expose the lower through this member.
+    internal double[] Upper { get; } // Expose the upper through this member.
 } // End the scope of the members that make up PsoBoundsCache.

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.GeneralFeasibilityPump
 /// <summary>Implements General-MIP Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: Mixed binary/general-integer feasibility search with exact or relaxation repair callbacks.</remarks>
 public sealed class GeneralMipFeasibilityPumpOptimizer :
-    IExactRepairMatheuristicOptimizer<GeneralMipFeasibilityPumpParameters>
+    IExactRepairMatheuristicOptimizer<GeneralMipFeasibilityPumpParameters> // Provide the IExactRepairMatheuristicOptimizer<GeneralMipFeasibilityPumpParameters> contract through this implementation.
 { // Keep the implementation and owned state for GeneralMipFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,29 +63,29 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(parameters.MaximumIterations + 1);
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(parameters.MaximumIterations + 1); // Keep the trace local to the operation that uses it below.
 
-        MatheuristicSolveResult relaxationResult =
+        MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain, // Supply domain as input 1 to SolveRelaxation.
                 new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
-        MatheuristicPoint? relaxation =
+        MatheuristicPoint? relaxation = // Keep the relaxation local to the operation that uses it below.
             relaxationResult.HasSolution // Resolve relaxation using the condition that selects the appropriate value.
                 ? relaxationResult.Point // Use this value when the preceding condition holds.
                 : null; // Use this alternative when the preceding condition fails.
 
-        double[]? lastTarget = null;
+        double[]? lastTarget = null; // Keep the last target local to the operation that uses it below.
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
         while (relaxation is not null && // Recheck the continuation condition before performing another pass.
                iteration < parameters.MaximumIterations)
         { // Perform one pass while the loop condition still permits progress.
-            MatheuristicPoint rounded =
+            MatheuristicPoint rounded = // Keep the rounded local to the operation that uses it below.
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to RoundRelaxation.
                     relaxation); // Supply relaxation as input 2 to RoundRelaxation.
@@ -98,7 +98,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                         domain.Sense)) // Pass the configured optimization direction to Better.
                     best = rounded; // Update the best solution retained so far for the current search step.
 
-                trace.Add("general-feasibility-pump-feasible");
+                trace.Add("general-feasibility-pump-feasible"); // Retain the supplied entry in the destination collection.
                 iteration++; // Advance the current iteration index after accounting for the current item.
                 break; // End the current traversal once this branch establishes its outcome.
             } // Rejoin the enclosing operation after handling this condition.
@@ -126,7 +126,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
-            trace.Add("general-feasibility-pump-projection");
+            trace.Add("general-feasibility-pump-projection"); // Retain the supplied entry in the destination collection.
             lastTarget = target; // Set the last target for later work on this path.
             relaxation = // Set the relaxation for later work on this path.
                 relaxationResult.HasSolution // Select the next relaxation through the condition below.
@@ -141,7 +141,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                  relaxation).IsIntegerFeasible) && // Supply relaxation as input 2 to RoundRelaxation.
             lastTarget is not null) // Require this additional condition before taking the guarded path.
         { // Use the optional input only after verifying that it was supplied.
-            MatheuristicSolveResult exactResult =
+            MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     new ExactRepairRequest // Construct the value consumed as input 2 to SolveExact.
@@ -153,12 +153,12 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("general-feasibility-pump-exact-finish");
+            trace.Add("general-feasibility-pump-exact-finish"); // Retain the supplied entry in the destination collection.
 
             if (exactResult.HasSolution)
             { // Keep the work that depends on this condition within the guarded path.
-                MatheuristicPoint candidate =
-                    exactResult.Point ??
+                MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                    exactResult.Point ?? // Provide the initial value for the candidate.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "General Feasibility Pump exact finish returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
@@ -182,7 +182,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         double fraction, // Receive the fraction through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for PerturbTarget to the current operation.
-        int[] integerIndices =
+        int[] integerIndices = // Keep the integer indices local to the operation that uses it below.
             Enumerable.Range(0, domain.VariableKinds.Count) // Use the result of ToArray as the integer indices for subsequent work.
                 .Where( // Keep only entries that satisfy the specified predicate.
                     index => // Supply a callback that the enclosing operation invokes with its current input.
@@ -193,7 +193,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         if (integerIndices.Length == 0) // Apply the case that requires these values to match.
             return; // Leave the operation without executing the remaining statements.
 
-        int changes =
+        int changes = // Keep the changes local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
@@ -202,8 +202,8 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 
         for (int change = 0; change < changes; change++) // Process the indexed range using change to select the current entry.
         { // Process the current item selected by the change index.
-            int index =
-                integerIndices[
+            int index = // Keep the index local to the operation that uses it below.
+                integerIndices[ // Provide the initial value for the index.
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         integerIndices.Length)]; // Set the exclusive upper endpoint of the integer draw.
 

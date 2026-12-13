@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.MipAdaptiveLns; // Kee
 /// <summary>Implements MIP-based Adaptive Large Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: Combinatorial/MIP problems where exact reoptimization is an effective repair mechanism for large destroyed neighborhoods.</remarks>
 public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
-    IExactRepairMatheuristicOptimizer<MipAdaptiveLargeNeighborhoodSearchParameters>
+    IExactRepairMatheuristicOptimizer<MipAdaptiveLargeNeighborhoodSearchParameters> // Provide the IExactRepairMatheuristicOptimizer<MipAdaptiveLargeNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for MipAdaptiveLargeNeighborhoodSearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,27 +63,27 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(parameters.MaximumIterations);
-        double destroyFraction = parameters.DestroyFraction;
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
+        double destroyFraction = parameters.DestroyFraction; // Keep the destroy fraction local to the operation that uses it below.
 
         int iteration;
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
-            HashSet<int> destroy =
+            HashSet<int> destroy = // Keep the destroy local to the operation that uses it below.
                 SelectDestroySet( // Compute destroy from the inputs supplied in the following call.
                     domain.VariableKinds.Count, // Read the count value for SelectDestroySet.
                     destroyFraction, // Carry the computed destroy fraction into SelectDestroySet.
                     random); // Continue sampling from the stream supplied by the caller.
 
-            Dictionary<int, double> fixings = new();
+            Dictionary<int, double> fixings = new(); // Keep the fixings local to the operation that uses it below.
 
             for (int index = 0; index < domain.VariableKinds.Count; index++) // Process the indexed range using index to select the current entry.
                 if (!destroy.Contains(index)) // Handle the case rejected by the predicate.
                     fixings[index] = best.Values[index]; // Store this step's value in the selected entry of fixings.
 
-            MatheuristicSolveResult exactResult =
+            MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     new ExactRepairRequest // Construct the value consumed as input 2 to SolveExact.
@@ -94,12 +94,12 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("mip-alns-exact-repair");
+            trace.Add("mip-alns-exact-repair"); // Retain the supplied entry in the destination collection.
 
             if (exactResult.HasSolution)
             { // Keep the work that depends on this condition within the guarded path.
-                MatheuristicPoint candidate =
-                    exactResult.Point ??
+                MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                    exactResult.Point ?? // Provide the initial value for the candidate.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "MIP-ALNS exact repair returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
@@ -141,10 +141,10 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                     fraction * // Use the fraction as a factor in the product.
                     variableCount)); // Use the variable count as a factor in the product.
 
-        HashSet<int> selected = new();
+        HashSet<int> selected = new(); // Keep the selected local to the operation that uses it below.
 
         while (selected.Count < target) // Recheck the continuation condition before performing another pass.
-            selected.Add(
+            selected.Add( // Retain the supplied entry in the destination collection.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     variableCount)); // Set the exclusive upper endpoint of the integer draw.
 

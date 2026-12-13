@@ -10,16 +10,16 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 /// Generic MAX-MIN Ant System of Stutzle and Hoos (2000).
 /// </summary>
 public sealed class MaxMinAntSystemOptimizer<
-    TSolution,
-    TComponent,
-    TPheromoneKey,
-    TEnumerator> :
-    IMetaheuristic<TSolution, MaxMinAntSystemParameters>
+    TSolution, // Keep the implementation generic over TSolution.
+    TComponent, // Keep the implementation generic over TComponent.
+    TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
+    TEnumerator> : // Keep the implementation generic over TEnumerator.
+    IMetaheuristic<TSolution, MaxMinAntSystemParameters> // Provide the IMetaheuristic<TSolution, MaxMinAntSystemParameters> contract through this implementation.
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for MaxMinAntSystemOptimizer within this type.
     private readonly AntSystemConstructionEngine<
-        TSolution,TComponent,TPheromoneKey,TEnumerator> _construction;
+        TSolution,TComponent,TPheromoneKey,TEnumerator> _construction; // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
     private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
     private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer;
 
@@ -30,13 +30,13 @@ public sealed class MaxMinAntSystemOptimizer<
     /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MaxMinAntSystemOptimizer( // Creates the optimizer with the components it will use to execute a run.
         IAntColonyConstructionModel< // Problem-specific model used to construct candidate solutions.
-            TSolution,TComponent,TPheromoneKey,TEnumerator> constructionModel,
+            TSolution,TComponent,TPheromoneKey,TEnumerator> constructionModel, // Bind IAntColonyConstructionModel's generic slot 1 to TSolution.
         IAntSystemDepositPolicy<TSolution> depositPolicy, // Policy that computes pheromone deposits.
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of MaxMinAntSystemOptimizer.
         _construction = // Set the construction for later work on this path.
             new AntSystemConstructionEngine<
-                TSolution,TComponent,TPheromoneKey,TEnumerator>(
+                TSolution,TComponent,TPheromoneKey,TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
                 constructionModel ??
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
@@ -111,7 +111,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 callback, // Pass the progress observer to OptimizationContext<TSolution>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var pheromones =
+        var pheromones = // Keep the pheromones local to the operation that uses it below.
             new AntSystemPheromoneMemory<TPheromoneKey>( // Construct the value used for pheromones before invoking its consumers.
                 parameters.InitialPheromone, // Use the configured initial pheromone for this operation.
                 parameters.EvaporationRate, // Use the configured evaporation rate for this operation.
@@ -119,20 +119,20 @@ public sealed class MaxMinAntSystemOptimizer<
                 parameters.MinimumPheromone, // Use the configured minimum pheromone for this operation.
                 parameters.MaximumPheromone); // Use the configured maximum pheromone for this operation.
 
-        AdvancedAntColonyState state = default;
+        AdvancedAntColonyState state = default; // Keep the state local to the operation that uses it below.
         context.Start(state); // Publish the initial state before advancing the search.
 
-        TSolution? globalBestSolution = default;
-        IReadOnlyList<TPheromoneKey>? globalBestPath = null;
-        double globalBestObjective = problem.Sense.WorstValue();
-        bool hasGlobalBest = false;
+        TSolution? globalBestSolution = default; // Keep the global best solution local to the operation that uses it below.
+        IReadOnlyList<TPheromoneKey>? globalBestPath = null; // Keep the global best path local to the operation that uses it below.
+        double globalBestObjective = problem.Sense.WorstValue(); // Keep the global best objective local to the operation that uses it below.
+        bool hasGlobalBest = false; // Keep the has global best local to the operation that uses it below.
 
-        long antsConstructed = 0;
-        long constructionSteps = 0;
-        long transitionEvaluations = 0;
-        long globalUpdates = 0;
-        int restarts = 0;
-        int nonImproving = 0;
+        long antsConstructed = 0; // Keep the ants constructed local to the operation that uses it below.
+        long constructionSteps = 0; // Keep the construction steps local to the operation that uses it below.
+        long transitionEvaluations = 0; // Keep the transition evaluations local to the operation that uses it below.
+        long globalUpdates = 0; // Keep the global updates local to the operation that uses it below.
+        int restarts = 0; // Keep the restarts local to the operation that uses it below.
+        int nonImproving = 0; // Keep the non improving local to the operation that uses it below.
 
         for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
@@ -140,15 +140,15 @@ public sealed class MaxMinAntSystemOptimizer<
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            TSolution? iterationBestSolution = default;
-            IReadOnlyList<TPheromoneKey>? iterationBestPath = null;
-            double iterationBestObjective = problem.Sense.WorstValue();
-            bool hasIterationBest = false;
-            bool improvedThisIteration = false;
+            TSolution? iterationBestSolution = default; // Keep the iteration best solution local to the operation that uses it below.
+            IReadOnlyList<TPheromoneKey>? iterationBestPath = null; // Keep the iteration best path local to the operation that uses it below.
+            double iterationBestObjective = problem.Sense.WorstValue(); // Keep the iteration best objective local to the operation that uses it below.
+            bool hasIterationBest = false; // Keep the has iteration best local to the operation that uses it below.
+            bool improvedThisIteration = false; // Keep the improved this iteration local to the operation that uses it below.
 
             for (int ant = 0; ant < parameters.AntCount; ant++) // Process the indexed range using ant to select the current entry.
             { // Process the current item selected by the ant index.
-                AntColonyConstructionResult<TSolution,TPheromoneKey> construction =
+                AntColonyConstructionResult<TSolution,TPheromoneKey> construction = // Keep the construction local to the operation that uses it below.
                     _construction.Construct( // Compute construction from the inputs supplied in the following call.
                         problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -236,7 +236,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 reinforcementObjective = globalBestObjective; // Set the reinforcement objective for later work on this path.
             } // Finish the alternative path before continuing.
 
-            double deposit =
+            double deposit = // Keep the deposit local to the operation that uses it below.
                 _depositPolicy.GetDeposit( // Compute deposit from the inputs supplied in the following call.
                     in reinforcementSolution, // Pass reinforcementSolution by read-only reference to GetDeposit.
                     reinforcementObjective, // Supply reinforcementObjective as input 2 to GetDeposit.
@@ -285,10 +285,10 @@ public sealed class MaxMinAntSystemOptimizer<
                 iterationBestObjective, // Supply iterationBestObjective as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision iterationStop =
+            StoppingDecision iterationStop = // Keep the iteration stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (iterationStop.ShouldStop)
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.

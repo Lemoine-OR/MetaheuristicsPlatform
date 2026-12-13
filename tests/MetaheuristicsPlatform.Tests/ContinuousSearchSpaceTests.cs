@@ -6,17 +6,17 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ContinuousSearchSpaceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ContinuousSearchSpaceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Sample_IsReproducibleAndInsideBounds()
+    public void Sample_IsReproducibleAndInsideBounds() // Verify the scenario for sample is reproducible and inside bounds.
     { // Set up the input and exercise the contract under test.
-        var space = new BoundedContinuousSearchSpace(
+        var space = new BoundedContinuousSearchSpace( // Keep the space local to the operation that uses it below.
             new[] { -1.0, 10.0, 100.0 },
             new[] { 1.0, 20.0, 200.0 });
 
-        var firstRandom = new Xoshiro256StarStarRandomSource(123UL);
-        var secondRandom = new Xoshiro256StarStarRandomSource(123UL);
+        var firstRandom = new Xoshiro256StarStarRandomSource(123UL); // Keep the first random local to the operation that uses it below.
+        var secondRandom = new Xoshiro256StarStarRandomSource(123UL); // Keep the second random local to the operation that uses it below.
 
-        double[] first = new double[3];
-        double[] second = new double[3];
+        double[] first = new double[3]; // Keep the first local to the operation that uses it below.
+        double[] second = new double[3]; // Keep the second local to the operation that uses it below.
 
         space.Sample(firstRandom, first);
         space.Sample(secondRandom, second);
@@ -26,10 +26,10 @@ public sealed class ContinuousSearchSpaceTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Clamp_ClampsEveryCoordinate()
+    public void Clamp_ClampsEveryCoordinate() // Verify the scenario for clamp clamps every coordinate.
     { // Set up the input and exercise the contract under test.
-        var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0);
-        double[] point = { -10.0, 2.0, 8.0 };
+        var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0); // Keep the space local to the operation that uses it below.
+        double[] point = { -10.0, 2.0, 8.0 }; // Keep the point local to the operation that uses it below.
 
         space.Clamp(point);
 
@@ -37,15 +37,15 @@ public sealed class ContinuousSearchSpaceTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Contains_ReturnsFalseForWrongDimension()
+    public void Contains_ReturnsFalseForWrongDimension() // Verify the scenario for contains returns false for wrong dimension.
     { // Set up the input and exercise the contract under test.
-        var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0);
+        var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0); // Keep the space local to the operation that uses it below.
 
         Assert.False(space.Contains(new double[] { 0.0, 1.0 })); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Constructor_RejectsInvalidBounds()
+    public void Constructor_RejectsInvalidBounds() // Verify the scenario for constructor rejects invalid bounds.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new BoundedContinuousSearchSpace(

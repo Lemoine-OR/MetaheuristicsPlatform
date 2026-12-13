@@ -21,7 +21,7 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
     $path = Join-Path $Root $RelativePage # Resolve the path for the file operation that follows.
     $text = Read-Utf8Path $path # Retain the text for rendering or validation.
 
-    $section = [regex]::Match(
+    $section = [regex]::Match( # Set the section for the operations that follow.
         $text,
         '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
 
@@ -29,7 +29,7 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
         throw "Rendered portal quality: '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    $code = [regex]::Match(
+    $code = [regex]::Match( # Set the code for the operations that follow.
         $section.Groups["body"].Value,
         '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
 
@@ -44,8 +44,8 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
     $path = Join-Path $Root $RelativePage # Resolve the path for the file operation that follows.
     $text = Read-Utf8Path $path # Retain the text for rendering or validation.
 
-    $explicit =
-        [regex]::Match(
+    $explicit = # Set the explicit for the operations that follow.
+        [regex]::Match( # Compute the value assigned to the explicit.
             $text,
             '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
 
@@ -53,15 +53,15 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
         return $explicit.Groups["id"].Value + ".html" # Return the stated value or end the helper on this control path.
     } # Return to the common path after the condition-dependent work.
 
-    $relative =
-        $RelativePage.Replace('\','/')
+    $relative = # Set the relative for the operations that follow.
+        $RelativePage.Replace('\','/') # Compute the value assigned to the relative.
 
     if ($relative.StartsWith('docs/', [System.StringComparison]::OrdinalIgnoreCase)) { # Apply this part of the workflow only when its input or state condition holds.
-        $relative = $relative.Substring(5)
+        $relative = $relative.Substring(5) # Set the relative for the operations that follow.
     } # Return to the common path after the condition-dependent work.
 
     if ($relative.EndsWith('.md', [System.StringComparison]::OrdinalIgnoreCase)) { # Apply this part of the workflow only when its input or state condition holds.
-        $relative = $relative.Substring(0, $relative.Length - 3)
+        $relative = $relative.Substring(0, $relative.Length - 3) # Set the relative for the operations that follow.
     } # Return to the common path after the condition-dependent work.
 
     return 'md_' + $relative.Replace('/', '_2') + '.html' # Return the stated value or end the helper on this control path.
@@ -69,12 +69,12 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8Path $catalogPath) |
+    (Read-Utf8Path $catalogPath) | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$checkedFormulaBlocks = 0
-$checkedApiExamples = 0
-$checkedScienceLinks = 0
+$checkedFormulaBlocks = 0 # Set the checked formula blocks for the operations that follow.
+$checkedApiExamples = 0 # Set the checked api examples for the operations that follow.
+$checkedScienceLinks = 0 # Set the checked science links for the operations that follow.
 
 foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
     $pagePath = # Resolve the documentation page in the configured checkout.
@@ -86,14 +86,14 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         throw "Rendered portal quality: '$($algorithm.id)' is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $expectedProblem =
-        '<div class="math">\[' +
-        [System.Net.WebUtility]::HtmlEncode([string]$algorithm.problem) +
+    $expectedProblem = # Set the expected problem for the operations that follow.
+        '<div class="math">\[' + # Compute the value assigned to the expected problem.
+        [System.Net.WebUtility]::HtmlEncode([string]$algorithm.problem) + # Run the HtmlEncode operation using the supplied arguments.
         '\]</div>'
 
-    $expectedUpdate =
-        '<div class="math">\[' +
-        [System.Net.WebUtility]::HtmlEncode([string]$algorithm.update) +
+    $expectedUpdate = # Set the expected update for the operations that follow.
+        '<div class="math">\[' + # Compute the value assigned to the expected update.
+        [System.Net.WebUtility]::HtmlEncode([string]$algorithm.update) + # Run the HtmlEncode operation using the supplied arguments.
         '\]</div>'
 
     if (-not $html.Contains($expectedProblem)) { # Check that this source or generated artifact contains the required marker.
@@ -104,8 +104,8 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         throw "Rendered portal quality: '$($algorithm.id)' update formula does not match the catalog." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $blocks =
-        [regex]::Matches(
+    $blocks = # Set the blocks for the operations that follow.
+        [regex]::Matches( # Compute the value assigned to the blocks.
             $html,
             '(?s)<div class="math">(?<math>.*?)</div>')
 
@@ -114,7 +114,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     } # Continue only with the expected number of matches.
 
     foreach ($block in $blocks) { # Handle each entry in the supplied collection before moving to the next one.
-        $inner = $block.Groups["math"].Value
+        $inner = $block.Groups["math"].Value # Set the inner for the operations that follow.
 
         if ($inner -match '<(?!/?(?:span|mjx))') { # Check the stated validation precondition.
             throw "Rendered portal quality: '$($algorithm.id)' contains raw HTML markup inside a math block." # Stop before proceeding with invalid or incomplete inputs.
@@ -127,14 +127,14 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         throw "Rendered portal quality: '$($algorithm.id)' still exposes the invalid generic API placeholder." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $canonicalApi =
-        Get-MarkdownApiExample ([string]$algorithm.page)
+    $canonicalApi = # Set the canonical api for the operations that follow.
+        Get-MarkdownApiExample ([string]$algorithm.page) # Compute the value assigned to the canonical api.
 
-    $encodedApi =
-        [System.Net.WebUtility]::HtmlEncode($canonicalApi)
+    $encodedApi = # Set the encoded api for the operations that follow.
+        [System.Net.WebUtility]::HtmlEncode($canonicalApi) # Compute the value assigned to the encoded api.
 
     $normalizedHtml = $html.Replace("`r`n", "`n") # Retain the normalized html for rendering or validation.
-    $normalizedApi = $encodedApi.Replace("`r`n", "`n")
+    $normalizedApi = $encodedApi.Replace("`r`n", "`n") # Set the normalized api for the operations that follow.
 
     if (-not $normalizedHtml.Contains("<pre><code>$normalizedApi</code></pre>")) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: '$($algorithm.id)' portal API example is not synchronized with its canonical Markdown page." # Report the missing marker so the affected input can be identified.
@@ -142,18 +142,18 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
 
     $checkedApiExamples++
 
-    $doxygenFile =
-        Get-DoxygenPageFile ([string]$algorithm.page)
+    $doxygenFile = # Set the doxygen file for the operations that follow.
+        Get-DoxygenPageFile ([string]$algorithm.page) # Compute the value assigned to the doxygen file.
 
-    $expectedHref =
-        '../api/' + $doxygenFile
+    $expectedHref = # Set the expected href for the operations that follow.
+        '../api/' + $doxygenFile # Compute the value assigned to the expected href.
 
     if (-not $html.Contains('class="science-link"') -or
         -not $html.Contains('href="' + $expectedHref + '"')) {
         throw "Rendered portal quality: '$($algorithm.id)' is missing its canonical scientific-documentation link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $target =
+    $target = # Set the target for the operations that follow.
         Join-Path $Site ("api\" + $doxygenFile) # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $target)) { # Check that the required path exists before accessing it.
@@ -163,70 +163,70 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     $checkedScienceLinks++
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-$componentChecks = @(
+$componentChecks = @( # Set the component checks for the operations that follow.
     @{
-        catalog = "docs\sa-cooling-catalog.json"
-        page = "components\simulated-annealing-cooling-schedules.html"
+        catalog = "docs\sa-cooling-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\simulated-annealing-cooling-schedules.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\threshold-accepting-schedule-catalog.json"
-        page = "components\threshold-accepting-schedules.html"
+        catalog = "docs\threshold-accepting-schedule-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\threshold-accepting-schedules.html" # Supply the page field for the record or options passed downstream.
     },    @{
-        catalog = "docs\acceptance-based-trajectory-catalog.json"
-        page = "components\acceptance-based-trajectory-methods.html"
+        catalog = "docs\acceptance-based-trajectory-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\acceptance-based-trajectory-methods.html" # Supply the page field for the record or options passed downstream.
     },    @{
-        catalog = "docs\ts-memory-control-catalog.json"
-        page = "components\tabu-search-memory-control-strategies.html"
+        catalog = "docs\ts-memory-control-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\tabu-search-memory-control-strategies.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\advanced-iterated-greedy-catalog.json"
-        page = "components\advanced-iterated-greedy-strategies.html"
+        catalog = "docs\advanced-iterated-greedy-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\advanced-iterated-greedy-strategies.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\advanced-scatter-search-catalog.json"
-        page = "components\advanced-scatter-search-strategies.html"
+        catalog = "docs\advanced-scatter-search-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\advanced-scatter-search-strategies.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\advanced-genetic-algorithm-catalog.json"
-        page = "components\advanced-genetic-algorithm-operators.html"
+        catalog = "docs\advanced-genetic-algorithm-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\advanced-genetic-algorithm-operators.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\memetic-algorithm-catalog.json"
-        page = "components\memetic-algorithm-components.html"
+        catalog = "docs\memetic-algorithm-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\memetic-algorithm-components.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\advanced-ant-colony-optimization-catalog.json"
-        page = "components\advanced-ant-colony-optimization.html"
+        catalog = "docs\advanced-ant-colony-optimization-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\advanced-ant-colony-optimization.html" # Supply the page field for the record or options passed downstream.
     },
     @{
-        catalog = "docs\cma-es-component-catalog.json"
-        page = "components\cma-es-components.html"
+        catalog = "docs\cma-es-component-catalog.json" # Supply the catalog field for the record or options passed downstream.
+        page = "components\cma-es-components.html" # Supply the page field for the record or options passed downstream.
     } # Finish the mapping of field names to values before publishing this record or option set.
 ) # Finish collecting the inputs for the next operation.
 
-$componentMathBlocks = 0
-$componentProseModels = 0
+$componentMathBlocks = 0 # Set the component math blocks for the operations that follow.
+$componentProseModels = 0 # Set the component prose models for the operations that follow.
 
 foreach ($check in $componentChecks) { # Handle each entry in the supplied collection before moving to the next one.
-    $componentCatalog =
-        (Read-Utf8Path (Join-Path $Root $check.catalog)) |
+    $componentCatalog = # Set the component catalog for the operations that follow.
+        (Read-Utf8Path (Join-Path $Root $check.catalog)) | # Compute the value assigned to the component catalog.
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
     $componentHtml = # Retain the component html for rendering or validation.
-        Read-Utf8Path (Join-Path $Site $check.page)
+        Read-Utf8Path (Join-Path $Site $check.page) # Compute the value assigned to the component html.
 
     if (-not $componentHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: '$($check.page)' is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
     foreach ($entry in @($componentCatalog.entries)) { # Process the current catalog entry before advancing the input collection.
-        $encoded =
-            [System.Net.WebUtility]::HtmlEncode([string]$entry.formula)
+        $encoded = # Set the encoded for the operations that follow.
+            [System.Net.WebUtility]::HtmlEncode([string]$entry.formula) # Compute the value assigned to the encoded.
 
         switch ([string]$entry.formulaMode) {
             "math" {
-                $expected =
-                    '<div class="math">\[' +
+                $expected = # Set the expected for the operations that follow.
+                    '<div class="math">\[' + # Compute the value assigned to the expected.
                     $encoded +
                     '\]</div>'
 
@@ -235,7 +235,7 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
                 } # Continue only after the expected content has been found.
 
                 $componentMathBlocks++
-            }
+            } # Finish producing the outcome of this selected case.
 
             "prose" {
                 if (-not $componentHtml.Contains('<div class="formula-note">') -or
@@ -243,8 +243,8 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
                     throw "Rendered portal quality: component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
 
-                $mathWrapped =
-                    '<div class="math">\[' +
+                $mathWrapped = # Set the math wrapped for the operations that follow.
+                    '<div class="math">\[' + # Compute the value assigned to the math wrapped.
                     $encoded +
                     '\]</div>'
 
@@ -253,24 +253,24 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
                 } # Continue only after the expected content has been found.
 
                 $componentProseModels++
-            }
+            } # Finish producing the outcome of this selected case.
 
             default {
                 throw "Rendered portal quality: unsupported formulaMode '$($entry.formulaMode)' for '$($entry.id)'."
-            }
+            } # Finish producing the outcome of this selected case.
         }
     } # Complete the work for the current catalog entry before moving to the next item.
 } # Finish the per-entry work before advancing the enumeration.
 
-$thresholdAcceptingPortal =
-    Read-Utf8Path (Join-Path $Site "algorithms\threshold-accepting-dueck-scheuer-1990.html")
+$thresholdAcceptingPortal = # Set the threshold accepting portal for the operations that follow.
+    Read-Utf8Path (Join-Path $Site "algorithms\threshold-accepting-dueck-scheuer-1990.html") # Compute the value assigned to the threshold accepting portal.
 
 if (-not $thresholdAcceptingPortal.Contains(
-    '../components/threshold-accepting-schedules.html')) {
+    '../components/threshold-accepting-schedules.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: Threshold Accepting portal page is missing the schedule-catalog link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$thresholdAcceptingDoxygen =
+$thresholdAcceptingDoxygen = # Set the threshold accepting doxygen for the operations that follow.
     Join-Path $Site "api\threshold_accepting_schedules.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $thresholdAcceptingDoxygen)) { # Check that the required path exists before accessing it.
@@ -282,38 +282,38 @@ foreach ($dueckAlgorithm in @(
     "late-acceptance-hill-climbing-burke-bykov-2017",
     "demon-based-acceptance-talbi-2009"
 )) { # Finish collecting the input list before processing its entries.
-    $dueckPortal =
-        Read-Utf8Path (Join-Path $Site ("algorithms\" + $dueckAlgorithm + ".html"))
+    $dueckPortal = # Set the dueck portal for the operations that follow.
+        Read-Utf8Path (Join-Path $Site ("algorithms\" + $dueckAlgorithm + ".html")) # Compute the value assigned to the dueck portal.
 
     if (-not $dueckPortal.Contains(
-        '../components/acceptance-based-trajectory-methods.html')) {
+        '../components/acceptance-based-trajectory-methods.html')) { # Identify the source or generated artifact consumed by this operation.
         throw "Rendered portal quality: '$dueckAlgorithm' is missing its acceptance-family link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$acceptanceDoxygen =
+$acceptanceDoxygen = # Set the acceptance doxygen for the operations that follow.
     Join-Path $Site "api\acceptance_based_trajectory_methods.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $acceptanceDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical acceptance-based trajectory Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
-$pathRelinkingCatalog =
-    (Read-Utf8Path (Join-Path $Root "docs\path-relinking-strategy-catalog.json")) |
+$pathRelinkingCatalog = # Set the path relinking catalog for the operations that follow.
+    (Read-Utf8Path (Join-Path $Root "docs\path-relinking-strategy-catalog.json")) | # Compute the value assigned to the path relinking catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $pathRelinkingHtml = # Retain the path relinking html for rendering or validation.
-    Read-Utf8Path (Join-Path $Site "components\path-relinking-strategies.html")
+    Read-Utf8Path (Join-Path $Site "components\path-relinking-strategies.html") # Compute the value assigned to the path relinking html.
 
 if (-not $pathRelinkingHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Check that this source or generated artifact contains the required marker.
     throw "Rendered portal quality: Path Relinking component is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 foreach ($entry in @($pathRelinkingCatalog.implemented)) { # Process the current catalog entry before advancing the input collection.
-    $encoded =
-        [System.Net.WebUtility]::HtmlEncode([string]$entry.formula)
+    $encoded = # Set the encoded for the operations that follow.
+        [System.Net.WebUtility]::HtmlEncode([string]$entry.formula) # Compute the value assigned to the encoded.
 
-    $expected =
-        '<div class="math">\[' +
+    $expected = # Set the expected for the operations that follow.
+        '<div class="math">\[' + # Compute the value assigned to the expected.
         $encoded +
         '\]</div>'
 
@@ -325,16 +325,16 @@ foreach ($entry in @($pathRelinkingCatalog.implemented)) { # Process the current
 } # Complete the work for the current catalog entry before moving to the next item.
 
 foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the current catalog entry before advancing the input collection.
-    $encoded =
-        [System.Net.WebUtility]::HtmlEncode([string]$entry.formula)
+    $encoded = # Set the encoded for the operations that follow.
+        [System.Net.WebUtility]::HtmlEncode([string]$entry.formula) # Compute the value assigned to the encoded.
 
     if (-not $pathRelinkingHtml.Contains('<div class="formula-note">') -or
         -not $pathRelinkingHtml.Contains($encoded)) {
         throw "Rendered portal quality: Path Relinking component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $mathWrapped =
-        '<div class="math">\[' +
+    $mathWrapped = # Set the math wrapped for the operations that follow.
+        '<div class="math">\[' + # Compute the value assigned to the math wrapped.
         $encoded +
         '\]</div>'
 
@@ -345,44 +345,44 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the cu
     $componentProseModels++
 } # Complete the work for the current catalog entry before moving to the next item.
 
-$graspPathRelinkingPortal =
-    Read-Utf8Path (Join-Path $Site "algorithms\grasp-path-relinking.html")
+$graspPathRelinkingPortal = # Set the grasp path relinking portal for the operations that follow.
+    Read-Utf8Path (Join-Path $Site "algorithms\grasp-path-relinking.html") # Compute the value assigned to the grasp path relinking portal.
 
 if (-not $graspPathRelinkingPortal.Contains(
-    '../components/path-relinking-strategies.html')) {
+    '../components/path-relinking-strategies.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: GRASP-PR portal page is missing the Advanced Path Relinking component link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$geneticAlgorithmPortal =
-    Read-Utf8Path (Join-Path $Site "algorithms\genetic-algorithm-generational.html")
+$geneticAlgorithmPortal = # Set the genetic algorithm portal for the operations that follow.
+    Read-Utf8Path (Join-Path $Site "algorithms\genetic-algorithm-generational.html") # Compute the value assigned to the genetic algorithm portal.
 
 if (-not $geneticAlgorithmPortal.Contains(
-    '../components/advanced-genetic-algorithm-operators.html')) {
+    '../components/advanced-genetic-algorithm-operators.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: Generational GA portal page is missing the Advanced Genetic Algorithm operator link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$advancedGeneticDoxygen =
+$advancedGeneticDoxygen = # Set the advanced genetic doxygen for the operations that follow.
     Join-Path $Site "api\advanced_genetic_algorithm_operators.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $advancedGeneticDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Advanced Genetic Algorithm Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$memeticAlgorithmPortal =
-    Read-Utf8Path (Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html")
+$memeticAlgorithmPortal = # Set the memetic algorithm portal for the operations that follow.
+    Read-Utf8Path (Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html") # Compute the value assigned to the memetic algorithm portal.
 
 if (-not $memeticAlgorithmPortal.Contains(
-    '../components/memetic-algorithm-components.html')) {
+    '../components/memetic-algorithm-components.html')) { # Identify the source or generated artifact consumed by this operation.
     throw "Rendered portal quality: Memetic Algorithm portal page is missing the Memetic components link." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$memeticDoxygen =
+$memeticDoxygen = # Set the memetic doxygen for the operations that follow.
     Join-Path $Site "api\memetic_algorithm_components.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $memeticDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Memetic Algorithm component Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
-$pathRelinkingDoxygen =
+$pathRelinkingDoxygen = # Set the path relinking doxygen for the operations that follow.
     Join-Path $Site "api\path_relinking_strategies.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the required path exists before accessing it.
@@ -390,14 +390,14 @@ if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the requ
 } # Continue only after the required path has been found.
 $apiHtmlFiles = # Collect the api html files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
             -Filter "*.html" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
-$mathJaxApiPages = 0
+$mathJaxApiPages = 0 # Set the math jax api pages for the operations that follow.
 
 foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collection before moving to the next one.
     $apiHtml = # Retain the api html for rendering or validation.
@@ -405,25 +405,25 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
             $apiPage.FullName,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    $mathJaxScriptMatches =
-        [regex]::Matches(
+    $mathJaxScriptMatches = # Set the math jax script matches for the operations that follow.
+        [regex]::Matches( # Compute the value assigned to the math jax script matches.
             $apiHtml,
-            '<script\b[^>]*\bsrc=["''](?<src>[^"'']*mathjax[^"'']*)["''][^>]*>',
+            '<script\b[^>]*\bsrc=["''](?<src>[^"'']*mathjax[^"'']*)["''][^>]*>', # Supply this markup fragment to the generated document.
             [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 
     if ($mathJaxScriptMatches.Count -gt 0) { # Choose this path based on the number of matches.
         $mathJaxApiPages++
 
-        $validPinnedScript = $false
-        $observedSources =
-            New-Object System.Collections.Generic.List[string]
+        $validPinnedScript = $false # Set the valid pinned script for the operations that follow.
+        $observedSources = # Set the observed sources for the operations that follow.
+            New-Object System.Collections.Generic.List[string] # Compute the value assigned to the observed sources.
 
         foreach ($scriptMatch in $mathJaxScriptMatches) { # Handle each entry in the supplied collection before moving to the next one.
-            $src =
-                [System.Net.WebUtility]::HtmlDecode(
+            $src = # Set the src for the operations that follow.
+                [System.Net.WebUtility]::HtmlDecode( # Compute the value assigned to the src.
                     $scriptMatch.Groups["src"].Value)
 
-            $observedSources.Add($src)
+            $observedSources.Add($src) # Add the prepared entry to the accumulated results.
 
             if ($src -match '(?i)/es5/es5/') { # Check the stated validation precondition.
                 throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -433,7 +433,7 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
             } # Continue only if this validation guard passes.
 
             if ($src -match '(?i)https://cdn\.jsdelivr\.net/npm/mathjax@3\.2\.2/es5/tex(?:-mml)?-chtml(?:-full)?\.js(?:[?#].*)?$') { # Apply this part of the workflow only when its input or state condition holds.
-                $validPinnedScript = $true
+                $validPinnedScript = $true # Set the valid pinned script for the operations that follow.
                 break
             } # Return to the common path after the condition-dependent work.
         } # Finish the per-entry work before advancing the enumeration.

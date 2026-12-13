@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// a reusable local-search procedure. Best-so-far ownership remains in OptimizationContext.
 /// </summary>
 public sealed class GraspOptimizer<TSolution> :
-    IMetaheuristic<TSolution, GraspParameters>
+    IMetaheuristic<TSolution, GraspParameters> // Provide the IMetaheuristic<TSolution, GraspParameters> contract through this implementation.
 { // Keep the implementation and owned state for GraspOptimizer within this type.
     private readonly IGraspConstructionProcedure<TSolution> _construction;
     private readonly ILocalSearchProcedure<TSolution> _localSearch;
@@ -29,7 +29,7 @@ public sealed class GraspOptimizer<TSolution> :
     } // Complete GraspOptimizer construction after its initialization steps.
 
     /// <inheritdoc />
-    public MetaheuristicDescriptor Descriptor { get; } = new()
+    public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "grasp-feo-resende-1995", // Set the id for later work on this path.
         Name = "GRASP - Feo-Resende", // Set the constructed object's name before using it.
@@ -57,7 +57,7 @@ public sealed class GraspOptimizer<TSolution> :
     }; // Complete the initialized value before exposing it to subsequent work.
 
     /// <inheritdoc />
-    public GraspParameters CreateDefaultParameters() => new();
+    public GraspParameters CreateDefaultParameters() => new(); // Construct the default parameters consumed by the caller.
 
     /// <inheritdoc />
     public OptimizationResult<TSolution> Optimize(
@@ -76,7 +76,7 @@ public sealed class GraspOptimizer<TSolution> :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        var context = new OptimizationContext<TSolution>(
+        var context = new OptimizationContext<TSolution>( // Keep the context local to the operation that uses it below.
             Descriptor, // Supply Descriptor as input 1 to OptimizationContext<TSolution>.
             problem, // Pass the problem definition to OptimizationContext<TSolution>.
             solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
@@ -85,7 +85,7 @@ public sealed class GraspOptimizer<TSolution> :
             callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state = new GraspState(
+        var state = new GraspState( // Keep the state local to the operation that uses it below.
             OuterIterationsCompleted: 0, // Supply the iteration value explicitly at this interface boundary.
             ConstructionSteps: 0, // Set the construction steps input explicitly for GraspState.
             GreedyScoreEvaluations: 0, // Supply the objective-call accounting for this operation or result.
@@ -94,9 +94,9 @@ public sealed class GraspOptimizer<TSolution> :
 
         context.Start(state); // Publish the initial state before advancing the search.
 
-        long totalConstructionSteps = 0;
-        long totalGreedyScoreEvaluations = 0;
-        long totalAcceptedLocalMoves = 0;
+        long totalConstructionSteps = 0; // Keep the total construction steps local to the operation that uses it below.
+        long totalGreedyScoreEvaluations = 0; // Keep the total greedy score evaluations local to the operation that uses it below.
+        long totalAcceptedLocalMoves = 0; // Keep the total accepted local moves local to the operation that uses it below.
 
         for (int outerIteration = 1; // Index this pass using the configured iteration limit as its boundary.
              outerIteration <= parameters.MaximumIterations; // Keep this pass within the range ending at parameters.MaximumIterations.
@@ -104,7 +104,7 @@ public sealed class GraspOptimizer<TSolution> :
         { // Process the current item selected by the outerIteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            GraspConstructionResult<TSolution> constructionResult =
+            GraspConstructionResult<TSolution> constructionResult = // Keep the construction result local to the operation that uses it below.
                 _construction.Construct( // Compute construction result from the inputs supplied in the following call.
                     problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
@@ -124,7 +124,7 @@ public sealed class GraspOptimizer<TSolution> :
                 totalAcceptedLocalMoves, // Carry the computed total accepted local moves into GraspState.
                 parameters.Alpha); // Use the configured alpha for this operation.
 
-            TSolution solution =
+            TSolution solution = // Keep the solution local to the operation that uses it below.
                 constructionResult.Solution; // Read the current solution into the local solution.
 
             double fitness = // Compute the fitness data once for the operations that follow.
@@ -140,7 +140,7 @@ public sealed class GraspOptimizer<TSolution> :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Keep the early return scoped to a positive stop decision.
 
-            LocalSearchProcedureResult localResult =
+            LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
                 _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                     ref solution, // Pass the solution representation to Improve.
                     fitness, // Pass the fitness data to Improve.

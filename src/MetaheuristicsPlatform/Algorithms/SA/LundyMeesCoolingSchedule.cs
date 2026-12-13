@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI: 10.1007/BF01582166.
 /// </remarks>
 public sealed class LundyMeesCoolingSchedule :
-    ISimulatedAnnealingCoolingSchedule
+    ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for LundyMeesCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="beta">Coefficient controlling the temperature decrement in Lundy–Mees cooling.</param>
@@ -29,8 +29,8 @@ public sealed class LundyMeesCoolingSchedule :
     } // Complete LundyMeesCoolingSchedule construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        "lundy-mees-1986";
+    public string Id => // Expose the id through this member.
+        "lundy-mees-1986"; // Resolve the value returned as the id.
 
     /// <summary>The coefficient controlling the decrement in the Lundy–Mees schedule.</summary>
     public double Beta { get; } // The coefficient controlling the decrement in the Lundy–Mees schedule.
@@ -41,7 +41,7 @@ public sealed class LundyMeesCoolingSchedule :
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
-        double temperature =
+        double temperature = // Keep the temperature local to the operation that uses it below.
             context.CurrentTemperature; // Read the current current temperature into the local temperature.
 
         if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.

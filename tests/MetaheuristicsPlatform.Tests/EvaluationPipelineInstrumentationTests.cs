@@ -8,12 +8,12 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationPipelineInstrumentationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineInstrumentationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InstrumentedPipeline_RecordsAllConfiguredStages()
+    public void InstrumentedPipeline_RecordsAllConfiguredStages() // Verify the scenario for instrumented pipeline records all configured stages.
     { // Set up the input and exercise the contract under test.
-        var metrics =
+        var metrics = // Keep the metrics local to the operation that uses it below.
             new EvaluationPipelineMetrics(); // Construct the value used for metrics before invoking its consumers.
 
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -28,14 +28,14 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value++;
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value++;
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                     ImprovementFeedbackMode.Lamarckian,
                 feedback: // Set the feedback input explicitly for EvaluationPipeline<int, MutableSolution>.
@@ -47,18 +47,18 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, MutableSolution>.
                     metrics);
 
-        int candidate = 5;
+        int candidate = 5; // Keep the candidate local to the operation that uses it below.
 
-        EvaluationPipelineResult<MutableSolution> result =
+        EvaluationPipelineResult<MutableSolution> result = // Keep the result local to the operation that uses it below.
             pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        EvaluationPipelineMetricsSnapshot snapshot =
+        EvaluationPipelineMetricsSnapshot snapshot = // Keep the snapshot local to the operation that uses it below.
             metrics.Snapshot(); // Use the result of Snapshot as the snapshot for subsequent work.
 
         Assert.Equal(7.0, result.Fitness); // Compare the observed result with the fixture's expectation.
@@ -81,9 +81,9 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Metrics_ResetClearsCounters()
+    public void Metrics_ResetClearsCounters() // Verify the scenario for metrics reset clears counters.
     { // Set up the input and exercise the contract under test.
-        var metrics =
+        var metrics = // Keep the metrics local to the operation that uses it below.
             new EvaluationPipelineMetrics(); // Construct the value used for metrics before invoking its consumers.
 
         metrics.RecordCacheHit(); // Run RecordCacheHit at this point so subsequent work observes the recorded state.
@@ -91,7 +91,7 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
 
         metrics.Reset(); // Prepare state through Reset before consuming it.
 
-        EvaluationPipelineMetricsSnapshot snapshot =
+        EvaluationPipelineMetricsSnapshot snapshot = // Keep the snapshot local to the operation that uses it below.
             metrics.Snapshot(); // Use the result of Snapshot as the snapshot for subsequent work.
 
         Assert.Equal(0, snapshot.CacheHitCount); // Compare the observed result with the fixture's expectation.
@@ -106,6 +106,6 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
             Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.
 
-        internal int Value { get; set; }
+        internal int Value { get; set; } // Expose the value through this member.
     } // End the fixture scope for MutableSolution.
 } // End the fixture scope for EvaluationPipelineInstrumentationTests.

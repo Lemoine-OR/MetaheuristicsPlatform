@@ -9,16 +9,16 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoInfluencePolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CanonicalInfluence_IsReproducibleForFixedSeed()
+    public void CanonicalInfluence_IsReproducibleForFixedSeed() // Verify the scenario for canonical influence is reproducible for fixed seed.
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateFullyConnectedContext(); // Compute the context carrying run state and services once for the operations that follow.
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new CanonicalBestInfluencePolicy( // Construct the value used for policy before invoking its consumers.
                 2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                 2.05); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
-        double[] first = new double[2];
-        double[] second = new double[2];
+        double[] first = new double[2]; // Keep the first local to the operation that uses it below.
+        double[] second = new double[2]; // Keep the second local to the operation that uses it below.
 
         policy.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
@@ -36,29 +36,29 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Fips_UsesAllTopologyDefinedInformers()
+    public void Fips_UsesAllTopologyDefinedInformers() // Verify the scenario for fips uses all topology defined informers.
     { // Set up the input and exercise the contract under test.
-        double[][] positions =
+        double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 0.0 },
             new[] { 0.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[][] personalBest =
+        double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 1.0 },
             new[] { 2.0 },
             new[] { 3.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[] fitness = { 3.0, 2.0, 1.0 };
+        double[] fitness = { 3.0, 2.0, 1.0 }; // Keep the fitness local to the operation that uses it below.
 
-        var topology =
+        var topology = // Keep the topology local to the operation that uses it below.
             new FullyConnectedTopology( // Construct the value used for topology before invoking its consumers.
                 includeSelf: true); // Set the include self input explicitly for FullyConnectedTopology.
 
-        NeighborhoodGraph graph =
+        NeighborhoodGraph graph = // Keep the graph local to the operation that uses it below.
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.
@@ -74,11 +74,11 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 graph, // Supply graph as input 4 to PsoSocialContext.
                 OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
 
-        var fips =
+        var fips = // Keep the fips local to the operation that uses it below.
             new FullyInformedInfluencePolicy( // Construct the value used for fips before invoking its consumers.
                 totalAccelerationCoefficient: 4.1); // Set the total acceleration coefficient input explicitly for FullyInformedInfluencePolicy.
 
-        double[] attraction = new double[1];
+        double[] attraction = new double[1]; // Keep the attraction local to the operation that uses it below.
 
         fips.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
@@ -91,9 +91,9 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Fips_RespectsTopologyRatherThanGlobalPopulation()
+    public void Fips_RespectsTopologyRatherThanGlobalPopulation() // Verify the scenario for fips respects topology rather than global population.
     { // Set up the input and exercise the contract under test.
-        double[][] positions =
+        double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 0.0 },
@@ -102,7 +102,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
             new[] { 0.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[][] personalBest =
+        double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 1.0 },
             new[] { 2.0 },
@@ -111,14 +111,14 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
             new[] { 5.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[] fitness = { 1, 2, 3, 4, 5 };
+        double[] fitness = { 1, 2, 3, 4, 5 }; // Keep the fitness local to the operation that uses it below.
 
-        var ring =
+        var ring = // Keep the ring local to the operation that uses it below.
             new RingTopology( // Construct the value used for ring before invoking its consumers.
                 radius: 1, // Set the radius input explicitly for RingTopology.
                 includeSelf: true); // Set the include self input explicitly for RingTopology.
 
-        NeighborhoodGraph graph =
+        NeighborhoodGraph graph = // Keep the graph local to the operation that uses it below.
             ring.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     5, // Supply this fixed value at argument 1 of PsoTopologyContext.
@@ -134,10 +134,10 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 graph, // Supply graph as input 4 to PsoSocialContext.
                 OptimizationSense.Minimize); // Read the minimize value for PsoSocialContext.
 
-        var fips =
+        var fips = // Keep the fips local to the operation that uses it below.
             new FullyInformedInfluencePolicy(3.0); // Construct the value used for fips before invoking its consumers.
 
-        double[] attraction = new double[1];
+        double[] attraction = new double[1]; // Keep the attraction local to the operation that uses it below.
 
         fips.ComputeAttraction(
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
@@ -151,21 +151,21 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void WeightedFullyInformed_EqualWeightsMatchesFips()
+    public void WeightedFullyInformed_EqualWeightsMatchesFips() // Verify the scenario for weighted fully informed equal weights matches fips.
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = // Compute the context carrying run state and services once for the operations that follow.
             CreateFullyConnectedContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
-        var fips =
+        var fips = // Keep the fips local to the operation that uses it below.
             new FullyInformedInfluencePolicy(4.1); // Construct the value used for fips before invoking its consumers.
 
-        var weighted =
+        var weighted = // Keep the weighted local to the operation that uses it below.
             new WeightedFullyInformedInfluencePolicy( // Construct the value used for weighted before invoking its consumers.
                 4.1, // Supply this fixed value at argument 1 of WeightedFullyInformedInfluencePolicy.
                 EqualInformerWeightProvider.Instance); // Read the instance value for WeightedFullyInformedInfluencePolicy.
 
-        double[] first = new double[2];
-        double[] second = new double[2];
+        double[] first = new double[2]; // Keep the first local to the operation that uses it below.
+        double[] second = new double[2]; // Keep the second local to the operation that uses it below.
 
         fips.ComputeAttraction(
             1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
@@ -182,34 +182,34 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static PsoSocialContext CreateFullyConnectedContext()
+    private static PsoSocialContext CreateFullyConnectedContext() // Construct the fully connected context consumed by the caller.
     { // Assemble the fixture supplied by CreateFullyConnectedContext.
-        double[][] positions =
+        double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0, 0.0 },
             new[] { 1.0, 1.0 },
             new[] { 2.0, 2.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[][] personalBest =
+        double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.5, -0.5 },
             new[] { 0.0, 0.0 },
             new[] { -1.0, 1.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[] fitness =
+        double[] fitness = // Keep the fitness local to the operation that uses it below.
         { // Initialize array storage in representation order.
             2.0, // Set the fixture entry at index 0 in the fitness data.
             1.0, // Set the fixture entry at index 1 in the fitness data.
             3.0 // Set the fixture entry at index 2 in the fitness data.
         }; // Complete the ordered fixture data before the next operation.
 
-        var topology =
+        var topology = // Keep the topology local to the operation that uses it below.
             new FullyConnectedTopology( // Construct the value used for topology before invoking its consumers.
                 includeSelf: true); // Set the include self input explicitly for FullyConnectedTopology.
 
-        NeighborhoodGraph graph =
+        NeighborhoodGraph graph = // Keep the graph local to the operation that uses it below.
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.
@@ -227,7 +227,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
     private sealed class ConstantHalfRandomSource : IRandomSource
     { // Keep scenario setup and checks for ConstantHalfRandomSource together.
-        public ulong Seed => 0UL;
+        public ulong Seed => 0UL; // Expose the seed through this member.
 
         public ulong NextUInt64() =>
             0x8000000000000000UL;
@@ -239,7 +239,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
                 ? throw new ArgumentOutOfRangeException(nameof(exclusiveMax)) // Use this value when the preceding condition holds.
                 : exclusiveMax / 2; // Use this alternative when the preceding condition fails.
 
-        public int NextInt32(
+        public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.

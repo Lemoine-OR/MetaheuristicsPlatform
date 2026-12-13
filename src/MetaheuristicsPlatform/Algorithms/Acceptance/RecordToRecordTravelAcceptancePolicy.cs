@@ -33,7 +33,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        double d = TrajectoryObjectiveComparison.ComputeDegradation(
+        double d = TrajectoryObjectiveComparison.ComputeDegradation( // Keep the d local to the operation that uses it below.
             context.Sense, // Pass the configured optimization direction to ComputeDegradation.
             context.BestObjective, // Pass the best recorded objective to ComputeDegradation.
             context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.

@@ -14,14 +14,14 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoParallelShapeSensitivityBenchmarks together.
-    private ParticleSwarmOptimizer _optimizer = null!;
-    private ContinuousOptimizationProblem _problem = null!;
-    private OptimizationOptions _runtime = null!;
-    private IStoppingCriterion _stopping = null!;
-    private PsoParameters _sequential = null!;
-    private PsoParameters _parallel = null!;
-    private int _swarmSize;
-    private int _dimension;
+    private ParticleSwarmOptimizer _optimizer = null!; // Retain the fixture's optimizer for use across its operations.
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
+    private OptimizationOptions _runtime = null!; // Retain the fixture's runtime for use across its operations.
+    private IStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
+    private PsoParameters _sequential = null!; // Retain the fixture's sequential for use across its operations.
+    private PsoParameters _parallel = null!; // Retain the fixture's parallel for use across its operations.
+    private int _swarmSize; // Retain the fixture's swarm size for use across its operations.
+    private int _dimension; // Retain the fixture's dimension for use across its operations.
 
     [Params( // Measure separate cases for the supplied parameter values.
         "32x128",
@@ -31,9 +31,9 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
     public string Shape { get; set; } = null!;
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        string[] parts = Shape.Split('x');
+        string[] parts = Shape.Split('x'); // Keep the parts local to the operation that uses it below.
         _swarmSize = int.Parse(parts[0]); // Update the number of particles in the swarm for the current search step.
         _dimension = int.Parse(parts[1]); // Update the number of decision coordinates for the current search step.
 
@@ -56,7 +56,7 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         _sequential = Create(PsoExecutionMode.Sequential); // Replace the sequential with the value returned by Create.
@@ -79,7 +79,7 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
     public OptimizationResult<double[]> Parallel() =>
         Run(_parallel);
 
-    private PsoParameters Create(PsoExecutionMode mode) =>
+    private PsoParameters Create(PsoExecutionMode mode) => // Construct the  consumed by the caller.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             SwarmSize = _swarmSize, // Set the constructed object's swarm size before using it.
@@ -99,7 +99,7 @@ public class PsoParallelShapeSensitivityBenchmarks // Keep the benchmark operati
         }; // Keep the completed fixture settings together as one input.
 
     private OptimizationResult<double[]> Run(PsoParameters parameters) =>
-        _optimizer.Optimize(
+        _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

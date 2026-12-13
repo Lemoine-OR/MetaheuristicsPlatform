@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// Standard bounded continuous optimization problem backed by a span-based objective.
 /// </summary>
 public sealed class ContinuousOptimizationProblem :
-    ISpanContinuousOptimizationProblem
+    ISpanContinuousOptimizationProblem // Provide the ISpanContinuousOptimizationProblem contract through this implementation.
 { // Keep the implementation and owned state for ContinuousOptimizationProblem within this type.
     private readonly ContinuousObjective _objective;
 
@@ -55,12 +55,12 @@ public sealed class ContinuousOptimizationProblem :
     public OptimizationSense Sense { get; } // Gets the direction used to compare objective values.
 
     /// <summary>Gets the scheduling capabilities and hints supplied at construction.</summary>
-    public EvaluationCharacteristics
+    public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
         EvaluationCharacteristics { get; }
 
     /// <summary>Gets whether simultaneous objective evaluations were declared safe.</summary>
-    public bool SupportsParallelEvaluation =>
-        EvaluationCharacteristics
+    public bool SupportsParallelEvaluation => // Expose the supports parallel evaluation through this member.
+        EvaluationCharacteristics // Resolve the value returned as the supports parallel evaluation.
             .SupportsParallelEvaluation;
 
     /// <summary>Evaluates an array through the span overload without copying its coordinates.</summary>

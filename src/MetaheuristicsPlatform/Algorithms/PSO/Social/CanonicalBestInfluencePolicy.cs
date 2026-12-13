@@ -39,7 +39,7 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
     public double SocialCoefficient { get; } // Weight applied to the social contribution in a particle's update.
 
     /// <summary>Metadata used to identify and classify the implementation.</summary>
-    public PsoInfluenceDescriptor Descriptor { get; } = new()
+    public PsoInfluenceDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "canonical-best-neighborhood", // Set the id for later work on this path.
         Name = "Canonical Cognitive + Best-Neighborhood Influence", // Set the constructed object's name before using it.
@@ -82,22 +82,22 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         ReadOnlySpan<double> personalBest = // Compute the particle's historical best state once for the operations that follow.
             context.GetPersonalBestPosition(particle); // Compute the particle's historical best state using the operation and inputs below.
 
-        int guide =
+        int guide = // Keep the guide local to the operation that uses it below.
             BestNeighborhoodGuideSelector.Select( // Compute guide from the inputs supplied in the following call.
                 particle, // Use the index of the particle being processed when determining the next selection.
                 context); // Use the context carrying run state and services when determining the next selection.
 
-        ReadOnlySpan<double> guideBest =
+        ReadOnlySpan<double> guideBest = // Keep the guide best local to the operation that uses it below.
             context.GetPersonalBestPosition(guide); // Use the result of GetPersonalBestPosition as the guide best for subsequent work.
 
         for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
         { // Process the current item selected by the d index.
-            double cognitive =
+            double cognitive = // Keep the cognitive local to the operation that uses it below.
                 CognitiveCoefficient * // Use the cognitive coefficient as a factor in the product.
                 random.NextDouble() * // Draw the stochastic input from the current random source.
                 (personalBest[d] - current[d]); // Use this value as a factor in the product.
 
-            double social =
+            double social = // Keep the social local to the operation that uses it below.
                 SocialCoefficient * // Use the social coefficient as a factor in the product.
                 random.NextDouble() * // Draw the stochastic input from the current random source.
                 (guideBest[d] - current[d]); // Use this value as a factor in the product.

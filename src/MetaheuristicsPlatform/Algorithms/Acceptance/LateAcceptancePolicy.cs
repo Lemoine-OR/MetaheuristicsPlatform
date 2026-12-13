@@ -54,7 +54,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         in TrajectoryAcceptanceContext context, // Current, candidate, and best objectives together with the trajectory decision context.
         IRandomSource random) // Run-owned random source available for stochastic acceptance.
     { // Prepare the local state needed to produce the result of ShouldAccept.
-        double historyReference = _history[_index];
+        double historyReference = _history[_index]; // Keep the history reference local to the operation that uses it below.
 
         return
             TrajectoryObjectiveComparison.IsBetter( // Compute the value returned to the caller at this exit point.

@@ -7,18 +7,18 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following
 public sealed class PsoExecutionOptions
 { // Keep the implementation and owned state for PsoExecutionOptions within this type.
     /// <summary>Mode selected for this component.</summary>
-    public PsoExecutionMode Mode { get; init; } =
+    public PsoExecutionMode Mode { get; init; } = // Expose the mode through this member.
         PsoExecutionMode.Auto;
 
     /// <summary>Maximum concurrency requested for parallel work.</summary>
-    public int MaxDegreeOfParallelism { get; init; } =
+    public int MaxDegreeOfParallelism { get; init; } = // Expose the max degree of parallelism through this member.
         -1;
 
     /// <summary>
     /// Optional explicit product threshold override for Auto.
     /// Zero uses the calibrated shape-aware CPU-scaled policy.
     /// </summary>
-    public int MinimumParallelWork { get; init; } = 0;
+    public int MinimumParallelWork { get; init; } = 0; // Expose the minimum parallel work through this member.
 
     /// <summary>Number of coarse ranges requested for each worker.</summary>
     public int RangesPerWorker { get; init; } = 4; // Number of coarse ranges requested for each worker.

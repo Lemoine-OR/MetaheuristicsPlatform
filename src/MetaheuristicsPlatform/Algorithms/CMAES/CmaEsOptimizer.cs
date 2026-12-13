@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// rank-one/rank-mu covariance adaptation and cumulative step-size adaptation.
 /// </summary>
 public sealed class CmaEsOptimizer :
-    IMetaheuristic<double[], CmaEsParameters>
+    IMetaheuristic<double[], CmaEsParameters> // Provide the IMetaheuristic<double[], CmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for CmaEsOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -76,7 +76,7 @@ public sealed class CmaEsOptimizer :
                 "CMA-ES requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             continuousProblem.SearchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
@@ -85,7 +85,7 @@ public sealed class CmaEsOptimizer :
                 "CMA-ES requires a positive search-space dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        int lambda =
+        int lambda = // Keep the lambda local to the operation that uses it below.
             parameters.PopulationSize > 0 // Resolve lambda using the condition that selects the appropriate value.
                 ? parameters.PopulationSize // Use this value when the preceding condition holds.
                 : 4 + // Use this alternative when the preceding condition fails.
@@ -96,8 +96,8 @@ public sealed class CmaEsOptimizer :
         lambda = // Replace the lambda with the value returned by Max.
             Math.Max(2, lambda); // Use the result of Max to refresh the lambda.
 
-        int mu =
-            parameters.ParentCount > 0
+        int mu = // Keep the mu local to the operation that uses it below.
+            parameters.ParentCount > 0 // Provide the initial value for the mu.
                 ? parameters.ParentCount // Use this value when the preceding condition holds.
                 : lambda / 2; // Use this alternative when the preceding condition fails.
 
@@ -111,7 +111,7 @@ public sealed class CmaEsOptimizer :
         double[] weights = // Compute the configured weight data once for the operations that follow.
             BuildPositiveWeights(mu); // Compute the configured weight data using the operation and inputs below.
 
-        double squaredWeightSum = 0.0;
+        double squaredWeightSum = 0.0; // Keep the squared weight sum local to the operation that uses it below.
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         { // Process the current item selected by the i index.
@@ -120,18 +120,18 @@ public sealed class CmaEsOptimizer :
                 weights[i]; // Use the indexed entry from the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing i.
 
-        double muEffective =
+        double muEffective = // Keep the mu effective local to the operation that uses it below.
             1.0 / // Use this value as the numerator.
             squaredWeightSum; // Use this denominator to scale the numerator.
 
-        double n =
+        double n = // Keep the n local to the operation that uses it below.
             dimension; // Keep dimension as the initial n for this operation.
 
-        double cSigma =
+        double cSigma = // Keep the c sigma local to the operation that uses it below.
             (muEffective + 2.0) / // Use this value as the numerator.
             (n + muEffective + 5.0); // Use this denominator to scale the numerator.
 
-        double dSigma =
+        double dSigma = // Keep the d sigma local to the operation that uses it below.
             1.0 + // Include this value in the accumulated sum.
             (2.0 * // Include this value in the accumulated sum.
              Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
@@ -142,17 +142,17 @@ public sealed class CmaEsOptimizer :
                  1.0)) + // Subtract this value from the first term.
             cSigma; // Include the c sigma in the accumulated sum.
 
-        double cC =
+        double cC = // Keep the c c local to the operation that uses it below.
             (4.0 + (muEffective / n)) / // Use this value as the numerator.
             (n + 4.0 + // Use this denominator to scale the numerator.
              ((2.0 * muEffective) / n)); // Include this value in the accumulated sum.
 
-        double c1 =
+        double c1 = // Keep the c1 local to the operation that uses it below.
             2.0 / // Use this value as the numerator.
             (Math.Pow(n + 1.3, 2.0) + // Use this denominator to scale the numerator.
              muEffective); // Include the mu effective in the accumulated sum.
 
-        double cMu =
+        double cMu = // Keep the c mu local to the operation that uses it below.
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 1.0 - c1, // Use this as the first value in the min comparison.
                 (2.0 * // Compare against this second value before choosing the min.
@@ -162,7 +162,7 @@ public sealed class CmaEsOptimizer :
                 (Math.Pow(n + 2.0, 2.0) + // Use this denominator to scale the numerator.
                  muEffective)); // Include the mu effective in the accumulated sum.
 
-        double chiN =
+        double chiN = // Keep the chi n local to the operation that uses it below.
             Math.Sqrt(n) * // Take the square root after computing the supplied expression.
             (1.0 - // Use this value as a factor in the product.
              (1.0 / (4.0 * n)) + // Subtract this value from the first term.
@@ -173,18 +173,18 @@ public sealed class CmaEsOptimizer :
                 continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
                 parameters); // Pass the method-specific settings to ResolveInitialMean.
 
-        double sigma =
+        double sigma = // Keep the sigma local to the operation that uses it below.
             ResolveInitialStepSize( // Compute sigma from the inputs supplied in the following call.
                 continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
                 parameters); // Pass the method-specific settings to ResolveInitialStepSize.
 
-        double[] covariance =
+        double[] covariance = // Keep the covariance local to the operation that uses it below.
             new double[dimension * dimension]; // Reserve the ordered storage for covariance before its entries are used.
 
-        double[] eigenvectors =
+        double[] eigenvectors = // Keep the eigenvectors local to the operation that uses it below.
             new double[dimension * dimension]; // Reserve the ordered storage for eigenvectors before its entries are used.
 
-        double[] axisScales =
+        double[] axisScales = // Keep the axis scales local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
@@ -194,24 +194,24 @@ public sealed class CmaEsOptimizer :
             axisScales[i] = 1.0; // Store this step's value in the selected entry of axisScales.
         } // Finish the current indexed update before advancing i.
 
-        double conditionNumber = 1.0;
+        double conditionNumber = 1.0; // Keep the condition number local to the operation that uses it below.
 
-        double[] pSigma =
+        double[] pSigma = // Keep the p sigma local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        double[] pC =
+        double[] pC = // Keep the p c local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         double[][] population = // Allocate storage for the parent population before filling its entries.
             new double[lambda][]; // Allocate the array that will hold the parent population.
 
-        double[][] normalizedSteps =
+        double[][] normalizedSteps = // Keep the normalized steps local to the operation that uses it below.
             new double[lambda][]; // Reserve the ordered storage for normalized steps before its entries are used.
 
         double[] fitness = // Allocate storage for the fitness data before filling its entries.
             new double[lambda]; // Allocate the array that will hold the fitness data.
 
-        int[] order =
+        int[] order = // Keep the order local to the operation that uses it below.
             new int[lambda]; // Reserve the ordered storage for order before its entries are used.
 
         for (int k = 0; k < lambda; k++) // Process the indexed range using k to select the current entry.
@@ -225,19 +225,19 @@ public sealed class CmaEsOptimizer :
             order[k] = k; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing k.
 
-        double[] z =
+        double[] z = // Keep the z local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        double[] transformed =
+        double[] transformed = // Keep the transformed local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        double[] deltaMean =
+        double[] deltaMean = // Keep the delta mean local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        double[] whitenedDelta =
+        double[] whitenedDelta = // Keep the whitened delta local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        var gaussian =
+        var gaussian = // Keep the gaussian local to the operation that uses it below.
             new CmaEsGaussianSampler(); // Construct the value used for gaussian before invoking its consumers.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -250,7 +250,7 @@ public sealed class CmaEsOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        CmaEsState state =
+        CmaEsState state = // Keep the state local to the operation that uses it below.
             new( // Construct the value that holds the current algorithm state.
                 Generation: 0, // Set the generation input explicitly for the target-typed constructor.
                 PopulationSize: lambda, // Set the population size input explicitly for the target-typed constructor.
@@ -267,11 +267,11 @@ public sealed class CmaEsOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double[] oldMean =
-                (double[])mean.Clone();
+            double[] oldMean = // Keep the old mean local to the operation that uses it below.
+                (double[])mean.Clone(); // Provide the initial value for the old mean.
 
-            double? generationBest =
-                null;
+            double? generationBest = // Keep the generation best local to the operation that uses it below.
+                null; // Provide the initial value for the generation best.
 
             for (int k = 0; k < lambda; k++) // Process the indexed range using k to select the current entry.
             { // Process the current item selected by the k index.
@@ -286,7 +286,7 @@ public sealed class CmaEsOptimizer :
                     transformed); // Supply transformed as input 4 to Transform.
 
                 double[] candidate = // Read the candidate solution from the relevant indexed position.
-                    population[k];
+                    population[k]; // Provide the initial value for the candidate.
 
                 for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
@@ -299,7 +299,7 @@ public sealed class CmaEsOptimizer :
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
-                    normalizedSteps[k];
+                    normalizedSteps[k]; // Provide the initial value for the step.
 
                 for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
@@ -341,7 +341,7 @@ public sealed class CmaEsOptimizer :
                         objective;
                 } // Keep the improvement update within the successful comparison branch.
 
-                StoppingDecision partialStop =
+                StoppingDecision partialStop = // Keep the partial stop local to the operation that uses it below.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
                 if (partialStop.ShouldStop)
@@ -368,14 +368,14 @@ public sealed class CmaEsOptimizer :
 
             for (int rank = 0; rank < mu; rank++) // Process the indexed range using rank to select the current entry.
             { // Process the current item selected by the rank index.
-                int index =
-                    order[rank];
+                int index = // Keep the index local to the operation that uses it below.
+                    order[rank]; // Provide the initial value for the index.
 
                 double weight = // Read the configured weight data from the relevant indexed position.
-                    weights[rank];
+                    weights[rank]; // Provide the initial value for the weight.
 
                 double[] candidate = // Read the candidate solution from the relevant indexed position.
-                    population[index];
+                    population[index]; // Provide the initial value for the candidate.
 
                 for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
@@ -399,7 +399,7 @@ public sealed class CmaEsOptimizer :
                 deltaMean, // Supply deltaMean as input 3 to ApplyInverseSquareRoot.
                 whitenedDelta); // Supply whitenedDelta as input 4 to ApplyInverseSquareRoot.
 
-            double sigmaPathScale =
+            double sigmaPathScale = // Keep the sigma path scale local to the operation that uses it below.
                 Math.Sqrt( // Take the square root of the expression assembled below.
                     cSigma * // Use the c sigma as a factor in the product.
                     (2.0 - cSigma) * // Use this value as a factor in the product.
@@ -414,26 +414,26 @@ public sealed class CmaEsOptimizer :
                      whitenedDelta[i]); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing i.
 
-            double pSigmaNorm =
+            double pSigmaNorm = // Keep the p sigma norm local to the operation that uses it below.
                 EuclideanNorm(pSigma); // Use the result of EuclideanNorm as the p sigma norm for subsequent work.
 
-            double decayCorrection =
+            double decayCorrection = // Keep the decay correction local to the operation that uses it below.
                 Math.Sqrt( // Take the square root of the expression assembled below.
                     1.0 - // Use this value as the starting value of the difference.
                     Math.Pow( // Apply the specified exponent to the supplied base.
                         1.0 - cSigma, // Pass the difference of these values to Pow.
                         2.0 * generation)); // Use the scaled result as input 2 to Pow.
 
-            double normalizedPath =
+            double normalizedPath = // Keep the normalized path local to the operation that uses it below.
                 pSigmaNorm / // Use the p sigma norm as the numerator.
                 (decayCorrection * chiN); // Use this denominator to scale the numerator.
 
-            bool hSigma =
+            bool hSigma = // Keep the h sigma local to the operation that uses it below.
                 normalizedPath < // Use the normalized path on the left side of the range comparison.
                 (1.4 + // Use this value on the right side of the range comparison.
                  (2.0 / (n + 1.0))); // Include this value in the accumulated sum.
 
-            double covariancePathScale =
+            double covariancePathScale = // Keep the covariance path scale local to the operation that uses it below.
                 hSigma // Resolve covariance path scale using the condition that selects the appropriate value.
                     ? Math.Sqrt( // Use this value when the preceding condition holds.
                           cC * // Use this value as a factor in the product.
@@ -450,7 +450,7 @@ public sealed class CmaEsOptimizer :
                      deltaMean[i]); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing i.
 
-            double oldCovarianceFactor =
+            double oldCovarianceFactor = // Keep the old covariance factor local to the operation that uses it below.
                 1.0 - // Use this value as the starting value of the difference.
                 c1 - // Subtract this value from the first term.
                 cMu + // Subtract the c mu from the first term.
@@ -468,11 +468,11 @@ public sealed class CmaEsOptimizer :
                      column <= row; // Keep this pass within the range ending at row.
                      column++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the column index.
-                    int rc =
+                    int rc = // Keep the rc local to the operation that uses it below.
                         (row * dimension) + // Include this value in the accumulated sum.
                         column; // Include the column in the accumulated sum.
 
-                    double updated =
+                    double updated = // Keep the updated local to the operation that uses it below.
                         oldCovarianceFactor * // Use the old covariance factor as a factor in the product.
                         covariance[rc]; // Use this value as a factor in the product.
 
@@ -481,17 +481,17 @@ public sealed class CmaEsOptimizer :
                         pC[row] * // Use this value as a factor in the product.
                         pC[column]; // Use this value as a factor in the product.
 
-                    double rankMu = 0.0;
+                    double rankMu = 0.0; // Keep the rank mu local to the operation that uses it below.
 
                     for (int rank = 0; // Process the indexed range using rank to select the current entry.
                          rank < mu; // Keep this pass within the range ending at mu.
                          rank++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the rank index.
-                        int index =
-                            order[rank];
+                        int index = // Keep the index local to the operation that uses it below.
+                            order[rank]; // Provide the initial value for the index.
 
                         double[] step = // Read the size of the proposed update from the relevant indexed position.
-                            normalizedSteps[index];
+                            normalizedSteps[index]; // Provide the initial value for the step.
 
                         rankMu += // Accumulate this contribution in the rank mu.
                             weights[rank] * // Use the indexed entry from the configured weight data in the multiplicative term.
@@ -565,7 +565,7 @@ public sealed class CmaEsOptimizer :
                 generationBest, // Supply generationBest as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision generationStop =
+            StoppingDecision generationStop = // Keep the generation stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (generationStop.ShouldStop)
@@ -595,7 +595,7 @@ public sealed class CmaEsOptimizer :
              rank < parentCount; // Keep this pass within the range ending at parentCount.
              rank++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rank index.
-            double weight =
+            double weight = // Keep the weight local to the operation that uses it below.
                 Math.Log( // Compute the configured weight data using the operation and inputs below.
                     parentCount + 0.5) - // Pass the sum of these contributions to Log.
                 Math.Log(rank + 1.0); // Compute the configured weight data using the operation and inputs below.
@@ -622,7 +622,7 @@ public sealed class CmaEsOptimizer :
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         CmaEsParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (parameters.InitialMean is not null)
@@ -634,8 +634,8 @@ public sealed class CmaEsOptimizer :
                     nameof(parameters)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
-            double[] mean =
-                (double[])parameters.InitialMean.Clone();
+            double[] mean = // Keep the mean local to the operation that uses it below.
+                (double[])parameters.InitialMean.Clone(); // Provide the initial value for the mean.
 
             if (!searchSpace.Contains(mean)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -647,13 +647,13 @@ public sealed class CmaEsOptimizer :
             return mean; // Return the current mean to the caller.
         } // Rejoin the common path after processing the available optional input.
 
-        double[] center =
+        double[] center = // Keep the center local to the operation that uses it below.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        ReadOnlySpan<double> lower =
+        ReadOnlySpan<double> lower = // Read the lower endpoints through a non-owning view of the configured bounds.
             searchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
-        ReadOnlySpan<double> upper =
+        ReadOnlySpan<double> upper = // Read the upper endpoints through a non-owning view of the configured bounds.
             searchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
@@ -675,17 +675,17 @@ public sealed class CmaEsOptimizer :
             return parameters.InitialStepSize.Value; // Expose the resulting value to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        ReadOnlySpan<double> lower =
+        ReadOnlySpan<double> lower = // Read the lower endpoints through a non-owning view of the configured bounds.
             searchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
-        ReadOnlySpan<double> upper =
+        ReadOnlySpan<double> upper = // Read the upper endpoints through a non-owning view of the configured bounds.
             searchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
-        double squaredWidthSum = 0.0;
+        double squaredWidthSum = 0.0; // Keep the squared width sum local to the operation that uses it below.
 
         for (int i = 0; i < searchSpace.Dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
-            double width =
+            double width = // Keep the width local to the operation that uses it below.
                 upper[i] - // Use the indexed entry from the upper bound as the starting value of the difference.
                 lower[i]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
@@ -693,12 +693,12 @@ public sealed class CmaEsOptimizer :
                 width * width; // Compute the next squared width sum from the following expression.
         } // Finish the current indexed update before advancing i.
 
-        double rmsWidth =
+        double rmsWidth = // Keep the rms width local to the operation that uses it below.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 squaredWidthSum / // Use the squared width sum as the numerator.
                 searchSpace.Dimension); // Use the number of decision coordinates as the normalization divisor.
 
-        double sigma =
+        double sigma = // Keep the sigma local to the operation that uses it below.
             0.3 * // Use this value as a factor in the product.
             rmsWidth; // Use the rms width as a factor in the product.
 
@@ -715,7 +715,7 @@ public sealed class CmaEsOptimizer :
     private static double EuclideanNorm(
         ReadOnlySpan<double> vector) // Receive the vector through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of EuclideanNorm.
-        double squared = 0.0;
+        double squared = 0.0; // Keep the squared local to the operation that uses it below.
 
         for (int i = 0; i < vector.Length; i++) // Visit each element of vector in index order.
         { // Process the current item selected by the i index.

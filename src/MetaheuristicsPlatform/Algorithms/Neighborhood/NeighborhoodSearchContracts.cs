@@ -13,7 +13,7 @@ public interface INeighborhoodSearchInitialSolutionGenerator<TSolution>
 
 /// <summary>Delegate-backed initial solution generator.</summary>
 public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution> :
-    INeighborhoodSearchInitialSolutionGenerator<TSolution>
+    INeighborhoodSearchInitialSolutionGenerator<TSolution> // Provide the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateNeighborhoodSearchInitialSolutionGenerator within this type.
     private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory;
 
@@ -25,7 +25,7 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
     } // Complete DelegateNeighborhoodSearchInitialSolutionGenerator construction after its initialization steps.
 
     /// <inheritdoc />
-    public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random) =>
+    public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random) => // Construct the  consumed by the caller.
         _factory(problem, random);
 } // End the scope of the members that make up DelegateNeighborhoodSearchInitialSolutionGenerator.
 

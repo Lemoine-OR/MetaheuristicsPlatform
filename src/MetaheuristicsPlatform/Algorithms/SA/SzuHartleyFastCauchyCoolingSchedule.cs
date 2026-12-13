@@ -11,11 +11,11 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI: 10.1016/0375-9601(87)90796-1.
 /// </remarks>
 public sealed class SzuHartleyFastCauchyCoolingSchedule :
-    ISimulatedAnnealingCoolingSchedule
+    ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for SzuHartleyFastCauchyCoolingSchedule within this type.
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.SzuHartley1987;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.SzuHartley1987; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>

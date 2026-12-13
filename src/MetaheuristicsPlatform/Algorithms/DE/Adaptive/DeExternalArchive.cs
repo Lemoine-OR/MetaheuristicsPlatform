@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// existing slot is replaced.
 /// </summary>
 public sealed class DeExternalArchive :
-    IDeExternalArchive
+    IDeExternalArchive // Provide the IDeExternalArchive contract through this implementation.
 { // Keep the implementation and owned state for DeExternalArchive within this type.
     private readonly double[] _storage;
     private int _count;
@@ -47,8 +47,8 @@ public sealed class DeExternalArchive :
     } // Complete DeExternalArchive construction after its initialization steps.
 
     /// <summary>Gets the current number of vectors in the archive.</summary>
-    public int Count =>
-        _count;
+    public int Count => // Expose the count through this member.
+        _count; // Resolve the value returned as the count.
 
     /// <summary>Gets the maximum number of vectors the archive can retain.</summary>
     public int Capacity { get; } // Gets the maximum number of vectors the archive can retain.
@@ -138,7 +138,7 @@ public sealed class DeExternalArchive :
                     _count); // Set the exclusive upper endpoint of the integer draw.
 
             int lastIndex = // Record the last index for later lookup or update.
-                _count - 1;
+                _count - 1; // Provide the initial value for the last index.
 
             if (removedIndex != lastIndex) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
@@ -173,7 +173,7 @@ public sealed class DeExternalArchive :
                 nameof(destination)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        int index =
+        int index = // Keep the index local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 _count); // Set the exclusive upper endpoint of the integer draw.
 

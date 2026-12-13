@@ -9,14 +9,14 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AntSystemBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AntSystemBenchmarks together.
-    private readonly AntSystemOptimizer<int, int, int, CandidateEnumerator>
+    private readonly AntSystemOptimizer<int, int, int, CandidateEnumerator> // Retain the fixture's optimizer for use across its operations.
         _optimizer =
         new( // Construct the value used for optimizer before invoking its consumers.
             new ConstructionModel(), // Construct the value consumed as input 1 to the enclosing constructor.
             new ConstantAntSystemDepositPolicy<int>()); // Construct the value consumed as input 2 to the enclosing constructor.
 
-    private readonly Problem _problem = new();
-    private readonly ImmutableSolutionCloner<int> _cloner = new();
+    private readonly Problem _problem = new(); // Retain the fixture's problem for use across its operations.
+    private readonly ImmutableSolutionCloner<int> _cloner = new(); // Retain the fixture's cloner for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double CanonicalAntSystem()
@@ -40,14 +40,14 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
     { // Keep scenario setup and checks for Problem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Math.Abs(100 - solution) + 1.0; // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for Problem.
 
     private struct CandidateEnumerator :
-        IAntColonyCandidateEnumerator<int>
+        IAntColonyCandidateEnumerator<int> // Provide the IAntColonyCandidateEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for CandidateEnumerator together.
-        private int _index;
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public bool MoveNext(out int component)
         { // Prepare the local state needed to produce the result of MoveNext.
@@ -65,9 +65,9 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
     } // End the fixture scope for CandidateEnumerator.
 
     private sealed class ConstructionModel :
-        IAntColonyConstructionModel<int, int, int, CandidateEnumerator>
+        IAntColonyConstructionModel<int, int, int, CandidateEnumerator> // Provide the IAntColonyConstructionModel<int, int, int, CandidateEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for ConstructionModel together.
-        public int CreateInitialSolution(
+        public int CreateInitialSolution( // Construct the initial solution consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 

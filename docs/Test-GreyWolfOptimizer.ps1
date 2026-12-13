@@ -33,7 +33,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "grey-wolf-optimizer-mirjalili-mirjalili-lewis-2014"
         } # Finish matching the requested catalog identity.

@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Canonical JADE configuration.
 /// </summary>
 public sealed class JadeParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for JadeParameters within this type.
     /// <summary>Gets the configured population size for the search.</summary>
     public int PopulationSize { get; init; } = // Pass the configured population budget to the algorithm.
@@ -17,42 +17,42 @@ public sealed class JadeParameters :
     /// <summary>
     /// Fraction p of the population eligible for random p-best selection.
     /// </summary>
-    public double PBestFraction { get; init; } =
+    public double PBestFraction { get; init; } = // Expose the pbest fraction through this member.
         0.05;
 
     /// <summary>c in the JADE mean-parameter updates.</summary>
-    public double AdaptationRate { get; init; } =
+    public double AdaptationRate { get; init; } = // Expose the adaptation rate through this member.
         0.1;
 
     /// <summary>Gets the configured initial mean differential weight for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double InitialMeanDifferentialWeight { get; init; } =
+    public double InitialMeanDifferentialWeight { get; init; } = // Expose the initial mean differential weight through this member.
         0.5;
 
     /// <summary>Gets the configured initial mean crossover probability for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.5</c>.</remarks>
-    public double InitialMeanCrossoverProbability { get; init; } =
+    public double InitialMeanCrossoverProbability { get; init; } = // Expose the initial mean crossover probability through this member.
         0.5;
 
     /// <summary>Gets the configured distribution scale for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double DistributionScale { get; init; } =
+    public double DistributionScale { get; init; } = // Expose the distribution scale through this member.
         0.1;
 
     /// <summary>Controls whether the search uses its external archive.</summary>
-    public bool UseExternalArchive { get; init; } =
+    public bool UseExternalArchive { get; init; } = // Expose the use external archive through this member.
         true;
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
-    public JadeBoundaryHandling BoundaryHandling { get; init; } =
+    public JadeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
         JadeBoundaryHandling.MidpointToTarget;
 
     /// <summary>Execution options for candidate generation.</summary>
-    public DeExecutionOptions VariationExecution { get; init; } =
+    public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
-    public EvaluationExecutionOptions EvaluationExecution { get; init; } =
+    public EvaluationExecutionOptions EvaluationExecution { get; init; } = // Expose the evaluation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -91,7 +91,7 @@ public sealed class JadeParameters :
         _ = CreateAdaptationPolicy(); // Replace the  with the value returned by CreateAdaptationPolicy.
     } // Return normally once the applicable validation checks have passed.
 
-    internal JadeParameterAdaptationPolicy CreateAdaptationPolicy() =>
+    internal JadeParameterAdaptationPolicy CreateAdaptationPolicy() => // Construct the adaptation policy consumed by the caller.
         new( // Assemble the target-typed result using the ordered inputs below.
             InitialMeanDifferentialWeight, // Supply InitialMeanDifferentialWeight as input 1 to the enclosing constructor.
             InitialMeanCrossoverProbability, // Supply InitialMeanCrossoverProbability as input 2 to the enclosing constructor.

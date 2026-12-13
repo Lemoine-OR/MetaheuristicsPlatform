@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoImplicitFullyConnectedTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GraphlessSocialContext_RejectsExplicitGraphAccess()
+    public void GraphlessSocialContext_RejectsExplicitGraphAccess() // Verify the scenario for graphless social context rejects explicit graph access.
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
@@ -30,12 +30,12 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FullyConnectedCanonical_SequentialAndParallelRemainEquivalent()
+    public void FullyConnectedCanonical_SequentialAndParallelRemainEquivalent() // Verify the scenario for fully connected canonical sequential and parallel remain equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run(PsoExecutionMode.Sequential); // Use the result of Run as the sequential for subsequent work.
 
-        OptimizationResult<double[]> parallel =
+        OptimizationResult<double[]> parallel = // Keep the parallel local to the operation that uses it below.
             Run(PsoExecutionMode.Parallel); // Use the result of Run as the parallel for subsequent work.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -50,7 +50,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
     private static OptimizationResult<double[]> Run(
         PsoExecutionMode mode) // Receive the mode through the PsoExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     16, // Size this bounded fixture to the required number of coordinates.
@@ -71,7 +71,7 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         return new ParticleSwarmOptimizer().Optimize( // Return the result of the operation configured by the following arguments.

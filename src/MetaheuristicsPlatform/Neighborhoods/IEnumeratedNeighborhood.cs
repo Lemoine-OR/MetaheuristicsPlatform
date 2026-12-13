@@ -4,9 +4,9 @@ namespace MetaheuristicsPlatform.Neighborhoods; // Keep the following types in t
 /// Enumerated neighborhood that returns a value-type cursor instead of IEnumerable.
 /// </summary>
 public interface IEnumeratedNeighborhood<
-    TSolution,
-    TMove,
-    TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TEnumerator> // Keep the implementation generic over TEnumerator.
     where TEnumerator : // Require TEnumerator to satisfy the operations used by this generic implementation.
         struct,
         INeighborhoodEnumerator<TMove>

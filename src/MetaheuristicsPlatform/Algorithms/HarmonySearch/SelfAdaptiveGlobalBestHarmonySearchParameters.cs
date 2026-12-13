@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// following Pan, Suganthan, Tasgetiren and Liang (2010).
 /// </summary>
 public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for SelfAdaptiveGlobalBestHarmonySearchParameters within this type.
     /// <summary>The lower bound for the sampled memory consideration rate.</summary>
     public const double HarmonyMemoryConsiderationRateMinimum = 0.9;
@@ -41,13 +41,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     /// Gets BWmin in absolute coordinate units.
     /// Pan et al.'s experimental setting is 0.0005.
     /// </summary>
-    public double MinimumPitchAdjustmentBandwidth { get; init; } = 0.0005;
+    public double MinimumPitchAdjustmentBandwidth { get; init; } = 0.0005; // Expose the minimum pitch adjustment bandwidth through this member.
 
     /// <summary>
     /// Gets the fraction used to lift the paper's BWmax=(UB-LB)/10 prescription
     /// coordinate-wise to a bounded box. The canonical default is 0.1.
     /// </summary>
-    public double MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1;
+    public double MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1; // Expose the maximum pitch adjustment bandwidth fraction of range through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -138,7 +138,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
                 "Coordinate span must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        double maximumBandwidth =
+        double maximumBandwidth = // Keep the maximum bandwidth local to the operation that uses it below.
             MaximumPitchAdjustmentBandwidthFractionOfRange * // Use the maximum pitch adjustment bandwidth fraction of range as a factor in the product.
             coordinateSpan; // Use the coordinate span as a factor in the product.
 
@@ -163,7 +163,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
              (2.0 * generation)); // Use this value as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static void ValidateInRange(
+    private static void ValidateInRange( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         double minimum, // Receive the minimum through the double contract.
         double maximum, // Receive the maximum through the double contract.

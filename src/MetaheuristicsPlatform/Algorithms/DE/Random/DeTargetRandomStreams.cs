@@ -32,13 +32,13 @@ public sealed class DeTargetRandomStreams
 
         _streams = // Set the streams for later work on this path.
             new IRandomSource[
-                populationSize];
+                populationSize]; // Use this size when allocating the corresponding dimension of the array.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            ulong streamSeed =
+            ulong streamSeed = // Keep the stream seed local to the operation that uses it below.
                 RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
                     rootSeed, // Supply rootSeed as input 1 to Derive.
                     0x4445000000000000UL + // Include this value in the accumulated sum.

@@ -41,7 +41,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
                 nameof(bucketIndex)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        double upperTicks =
+        double upperTicks = // Keep the upper ticks local to the operation that uses it below.
             Math.Pow( // Apply the specified exponent to the supplied base.
                 2.0, // Use this fixed numeric input at argument 1 of Pow.
                 bucketIndex + 1); // Pass the sum of these contributions to Pow.

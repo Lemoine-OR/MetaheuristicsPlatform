@@ -9,37 +9,37 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ClonedTrajectoryStepExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DeltaRejectedMoveDoesNotClone()
+    public void DeltaRejectedMoveDoesNotClone() // Verify the scenario for delta rejected move does not clone.
     { // Set up the input and exercise the contract under test.
         int cloneCount = 0; // Track the clone count separately from the candidate data.
 
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ClonedTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                IntSolution,
-                AddMove>(
+                IntSolution, // Bind ClonedTrajectoryStepExecutor's generic slot 1 to IntSolution.
+                AddMove>( // Bind ClonedTrajectoryStepExecutor's generic slot 2 to AddMove.
                 new AddMoveOperator(),
                 ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                 { // Keep the callback's work scoped to the current invocation.
                     cloneCount++; // Advance the clone count before processing the next candidate.
                     return solution; // Return the solution representation to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy(),
                 new AddMoveDeltaEvaluator());
 
-        IntSolution solution =
+        IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
-        AddMove move =
+        AddMove move = // Keep the move local to the operation that uses it below.
             new(+1); // Construct the value used for move before invoking its consumers.
 
-        TrajectoryStepResult result =
+        TrajectoryStepResult result = // Keep the result local to the operation that uses it below.
             executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0, // Set the current objective input explicitly for Execute.
@@ -63,12 +63,12 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AcceptedMoveReplacesValueTypeSolution()
+    public void AcceptedMoveReplacesValueTypeSolution() // Verify the scenario for accepted move replaces value type solution.
     { // Set up the input and exercise the contract under test.
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ClonedTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                IntSolution,
-                AddMove>(
+                IntSolution, // Bind ClonedTrajectoryStepExecutor's generic slot 1 to IntSolution.
+                AddMove>( // Bind ClonedTrajectoryStepExecutor's generic slot 2 to AddMove.
                 new AddMoveOperator(),
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
@@ -78,16 +78,16 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                     solution.Value,
                 new GreedyAcceptancePolicy());
 
-        IntSolution solution =
+        IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
-        AddMove move =
+        AddMove move = // Keep the move local to the operation that uses it below.
             new(-2); // Construct the value used for move before invoking its consumers.
 
-        TrajectoryStepResult result =
+        TrajectoryStepResult result = // Keep the result local to the operation that uses it below.
             executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0, // Set the current objective input explicitly for Execute.
@@ -106,7 +106,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             solution.Value); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static IRandomSource CreateRandom() =>
+    private static IRandomSource CreateRandom() => // Construct the random consumed by the caller.
         Xoshiro256StarStarRandomSourceFactory
             .Instance
             .Create(456UL);
@@ -119,8 +119,8 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
 
     private sealed class AddMoveOperator :
         IMoveOperator<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IMoveOperator's generic slot 1 to IntSolution.
+            AddMove> // Bind IMoveOperator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for AddMoveOperator together.
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
@@ -135,10 +135,10 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
 
     private sealed class AddMoveDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
+            AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move, // Receive the move through the AddMove contract.

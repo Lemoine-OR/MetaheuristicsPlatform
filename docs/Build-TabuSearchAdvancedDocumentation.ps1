@@ -28,7 +28,7 @@ function Get-OptionalPropertyString(
     [object]$Object,
     [string]$Name) {
 
-    $property = $Object.PSObject.Properties[$Name]
+    $property = $Object.PSObject.Properties[$Name] # Set the property for the operations that follow.
 
     if ($null -eq $property) { # Choose this path based on whether the optional input is available.
         return "" # Return the stated value or end the helper on this control path.
@@ -48,13 +48,13 @@ $entries = @($catalog.entries) # Collect the entries for the next processing ste
 
 $implementedCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $entries |
+        $entries | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object availability -eq "implemented" # Keep only the entries matching the following predicate.
     ).Count
 
 $reviewedCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $entries |
+        $entries | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object availability -eq "reviewed-composite" # Keep only the entries matching the following predicate.
     ).Count
 
@@ -63,54 +63,54 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
-    New-Object System.Collections.Generic.List[string]
+    New-Object System.Collections.Generic.List[string] # Compute the value assigned to the cards.
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
-    $status =
+    $status = # Set the status for the operations that follow.
         if ([string]$entry.availability -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
         else {
             "reviewed composite"
-        }
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
-    $doiValue =
-        Get-OptionalPropertyString -Object $entry -Name "doi"
+    $doiValue = # Set the doi value for the operations that follow.
+        Get-OptionalPropertyString -Object $entry -Name "doi" # Compute the value assigned to the doi value.
 
-    $doi =
+    $doi = # Set the doi for the operations that follow.
         if ([string]::IsNullOrWhiteSpace($doiValue)) { # Choose this path based on whether the required text is present.
             ""
         } # Complete the actions selected by whether the required text is present.
         else {
             "<br><strong>DOI:</strong> <code>$(Html $doiValue)</code>"
-        }
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
-    $formulaMode =
-        [string]$entry.formulaMode
+    $formulaMode = # Set the formula mode for the operations that follow.
+        [string]$entry.formulaMode # Compute the value assigned to the formula mode.
 
-    $formulaBlock =
-        switch ($formulaMode) {
+    $formulaBlock = # Set the formula block for the operations that follow.
+        switch ($formulaMode) { # Compute the value assigned to the formula block.
             "math" {
-                '<div class="math">\[' +
+                '<div class="math">\[' + # Supply this markup fragment to the generated document.
                 (Html ([string]$entry.formula)) +
                 '\]</div>'
-            }
+            } # Finish producing the outcome of this selected case.
 
             "prose" {
-                '<div class="formula-note"><strong>Scientific model:</strong> ' +
+                '<div class="formula-note"><strong>Scientific model:</strong> ' + # Supply this markup fragment to the generated document.
                 (Html ([string]$entry.formula)) +
-                '</div>'
-            }
+                '</div>' # Supply this markup fragment to the generated document.
+            } # Finish producing the outcome of this selected case.
 
             default {
                 throw "Unsupported formulaMode '$formulaMode' for '$($entry.id)'."
-            }
+            } # Finish producing the outcome of this selected case.
         }
     $cards.Add(@"
 <div class="card">
@@ -173,7 +173,7 @@ $($cards -join "`n")
 $componentPage = # Retain the component page for rendering or validation.
     Join-Path $componentDirectory "tabu-search-memory-control-strategies.html" # Resolve the child location relative to the selected base path.
 
-Write-Utf8 $componentPage $page
+Write-Utf8 $componentPage $page # Write the prepared text using the agreed UTF-8 encoding.
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
@@ -183,7 +183,7 @@ if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path ex
 } # Continue only after the required path has been found.
 
 $homeContent = # Hold the home page text while updating its navigation.
-    [System.IO.File]::ReadAllText($homePath)
+    [System.IO.File]::ReadAllText($homePath) # Compute the value assigned to the home content.
 
 $homeSection = @"
 <div class="card">
@@ -193,24 +193,24 @@ $homeSection = @"
 </div>
 "@
 
-$componentsGridMarker =
-    '<h2 id="components">Scientific components</h2>'
+$componentsGridMarker = # Set the components grid marker for the operations that follow.
+    '<h2 id="components">Scientific components</h2>' # Compute the value assigned to the components grid marker.
 
 if ($homeContent.Contains($componentsGridMarker)) { # Choose this path based on the expected content check.
     $gridStart = # Locate the component grid within the target page.
-        $homeContent.IndexOf(
-            '<div class="grid">',
-            $homeContent.IndexOf($componentsGridMarker))
+        $homeContent.IndexOf( # Compute the value assigned to the grid start.
+            '<div class="grid">', # Supply this markup fragment to the generated document.
+            $homeContent.IndexOf($componentsGridMarker)) # Locate the marker used to anchor the next operation.
 
     if ($gridStart -lt 0) { # Check the stated validation precondition.
         throw "Tabu Search advanced documentation: unable to locate scientific-components grid." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     $insertAt = # Compute the insertion point relative to the matched page structure.
-        $gridStart + '<div class="grid">'.Length
+        $gridStart + '<div class="grid">'.Length # Compute the value assigned to the insert at.
 
     $homeContent = # Hold the home page text while updating its navigation.
-        $homeContent.Insert(
+        $homeContent.Insert( # Compute the value assigned to the home content.
             $insertAt,
             "`n" + $homeSection)
 } # Complete the actions selected by the expected content check.
@@ -227,16 +227,16 @@ $homeSection
 "@
 
     $homeContent = # Hold the home page text while updating its navigation.
-        $homeContent.Replace(
-            "</main>",
+        $homeContent.Replace( # Compute the value assigned to the home content.
+            "</main>", # Supply this markup fragment to the generated document.
             $newComponents + "`n</main>")
-}
+} # Finish the condition-dependent work before resuming the surrounding operation.
 
-Write-Utf8 $homePath $homeContent
+Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
 
 foreach ($algorithmPageName in @(
-    "tabu-search-glover.html",
-    "reactive-tabu-search-battiti-tecchiolli-1994.html"
+    "tabu-search-glover.html", # Identify the source or generated artifact consumed by this operation.
+    "reactive-tabu-search-battiti-tecchiolli-1994.html" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     $algorithmPath = # Resolve the algorithm path for the file operation that follows.
         Join-Path $Site ("algorithms\" + $algorithmPageName) # Resolve the child location relative to the selected base path.
@@ -246,7 +246,7 @@ foreach ($algorithmPageName in @(
     } # Continue only after the required path has been found.
 
     $algorithmContent = # Retain the algorithm content for rendering or validation.
-        [System.IO.File]::ReadAllText($algorithmPath)
+        [System.IO.File]::ReadAllText($algorithmPath) # Compute the value assigned to the algorithm content.
 
     $section = @"
 <div class="section">
@@ -261,11 +261,11 @@ foreach ($algorithmPageName in @(
     } # Continue only after the expected content has been found.
 
     $algorithmContent = # Retain the algorithm content for rendering or validation.
-        $algorithmContent.Replace(
-            "</main>",
+        $algorithmContent.Replace( # Compute the value assigned to the algorithm content.
+            "</main>", # Supply this markup fragment to the generated document.
             $section + "`n</main>")
 
-    Write-Utf8 $algorithmPath $algorithmContent
+    Write-Utf8 $algorithmPath $algorithmContent # Write the prepared text using the agreed UTF-8 encoding.
 } # Finish the per-entry work before advancing the enumeration.
 
 Write-Host ( # Emit the operation status to the runner log.

@@ -16,8 +16,8 @@ public readonly record struct TrajectoryAcceptanceContext(
     double BestObjective) // Best objective observed by the run at this checkpoint.
 { // Keep the implementation and owned state for TrajectoryAcceptanceContext within this type.
     /// <summary>Classification of the candidate objective relative to the current objective.</summary>
-    public TrajectoryTransitionQuality Quality =>
-        TrajectoryObjectiveComparison.Classify(
+    public TrajectoryTransitionQuality Quality => // Expose the quality through this member.
+        TrajectoryObjectiveComparison.Classify( // Resolve the value returned as the quality.
             Sense, // Supply Sense as input 1 to Classify.
             CandidateObjective, // Supply CandidateObjective as input 2 to Classify.
             CurrentObjective); // Supply CurrentObjective as input 3 to Classify.

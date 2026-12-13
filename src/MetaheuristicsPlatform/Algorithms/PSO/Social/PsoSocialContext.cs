@@ -54,8 +54,8 @@ public sealed class PsoSocialContext
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        int expectedVectorLength =
-            checked(swarmSize * dimension);
+        int expectedVectorLength = // Keep the expected vector length local to the operation that uses it below.
+            checked(swarmSize * dimension); // Provide the initial value for the expected vector length.
 
         if (_positions.Length != expectedVectorLength || // Reject the invalid input or state before the remaining operation can use it.
             _personalBestPositions.Length !=
@@ -109,8 +109,8 @@ public sealed class PsoSocialContext
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        int expectedVectorLength =
-            checked(swarmSize * dimension);
+        int expectedVectorLength = // Keep the expected vector length local to the operation that uses it below.
+            checked(swarmSize * dimension); // Provide the initial value for the expected vector length.
 
         if (_positions.Length != expectedVectorLength || // Reject the invalid input or state before the remaining operation can use it.
             _personalBestPositions.Length != expectedVectorLength ||
@@ -160,13 +160,13 @@ public sealed class PsoSocialContext
                 "Particle state lengths and graph node count must agree."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        double[] first =
-            positions[0] ??
+        double[] first = // Keep the first local to the operation that uses it below.
+            positions[0] ?? // Provide the initial value for the first.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Position arrays cannot contain null.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(positions)); // Use the value computed by nameof as an input to ArgumentException.
 
-        int dimension = first.Length;
+        int dimension = first.Length; // Keep the dimension local to the operation that uses it below.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -180,8 +180,8 @@ public sealed class PsoSocialContext
         Sense = sense; // Set the sense for later work on this path.
         _graph = graph; // Set the graph for later work on this path.
 
-        int vectorLength =
-            checked(SwarmSize * Dimension);
+        int vectorLength = // Keep the vector length local to the operation that uses it below.
+            checked(SwarmSize * Dimension); // Provide the initial value for the vector length.
 
         _positions = // Update the particle coordinates for the current search step.
             GC.AllocateUninitializedArray<double>( // Use the result of AllocateUninitializedArray to refresh the positions.
@@ -198,14 +198,14 @@ public sealed class PsoSocialContext
              particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
-            double[] position =
-                positions[particle] ??
+            double[] position = // Keep the position local to the operation that uses it below.
+                positions[particle] ?? // Provide the initial value for the position.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Position arrays cannot contain null.", // Supply this fixed value at argument 1 of ArgumentException.
                     nameof(positions)); // Use the value computed by nameof as an input to ArgumentException.
 
-            double[] personalBest =
-                personalBestPositions[particle] ??
+            double[] personalBest = // Keep the personal best local to the operation that uses it below.
+                personalBestPositions[particle] ?? // Provide the initial value for the personal best.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Personal-best arrays cannot contain null.", // Supply this fixed value at argument 1 of ArgumentException.
                     nameof(personalBestPositions)); // Compute the particle's historical best state using the operation and inputs below.
@@ -236,14 +236,14 @@ public sealed class PsoSocialContext
     /// <summary>
     /// Gets whether an explicit materialized neighborhood graph is available.
     /// </summary>
-    public bool HasGraph => _graph is not null;
+    public bool HasGraph => _graph is not null; // Expose the has graph through this member.
 
     /// <summary>
     /// Gets the explicit neighborhood graph.
     /// Fast paths with an implicit informer structure may intentionally omit it.
     /// </summary>
-    public NeighborhoodGraph Graph =>
-        _graph ??
+    public NeighborhoodGraph Graph => // Expose the graph through this member.
+        _graph ?? // Resolve the value returned as the graph.
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "This PSO social context uses an implicit informer structure and has no materialized graph."); // Supply this fixed value at argument 1 of InvalidOperationException.
 

@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuri
 /// <summary>Implements Graph-Based Hyper-Heuristic for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class GraphBasedHyperHeuristicOptimizer :
-    IHyperHeuristicOptimizer<GraphBasedHyperHeuristicParameters>
+    IHyperHeuristicOptimizer<GraphBasedHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<GraphBasedHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for GraphBasedHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -62,32 +62,32 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             HyperHeuristicToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        int count = domain.Heuristics.Count;
-        int[] permutation = Enumerable.Range(0, count).ToArray();
+        int count = domain.Heuristics.Count; // Keep the count local to the operation that uses it below.
+        int[] permutation = Enumerable.Range(0, count).ToArray(); // Keep the permutation local to the operation that uses it below.
         Shuffle(permutation, random);
         SequenceEvaluation best = // Compute the best solution retained so far once for the operations that follow.
             EvaluateHeuristicPermutation(domain, permutation, random, ref evaluations); // Compute the best solution retained so far using the operation and inputs below.
-        SequenceEvaluation current = best;
-        Dictionary<string,int> tabuUntil = new(StringComparer.Ordinal);
-        List<string> trace = new();
+        SequenceEvaluation current = best; // Keep the current local to the operation that uses it below.
+        Dictionary<string,int> tabuUntil = new(StringComparer.Ordinal); // Keep the tabu until local to the operation that uses it below.
+        List<string> trace = new(); // Keep the trace local to the operation that uses it below.
 
         for (int iteration=0; iteration<parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            SequenceEvaluation? chosen = null;
-            string? chosenMove = null;
+            SequenceEvaluation? chosen = null; // Keep the chosen local to the operation that uses it below.
+            string? chosenMove = null; // Keep the chosen move local to the operation that uses it below.
 
             for (int trial=0; trial<Math.Max(4,count); trial++) // Process the indexed range using trial to select the current entry.
             { // Process the current item selected by the trial index.
-                int i=random.NextInt32(count);
+                int i=random.NextInt32(count); // Keep the i local to the operation that uses it below.
                 int j;
                 do { j=random.NextInt32(count); } while(j==i);
-                int[] candidatePermutation=(int[])permutation.Clone();
+                int[] candidatePermutation=(int[])permutation.Clone(); // Keep the candidate permutation local to the operation that uses it below.
                 (candidatePermutation[i],candidatePermutation[j])=(candidatePermutation[j],candidatePermutation[i]);
-                string move=MoveKey(candidatePermutation[i],candidatePermutation[j]);
+                string move=MoveKey(candidatePermutation[i],candidatePermutation[j]); // Keep the move local to the operation that uses it below.
                 SequenceEvaluation candidate=EvaluateHeuristicPermutation(domain,candidatePermutation,random,ref evaluations); // Compute the candidate solution once for the operations that follow.
-                bool tabu=tabuUntil.TryGetValue(move,out int until) && until>iteration;
-                bool aspiration=HyperHeuristicToolkit.Better(candidate.Objective,best.Objective,domain.Sense);
+                bool tabu=tabuUntil.TryGetValue(move,out int until) && until>iteration; // Keep the tabu local to the operation that uses it below.
+                bool aspiration=HyperHeuristicToolkit.Better(candidate.Objective,best.Objective,domain.Sense); // Keep the aspiration local to the operation that uses it below.
                 if(tabu && !aspiration) continue; // Require all the stated predicates before taking this branch.
                 if(chosen is null || HyperHeuristicToolkit.Better(candidate.Objective,chosen.Objective,domain.Sense)) // Take this branch when any of the stated alternatives holds.
                 { chosen=candidate; chosenMove=move; }
@@ -123,15 +123,15 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     { // Limit intermediate state for Shuffle to the current operation.
         for(int i=values.Length-1;i>0;i--) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            int j=random.NextInt32(i+1);
+            int j=random.NextInt32(i+1); // Keep the j local to the operation that uses it below.
             (values[i],values[j])=(values[j],values[i]);
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after Shuffle completes.
 
     private static string MoveKey(int first,int second)
     { // Prepare the local state needed to produce the result of MoveKey.
-        int low=Math.Min(first,second);
-        int high=Math.Max(first,second);
+        int low=Math.Min(first,second); // Keep the low local to the operation that uses it below.
+        int high=Math.Max(first,second); // Keep the high local to the operation that uses it below.
         return low.ToString(System.Globalization.CultureInfo.InvariantCulture)+":"+high.ToString(System.Globalization.CultureInfo.InvariantCulture); // Return the computed value without retaining local intermediate state.
     } // End MoveKey after resolving its result or failure path.
 
@@ -141,8 +141,8 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         { // Establish the initial state of SequenceEvaluation.
             Permutation=permutation; Solution=solution.Clone(); Objective=objective; // Set the permutation for later work on this path.
         } // Complete SequenceEvaluation construction after its initialization steps.
-        public int[] Permutation { get; }
-        public IHyperHeuristicSolution Solution { get; }
-        public double Objective { get; }
+        public int[] Permutation { get; } // Expose the permutation through this member.
+        public IHyperHeuristicSolution Solution { get; } // Expose the solution through this member.
+        public double Objective { get; } // Expose the objective through this member.
     } // End the scope of the members that make up SequenceEvaluation.
 } // End the scope of the members that make up GraphBasedHyperHeuristicOptimizer.

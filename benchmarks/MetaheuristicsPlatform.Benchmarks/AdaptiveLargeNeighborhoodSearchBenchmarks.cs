@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AdaptiveLargeNeighborhoodSearchBenchmarks together.
-    private readonly AdaptiveLargeNeighborhoodSearchOptimizer<int,int> _optimizer =
+    private readonly AdaptiveLargeNeighborhoodSearchOptimizer<int,int> _optimizer = // Retain the fixture's optimizer for use across its operations.
         new( // Construct the value used for optimizer before invoking its consumers.
             new ConstantInitial(), // Construct the value consumed as input 1 to the enclosing constructor.
             new[] // Build the sequence from the typed elements supplied below.
@@ -34,7 +34,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             }, // Complete the ordered fixture data before the next operation.
             EqualityComparer<int>.Default); // Read the default value for the enclosing constructor.
 
-    private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
+    private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters = // Retain the fixture's parameters for use across its operations.
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             DestructionSize = 16, // Set the constructed object's destruction size before using it.
@@ -46,7 +46,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double AdaptiveLargeNeighborhoodSearch() =>
-        _optimizer.Optimize(
+        _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             new SyntheticProblem(), // Construct the value consumed as input 1 to Optimize.
             _parameters, // Pass the method-specific settings to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -55,39 +55,39 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
 
     private sealed class SyntheticProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for SyntheticProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Math.Abs(solution); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for SyntheticProblem.
 
     private sealed class ConstantInitial :
-        INeighborhoodSearchInitialSolutionGenerator<int>
+        INeighborhoodSearchInitialSolutionGenerator<int> // Provide the INeighborhoodSearchInitialSolutionGenerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ConstantInitial together.
-        public int Create(
+        public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             1000;
     } // End the fixture scope for ConstantInitial.
 
     private sealed class SyntheticDestroy :
-        ILargeNeighborhoodDestroyOperator<int,int>
+        ILargeNeighborhoodDestroyOperator<int,int> // Provide the ILargeNeighborhoodDestroyOperator<int,int> contract through this implementation.
     { // Keep scenario setup and checks for SyntheticDestroy together.
-        private readonly int _bias;
+        private readonly int _bias; // Retain the fixture's bias for use across its operations.
 
         public SyntheticDestroy(int bias)
         { // Establish the initial state of SyntheticDestroy.
             _bias = bias; // Set the bias for later work on this path.
         } // Complete SyntheticDestroy construction after its initialization steps.
 
-        public int Destroy(
+        public int Destroy( // Apply the fixture's destruction operation and return the information removed.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
-            int removed =
+            int removed = // Keep the removed local to the operation that uses it below.
                 destructionSize + // Include the destruction size in the accumulated sum.
                 _bias + // Include the bias in the accumulated sum.
                 random.NextInt32(0, 5); // Draw an integer from the current random source.
@@ -98,9 +98,9 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
     } // End the fixture scope for SyntheticDestroy.
 
     private sealed class SyntheticRepair :
-        ILargeNeighborhoodRepairOperator<int,int>
+        ILargeNeighborhoodRepairOperator<int,int> // Provide the ILargeNeighborhoodRepairOperator<int,int> contract through this implementation.
     { // Keep scenario setup and checks for SyntheticRepair together.
-        private readonly int _bias;
+        private readonly int _bias; // Retain the fixture's bias for use across its operations.
 
         public SyntheticRepair(int bias)
         { // Establish the initial state of SyntheticRepair.

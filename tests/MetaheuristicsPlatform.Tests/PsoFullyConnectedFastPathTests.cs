@@ -12,10 +12,10 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoFullyConnectedFastPathTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FullyConnectedCanonicalFastPath_IsDeterministic()
+    public void FullyConnectedCanonicalFastPath_IsDeterministic() // Verify the scenario for fully connected canonical fast path is deterministic.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first = Run();
-        OptimizationResult<double[]> second = Run();
+        OptimizationResult<double[]> first = Run(); // Keep the first local to the operation that uses it below.
+        OptimizationResult<double[]> second = Run(); // Keep the second local to the operation that uses it below.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -23,7 +23,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
 
     private static OptimizationResult<double[]> Run()
     { // Prepare the local state needed to produce the result of Run.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     4, // Size this bounded fixture to the required number of coordinates.
@@ -44,7 +44,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.

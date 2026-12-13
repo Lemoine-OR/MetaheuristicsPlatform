@@ -38,42 +38,42 @@ $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\advanced-ant-colony-optimization-catalog.json" # Resolve the child location relative to the selected base path.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 $catalogPath) |
+    (Read-Utf8 $catalogPath) | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $cards = # Accumulate rendered cards before composing the page.
-    New-Object System.Collections.Generic.List[string]
+    New-Object System.Collections.Generic.List[string] # Compute the value assigned to the cards.
 
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
-    $badge =
+    $badge = # Set the badge for the operations that follow.
         if ([string]$entry.status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
         else {
             "reviewed / deferred"
-        }
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
-    $formulaEncoded =
-        Html ([string]$entry.formula)
+    $formulaEncoded = # Set the formula encoded for the operations that follow.
+        Html ([string]$entry.formula) # Compute the value assigned to the formula encoded.
 
     $formulaHtml = # Retain the formula html for rendering or validation.
         if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
-            '<div class="math">\[' + $formulaEncoded + '\]</div>'
+            '<div class="math">\[' + $formulaEncoded + '\]</div>' # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
         else {
-            '<div class="formula-note">' + $formulaEncoded + '</div>'
-        }
+            '<div class="formula-note">' + $formulaEncoded + '</div>' # Supply this markup fragment to the generated document.
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
-    $cards.Add(
-        '<div class="card"><h3>' +
+    $cards.Add( # Add the prepared entry to the accumulated results.
+        '<div class="card"><h3>' + # Supply this markup fragment to the generated document.
         (Html ([string]$entry.name)) +
         ' <span class="badge">' + $badge +
-        '</span></h3><div class="meta">' +
+        '</span></h3><div class="meta">' + # Supply this markup fragment to the generated document.
         (Html ([string]$entry.reference)) +
-        '</div>' + $formulaHtml +
-        '<span class="id">' +
+        '</div>' + $formulaHtml + # Supply this markup fragment to the generated document.
+        '<span class="id">' + # Supply this markup fragment to the generated document.
         (Html ([string]$entry.id)) +
-        '</span></div>')
+        '</span></div>') # Supply this markup fragment to the generated document.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
@@ -107,36 +107,36 @@ window.MathJax = { tex: { inlineMath: [["\\(","\\)"]], displayMath: [["\\[","\\]
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-Write-Utf8 `
-    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-    $page
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    $page # Pass the page value to this command.
 
-Write-Utf8 `
-    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     (Read-Utf8 $catalogPath)
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
 $homeHtml = # Retain the home html for rendering or validation.
-    Read-Utf8 $homePath
+    Read-Utf8 $homePath # Compute the value assigned to the home html.
 
 if (-not $homeHtml.Contains(
-        "components/advanced-ant-colony-optimization.html")) {
+        "components/advanced-ant-colony-optimization.html")) { # Identify the source or generated artifact consumed by this operation.
 
     $marker = # Specify the text landmark used to find the required section.
-        '<h2 id="components">Scientific components</h2>'
+        '<h2 id="components">Scientific components</h2>' # Compute the value assigned to the marker.
 
-    $markerIndex =
-        $homeHtml.IndexOf($marker)
+    $markerIndex = # Set the marker index for the operations that follow.
+        $homeHtml.IndexOf($marker) # Compute the value assigned to the marker index.
 
     if ($markerIndex -lt 0) { # Check the stated validation precondition.
         throw "Advanced ACO documentation: Scientific components marker is missing." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     $gridStart = # Locate the component grid within the target page.
-        $homeHtml.IndexOf(
-            '<div class="grid">',
+        $homeHtml.IndexOf( # Compute the value assigned to the grid start.
+            '<div class="grid">', # Supply this markup fragment to the generated document.
             $markerIndex)
 
     if ($gridStart -lt 0) { # Check the stated validation precondition.
@@ -144,18 +144,18 @@ if (-not $homeHtml.Contains(
     } # Continue only if this validation guard passes.
 
     $insertAt = # Compute the insertion point relative to the matched page structure.
-        $gridStart +
-        '<div class="grid">'.Length
+        $gridStart + # Compute the value assigned to the insert at.
+        '<div class="grid">'.Length # Supply this markup fragment to the generated document.
 
-    $card =
-        '<div class="card"><h3><a href="components/advanced-ant-colony-optimization.html">Advanced Ant Colony Optimization</a></h3><div class="meta">ACS pseudo-random proportional choice &middot; local update &middot; MMAS bounds and best-only reinforcement</div><span class="id">aco.*</span></div>'
+    $card = # Set the card for the operations that follow.
+        '<div class="card"><h3><a href="components/advanced-ant-colony-optimization.html">Advanced Ant Colony Optimization</a></h3><div class="meta">ACS pseudo-random proportional choice &middot; local update &middot; MMAS bounds and best-only reinforcement</div><span class="id">aco.*</span></div>' # Compute the value assigned to the card.
 
     $homeHtml = # Retain the home html for rendering or validation.
-        $homeHtml.Insert(
+        $homeHtml.Insert( # Compute the value assigned to the home html.
             $insertAt,
             [Environment]::NewLine + $card)
 
-    Write-Utf8 $homePath $homeHtml
+    Write-Utf8 $homePath $homeHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
 
 foreach ($algorithmId in @(
@@ -167,26 +167,26 @@ foreach ($algorithmId in @(
         Join-Path $Site ("algorithms\" + $algorithmId + ".html") # Resolve the child location relative to the selected base path.
 
     $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
-        Read-Utf8 $algorithmPath
+        Read-Utf8 $algorithmPath # Compute the value assigned to the algorithm html.
 
     if (-not $algorithmHtml.Contains(
-            '../components/advanced-ant-colony-optimization.html')) {
+            '../components/advanced-ant-colony-optimization.html')) { # Identify the source or generated artifact consumed by this operation.
 
-        $mainEnd =
-            $algorithmHtml.LastIndexOf('</main>')
+        $mainEnd = # Set the main end for the operations that follow.
+            $algorithmHtml.LastIndexOf('</main>') # Compute the value assigned to the main end.
 
         if ($mainEnd -lt 0) { # Check the stated validation precondition.
             throw "Advanced ACO documentation: algorithm portal main element is missing." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
 
-        $componentLink =
-            '<div class="section"><h2>Advanced ACO scientific components</h2><p><a href="../components/advanced-ant-colony-optimization.html"><strong>Open the Advanced Ant Colony Optimization catalog</strong></a></p></div>'
+        $componentLink = # Set the component link for the operations that follow.
+            '<div class="section"><h2>Advanced ACO scientific components</h2><p><a href="../components/advanced-ant-colony-optimization.html"><strong>Open the Advanced Ant Colony Optimization catalog</strong></a></p></div>' # Compute the value assigned to the component link.
 
         $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
-            $algorithmHtml.Insert(
+            $algorithmHtml.Insert( # Compute the value assigned to the algorithm html.
                 $mainEnd,
                 $componentLink)
 
-        Write-Utf8 $algorithmPath $algorithmHtml
+        Write-Utf8 $algorithmPath $algorithmHtml # Write the prepared text using the agreed UTF-8 encoding.
     } # Complete the actions selected by the expected content check.
 } # Finish the per-entry work before advancing the enumeration.

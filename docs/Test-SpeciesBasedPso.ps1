@@ -7,8 +7,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        "docs\pages\algorithms\species-based-pso-li-2004.md"
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+        "docs\pages\algorithms\species-based-pso-li-2004.md" # Identify the source or generated artifact consumed by this operation.
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Scientific page missing for species-based-pso-li-2004." # Report the missing path as a validation failure.
@@ -35,7 +35,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "species-based-pso-li-2004",
-    "10.1007/978-3-540-24854-5_10"
+    "10.1007/978-3-540-24854-5_10" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.
@@ -52,7 +52,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $entries = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "species-based-pso-li-2004"
         } # Finish matching the requested catalog identity.

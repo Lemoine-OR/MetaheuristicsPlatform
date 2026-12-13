@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class ImprovedFeasibilityPumpOptimizerBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for ImprovedFeasibilityPumpOptimizerBenchmarks together.
-    private readonly BenchmarkDomain _domain = new();
+    private readonly BenchmarkDomain _domain = new(); // Retain the fixture's domain for use across its operations.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() // Run the configured optimizer as the workload measured by the benchmark.
@@ -27,7 +27,7 @@ public class ImprovedFeasibilityPumpOptimizerBenchmarks // Keep the benchmark op
 
 
     private sealed class BenchmarkDomain :
-        IExactRepairMatheuristicDomain
+        IExactRepairMatheuristicDomain // Provide the IExactRepairMatheuristicDomain contract through this implementation.
     { // Keep scenario setup and checks for BenchmarkDomain together.
         private static readonly MatheuristicVariableKind[] Kinds = // Describe the variable representation accepted by the exact-repair fixture.
         { // List the variable kinds in the same order used to enumerate assignments.

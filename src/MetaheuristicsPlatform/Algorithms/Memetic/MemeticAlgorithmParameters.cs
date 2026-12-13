@@ -11,7 +11,7 @@ public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters
     /// Canonical generational GA parameters. The evolutionary engine is shared with
     /// <see cref="GenerationalGeneticAlgorithmOptimizer{TSolution}"/>.
     /// </summary>
-    public GeneticAlgorithmParameters GeneticAlgorithm { get; init; } = new();
+    public GeneticAlgorithmParameters GeneticAlgorithm { get; init; } = new(); // Expose the genetic algorithm through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

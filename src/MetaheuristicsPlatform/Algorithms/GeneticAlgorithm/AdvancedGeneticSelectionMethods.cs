@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 /// Uniformly selects one parent from the best configured fraction of the population.
 /// </summary>
 public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
-    IGeneticParentSelectionMethod<TSolution>
+    IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for TruncationGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="selectedFraction">Fraction of ranked candidates eligible for truncation selection.</param>
@@ -40,12 +40,12 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
-        int[] ranked =
+        int[] ranked = // Keep the ranked local to the operation that uses it below.
             GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
                 population, // Pass the parent population to RankBestFirst.
                 sense); // Pass the objective direction to RankBestFirst.
 
-        int eligible =
+        int eligible = // Keep the eligible local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
@@ -60,7 +60,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
 /// Rank zero is best and receives probability s/N.
 /// </summary>
 public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
-    IGeneticParentSelectionMethod<TSolution>
+    IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for LinearRankingGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="selectivePressure">Ranking parameter controlling the bias toward higher-ranked candidates.</param>
@@ -96,7 +96,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         if (population.Count == 1) // Apply the case that requires these values to match.
             return 0;
 
-        int[] ranked =
+        int[] ranked = // Keep the ranked local to the operation that uses it below.
             GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
                 population, // Pass the parent population to RankBestFirst.
                 sense); // Pass the objective direction to RankBestFirst.
@@ -127,7 +127,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
 /// Exponential rank selection with weights exp(-decay * rank), rank zero being best.
 /// </summary>
 public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
-    IGeneticParentSelectionMethod<TSolution>
+    IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ExponentialRankingGeneticParentSelectionMethod within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decay">Decay factor used to downweight lower ranks.</param>
@@ -156,7 +156,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
-        int[] ranked =
+        int[] ranked = // Keep the ranked local to the operation that uses it below.
             GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
                 population, // Pass the parent population to RankBestFirst.
                 sense); // Pass the objective direction to RankBestFirst.
@@ -186,7 +186,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
 /// Objective values are never silently assumed to already be valid roulette-wheel fitnesses.
 /// </summary>
 public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSolution> :
-    IGeneticParentSelectionMethod<TSolution>
+    IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ExplicitFitnessProportionateGeneticParentSelectionMethod within this type.
     private readonly Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> _weightSelector;
 
@@ -242,7 +242,7 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
 
 internal static class GeneticSelectionUtilities
 { // Keep the implementation and owned state for GeneticSelectionUtilities within this type.
-    public static void ValidatePopulation<TSolution>(
+    public static void ValidatePopulation<TSolution>( // Check the supplied state or options before letting downstream operations use them.
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Use the parent population supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidatePopulation.
@@ -270,9 +270,9 @@ internal static class GeneticSelectionUtilities
             indices, // Pass the selected indices to Sort.
             (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
-                double leftObjective =
+                double leftObjective = // Keep the left objective local to the operation that uses it below.
                     population[left].Objective; // Read the current objective into the local left objective.
-                double rightObjective =
+                double rightObjective = // Keep the right objective local to the operation that uses it below.
                     population[right].Objective; // Read the current objective into the local right objective.
 
                 if (sense.IsBetter(leftObjective, rightObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
@@ -314,11 +314,11 @@ internal static class GeneticSelectionUtilities
                 "At least one strictly positive selection weight is required."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        double threshold =
+        double threshold = // Keep the threshold local to the operation that uses it below.
             random.NextDouble() * total; // Compute the decision threshold using the operation and inputs below.
 
-        double cumulative = 0.0;
-        int lastPositive = -1;
+        double cumulative = 0.0; // Keep the cumulative local to the operation that uses it below.
+        int lastPositive = -1; // Keep the last positive local to the operation that uses it below.
 
         for (int index = 0; // Process the indexed range using index to select the current entry.
              index < weights.Count; // Keep this pass within the range ending at weights.Count.

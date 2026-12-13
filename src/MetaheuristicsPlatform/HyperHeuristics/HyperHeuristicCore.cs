@@ -126,13 +126,13 @@ internal sealed class HyperHeuristicCandidate
         Objective = objective; // Set the objective for later work on this path.
     } // Complete HyperHeuristicCandidate construction after its initialization steps.
 
-    public IHyperHeuristicSolution Solution { get; }
-    public double Objective { get; }
+    public IHyperHeuristicSolution Solution { get; } // Expose the solution through this member.
+    public double Objective { get; } // Expose the objective through this member.
 } // End the scope of the members that make up HyperHeuristicCandidate.
 
 internal static class HyperHeuristicToolkit
 { // Keep the implementation and owned state for HyperHeuristicToolkit within this type.
-    public static IRandomSource CreateRandom(
+    public static IRandomSource CreateRandom( // Construct the random consumed by the caller.
         OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
         out ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
@@ -142,7 +142,7 @@ internal static class HyperHeuristicToolkit
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    public static void ValidateDomain(
+    public static void ValidateDomain( // Check the supplied state or options before letting downstream operations use them.
         IHyperHeuristicDomain domain) // Receive the domain through the IHyperHeuristicDomain contract.
     { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
@@ -153,7 +153,7 @@ internal static class HyperHeuristicToolkit
                 "A hyper-heuristic domain requires at least one low-level heuristic.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(domain)); // Use the value computed by nameof as an input to ArgumentException.
 
-        HashSet<string> ids =
+        HashSet<string> ids = // Keep the ids local to the operation that uses it below.
             new(StringComparer.Ordinal); // Construct the value used for ids before invoking its consumers.
 
         foreach (ILowLevelHeuristic heuristic in domain.Heuristics) // Process each heuristic from the supplied sequence.
@@ -281,7 +281,7 @@ internal static class HyperHeuristicToolkit
         double best = // Compute the best solution retained so far once for the operations that follow.
             scores.Max(); // Compute the best solution retained so far using the operation and inputs below.
 
-        int[] ties =
+        int[] ties = // Keep the ties local to the operation that uses it below.
             Enumerable.Range(0, scores.Count) // Use the result of ToArray as the ties for subsequent work.
                 .Where(index => scores[index] == best) // Keep only entries that satisfy the specified predicate.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
@@ -302,8 +302,8 @@ internal static class HyperHeuristicToolkit
 
         for (int i = 0; i < first.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            double delta =
-                first[i] - second[i];
+            double delta = // Keep the delta local to the operation that uses it below.
+                first[i] - second[i]; // Provide the initial value for the delta.
 
             total += // Accumulate this contribution in the running sum.
                 delta * delta; // Compute the next total from the following expression.

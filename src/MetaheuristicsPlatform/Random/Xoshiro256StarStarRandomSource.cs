@@ -24,7 +24,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     { // Establish the initial state of Xoshiro256StarStarRandomSource.
         Seed = seed; // Set the seed for later work on this path.
 
-        ulong splitMixState = seed;
+        ulong splitMixState = seed; // Keep the split mix state local to the operation that uses it below.
         _s0 = NextSplitMix64(ref splitMixState); // Replace the s0 with the value returned by NextSplitMix64.
         _s1 = NextSplitMix64(ref splitMixState); // Replace the s1 with the value returned by NextSplitMix64.
         _s2 = NextSplitMix64(ref splitMixState); // Replace the s2 with the value returned by NextSplitMix64.
@@ -39,13 +39,13 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     } // Complete Xoshiro256StarStarRandomSource construction after its initialization steps.
 
     /// <inheritdoc />
-    public ulong Seed { get; }
+    public ulong Seed { get; } // Expose the seed through this member.
 
     /// <inheritdoc />
     public ulong NextUInt64()
     { // Prepare the local state needed to produce the result of NextUInt64.
-        ulong result = BitOperations.RotateLeft(_s1 * 5UL, 7) * 9UL;
-        ulong t = _s1 << 17;
+        ulong result = BitOperations.RotateLeft(_s1 * 5UL, 7) * 9UL; // Keep the result local to the operation that uses it below.
+        ulong t = _s1 << 17; // Keep the t local to the operation that uses it below.
 
         _s2 ^= _s0;
         _s3 ^= _s1;
@@ -83,15 +83,15 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
                 "exclusiveMax must be strictly greater than inclusiveMin."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ulong range = (ulong)((long)exclusiveMax - inclusiveMin);
-        long offset = (long)NextUInt64Bounded(range);
+        ulong range = (ulong)((long)exclusiveMax - inclusiveMin); // Keep the range local to the operation that uses it below.
+        long offset = (long)NextUInt64Bounded(range); // Keep the offset local to the operation that uses it below.
         return checked((int)(inclusiveMin + offset));
     } // End NextInt32 after resolving its result or failure path.
 
     /// <inheritdoc />
     public void Fill(Span<byte> buffer)
     { // Limit intermediate state for Fill to the current operation.
-        int offset = 0;
+        int offset = 0; // Keep the offset local to the operation that uses it below.
 
         while (buffer.Length - offset >= sizeof(ulong)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -101,13 +101,13 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
             offset += sizeof(ulong); // Accumulate this contribution in the offset.
         } // Return to the condition before attempting another pass.
 
-        int remaining = buffer.Length - offset;
+        int remaining = buffer.Length - offset; // Keep the remaining local to the operation that uses it below.
         if (remaining == 0) // Apply the case that requires these values to match.
         { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        Span<byte> tail = stackalloc byte[sizeof(ulong)];
+        Span<byte> tail = stackalloc byte[sizeof(ulong)]; // Keep the tail local to the operation that uses it below.
         BinaryPrimitives.WriteUInt64LittleEndian(tail, NextUInt64());
         tail[..remaining].CopyTo(buffer[offset..]); // Transfer the values in source order into the selected destination.
     } // Return control to the caller after Fill completes.
@@ -116,11 +116,11 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     { // Prepare the local state needed to produce the result of NextUInt64Bounded.
         // Rejection threshold removes modulo bias while preserving the full
         // 64-bit source range. `0 - bound` intentionally wraps in unsigned arithmetic.
-        ulong threshold = unchecked(0UL - exclusiveUpperBound) % exclusiveUpperBound;
+        ulong threshold = unchecked(0UL - exclusiveUpperBound) % exclusiveUpperBound; // Keep the threshold local to the operation that uses it below.
 
         while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
-            ulong value = NextUInt64();
+            ulong value = NextUInt64(); // Keep the value local to the operation that uses it below.
             if (value >= threshold) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Resolve this case immediately instead of running the rest of the operation.
                 return value % exclusiveUpperBound;
@@ -131,7 +131,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
     private static ulong NextSplitMix64(ref ulong state)
     { // Prepare the local state needed to produce the result of NextSplitMix64.
         state += 0x9E3779B97F4A7C15UL; // Accumulate this contribution in the current algorithm state.
-        ulong z = state;
+        ulong z = state; // Keep the z local to the operation that uses it below.
         z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL; // Set the z for later work on this path.
         z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL; // Set the z for later work on this path.
         return z ^ (z >> 31);

@@ -33,7 +33,7 @@ public interface IThresholdAcceptingSchedule // Produces the threshold for the n
 /// Linear monotone threshold reduction.
 /// </summary>
 public sealed class LinearThresholdSchedule :
-    IThresholdAcceptingSchedule
+    IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for LinearThresholdSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decrement">Amount subtracted at each threshold update.</param>
@@ -70,7 +70,7 @@ public sealed class LinearThresholdSchedule :
 /// Geometric monotone threshold reduction.
 /// </summary>
 public sealed class GeometricThresholdSchedule :
-    IThresholdAcceptingSchedule
+    IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for GeometricThresholdSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
@@ -111,7 +111,7 @@ public sealed class GeometricThresholdSchedule :
 /// representation of the explicit threshold-list formulation used in classical TA.
 /// </remarks>
 public sealed class ExplicitThresholdSchedule :
-    IThresholdAcceptingSchedule
+    IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for ExplicitThresholdSchedule within this type.
     private readonly double[] _thresholds;
 
@@ -134,7 +134,7 @@ public sealed class ExplicitThresholdSchedule :
                 nameof(thresholds)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        double previous =
+        double previous = // Keep the previous local to the operation that uses it below.
             double.PositiveInfinity; // Read the current positive infinity into the local previous.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
@@ -142,7 +142,7 @@ public sealed class ExplicitThresholdSchedule :
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double threshold = // Read the decision threshold from the relevant indexed position.
-                _thresholds[i];
+                _thresholds[i]; // Provide the initial value for the threshold.
 
             if (!double.IsFinite(threshold) || // Reject the invalid input or state before the remaining operation can use it.
                 threshold < 0.0)
@@ -170,13 +170,13 @@ public sealed class ExplicitThresholdSchedule :
     public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
         in ThresholdAcceptingScheduleContext context) // Search state used by this operation.
     { // Resolve the requested value from the available inputs and state.
-        long zeroBased =
+        long zeroBased = // Keep the zero based local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 0L, // Use this as the first value in the max comparison.
                 context.CompletedThresholdLevels - 1L); // Compare against this second value before choosing the max.
 
-        int index =
-            (int)Math.Min(
+        int index = // Keep the index local to the operation that uses it below.
+            (int)Math.Min( // Provide the initial value for the index.
                 zeroBased, // Use this as the first value in the min comparison.
                 _thresholds.Length - 1L); // Compare against this second value before choosing the min.
 

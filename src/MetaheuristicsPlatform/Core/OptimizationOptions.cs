@@ -12,16 +12,16 @@ public sealed class OptimizationOptions
     /// <summary>
     /// Gets or initializes the deterministic 64-bit seed used to create the run random source.
     /// </summary>
-    public ulong Seed { get; init; }
+    public ulong Seed { get; init; } // Expose the seed through this member.
 
     /// <summary>
     /// Gets or initializes the factory used to create the run random source.
     /// </summary>
-    public IRandomSourceFactory RandomSourceFactory { get; init; } =
+    public IRandomSourceFactory RandomSourceFactory { get; init; } = // Expose the random source factory through this member.
         Xoshiro256StarStarRandomSourceFactory.Instance;
 
     /// <summary>Gets or initializes which callback events may be emitted.</summary>
-    public OptimizationCallbackEvents CallbackEvents { get; init; } =
+    public OptimizationCallbackEvents CallbackEvents { get; init; } = // Expose the callback events through this member.
         OptimizationCallbackEvents.Started |
         OptimizationCallbackEvents.BestImproved |
         OptimizationCallbackEvents.IterationCompleted |
@@ -30,7 +30,7 @@ public sealed class OptimizationOptions
     /// <summary>
     /// Gets or initializes the iteration callback frequency. A value of 1 emits every completed iteration.
     /// </summary>
-    public int IterationCallbackFrequency { get; init; } = 1;
+    public int IterationCallbackFrequency { get; init; } = 1; // Expose the iteration callback frequency through this member.
 
     /// <summary>Validates common options.</summary>
     public void Validate() // Validates common options.

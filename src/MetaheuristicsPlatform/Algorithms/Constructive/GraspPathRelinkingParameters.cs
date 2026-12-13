@@ -29,12 +29,12 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
 
     /// <summary>Gets the configured path direction for the search.</summary>
     /// <remarks>The property initializer supplies <c>PathRelinkingDirectionStrategy.Forward</c>.</remarks>
-    public PathRelinkingDirectionStrategy PathDirection { get; set; } =
+    public PathRelinkingDirectionStrategy PathDirection { get; set; } = // Expose the path direction through this member.
         PathRelinkingDirectionStrategy.Forward;
 
     /// <summary>Gets the configured path move selection for the search.</summary>
     /// <remarks>The property initializer supplies <c>PathRelinkingMoveSelectionStrategy.Greedy</c>.</remarks>
-    public PathRelinkingMoveSelectionStrategy PathMoveSelection { get; set; } =
+    public PathRelinkingMoveSelectionStrategy PathMoveSelection { get; set; } = // Expose the path move selection through this member.
         PathRelinkingMoveSelectionStrategy.Greedy;
 
     /// <summary>Gets the configured path fraction for the search.</summary>
@@ -49,7 +49,7 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// Enables the generational evolutionary path-relinking post-optimization phase.
     /// Disabled by default for strict v0.31.0 behavioral compatibility.
     /// </summary>
-    public bool EvolutionaryPathRelinkingEnabled { get; set; }
+    public bool EvolutionaryPathRelinkingEnabled { get; set; } // Expose the evolutionary path relinking enabled through this member.
 
     /// <summary>Gets the configured maximum evolutionary generations for the search.</summary>
     /// <remarks>The property initializer supplies <c>10</c>.</remarks>
@@ -67,14 +67,14 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
     /// Mixed is the efficient default because it explores both endpoint regions without
     /// the two complete traversals required by back-and-forward path relinking.
     /// </summary>
-    public PathRelinkingDirectionStrategy EvolutionaryPathDirection { get; set; } =
+    public PathRelinkingDirectionStrategy EvolutionaryPathDirection { get; set; } = // Expose the evolutionary path direction through this member.
         PathRelinkingDirectionStrategy.Mixed;
 
     /// <summary>
     /// Randomized adaptive selection is the default to avoid deterministic replay when
     /// elite pairs recur across evolutionary intensification.
     /// </summary>
-    public PathRelinkingMoveSelectionStrategy EvolutionaryPathMoveSelection { get; set; } =
+    public PathRelinkingMoveSelectionStrategy EvolutionaryPathMoveSelection { get; set; } = // Expose the evolutionary path move selection through this member.
         PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive;
 
     /// <summary>Gets the configured evolutionary path fraction for the search.</summary>

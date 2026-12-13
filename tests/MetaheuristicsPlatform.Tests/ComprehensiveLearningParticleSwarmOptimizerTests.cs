@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ComprehensiveLearningPsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ComprehensiveLearningPsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new ComprehensiveLearningParticleSwarmOptimizer();
+        var optimizer = new ComprehensiveLearningParticleSwarmOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2005.857610"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<ComprehensiveLearningParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm)); // Require a result to be available for the test.
@@ -31,7 +31,7 @@ public sealed class ComprehensiveLearningPsoScientificTests // Group the scenari
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublishedLearningProbabilityAndInertiaEndpointsArePreserved()
+    public void PublishedLearningProbabilityAndInertiaEndpointsArePreserved() // Verify the scenario for published learning probability and inertia endpoints are preserved.
     { // Set up the input and exercise the contract under test.
         Assert.Equal(0.05, ComprehensiveLearningPsoSchedule.LearningProbability(0, 40), 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal(0.50, ComprehensiveLearningPsoSchedule.LearningProbability(39, 40), 12); // Compare the observed result with the fixture's expectation.

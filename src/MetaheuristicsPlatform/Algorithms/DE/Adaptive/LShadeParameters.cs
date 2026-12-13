@@ -9,70 +9,70 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// Tanabe and Fukunaga (CEC 2014).
 /// </summary>
 public sealed class LShadeParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for LShadeParameters within this type.
     /// <summary>
     /// Explicit N_init. Zero resolves to round(D * InitialPopulationSizeMultiplier).
     /// </summary>
-    public int InitialPopulationSize { get; init; }
+    public int InitialPopulationSize { get; init; } // Expose the initial population size through this member.
 
     /// <summary>Gets the configured initial population size multiplier for the search.</summary>
     /// <remarks>The property initializer supplies <c>18.0</c>.</remarks>
-    public double InitialPopulationSizeMultiplier { get; init; } =
+    public double InitialPopulationSizeMultiplier { get; init; } = // Expose the initial population size multiplier through this member.
         18.0;
 
     /// <summary>Configured lower bound on population size.</summary>
-    public int MinimumPopulationSize { get; init; } =
+    public int MinimumPopulationSize { get; init; } = // Expose the minimum population size through this member.
         4;
 
     /// <summary>Gets the configured archive size ratio for the search.</summary>
     /// <remarks>The property initializer supplies <c>2.6</c>.</remarks>
-    public double ArchiveSizeRatio { get; init; } =
+    public double ArchiveSizeRatio { get; init; } = // Expose the archive size ratio through this member.
         2.6;
 
     /// <summary>Fraction of the ranked population eligible for p-best selection.</summary>
-    public double PBestFraction { get; init; } =
+    public double PBestFraction { get; init; } = // Expose the pbest fraction through this member.
         0.11;
 
     /// <summary>Gets the configured memory size for the search.</summary>
     /// <remarks>The property initializer supplies <c>6</c>.</remarks>
-    public int MemorySize { get; init; } =
+    public int MemorySize { get; init; } = // Expose the memory size through this member.
         6;
 
     /// <summary>Value assigned to the adaptation memory at initialization.</summary>
-    public double InitialMemoryValue { get; init; } =
+    public double InitialMemoryValue { get; init; } = // Expose the initial memory value through this member.
         0.5;
 
     /// <summary>Gets the configured distribution scale for the search.</summary>
     /// <remarks>The property initializer supplies <c>0.1</c>.</remarks>
-    public double DistributionScale { get; init; } =
+    public double DistributionScale { get; init; } = // Expose the distribution scale through this member.
         0.1;
 
     /// <summary>
     /// Explicit MAX_NFE. Zero resolves to
     /// FunctionEvaluationsPerDimension * D.
     /// </summary>
-    public long MaximumFunctionEvaluations { get; init; }
+    public long MaximumFunctionEvaluations { get; init; } // Expose the maximum function evaluations through this member.
 
     /// <summary>Gets the configured function evaluations per dimension for the search.</summary>
     /// <remarks>The property initializer supplies <c>10_000</c>.</remarks>
-    public long FunctionEvaluationsPerDimension { get; init; } =
+    public long FunctionEvaluationsPerDimension { get; init; } = // Expose the function evaluations per dimension through this member.
         10_000;
 
     /// <summary>Controls whether the search uses its external archive.</summary>
-    public bool UseExternalArchive { get; init; } =
+    public bool UseExternalArchive { get; init; } = // Expose the use external archive through this member.
         true;
 
     /// <summary>Policy used to handle candidate coordinates outside the search bounds.</summary>
-    public JadeBoundaryHandling BoundaryHandling { get; init; } =
+    public JadeBoundaryHandling BoundaryHandling { get; init; } = // Expose the boundary handling through this member.
         JadeBoundaryHandling.MidpointToTarget;
 
     /// <summary>Execution options for candidate generation.</summary>
-    public DeExecutionOptions VariationExecution { get; init; } =
+    public DeExecutionOptions VariationExecution { get; init; } = // Expose the variation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Scheduling options for candidate evaluations.</summary>
-    public EvaluationExecutionOptions EvaluationExecution { get; init; } =
+    public EvaluationExecutionOptions EvaluationExecution { get; init; } = // Expose the evaluation execution through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -160,7 +160,7 @@ public sealed class LShadeParameters :
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        int resolved =
+        int resolved = // Keep the resolved local to the operation that uses it below.
             InitialPopulationSize > 0 // Resolve resolved using the condition that selects the appropriate value.
                 ? InitialPopulationSize // Use this value when the preceding condition holds.
                 : checked( // Use this alternative when the preceding condition fails.

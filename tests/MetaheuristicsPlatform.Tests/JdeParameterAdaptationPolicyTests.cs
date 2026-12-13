@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for JdeParameterAdaptationPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DefaultsMatchCanonicalJdeSettings()
+    public void DefaultsMatchCanonicalJdeSettings() // Verify the scenario for defaults match canonical jde settings.
     { // Set up the input and exercise the contract under test.
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JdeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -34,22 +34,22 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PrepareGeneration_GeneratesCanonicalRanges()
+    public void PrepareGeneration_GeneratesCanonicalRanges() // Verify the scenario for prepare generation generates canonical ranges.
     { // Set up the input and exercise the contract under test.
-        const int populationSize = 256;
+        const int populationSize = 256; // Keep the population size local to the operation that uses it below.
 
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers( // Construct the value used for the search workspace before invoking its consumers.
                 populationSize); // Pass the active population size to DeParameterBuffers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JdeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             populationSize); // Use the active population size when building the requested state or component.
 
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
@@ -67,8 +67,8 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
             buffers, // Pass the storage that separates current candidates from generation work.
             streams); // Supply streams as input 3 to PrepareGeneration.
 
-        bool observedChangedF = false;
-        bool observedChangedCr = false;
+        bool observedChangedF = false; // Keep the observed changed f local to the operation that uses it below.
+        bool observedChangedCr = false; // Keep the observed changed cr local to the operation that uses it below.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize; // Keep this pass within the range ending at populationSize.
@@ -103,33 +103,33 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CompleteGeneration_CommitsOnlyAcceptedTrialParameters()
+    public void CompleteGeneration_CommitsOnlyAcceptedTrialParameters() // Verify the scenario for complete generation commits only accepted trial parameters.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(2); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new JdeParameterAdaptationPolicy(); // Construct the value used for policy before invoking its consumers.
 
         policy.Initialize( // Prepare state through Initialize before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2); // Set the active population size input explicitly for Initialize.
 
-        var acceptedTrial =
+        var acceptedTrial = // Keep the accepted trial local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for accepted trial before invoking its consumers.
                 0.25, // Supply this fixed value at argument 1 of DeControlParameters.
                 0.35); // Supply this fixed value at argument 2 of DeControlParameters.
 
-        var rejectedTrial =
+        var rejectedTrial = // Keep the rejected trial local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for rejected trial before invoking its consumers.
                 0.75, // Supply this fixed value at argument 1 of DeControlParameters.
                 0.15); // Supply this fixed value at argument 2 of DeControlParameters.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             0, // Use this fixed numeric input at argument 1 of SetTrial.
             in acceptedTrial); // Pass acceptedTrial by read-only reference to SetTrial.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             1, // Use this fixed numeric input at argument 1 of SetTrial.
             in rejectedTrial); // Pass rejectedTrial by read-only reference to SetTrial.
 
@@ -140,16 +140,16 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
                 FunctionEvaluations: 4, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
-        DeSelectionFeedback[] feedback =
+        DeSelectionFeedback[] feedback = // Keep the feedback local to the operation that uses it below.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
                     Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
-                new DeSelectionFeedback(
+                new DeSelectionFeedback( // Capture the observed parent–trial comparison for the generation's adaptation policy.
                     1, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: false, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.

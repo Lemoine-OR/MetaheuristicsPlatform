@@ -23,9 +23,9 @@ public interface IPathRelinkingDistance<TSolution>
 /// the selected move strictly decreases the configured path distance.
 /// </summary>
 public interface IPathRelinkingNeighborhood<
-    TSolution,
-    TMove,
-    TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TEnumerator> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IPathRelinkingNeighborhood within this type.
     /// <summary>Creates an allocation-free cursor over target-directed path moves.</summary>
@@ -68,7 +68,7 @@ public interface IPathRelinkingProcedure<TSolution>
 /// an elite endpoint merely to recover a value already known by the elite pool.
 /// </summary>
 public interface IAdvancedPathRelinkingProcedure<TSolution> :
-    IPathRelinkingProcedure<TSolution>
+    IPathRelinkingProcedure<TSolution> // Provide the IPathRelinkingProcedure<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for IAdvancedPathRelinkingProcedure within this type.
     /// <summary>Explores one or more paths according to the supplied execution policies.</summary>
     PathRelinkingProcedureResult<TSolution> RelinkAdvanced( // Explores one or more paths according to the supplied execution policies.

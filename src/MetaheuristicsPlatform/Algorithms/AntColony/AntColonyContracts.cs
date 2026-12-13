@@ -16,10 +16,10 @@ public interface IAntColonyCandidateEnumerator<TComponent>
 /// construction decision to its pheromone-memory key.
 /// </summary>
 public interface IAntColonyConstructionModel<
-    TSolution,
-    TComponent,
-    TPheromoneKey,
-    TEnumerator>
+    TSolution, // Keep the implementation generic over TSolution.
+    TComponent, // Keep the implementation generic over TComponent.
+    TPheromoneKey, // Keep the implementation generic over TPheromoneKey.
+    TEnumerator> // Keep the implementation generic over TEnumerator.
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for IAntColonyConstructionModel within this type.

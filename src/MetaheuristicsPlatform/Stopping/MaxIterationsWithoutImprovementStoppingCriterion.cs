@@ -35,7 +35,7 @@ public sealed class MaxIterationsWithoutImprovementStoppingCriterion : IStopping
             return StoppingDecision.Continue(Name); // Return the result produced by Continue directly to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        long stagnantIterations = state.Iteration - state.LastImprovementIteration;
+        long stagnantIterations = state.Iteration - state.LastImprovementIteration; // Keep the stagnant iterations local to the operation that uses it below.
         return stagnantIterations >= MaxIterationsWithoutImprovement // Choose the caller-visible result according to the condition below.
             ? StoppingDecision.Stop( // Use this value when the preceding condition holds.
                 Name, // Supply Name as input 1 to Stop.

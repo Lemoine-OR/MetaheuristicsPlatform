@@ -9,11 +9,11 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class GeneralMipFeasibilityPumpOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GeneralMipFeasibilityPumpOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Optimize_UsesExactRepairDomain_AndFactoryCreatesCanonicalType()
+    public void Optimize_UsesExactRepairDomain_AndFactoryCreatesCanonicalType() // Verify the scenario for optimize uses exact repair domain and factory creates canonical type.
     { // Set up the input and exercise the contract under test.
-        TestDomain domain = new();
+        TestDomain domain = new(); // Keep the domain local to the operation that uses it below.
 
-        MatheuristicOptimizationResult result =
+        MatheuristicOptimizationResult result = // Keep the result local to the operation that uses it below.
             new GeneralMipFeasibilityPumpOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 domain, // Supply domain as input 1 to Optimize.
                 new GeneralMipFeasibilityPumpParameters(), // Construct the value consumed as input 2 to Optimize.
@@ -36,7 +36,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests // Group the scenari
 
 
     private sealed class TestDomain :
-        IExactRepairMatheuristicDomain
+        IExactRepairMatheuristicDomain // Provide the IExactRepairMatheuristicDomain contract through this implementation.
     { // Keep scenario setup and checks for TestDomain together.
         private static readonly MatheuristicVariableKind[] Kinds = // Describe the variable representation accepted by the exact-repair fixture.
         { // List the variable kinds in the same order used to enumerate assignments.

@@ -9,7 +9,7 @@ public static class PsoConstrictionFactor
     /// Computes chi = 2*kappa / |2 - phi - sqrt(phi^2 - 4*phi)|.
     /// The convergence analysis requires phi &gt; 4 and 0 &lt; kappa &lt;= 1.
     /// </summary>
-    public static double Compute(
+    public static double Compute( // Calculate the  from the supplied inputs.
         double phi, // Receive the phi through the double contract.
         double kappa = 1.0) // Receive the kappa through the double contract.
     { // Perform this calculation using local intermediate values.
@@ -29,7 +29,7 @@ public static class PsoConstrictionFactor
                 nameof(kappa)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        double discriminant =
+        double discriminant = // Keep the discriminant local to the operation that uses it below.
             Math.Sqrt( // Take the square root of the expression assembled below.
                 (phi * phi) - // Use this value as the starting value of the difference.
                 (4.0 * phi)); // Subtract this value from the first term.

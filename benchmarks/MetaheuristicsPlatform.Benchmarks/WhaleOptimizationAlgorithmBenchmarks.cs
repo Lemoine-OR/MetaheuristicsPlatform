@@ -16,11 +16,11 @@ public class WOAScientificBenchmarks // Keep the benchmark operation with the re
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
     private readonly ArraySolutionCloner<double> _cloner = new(); // Reuse the snapshot policy that copies mutable decision vectors.
-    private readonly WhaleOptimizationAlgorithmParameters _parameters =
+    private readonly WhaleOptimizationAlgorithmParameters _parameters = // Retain the fixture's parameters for use across its operations.
         new() { PopulationSize = 20, MaximumIterations = 10 }; // Construct the value used for the method-specific settings before invoking its consumers.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Optimize() =>
+    public double Optimize() => // Run the configured search and return the benchmark's numeric result.
         new WhaleOptimizationAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

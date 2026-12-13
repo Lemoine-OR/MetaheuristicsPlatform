@@ -5,14 +5,14 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ConcurrentEvaluationCacheTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public async Task ConcurrentDuplicateKeys_EvaluateFactoryOnce()
+    public async Task ConcurrentDuplicateKeys_EvaluateFactoryOnce() // Verify the scenario for concurrent duplicate keys evaluate factory once.
     { // Set up the input and exercise the contract under test.
-        var cache =
+        var cache = // Keep the cache local to the operation that uses it below.
             new ConcurrentEvaluationCache<int, int>(); // Construct the value used for cache before invoking its consumers.
 
-        int factoryCalls = 0;
+        int factoryCalls = 0; // Keep the factory calls local to the operation that uses it below.
 
-        Task<int>[] tasks =
+        Task<int>[] tasks = // Keep the tasks local to the operation that uses it below.
             Enumerable.Range(0, 32) // Use the result of ToArray as the tasks for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     _ => // Supply a callback that the enclosing operation invokes with its current input.
@@ -27,11 +27,11 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
 
                                         Thread.Sleep(10);
 
-                                        return 49;
+                                        return 49; // Use this fixed outcome to exercise the caller's handling of the fixture.
                                     }).Value))
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        int[] values =
+        int[] values = // Keep the values local to the operation that uses it below.
             await Task.WhenAll(tasks); // Wait for the asynchronous operation before consuming the values.
 
         Assert.All( // Apply the property being tested to every returned element.
@@ -49,9 +49,9 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FaultedFactory_DoesNotPoisonCache()
+    public void FaultedFactory_DoesNotPoisonCache() // Verify the scenario for faulted factory does not poison cache.
     { // Set up the input and exercise the contract under test.
-        var cache =
+        var cache = // Keep the cache local to the operation that uses it below.
             new ConcurrentEvaluationCache<int, int>(); // Construct the value used for cache before invoking its consumers.
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
@@ -66,7 +66,7 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
             0, // Supply the expected value from the fixture's contract.
             cache.Count); // Read the observed result to compare against the expectation.
 
-        EvaluationCacheLookup<int> retry =
+        EvaluationCacheLookup<int> retry = // Keep the retry local to the operation that uses it below.
             cache.GetOrAdd( // Compute retry from the inputs supplied in the following call.
                 1, // Use this fixed numeric input at argument 1 of GetOrAdd.
                 static _ => 10); // Provide the callback that supplies this argument's behavior when invoked.
@@ -80,10 +80,10 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CanceledFactory_AllowsRetryForSameKey()
+    public void CanceledFactory_AllowsRetryForSameKey() // Verify the scenario for canceled factory allows retry for same key.
     { // Set up the input and exercise the contract under test.
-        var cache = new ConcurrentEvaluationCache<int, int>();
-        var cancellationToken = new CancellationToken(canceled: true);
+        var cache = new ConcurrentEvaluationCache<int, int>(); // Keep the cache local to the operation that uses it below.
+        var cancellationToken = new CancellationToken(canceled: true); // Keep the cancellation token local to the operation that uses it below.
 
         Assert.Throws<OperationCanceledException>( // Check how the operation rejects this invalid input or state.
             () => cache.GetOrAdd( // Defer the invalid call until the assertion can observe its exception.
@@ -91,11 +91,11 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
                 _ => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-                    return 0;
+                    return 0; // Use this fixed outcome to exercise the caller's handling of the fixture.
                 }));
         Assert.Equal(0, cache.Count); // Compare the observed result with the fixture's expectation.
 
-        EvaluationCacheLookup<int> retry = cache.GetOrAdd(1, static _ => 10);
+        EvaluationCacheLookup<int> retry = cache.GetOrAdd(1, static _ => 10); // Keep the retry local to the operation that uses it below.
 
         Assert.False(retry.IsHit); // Require the predicate for this rejection case to be false.
         Assert.Equal(10, retry.Value); // Compare the observed result with the fixture's expectation.

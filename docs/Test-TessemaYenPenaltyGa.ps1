@@ -21,9 +21,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "adaptive-penalty-formulation-ga-tessema-yen-2009",
-        "10.1109/TSMCA.2009.2013333"
+        "10.1109/TSMCA.2009.2013333" # Provide the recorded publication DOI for the current documentation entry.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for adaptive-penalty-formulation-ga-tessema-yen-2009: {0}" -f $marker) } }
-$catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
+$catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "adaptive-penalty-formulation-ga-tessema-yen-2009" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for adaptive-penalty-formulation-ga-tessema-yen-2009." }
 if ([string]$entries[0].doi -ne "10.1109/TSMCA.2009.2013333") { throw "Scientific catalog DOI mismatch for adaptive-penalty-formulation-ga-tessema-yen-2009." }

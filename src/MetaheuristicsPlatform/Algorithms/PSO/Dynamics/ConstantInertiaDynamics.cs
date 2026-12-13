@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// Constant inertia-weight dynamics.
 /// </summary>
 public sealed class ConstantInertiaDynamics :
-    IPsoVelocityDynamics
+    IPsoVelocityDynamics // Provide the IPsoVelocityDynamics contract through this implementation.
 { // Keep the implementation and owned state for ConstantInertiaDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="inertiaWeight">Multiplier applied to the previous velocity.</param>
@@ -25,7 +25,7 @@ public sealed class ConstantInertiaDynamics :
     public double InertiaWeight { get; } // The fixed multiplier on the previous velocity.
 
     /// <summary>Gets the component identifier reported as <c>constant-inertia</c>.</summary>
-    public string Id => "constant-inertia";
+    public string Id => "constant-inertia"; // Expose the id through this member.
 
     /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>

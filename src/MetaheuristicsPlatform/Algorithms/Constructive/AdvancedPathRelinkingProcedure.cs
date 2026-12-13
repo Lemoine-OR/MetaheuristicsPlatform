@@ -13,10 +13,10 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// greedy-randomized adaptive restricted candidate lists.
 /// </summary>
 public sealed class AdvancedPathRelinkingProcedure<
-    TSolution,
-    TMove,
-    TUndo,
-    TEnumerator> : IAdvancedPathRelinkingProcedure<TSolution>
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo, // Keep the implementation generic over TUndo.
+    TEnumerator> : IAdvancedPathRelinkingProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AdvancedPathRelinkingProcedure within this type.
     private readonly IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
@@ -152,7 +152,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         int maximumPathSteps, // Receive the maximum path steps through the int contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the local state needed to produce the result of RunBackAndForward.
-        PathRelinkingProcedureResult<TSolution> backward =
+        PathRelinkingProcedureResult<TSolution> backward = // Keep the backward local to the operation that uses it below.
             RunDirectional( // Compute backward from the inputs supplied in the following call.
                 in guidingSolution, // Pass guidingSolution by read-only reference to RunDirectional.
                 guidingFitness, // Supply guidingFitness as input 2 to RunDirectional.
@@ -170,7 +170,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             return backward; // Pass the resulting backward back to the caller.
         } // Keep the termination handling within the positive stop branch.
 
-        PathRelinkingProcedureResult<TSolution> forward =
+        PathRelinkingProcedureResult<TSolution> forward = // Keep the forward local to the operation that uses it below.
             RunDirectional( // Compute forward from the inputs supplied in the following call.
                 in initiatingSolution, // Pass initiatingSolution by read-only reference to RunDirectional.
                 initiatingFitness, // Supply initiatingFitness as input 2 to RunDirectional.
@@ -221,16 +221,16 @@ public sealed class AdvancedPathRelinkingProcedure<
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the local state needed to produce the result of RunDirectional.
         TSolution current = solutionCloner.Clone(startSolution); // Compute the incumbent solution once for the operations that follow.
-        double currentFitness = startFitness;
+        double currentFitness = startFitness; // Keep the current fitness local to the operation that uses it below.
         TSolution best = solutionCloner.Clone(startSolution); // Compute the best solution retained so far once for the operations that follow.
         double bestFitness = startFitness; // Keep the best fitness available while comparing subsequent candidates.
 
         int currentDistance = // Retain the current distance for the comparison or update below.
             GetValidatedDistance(in current, in targetSolution, context.Problem); // Use the result of GetValidatedDistance as the current distance for subsequent work.
         int initialDistance = currentDistance; // Retain the initial distance for the comparison or update below.
-        int requiredReduction = RequiredReduction(initialDistance, pathFraction);
+        int requiredReduction = RequiredReduction(initialDistance, pathFraction); // Keep the required reduction local to the operation that uses it below.
 
-        int pathSteps = 0;
+        int pathSteps = 0; // Keep the path steps local to the operation that uses it below.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         while (currentDistance > 0 && // Recheck the continuation condition before performing another pass.
@@ -239,7 +239,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            MoveSelectionResult selected =
+            MoveSelectionResult selected = // Keep the selected local to the operation that uses it below.
                 SelectMove( // Compute selected from the inputs supplied in the following call.
                     ref current, // Use the incumbent solution when determining the next selection.
                     currentFitness, // Use the current fitness when determining the next selection.
@@ -269,7 +269,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     "neighborhood exposed no target-directed move."); // Include this value in the accumulated sum.
             } // Continue into the operation only when the guard permits it.
 
-            TMove selectedMove = selected.Move;
+            TMove selectedMove = selected.Move; // Keep the selected move local to the operation that uses it below.
 
             _moveOperator.Apply(ref current, in selectedMove); // Apply the prepared operation through Apply at this point.
 
@@ -338,10 +338,10 @@ public sealed class AdvancedPathRelinkingProcedure<
         int maximumPathSteps, // Receive the maximum path steps through the int contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the local state needed to produce the result of RunMixed.
-        TSolution left = solutionCloner.Clone(initiatingSolution);
-        TSolution right = solutionCloner.Clone(guidingSolution);
-        double leftFitness = initiatingFitness;
-        double rightFitness = guidingFitness;
+        TSolution left = solutionCloner.Clone(initiatingSolution); // Keep the left local to the operation that uses it below.
+        TSolution right = solutionCloner.Clone(guidingSolution); // Keep the right local to the operation that uses it below.
+        double leftFitness = initiatingFitness; // Keep the left fitness local to the operation that uses it below.
+        double rightFitness = guidingFitness; // Keep the right fitness local to the operation that uses it below.
 
         TSolution best;
         double bestFitness;
@@ -360,11 +360,11 @@ public sealed class AdvancedPathRelinkingProcedure<
         int currentDistance = // Retain the current distance for the comparison or update below.
             GetValidatedDistance(in left, in right, context.Problem); // Use the result of GetValidatedDistance as the current distance for subsequent work.
         int initialDistance = currentDistance; // Retain the initial distance for the comparison or update below.
-        int requiredReduction = RequiredReduction(initialDistance, options.PathFraction);
+        int requiredReduction = RequiredReduction(initialDistance, options.PathFraction); // Keep the required reduction local to the operation that uses it below.
 
-        int pathSteps = 0;
+        int pathSteps = 0; // Keep the path steps local to the operation that uses it below.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
-        bool advanceLeft = true;
+        bool advanceLeft = true; // Keep the advance left local to the operation that uses it below.
 
         while (currentDistance > 0 && // Recheck the continuation condition before performing another pass.
                pathSteps < maximumPathSteps &&
@@ -417,7 +417,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     "the active endpoint exposed no target-directed move."); // Include this value in the accumulated sum.
             } // Continue into the operation only when the guard permits it.
 
-            TMove selectedMove = selected.Move;
+            TMove selectedMove = selected.Move; // Keep the selected move local to the operation that uses it below.
 
             if (advanceLeft) // Use the advance left flag to select this path.
             { // Keep the work that requires this condition separate from its alternative.
@@ -540,12 +540,12 @@ public sealed class AdvancedPathRelinkingProcedure<
         OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        TEnumerator enumerator =
+        TEnumerator enumerator = // Keep the enumerator local to the operation that uses it below.
             _neighborhood.GetEnumerator(in current, in target, context.Problem); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
-        bool selected = false;
-        TMove selectedMove = default!;
-        double selectedFitness = currentFitness;
+        bool selected = false; // Keep the selected local to the operation that uses it below.
+        TMove selectedMove = default!; // Keep the selected move local to the operation that uses it below.
+        double selectedFitness = currentFitness; // Keep the selected fitness local to the operation that uses it below.
         long selectedEvaluationIndex = 0; // Record the selected evaluation index for later lookup or update.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
@@ -565,7 +565,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             candidateEvaluations++; // Advance the number of candidate objective calls after accounting for the current item.
 
-            StoppingDecision probeStop = context.EvaluateStopping();
+            StoppingDecision probeStop = context.EvaluateStopping(); // Keep the probe stop local to the operation that uses it below.
             if (probeStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return new MoveSelectionResult( // Package this path's result using MoveSelectionResult.
@@ -607,14 +607,14 @@ public sealed class AdvancedPathRelinkingProcedure<
         CandidateProbe[] buffer = // Compute the search workspace once for the operations that follow.
             ArrayPool<CandidateProbe>.Shared.Rent(16); // Compute the search workspace using the operation and inputs below.
 
-        int count = 0;
+        int count = 0; // Keep the count local to the operation that uses it below.
         double best = 0.0; // Initialize the best solution retained so far before accumulating contributions.
-        double worst = 0.0;
+        double worst = 0.0; // Keep the worst local to the operation that uses it below.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         try
         { // Protect this work with the cleanup that follows.
-            TEnumerator enumerator =
+            TEnumerator enumerator = // Keep the enumerator local to the operation that uses it below.
                 _neighborhood.GetEnumerator(in current, in target, context.Problem); // Use the result of GetEnumerator as the enumerator for subsequent work.
 
             while (enumerator.MoveNext(out TMove move)) // Recheck the continuation condition before performing another pass.
@@ -639,7 +639,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
                 candidateEvaluations++; // Advance the number of candidate objective calls after accounting for the current item.
 
-                StoppingDecision probeStop = context.EvaluateStopping();
+                StoppingDecision probeStop = context.EvaluateStopping(); // Keep the probe stop local to the operation that uses it below.
                 if (probeStop.ShouldStop)
                 { // Honor the current stop decision before attempting more search work.
                     return new MoveSelectionResult( // Package this path's result using MoveSelectionResult.
@@ -653,7 +653,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
                 if (count == buffer.Length) // Apply the case that requires these values to match.
                 { // Apply the case selected by the size of the inputs or current state.
-                    CandidateProbe[] larger =
+                    CandidateProbe[] larger = // Keep the larger local to the operation that uses it below.
                         ArrayPool<CandidateProbe>.Shared.Rent(buffer.Length * 2); // Use the result of Rent as the larger for subsequent work.
 
                     Array.Copy(buffer, larger, count);
@@ -694,7 +694,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     StoppingDecision.Continue("NoTargetDirectedMove")); // Use the value computed by Continue as an input to MoveSelectionResult.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            double threshold =
+            double threshold = // Keep the threshold local to the operation that uses it below.
                 context.Problem.Sense == OptimizationSense.Minimize // Resolve the decision threshold using the condition that selects the appropriate value.
                     ? best + alpha * (worst - best) // Use this value when the preceding condition holds.
                     : best - alpha * (best - worst); // Use this alternative when the preceding condition fails.
@@ -714,11 +714,11 @@ public sealed class AdvancedPathRelinkingProcedure<
                     "The greedy-randomized path-relinking restricted candidate list is empty."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            int selectedOrdinal = context.Random.NextInt32(eligibleCount);
+            int selectedOrdinal = context.Random.NextInt32(eligibleCount); // Keep the selected ordinal local to the operation that uses it below.
 
             for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                CandidateProbe probe = buffer[i];
+                CandidateProbe probe = buffer[i]; // Keep the probe local to the operation that uses it below.
                 if (!IsEligible(probe.Fitness, threshold, context.Problem.Sense)) // Handle the case rejected by the predicate.
                 { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this entry out of the remaining work for the current pass.
@@ -781,7 +781,7 @@ public sealed class AdvancedPathRelinkingProcedure<
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        TSolution snapshot = solutionCloner.Clone(solution);
+        TSolution snapshot = solutionCloner.Clone(solution); // Keep the snapshot local to the operation that uses it below.
         context.PromoteOwnedExternalProbeSnapshot(snapshot, fitness, evaluationIndex);
     } // Return control to the caller after PromoteVisitedProbe completes.
 
@@ -823,12 +823,12 @@ public sealed class AdvancedPathRelinkingProcedure<
             return candidateFitness; // Return the proposed fitness to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        TUndo undo = _moveOperator.CaptureUndo(in solution, in move);
+        TUndo undo = _moveOperator.CaptureUndo(in solution, in move); // Keep the undo local to the operation that uses it below.
         _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
         try
         { // Protect this work with the cleanup that follows.
-            double evaluatedFitness = problem.Evaluate(solution);
+            double evaluatedFitness = problem.Evaluate(solution); // Keep the evaluated fitness local to the operation that uses it below.
 
             if (double.IsNaN(evaluatedFitness)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -844,7 +844,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         } // Complete cleanup before control leaves the protected operation.
     } // Finish this evaluation path before returning control to the caller.
 
-    private static void ValidateCommon(
+    private static void ValidateCommon( // Check the supplied state or options before letting downstream operations use them.
         double initiatingFitness, // Receive the initiating fitness through the double contract.
         OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.

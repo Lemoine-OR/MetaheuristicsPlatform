@@ -14,12 +14,12 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     [InlineData(80, 32, true)] // Supply one fixed input case to the parameterized test.
     [InlineData(32, 64, true)] // Supply one fixed input case to the parameterized test.
     [InlineData(128, 16, true)] // Supply one fixed input case to the parameterized test.
-    public void ReferenceSixteenThreadPolicy_MatchesCalibration(
+    public void ReferenceSixteenThreadPolicy_MatchesCalibration( // Verify the scenario for reference sixteen thread policy matches calibration.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int dimension, // Use the coordinate count of the representation processed by this operation.
         bool expected) // Receive the expected through the bool contract.
     { // Set up the input and exercise the contract under test.
-        bool actual =
+        bool actual = // Keep the actual local to the operation that uses it below.
             DeAutoExecutionPolicy.ShouldParallelize( // Compute actual from the inputs supplied in the following call.
                 populationSize, // Pass the active population size to ShouldParallelize.
                 dimension, // Pass the number of decision coordinates to ShouldParallelize.
@@ -31,7 +31,7 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ReferenceSixteenThreadThresholds_AreExpected()
+    public void ReferenceSixteenThreadThresholds_AreExpected() // Verify the scenario for reference sixteen thread thresholds are expected.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             32, // Supply the expected value from the fixture's contract.
@@ -48,7 +48,7 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     [InlineData(1)] // Supply one fixed input case to the parameterized test.
     [InlineData(0)] // Supply one fixed input case to the parameterized test.
     [InlineData(-1)] // Supply one fixed input case to the parameterized test.
-    public void OneOrInvalidProcessorCount_DoesNotParallelize(
+    public void OneOrInvalidProcessorCount_DoesNotParallelize( // Verify the scenario for one or invalid processor count does not parallelize.
         int processorCount) // Use the caller's processor count to scope this operation.
     { // Set up the input and exercise the contract under test.
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
@@ -59,9 +59,9 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExplicitMinimumParallelWork_RemainsAnOverride()
+    public void ExplicitMinimumParallelWork_RemainsAnOverride() // Verify the scenario for explicit minimum parallel work remains an override.
     { // Set up the input and exercise the contract under test.
-        var options =
+        var options = // Keep the options local to the operation that uses it below.
             new DeExecutionOptions // Construct the value used for the configured execution controls before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.

@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks together.
-    private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
+    private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters = // Retain the fixture's parameters for use across its operations.
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             SegmentLength = 100, // Set the constructed object's segment length before using it.
@@ -18,7 +18,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
     [Benchmark] // Include this operation in the benchmark workload.
     public int AlphaUcbPairSelection()
     { // Enter the measured operation after fixture setup.
-        IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
+        IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new AlphaUcbOperatorPairSelectionStrategy( // Compute session from the inputs supplied in the following call.
                 alpha: 0.05) // Set the alpha input explicitly for AlphaUcbOperatorPairSelectionStrategy.
                 .CreateSession(
@@ -26,16 +26,16 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                     6, // Use this fixed numeric input at argument 2 of CreateSession.
                     _parameters); // Use the method-specific settings when building the requested state or component.
 
-        var random =
+        var random = // Keep the random local to the operation that uses it below.
             new Xoshiro256StarStarRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
                 123456UL); // Supply this fixed value at argument 1 of Xoshiro256StarStarRandomSource.
 
-        int checksum =
-            0;
+        int checksum = // Keep the checksum local to the operation that uses it below.
+            0; // Provide the initial value for the checksum.
 
         for (int iteration = 1; iteration <= 1000; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
-            AdaptiveLargeNeighborhoodOperatorSelection selection =
+            AdaptiveLargeNeighborhoodOperatorSelection selection = // Keep the selection local to the operation that uses it below.
                 session.Select( // Compute selection from the inputs supplied in the following call.
                     random, // Continue sampling from the stream supplied by the caller.
                     iteration); // Use the current iteration index when determining the next selection.
@@ -58,23 +58,23 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
     [Benchmark] // Include this operation in the benchmark workload.
     public int PairCoupledSegmentedRouletteSelection()
     { // Enter the measured operation after fixture setup.
-        IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
+        IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy() // Use the result of CreateSession as the session for subsequent work.
                 .CreateSession(
                     8, // Use this fixed numeric input at argument 1 of CreateSession.
                     6, // Use this fixed numeric input at argument 2 of CreateSession.
                     _parameters); // Use the method-specific settings when building the requested state or component.
 
-        var random =
+        var random = // Keep the random local to the operation that uses it below.
             new Xoshiro256StarStarRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
                 123456UL); // Supply this fixed value at argument 1 of Xoshiro256StarStarRandomSource.
 
-        int checksum =
-            0;
+        int checksum = // Keep the checksum local to the operation that uses it below.
+            0; // Provide the initial value for the checksum.
 
         for (int iteration = 1; iteration <= 1000; iteration++) // Process the indexed range using iteration to select the current entry.
         { // Process the current item selected by the iteration index.
-            AdaptiveLargeNeighborhoodOperatorSelection selection =
+            AdaptiveLargeNeighborhoodOperatorSelection selection = // Keep the selection local to the operation that uses it below.
                 session.Select( // Compute selection from the inputs supplied in the following call.
                     random, // Continue sampling from the stream supplied by the caller.
                     iteration); // Use the current iteration index when determining the next selection.

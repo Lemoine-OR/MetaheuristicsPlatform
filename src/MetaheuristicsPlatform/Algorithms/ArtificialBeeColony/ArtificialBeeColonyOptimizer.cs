@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.ArtificialBeeColony; // Keep the fol
 /// Canonical continuous Artificial Bee Colony algorithm of Karaboga and Basturk.
 /// </summary>
 public sealed class ArtificialBeeColonyOptimizer :
-    IMetaheuristic<double[], ArtificialBeeColonyParameters>
+    IMetaheuristic<double[], ArtificialBeeColonyParameters> // Provide the IMetaheuristic<double[], ArtificialBeeColonyParameters> contract through this implementation.
 { // Keep the implementation and owned state for ArtificialBeeColonyOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -69,7 +69,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 "Artificial Bee Colony requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             continuousProblem.SearchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
@@ -81,13 +81,13 @@ public sealed class ArtificialBeeColonyOptimizer :
         int sourceCount = // Track the source count separately from the candidate data.
             parameters.FoodSourceCount; // Read the current food source count into the local source count.
 
-        int abandonmentLimit =
+        int abandonmentLimit = // Keep the abandonment limit local to the operation that uses it below.
             ResolveAbandonmentLimit( // Compute abandonment limit from the inputs supplied in the following call.
                 parameters, // Pass the method-specific settings to ResolveAbandonmentLimit.
                 sourceCount, // Use the current source count for ResolveAbandonmentLimit.
                 dimension); // Pass the number of decision coordinates to ResolveAbandonmentLimit.
 
-        double[][] sources =
+        double[][] sources = // Keep the sources local to the operation that uses it below.
             new double[sourceCount][]; // Reserve the ordered storage for sources before its entries are used.
 
         double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
@@ -96,7 +96,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         int[] trials = // Allocate storage for the trial population before filling its entries.
             new int[sourceCount]; // Allocate the array that will hold the trial population.
 
-        double[] selectionWeights =
+        double[] selectionWeights = // Keep the selection weights local to the operation that uses it below.
             new double[sourceCount]; // Reserve the ordered storage for selection weights before its entries are used.
 
         double[] candidate = // Allocate storage for the candidate solution before filling its entries.
@@ -118,7 +118,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        ArtificialBeeColonyState state =
+        ArtificialBeeColonyState state = // Keep the state local to the operation that uses it below.
             new( // Construct the value that holds the current algorithm state.
                 Cycle: 0, // Set the cycle input explicitly for the target-typed constructor.
                 Phase: ArtificialBeeColonyPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
@@ -155,7 +155,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             } // Keep the early return scoped to a positive stop decision.
         } // Finish the current indexed update before advancing i.
 
-        int scoutReinitializations = 0;
+        int scoutReinitializations = 0; // Keep the scout reinitializations local to the operation that uses it below.
 
         for (int cycle = 1; // Process the indexed range using cycle to select the current entry.
              cycle <= parameters.MaximumCycles; // Keep this pass within the range ending at parameters.MaximumCycles.
@@ -163,7 +163,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         { // Process the current item selected by the cycle index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double? cycleBest = null;
+            double? cycleBest = null; // Keep the cycle best local to the operation that uses it below.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new ArtificialBeeColonyState(
@@ -237,7 +237,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                  onlooker < sourceCount; // Keep this pass within the range ending at sourceCount.
                  onlooker++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the onlooker index.
-                int source =
+                int source = // Keep the source local to the operation that uses it below.
                     SelectSource( // Compute source from the inputs supplied in the following call.
                         selectionWeights, // Carry the computed selection weights into SelectSource.
                         context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -345,7 +345,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 cycleBest, // Supply cycleBest as input 1 to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision cycleStop =
+            StoppingDecision cycleStop = // Keep the cycle stop local to the operation that uses it below.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
@@ -374,7 +374,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             return parameters.AbandonmentLimit; // Expose the resulting abandonment limit to the caller.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        long derived =
+        long derived = // Keep the derived local to the operation that uses it below.
             (long)sourceCount * // Use this value as a factor in the product.
             dimension; // Use the number of decision coordinates in the multiplicative term.
 
@@ -397,7 +397,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         int sourceCount = // Track the source count separately from the candidate data.
             sources.Length; // Read the current length into the local source count.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         Array.Copy(
@@ -405,7 +405,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             candidate, // Pass the candidate solution to Copy.
             dimension); // Pass the number of decision coordinates to Copy.
 
-        int partner =
+        int partner = // Keep the partner local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 sourceCount - 1); // Set the exclusive upper endpoint of the integer draw.
 
@@ -414,11 +414,11 @@ public sealed class ArtificialBeeColonyOptimizer :
             partner++;
         } // Rejoin the enclosing operation after handling this condition.
 
-        int coordinate =
+        int coordinate = // Keep the coordinate local to the operation that uses it below.
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 dimension); // Pass the number of decision coordinates to NextInt32.
 
-        double phi =
+        double phi = // Keep the phi local to the operation that uses it below.
             (2.0 * // Use this value as the starting value of the difference.
              random.NextDouble()) - // Draw the stochastic input from the current random source.
             1.0; // Subtract this value from the first term.
@@ -469,7 +469,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         Span<double> weights) // Use the configured weight data supplied by the caller.
     { // Limit intermediate state for BuildSelectionWeights to the current operation.
-        double maxFitness = 0.0;
+        double maxFitness = 0.0; // Keep the max fitness local to the operation that uses it below.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
              i < objectiveValues.Length; // Keep this pass within the range ending at objectiveValues.Length.
@@ -496,7 +496,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish handling numerical validity before rejoining the common path.
 
-        double scaledSum = 0.0;
+        double scaledSum = 0.0; // Keep the scaled sum local to the operation that uses it below.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
              i < weights.Length; // Keep this pass within the range ending at weights.Length.
@@ -520,7 +520,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         double objective, // Use the objective value supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of CanonicalFitness.
-        double cost =
+        double cost = // Keep the cost local to the operation that uses it below.
             sense == OptimizationSense.Minimize // Resolve cost using the condition that selects the appropriate value.
                 ? objective // Use this value when the preceding condition holds.
                 : -objective; // Use this alternative when the preceding condition fails.
@@ -558,11 +558,11 @@ public sealed class ArtificialBeeColonyOptimizer :
                 weights.Length); // Set the exclusive upper endpoint of the integer draw.
         } // Finish handling numerical validity before rejoining the common path.
 
-        double threshold =
+        double threshold = // Keep the threshold local to the operation that uses it below.
             random.NextDouble() * // Compute the decision threshold using the operation and inputs below.
             sum; // Use the running sum in the multiplicative term.
 
-        double cumulative = 0.0;
+        double cumulative = 0.0; // Keep the cumulative local to the operation that uses it below.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
              i < weights.Length; // Keep this pass within the range ending at weights.Length.
@@ -603,7 +603,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindAbandonedSource after resolving its result or failure path.
 
-    private static double? UpdateBest(
+    private static double? UpdateBest( // Apply the next best update within this operation.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double? current, // Use the incumbent solution supplied by the caller.
         double candidate) // Use the candidate solution supplied by the caller.

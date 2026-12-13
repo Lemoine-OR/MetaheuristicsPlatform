@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.RENS; // Keep the foll
 /// <summary>Implements Relaxation Enforced Neighborhood Search for the platform.</summary>
 /// <remarks>Catalog applicability: MIP/MINLP-style domains exposing a relaxation and exact restricted solve.</remarks>
 public sealed class RensMatheuristicOptimizer :
-    IExactRepairMatheuristicOptimizer<RensMatheuristicParameters>
+    IExactRepairMatheuristicOptimizer<RensMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<RensMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for RensMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,11 +63,11 @@ public sealed class RensMatheuristicOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(1);
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(1); // Keep the trace local to the operation that uses it below.
 
-        MatheuristicSolveResult relaxationResult =
+        MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain, // Supply domain as input 1 to SolveRelaxation.
                 new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
@@ -76,31 +76,31 @@ public sealed class RensMatheuristicOptimizer :
 
         if (relaxationResult.HasSolution)
         { // Keep the work that depends on this condition within the guarded path.
-            MatheuristicPoint relaxation =
-                relaxationResult.Point ??
+            MatheuristicPoint relaxation = // Keep the relaxation local to the operation that uses it below.
+                relaxationResult.Point ?? // Provide the initial value for the relaxation.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "RENS relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-            ExactRepairRequest request =
+            ExactRepairRequest request = // Keep the request local to the operation that uses it below.
                 BuildRensBounds( // Compute request from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to BuildRensBounds.
                     relaxation, // Supply relaxation as input 2 to BuildRensBounds.
                     parameters.IntegralityTolerance, // Use the configured integrality tolerance for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
-            MatheuristicSolveResult exactResult =
+            MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     request, // Supply request as input 2 to SolveExact.
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("rens-optimal-rounding");
+            trace.Add("rens-optimal-rounding"); // Retain the supplied entry in the destination collection.
 
             if (exactResult.HasSolution)
             { // Keep the work that depends on this condition within the guarded path.
-                MatheuristicPoint candidate =
-                    exactResult.Point ??
+                MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                    exactResult.Point ?? // Provide the initial value for the candidate.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "RENS exact rounding returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
@@ -124,8 +124,8 @@ public sealed class RensMatheuristicOptimizer :
         double tolerance, // Receive the tolerance through the double contract.
         int nodeLimit) // Use the caller's node limit to scope this operation.
     { // Prepare the local state needed to produce the result of BuildRensBounds.
-        Dictionary<int, double> fixings = new();
-        Dictionary<int, MatheuristicVariableBound> bounds = new();
+        Dictionary<int, double> fixings = new(); // Keep the fixings local to the operation that uses it below.
+        Dictionary<int, MatheuristicVariableBound> bounds = new(); // Keep the bounds local to the operation that uses it below.
 
         for (int index = 0; index < domain.VariableKinds.Count; index++) // Process the indexed range using index to select the current entry.
         { // Process the current item selected by the index index.
@@ -133,10 +133,10 @@ public sealed class RensMatheuristicOptimizer :
                     MatheuristicVariableKind.Continuous) // Compare the preceding value against this reference.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            double value =
-                relaxation.Values[index];
+            double value = // Keep the value local to the operation that uses it below.
+                relaxation.Values[index]; // Provide the initial value for the value.
 
-            double rounded =
+            double rounded = // Keep the rounded local to the operation that uses it below.
                 Math.Round( // Compute rounded from the inputs supplied in the following call.
                     value, // Supply value as input 1 to Round.
                     MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.

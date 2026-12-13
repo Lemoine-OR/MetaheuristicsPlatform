@@ -22,6 +22,6 @@ public sealed record PsoTopologyDescriptor
     /// <summary>Optional notes on the implementation and its relationship to the published method.</summary>
     public string? Notes { get; init; } // Optional notes on the implementation and its relationship to the published method.
     /// <summary>Scientific references associated with the component.</summary>
-    public IReadOnlyList<ScientificReference> References { get; init; } =
+    public IReadOnlyList<ScientificReference> References { get; init; } = // Expose the references through this member.
         Array.Empty<ScientificReference>();
 } // End the scope of the members that make up PsoTopologyDescriptor.

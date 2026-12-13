@@ -9,7 +9,7 @@ public sealed class LocalSearchParameters : IMetaheuristicParameters
     public int MaximumAcceptedMoves { get; init; } = int.MaxValue; // Maximum number of improving moves accepted by the standalone descent.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumAcceptedMoves <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -25,10 +25,10 @@ public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
     /// Maximum number of independently generated starts. This is an algorithmic safety cap;
     /// problem-dependent stopping criteria remain available through the common platform lifecycle.
     /// </summary>
-    public int MaximumStarts { get; init; } = 32;
+    public int MaximumStarts { get; init; } = 32; // Expose the maximum starts through this member.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumStarts <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -43,14 +43,14 @@ public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
     /// <summary>
     /// Maximum number of perturbation/local-search cycles after the initial descent.
     /// </summary>
-    public int MaximumIterations { get; init; } = 100;
+    public int MaximumIterations { get; init; } = 100; // Expose the maximum iterations through this member.
 
     /// <summary>Built-in incumbent acceptance rule.</summary>
-    public NeighborhoodAcceptanceKind Acceptance { get; init; } =
+    public NeighborhoodAcceptanceKind Acceptance { get; init; } = // Expose the acceptance through this member.
         NeighborhoodAcceptanceKind.ImprovingOnly;
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
         { // Stop at the input or state boundary when the preceding guard fails.

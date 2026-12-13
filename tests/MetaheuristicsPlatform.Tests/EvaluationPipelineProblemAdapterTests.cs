@@ -8,9 +8,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineProblemAdapterTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BaldwinianPipeline_CanBeUsedAsStandardOptimizationProblem()
+    public void BaldwinianPipeline_CanBeUsedAsStandardOptimizationProblem() // Verify the scenario for baldwinian pipeline can be used as standard optimization problem.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -25,11 +25,11 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value = 1; // Update the value on the existing instance.
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
                     ImprovementFeedbackMode.Baldwinian);
 
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new EvaluationPipelineProblemAdapter<int, MutableSolution>( // Construct the value used for the problem definition before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 pipeline); // Supply pipeline as input 2 to EvaluationPipelineProblemAdapter<int, MutableSolution>.
@@ -40,9 +40,9 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LamarckianPipeline_IsRejectedByValueOnlyProblemAdapter()
+    public void LamarckianPipeline_IsRejectedByValueOnlyProblemAdapter() // Verify the scenario for lamarckian pipeline is rejected by value only problem adapter.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -81,6 +81,6 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
             Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.
 
-        internal int Value { get; set; }
+        internal int Value { get; set; } // Expose the value through this member.
     } // End the fixture scope for MutableSolution.
 } // End the fixture scope for EvaluationPipelineProblemAdapterTests.

@@ -6,9 +6,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeArchiveTrimTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TrimToCountShrinksWithoutChangingStorageCapacity()
+    public void TrimToCountShrinksWithoutChangingStorageCapacity() // Verify the scenario for trim to count shrinks without changing storage capacity.
     { // Set up the input and exercise the contract under test.
-        var archive =
+        var archive = // Keep the archive local to the operation that uses it below.
             new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
                 capacity: 10, // Set the capacity input explicitly for DeExternalArchive.
                 dimension: 2); // Set the dimension input explicitly for DeExternalArchive.
@@ -22,14 +22,14 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
              i < 10; // Keep this pass within the range ending at 10.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            double[] vector =
+            double[] vector = // Keep the vector local to the operation that uses it below.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     (double)i,
                     (double)(-i)
                 }; // Complete the ordered fixture data before the next operation.
 
-            archive.Add(
+            archive.Add( // Retain the supplied entry in the destination collection.
                 vector, // Supply vector as input 1 to Add.
                 random); // Pass the caller's random stream to Add.
         } // Finish the current indexed update before advancing i.

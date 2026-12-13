@@ -20,7 +20,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version][string]$version.version -lt [version]"0.55.0") { # Check the repository version against the guard used by this validator.
@@ -29,14 +29,14 @@ if ([version][string]$version.version -lt [version]"0.55.0") { # Check the repos
 
 $requiredFiles = # Collect the required files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchOptimizer.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchParameters.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchState.cs",
-        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs",
-        "tests\MetaheuristicsPlatform.Tests\HarmonySearchTests.cs",
-        "benchmarks\MetaheuristicsPlatform.Benchmarks\HarmonySearchBenchmarks.cs",
-        "docs\pages\algorithms\harmony-search-geem-kim-loganathan-2001.md",
-        "docs\pages\families\other-metaheuristics.md"
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchParameters.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchState.cs", # Identify the source or generated artifact consumed by this operation.
+        "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs", # Identify the source or generated artifact consumed by this operation.
+        "tests\MetaheuristicsPlatform.Tests\HarmonySearchTests.cs", # Identify the source or generated artifact consumed by this operation.
+        "benchmarks\MetaheuristicsPlatform.Benchmarks\HarmonySearchBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+        "docs\pages\algorithms\harmony-search-geem-kim-loganathan-2001.md", # Identify the source or generated artifact consumed by this operation.
+        "docs\pages\families\other-metaheuristics.md" # Identify the source or generated artifact consumed by this operation.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) { # Handle each entry in the supplied collection before moving to the next one.
@@ -45,20 +45,20 @@ foreach ($relative in $requiredFiles) { # Handle each entry in the supplied coll
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchOptimizer.cs" # Compute the value assigned to the optimizer.
 
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchParameters.cs"
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchParameters.cs" # Compute the value assigned to the parameters.
 
-$references =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs"
+$references = # Set the references for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs" # Compute the value assigned to the references.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\HarmonySearchTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\HarmonySearchTests.cs" # Compute the value assigned to the tests.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\harmony-search-geem-kim-loganathan-2001.md"
+    Read-Utf8 "docs\pages\algorithms\harmony-search-geem-kim-loganathan-2001.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.HarmonySearch",
@@ -79,9 +79,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($doi in @(
-    "10.1177/003754970107600201",
-    "10.1016/j.amc.2006.11.033",
-    "10.1016/j.amc.2007.09.004"
+    "10.1177/003754970107600201", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.amc.2006.11.033", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.amc.2007.09.004" # Provide the recorded publication DOI for the current documentation entry.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Harmony Search validation: scientific DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
@@ -97,12 +97,12 @@ if (-not $tests.Contains("SameSeedProducesSameResult") -or
 } # Continue only after the expected content has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$matchItems =
+$matchItems = # Set the match items for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
             "harmony-search-geem-kim-loganathan-2001"
@@ -114,10 +114,10 @@ if ($matchItems.Count -ne 1) { # Check the number of matching entries before usi
 } # Continue only with the expected number of matches.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    $matchItems[0]
+    $matchItems[0] # Compute the value assigned to the entry.
 
 if ([string]$entry.doi -ne
-    "10.1177/003754970107600201") {
+    "10.1177/003754970107600201") { # Provide the recorded publication DOI for the current documentation entry.
 
     throw "Harmony Search validation: primary DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -133,8 +133,8 @@ if (-not ([string]$entry.update).Contains("\begin{aligned}")) { # Check that thi
 } # Continue only after the expected content has been found.
 
 if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
 
     throw ( # Report the missing marker so the affected input can be identified.
         "Harmony Search validation: scientific page contains doubled Doxygen/TeX " +
@@ -156,9 +156,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1177/003754970107600201",
-    "10.1016/j.amc.2006.11.033",
-    "10.1016/j.amc.2007.09.004",
+    "10.1177/003754970107600201", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.amc.2006.11.033", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1016/j.amc.2007.09.004", # Provide the recorded publication DOI for the current documentation entry.
     "absolute bandwidth",
     "separate public identity since v0.56.0",
     "separate public identity since v0.57.0"
@@ -168,6 +168,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Harmony Search validation passed: canonical 2001 HS unchanged; IHS 2007 and GHS 2008 remain separate public identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

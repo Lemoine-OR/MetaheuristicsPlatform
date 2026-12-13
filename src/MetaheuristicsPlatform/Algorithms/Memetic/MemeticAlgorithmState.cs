@@ -18,8 +18,8 @@ public readonly record struct MemeticAlgorithmState(
     MemeticLearningMode LearningMode) // Receive the learning mode through the MemeticLearningMode contract.
 { // Keep the implementation and owned state for MemeticAlgorithmState within this type.
     /// <summary>The proportion of local-search attempts that improved their candidates.</summary>
-    public double LocalSearchSuccessRate =>
-        LocalSearchInvocations == 0
+    public double LocalSearchSuccessRate => // Expose the local search success rate through this member.
+        LocalSearchInvocations == 0 // Resolve the value returned as the local search success rate.
             ? 0.0 // Use this value when the preceding condition holds.
             : (double)SuccessfulLocalSearches / // Use this alternative when the preceding condition fails.
               LocalSearchInvocations; // Use this denominator to scale the numerator.

@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Spea2; // Keep the fo
 /// <summary>Implements SPEA2 for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class Spea2Optimizer :
-    IMultiobjectiveOptimizer<Spea2Parameters>
+    IMultiobjectiveOptimizer<Spea2Parameters> // Provide the IMultiobjectiveOptimizer<Spea2Parameters> contract through this implementation.
 { // Keep the implementation and owned state for Spea2Optimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -56,9 +56,9 @@ public sealed class Spea2Optimizer :
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        List<MoCandidate> archive = new();
+        List<MoCandidate> archive = new(); // Keep the archive local to the operation that uses it below.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -69,7 +69,7 @@ public sealed class Spea2Optimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            List<MoCandidate> union =
+            List<MoCandidate> union = // Keep the union local to the operation that uses it below.
                 new(population.Count + archive.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population); // Append the supplied group of entries in one operation.
@@ -89,25 +89,25 @@ public sealed class Spea2Optimizer :
                 archive, // Supply the donor or solution archive to the evaluation operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            List<MoCandidate> offspring =
+            List<MoCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < // Recheck the continuation condition before performing another pass.
                    parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate first =
-                    archive[
+                MoCandidate first = // Keep the first local to the operation that uses it below.
+                    archive[ // Provide the initial value for the first.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             archive, // Supply the donor or solution archive to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                MoCandidate second =
-                    archive[
+                MoCandidate second = // Keep the second local to the operation that uses it below.
+                    archive[ // Provide the initial value for the second.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             archive, // Supply the donor or solution archive to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position, // Use first's position as an input to SbxChild.
                         second.Position, // Use second's position as an input to SbxChild.
@@ -123,9 +123,9 @@ public sealed class Spea2Optimizer :
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
@@ -148,8 +148,8 @@ public sealed class Spea2Optimizer :
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignFitness to the current operation.
-        int n = candidates.Count;
-        int[] strength = new int[n];
+        int n = candidates.Count; // Keep the n local to the operation that uses it below.
+        int[] strength = new int[n]; // Keep the strength local to the operation that uses it below.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
             for (int j = 0; j < n; j++) // Process the indexed range using j to select the current entry.
@@ -162,7 +162,7 @@ public sealed class Spea2Optimizer :
 
         // Array-backed senses have no user-defined indexer. Keep the original
         // distance path for custom collections.
-        double[][]? normalized = null;
+        double[][]? normalized = null; // Keep the normalized local to the operation that uses it below.
         if (n > 1 && senses is OptimizationSense[]) // Require all the stated predicates before taking this branch.
         { // Keep the work that depends on this condition within the guarded path.
             normalized = new double[n][]; // Set the normalized for later work on this path.
@@ -172,14 +172,14 @@ public sealed class Spea2Optimizer :
         } // Rejoin the enclosing operation after handling this condition.
 
 
-        int k =
+        int k = // Keep the k local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Sqrt(n)); // Compare against this second value before choosing the max.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            double raw = 0.0;
+            double raw = 0.0; // Keep the raw local to the operation that uses it below.
 
             for (int j = 0; j < n; j++) // Process the indexed range using j to select the current entry.
                 if (i != j && // Require all the stated predicates before taking this branch.
@@ -189,14 +189,14 @@ public sealed class Spea2Optimizer :
                         senses) < 0) // Interpret each objective coordinate in its own optimization direction.
                     raw += strength[j]; // Accumulate this contribution in the raw.
 
-            List<double> distances = new();
+            List<double> distances = new(); // Keep the distances local to the operation that uses it below.
 
             for (int j = 0; j < n; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
                 if (i == j) // Apply the case that requires these values to match.
                     continue; // Leave this entry out of the remaining work for the current pass.
 
-                distances.Add(
+                distances.Add( // Retain the supplied entry in the destination collection.
                     normalized is null // Select the argument value according to the condition of this call path.
                         ? MultiobjectiveAdvancedToolkit.ObjectiveDistance( // Use this value when the preceding condition holds.
                             candidates[i], candidates[j], candidates, senses) // Pass the selected entry from candidates to ObjectiveDistance.
@@ -206,7 +206,7 @@ public sealed class Spea2Optimizer :
 
             distances.Sort(); // Order the supplied entries before the next selection or lookup.
 
-            double sigma =
+            double sigma = // Keep the sigma local to the operation that uses it below.
                 distances.Count == 0 // Resolve sigma using the condition that selects the appropriate value.
                     ? double.PositiveInfinity // Use this value when the preceding condition holds.
                     : distances[ // Use this alternative when the preceding condition fails.
@@ -214,7 +214,7 @@ public sealed class Spea2Optimizer :
                             k - 1, // Use this as the first value in the min comparison.
                             distances.Count - 1)]; // Compare against this second value before choosing the min.
 
-            double density =
+            double density = // Keep the density local to the operation that uses it below.
                 1.0 / // Use this value as the numerator.
                 (sigma + 2.0); // Use this denominator to scale the numerator.
 
@@ -228,7 +228,7 @@ public sealed class Spea2Optimizer :
         int archiveSize, // Use the caller's archive size to scope this operation.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
-        List<MoCandidate> selected =
+        List<MoCandidate> selected = // Keep the selected local to the operation that uses it below.
             union // Use the result of ToList as the selected for subsequent work.
                 .Where(candidate => candidate.Fitness < 1.0) // Keep only entries that satisfy the specified predicate.
                 .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
@@ -242,7 +242,7 @@ public sealed class Spea2Optimizer :
 
         if (selected.Count < archiveSize) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
-            IEnumerable<MoCandidate> remaining =
+            IEnumerable<MoCandidate> remaining = // Keep the remaining local to the operation that uses it below.
                 union // Use the result of OrderBy as the remaining for subsequent work.
                     .Where(candidate => candidate.Fitness >= 1.0) // Keep only entries that satisfy the specified predicate.
                     .OrderBy(candidate => candidate.Fitness); // Apply the stated ordering key to the sequence.
@@ -252,7 +252,7 @@ public sealed class Spea2Optimizer :
                 if (selected.Count >= archiveSize) // Enter this case when the value reaches the upper side of the comparison boundary.
                     break; // End the current traversal once this branch establishes its outcome.
 
-                selected.Add(
+                selected.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Clone( // Capture a copy for use independently of subsequent updates.
                         candidate)); // Pass the candidate solution to Clone.
             } // Finish the current candidate before advancing the sequence.

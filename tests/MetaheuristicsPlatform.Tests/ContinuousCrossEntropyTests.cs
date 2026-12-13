@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ContinuousCrossEntropyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ContinuousCrossEntropyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesContinuousCeStableIdAndScientificDoi()
+    public void DescriptorUsesContinuousCeStableIdAndScientificDoi() // Verify the scenario for descriptor uses continuous ce stable id and scientific doi.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ContinuousCrossEntropyOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -27,7 +27,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TwoCompleteIterationsUseExactlyTwoSamplePopulations()
+    public void TwoCompleteIterationsUseExactlyTwoSamplePopulations() // Verify the scenario for two complete iterations use exactly two sample populations.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -53,7 +53,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetStopsInsideIterationWithoutDistributionUpdate()
+    public void EvaluationBudgetStopsInsideIterationWithoutDistributionUpdate() // Verify the scenario for evaluation budget stops inside iteration without distribution update.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -93,7 +93,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidParametersAreRejected()
+    public void InvalidParametersAreRejected() // Verify the scenario for invalid parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -118,7 +118,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InitialMeanMustBelongToBoundedDomain()
+    public void InitialMeanMustBelongToBoundedDomain() // Verify the scenario for initial mean must belong to bounded domain.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -138,9 +138,9 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesContinuousCrossEntropy()
+    public void FactoryCreatesContinuousCrossEntropy() // Verify the scenario for factory creates continuous cross entropy.
     { // Set up the input and exercise the contract under test.
-        ContinuousCrossEntropyOptimizer optimizer =
+        ContinuousCrossEntropyOptimizer optimizer = // Keep the optimizer local to the operation that uses it below.
             MetaheuristicFactory.Create<ContinuousCrossEntropyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ContinuousCrossEntropy); // Use MetaheuristicAlgorithmIds's continuous cross entropy as an input to Create.
 
@@ -163,7 +163,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
         CreateSphere(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -189,7 +189,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 

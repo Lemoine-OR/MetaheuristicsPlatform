@@ -12,13 +12,13 @@ public class SmpsoBenchmarks // Keep the benchmark operation with the reusable i
     private readonly ContinuousMultiobjectiveOptimizationProblem _problem = // Share one fixed multiobjective problem across benchmark invocations.
         new( // Construct the value that holds the problem definition.
             BoundedContinuousSearchSpace.Uniform(6, 0.0, 1.0), // Use six decision coordinates in the unit interval.
-            new[] { OptimizationSense.Minimize, OptimizationSense.Minimize },
+            new[] { OptimizationSense.Minimize, OptimizationSense.Minimize }, // Minimize both objectives in the fixture's objective-vector order.
             static (ReadOnlySpan<double> x, Span<double> f) => // Read the decision vector and write objective values directly into the caller's buffer.
             { // Evaluate both objective slots directly from the decision vector.
                 f[0] = x[0]; // Use the first coordinate as the first objective in this trade-off fixture.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
                 for (int i = 1; i < x.Length; i++) sum += x[i]; // Process the indexed range using i to select the current entry.
-                double g = 1.0 + 9.0 * sum / (x.Length - 1);
+                double g = 1.0 + 9.0 * sum / (x.Length - 1); // Keep the g local to the operation that uses it below.
                 f[1] = g * (1.0 - Math.Sqrt(x[0] / g)); // Use the scaled square-root curve to define the second objective trade-off.
             }); // Finish the evaluator after filling both objective slots.
 

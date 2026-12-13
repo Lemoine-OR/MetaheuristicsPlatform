@@ -14,10 +14,10 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI: 10.1016/S0378-4371(96)00271-3.
 /// </remarks>
 public sealed class TsallisStarioloGeneralizedCoolingSchedule :
-    ISimulatedAnnealingCoolingSchedule
+    ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for TsallisStarioloGeneralizedCoolingSchedule within this type.
     private const double LogarithmicLimitTolerance =
-        1e-10;
+        1e-10; // Provide the initial value for the logarithmic limit tolerance.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="visitingQ">Generalized visiting coefficient used to compute temperature.</param>
@@ -42,8 +42,8 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     public double VisitingQ { get; } // Generalized visiting coefficient used by the cooling law.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.TsallisStariolo1996;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.TsallisStariolo1996; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
@@ -51,11 +51,11 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
-        double artificialTime =
+        double artificialTime = // Keep the artificial time local to the operation that uses it below.
             context.CompletedTemperatureLevels + // Include this value in the accumulated sum.
             1.0; // Include this value in the accumulated sum.
 
-        double qMinusOne =
+        double qMinusOne = // Keep the q minus one local to the operation that uses it below.
             VisitingQ - // Use the visiting q as the starting value of the difference.
             1.0; // Subtract this value from the first term.
 
@@ -70,13 +70,13 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
                     artificialTime); // Include the artificial time in the accumulated sum.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double numerator =
+        double numerator = // Keep the numerator local to the operation that uses it below.
             Math.Pow( // Apply the specified exponent to the supplied base.
                 2.0, // Use this fixed numeric input at argument 1 of Pow.
                 qMinusOne) - // Supply qMinusOne as input 2 to Pow.
             1.0; // Subtract this value from the first term.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             Math.Pow( // Apply the specified exponent to the supplied base.
                 1.0 + // Include this value in the accumulated sum.
                 artificialTime, // Include the artificial time in the accumulated sum.

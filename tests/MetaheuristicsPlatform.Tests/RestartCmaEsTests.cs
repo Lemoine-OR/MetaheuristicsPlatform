@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class RestartCmaEsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for RestartCmaEsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IpopDescriptorUsesCanonicalRestartReference()
+    public void IpopDescriptorUsesCanonicalRestartReference() // Verify the scenario for ipop descriptor uses canonical restart reference.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new IpopCmaEsOptimizer();
+        var optimizer = new IpopCmaEsOptimizer(); // Keep the optimizer local to the operation that uses it below.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "ipop-cma-es-auger-hansen-2005", // Supply the expected value from the fixture's contract.
@@ -26,9 +26,9 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BipopDescriptorUsesCanonicalBiPopulationReference()
+    public void BipopDescriptorUsesCanonicalBiPopulationReference() // Verify the scenario for bipop descriptor uses canonical bi population reference.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new BipopCmaEsOptimizer();
+        var optimizer = new BipopCmaEsOptimizer(); // Keep the optimizer local to the operation that uses it below.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "bipop-cma-es-hansen-2009", // Supply the expected value from the fixture's contract.
@@ -42,7 +42,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void IpopDoublesPopulationAcrossRestarts()
+    public void IpopDoublesPopulationAcrossRestarts() // Verify the scenario for ipop doubles population across restarts.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new IpopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -70,7 +70,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BipopBalancesSmallAndLargeBudgets()
+    public void BipopBalancesSmallAndLargeBudgets() // Verify the scenario for bipop balances small and large budgets.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -102,10 +102,10 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     [Theory] // Run the scenario for each supplied input case.
     [InlineData(true)] // Supply one fixed input case to the parameterized test.
     [InlineData(false)] // Supply one fixed input case to the parameterized test.
-    public void GlobalEvaluationBudgetNeverOvershootsAcrossRestarts(
+    public void GlobalEvaluationBudgetNeverOvershootsAcrossRestarts( // Verify the scenario for global evaluation budget never overshoots across restarts.
         bool bipop) // Receive the bipop through the bool contract.
     { // Set up the input and exercise the contract under test.
-        RestartCmaEsParameters parameters =
+        RestartCmaEsParameters parameters = // Keep the parameters local to the operation that uses it below.
             new() // Construct the value that holds the method-specific settings.
             { // Supply the configuration values before the constructed object is used.
                 InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
@@ -140,7 +140,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BipopIsDeterministicForSameSeed()
+    public void BipopIsDeterministicForSameSeed() // Verify the scenario for bipop is deterministic for same seed.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             RunBipop(); // Use the result of RunBipop as the first for subsequent work.
@@ -154,13 +154,13 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RestartIdsAreRegisteredByFactory()
+    public void RestartIdsAreRegisteredByFactory() // Verify the scenario for restart ids are registered by factory.
     { // Set up the input and exercise the contract under test.
-        IpopCmaEsOptimizer ipop =
+        IpopCmaEsOptimizer ipop = // Keep the ipop local to the operation that uses it below.
             MetaheuristicFactory.Create<IpopCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.IpopCmaEs); // Use MetaheuristicAlgorithmIds's ipop cma es as an input to Create.
 
-        BipopCmaEsOptimizer bipop =
+        BipopCmaEsOptimizer bipop = // Keep the bipop local to the operation that uses it below.
             MetaheuristicFactory.Create<BipopCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.BipopCmaEs); // Use MetaheuristicAlgorithmIds's bipop cma es as an input to Create.
 
@@ -184,7 +184,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
         CreateSphere(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -208,7 +208,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 

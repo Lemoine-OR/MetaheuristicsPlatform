@@ -37,7 +37,7 @@ public sealed record ScientificProvenanceRecord(
     { // Perform this calculation using local intermediate values.
         Validate();
 
-        string canonical =
+        string canonical = // Keep the canonical local to the operation that uses it below.
             string.Join( // Compute canonical from the inputs supplied in the following call.
                 "\n", // Supply the literal text used by Join on this path.
                 StableId.Trim(), // Use the value computed by Trim as an input to Join.

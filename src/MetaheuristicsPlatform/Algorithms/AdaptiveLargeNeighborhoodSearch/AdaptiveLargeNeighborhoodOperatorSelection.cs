@@ -72,10 +72,10 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
 /// Canonical Ropke-Pisinger independently weighted segmented roulette selection.
 /// </summary>
 public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
-    IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
+    IAdaptiveLargeNeighborhoodOperatorSelectionStrategy // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionStrategy contract through this implementation.
 { // Keep the implementation and owned state for IndependentSegmentedRouletteOperatorSelectionStrategy within this type.
     /// <summary>Shared instance exposed by the component.</summary>
-    public static IndependentSegmentedRouletteOperatorSelectionStrategy Instance { get; } =
+    public static IndependentSegmentedRouletteOperatorSelectionStrategy Instance { get; } = // Expose the instance through this member.
         new(); // Start with a freshly constructed value using its default configuration.
 
     private IndependentSegmentedRouletteOperatorSelectionStrategy()
@@ -83,8 +83,8 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     } // Complete IndependentSegmentedRouletteOperatorSelectionStrategy construction after its initialization steps.
 
     /// <summary>Gets the component identifier reported as <c>alns.selection.roulette-independent</c>.</summary>
-    public string Id =>
-        "alns.selection.roulette-independent";
+    public string Id => // Expose the id through this member.
+        "alns.selection.roulette-independent"; // Resolve the value returned as the id.
 
     /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
     /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
@@ -111,7 +111,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     } // Finish construction before returning the requested component or value.
 
     private sealed class Session :
-        IAdaptiveLargeNeighborhoodOperatorSelectionSession
+        IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
         private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters;
         private readonly double[] _destroyWeights;
@@ -152,10 +152,10 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 new int[repairOperatorCount];
         } // Complete Session construction after its initialization steps.
 
-        public string StrategyId =>
-            IndependentSegmentedRouletteOperatorSelectionStrategy.Instance.Id;
+        public string StrategyId => // Expose the strategy id through this member.
+            IndependentSegmentedRouletteOperatorSelectionStrategy.Instance.Id; // Resolve the value returned as the strategy id.
 
-        public long SegmentUpdateCount { get; private set; }
+        public long SegmentUpdateCount { get; private set; } // Expose the segment update count through this member.
 
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -238,11 +238,11 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 _repairWeights[selection.RepairIndex]); // Read the selected entry for input 4 to AdaptiveLargeNeighborhoodOperatorSelection.
         } // End the lookup after resolving the requested value or its failure path.
 
-        private static double[] CreateUniform(
+        private static double[] CreateUniform( // Construct the uniform consumed by the caller.
             int length, // Receive the length through the int contract.
             double value) // Receive the value through the double contract.
         { // Prepare the inputs and configuration assembled by CreateUniform.
-            var result =
+            var result = // Keep the result local to the operation that uses it below.
                 new double[length]; // Reserve the ordered storage for result before its entries are used.
 
             Array.Fill( // Initialize the selected region with a uniform value.
@@ -252,7 +252,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             return result; // Pass the resulting result back to the caller.
         } // Finish construction before returning the requested component or value.
 
-        private static void Update(
+        private static void Update( // Apply the next  update within this operation.
             double[] weights, // Use the configured weight data supplied by the caller.
             double[] scores, // Receive the scores through the double[] contract.
             int[] usage, // Receive the usage through the int[] contract.

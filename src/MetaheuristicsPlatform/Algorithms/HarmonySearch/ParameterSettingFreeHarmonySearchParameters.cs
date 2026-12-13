@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// following Geem and Sim (2010).
 /// </summary>
 public sealed class ParameterSettingFreeHarmonySearchParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for ParameterSettingFreeHarmonySearchParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 30; // Gets Harmony Memory Size (HMS).
@@ -19,13 +19,13 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     /// Gets the number of Harmony-Memory-sized rehearsal cycles.
     /// A value of 3 reproduces the commonly reported conventional PSF rehearsal.
     /// </summary>
-    public int RehearsalMemoryCycles { get; init; } = 3;
+    public int RehearsalMemoryCycles { get; init; } = 3; // Expose the rehearsal memory cycles through this member.
 
     /// <summary>
     /// Gets the pitch-adjustment bandwidth as a fraction of each coordinate range.
     /// PSF-HS removes manual HMCR/PAR setting, not the problem-scale bandwidth.
     /// </summary>
-    public double PitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001;
+    public double PitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001; // Expose the pitch adjustment bandwidth fraction of range through this member.
 
     /// <summary>The fixed memory consideration rate used during rehearsal.</summary>
     public const double RehearsalHarmonyMemoryConsiderationRate = 0.5;
@@ -75,7 +75,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     { // Resolve the requested value from the available inputs and state.
         Validate();
 
-        long requested =
+        long requested = // Keep the requested local to the operation that uses it below.
             (long)HarmonyMemorySize * // Use this value as a factor in the product.
             RehearsalMemoryCycles; // Use the rehearsal memory cycles as a factor in the product.
 

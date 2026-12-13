@@ -9,7 +9,7 @@ public sealed class DemonAcceptanceParameters : IMetaheuristicParameters
     /// Initial non-negative Demon credit/energy. The default is a library convenience;
     /// the meaningful scale is problem dependent.
     /// </summary>
-    public double InitialCredit { get; init; } = 1.0;
+    public double InitialCredit { get; init; } = 1.0; // Expose the initial credit through this member.
 
     /// <summary>Limit on consecutive samples that produce no move.</summary>
     public int MaximumConsecutiveSamplingFailures { get; init; } = 64; // Limit on consecutive samples that produce no move.

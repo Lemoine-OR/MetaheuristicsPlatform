@@ -48,7 +48,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "small-world-watts-strogatz", // Set the id for later work on this path.
         Name = "Small World (Watts-Strogatz style)", // Set the constructed object's name before using it.
@@ -66,7 +66,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        int n = context.SwarmSize;
+        int n = context.SwarmSize; // Keep the n local to the operation that uses it below.
 
         if (NeighborhoodSize >= n) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -74,15 +74,15 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                 "Neighborhood size must be smaller than swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        HashSet<ulong> edges = [];
-        int half = NeighborhoodSize / 2;
+        HashSet<ulong> edges = []; // Keep the edges local to the operation that uses it below.
+        int half = NeighborhoodSize / 2; // Keep the half local to the operation that uses it below.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             for (int d = 1; d <= half; d++) // Process the indexed range using d to select the current entry.
             { // Process the current item selected by the d index.
-                int target = (i + d) % n;
-                edges.Add(UndirectedGraphBuilder.Encode(i, target));
+                int target = (i + d) % n; // Keep the target local to the operation that uses it below.
+                edges.Add(UndirectedGraphBuilder.Encode(i, target)); // Retain the supplied entry in the destination collection.
             } // Finish the current indexed update before advancing d.
         } // Finish the current indexed update before advancing i.
 
@@ -90,8 +90,8 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         { // Process the current item selected by the i index.
             for (int d = 1; d <= half; d++) // Process the indexed range using d to select the current entry.
             { // Process the current item selected by the d index.
-                int originalTarget = (i + d) % n;
-                ulong original = UndirectedGraphBuilder.Encode(i, originalTarget);
+                int originalTarget = (i + d) % n; // Keep the original target local to the operation that uses it below.
+                ulong original = UndirectedGraphBuilder.Encode(i, originalTarget); // Keep the original local to the operation that uses it below.
 
                 if (!edges.Contains(original) || // Take this branch when any of the stated alternatives holds.
                     random.NextDouble() >= RewiringProbability) // Draw the stochastic input from the current random source.
@@ -99,7 +99,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                     continue; // Leave this item out when it fails the membership criterion above.
                 } // Process only entries that survive this filter.
 
-                List<int> candidates = [];
+                List<int> candidates = []; // Keep the candidates local to the operation that uses it below.
                 for (int candidate = 0; candidate < n; candidate++) // Process the indexed range using candidate to select the current entry.
                 { // Process the current item selected by the candidate index.
                     if (candidate == i) // Apply the case that requires these values to match.
@@ -107,10 +107,10 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Process only entries that survive this filter.
 
-                    ulong key = UndirectedGraphBuilder.Encode(i, candidate);
+                    ulong key = UndirectedGraphBuilder.Encode(i, candidate); // Keep the key local to the operation that uses it below.
                     if (!edges.Contains(key)) // Handle the case rejected by the predicate.
                     { // Keep the work that depends on this condition within the guarded path.
-                        candidates.Add(candidate);
+                        candidates.Add(candidate); // Retain the supplied entry in the destination collection.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing candidate.
 
@@ -119,15 +119,15 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Finish processing the size-dependent case.
 
-                int replacement =
-                    candidates[random.NextInt32(candidates.Count)];
+                int replacement = // Keep the replacement local to the operation that uses it below.
+                    candidates[random.NextInt32(candidates.Count)]; // Provide the initial value for the replacement.
 
-                edges.Remove(original);
-                edges.Add(UndirectedGraphBuilder.Encode(i, replacement));
+                edges.Remove(original); // Exclude the selected entry from the collection before later consumers inspect it.
+                edges.Add(UndirectedGraphBuilder.Encode(i, replacement)); // Retain the supplied entry in the destination collection.
             } // Finish the current indexed update before advancing d.
         } // Finish the current indexed update before advancing i.
 
-        var builder = new UndirectedGraphBuilder(n);
+        var builder = new UndirectedGraphBuilder(n); // Keep the builder local to the operation that uses it below.
         foreach (ulong encoded in edges) // Process each encoded from the supplied sequence.
         { // Handle the current encoded from the input sequence.
             UndirectedGraphBuilder.Decode(

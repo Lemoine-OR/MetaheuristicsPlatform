@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineValueTypeTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RefRepairAndImprove_PropagateForStructSolution()
+    public void RefRepairAndImprove_PropagateForStructSolution() // Verify the scenario for ref repair and improve propagate for struct solution.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, ValueSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, ValueSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, ValueSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -29,7 +29,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                                     solution.Value + 2); // Pass the sum of these contributions to ValueSolution.
 
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, ValueSolution>.
                     new DelegateSolutionImprover<ValueSolution>(
                         static ( // Provide the callback that supplies this argument's behavior when invoked.
@@ -41,13 +41,13 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                                     solution.Value * 3); // Use the scaled result as input 1 to ValueSolution.
 
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, ValueSolution>.
                     ImprovementFeedbackMode.Baldwinian);
 
-        int candidate = 4;
+        int candidate = 4; // Keep the candidate local to the operation that uses it below.
 
-        EvaluationPipelineResult<ValueSolution> result =
+        EvaluationPipelineResult<ValueSolution> result = // Keep the result local to the operation that uses it below.
             pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -60,9 +60,9 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ByValueDelegateAdapter_RejectsValueTypeRepair()
+    public void ByValueDelegateAdapter_RejectsValueTypeRepair() // Verify the scenario for by value delegate adapter rejects value type repair.
     { // Set up the input and exercise the contract under test.
-        SolutionMutationDelegate<ValueSolution> repair =
+        SolutionMutationDelegate<ValueSolution> repair = // Keep the repair local to the operation that uses it below.
             static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 solution = // Update the solution representation for the current search step.
@@ -79,9 +79,9 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RefImprover_CanReplaceReferenceTypeSolution()
+    public void RefImprover_CanReplaceReferenceTypeSolution() // Verify the scenario for ref improver can replace reference type solution.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, ReferenceSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, ReferenceSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, ReferenceSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -101,13 +101,13 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                                     solution.Value + 10); // Pass the sum of these contributions to ReferenceSolution.
 
                             return true; // Report the affirmative outcome for this path.
-                        }),
+                        }), // Finish the fixture input before running or checking the operation.
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, ReferenceSolution>.
                     ImprovementFeedbackMode.Baldwinian);
 
-        int candidate = 5;
+        int candidate = 5; // Keep the candidate local to the operation that uses it below.
 
-        EvaluationPipelineResult<ReferenceSolution> result =
+        EvaluationPipelineResult<ReferenceSolution> result = // Keep the result local to the operation that uses it below.
             pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

@@ -30,7 +30,7 @@ public static class DeDistinctIndexSampler
                 populationSize, // Pass the active population size to NextDifferent.
                 excluded); // Supply excluded as input 3 to NextDifferent.
 
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             r2 = // Replace the r2 with the value returned by NextDifferent.
                 NextDifferent( // Use the result of NextDifferent to refresh the r2.
@@ -38,9 +38,9 @@ public static class DeDistinctIndexSampler
                     populationSize, // Pass the active population size to NextDifferent.
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
-        while (r2 == r1);
+        while (r2 == r1); // Use the condition to decide whether to repeat after the completed pass.
 
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             r3 = // Replace the r3 with the value returned by NextDifferent.
                 NextDifferent( // Use the result of NextDifferent to refresh the r3.
@@ -48,7 +48,7 @@ public static class DeDistinctIndexSampler
                     populationSize, // Pass the active population size to NextDifferent.
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
-        while (r3 == r1 ||
+        while (r3 == r1 || // Use the condition to decide whether to repeat after the completed pass.
                r3 == r2);
     } // End the sampling operation with the resulting value or output slots.
 
@@ -80,7 +80,7 @@ public static class DeDistinctIndexSampler
             out r2, // Supply r2 as input 5 to Sample3.
             out r3); // Supply r3 as input 6 to Sample3.
 
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             r4 = // Replace the r4 with the value returned by NextDifferent.
                 NextDifferent( // Use the result of NextDifferent to refresh the r4.
@@ -88,11 +88,11 @@ public static class DeDistinctIndexSampler
                     populationSize, // Pass the active population size to NextDifferent.
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
-        while (r4 == r1 ||
+        while (r4 == r1 || // Use the condition to decide whether to repeat after the completed pass.
                r4 == r2 ||
                r4 == r3);
 
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             r5 = // Replace the r5 with the value returned by NextDifferent.
                 NextDifferent( // Use the result of NextDifferent to refresh the r5.
@@ -100,7 +100,7 @@ public static class DeDistinctIndexSampler
                     populationSize, // Pass the active population size to NextDifferent.
                     excluded); // Supply excluded as input 3 to NextDifferent.
         } // Evaluate the continuation rule after completing this attempt.
-        while (r5 == r1 ||
+        while (r5 == r1 || // Use the condition to decide whether to repeat after the completed pass.
                r5 == r2 ||
                r5 == r3 ||
                r5 == r4);
@@ -114,13 +114,13 @@ public static class DeDistinctIndexSampler
     { // Prepare the local state needed to produce the result of NextDifferent.
         int candidate;
 
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             candidate = // Update the candidate solution for the current search step.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     populationSize); // Pass the active population size to NextInt32.
         } // Evaluate the continuation rule after completing this attempt.
-        while (candidate == excluded);
+        while (candidate == excluded); // Use the condition to decide whether to repeat after the completed pass.
 
         return candidate; // Return the candidate solution to the caller.
     } // End NextDifferent after resolving its result or failure path.

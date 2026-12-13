@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.CMSA; // Keep the foll
 /// <summary>Implements Construct, Merge, Solve &amp; Adapt for the platform.</summary>
 /// <remarks>Catalog applicability: Component-based combinatorial optimization where candidate solutions identify active binary components and a reduced instance can be solved exactly.</remarks>
 public sealed class CmsaMatheuristicOptimizer :
-    IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters>
+    IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters> // Provide the IExactRepairMatheuristicOptimizer<CmsaMatheuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for CmsaMatheuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,24 +63,24 @@ public sealed class CmsaMatheuristicOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(parameters.MaximumIterations);
-        Dictionary<int, int> ages = new();
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
+        Dictionary<int, int> ages = new(); // Keep the ages local to the operation that uses it below.
 
         int iteration;
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
-            HashSet<int> components = new();
+            HashSet<int> components = new(); // Keep the components local to the operation that uses it below.
 
             foreach (int existing in ages.Keys) // Process each existing from the supplied sequence.
-                components.Add(existing);
+                components.Add(existing); // Retain the supplied entry in the destination collection.
 
             for (int construction = 0; // Process the indexed range using construction to select the current entry.
                  construction < parameters.ConstructionsPerIteration; // Keep this pass within the range ending at parameters.ConstructionsPerIteration.
                  construction++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the construction index.
-                MatheuristicPoint sample =
+                MatheuristicPoint sample = // Keep the sample local to the operation that uses it below.
                     ExactRepairToolkit.Initialize( // Compute sample from the inputs supplied in the following call.
                         domain, // Supply domain as input 1 to Initialize.
                         random); // Use the caller's random stream when building the requested state or component.
@@ -89,10 +89,10 @@ public sealed class CmsaMatheuristicOptimizer :
                     ExactRepairToolkit.ActiveBinaryIndices(
                         domain, // Supply domain as input 1 to ActiveBinaryIndices.
                         sample)) // Supply sample as input 2 to ActiveBinaryIndices.
-                    components.Add(active);
+                    components.Add(active); // Retain the supplied entry in the destination collection.
             } // Finish the current indexed update before advancing construction.
 
-            MatheuristicSolveResult exactResult =
+            MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to SolveExact.
                     new ExactRepairRequest // Construct the value consumed as input 2 to SolveExact.
@@ -103,14 +103,14 @@ public sealed class CmsaMatheuristicOptimizer :
                     cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves); // Allow SolveExact to update exactSolves in the caller's storage.
 
-            trace.Add("cmsa-solve");
+            trace.Add("cmsa-solve"); // Retain the supplied entry in the destination collection.
 
-            HashSet<int> used = new();
+            HashSet<int> used = new(); // Keep the used local to the operation that uses it below.
 
             if (exactResult.HasSolution)
             { // Keep the work that depends on this condition within the guarded path.
-                MatheuristicPoint candidate =
-                    exactResult.Point ??
+                MatheuristicPoint candidate = // Keep the candidate local to the operation that uses it below.
+                    exactResult.Point ?? // Provide the initial value for the candidate.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "CMSA exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
@@ -118,7 +118,7 @@ public sealed class CmsaMatheuristicOptimizer :
                     ExactRepairToolkit.ActiveBinaryIndices(
                         domain, // Supply domain as input 1 to ActiveBinaryIndices.
                         candidate)) // Pass the candidate solution to ActiveBinaryIndices.
-                    used.Add(active);
+                    used.Add(active); // Retain the supplied entry in the destination collection.
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense)) // Use the predicate's outcome to decide whether to enter the guarded work.
                     best = candidate; // Update the best solution retained so far for the current search step.
@@ -140,7 +140,7 @@ public sealed class CmsaMatheuristicOptimizer :
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void UpdateComponentAges(
+    private static void UpdateComponentAges( // Apply the next component ages update within this operation.
         IEnumerable<int> components, // Receive the components through the IEnumerable<int> contract.
         IReadOnlySet<int> used, // Receive the used through the IReadOnlySet<int> contract.
         Dictionary<int, int> ages, // Receive the ages through the Dictionary<int, int> contract.
@@ -159,7 +159,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         : 1; // Use this alternative when the preceding condition fails.
         } // Finish the current component before advancing the sequence.
 
-        int[] expired =
+        int[] expired = // Keep the expired local to the operation that uses it below.
             ages.Where( // Compute expired from the inputs supplied in the following call.
                     pair => // Supply a callback that the enclosing operation invokes with its current input.
                         pair.Value > maximumAge)
@@ -169,6 +169,6 @@ public sealed class CmsaMatheuristicOptimizer :
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         foreach (int component in expired) // Process each component from the supplied sequence.
-            ages.Remove(component);
+            ages.Remove(component); // Exclude the selected entry from the collection before later consumers inspect it.
     } // Finish the update before the next search step observes the resulting state.
 } // End the scope of the members that make up CmsaMatheuristicOptimizer.

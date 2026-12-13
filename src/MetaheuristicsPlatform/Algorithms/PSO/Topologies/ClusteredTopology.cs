@@ -46,7 +46,7 @@ public sealed class ClusteredTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "clustered-general", // Set the id for later work on this path.
         Name = "General Clustered", // Set the constructed object's name before using it.
@@ -71,8 +71,8 @@ public sealed class ClusteredTopology : IPsoTopology
                 "Cluster count cannot exceed swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        var builder = new UndirectedGraphBuilder(context.SwarmSize);
-        List<int[]> clusters = BuildClusters(context.SwarmSize);
+        var builder = new UndirectedGraphBuilder(context.SwarmSize); // Keep the builder local to the operation that uses it below.
+        List<int[]> clusters = BuildClusters(context.SwarmSize); // Keep the clusters local to the operation that uses it below.
 
         foreach (int[] cluster in clusters) // Process each cluster from the supplied sequence.
         { // Handle the current cluster from the input sequence.
@@ -83,7 +83,7 @@ public sealed class ClusteredTopology : IPsoTopology
         { // Apply the case selected by the size of the inputs or current state.
             for (int cluster = 0; cluster < clusters.Count; cluster++) // Process the indexed range using cluster to select the current entry.
             { // Process the current item selected by the cluster index.
-                int next = (cluster + 1) % clusters.Count;
+                int next = (cluster + 1) % clusters.Count; // Keep the next local to the operation that uses it below.
                 int gatewayCount = Math.Min( // Track the gateway count separately from the candidate data.
                     GatewaysPerAdjacentPair, // Use this as the first value in the min comparison.
                     Math.Min(clusters[cluster].Length, clusters[next].Length)); // Compare against this second value before choosing the min.
@@ -103,22 +103,22 @@ public sealed class ClusteredTopology : IPsoTopology
 
     private List<int[]> BuildClusters(int swarmSize)
     { // Prepare the local state needed to produce the result of BuildClusters.
-        List<int[]> clusters = [];
-        int baseSize = swarmSize / ClusterCount;
-        int remainder = swarmSize % ClusterCount;
-        int nextParticle = 0;
+        List<int[]> clusters = []; // Keep the clusters local to the operation that uses it below.
+        int baseSize = swarmSize / ClusterCount; // Keep the base size local to the operation that uses it below.
+        int remainder = swarmSize % ClusterCount; // Keep the remainder local to the operation that uses it below.
+        int nextParticle = 0; // Keep the next particle local to the operation that uses it below.
 
         for (int cluster = 0; cluster < ClusterCount; cluster++) // Process the indexed range using cluster to select the current entry.
         { // Process the current item selected by the cluster index.
-            int size = baseSize + (cluster < remainder ? 1 : 0);
-            int[] members = new int[size];
+            int size = baseSize + (cluster < remainder ? 1 : 0); // Keep the size local to the operation that uses it below.
+            int[] members = new int[size]; // Keep the members local to the operation that uses it below.
 
             for (int i = 0; i < size; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 members[i] = nextParticle++; // Store this step's value in the selected entry of members.
             } // Finish the current indexed update before advancing i.
 
-            clusters.Add(members);
+            clusters.Add(members); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing cluster.
 
         return clusters; // Pass the resulting clusters back to the caller.

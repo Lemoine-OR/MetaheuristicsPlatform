@@ -54,7 +54,7 @@ public static class PsoRangeExecutor
         PsoParticleRangeAction action, // Receive the action through the PsoParticleRangeAction contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for ForParticlesParallel to the current operation.
-        int maxWorkers =
+        int maxWorkers = // Keep the max workers local to the operation that uses it below.
             options.MaxDegreeOfParallelism > 0 // Resolve max workers using the condition that selects the appropriate value.
                 ? Math.Min( // Use this value when the preceding condition holds.
                     options.MaxDegreeOfParallelism, // Use this as the first value in the min comparison.
@@ -70,7 +70,7 @@ public static class PsoRangeExecutor
                     maxWorkers * // Use the max workers as a factor in the product.
                     options.RangesPerWorker)); // Use this value as a factor in the product.
 
-        int rangeSize =
+        int rangeSize = // Keep the range size local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (particleCount + // Compare against this second value before choosing the max.
@@ -82,7 +82,7 @@ public static class PsoRangeExecutor
                 rangeSize - 1) / // Include the range size in the accumulated sum.
             rangeSize; // Use this denominator to scale the numerator.
 
-        var parallelOptions =
+        var parallelOptions = // Keep the parallel options local to the operation that uses it below.
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 CancellationToken = // Set the constructed object's cancellation token before using it.
@@ -98,11 +98,11 @@ public static class PsoRangeExecutor
             parallelOptions, // Supply parallelOptions as input 3 to For.
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
-                int start =
+                int start = // Keep the start local to the operation that uses it below.
                     rangeIndex * // Use the range index as a factor in the product.
                     rangeSize; // Use the range size as a factor in the product.
 
-                int end =
+                int end = // Keep the end local to the operation that uses it below.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         particleCount, // Pass the number of particles in the swarm to Min.
                         start + rangeSize); // Compare against this second value before choosing the min.

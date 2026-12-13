@@ -16,8 +16,8 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
-$entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009" })
+$catalog = [System.IO.File]::ReadAllText($catalogPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
+$entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009" }) # Set the entry for the operations that follow.
 
 if ($entry.Count -ne 1) { throw "Scientific contract expected exactly one structured catalog entry for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." }
 if ([string]$entry[0].doi -ne "10.1016/j.ins.2009.03.004") { throw "Scientific contract DOI mismatch for gravitational-search-algorithm-rashedi-nezamabadi-pour-saryazdi-2009." }
@@ -29,7 +29,7 @@ if (-not $page.Contains("10.1016/j.ins.2009.03.004") -or -not $page.Contains("gr
     throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$source = [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8)
+$source = [System.IO.File]::ReadAllText($sourcePath, [System.Text.Encoding]::UTF8) # Set the source for the operations that follow.
 if (-not $source.Contains("MetaheuristicAlgorithmIds.GravitationalSearch") -or -not $source.Contains("GravitationalSearchReferences")) { # Check that this source or generated artifact contains the required marker.
     throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.

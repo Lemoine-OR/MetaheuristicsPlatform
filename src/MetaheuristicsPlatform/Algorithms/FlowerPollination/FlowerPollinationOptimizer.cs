@@ -11,11 +11,11 @@ namespace MetaheuristicsPlatform.Algorithms.FlowerPollination; // Keep the follo
 /// <summary>Implements Flower Pollination Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization mixing global Levy pollination and local flower constancy</remarks>
 public sealed class FlowerPollinationOptimizer :
-    IMetaheuristic<double[], FlowerPollinationParameters>
+    IMetaheuristic<double[], FlowerPollinationParameters> // Provide the IMetaheuristic<double[], FlowerPollinationParameters> contract through this implementation.
 { // Keep the implementation and owned state for FlowerPollinationOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
     private const double MantegnaSigmaBeta15 =
-        0.6965745025576968;
+        0.6965745025576968; // Provide the initial value for the mantegna sigma beta15.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -64,20 +64,20 @@ public sealed class FlowerPollinationOptimizer :
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "FPA requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
-        IBoundedContinuousSearchSpace searchSpace =
+        IBoundedContinuousSearchSpace searchSpace = // Keep the search space local to the operation that uses it below.
             continuousProblem.SearchSpace; // Read the current search space into the local search space.
 
-        int dimension =
+        int dimension = // Resolve the number of coordinates before allocating or traversing candidate storage.
             searchSpace.Dimension; // Read the current dimension into the local dimension.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "FPA requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        int n =
+        int n = // Keep the n local to the operation that uses it below.
             parameters.PopulationSize; // Read the current population size into the local n.
 
-        double[][] flowers =
+        double[][] flowers = // Keep the flowers local to the operation that uses it below.
             new double[n][]; // Reserve the ordered storage for flowers before its entries are used.
 
         double[] objectives = // Allocate storage for the objective coordinates before filling its entries.
@@ -96,7 +96,7 @@ public sealed class FlowerPollinationOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        var state =
+        var state = // Keep the state local to the operation that uses it below.
             new FlowerPollinationState( // Construct the value used for the current algorithm state before invoking its consumers.
                 0, // Supply this fixed value at argument 1 of FlowerPollinationState.
                 FlowerPollinationPhase.Initialization, // Read the initialization value for FlowerPollinationState.
@@ -109,7 +109,7 @@ public sealed class FlowerPollinationOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(
+            searchSpace.Sample( // Sample an initial candidate using the configured representation and bounds.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 flowers[i]); // Pass the selected entry from flowers to Sample.
 
@@ -118,7 +118,7 @@ public sealed class FlowerPollinationOptimizer :
                     flowers[i], // Pass the selected entry from flowers to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -145,7 +145,7 @@ public sealed class FlowerPollinationOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             double[] best = // Keep the best available while comparing subsequent candidates.
-                (double[])flowers[bestIndex].Clone();
+                (double[])flowers[bestIndex].Clone(); // Provide the initial value for the best.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new FlowerPollinationState(
@@ -163,7 +163,7 @@ public sealed class FlowerPollinationOptimizer :
                 { // Keep the work that requires this condition separate from its alternative.
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
-                        double levy =
+                        double levy = // Keep the levy local to the operation that uses it below.
                             parameters.LevyScale * // Use this value as a factor in the product.
                             LevyStep(context.Random); // Use this value as a factor in the product.
 
@@ -180,19 +180,19 @@ public sealed class FlowerPollinationOptimizer :
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
-                    int first =
+                    int first = // Keep the first local to the operation that uses it below.
                         context.Random.NextInt32(n); // Draw an integer from the current random source.
 
                     int second;
 
-                    do
+                    do // Run the search or sampling step once before checking whether it must repeat.
                     { // Attempt the work before checking whether another pass is needed.
                         second = // Replace the second with the value returned by NextInt32.
                             context.Random.NextInt32(n); // Draw an integer from the current random source.
                     } // Evaluate the continuation rule after completing this attempt.
-                    while (second == first);
+                    while (second == first); // Use the condition to decide whether to repeat after the completed pass.
 
-                    double epsilon =
+                    double epsilon = // Keep the epsilon local to the operation that uses it below.
                         context.Random.NextDouble(); // Draw the stochastic input from the current random source.
 
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -264,10 +264,10 @@ public sealed class FlowerPollinationOptimizer :
                 state.IterationBestFitness, // Use state's iteration best fitness as an input to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            StoppingDecision iterationStop =
+            StoppingDecision iterationStop = // Keep the iteration stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
-            if (iterationStop.ShouldStop)
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -281,14 +281,14 @@ public sealed class FlowerPollinationOptimizer :
     private static double LevyStep(
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LevyStep.
-        double u =
+        double u = // Keep the u local to the operation that uses it below.
             MantegnaSigmaBeta15 * // Use the mantegna sigma beta15 as a factor in the product.
             StandardNormal(random); // Use this value as a factor in the product.
 
-        double v =
+        double v = // Keep the v local to the operation that uses it below.
             StandardNormal(random); // Use the result of StandardNormal as the v for subsequent work.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             Math.Pow( // Apply the specified exponent to the supplied base.
                 Math.Abs(v), // Use the magnitude so the sign does not affect this quantity.
                 2.0 / 3.0); // Use the normalized result as input 2 to Pow.
@@ -302,12 +302,12 @@ public sealed class FlowerPollinationOptimizer :
     private static double StandardNormal(
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of StandardNormal.
-        double u1 =
+        double u1 = // Keep the u1 local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 random.NextDouble(), // Use this as the first value in the max comparison.
                 1e-15); // Compare against this second value before choosing the max.
 
-        double u2 =
+        double u2 = // Keep the u2 local to the operation that uses it below.
             random.NextDouble(); // Draw the stochastic input from the current random source.
 
         return // Return the computed value without retaining local intermediate state.
@@ -336,7 +336,7 @@ public sealed class FlowerPollinationOptimizer :
         return best; // Return the best solution retained so far to the caller.
     } // End BestIndex after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.

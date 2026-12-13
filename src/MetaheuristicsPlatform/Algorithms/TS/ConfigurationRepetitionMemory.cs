@@ -43,14 +43,14 @@ public sealed class ConfigurationRepetitionMemory
 
         if (_entries.TryGetValue(signature, out Entry previous)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Use the lookup result only on the path that found a stored value.
-            long cycleLength = iteration - previous.LastIteration;
+            long cycleLength = iteration - previous.LastIteration; // Keep the cycle length local to the operation that uses it below.
             if (cycleLength <= 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "A repeated configuration must be observed at a strictly later iteration."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            long visits = checked(previous.VisitCount + 1);
+            long visits = checked(previous.VisitCount + 1); // Keep the visits local to the operation that uses it below.
             _entries[signature] = new Entry(iteration, visits); // Store this step's value in the selected entry of _entries.
 
             return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
@@ -60,7 +60,7 @@ public sealed class ConfigurationRepetitionMemory
                 visitCount: visits); // Set the visit count input explicitly for TabuSearchRepetitionObservation.
         } // Finish handling the existing entry before leaving the lookup branch.
 
-        _entries.Add(signature, new Entry(iteration, 1));
+        _entries.Add(signature, new Entry(iteration, 1)); // Retain the supplied entry in the destination collection.
 
         return new TabuSearchRepetitionObservation( // Package this path's result using TabuSearchRepetitionObservation.
             isRepetition: false, // Set the is repetition input explicitly for TabuSearchRepetitionObservation.
@@ -80,7 +80,7 @@ public sealed class ConfigurationRepetitionMemory
             VisitCount = visitCount; // Set the visit count for later work on this path.
         } // Complete Entry construction after its initialization steps.
 
-        public long LastIteration { get; }
-        public long VisitCount { get; }
+        public long LastIteration { get; } // Expose the last iteration through this member.
+        public long VisitCount { get; } // Expose the visit count through this member.
     } // End the scope of the members that make up Entry.
 } // End the scope of the members that make up ConfigurationRepetitionMemory.

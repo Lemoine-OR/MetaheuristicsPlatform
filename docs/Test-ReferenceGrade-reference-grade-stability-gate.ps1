@@ -14,17 +14,17 @@ foreach ($path in @($pagePath,$sourcePath)) { # Process the current source or ar
 } # Complete the work for the current source or artifact path before moving to the next item.
 
 $page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
-$source = [System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
+$source = [System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8) # Set the source for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-        "## Purpose",
-        "## Contract",
-        "## Invariants",
+        "## Purpose", # Use this heading to identify and organize the associated documentation section.
+        "## Contract", # Use this heading to identify and organize the associated documentation section.
+        "## Invariants", # Use this heading to identify and organize the associated documentation section.
         "## API example", # Require a usage example in the checked material.
-        "## Failure modes",
-        "## Stability guarantee",
-        "## Versioning rule",
-        "## Validation",        "reference-grade-stability-gate",
+        "## Failure modes", # Use this heading to identify and organize the associated documentation section.
+        "## Stability guarantee", # Use this heading to identify and organize the associated documentation section.
+        "## Versioning rule", # Use this heading to identify and organize the associated documentation section.
+        "## Validation",        "reference-grade-stability-gate", # Use this heading to identify and organize the associated documentation section.
         "v0.173.0"
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.

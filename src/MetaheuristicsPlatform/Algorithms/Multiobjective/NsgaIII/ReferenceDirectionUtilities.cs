@@ -7,7 +7,7 @@ internal static class ReferenceDirectionUtilities
     { // Prepare the local state needed to produce the result of DasDennis.
         if (objectives < 2) throw new ArgumentOutOfRangeException(nameof(objectives)); // Reject the invalid input or state before the remaining operation can use it.
         if (divisions < 1) throw new ArgumentOutOfRangeException(nameof(divisions)); // Reject the invalid input or state before the remaining operation can use it.
-        List<double[]> result = new();
+        List<double[]> result = new(); // Keep the result local to the operation that uses it below.
         int[] current = new int[objectives]; // Allocate storage for the incumbent solution before filling its entries.
         Generate(result, current, 0, divisions, divisions);
         return result.ToArray(); // Return the result produced by ToArray directly to the caller.
@@ -16,9 +16,9 @@ internal static class ReferenceDirectionUtilities
         IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of NormalizeObjectives.
-        int n = candidates.Count;
-        int m = senses.Count;
-        double[] ideal = new double[m];
+        int n = candidates.Count; // Keep the n local to the operation that uses it below.
+        int m = senses.Count; // Keep the m local to the operation that uses it below.
+        double[] ideal = new double[m]; // Keep the ideal local to the operation that uses it below.
         for (int objective = 0; objective < m; objective++) // Process the indexed range using objective to select the current entry.
         { // Process the current item selected by the objective index.
             ideal[objective] = double.PositiveInfinity; // Store this step's value in the selected entry of ideal.
@@ -27,8 +27,8 @@ internal static class ReferenceDirectionUtilities
                     ideal[objective], // Use this as the first value in the min comparison.
                     MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective])); // Compare against this second value before choosing the min.
         } // Finish the current indexed update before advancing objective.
-        double[][] translated = new double[n][];
-        double[] maxima = new double[m];
+        double[][] translated = new double[n][]; // Keep the translated local to the operation that uses it below.
+        double[] maxima = new double[m]; // Keep the maxima local to the operation that uses it below.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             translated[i] = new double[m]; // Store this step's value in the selected entry of translated.
@@ -53,18 +53,18 @@ internal static class ReferenceDirectionUtilities
         double bestDistance = double.PositiveInfinity; // Keep the best distance available while comparing subsequent candidates.
         for (int reference = 0; reference < directions.Count; reference++) // Process the indexed range using reference to select the current entry.
         { // Process the current item selected by the reference index.
-            double dot = 0.0;
-            double norm = 0.0;
+            double dot = 0.0; // Keep the dot local to the operation that uses it below.
+            double norm = 0.0; // Keep the norm local to the operation that uses it below.
             for (int objective = 0; objective < point.Length; objective++) // Visit each element of point in index order.
             { // Process the current item selected by the objective index.
                 dot += point[objective] * directions[reference][objective]; // Accumulate this contribution in the dot.
                 norm += directions[reference][objective] * directions[reference][objective]; // Accumulate this contribution in the norm.
             } // Finish the current indexed update before advancing objective.
-            double scale = norm <= 0.0 ? 0.0 : dot / norm;
+            double scale = norm <= 0.0 ? 0.0 : dot / norm; // Keep the scale local to the operation that uses it below.
             double distance = 0.0; // Initialize the computed distance before accumulating contributions.
             for (int objective = 0; objective < point.Length; objective++) // Visit each element of point in index order.
             { // Process the current item selected by the objective index.
-                double delta = point[objective] - scale * directions[reference][objective];
+                double delta = point[objective] - scale * directions[reference][objective]; // Keep the delta local to the operation that uses it below.
                 distance += delta * delta; // Accumulate this contribution in the computed distance.
             } // Finish the current indexed update before advancing objective.
             distance = Math.Sqrt(distance); // Update the computed distance for the current search step.
@@ -86,10 +86,10 @@ internal static class ReferenceDirectionUtilities
         if (index == current.Length - 1) // Apply the case that requires these values to match.
         { // Apply the case selected by the size of the inputs or current state.
             current[index] = remaining; // Write the indexed entry from the incumbent solution into its indexed slot.
-            double[] vector = new double[current.Length];
+            double[] vector = new double[current.Length]; // Keep the vector local to the operation that uses it below.
             for (int objective = 0; objective < current.Length; objective++) // Visit each element of current in index order.
                 vector[objective] = current[objective] / (double)divisions; // Store this step's value in the selected entry of vector.
-            output.Add(vector);
+            output.Add(vector); // Retain the supplied entry in the destination collection.
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
         for (int value = 0; value <= remaining; value++) // Process the indexed range using value to select the current entry.

@@ -19,27 +19,27 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.46.0") { # Check the repository version against the guard used by this validator.
     throw "CMA-ES validation: expected repository version 0.46.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$required = @(
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsComponentIds.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsReferences.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsGaussianSampler.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsSymmetricEigenSolver.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs",
-    "tests\MetaheuristicsPlatform.Tests\CmaEsTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\CmaEsBenchmarks.cs",
-    "docs\cma-es-component-catalog.json",
-    "docs\Build-CmaEsDocumentation.ps1",
-    "docs\pages\components\cma-es-components.md",
-    "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
+$required = @( # Set the required for the operations that follow.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsComponentIds.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsReferences.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsGaussianSampler.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsSymmetricEigenSolver.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\CmaEsTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\CmaEsBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\cma-es-component-catalog.json", # Identify the source or generated artifact consumed by this operation.
+    "docs\Build-CmaEsDocumentation.ps1", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\components\cma-es-components.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md" # Identify the source or generated artifact consumed by this operation.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $required) { # Handle each entry in the supplied collection before moving to the next one.
@@ -48,8 +48,8 @@ foreach ($relative in $required) { # Handle each entry in the supplied collectio
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs" # Compute the value assigned to the optimizer.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "MetaheuristicAlgorithmIds.CmaEs",
@@ -72,8 +72,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$eigen =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsSymmetricEigenSolver.cs"
+$eigen = # Set the eigen for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsSymmetricEigenSolver.cs" # Compute the value assigned to the eigen.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "Jacobi",
@@ -86,8 +86,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\CmaEsTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\CmaEsTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "CompleteGenerationsUseExactlyLambdaEvaluations",
@@ -102,7 +102,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\cma-es-component-catalog.json") |
+    (Read-Utf8 "docs\cma-es-component-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries) # Collect the entries for the next processing step.
@@ -115,8 +115,8 @@ foreach ($foundationId in @(
     "cma.covariance.rank-one",
     "cma.covariance.rank-mu"
 )) { # Finish collecting the input list before processing its entries.
-    $foundation =
-        @($entries | Where-Object { [string]$_.id -eq $foundationId })
+    $foundation = # Set the foundation for the operations that follow.
+        @($entries | Where-Object { [string]$_.id -eq $foundationId }) # Compute the value assigned to the foundation.
 
     if ($foundation.Count -ne 1 -or
         [string]$foundation[0].status -ne "implemented") {
@@ -142,7 +142,7 @@ foreach ($id in @(
 } # Complete the work for the current stable identifier before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
+    Read-Utf8 "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "@page cma_es_hansen_ostermeier_2001",
@@ -160,8 +160,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "10.1162/106365601750190398",
-    "10.1162/106365603321828970"
+    "10.1162/106365601750190398", # Provide the recorded publication DOI for the current documentation entry.
+    "10.1162/106365603321828970" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "CMA-ES validation: scientific page is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -169,8 +169,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($pageRelative in @(
-    "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md",
-    "docs\pages\components\cma-es-components.md"
+    "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\components\cma-es-components.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     $text = Read-Utf8 $pageRelative # Retain the text for rendering or validation.
 
@@ -183,6 +183,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

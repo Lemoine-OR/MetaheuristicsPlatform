@@ -35,7 +35,7 @@ public static class TrajectoryStepEvaluationAccounting
 
         if (step.Accepted && context.WouldImprove(step.CandidateObjective)) // Require all the stated predicates before taking this branch.
         { // Keep the work that depends on this condition within the guarded path.
-            TSolution snapshot = solutionCloner.Clone(currentSolution);
+            TSolution snapshot = solutionCloner.Clone(currentSolution); // Keep the snapshot local to the operation that uses it below.
 
             context.PromoteOwnedExternalProbeSnapshot(
                 snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.

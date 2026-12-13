@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.TeachingLearningBasedOptimization; /
 /// <summary>Implements Teaching-Learning-Based Optimization for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free optimization using teacher-phase mean displacement and learner-to-learner interaction without algorithm-specific tuning parameters</remarks>
 public sealed class TeachingLearningBasedOptimizationOptimizer :
-    IMetaheuristic<double[], TeachingLearningBasedOptimizationParameters>
+    IMetaheuristic<double[], TeachingLearningBasedOptimizationParameters> // Provide the IMetaheuristic<double[], TeachingLearningBasedOptimizationParameters> contract through this implementation.
 { // Keep the implementation and owned state for TeachingLearningBasedOptimizationOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -58,23 +58,23 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException("TLBO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException("TLBO requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
-        int n = parameters.PopulationSize;
-        double[][] learners = CreatePopulation(n, dimension);
+        int n = parameters.PopulationSize; // Keep the n local to the operation that uses it below.
+        double[][] learners = CreatePopulation(n, dimension); // Keep the learners local to the operation that uses it below.
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
-        double[] teacher = new double[dimension];
+        double[] teacher = new double[dimension]; // Keep the teacher local to the operation that uses it below.
         double[] mean = new double[dimension]; // Allocate storage for the current mean before filling its entries.
         double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
-        var context = new OptimizationContext<double[]>(
+        var context = new OptimizationContext<double[]>( // Keep the context local to the operation that uses it below.
             Descriptor, problem, solutionCloner, stoppingCriterion, // Supply Descriptor as input 1 to OptimizationContext<double[]>.
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
-        var state = new TeachingLearningBasedOptimizationState(
+        var state = new TeachingLearningBasedOptimizationState( // Keep the state local to the operation that uses it below.
             0, TeachingLearningBasedOptimizationPhase.Initialization, n, null); // Supply this fixed value at argument 1 of TeachingLearningBasedOptimizationState.
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -82,7 +82,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, learners[i]);
             objectives[i] = context.Evaluate(learners[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-            RequireFinite(objectives[i]);
+            RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -104,8 +104,8 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                int teachingFactor = context.Random.NextDouble() < 0.5 ? 1 : 2;
-                double r = context.Random.NextDouble();
+                int teachingFactor = context.Random.NextDouble() < 0.5 ? 1 : 2; // Keep the teaching factor local to the operation that uses it below.
+                double r = context.Random.NextDouble(); // Keep the r local to the operation that uses it below.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     candidate[d] = learners[i][d] + r * (teacher[d] - teachingFactor * mean[d]); // Write the indexed entry from the candidate solution into its indexed slot.
 
@@ -131,11 +131,11 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 int partner;
                 do { partner = context.Random.NextInt32(n); } while (partner == i);
 
-                double r = context.Random.NextDouble();
-                bool iIsBetter = problem.Sense.IsBetter(objectives[i], objectives[partner]);
+                double r = context.Random.NextDouble(); // Keep the r local to the operation that uses it below.
+                bool iIsBetter = problem.Sense.IsBetter(objectives[i], objectives[partner]); // Keep the i is better local to the operation that uses it below.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    double direction = iIsBetter
+                    double direction = iIsBetter // Keep the direction local to the operation that uses it below.
                         ? learners[i][d] - learners[partner][d] // Use this value when the preceding condition holds.
                         : learners[partner][d] - learners[i][d]; // Use this alternative when the preceding condition fails.
                     candidate[d] = learners[i][d] + r * direction; // Write the indexed entry from the candidate solution into its indexed slot.
@@ -164,8 +164,8 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 best); // Capture the best solution retained so far in the state snapshot.
 
             context.CompleteIteration(best, state);
-            StoppingDecision iterationStop = context.EvaluateStopping(state);
-            if (iterationStop.ShouldStop)
+            StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
+            if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
         } // Finish the current indexed update before advancing iteration.
 
@@ -176,14 +176,14 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static double[][] CreatePopulation(int count, int dimension)
+    private static double[][] CreatePopulation(int count, int dimension) // Construct the population consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreatePopulation.
-        double[][] result = new double[count][];
+        double[][] result = new double[count][]; // Keep the result local to the operation that uses it below.
         for (int i = 0; i < count; i++) result[i] = new double[dimension]; // Process the indexed range using i to select the current entry.
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static void ComputeMean(double[][] population, Span<double> mean)
+    private static void ComputeMean(double[][] population, Span<double> mean) // Calculate the mean from the supplied inputs.
     { // Perform this calculation using local intermediate values.
         mean.Clear(); // Discard the previous contents before this storage is reused.
         for (int i = 0; i < population.Length; i++) // Visit each element of population in index order.
@@ -205,7 +205,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         return values[BestIndex(values, sense)]; // Return the indexed entry from the coordinate values to the caller.
     } // End BestObjective after resolving its result or failure path.
 
-    private static void RequireFinite(double value)
+    private static void RequireFinite(double value) // Guard this numerical path against NaN and infinite input.
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("TLBO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.

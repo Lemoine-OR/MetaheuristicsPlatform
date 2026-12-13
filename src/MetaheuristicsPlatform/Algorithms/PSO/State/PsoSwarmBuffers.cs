@@ -33,7 +33,7 @@ public sealed class PsoSwarmBuffers
         } // Continue into the operation only when the guard permits it.
 
         int vectorElementCount = // Track the vector element count separately from the candidate data.
-            checked(swarmSize * dimension);
+            checked(swarmSize * dimension); // Provide the initial value for the vector element count.
 
         SwarmSize = swarmSize; // Set the swarm size for later work on this path.
         Dimension = dimension; // Set the dimension for later work on this path.
@@ -75,22 +75,22 @@ public sealed class PsoSwarmBuffers
     /// <summary>
     /// Borrowed flat position buffer. Particle i starts at i * Dimension.
     /// </summary>
-    public double[] Positions => _positions;
+    public double[] Positions => _positions; // Expose the positions through this member.
 
     /// <summary>Borrowed flat velocity buffer.</summary>
     public double[] Velocities => _velocities; // Borrowed flat velocity buffer.
 
     /// <summary>Borrowed flat personal-best-position buffer.</summary>
-    public double[] PersonalBestPositions =>
-        _personalBestPositions;
+    public double[] PersonalBestPositions => // Expose the personal best positions through this member.
+        _personalBestPositions; // Resolve the value returned as the personal best positions.
 
     /// <summary>Borrowed current-fitness buffer.</summary>
-    public double[] CurrentFitness =>
-        _currentFitness;
+    public double[] CurrentFitness => // Expose the current fitness through this member.
+        _currentFitness; // Resolve the value returned as the current fitness.
 
     /// <summary>Borrowed personal-best-fitness buffer.</summary>
-    public double[] PersonalBestFitness =>
-        _personalBestFitness;
+    public double[] PersonalBestFitness => // Expose the personal best fitness through this member.
+        _personalBestFitness; // Resolve the value returned as the personal best fitness.
 
     /// <summary>Obtains the current position of a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>

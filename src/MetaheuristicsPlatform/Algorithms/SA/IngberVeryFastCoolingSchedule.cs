@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI: 10.1016/0895-7177(89)90202-1.
 /// </remarks>
 public sealed class IngberVeryFastCoolingSchedule :
-    ISimulatedAnnealingCoolingSchedule
+    ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for IngberVeryFastCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
@@ -45,8 +45,8 @@ public sealed class IngberVeryFastCoolingSchedule :
     public double C { get; } // The coefficient in the exponent of the very-fast cooling schedule.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.Ingber1989;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.Ingber1989; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
@@ -54,10 +54,10 @@ public sealed class IngberVeryFastCoolingSchedule :
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
-        double annealingTime =
+        double annealingTime = // Keep the annealing time local to the operation that uses it below.
             context.CompletedTemperatureLevels; // Read the current completed temperature levels into the local annealing time.
 
-        double exponent =
+        double exponent = // Keep the exponent local to the operation that uses it below.
             Math.Pow( // Apply the specified exponent to the supplied base.
                 annealingTime, // Supply annealingTime as input 1 to Pow.
                 1.0 / Dimension); // Use the normalized result as input 2 to Pow.

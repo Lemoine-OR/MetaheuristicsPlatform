@@ -6,15 +6,15 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoParticleRandomStreamsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoParticleRandomStreamsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void SameRootSeed_ProducesSameParticleStreams()
+    public void SameRootSeed_ProducesSameParticleStreams() // Verify the scenario for same root seed produces same particle streams.
     { // Set up the input and exercise the contract under test.
-        var first =
+        var first = // Keep the first local to the operation that uses it below.
             new PsoParticleRandomStreams( // Construct the value used for first before invoking its consumers.
                 10, // Supply this fixed value at argument 1 of PsoParticleRandomStreams.
                 123456UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance); // Read the instance value for PsoParticleRandomStreams.
 
-        var second =
+        var second = // Keep the second local to the operation that uses it below.
             new PsoParticleRandomStreams( // Construct the value used for second before invoking its consumers.
                 10, // Supply this fixed value at argument 1 of PsoParticleRandomStreams.
                 123456UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
@@ -36,9 +36,9 @@ public sealed class PsoParticleRandomStreamsTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DifferentParticles_HaveDifferentStreams()
+    public void DifferentParticles_HaveDifferentStreams() // Verify the scenario for different particles have different streams.
     { // Set up the input and exercise the contract under test.
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
                 2, // Supply this fixed value at argument 1 of PsoParticleRandomStreams.
                 42UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.

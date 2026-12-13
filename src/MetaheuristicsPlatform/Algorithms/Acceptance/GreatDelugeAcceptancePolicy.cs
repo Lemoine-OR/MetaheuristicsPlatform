@@ -33,7 +33,7 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
         if (!double.IsFinite(rainSpeed) || rainSpeed <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(rainSpeed)); // Stop this path and report the exception instead of returning a partial result.
 
-        double next = sense switch
+        double next = sense switch // Keep the next local to the operation that uses it below.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => WaterLevel - rainSpeed, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => WaterLevel + rainSpeed, // Supply the result associated with this explicit selector value.

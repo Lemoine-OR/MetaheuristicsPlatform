@@ -13,7 +13,7 @@ public static class RandomStreamSeed
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Derives a deterministic 64-bit stream seed from a root seed and stream identifier.
     public static ulong Derive(ulong rootSeed, ulong streamId)
     { // Prepare the local state needed to produce the result of Derive.
-        ulong value =
+        ulong value = // Keep the value local to the operation that uses it below.
             rootSeed + // Include the root seed in the accumulated sum.
             0x9E3779B97F4A7C15UL * // Use this value as a factor in the product.
             unchecked(streamId + 1UL); // Use this value as a factor in the product.

@@ -65,7 +65,7 @@ public static class EvaluationExecutionPolicy
         } // Finish processing the size-dependent case.
 
         // Widen before multiplication so the workload estimate survives large batches or dimensions.
-        long work =
+        long work = // Keep the work local to the operation that uses it below.
             (long)candidateCount * // Use this value as a factor in the product.
             Math.Max(1, representationDimension); // Use this value as a factor in the product.
 
@@ -103,12 +103,12 @@ public static class EvaluationExecutionPolicy
         long work, // Receive the work through the long contract.
         int processorCount) // Use the caller's processor count to scope this operation.
     { // Prepare the local state needed to produce the result of PsoLikeCheapWorkRule.
-        int minimumCandidates =
+        int minimumCandidates = // Keep the minimum candidates local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 16, // Use this as the first value in the max comparison.
                 2 * processorCount); // Compare against this second value before choosing the max.
 
-        long minimumWork =
+        long minimumWork = // Keep the minimum work local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1_024L, // Use this as the first value in the max comparison.
                 160L * processorCount); // Compare against this second value before choosing the max.

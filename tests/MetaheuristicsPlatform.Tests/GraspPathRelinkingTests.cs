@@ -14,12 +14,12 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class GraspPathRelinkingTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GraspPathRelinkingTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ForwardRelinkingSelectsBestTargetDirectedMoveAndReachesGuide()
+    public void ForwardRelinkingSelectsBestTargetDirectedMoveAndReachesGuide() // Verify the scenario for forward relinking selects best target directed move and reaches guide.
     { // Set up the input and exercise the contract under test.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
-        var procedure =
+        var procedure = // Keep the procedure local to the operation that uses it below.
             CreateForwardProcedure(); // Use the result of CreateForwardProcedure as the procedure for subsequent work.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -29,14 +29,14 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(100)); // Construct the value consumed as input 4 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 5;
-        int guide = 1;
-        double initiatingFitness =
+        int initiating = 5; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = // Keep the initiating fitness local to the operation that uses it below.
             context.Evaluate(initiating); // Use the result of Evaluate as the initiating fitness for subsequent work.
 
-        PathRelinkingProcedureResult<int> result =
+        PathRelinkingProcedureResult<int> result = // Keep the result local to the operation that uses it below.
             procedure.Relink( // Compute result from the inputs supplied in the following call.
                 in initiating, // Pass initiating by read-only reference to Relink.
                 initiatingFitness, // Supply initiatingFitness as input 2 to Relink.
@@ -55,17 +55,17 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ForwardRelinkingRejectsMoveThatDoesNotDecreaseGuideDistance()
+    public void ForwardRelinkingRejectsMoveThatDoesNotDecreaseGuideDistance() // Verify the scenario for forward relinking rejects move that does not decrease guide distance.
     { // Set up the input and exercise the contract under test.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
-        var procedure =
+        var procedure = // Keep the procedure local to the operation that uses it below.
             new GreedyForwardPathRelinkingProcedure< // Construct the value used for procedure before invoking its consumers.
-                int,
-                int,
-                int,
-                OneMoveEnumerator>(
+                int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 1 to int.
+                int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 2 to int.
+                int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 3 to int.
+                OneMoveEnumerator>( // Bind GreedyForwardPathRelinkingProcedure's generic slot 4 to OneMoveEnumerator.
                 new InvalidAwayNeighborhood(),
                 new IntDistance(),
                 new IntMoveOperator(),
@@ -78,11 +78,11 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(100)); // Construct the value consumed as input 4 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 3;
-        int guide = 1;
-        double initiatingFitness =
+        int initiating = 3; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = // Keep the initiating fitness local to the operation that uses it below.
             context.Evaluate(initiating); // Use the result of Evaluate as the initiating fitness for subsequent work.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
@@ -97,12 +97,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ElitePoolRejectsNonDiverseCandidate()
+    public void ElitePoolRejectsNonDiverseCandidate() // Verify the scenario for elite pool rejects non diverse candidate.
     { // Set up the input and exercise the contract under test.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
-        var pool =
+        var pool = // Keep the pool local to the operation that uses it below.
             new EliteSolutionPool<int>( // Construct the value used for pool before invoking its consumers.
                 capacity: 3, // Set the capacity input explicitly for EliteSolutionPool<int>.
                 minimumDistance: 3, // Set the minimum distance input explicitly for EliteSolutionPool<int>.
@@ -110,8 +110,8 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 problem, // Pass the problem definition to EliteSolutionPool<int>.
                 new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to EliteSolutionPool<int>.
 
-        int first = 10;
-        int tooClose = 12;
+        int first = 10; // Keep the first local to the operation that uses it below.
+        int tooClose = 12; // Keep the too close local to the operation that uses it below.
 
         Assert.True(pool.TryAdd(in first, 10.0, out _)); // Require the predicate for this scenario to hold.
         Assert.False(pool.TryAdd(in tooClose, 12.0, out _)); // Require the predicate for this rejection case to be false.
@@ -119,12 +119,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ElitePoolReplacesWorstWhenBetterDiverseCandidateArrives()
+    public void ElitePoolReplacesWorstWhenBetterDiverseCandidateArrives() // Verify the scenario for elite pool replaces worst when better diverse candidate arrives.
     { // Set up the input and exercise the contract under test.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new PositiveIntMinimizationProblem(); // Construct the value used for the problem definition before invoking its consumers.
 
-        var pool =
+        var pool = // Keep the pool local to the operation that uses it below.
             new EliteSolutionPool<int>( // Construct the value used for pool before invoking its consumers.
                 capacity: 2, // Set the capacity input explicitly for EliteSolutionPool<int>.
                 minimumDistance: 1, // Set the minimum distance input explicitly for EliteSolutionPool<int>.
@@ -132,9 +132,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 problem, // Pass the problem definition to EliteSolutionPool<int>.
                 new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to EliteSolutionPool<int>.
 
-        int ten = 10;
-        int eight = 8;
-        int seven = 7;
+        int ten = 10; // Keep the ten local to the operation that uses it below.
+        int eight = 8; // Keep the eight local to the operation that uses it below.
+        int seven = 7; // Keep the seven local to the operation that uses it below.
 
         Assert.True(pool.TryAdd(in ten, 10.0, out _)); // Require the predicate for this scenario to hold.
         Assert.True(pool.TryAdd(in eight, 8.0, out _)); // Require the predicate for this scenario to hold.
@@ -158,7 +158,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ParametersRejectInvalidEliteAndPathLimits()
+    public void ParametersRejectInvalidEliteAndPathLimits() // Verify the scenario for parameters reject invalid elite and path limits.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
@@ -180,7 +180,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OptimizerUsesCommonOuterIterationStoppingLifecycle()
+    public void OptimizerUsesCommonOuterIterationStoppingLifecycle() // Verify the scenario for optimizer uses common outer iteration stopping lifecycle.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -210,13 +210,13 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StableIdAndRuntimeCatalogExposeGraspPathRelinking()
+    public void StableIdAndRuntimeCatalogExposeGraspPathRelinking() // Verify the scenario for stable id and runtime catalog expose grasp path relinking.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "grasp-path-relinking", // Supply the expected value from the fixture's contract.
             MetaheuristicAlgorithmIds.GraspPathRelinking); // Read the observed result to compare against the expectation.
 
-        MetaheuristicCatalogEntry entry =
+        MetaheuristicCatalogEntry entry = // Keep the entry local to the operation that uses it below.
             MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
                 MetaheuristicAlgorithmIds.GraspPathRelinking); // Use MetaheuristicAlgorithmIds's grasp path relinking as an input to GetRequired.
 
@@ -225,7 +225,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorCarriesAiexEtAlPathRelinkingReference()
+    public void DescriptorCarriesAiexEtAlPathRelinkingReference() // Verify the scenario for descriptor carries aiex et al path relinking reference.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -249,23 +249,23 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedBackwardRelinkingUsesKnownEliteFitnessAndReachesOppositeEndpoint()
+    public void AdvancedBackwardRelinkingUsesKnownEliteFitnessAndReachesOppositeEndpoint() // Verify the scenario for advanced backward relinking uses known elite fitness and reaches opposite endpoint.
     { // Set up the input and exercise the contract under test.
-        var problem = new PositiveIntMinimizationProblem();
-        var procedure = CreateAdvancedProcedure();
-        var context = new OptimizationContext<int>(
+        var problem = new PositiveIntMinimizationProblem(); // Keep the problem local to the operation that uses it below.
+        var procedure = CreateAdvancedProcedure(); // Keep the procedure local to the operation that uses it below.
+        var context = new OptimizationContext<int>( // Keep the context local to the operation that uses it below.
             TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
             problem, // Pass the problem definition to OptimizationContext<int>.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100)); // Construct the value consumed as input 4 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 5;
-        int guide = 1;
-        double initiatingFitness = context.Evaluate(initiating);
+        int initiating = 5; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = context.Evaluate(initiating); // Keep the initiating fitness local to the operation that uses it below.
 
-        PathRelinkingProcedureResult<int> result =
+        PathRelinkingProcedureResult<int> result = // Keep the result local to the operation that uses it below.
             procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
                 in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness, // Supply initiatingFitness as input 2 to RelinkAdvanced.
@@ -287,23 +287,23 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedBackAndForwardTraversesBothDirections()
+    public void AdvancedBackAndForwardTraversesBothDirections() // Verify the scenario for advanced back and forward traverses both directions.
     { // Set up the input and exercise the contract under test.
-        var problem = new PositiveIntMinimizationProblem();
-        var procedure = CreateAdvancedProcedure();
-        var context = new OptimizationContext<int>(
+        var problem = new PositiveIntMinimizationProblem(); // Keep the problem local to the operation that uses it below.
+        var procedure = CreateAdvancedProcedure(); // Keep the procedure local to the operation that uses it below.
+        var context = new OptimizationContext<int>( // Keep the context local to the operation that uses it below.
             TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
             problem, // Pass the problem definition to OptimizationContext<int>.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100)); // Construct the value consumed as input 4 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 5;
-        int guide = 1;
-        double initiatingFitness = context.Evaluate(initiating);
+        int initiating = 5; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = context.Evaluate(initiating); // Keep the initiating fitness local to the operation that uses it below.
 
-        PathRelinkingProcedureResult<int> result =
+        PathRelinkingProcedureResult<int> result = // Keep the result local to the operation that uses it below.
             procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
                 in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness, // Supply initiatingFitness as input 2 to RelinkAdvanced.
@@ -325,23 +325,23 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedMixedRelinkingAlternatesEndpointsUntilTheyMeet()
+    public void AdvancedMixedRelinkingAlternatesEndpointsUntilTheyMeet() // Verify the scenario for advanced mixed relinking alternates endpoints until they meet.
     { // Set up the input and exercise the contract under test.
-        var problem = new PositiveIntMinimizationProblem();
-        var procedure = CreateAdvancedProcedure();
-        var context = new OptimizationContext<int>(
+        var problem = new PositiveIntMinimizationProblem(); // Keep the problem local to the operation that uses it below.
+        var procedure = CreateAdvancedProcedure(); // Keep the procedure local to the operation that uses it below.
+        var context = new OptimizationContext<int>( // Keep the context local to the operation that uses it below.
             TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
             problem, // Pass the problem definition to OptimizationContext<int>.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100)); // Construct the value consumed as input 4 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 5;
-        int guide = 1;
-        double initiatingFitness = context.Evaluate(initiating);
+        int initiating = 5; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = context.Evaluate(initiating); // Keep the initiating fitness local to the operation that uses it below.
 
-        PathRelinkingProcedureResult<int> result =
+        PathRelinkingProcedureResult<int> result = // Keep the result local to the operation that uses it below.
             procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
                 in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness, // Supply initiatingFitness as input 2 to RelinkAdvanced.
@@ -363,23 +363,23 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TruncatedPathRelinkingStopsAfterRequestedDistanceFraction()
+    public void TruncatedPathRelinkingStopsAfterRequestedDistanceFraction() // Verify the scenario for truncated path relinking stops after requested distance fraction.
     { // Set up the input and exercise the contract under test.
-        var problem = new PositiveIntMinimizationProblem();
-        var procedure = CreateAdvancedProcedure();
-        var context = new OptimizationContext<int>(
+        var problem = new PositiveIntMinimizationProblem(); // Keep the problem local to the operation that uses it below.
+        var procedure = CreateAdvancedProcedure(); // Keep the procedure local to the operation that uses it below.
+        var context = new OptimizationContext<int>( // Keep the context local to the operation that uses it below.
             TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
             problem, // Pass the problem definition to OptimizationContext<int>.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100)); // Construct the value consumed as input 4 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 5;
-        int guide = 1;
-        double initiatingFitness = context.Evaluate(initiating);
+        int initiating = 5; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = context.Evaluate(initiating); // Keep the initiating fitness local to the operation that uses it below.
 
-        PathRelinkingProcedureResult<int> result =
+        PathRelinkingProcedureResult<int> result = // Keep the result local to the operation that uses it below.
             procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
                 in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness, // Supply initiatingFitness as input 2 to RelinkAdvanced.
@@ -401,24 +401,24 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GreedyRandomizedAdaptivePathRelinkingUsesRclSampling()
+    public void GreedyRandomizedAdaptivePathRelinkingUsesRclSampling() // Verify the scenario for greedy randomized adaptive path relinking uses rcl sampling.
     { // Set up the input and exercise the contract under test.
-        var problem = new PositiveIntMinimizationProblem();
-        var procedure = CreateAdvancedProcedure();
-        var context = new OptimizationContext<int>(
+        var problem = new PositiveIntMinimizationProblem(); // Keep the problem local to the operation that uses it below.
+        var procedure = CreateAdvancedProcedure(); // Keep the procedure local to the operation that uses it below.
+        var context = new OptimizationContext<int>( // Keep the context local to the operation that uses it below.
             TestDescriptor(), // Compute the context carrying run state and services using the operation and inputs below.
             problem, // Pass the problem definition to OptimizationContext<int>.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             new OptimizationOptions { Seed = 1UL }); // Construct the value consumed as input 5 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        int initiating = 5;
-        int guide = 1;
-        double initiatingFitness = context.Evaluate(initiating);
+        int initiating = 5; // Keep the initiating local to the operation that uses it below.
+        int guide = 1; // Keep the guide local to the operation that uses it below.
+        double initiatingFitness = context.Evaluate(initiating); // Keep the initiating fitness local to the operation that uses it below.
 
-        PathRelinkingProcedureResult<int> result =
+        PathRelinkingProcedureResult<int> result = // Keep the result local to the operation that uses it below.
             procedure.RelinkAdvanced( // Compute result from the inputs supplied in the following call.
                 in initiating, // Pass initiating by read-only reference to RelinkAdvanced.
                 initiatingFitness, // Supply initiatingFitness as input 2 to RelinkAdvanced.
@@ -439,17 +439,17 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ElitePoolCanReturnStoredGuideFitnessWithoutReevaluation()
+    public void ElitePoolCanReturnStoredGuideFitnessWithoutReevaluation() // Verify the scenario for elite pool can return stored guide fitness without reevaluation.
     { // Set up the input and exercise the contract under test.
-        var pool = new EliteSolutionPool<int>(
+        var pool = new EliteSolutionPool<int>( // Keep the pool local to the operation that uses it below.
             3, // Supply this fixed value at argument 1 of EliteSolutionPool<int>.
             1, // Supply this fixed value at argument 2 of EliteSolutionPool<int>.
             new IntDistance(), // Construct the value consumed as input 3 to EliteSolutionPool<int>.
             new PositiveIntMinimizationProblem(), // Construct the value consumed as input 4 to EliteSolutionPool<int>.
             new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to EliteSolutionPool<int>.
 
-        int elite = 7;
-        int initiating = 10;
+        int elite = 7; // Keep the elite local to the operation that uses it below.
+        int initiating = 10; // Keep the initiating local to the operation that uses it below.
         Assert.True(pool.TryAdd(in elite, 7.0, out _)); // Require the predicate for this scenario to hold.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -464,7 +464,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedParametersRejectInvalidPathFractionAndRclAlpha()
+    public void AdvancedParametersRejectInvalidPathFractionAndRclAlpha() // Verify the scenario for advanced parameters reject invalid path fraction and rcl alpha.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters { PathFraction = 0.0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -480,19 +480,19 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvolutionaryAdmissionReplacesClosestDominatedElite()
+    public void EvolutionaryAdmissionReplacesClosestDominatedElite() // Verify the scenario for evolutionary admission replaces closest dominated elite.
     { // Set up the input and exercise the contract under test.
-        var pool = new EliteSolutionPool<int>(
+        var pool = new EliteSolutionPool<int>( // Keep the pool local to the operation that uses it below.
             3, // Supply this fixed value at argument 1 of EliteSolutionPool<int>.
             1, // Supply this fixed value at argument 2 of EliteSolutionPool<int>.
             new IntDistance(), // Construct the value consumed as input 3 to EliteSolutionPool<int>.
             new PositiveIntMinimizationProblem(), // Construct the value consumed as input 4 to EliteSolutionPool<int>.
             new ImmutableSolutionCloner<int>()); // Construct the value consumed as input 5 to EliteSolutionPool<int>.
 
-        int ten = 10;
-        int twenty = 20;
-        int thirty = 30;
-        int fifteen = 15;
+        int ten = 10; // Keep the ten local to the operation that uses it below.
+        int twenty = 20; // Keep the twenty local to the operation that uses it below.
+        int thirty = 30; // Keep the thirty local to the operation that uses it below.
+        int fifteen = 15; // Keep the fifteen local to the operation that uses it below.
 
         Assert.True(pool.TryAdd(in ten, 10.0, out _)); // Require the predicate for this scenario to hold.
         Assert.True(pool.TryAdd(in twenty, 20.0, out _)); // Require the predicate for this scenario to hold.
@@ -506,12 +506,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         Assert.True(replaced); // Require the predicate for this scenario to hold.
 
-        var values = new List<int>();
+        var values = new List<int>(); // Keep the values local to the operation that uses it below.
 
         for (int i = 0; i < pool.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             pool.GetAt(i, out int solution, out _);
-            values.Add(solution);
+            values.Add(solution); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing i.
 
         Assert.Contains(10, values); // Require the expected evidence within the returned sequence or text.
@@ -521,12 +521,12 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvolutionaryAllPairsFindsInteriorImprovement()
+    public void EvolutionaryAllPairsFindsInteriorImprovement() // Verify the scenario for evolutionary all pairs finds interior improvement.
     { // Set up the input and exercise the contract under test.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new CenteredIntMinimizationProblem(center: 5); // Construct the value used for the problem definition before invoking its consumers.
 
-        var cloner =
+        var cloner = // Keep the cloner local to the operation that uses it below.
             new ImmutableSolutionCloner<int>(); // Construct the value used for the solution snapshot policy before invoking its consumers.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -537,9 +537,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 new MaxEvaluationsStoppingCriterion(1000), // Construct the value consumed as input 4 to OptimizationContext<int>.
                 new OptimizationOptions { Seed = 1UL }); // Construct the value consumed as input 5 to OptimizationContext<int>.
 
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
-        var pool =
+        var pool = // Keep the pool local to the operation that uses it below.
             new EliteSolutionPool<int>( // Construct the value used for pool before invoking its consumers.
                 3, // Supply this fixed value at argument 1 of EliteSolutionPool<int>.
                 1, // Supply this fixed value at argument 2 of EliteSolutionPool<int>.
@@ -547,9 +547,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 problem, // Pass the problem definition to EliteSolutionPool<int>.
                 cloner); // Pass the solution snapshot policy to EliteSolutionPool<int>.
 
-        int one = 1;
-        int nine = 9;
-        int eleven = 11;
+        int one = 1; // Keep the one local to the operation that uses it below.
+        int nine = 9; // Keep the nine local to the operation that uses it below.
+        int eleven = 11; // Keep the eleven local to the operation that uses it below.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             pool.TryAdd( // Use the value computed by TryAdd as an input to True.
@@ -567,22 +567,22 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 context.Evaluate(eleven), // Use the value computed by Evaluate as an input to TryAdd.
                 out _)); // Supply _ as input 3 to TryAdd.
 
-        var pairwise =
+        var pairwise = // Keep the pairwise local to the operation that uses it below.
             new AdvancedPathRelinkingProcedure< // Construct the value used for pairwise before invoking its consumers.
-                int,
-                int,
-                int,
-                TowardGuideMoveEnumerator>(
+                int, // Bind AdvancedPathRelinkingProcedure's generic slot 1 to int.
+                int, // Bind AdvancedPathRelinkingProcedure's generic slot 2 to int.
+                int, // Bind AdvancedPathRelinkingProcedure's generic slot 3 to int.
+                TowardGuideMoveEnumerator>( // Bind AdvancedPathRelinkingProcedure's generic slot 4 to TowardGuideMoveEnumerator.
                     new IntTowardGuideNeighborhood(),
                     new IntDistance(),
                     new IntMoveOperator());
 
-        var evolutionary =
+        var evolutionary = // Keep the evolutionary local to the operation that uses it below.
             new EvolutionaryPathRelinkingProcedure<int>( // Construct the value used for evolutionary before invoking its consumers.
                 pairwise, // Supply pairwise as input 1 to EvolutionaryPathRelinkingProcedure<int>.
                 new NoOpLocalSearchProcedure()); // Construct the value consumed as input 2 to EvolutionaryPathRelinkingProcedure<int>.
 
-        EvolutionaryPathRelinkingResult<int> result =
+        EvolutionaryPathRelinkingResult<int> result = // Keep the result local to the operation that uses it below.
             evolutionary.Evolve( // Compute result from the inputs supplied in the following call.
                 pool, // Supply pool as input 1 to Evolve.
                 new PathRelinkingExecutionOptions( // Construct the value consumed as input 2 to Evolve.
@@ -605,17 +605,17 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OptimizerRunsEvolutionaryPathRelinkingPostOptimization()
+    public void OptimizerRunsEvolutionaryPathRelinkingPostOptimization() // Verify the scenario for optimizer runs evolutionary path relinking post optimization.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
                 new SequenceConstructionProcedure(1, 9, 11), // Construct the value consumed as input 1 to GraspPathRelinkingOptimizer<int>.
                 new NoOpLocalSearchProcedure(), // Construct the value consumed as input 2 to GraspPathRelinkingOptimizer<int>.
                 new AdvancedPathRelinkingProcedure< // Construct the value consumed as input 3 to GraspPathRelinkingOptimizer<int>.
-                    int,
-                    int,
-                    int,
-                    TowardGuideMoveEnumerator>(
+                    int, // Bind AdvancedPathRelinkingProcedure's generic slot 1 to int.
+                    int, // Bind AdvancedPathRelinkingProcedure's generic slot 2 to int.
+                    int, // Bind AdvancedPathRelinkingProcedure's generic slot 3 to int.
+                    TowardGuideMoveEnumerator>( // Bind AdvancedPathRelinkingProcedure's generic slot 4 to TowardGuideMoveEnumerator.
                         new IntTowardGuideNeighborhood(),
                         new IntDistance(),
                         new IntMoveOperator()),
@@ -654,7 +654,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvolutionaryParametersRejectInvalidGenerationAndPathLimits()
+    public void EvolutionaryParametersRejectInvalidGenerationAndPathLimits() // Verify the scenario for evolutionary parameters reject invalid generation and path limits.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GraspPathRelinkingParameters
@@ -682,7 +682,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorCarriesResendeWerneckEvolutionaryReference()
+    public void DescriptorCarriesResendeWerneckEvolutionaryReference() // Verify the scenario for descriptor carries resende werneck evolutionary reference.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspPathRelinkingOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -703,21 +703,21 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1016/j.cor.2008.05.011"); // Compare the preceding value against this reference.
     } // End the scenario after all assertions have been evaluated.
-    private static AdvancedPathRelinkingProcedure<
-        int,
-        int,
-        int,
-        TowardGuideMoveEnumerator> CreateAdvancedProcedure() =>
+    private static AdvancedPathRelinkingProcedure< // Construct the advanced procedure consumed by the caller.
+        int, // Bind AdvancedPathRelinkingProcedure's generic slot 1 to int.
+        int, // Bind AdvancedPathRelinkingProcedure's generic slot 2 to int.
+        int, // Bind AdvancedPathRelinkingProcedure's generic slot 3 to int.
+        TowardGuideMoveEnumerator> CreateAdvancedProcedure() => // Bind AdvancedPathRelinkingProcedure's generic slot 4 to TowardGuideMoveEnumerator.
         new( // Assemble the target-typed result using the ordered inputs below.
             new IntTowardGuideNeighborhood(), // Construct the value consumed as input 1 to the enclosing constructor.
             new IntDistance(), // Construct the value consumed as input 2 to the enclosing constructor.
             new IntMoveOperator(), // Construct the value consumed as input 3 to the enclosing constructor.
             new IntDeltaEvaluator()); // Construct the value consumed as input 4 to the enclosing constructor.
-    private static GreedyForwardPathRelinkingProcedure<
-        int,
-        int,
-        int,
-        TowardGuideMoveEnumerator> CreateForwardProcedure() =>
+    private static GreedyForwardPathRelinkingProcedure< // Construct the forward procedure consumed by the caller.
+        int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 1 to int.
+        int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 2 to int.
+        int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 3 to int.
+        TowardGuideMoveEnumerator> CreateForwardProcedure() => // Bind GreedyForwardPathRelinkingProcedure's generic slot 4 to TowardGuideMoveEnumerator.
         new( // Assemble the target-typed result using the ordered inputs below.
             new IntTowardGuideNeighborhood(), // Construct the value consumed as input 1 to the enclosing constructor.
             new IntDistance(), // Construct the value consumed as input 2 to the enclosing constructor.
@@ -733,33 +733,33 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         }; // Keep the completed fixture settings together as one input.
 
     private sealed class PositiveIntMinimizationProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PositiveIntMinimizationProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(int solution) =>
-            solution;
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
+            solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for PositiveIntMinimizationProblem.
 
     private sealed class CenteredIntMinimizationProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for CenteredIntMinimizationProblem together.
-        private readonly int _center;
+        private readonly int _center; // Retain the fixture's center for use across its operations.
 
         public CenteredIntMinimizationProblem(int center)
         { // Establish the initial state of CenteredIntMinimizationProblem.
             _center = center; // Set the center for later work on this path.
         } // Complete CenteredIntMinimizationProblem construction after its initialization steps.
 
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Math.Abs(solution - _center); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for CenteredIntMinimizationProblem.
     private sealed class IntDistance :
-        IPathRelinkingDistance<int>
+        IPathRelinkingDistance<int> // Provide the IPathRelinkingDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for IntDistance together.
         public int GetDistance(
             in int first, // Receive the first through the int contract.
@@ -770,9 +770,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
     private sealed class IntTowardGuideNeighborhood :
         IPathRelinkingNeighborhood<
-            int,
-            int,
-            TowardGuideMoveEnumerator>
+            int, // Bind IPathRelinkingNeighborhood's generic slot 1 to int.
+            int, // Bind IPathRelinkingNeighborhood's generic slot 2 to int.
+            TowardGuideMoveEnumerator> // Bind IPathRelinkingNeighborhood's generic slot 3 to TowardGuideMoveEnumerator.
     { // Keep scenario setup and checks for IntTowardGuideNeighborhood together.
         public TowardGuideMoveEnumerator GetEnumerator(
             in int current, // Use the incumbent solution supplied by the caller.
@@ -782,11 +782,11 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for IntTowardGuideNeighborhood.
 
     private struct TowardGuideMoveEnumerator :
-        INeighborhoodEnumerator<int>
+        INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for TowardGuideMoveEnumerator together.
-        private readonly int _direction;
-        private readonly int _distance;
-        private int _index;
+        private readonly int _direction; // Retain the fixture's direction for use across its operations.
+        private readonly int _distance; // Retain the fixture's distance for use across its operations.
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public TowardGuideMoveEnumerator(
             int current, // Use the incumbent solution supplied by the caller.
@@ -817,9 +817,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
     private sealed class InvalidAwayNeighborhood :
         IPathRelinkingNeighborhood<
-            int,
-            int,
-            OneMoveEnumerator>
+            int, // Bind IPathRelinkingNeighborhood's generic slot 1 to int.
+            int, // Bind IPathRelinkingNeighborhood's generic slot 2 to int.
+            OneMoveEnumerator> // Bind IPathRelinkingNeighborhood's generic slot 3 to OneMoveEnumerator.
     { // Keep scenario setup and checks for InvalidAwayNeighborhood together.
         public OneMoveEnumerator GetEnumerator(
             in int current, // Use the incumbent solution supplied by the caller.
@@ -829,10 +829,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for InvalidAwayNeighborhood.
 
     private struct OneMoveEnumerator :
-        INeighborhoodEnumerator<int>
+        INeighborhoodEnumerator<int> // Provide the INeighborhoodEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for OneMoveEnumerator together.
-        private readonly int _move;
-        private bool _used;
+        private readonly int _move; // Retain the fixture's move for use across its operations.
+        private bool _used; // Retain the fixture's used for use across its operations.
 
         public OneMoveEnumerator(int move)
         { // Establish the initial state of OneMoveEnumerator.
@@ -855,7 +855,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for OneMoveEnumerator.
 
     private sealed class IntMoveOperator :
-        IReversibleMoveOperator<int, int, int>
+        IReversibleMoveOperator<int, int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntMoveOperator together.
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
@@ -875,9 +875,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for IntMoveOperator.
 
     private sealed class IntDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<int, int>
+        IMoveObjectiveDeltaEvaluator<int, int> // Provide the IMoveObjectiveDeltaEvaluator<int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move, // Receive the move through the int contract.
@@ -890,10 +890,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for IntDeltaEvaluator.
 
     private sealed class SequenceConstructionProcedure :
-        IGraspConstructionProcedure<int>
+        IGraspConstructionProcedure<int> // Provide the IGraspConstructionProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for SequenceConstructionProcedure together.
-        private readonly int[] _values;
-        private int _index;
+        private readonly int[] _values; // Retain the fixture's values for use across its operations.
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public SequenceConstructionProcedure(
             params int[] values) // Use the coordinate values supplied by the caller.
@@ -910,8 +910,8 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         { // Prepare the local state needed to produce the result of Construct.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int value =
-                _values[Math.Min(
+            int value = // Keep the value local to the operation that uses it below.
+                _values[Math.Min( // Provide the initial value for the value.
                     _index, // Use this as the first value in the min comparison.
                     _values.Length - 1)]; // Compare against this second value before choosing the min.
 
@@ -925,9 +925,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for SequenceConstructionProcedure.
 
     private sealed class NoOpLocalSearchProcedure :
-        ILocalSearchProcedure<int>
+        ILocalSearchProcedure<int> // Provide the ILocalSearchProcedure<int> contract through this implementation.
     { // Keep scenario setup and checks for NoOpLocalSearchProcedure together.
-        public LocalSearchProcedureResult Improve(
+        public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.
@@ -945,9 +945,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     } // End the fixture scope for NoOpLocalSearchProcedure.
 
     private sealed class FixedRandomSource :
-        IRandomSource
+        IRandomSource // Provide the IRandomSource contract through this implementation.
     { // Keep scenario setup and checks for FixedRandomSource together.
-        public ulong Seed => 1UL;
+        public ulong Seed => 1UL; // Expose the seed through this member.
 
         public ulong NextUInt64() => 0UL;
 
@@ -955,7 +955,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         public int NextInt32(int exclusiveMax) => 0;
 
-        public int NextInt32(
+        public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin;

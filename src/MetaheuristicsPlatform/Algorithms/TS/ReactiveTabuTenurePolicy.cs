@@ -140,7 +140,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     public ReactiveTabuReaction Observe( // Processes repetition feedback and adjusts the tenure and diversification state.
         in ReactiveTabuTenureContext context) // Search state used by this operation.
     { // Prepare the local state needed to produce the result of Observe.
-        bool tenureChanged = false;
+        bool tenureChanged = false; // Keep the tenure changed local to the operation that uses it below.
 
         if (context.Repetition.IsRepetition)
         { // Keep the work that requires this condition separate from its alternative.
@@ -148,7 +148,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             _repetitionsSinceDiversification++;
             _lastRepetitionIteration = context.Iteration; // Set the last repetition iteration for later work on this path.
 
-            double cycleLength = context.Repetition.CycleLength;
+            double cycleLength = context.Repetition.CycleLength; // Keep the cycle length local to the operation that uses it below.
             MovingAverageCycleLength = // Set the moving average cycle length for later work on this path.
                 MovingAverageCycleLength <= 0.0 // Select the next moving average cycle length through the condition below.
                     ? cycleLength // Use this value when the preceding condition holds.
@@ -156,10 +156,10 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                       ((1.0 - _cycleMovingAverageAlpha) * // Include this value in the accumulated sum.
                        MovingAverageCycleLength); // Use the moving average cycle length as a factor in the product.
 
-            double proposedIncrease =
-                CurrentTenure * _increaseFactor;
+            double proposedIncrease = // Keep the proposed increase local to the operation that uses it below.
+                CurrentTenure * _increaseFactor; // Provide the initial value for the proposed increase.
 
-            int increased =
+            int increased = // Keep the increased local to the operation that uses it below.
                 proposedIncrease >= _maximumTenure // Resolve increased using the condition that selects the appropriate value.
                     ? _maximumTenure // Use this value when the preceding condition holds.
                     : (int)Math.Ceiling(proposedIncrease); // Use this alternative when the preceding condition fails.
@@ -182,7 +182,7 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
                  context.Iteration - _lastDecreaseIteration >=
                      _decreaseAfterIterationsWithoutRepetition) // Use the decrease after iterations without repetition on the right side of the range comparison.
         { // Keep the work that depends on this condition within the guarded path.
-            int decreased = (int)Math.Floor(
+            int decreased = (int)Math.Floor( // Keep the decreased local to the operation that uses it below.
                 CurrentTenure * _decreaseFactor); // Use the scaled result as input 1 to Floor.
 
             if (decreased >= CurrentTenure && // Require all the stated predicates before taking this branch.
@@ -201,20 +201,20 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             } // Rejoin the enclosing operation after handling this condition.
         } // Rejoin the enclosing operation after handling this condition.
 
-        bool diversificationRequested =
+        bool diversificationRequested = // Keep the diversification requested local to the operation that uses it below.
             _repetitionsSinceDiversification >= // Use the repetitions since diversification on the left side of the range comparison.
             _diversificationRepetitionThreshold; // Use the diversification repetition threshold on the right side of the range comparison.
 
-        int diversificationMoves = 0;
+        int diversificationMoves = 0; // Keep the diversification moves local to the operation that uses it below.
 
         if (diversificationRequested) // Use the diversification requested flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
-            double basis = Math.Max(
+            double basis = Math.Max( // Keep the basis local to the operation that uses it below.
                 1.0, // Use this as the first value in the max comparison.
                 MovingAverageCycleLength); // Compare against this second value before choosing the max.
 
-            double proposedMoves =
-                basis * _diversificationCycleMultiplier;
+            double proposedMoves = // Keep the proposed moves local to the operation that uses it below.
+                basis * _diversificationCycleMultiplier; // Provide the initial value for the proposed moves.
 
             diversificationMoves = // Set the diversification moves for later work on this path.
                 proposedMoves >= _maximumDiversificationMoves // Select the next diversification moves through the condition below.

@@ -40,9 +40,9 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
-        List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations);
+        List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations); // Keep the swarm local to the operation that uses it below.
         List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList(); // Compute the particle's historical best state once for the operations that follow.
-        List<MoCandidate> archive = new();
+        List<MoCandidate> archive = new(); // Keep the archive local to the operation that uses it below.
         foreach (MoCandidate candidate in swarm) // Process each candidate from the supplied sequence.
             MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension]; // Process each candidate from the supplied sequence.
@@ -51,9 +51,9 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             for (int i = 0; i < swarm.Count; i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
-                MoCandidate leader = MultiobjectiveToolkit.SelectAdaptiveGridLeader(
+                MoCandidate leader = MultiobjectiveToolkit.SelectAdaptiveGridLeader( // Keep the leader local to the operation that uses it below.
                     archive, parameters.GridDivisions, problem.ObjectiveSenses, random); // Use the donor or solution archive when determining the next selection.
-                double[] velocity = swarm[i].Velocity!;
+                double[] velocity = swarm[i].Velocity!; // Keep the velocity local to the operation that uses it below.
                 for (int coordinate = 0; coordinate < dimension; coordinate++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the coordinate index.
                     velocity[coordinate] = // Write the indexed entry from the particle velocity data into its indexed slot.
@@ -64,11 +64,11 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 } // Finish the current indexed update before advancing coordinate.
                 Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate);
                 ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace);
-                MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
+                MoCandidate evaluated = MultiobjectiveToolkit.Evaluate( // Keep the evaluated local to the operation that uses it below.
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
                 evaluated.Velocity = velocity; // Update the velocity on the existing instance.
                 swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
-                int comparison = ParetoDominance.Compare(
+                int comparison = ParetoDominance.Compare( // Keep the comparison local to the operation that uses it below.
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses); // Use evaluated's objectives as an input to Compare.
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5)) // Take this branch when any of the stated alternatives holds.
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
@@ -88,15 +88,15 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         int maximumIterations, // Use the iteration limit supplied by the caller.
         double mutationRate) // Receive the mutation rate through the double contract.
     { // Limit intermediate state for Mutate to the current operation.
-        double progress = iteration / (double)maximumIterations;
-        double probability = Math.Pow(Math.Max(0.0, 1.0 - progress), 5.0 / mutationRate);
+        double progress = iteration / (double)maximumIterations; // Keep the progress local to the operation that uses it below.
+        double probability = Math.Pow(Math.Max(0.0, 1.0 - progress), 5.0 / mutationRate); // Keep the probability local to the operation that uses it below.
         if (random.NextDouble() > probability) return; // Enter this case when the value reaches the upper side of the comparison boundary.
-        int coordinate = random.NextInt32(position.Length);
-        ReadOnlySpan<double> lower = space.LowerBounds;
-        ReadOnlySpan<double> upper = space.UpperBounds;
-        double radius = (upper[coordinate] - lower[coordinate]) * probability;
-        double left = Math.Max(lower[coordinate], position[coordinate] - radius);
-        double right = Math.Min(upper[coordinate], position[coordinate] + radius);
+        int coordinate = random.NextInt32(position.Length); // Keep the coordinate local to the operation that uses it below.
+        ReadOnlySpan<double> lower = space.LowerBounds; // Keep the lower local to the operation that uses it below.
+        ReadOnlySpan<double> upper = space.UpperBounds; // Keep the upper local to the operation that uses it below.
+        double radius = (upper[coordinate] - lower[coordinate]) * probability; // Keep the radius local to the operation that uses it below.
+        double left = Math.Max(lower[coordinate], position[coordinate] - radius); // Keep the left local to the operation that uses it below.
+        double right = Math.Min(upper[coordinate], position[coordinate] + radius); // Keep the right local to the operation that uses it below.
         position[coordinate] = left + (right - left) * random.NextDouble(); // Store this step's value in the selected entry of position.
     } // Return control to the caller after Mutate completes.
     private static void ReflectBounds(
@@ -104,8 +104,8 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         double[] velocity, // Use the particle velocity data supplied by the caller.
         IBoundedContinuousSearchSpace space) // Receive the space through the IBoundedContinuousSearchSpace contract.
     { // Limit intermediate state for ReflectBounds to the current operation.
-        ReadOnlySpan<double> lower = space.LowerBounds;
-        ReadOnlySpan<double> upper = space.UpperBounds;
+        ReadOnlySpan<double> lower = space.LowerBounds; // Keep the lower local to the operation that uses it below.
+        ReadOnlySpan<double> upper = space.UpperBounds; // Keep the upper local to the operation that uses it below.
         for (int coordinate = 0; coordinate < position.Length; coordinate++) // Visit each element of position in index order.
         { // Process the current item selected by the coordinate index.
             if (position[coordinate] < lower[coordinate]) // Enter this case when the value reaches the lower side of the comparison boundary.

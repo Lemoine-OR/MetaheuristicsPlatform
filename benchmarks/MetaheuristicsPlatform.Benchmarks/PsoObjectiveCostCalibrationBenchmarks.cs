@@ -18,26 +18,26 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoObjectiveCostCalibrationBenchmarks together.
-    private ParticleSwarmOptimizer _optimizer = null!;
-    private ContinuousOptimizationProblem _cheapProblem = null!;
-    private ContinuousOptimizationProblem _mediumProblem = null!;
-    private PsoParameters _sequential = null!;
-    private PsoParameters _parallel = null!;
-    private OptimizationOptions _runtime = null!;
-    private IStoppingCriterion _stopping = null!;
+    private ParticleSwarmOptimizer _optimizer = null!; // Retain the fixture's optimizer for use across its operations.
+    private ContinuousOptimizationProblem _cheapProblem = null!; // Retain the fixture's cheap problem for use across its operations.
+    private ContinuousOptimizationProblem _mediumProblem = null!; // Retain the fixture's medium problem for use across its operations.
+    private PsoParameters _sequential = null!; // Retain the fixture's sequential for use across its operations.
+    private PsoParameters _parallel = null!; // Retain the fixture's parallel for use across its operations.
+    private OptimizationOptions _runtime = null!; // Retain the fixture's runtime for use across its operations.
+    private IStoppingCriterion _stopping = null!; // Retain the fixture's stopping for use across its operations.
 
     [Params(64, 256)] // Measure separate cases for the supplied parameter values.
     public int SwarmSize { get; set; }
 
     [Params(32, 128)] // Measure separate cases for the supplied parameter values.
-    public int Dimension { get; set; }
+    public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
-        IBoundedContinuousSearchSpace space =
+        IBoundedContinuousSearchSpace space = // Keep the space local to the operation that uses it below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 Dimension, // Size this bounded fixture to the required number of coordinates.
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -56,12 +56,12 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
                 EvaluationCostHint.Trivial,
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 
         _mediumProblem = new ContinuousOptimizationProblem( // Set the medium problem for later work on this path.
             space, // Supply space as input 1 to ContinuousOptimizationProblem.
@@ -72,22 +72,22 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
                 { // Process the current item selected by the i index.
-                    double x = position[i];
+                    double x = position[i]; // Keep the x local to the operation that uses it below.
 
                     // Deliberately more CPU-intensive but deterministic/pure.
-                    double local = x * x;
+                    double local = x * x; // Keep the local local to the operation that uses it below.
                     local += 10.0 * (1.0 - Math.Cos(2.0 * Math.PI * x)); // Accumulate this contribution in the local.
                     local += Math.Abs(Math.Sin(x)) * 0.01; // Accumulate this contribution in the local.
                     sum += local; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
                 EvaluationCostHint.Medium,
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 
         _sequential = CreateParameters( // Replace the sequential with the value returned by CreateParameters.
             PsoExecutionMode.Sequential); // Use PsoExecutionMode's sequential as an input to CreateParameters.
@@ -120,7 +120,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
     public OptimizationResult<double[]> MediumParallel() =>
         Run(_mediumProblem, _parallel);
 
-    private PsoParameters CreateParameters(
+    private PsoParameters CreateParameters( // Construct the parameters consumed by the caller.
         PsoExecutionMode mode) => // Receive the mode through the PsoExecutionMode contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
@@ -143,7 +143,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
     private OptimizationResult<double[]> Run(
         ContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
         PsoParameters parameters) => // Use the method-specific settings supplied by the caller.
-        _optimizer.Optimize(
+        _optimizer.Optimize( // Run the configured optimizer against the supplied problem.
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

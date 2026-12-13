@@ -23,34 +23,34 @@ function Require-Contains([string]$Relative, [string[]]$Markers) { # Define a re
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
-$version = (Read-Utf8 "version.json") | ConvertFrom-Json
+$version = (Read-Utf8 "version.json") | ConvertFrom-Json # Set the version for the operations that follow.
 $versionText = [version]([string]$version.version) # Retain the version text for rendering or validation.
 if ($versionText -lt [version]"0.25.0") { # Check the repository version against the guard used by this validator.
     throw "v0.25 VNS validation: expected repository version 0.25.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodSearchReferences.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodSearchReferences.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "MladenovicHansen1997", # Require this specific source or documentation marker in the checked file.
     "HansenMladenovic2001", # Require this specific source or documentation marker in the checked file.
     "10.1016/S0305-0548(97)00031-2", # Require the recorded publication DOI to remain present.
     "10.1016/S0377-2217(00)00100-4" # Require the recorded publication DOI to remain present.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodSearchParameters.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodSearchParameters.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "VariableNeighborhoodDescentParameters", # Require this specific source or documentation marker in the checked file.
     "VariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
     "MaximumNeighborhoodRestarts", # Require this specific source or documentation marker in the checked file.
     "MaximumCycles" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodDescentProcedure.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodDescentProcedure.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "VariableNeighborhoodDescentProcedure", # Require this specific source or documentation marker in the checked file.
     "ILocalSearchProcedure", # Require this specific source or documentation marker in the checked file.
     "NeighborhoodRestarts", # Require this specific source or documentation marker in the checked file.
     "VariableNeighborhoodDescentState" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodSearchOptimizers.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNeighborhoodSearchOptimizers.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "VariableNeighborhoodDescentOptimizer", # Require this specific source or documentation marker in the checked file.
     "VariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
     'Id = "variable-neighborhood-descent"', # Require this specific source or documentation marker in the checked file.
@@ -58,7 +58,7 @@ Require-Contains "src\MetaheuristicsPlatform\Algorithms\Neighborhood\VariableNei
     "MaximumVnsCycles" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "tests\MetaheuristicsPlatform.Tests\VariableNeighborhoodSearchTests.cs" @(
+Require-Contains "tests\MetaheuristicsPlatform.Tests\VariableNeighborhoodSearchTests.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "VndRestartsAtFirstNeighborhoodAfterImprovement", # Require this specific source or documentation marker in the checked file.
     "ReusableVndProcedureCanBeComposedInsideVns", # Require this specific source or documentation marker in the checked file.
     "VnsResetsShakingNeighborhoodAfterStrictImprovement", # Require this specific source or documentation marker in the checked file.
@@ -66,33 +66,33 @@ Require-Contains "tests\MetaheuristicsPlatform.Tests\VariableNeighborhoodSearchT
     "VnsDescriptorCarriesOriginalScientificReference" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "docs\pages\algorithms\variable-neighborhood-descent.md" @(
+Require-Contains "docs\pages\algorithms\variable-neighborhood-descent.md" @( # Invoke Require-Contains with the inputs selected on this path.
     "## Mathematical details", # Require a section for the method's mathematical formulation.
     "10.1016/S0377-2217(00)00100-4" # Require the recorded publication DOI to remain present.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "docs\pages\algorithms\variable-neighborhood-search-mladenovic-hansen.md" @(
+Require-Contains "docs\pages\algorithms\variable-neighborhood-search-mladenovic-hansen.md" @( # Invoke Require-Contains with the inputs selected on this path.
     "## Mathematical details", # Require a section for the method's mathematical formulation.
     "10.1016/S0305-0548(97)00031-2" # Require the recorded publication DOI to remain present.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "docs\variable-neighborhood-search-catalog.json" @(
+Require-Contains "docs\variable-neighborhood-search-catalog.json" @( # Invoke Require-Contains with the inputs selected on this path.
     '"variable-neighborhood-descent"', # Require this specific source or documentation marker in the checked file.
     '"variable-neighborhood-search-mladenovic-hansen"' # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     '"variable-neighborhood-descent"', # Require this specific source or documentation marker in the checked file.
     '"variable-neighborhood-search-mladenovic-hansen"' # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     '"variable-neighborhood-descent"', # Require this specific source or documentation marker in the checked file.
     '"variable-neighborhood-search-mladenovic-hansen"' # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
-$ids = @($catalog.algorithms | ForEach-Object { [string]$_.id })
+$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
+$ids = @($catalog.algorithms | ForEach-Object { [string]$_.id }) # Set the ids for the operations that follow.
 foreach ($id in @(
     "variable-neighborhood-descent",
     "variable-neighborhood-search-mladenovic-hansen"
@@ -106,7 +106,7 @@ if (@($catalog.algorithms).Count -lt 15) { # Check the number of matching entrie
     throw "v0.25 VNS validation: expected at least fifteen public algorithms." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-$readme = Read-Utf8 "README.md"
+$readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "variable-neighborhood-descent",
     "variable-neighborhood-search-mladenovic-hansen"
@@ -116,11 +116,11 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$futureTokens = @(
+$futureTokens = @( # Set the future tokens for the operations that follow.
 
 ) # Finish collecting the inputs for the next operation.
-$neighborhoodFiles = Get-ChildItem <# Collect the neighborhood files for the next processing step. #> `
-    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+$neighborhoodFiles = Get-ChildItem <# Collect the neighborhood files for the next processing step. #> <# Collect the neighborhood files for the next processing step. #> <# Collect the neighborhood files for the next processing step. #> `
+    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -Filter "*.cs" -File # Limit the enumerated inputs to files matching this filter.
 
 foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.

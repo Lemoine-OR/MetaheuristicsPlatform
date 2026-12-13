@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Matheuristics.ImprovedFeasibilityPum
 /// <summary>Implements Improved Feasibility Pump for the platform.</summary>
 /// <remarks>Catalog applicability: MIP feasibility search where objective quality matters in addition to attaining integrality.</remarks>
 public sealed class ImprovedFeasibilityPumpOptimizer :
-    IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters>
+    IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters> // Provide the IExactRepairMatheuristicOptimizer<ImprovedFeasibilityPumpParameters> contract through this implementation.
 { // Keep the implementation and owned state for ImprovedFeasibilityPumpOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -63,18 +63,18 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
             ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
-        int exactSolves = 0;
-        int relaxationSolves = 0;
-        List<string> trace = new(parameters.MaximumIterations + 1);
+        int exactSolves = 0; // Keep the exact solves local to the operation that uses it below.
+        int relaxationSolves = 0; // Keep the relaxation solves local to the operation that uses it below.
+        List<string> trace = new(parameters.MaximumIterations + 1); // Keep the trace local to the operation that uses it below.
 
-        MatheuristicSolveResult relaxationResult =
+        MatheuristicSolveResult relaxationResult = // Keep the relaxation result local to the operation that uses it below.
             ExactRepairToolkit.SolveRelaxation( // Compute relaxation result from the inputs supplied in the following call.
                 domain, // Supply domain as input 1 to SolveRelaxation.
                 new ExactRepairRequest(), // Construct the value consumed as input 2 to SolveRelaxation.
                 cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
-        MatheuristicPoint? relaxation =
+        MatheuristicPoint? relaxation = // Keep the relaxation local to the operation that uses it below.
             relaxationResult.HasSolution // Resolve relaxation using the condition that selects the appropriate value.
                 ? relaxationResult.Point // Use this value when the preceding condition holds.
                 : null; // Use this alternative when the preceding condition fails.
@@ -84,7 +84,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         while (relaxation is not null && // Recheck the continuation condition before performing another pass.
                iteration < parameters.MaximumIterations)
         { // Perform one pass while the loop condition still permits progress.
-            MatheuristicPoint rounded =
+            MatheuristicPoint rounded = // Keep the rounded local to the operation that uses it below.
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to RoundRelaxation.
                     relaxation); // Supply relaxation as input 2 to RoundRelaxation.
@@ -97,12 +97,12 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                         domain.Sense)) // Pass the configured optimization direction to Better.
                     best = rounded; // Update the best solution retained so far for the current search step.
 
-                trace.Add("improved-feasibility-pump-feasible");
+                trace.Add("improved-feasibility-pump-feasible"); // Retain the supplied entry in the destination collection.
                 iteration++; // Advance the current iteration index after accounting for the current item.
                 break; // End the current traversal once this branch establishes its outcome.
             } // Rejoin the enclosing operation after handling this condition.
 
-            ExactRepairRequest request =
+            ExactRepairRequest request = // Keep the request local to the operation that uses it below.
                 WeightedPumpStep( // Compute request from the inputs supplied in the following call.
                     rounded.Values, // Use rounded's values as an input to WeightedPumpStep.
                     parameters.ObjectiveWeight, // Use the configured objective weight for this operation.
@@ -115,7 +115,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                     cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
-            trace.Add("improved-feasibility-pump-weighted-projection");
+            trace.Add("improved-feasibility-pump-weighted-projection"); // Retain the supplied entry in the destination collection.
 
             relaxation = // Set the relaxation for later work on this path.
                 relaxationResult.HasSolution // Select the next relaxation through the condition below.

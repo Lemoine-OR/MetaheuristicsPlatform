@@ -11,16 +11,16 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for DeVariationCrossoverBenchmarks together.
-    private readonly DifferentialEvolutionOptimizer _optimizer =
+    private readonly DifferentialEvolutionOptimizer _optimizer = // Retain the fixture's optimizer for use across its operations.
         new(); // Construct the value used for optimizer before invoking its consumers.
 
-    private ContinuousOptimizationProblem _problem = null!;
+    private ContinuousOptimizationProblem _problem = null!; // Leave the problem for benchmark setup to initialize before measurements begin.
 
     [Params(16, 24, 32, 40, 48, 56, 64, 80)] // Measure separate cases for the supplied parameter values.
     public int PopulationSize { get; set; }
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
             CreateProblem( // Use the result of CreateProblem to refresh the problem.
@@ -40,7 +40,7 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
     private double Run(
         DeExecutionMode variationMode) // Receive the variation mode through the DeExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
-        OptimizationResult<double[]> result =
+        OptimizationResult<double[]> result = // Keep the result local to the operation that uses it below.
             _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
                 _problem, // Supply the objective, search space, and optimization sense for this run.
                 new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
@@ -56,7 +56,7 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
                     BoundaryHandling = // Set the constructed object's boundary handling before using it.
                         DeBoundaryHandling.Reflect,
                     VariationExecution = // Set the constructed object's variation execution before using it.
-                        new DeExecutionOptions
+                        new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
                                 variationMode
@@ -78,7 +78,7 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
         return result.BestFitness; // Return the best recorded fitness to the caller.
     } // End Run after resolving its result or failure path.
 
-    private static ContinuousOptimizationProblem CreateProblem(
+    private static ContinuousOptimizationProblem CreateProblem( // Construct the problem consumed by the caller.
         int dimension) => // Size the constructed representation for this many coordinates.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -100,10 +100,10 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.
-            },
+            }, // Finish the fixture input before running or checking the operation.
             supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for the target-typed constructor.
             evaluationCostHint: // Set the evaluation cost hint input explicitly for the target-typed constructor.
-                EvaluationCostHint.Light,
+                EvaluationCostHint.Light, // Treat individual objective evaluations as inexpensive for the execution policy.
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for the target-typed constructor.
-                EvaluationVariabilityHint.Uniform);
+                EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 } // End the fixture scope for DeVariationCrossoverBenchmarks.

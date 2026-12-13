@@ -42,7 +42,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "toroidal-von-neumann", // Set the id for later work on this path.
         Name = "Toroidal Von Neumann", // Set the constructed object's name before using it.
@@ -66,13 +66,13 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
 
         (int rows, int columns) = ResolveDimensions(context.SwarmSize);
 
-        var builder = new UndirectedGraphBuilder(context.SwarmSize);
+        var builder = new UndirectedGraphBuilder(context.SwarmSize); // Keep the builder local to the operation that uses it below.
 
         for (int row = 0; row < rows; row++) // Process the indexed range using row to select the current entry.
         { // Process the current item selected by the row index.
             for (int column = 0; column < columns; column++) // Process the indexed range using column to select the current entry.
             { // Process the current item selected by the column index.
-                int node = Index(row, column, columns);
+                int node = Index(row, column, columns); // Keep the node local to the operation that uses it below.
 
                 builder.AddEdge(
                     node, // Supply node as input 1 to AddEdge.
@@ -131,7 +131,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
             return (swarmSize / Columns.Value, Columns.Value);
         } // Rejoin the enclosing operation after handling this condition.
 
-        int rows = (int)Math.Floor(Math.Sqrt(swarmSize));
+        int rows = (int)Math.Floor(Math.Sqrt(swarmSize)); // Keep the rows local to the operation that uses it below.
 
         while (rows > 1 && swarmSize % rows != 0) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -146,7 +146,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
 
     private static int Mod(int value, int modulus)
     { // Prepare the local state needed to produce the result of Mod.
-        int result = value % modulus;
+        int result = value % modulus; // Keep the result local to the operation that uses it below.
         return result < 0 ? result + modulus : result; // Choose the caller-visible result according to the condition below.
     } // End Mod after resolving its result or failure path.
 } // End the scope of the members that make up ToroidalVonNeumannTopology.

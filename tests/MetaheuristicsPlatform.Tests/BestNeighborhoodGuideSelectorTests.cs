@@ -9,13 +9,13 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BestNeighborhoodGuideSelectorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Minimization_SelectsLowestPersonalBestFitness()
+    public void Minimization_SelectsLowestPersonalBestFitness() // Verify the scenario for minimization selects lowest personal best fitness.
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateContext( // Compute the context carrying run state and services once for the operations that follow.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new[] { 5.0, 2.0, 7.0 });
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
                 0, // Use this fixed numeric input at argument 1 of Select.
                 context); // Use the context carrying run state and services when determining the next selection.
@@ -24,13 +24,13 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Maximization_SelectsHighestPersonalBestFitness()
+    public void Maximization_SelectsHighestPersonalBestFitness() // Verify the scenario for maximization selects highest personal best fitness.
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateContext( // Compute the context carrying run state and services once for the operations that follow.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
             new[] { 5.0, 2.0, 7.0 });
 
-        int selected =
+        int selected = // Keep the selected local to the operation that uses it below.
             BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
                 0, // Use this fixed numeric input at argument 1 of Select.
                 context); // Use the context carrying run state and services when determining the next selection.
@@ -38,29 +38,29 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
         Assert.Equal(2, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static PsoSocialContext CreateContext(
+    private static PsoSocialContext CreateContext( // Construct the context consumed by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double[] fitness) // Use the fitness data supplied by the caller.
     { // Assemble the fixture supplied by CreateContext.
-        double[][] positions =
+        double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 1.0 },
             new[] { 2.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        double[][] personalBest =
+        double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 1.0 },
             new[] { 2.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        var topology =
+        var topology = // Keep the topology local to the operation that uses it below.
             new FullyConnectedTopology( // Construct the value used for topology before invoking its consumers.
                 includeSelf: true); // Set the include self input explicitly for FullyConnectedTopology.
 
-        NeighborhoodGraph graph =
+        NeighborhoodGraph graph = // Keep the graph local to the operation that uses it below.
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext( // Construct the value consumed as input 1 to CreateGraph.
                     3, // Supply this fixed value at argument 1 of PsoTopologyContext.

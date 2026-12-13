@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Keep the following 
 /// Linearly interpolated inertia schedule over a configured iteration horizon.
 /// </summary>
 public sealed class LinearInertiaDynamics :
-    IPsoVelocityDynamics
+    IPsoVelocityDynamics // Provide the IPsoVelocityDynamics contract through this implementation.
 { // Keep the implementation and owned state for LinearInertiaDynamics within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="initialWeight">Inertia weight used at the beginning of the transition.</param>
@@ -50,7 +50,7 @@ public sealed class LinearInertiaDynamics :
     public long TransitionIterations { get; } // Number of iterations available for the parameter transition.
 
     /// <summary>Gets the component identifier reported as <c>linear-inertia</c>.</summary>
-    public string Id => "linear-inertia";
+    public string Id => "linear-inertia"; // Expose the id through this member.
 
     /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
@@ -58,14 +58,14 @@ public sealed class LinearInertiaDynamics :
     public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
         long iteration) // Search iteration at which this operation is invoked.
     { // Resolve the requested value from the available inputs and state.
-        double progress =
+        double progress = // Keep the progress local to the operation that uses it below.
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 iteration / // Project this proposed value into the permitted interval.
                     (double)TransitionIterations, // Use this denominator to scale the numerator.
                 0.0, // Supply the smallest value admitted by the projection.
                 1.0); // Supply the largest value admitted by the projection.
 
-        double weight =
+        double weight = // Keep the weight local to the operation that uses it below.
             InitialWeight + // Include the initial weight in the accumulated sum.
             ((FinalWeight - InitialWeight) * // Include this value in the accumulated sum.
                 progress); // Use the progress as a factor in the product.

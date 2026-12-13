@@ -22,28 +22,28 @@ namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in t
 /// DOI 10.1016/0021-9991(90)90201-B.
 /// </remarks>
 public sealed class ThresholdAcceptingOptimizer<
-    TSolution,
-    TMove,
-    TUndo> :
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo> : // Keep the implementation generic over TUndo.
     IMetaheuristic<
-        TSolution,
-        ThresholdAcceptingParameters>
+        TSolution, // Bind IMetaheuristic's generic slot 1 to TSolution.
+        ThresholdAcceptingParameters> // Bind IMetaheuristic's generic slot 2 to ThresholdAcceptingParameters.
 { // Keep the implementation and owned state for ThresholdAcceptingOptimizer within this type.
     private readonly IThresholdAcceptingInitialSolutionGenerator<TSolution>
         _initialSolutionGenerator;
 
     private readonly IStochasticNeighborhood<
-        TSolution,
-        TMove> _neighborhood;
+        TSolution, // Bind IStochasticNeighborhood's generic slot 1 to TSolution.
+        TMove> _neighborhood; // Bind IStochasticNeighborhood's generic slot 2 to TMove.
 
     private readonly IReversibleMoveOperator<
-        TSolution,
-        TMove,
-        TUndo> _moveOperator;
+        TSolution, // Bind IReversibleMoveOperator's generic slot 1 to TSolution.
+        TMove, // Bind IReversibleMoveOperator's generic slot 2 to TMove.
+        TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
     private readonly IMoveObjectiveDeltaEvaluator<
-        TSolution,
-        TMove>? _deltaEvaluator;
+        TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
+        TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -59,10 +59,10 @@ public sealed class ThresholdAcceptingOptimizer<
         IReversibleMoveOperator< // Operator responsible for applying a proposed move.
             TSolution, // Operator responsible for applying a proposed move.
             TMove, // Operator responsible for applying a proposed move.
-            TUndo> moveOperator,
+            TUndo> moveOperator, // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
         IMoveObjectiveDeltaEvaluator< // Optional evaluator for objective changes attributable to a move.
             TSolution, // Optional evaluator for objective changes attributable to a move.
-            TMove>? deltaEvaluator = null)
+            TMove>? deltaEvaluator = null) // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
     { // Establish the initial state of ThresholdAcceptingOptimizer.
         _initialSolutionGenerator = // Set the initial solution generator for later work on this path.
             initialSolutionGenerator ?? // Compute the next initial solution generator from the following expression.
@@ -163,37 +163,37 @@ public sealed class ThresholdAcceptingOptimizer<
                 problem, // Provide the objective and representation used to prepare the algorithm state.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-        double threshold =
+        double threshold = // Keep the threshold local to the operation that uses it below.
             parameters.InitialThreshold; // Read the current initial threshold into the local threshold.
 
-        var acceptancePolicy =
+        var acceptancePolicy = // Keep the acceptance policy local to the operation that uses it below.
             new ThresholdAcceptancePolicy( // Construct the value used for acceptance policy before invoking its consumers.
                 threshold); // Pass the decision threshold to ThresholdAcceptancePolicy.
 
-        IThresholdAcceptingSchedule thresholdSchedule =
+        IThresholdAcceptingSchedule thresholdSchedule = // Keep the threshold schedule local to the operation that uses it below.
             parameters.CreateThresholdSchedule(); // Use the result of CreateThresholdSchedule as the threshold schedule for subsequent work.
 
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                TSolution,
-                TMove,
-                TUndo>(
+                TSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to TSolution.
+                TMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to TMove.
+                TUndo>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to TUndo.
                 _moveOperator,
                 ( // Provide the callback that supplies this argument's behavior when invoked.
                     in TSolution candidate) => // Use the candidate solution supplied by the caller.
-                    problem.Evaluate(
+                    problem.Evaluate( // Evaluate this input using the supplied objective contract.
                         candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
                 _deltaEvaluator);
 
-        var statistics =
+        var statistics = // Keep the statistics local to the operation that uses it below.
             new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
 
-        long thresholdLevel = 0;
-        int transitionsInLevel = 0;
-        int consecutiveSamplingFailures = 0;
+        long thresholdLevel = 0; // Keep the threshold level local to the operation that uses it below.
+        int transitionsInLevel = 0; // Keep the transitions in level local to the operation that uses it below.
+        int consecutiveSamplingFailures = 0; // Keep the consecutive sampling failures local to the operation that uses it below.
 
-        var initialState =
+        var initialState = // Keep the initial state local to the operation that uses it below.
             new ThresholdAcceptingState( // Construct the value used for initial state before invoking its consumers.
                 CurrentObjective: // Set the current objective input explicitly for ThresholdAcceptingState.
                     double.NaN,
@@ -222,7 +222,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 ConsecutiveSamplingFailures: // Set the consecutive sampling failures input explicitly for ThresholdAcceptingState.
                     0);
 
-        context.Start(
+        context.Start( // Publish the initial state before recording iteration progress.
             initialState); // Supply initialState as input 1 to Start.
 
         double currentObjective = // Compute the incumbent objective once for the operations that follow.
@@ -348,7 +348,7 @@ public sealed class ThresholdAcceptingOptimizer<
             { // Keep the work that depends on this condition within the guarded path.
                 thresholdLevel++;
 
-                var scheduleContext =
+                var scheduleContext = // Keep the schedule context local to the operation that uses it below.
                     new ThresholdAcceptingScheduleContext( // Construct the value used for schedule context before invoking its consumers.
                         CompletedThresholdLevels: // Set the completed threshold levels input explicitly for ThresholdAcceptingScheduleContext.
                             thresholdLevel,
@@ -361,7 +361,7 @@ public sealed class ThresholdAcceptingOptimizer<
                         CurrentThreshold: // Pass the decision threshold to ThresholdAcceptingScheduleContext.
                             threshold);
 
-                double nextThreshold =
+                double nextThreshold = // Keep the next threshold local to the operation that uses it below.
                     thresholdSchedule.GetNextThreshold( // Compute next threshold from the inputs supplied in the following call.
                         in scheduleContext); // Pass scheduleContext by read-only reference to GetNextThreshold.
 
@@ -426,7 +426,7 @@ public sealed class ThresholdAcceptingOptimizer<
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
-    private static ThresholdAcceptingState CreateState(
+    private static ThresholdAcceptingState CreateState( // Construct the state consumed by the caller.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
         double threshold, // Use the decision threshold supplied by the caller.

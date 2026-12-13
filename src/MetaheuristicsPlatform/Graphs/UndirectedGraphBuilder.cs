@@ -27,7 +27,7 @@ public sealed class UndirectedGraphBuilder
     { // Limit intermediate state for AddEdge to the current operation.
         ValidateNode(first);
         ValidateNode(second);
-        _edges.Add(Encode(first, second));
+        _edges.Add(Encode(first, second)); // Retain the supplied entry in the destination collection.
     } // Return control to the caller after AddEdge completes.
 
     /// <summary>Adds a self-loop to each node.</summary>
@@ -61,7 +61,7 @@ public sealed class UndirectedGraphBuilder
     /// <summary>Builds the immutable CSR graph.</summary>
     public NeighborhoodGraph Build() // Builds the immutable CSR graph.
     { // Prepare the local state needed to produce the result of Build.
-        List<int>[] adjacency = new List<int>[NodeCount];
+        List<int>[] adjacency = new List<int>[NodeCount]; // Keep the adjacency local to the operation that uses it below.
         for (int i = 0; i < adjacency.Length; i++) // Visit each element of adjacency in index order.
         { // Process the current item selected by the i index.
             adjacency[i] = []; // Store this step's value in the selected entry of adjacency.
@@ -73,7 +73,7 @@ public sealed class UndirectedGraphBuilder
         { // Handle the current encoded from the input sequence.
             Decode(encoded, out int first, out int second);
 
-            adjacency[first].Add(second);
+            adjacency[first].Add(second); // Retain the supplied entry in the destination collection.
 
             if (first == second) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
@@ -81,12 +81,12 @@ public sealed class UndirectedGraphBuilder
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                adjacency[second].Add(first);
+                adjacency[second].Add(first); // Retain the supplied entry in the destination collection.
             } // Finish the alternative path before continuing.
         } // Finish the current encoded before advancing the sequence.
 
-        int[] offsets = new int[NodeCount + 1];
-        int totalArcs = 0;
+        int[] offsets = new int[NodeCount + 1]; // Keep the offsets local to the operation that uses it below.
+        int totalArcs = 0; // Keep the total arcs local to the operation that uses it below.
 
         for (int i = 0; i < NodeCount; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -97,8 +97,8 @@ public sealed class UndirectedGraphBuilder
 
         offsets[NodeCount] = totalArcs; // Store this step's value in the selected entry of offsets.
 
-        int[] neighbors = new int[totalArcs];
-        int write = 0;
+        int[] neighbors = new int[totalArcs]; // Keep the neighbors local to the operation that uses it below.
+        int write = 0; // Keep the write local to the operation that uses it below.
 
         for (int i = 0; i < NodeCount; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -116,8 +116,8 @@ public sealed class UndirectedGraphBuilder
 
     internal static ulong Encode(int first, int second)
     { // Prepare the local state needed to produce the result of Encode.
-        uint a = (uint)Math.Min(first, second);
-        uint b = (uint)Math.Max(first, second);
+        uint a = (uint)Math.Min(first, second); // Keep the a local to the operation that uses it below.
+        uint b = (uint)Math.Max(first, second); // Keep the b local to the operation that uses it below.
         return ((ulong)a << 32) | b;
     } // End Encode after resolving its result or failure path.
 
@@ -127,7 +127,7 @@ public sealed class UndirectedGraphBuilder
         second = (int)(encoded & uint.MaxValue); // Set the second for later work on this path.
     } // Return control to the caller after Decode completes.
 
-    private void ValidateNode(int node)
+    private void ValidateNode(int node) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateNode.
         if ((uint)node >= (uint)NodeCount) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

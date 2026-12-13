@@ -40,7 +40,7 @@ public sealed class PsoParticleRandomStreams
              particle < swarmSize; // Keep this pass within the range ending at swarmSize.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
-            ulong streamSeed =
+            ulong streamSeed = // Keep the stream seed local to the operation that uses it below.
                 RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
                     rootSeed, // Supply rootSeed as input 1 to Derive.
                     (ulong)particle); // Pass the value using the ulong representation expected at this point.

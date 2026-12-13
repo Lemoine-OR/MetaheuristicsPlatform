@@ -42,10 +42,10 @@ public static class EvaluationExecutor
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
         ArgumentNullException.ThrowIfNull(action); // Apply the ThrowIfNull guard before using the current inputs.
 
-        int processors =
+        int processors = // Keep the processors local to the operation that uses it below.
             Environment.ProcessorCount; // Read the current processor count into the local processors.
 
-        bool parallel =
+        bool parallel = // Keep the parallel local to the operation that uses it below.
             EvaluationExecutionPolicy.ShouldParallelize( // Compute parallel from the inputs supplied in the following call.
                 candidateCount, // Use the current candidate count for ShouldParallelize.
                 representationDimension, // Supply representationDimension as input 2 to ShouldParallelize.
@@ -60,7 +60,7 @@ public static class EvaluationExecutor
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
-        var parallelOptions =
+        var parallelOptions = // Keep the parallel options local to the operation that uses it below.
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 CancellationToken = // Set the constructed object's cancellation token before using it.
@@ -69,8 +69,8 @@ public static class EvaluationExecutor
                     options.MaxDegreeOfParallelism
             }; // Complete the initialized value before exposing it to subsequent work.
 
-        bool fineGrained =
-            characteristics.VariabilityHint ==
+        bool fineGrained = // Keep the fine grained local to the operation that uses it below.
+            characteristics.VariabilityHint == // Provide the initial value for the fine grained.
                 EvaluationVariabilityHint.High || // Compare the preceding value against this reference.
             characteristics.CostHint is // Allow this alternative condition to satisfy the check.
                 EvaluationCostHint.Heavy or
@@ -93,7 +93,7 @@ public static class EvaluationExecutor
         } // Rejoin the enclosing operation after handling this condition.
 
         // Bound the coarse partitioning budget by the number of candidates that can be active.
-        int maxWorkers =
+        int maxWorkers = // Keep the max workers local to the operation that uses it below.
             options.MaxDegreeOfParallelism > 0 // Resolve max workers using the condition that selects the appropriate value.
                 ? Math.Min( // Use this value when the preceding condition holds.
                     options.MaxDegreeOfParallelism, // Use this as the first value in the min comparison.
@@ -110,7 +110,7 @@ public static class EvaluationExecutor
                     options.RangesPerWorker)); // Use this value as a factor in the product.
 
         // Use ceiling division for contiguous ranges and clip the last range at the batch boundary.
-        int rangeSize =
+        int rangeSize = // Keep the range size local to the operation that uses it below.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (candidateCount + // Compare against this second value before choosing the max.
@@ -128,11 +128,11 @@ public static class EvaluationExecutor
             parallelOptions, // Supply parallelOptions as input 3 to For.
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
-                int start =
+                int start = // Keep the start local to the operation that uses it below.
                     rangeIndex * // Use the range index as a factor in the product.
                     rangeSize; // Use the range size as a factor in the product.
 
-                int end =
+                int end = // Keep the end local to the operation that uses it below.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         candidateCount, // Use this as the first value in the min comparison.
                         start + rangeSize); // Compare against this second value before choosing the min.

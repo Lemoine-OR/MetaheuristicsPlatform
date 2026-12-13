@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Nsga; // Keep the fol
 /// <summary>Implements Nondominated Sorting Genetic Algorithm for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class NsgaOptimizer :
-    IMultiobjectiveOptimizer<NsgaParameters>
+    IMultiobjectiveOptimizer<NsgaParameters> // Provide the IMultiobjectiveOptimizer<NsgaParameters> contract through this implementation.
 { // Keep the implementation and owned state for NsgaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -57,7 +57,7 @@ public sealed class NsgaOptimizer :
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -74,25 +74,25 @@ public sealed class NsgaOptimizer :
                 parameters.SharingRadius, // Use the configured sharing radius for this operation.
                 parameters.SharingAlpha); // Use the configured sharing alpha for this operation.
 
-            List<MoCandidate> offspring =
+            List<MoCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < // Recheck the continuation condition before performing another pass.
                    parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
-                MoCandidate first =
-                    population[
+                MoCandidate first = // Keep the first local to the operation that uses it below.
+                    population[ // Provide the initial value for the first.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                MoCandidate second =
-                    population[
+                MoCandidate second = // Keep the second local to the operation that uses it below.
+                    population[ // Provide the initial value for the second.
                         MultiobjectiveAdvancedToolkit.TournamentByFitness( // Use the value computed by TournamentByFitness as argument 1.
                             population, // Supply the parent population to the evaluation operation.
                             random)]; // Supply the caller's random stream to the evaluation operation.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position, // Use first's position as an input to SbxChild.
                         second.Position, // Use second's position as an input to SbxChild.
@@ -108,9 +108,9 @@ public sealed class NsgaOptimizer :
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
@@ -135,16 +135,16 @@ public sealed class NsgaOptimizer :
         double radius, // Receive the radius through the double contract.
         double alpha) // Receive the alpha through the double contract.
     { // Limit intermediate state for AssignSharedRankFitness to the current operation.
-        List<List<MoCandidate>> fronts =
+        List<List<MoCandidate>> fronts = // Keep the fronts local to the operation that uses it below.
             MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
                 population, // Pass the parent population to SortFronts.
                 senses); // Pass the directions for the objective coordinates to SortFronts.
 
-        double baseFitness = population.Count;
+        double baseFitness = population.Count; // Keep the base fitness local to the operation that uses it below.
 
         for (int rank = 0; rank < fronts.Count; rank++) // Process the indexed range using rank to select the current entry.
         { // Process the current item selected by the rank index.
-            List<MoCandidate> front = fronts[rank];
+            List<MoCandidate> front = fronts[rank]; // Keep the front local to the operation that uses it below.
 
             foreach (MoCandidate candidate in front) // Process each candidate from the supplied sequence.
             { // Handle the current candidate from the input sequence.
@@ -167,7 +167,7 @@ public sealed class NsgaOptimizer :
                                 alpha); // Supply alpha as input 2 to Pow.
                 } // Finish the current other before advancing the sequence.
 
-                double raw =
+                double raw = // Keep the raw local to the operation that uses it below.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         1.0, // Use this as the first value in the max comparison.
                         baseFitness - rank); // Compare against this second value before choosing the max.

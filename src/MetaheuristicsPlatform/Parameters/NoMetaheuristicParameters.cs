@@ -13,7 +13,7 @@ public sealed class NoMetaheuristicParameters : IMetaheuristicParameters
     public static NoMetaheuristicParameters Instance { get; } = new(); // Gets the shared parameterless configuration.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up NoMetaheuristicParameters.

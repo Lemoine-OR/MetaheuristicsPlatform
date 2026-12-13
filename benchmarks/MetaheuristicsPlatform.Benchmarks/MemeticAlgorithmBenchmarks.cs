@@ -11,15 +11,15 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for MemeticAlgorithmBenchmarks together.
-    private readonly RandomInitializer _initializer = new();
-    private readonly TournamentGeneticParentSelectionMethod<int> _selection = new(2);
-    private readonly IdentityCrossover _crossover = new();
-    private readonly NoOpMutation _mutation = new();
-    private readonly OneStepLocalSearch _localSearch = new();
-    private readonly LinearProblem _problem = new();
-    private readonly ImmutableSolutionCloner<int> _cloner = new();
+    private readonly RandomInitializer _initializer = new(); // Retain the fixture's initializer for use across its operations.
+    private readonly TournamentGeneticParentSelectionMethod<int> _selection = new(2); // Retain the fixture's selection for use across its operations.
+    private readonly IdentityCrossover _crossover = new(); // Retain the fixture's crossover for use across its operations.
+    private readonly NoOpMutation _mutation = new(); // Retain the fixture's mutation for use across its operations.
+    private readonly OneStepLocalSearch _localSearch = new(); // Retain the fixture's local search for use across its operations.
+    private readonly LinearProblem _problem = new(); // Retain the fixture's problem for use across its operations.
+    private readonly ImmutableSolutionCloner<int> _cloner = new(); // Retain the fixture's cloner for use across its operations.
 
-    private readonly GeneticAlgorithmParameters _gaParameters =
+    private readonly GeneticAlgorithmParameters _gaParameters = // Retain the fixture's ga parameters for use across its operations.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 32, // Fix the initial population size for this scenario.
@@ -29,7 +29,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             EliteCount = 1 // Set the constructed object's elite count before using it.
         }; // Keep the completed fixture settings together as one input.
 
-    private readonly MemeticAlgorithmParameters _memeticParameters =
+    private readonly MemeticAlgorithmParameters _memeticParameters = // Retain the fixture's memetic parameters for use across its operations.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm = // Set the constructed object's genetic algorithm before using it.
@@ -111,7 +111,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
 
     private sealed class RandomInitializer : IGeneticPopulationInitializer<int>
     { // Keep scenario setup and checks for RandomInitializer together.
-        public int Create(
+        public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             random.NextInt32(0, 10000); // Draw an integer from the current random source.
@@ -138,7 +138,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
 
     private sealed class OneStepLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for OneStepLocalSearch together.
-        public LocalSearchProcedureResult Improve(
+        public LocalSearchProcedureResult Improve( // Run the local improvement and report its result through the shared procedure contract.
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context, // Use the context carrying run state and services supplied by the caller.

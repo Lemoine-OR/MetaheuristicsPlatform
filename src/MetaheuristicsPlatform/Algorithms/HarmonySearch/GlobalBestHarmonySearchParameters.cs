@@ -79,7 +79,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
                 $"Generation must be in [1,{MaximumImprovisations}].");
         } // Continue into the operation only when the guard permits it.
 
-        double fraction =
+        double fraction = // Keep the fraction local to the operation that uses it below.
             (double)generation / // Use this value as the numerator.
             MaximumImprovisations; // Use this denominator to scale the numerator.
 
@@ -90,7 +90,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
              fraction); // Use the fraction as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static void ValidateProbability(
+    private static void ValidateProbability( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.

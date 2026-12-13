@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class AdvancedScatterSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedScatterSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdvancedComponentIdsAreStable()
+    public void AdvancedComponentIdsAreStable() // Verify the scenario for advanced component ids are stable.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "ss.refset.update.dynamic-refresh", // Supply the expected value from the fixture's contract.
@@ -32,18 +32,18 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TwoTierUpdateImprovesQualityTier()
+    public void TwoTierUpdateImprovesQualityTier() // Verify the scenario for two tier update improves quality tier.
     { // Set up the input and exercise the contract under test.
-        var updater =
+        var updater = // Keep the updater local to the operation that uses it below.
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
                 qualityTierSize: 2); // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
                 updater, // Supply updater as input 1 to BuildReferenceSet.
                 0, 10, 100, 200); // Use this fixed numeric input at argument 2 of BuildReferenceSet.
 
-        bool accepted =
+        bool accepted = // Keep the accepted local to the operation that uses it below.
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet, // Supply referenceSet as input 1 to TryUpdate.
                 Point(5), // Use the value computed by Point as an input to TryUpdate.
@@ -57,18 +57,18 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TwoTierUpdateCanImproveDiversityTierWithoutImprovingQuality()
+    public void TwoTierUpdateCanImproveDiversityTierWithoutImprovingQuality() // Verify the scenario for two tier update can improve diversity tier without improving quality.
     { // Set up the input and exercise the contract under test.
-        var updater =
+        var updater = // Keep the updater local to the operation that uses it below.
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
                 qualityTierSize: 2); // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
                 updater, // Supply updater as input 1 to BuildReferenceSet.
                 0, 10, 100, 200); // Use this fixed numeric input at argument 2 of BuildReferenceSet.
 
-        bool accepted =
+        bool accepted = // Keep the accepted local to the operation that uses it below.
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet, // Supply referenceSet as input 1 to TryUpdate.
                 Point(500), // Use the value computed by Point as an input to TryUpdate.
@@ -83,14 +83,14 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MinimumDiversityThresholdFiltersQualityTier()
+    public void MinimumDiversityThresholdFiltersQualityTier() // Verify the scenario for minimum diversity threshold filters quality tier.
     { // Set up the input and exercise the contract under test.
-        var updater =
+        var updater = // Keep the updater local to the operation that uses it below.
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
                 qualityTierSize: 2, // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
                 minimumQualityDistance: 5.0); // Set the minimum quality distance input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>>(); // Construct the value used for reference set before invoking its consumers.
 
         updater.Initialize( // Prepare state through Initialize before consuming it.
@@ -113,19 +113,19 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GloverSubsetFamiliesGenerateRepresentativeTypesOneToFour()
+    public void GloverSubsetFamiliesGenerateRepresentativeTypesOneToFour() // Verify the scenario for glover subset families generate representative types one to four.
     { // Set up the input and exercise the contract under test.
-        var generator =
+        var generator = // Keep the generator local to the operation that uses it below.
             new GloverScatterSearchSubsetGenerationMethod<int>( // Construct the value used for generator before invoking its consumers.
                 OptimizationSense.Minimize); // Read the minimize value for GloverScatterSearchSubsetGenerationMethod<int>.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             Enumerable // Use the result of ToArray as the reference set for subsequent work.
                 .Range(0, 6)
                 .Select(Point) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        IReadOnlyList<ScatterSearchSubset<int>> subsets =
+        IReadOnlyList<ScatterSearchSubset<int>> subsets = // Keep the subsets local to the operation that uses it below.
             generator.Generate(referenceSet); // Use the result of Generate as the subsets for subsequent work.
 
         Assert.Equal(33, subsets.Count); // Compare the observed result with the fixture's expectation.
@@ -137,12 +137,12 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaxMinRebuildPreservesQualityTierAndRefreshesDiversityTier()
+    public void MaxMinRebuildPreservesQualityTierAndRefreshesDiversityTier() // Verify the scenario for max min rebuild preserves quality tier and refreshes diversity tier.
     { // Set up the input and exercise the contract under test.
-        var rebuilder =
+        var rebuilder = // Keep the rebuilder local to the operation that uses it below.
             new MaxMinScatterSearchReferenceSetRebuildingMethod<int>(); // Construct the value used for rebuilder before invoking its consumers.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Point(0),
@@ -151,7 +151,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 Point(20)
             }; // Complete the initialized value before exposing it to subsequent work.
 
-        bool rebuilt =
+        bool rebuilt = // Keep the rebuilt local to the operation that uses it below.
             rebuilder.TryRebuild( // Compute rebuilt from the inputs supplied in the following call.
                 referenceSet, // Supply referenceSet as input 1 to TryRebuild.
                 new[] // Build the sequence from the typed elements supplied below.
@@ -169,23 +169,23 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         Assert.Equal(0, referenceSet[0].Solution); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1, referenceSet[1].Solution); // Compare the observed result with the fixture's expectation.
         Assert.Contains(referenceSet.Skip(2), point => point.Solution == 200); // Require the expected evidence within the returned sequence or text.
-        Assert.All(referenceSet.Skip(2), point => Assert.True(point.IsNew));
-        Assert.All(referenceSet.Take(2), point => Assert.False(point.IsNew));
+        Assert.All(referenceSet.Skip(2), point => Assert.True(point.IsNew)); // Require every entry to satisfy the supplied condition.
+        Assert.All(referenceSet.Take(2), point => Assert.False(point.IsNew)); // Require every entry to satisfy the supplied condition.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DynamicRefreshCombinesNewReferenceSolutionBeforeStaleScheduleContinues()
+    public void DynamicRefreshCombinesNewReferenceSolutionBeforeStaleScheduleContinues() // Verify the scenario for dynamic refresh combines new reference solution before stale schedule continues.
     { // Set up the input and exercise the contract under test.
-        var combinationCalls =
+        var combinationCalls = // Keep the combination calls local to the operation that uses it below.
             new List<int[]>(); // Construct the value used for combination calls before invoking its consumers.
 
-        int combinationCall = 0;
+        int combinationCall = 0; // Keep the combination call local to the operation that uses it below.
 
-        var combination =
+        var combination = // Keep the combination local to the operation that uses it below.
             new DelegateScatterSearchSolutionCombinationMethod<int>( // Construct the value used for combination before invoking its consumers.
                 (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
-                    combinationCalls.Add(
+                    combinationCalls.Add( // Retain the supplied entry in the destination collection.
                         subset.Members // Use the value computed by ToArray as an input to Add.
                             .Select(static point => point.Solution) // Project each input entry to the form consumed by the next stage.
                             .ToArray()); // Materialize the sequence for subsequent use as an array.
@@ -227,18 +227,18 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DiversityReplacementExcludesTheMemberBeingReplaced()
+    public void DiversityReplacementExcludesTheMemberBeingReplaced() // Verify the scenario for diversity replacement excludes the member being replaced.
     { // Set up the input and exercise the contract under test.
-        var updater =
+        var updater = // Keep the updater local to the operation that uses it below.
             new TwoTierScatterSearchReferenceSetUpdateMethod<int>( // Construct the value used for updater before invoking its consumers.
                 qualityTierSize: 2); // Set the quality tier size input explicitly for TwoTierScatterSearchReferenceSetUpdateMethod<int>.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             BuildReferenceSet( // Compute reference set from the inputs supplied in the following call.
                 updater, // Supply updater as input 1 to BuildReferenceSet.
                 0, 10, 100, 200); // Use this fixed numeric input at argument 2 of BuildReferenceSet.
 
-        bool accepted =
+        bool accepted = // Keep the accepted local to the operation that uses it below.
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet, // Supply referenceSet as input 1 to TryUpdate.
                 Point(105), // Use the value computed by Point as an input to TryUpdate.
@@ -256,12 +256,12 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void RebuildPreservesBestQualityMembersRegardlessOfStorageOrder()
+    public void RebuildPreservesBestQualityMembersRegardlessOfStorageOrder() // Verify the scenario for rebuild preserves best quality members regardless of storage order.
     { // Set up the input and exercise the contract under test.
-        var rebuilder =
+        var rebuilder = // Keep the rebuilder local to the operation that uses it below.
             new MaxMinScatterSearchReferenceSetRebuildingMethod<int>(); // Construct the value used for rebuilder before invoking its consumers.
 
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Point(50),
@@ -270,7 +270,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 Point(10)
             }; // Complete the initialized value before exposing it to subsequent work.
 
-        bool rebuilt =
+        bool rebuilt = // Keep the rebuilt local to the operation that uses it below.
             rebuilder.TryRebuild( // Compute rebuilt from the inputs supplied in the following call.
                 referenceSet, // Supply referenceSet as input 1 to TryRebuild.
                 new[] // Build the sequence from the typed elements supplied below.
@@ -295,7 +295,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         IScatterSearchReferenceSetUpdateMethod<int> updater, // Receive the updater through the IScatterSearchReferenceSetUpdateMethod<int> contract.
         params int[] values) // Use the coordinate values supplied by the caller.
     { // Prepare the local state needed to produce the result of BuildReferenceSet.
-        var referenceSet =
+        var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>>(); // Construct the value used for reference set before invoking its consumers.
 
         updater.Initialize( // Prepare state through Initialize before consuming it.
@@ -318,7 +318,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             isNew: true); // Set the is new input explicitly for the target-typed constructor.
 
     private sealed class AbsoluteDistance :
-        IScatterSearchDistance<int>
+        IScatterSearchDistance<int> // Provide the IScatterSearchDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for AbsoluteDistance together.
         public double Distance(
             in int left, // Receive the left through the int contract.
@@ -327,20 +327,20 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
     } // End the fixture scope for AbsoluteDistance.
 
     private sealed class MinProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for MinProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(
             int solution) => // Use the solution representation supplied by the caller.
-            solution;
+            solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
 
     private sealed class QueueDiversification :
-        IScatterSearchDiversificationGenerationMethod<int>
+        IScatterSearchDiversificationGenerationMethod<int> // Provide the IScatterSearchDiversificationGenerationMethod<int> contract through this implementation.
     { // Keep scenario setup and checks for QueueDiversification together.
-        private readonly Queue<int> _values;
+        private readonly Queue<int> _values; // Retain the fixture's values for use across its operations.
 
         public QueueDiversification(
             params int[] values) => // Use the coordinate values supplied by the caller.

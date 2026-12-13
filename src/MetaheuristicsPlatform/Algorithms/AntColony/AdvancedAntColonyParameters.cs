@@ -86,7 +86,7 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
     public double MaximumPheromone { get; init; } = 1.0; // Gets the configured maximum pheromone for the search.
     /// <summary>Gets the configured best source for the search.</summary>
     /// <remarks>The property initializer supplies <c>MaxMinAntSystemBestSource.BestSoFar</c>.</remarks>
-    public MaxMinAntSystemBestSource BestSource { get; init; } =
+    public MaxMinAntSystemBestSource BestSource { get; init; } = // Expose the best source through this member.
         MaxMinAntSystemBestSource.BestSoFar;
     /// <summary>Gets the configured restart after non improving iterations for the search.</summary>
     /// <remarks>The property initializer supplies <c>0</c>.</remarks>

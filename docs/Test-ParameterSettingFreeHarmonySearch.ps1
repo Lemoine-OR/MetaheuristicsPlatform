@@ -20,27 +20,27 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version][string]$version.version -lt [version]"0.60.0") { # Check the repository version against the guard used by this validator.
     throw "PSF-HS validation requires repository version 0.60.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-$optimizer =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchOptimizer.cs"
+$optimizer = # Set the optimizer for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchOptimizer.cs" # Compute the value assigned to the optimizer.
 
-$parameters =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchParameters.cs"
+$parameters = # Set the parameters for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchParameters.cs" # Compute the value assigned to the parameters.
 
-$state =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchState.cs"
+$state = # Set the state for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ParameterSettingFreeHarmonySearchState.cs" # Compute the value assigned to the state.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ParameterSettingFreeHarmonySearchTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ParameterSettingFreeHarmonySearchTests.cs" # Compute the value assigned to the tests.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Read-Utf8 "docs\pages\algorithms\parameter-setting-free-harmony-search-geem-sim-2010.md"
+    Read-Utf8 "docs\pages\algorithms\parameter-setting-free-harmony-search-geem-sim-2010.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "ParameterSettingFreeHarmonySearchOperationType.RandomSelection",
@@ -88,10 +88,10 @@ foreach ($testMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\algorithm-catalog.json") |
+    (Read-Utf8 "docs\algorithm-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$ids =
+$ids = # Set the ids for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "harmony-search-geem-kim-loganathan-2001",
         "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
@@ -103,7 +103,7 @@ $ids =
 
 foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
     if (@(
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq $identity
         } # Finish matching the requested catalog identity.
@@ -112,9 +112,9 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
-$psf =
+$psf = # Set the psf for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $catalog.algorithms |
+        $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "parameter-setting-free-harmony-search-geem-sim-2010"
@@ -126,8 +126,8 @@ if ([string]$psf.doi -ne "10.1016/j.amc.2010.09.049") { # Check the stated valid
 } # Continue only if this validation guard passes.
 
 if ($page.Contains('\\f') -or
-    $page.Contains('\\begin') -or
-    $page.Contains('\\end')) {
+    $page.Contains('\\begin') -or # Look for the expected text or key in the selected input.
+    $page.Contains('\\end')) { # Look for the expected text or key in the selected input.
     throw "PSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
@@ -142,13 +142,13 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "rehearsal PAR = 0.5",
     "strictly better candidate",
     "0/0",
-    "10.1016/j.amc.2010.09.049"
+    "10.1016/j.amc.2010.09.049" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "PSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "PSF-HS validation passed: Geem-Sim 2010 OTM rehearsal/performance HMCR-PAR adaptation executable; zero-denominator corner case explicit." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

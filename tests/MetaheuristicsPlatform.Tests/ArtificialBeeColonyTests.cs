@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ArtificialBeeColonyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ArtificialBeeColonyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesCanonicalStableIdAndDoi()
+    public void DescriptorUsesCanonicalStableIdAndDoi() // Verify the scenario for descriptor uses canonical stable id and doi.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ArtificialBeeColonyOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -27,7 +27,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneCycleUsesInitializationEmployedAndOnlookerEvaluations()
+    public void OneCycleUsesInitializationEmployedAndOnlookerEvaluations() // Verify the scenario for one cycle uses initialization employed and onlooker evaluations.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -52,7 +52,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationBudgetStopsInsideCycleWithoutOvershoot()
+    public void EvaluationBudgetStopsInsideCycleWithoutOvershoot() // Verify the scenario for evaluation budget stops inside cycle without overshoot.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -77,7 +77,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ConstantObjectiveTriggersOneScoutAtLimit()
+    public void ConstantObjectiveTriggersOneScoutAtLimit() // Verify the scenario for constant objective triggers one scout at limit.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -117,9 +117,9 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesArtificialBeeColony()
+    public void FactoryCreatesArtificialBeeColony() // Verify the scenario for factory creates artificial bee colony.
     { // Set up the input and exercise the contract under test.
-        ArtificialBeeColonyOptimizer optimizer =
+        ArtificialBeeColonyOptimizer optimizer = // Keep the optimizer local to the operation that uses it below.
             MetaheuristicFactory.Create<ArtificialBeeColonyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.ArtificialBeeColony); // Use MetaheuristicAlgorithmIds's artificial bee colony as an input to Create.
 
@@ -142,7 +142,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the sphere consumed by the caller.
         CreateSphere(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -152,7 +152,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static ContinuousOptimizationProblem
+    private static ContinuousOptimizationProblem // Construct the constant problem consumed by the caller.
         CreateConstantProblem(int dimension) =>
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -178,15 +178,15 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
-        public string Name =>
-            "Never";
+        public string Name => // Expose the name through this member.
+            "Never"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-            StoppingDecision.Continue(
+            StoppingDecision.Continue( // Allow this search to proceed until another applicable limit stops it.
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for ArtificialBeeColonyTests.

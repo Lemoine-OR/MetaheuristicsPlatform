@@ -10,28 +10,28 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
 public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for SimulatedAnnealingTransitionBenchmarks together.
-    private double[] _deltaSolution = null!;
-    private double[] _fullSolution = null!;
-    private IRandomSource _deltaRandom = null!;
-    private IRandomSource _fullRandom = null!;
+    private double[] _deltaSolution = null!; // Retain the fixture's delta solution for use across its operations.
+    private double[] _fullSolution = null!; // Retain the fixture's full solution for use across its operations.
+    private IRandomSource _deltaRandom = null!; // Retain the fixture's delta random for use across its operations.
+    private IRandomSource _fullRandom = null!; // Retain the fixture's full random for use across its operations.
 
-    private ReversibleTrajectoryStepExecutor<
-        double[],
-        SetComponentMove,
-        double> _deltaExecutor = null!;
+    private ReversibleTrajectoryStepExecutor< // Retain the fixture's delta executor for use across its operations.
+        double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
+        SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
+        double> _deltaExecutor = null!; // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
 
-    private ReversibleTrajectoryStepExecutor<
-        double[],
-        SetComponentMove,
-        double> _fullExecutor = null!;
+    private ReversibleTrajectoryStepExecutor< // Retain the fixture's full executor for use across its operations.
+        double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
+        SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
+        double> _fullExecutor = null!; // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
 
-    private SetComponentMove _move;
+    private SetComponentMove _move; // Retain the fixture's move for use across its operations.
 
     [Params(128, 1024, 8192)] // Measure separate cases for the supplied parameter values.
-    public int Dimension { get; set; }
+    public int Dimension { get; set; } // Allow the benchmark runner to set the representation dimension for each case.
 
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
-    public void Setup()
+    public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _deltaSolution = // Set the delta solution for later work on this path.
             new double[Dimension];
@@ -44,14 +44,14 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
                 Index: Dimension / 2, // Set the index input explicitly for SetComponentMove.
                 NewValue: 1.0); // Supply this fixed value at argument 2 of SetComponentMove.
 
-        var moveOperator =
+        var moveOperator = // Keep the move operator local to the operation that uses it below.
             new SetComponentMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         _deltaExecutor = // Set the delta executor for later work on this path.
             new ReversibleTrajectoryStepExecutor<
-                double[],
-                SetComponentMove,
-                double>(
+                double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
+                SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
+                double>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
                 moveOperator,
                 EvaluateSphere,
                 new MetropolisAcceptancePolicy(
@@ -60,9 +60,9 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
 
         _fullExecutor = // Set the full executor for later work on this path.
             new ReversibleTrajectoryStepExecutor<
-                double[],
-                SetComponentMove,
-                double>(
+                double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
+                SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
+                double>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
                 moveOperator,
                 EvaluateSphere,
                 new MetropolisAcceptancePolicy(
@@ -82,7 +82,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public TrajectoryStepResult FullEvaluationReject()
     { // Prepare the local state needed to produce the result of FullEvaluationReject.
-        SetComponentMove move =
+        SetComponentMove move = // Keep the move local to the operation that uses it below.
             _move; // Keep _move as the initial move for this operation.
 
         return // Return the result produced by Execute directly to the caller.
@@ -99,7 +99,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
     [Benchmark] // Include this operation in the benchmark workload.
     public TrajectoryStepResult DeltaEvaluationReject()
     { // Prepare the local state needed to produce the result of DeltaEvaluationReject.
-        SetComponentMove move =
+        SetComponentMove move = // Keep the move local to the operation that uses it below.
             _move; // Keep _move as the initial move for this operation.
 
         return // Return the result produced by Execute directly to the caller.
@@ -136,9 +136,9 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
 
     private sealed class SetComponentMoveOperator :
         IReversibleMoveOperator<
-            double[],
-            SetComponentMove,
-            double>
+            double[], // Bind IReversibleMoveOperator's generic slot 1 to double[].
+            SetComponentMove, // Bind IReversibleMoveOperator's generic slot 2 to SetComponentMove.
+            double> // Bind IReversibleMoveOperator's generic slot 3 to double.
     { // Keep scenario setup and checks for SetComponentMoveOperator together.
         public double CaptureUndo(
             in double[] solution, // Use the solution representation supplied by the caller.
@@ -165,17 +165,17 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
 
     private sealed class SphereSetDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
-            double[],
-            SetComponentMove>
+            double[], // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to double[].
+            SetComponentMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to SetComponentMove.
     { // Keep scenario setup and checks for SphereSetDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in double[] solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in SetComponentMove move, // Receive the move through the SetComponentMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Prepare the local state needed to produce the result of TryEvaluateCandidateObjective.
-            double old =
-                solution[move.Index];
+            double old = // Keep the old local to the operation that uses it below.
+                solution[move.Index]; // Provide the initial value for the old.
 
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 currentObjective - // Use the incumbent objective as the starting value of the difference.

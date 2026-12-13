@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 /// <typeparam name="TCandidate">Candidate type accepted by the function.</typeparam>
 /// <typeparam name="TKey">Non-null cache key returned by the function.</typeparam>
 public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
-    IEvaluationCacheKeySelector<TCandidate, TKey>
+    IEvaluationCacheKeySelector<TCandidate, TKey> // Provide the IEvaluationCacheKeySelector<TCandidate, TKey> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for DelegateEvaluationCacheKeySelector within this type.
     private readonly Func<TCandidate, TKey> _selector;

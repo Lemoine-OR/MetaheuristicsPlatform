@@ -9,10 +9,10 @@ public sealed class VariableNeighborhoodDescentParameters : IMetaheuristicParame
     /// Safety cap on the number of times VND may restart from the first neighborhood
     /// after a strict improvement.
     /// </summary>
-    public int MaximumNeighborhoodRestarts { get; init; } = 10_000;
+    public int MaximumNeighborhoodRestarts { get; init; } = 10_000; // Expose the maximum neighborhood restarts through this member.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumNeighborhoodRestarts <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -28,10 +28,10 @@ public sealed class VariableNeighborhoodSearchParameters : IMetaheuristicParamet
     /// Maximum number of complete VNS cycles. Each cycle scans the ordered shaking
     /// neighborhoods and restarts at the first neighborhood after every strict improvement.
     /// </summary>
-    public int MaximumCycles { get; init; } = 100;
+    public int MaximumCycles { get; init; } = 100; // Expose the maximum cycles through this member.
 
     /// <inheritdoc />
-    public void Validate()
+    public void Validate() // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by Validate.
         if (MaximumCycles <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// DOI: 10.1016/j.ejor.2004.03.035.
 /// </remarks>
 public sealed class TrikiAdaptiveCoolingSchedule :
-    ISimulatedAnnealingStatisticalCoolingSchedule
+    ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for TrikiAdaptiveCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="targetMeanObjectiveDecrease">Target mean objective decrease used by the adaptive cooling law.</param>
@@ -37,8 +37,8 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     public double TargetMeanObjectiveDecrease { get; } // Target mean objective decrease used by the cooling law.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.TrikiEtAl2005;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.TrikiEtAl2005; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
@@ -52,7 +52,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
                 "Triki cooling requires at least two objective samples in the completed temperature level."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        double variance =
+        double variance = // Keep the variance local to the operation that uses it below.
             context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
@@ -67,7 +67,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
             return 0.0;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double factor =
+        double factor = // Keep the factor local to the operation that uses it below.
             1.0 - // Use this value as the starting value of the difference.
             context.CurrentTemperature * // Use this value as a factor in the product.
             TargetMeanObjectiveDecrease / // Use the target mean objective decrease as a factor in the product.

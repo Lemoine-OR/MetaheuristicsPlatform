@@ -30,7 +30,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     public bool IncludeSelf { get; } // Whether particles can appear in their own neighborhoods.
 
     /// <summary>Gets scientific and structural topology metadata.</summary>
-    public PsoTopologyDescriptor Descriptor { get; } = new()
+    public PsoTopologyDescriptor Descriptor { get; } = new() // Expose the descriptor through this member.
     { // Supply the configuration values before the constructed object is used.
         Id = "hub-and-spoke", // Set the id for later work on this path.
         Name = "Hub-and-Spoke", // Set the constructed object's name before using it.
@@ -56,7 +56,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
                 "Hub index must be smaller than swarm size."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        var builder = new UndirectedGraphBuilder(context.SwarmSize);
+        var builder = new UndirectedGraphBuilder(context.SwarmSize); // Keep the builder local to the operation that uses it below.
 
         for (int i = 0; i < context.SwarmSize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.

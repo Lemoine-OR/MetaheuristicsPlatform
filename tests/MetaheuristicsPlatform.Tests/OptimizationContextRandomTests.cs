@@ -7,10 +7,10 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class OptimizationContextRandomTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for OptimizationContextRandomTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ContextsWithSameSeed_ExposeSameRandomSequence()
+    public void ContextsWithSameSeed_ExposeSameRandomSequence() // Verify the scenario for contexts with same seed expose same random sequence.
     { // Set up the input and exercise the contract under test.
-        OptimizationContext<double> first = CreateContext(20260814UL);
-        OptimizationContext<double> second = CreateContext(20260814UL);
+        OptimizationContext<double> first = CreateContext(20260814UL); // Keep the first local to the operation that uses it below.
+        OptimizationContext<double> second = CreateContext(20260814UL); // Keep the second local to the operation that uses it below.
 
         for (int i = 0; i < 100; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -18,9 +18,9 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationContext<double> CreateContext(ulong seed)
+    private static OptimizationContext<double> CreateContext(ulong seed) // Construct the context consumed by the caller.
     { // Assemble the fixture supplied by CreateContext.
-        var descriptor = new MetaheuristicDescriptor
+        var descriptor = new MetaheuristicDescriptor // Keep the descriptor local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             Id = "test", // Set the id for later work on this path.
             Name = "Test Algorithm", // Set the constructed object's name before using it.

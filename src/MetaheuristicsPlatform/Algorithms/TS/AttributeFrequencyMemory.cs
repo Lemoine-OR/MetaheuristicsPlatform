@@ -47,7 +47,7 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     /// <returns>The updated count for the recorded attribute.</returns>
     public long Record(in TAttribute attribute) // Increments the occurrence count of a tabu attribute.
     { // Prepare the local state needed to produce the result of Record.
-        long next = checked(GetFrequency(in attribute) + 1L);
+        long next = checked(GetFrequency(in attribute) + 1L); // Keep the next local to the operation that uses it below.
         _frequency[attribute] = next; // Store this step's value in the selected entry of _frequency.
         return next; // Pass the resulting next back to the caller.
     } // End Record after resolving its result or failure path.

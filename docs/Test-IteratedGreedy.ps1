@@ -26,12 +26,12 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
-$version = (Read-Utf8 "version.json") | ConvertFrom-Json
+$version = (Read-Utf8 "version.json") | ConvertFrom-Json # Set the version for the operations that follow.
 if([version]([string]$version.version) -lt [version]"0.37.0") { # Check the repository version against the guard used by this validator.
     throw "Iterated Greedy validation: expected version 0.37.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyContracts.cs" @( # Resolve this input relative to the repository before testing its content.
         "IIteratedGreedyDestruction", # Require this specific source or documentation marker in the checked file.
         "IIteratedGreedyConstruction", # Require this specific source or documentation marker in the checked file.
@@ -39,7 +39,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "DelegateIteratedGreedyConstruction" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyAcceptance.cs" @( # Resolve this input relative to the repository before testing its content.
         "ImprovingOnlyIteratedGreedyAcceptancePolicy", # Require this specific source or documentation marker in the checked file.
         "ConstantTemperatureIteratedGreedyAcceptancePolicy", # Require this specific source or documentation marker in the checked file.
@@ -47,7 +47,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "TrajectoryObjectiveComparison.ComputeDegradation" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\IteratedGreedy\IteratedGreedyOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "iterated-greedy-ruiz-stutzle-2007", # Require this specific source or documentation marker in the checked file.
         "IIteratedGreedyDestruction", # Require this specific source or documentation marker in the checked file.
@@ -62,7 +62,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "IteratedGreedyReferences.StutzleRuiz2025" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\IteratedGreedyTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "DestructionPrecedesReconstructionAndImprovingCandidateIsAccepted", # Require this specific source or documentation marker in the checked file.
         "PartialSolutionIsNeverEvaluatedBeforeReconstruction", # Require this specific source or documentation marker in the checked file.
@@ -71,7 +71,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "StableIdAndCatalogExposeIteratedGreedy" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\iterated-greedy-ruiz-stutzle-2007.md" @( # Resolve this input relative to the repository before testing its content.
         "## General description", # Require an overview of the algorithm.
         "## Technical specifications", # Require the implementation's technical details as a distinct section.
@@ -94,14 +94,14 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1016/j.asoc.2020.106629" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         "iterated-greedy-ruiz-stutzle-2007" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json
-$entry = @(
-    $catalog.algorithms |
+$catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
+$entry = @( # Set the entry for the operations that follow.
+    $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
     Where-Object { [string]$_.id -eq "iterated-greedy-ruiz-stutzle-2007" } # Keep only the entries matching the following predicate.
 ) # Finish collecting the inputs for the next operation.
 
@@ -117,7 +117,7 @@ if(-not [bool]$entry[0].requiresComposition) { # Check the stated validation pre
     throw "Iterated Greedy validation: generic destruction/reconstruction requires typed composition." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Require-Contains "README.md" @(
+Require-Contains "README.md" @( # Invoke Require-Contains with the inputs selected on this path.
     "iterated-greedy-ruiz-stutzle-2007" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 

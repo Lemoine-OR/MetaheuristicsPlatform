@@ -35,28 +35,28 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// Kirkpatrick, Gelatt and Vecchi (1983), DOI 10.1126/science.220.4598.671.
 /// </remarks>
 public sealed class SimulatedAnnealingOptimizer<
-    TSolution,
-    TMove,
-    TUndo> :
+    TSolution, // Keep the implementation generic over TSolution.
+    TMove, // Keep the implementation generic over TMove.
+    TUndo> : // Keep the implementation generic over TUndo.
     IMetaheuristic<
-        TSolution,
-        SimulatedAnnealingParameters>
+        TSolution, // Bind IMetaheuristic's generic slot 1 to TSolution.
+        SimulatedAnnealingParameters> // Bind IMetaheuristic's generic slot 2 to SimulatedAnnealingParameters.
 { // Keep the implementation and owned state for SimulatedAnnealingOptimizer within this type.
     private readonly ISimulatedAnnealingInitialSolutionGenerator<TSolution>
         _initialSolutionGenerator;
 
     private readonly IStochasticNeighborhood<
-        TSolution,
-        TMove> _neighborhood;
+        TSolution, // Bind IStochasticNeighborhood's generic slot 1 to TSolution.
+        TMove> _neighborhood; // Bind IStochasticNeighborhood's generic slot 2 to TMove.
 
     private readonly IReversibleMoveOperator<
-        TSolution,
-        TMove,
-        TUndo> _moveOperator;
+        TSolution, // Bind IReversibleMoveOperator's generic slot 1 to TSolution.
+        TMove, // Bind IReversibleMoveOperator's generic slot 2 to TMove.
+        TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
     private readonly IMoveObjectiveDeltaEvaluator<
-        TSolution,
-        TMove>? _deltaEvaluator;
+        TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
+        TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
     /// <summary>Composes simulated annealing with a problem-specific initializer and reversible neighborhood.</summary>
     /// <param name="initialSolutionGenerator">Creates the initial point using the run's random stream.</param>
@@ -73,10 +73,10 @@ public sealed class SimulatedAnnealingOptimizer<
         IReversibleMoveOperator< // Applies a sampled move and supplies the information required to undo it.
             TSolution, // Applies a sampled move and supplies the information required to undo it.
             TMove, // Applies a sampled move and supplies the information required to undo it.
-            TUndo> moveOperator,
+            TUndo> moveOperator, // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
         IMoveObjectiveDeltaEvaluator< // Optional exact evaluator for the objective at the proposed point.
             TSolution, // Optional exact evaluator for the objective at the proposed point.
-            TMove>? deltaEvaluator = null)
+            TMove>? deltaEvaluator = null) // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
     { // Establish the initial state of SimulatedAnnealingOptimizer.
         _initialSolutionGenerator = // Set the initial solution generator for later work on this path.
             initialSolutionGenerator ?? // Compute the next initial solution generator from the following expression.
@@ -98,7 +98,7 @@ public sealed class SimulatedAnnealingOptimizer<
     } // Complete SimulatedAnnealingOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, supported search spaces, and literature for this optimizer.</summary>
-    public MetaheuristicDescriptor Descriptor { get; } =
+    public MetaheuristicDescriptor Descriptor { get; } = // Expose the descriptor through this member.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = "simulated-annealing-metropolis", // Set the id for later work on this path.
@@ -185,49 +185,49 @@ public sealed class SimulatedAnnealingOptimizer<
                 problem, // Provide the objective and representation used to prepare the algorithm state.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-        double temperature =
+        double temperature = // Keep the temperature local to the operation that uses it below.
             parameters.InitialTemperature; // Read the current initial temperature into the local temperature.
 
-        var acceptancePolicy =
+        var acceptancePolicy = // Keep the acceptance policy local to the operation that uses it below.
             new MetropolisAcceptancePolicy( // Construct the value used for acceptance policy before invoking its consumers.
                 temperature); // Pass the current temperature to MetropolisAcceptancePolicy.
 
-        ISimulatedAnnealingCoolingSchedule coolingSchedule =
+        ISimulatedAnnealingCoolingSchedule coolingSchedule = // Keep the cooling schedule local to the operation that uses it below.
             parameters.CreateCoolingSchedule(); // Use the result of CreateCoolingSchedule as the cooling schedule for subsequent work.
 
         // Skip sample accumulation for schedules that depend only on temperature or counters.
-        bool collectCoolingLevelStatistics =
-            coolingSchedule is ISimulatedAnnealingStatisticalCoolingSchedule;
+        bool collectCoolingLevelStatistics = // Keep the collect cooling level statistics local to the operation that uses it below.
+            coolingSchedule is ISimulatedAnnealingStatisticalCoolingSchedule; // Provide the initial value for the collect cooling level statistics.
 
-        var coolingLevelStatistics =
+        var coolingLevelStatistics = // Keep the cooling level statistics local to the operation that uses it below.
             new SimulatedAnnealingLevelStatisticsAccumulator(); // Construct the value used for cooling level statistics before invoking its consumers.
 
-        long levelAttemptStart = 0;
-        long levelAcceptedStart = 0;
+        long levelAttemptStart = 0; // Keep the level attempt start local to the operation that uses it below.
+        long levelAcceptedStart = 0; // Keep the level accepted start local to the operation that uses it below.
 
         // Keep move evaluation, acceptance, and rollback in the shared reversible executor.
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                TSolution,
-                TMove,
-                TUndo>(
+                TSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to TSolution.
+                TMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to TMove.
+                TUndo>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to TUndo.
                 _moveOperator,
                 ( // Provide the callback that supplies this argument's behavior when invoked.
                     in TSolution candidate) => // Use the candidate solution supplied by the caller.
-                    problem.Evaluate(
+                    problem.Evaluate( // Evaluate this input using the supplied objective contract.
                         candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
                 _deltaEvaluator);
 
-        var statistics =
+        var statistics = // Keep the statistics local to the operation that uses it below.
             new TrajectoryStatisticsAccumulator(); // Construct the value used for statistics before invoking its consumers.
 
-        long temperatureLevel = 0;
-        int transitionsInLevel = 0;
-        int consecutiveSamplingFailures = 0;
+        long temperatureLevel = 0; // Keep the temperature level local to the operation that uses it below.
+        int transitionsInLevel = 0; // Keep the transitions in level local to the operation that uses it below.
+        int consecutiveSamplingFailures = 0; // Keep the consecutive sampling failures local to the operation that uses it below.
 
         // Publish the pre-evaluation snapshot before the context has an incumbent objective.
-        var initialState =
+        var initialState = // Keep the initial state local to the operation that uses it below.
             new SimulatedAnnealingState( // Construct the value used for initial state before invoking its consumers.
                 CurrentObjective: // Set the current objective input explicitly for SimulatedAnnealingState.
                     double.NaN,
@@ -256,7 +256,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 ConsecutiveSamplingFailures: // Set the consecutive sampling failures input explicitly for SimulatedAnnealingState.
                     0);
 
-        context.Start(
+        context.Start( // Publish the initial state before recording iteration progress.
             initialState); // Supply initialState as input 1 to Start.
 
         double currentObjective = // Compute the incumbent objective once for the operations that follow.
@@ -383,7 +383,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 temperatureLevel++;
 
                 // Difference cumulative counters to give adaptive schedules statistics for this level.
-                var coolingContext =
+                var coolingContext = // Keep the cooling context local to the operation that uses it below.
                     new SimulatedAnnealingCoolingContext( // Construct the value used for cooling context before invoking its consumers.
                         CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
                             temperatureLevel,
@@ -416,7 +416,7 @@ public sealed class SimulatedAnnealingOptimizer<
                                 : 0.0 // Use this alternative when the preceding condition fails.
                     }; // Complete the initialized value before exposing it to subsequent work.
 
-                double nextTemperature =
+                double nextTemperature = // Keep the next temperature local to the operation that uses it below.
                     coolingSchedule.GetNextTemperature( // Compute next temperature from the inputs supplied in the following call.
                         in coolingContext); // Pass coolingContext by read-only reference to GetNextTemperature.
 
@@ -484,7 +484,7 @@ public sealed class SimulatedAnnealingOptimizer<
     } // End the run after its result or stopping path has been resolved.
 
     // Capture the current trajectory point and the context-owned best point in one snapshot.
-    private static SimulatedAnnealingState CreateState(
+    private static SimulatedAnnealingState CreateState( // Construct the state consumed by the caller.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
         double temperature, // Use the current temperature supplied by the caller.

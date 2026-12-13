@@ -23,26 +23,26 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
-$version=(Read-Utf8 "version.json")|ConvertFrom-Json
+$version=(Read-Utf8 "version.json")|ConvertFrom-Json # Set the version for the operations that follow.
 if([version]([string]$version.version) -lt [version]"0.36.0") { # Check the repository version against the guard used by this validator.
     throw "Demon-Based Acceptance validation: expected version 0.36.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptanceReferences.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptanceReferences.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "Creutz1983", # Require this specific source or documentation marker in the checked file.
     "Talbi2009", # Require this specific source or documentation marker in the checked file.
     "WoodDowns1998", # Require this specific source or documentation marker in the checked file.
     "ZimmermannSalamon1992" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptancePolicy.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonAcceptancePolicy.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "energyChange <= Credit", # Require this specific source or documentation marker in the checked file.
     "Credit - energyChange", # Require this specific source or documentation marker in the checked file.
     "ComputeEnergyChange", # Require this specific source or documentation marker in the checked file.
     "Math.Max(0.0, next)" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonBasedAcceptanceOptimizer.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonBasedAcceptanceOptimizer.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "demon-based-acceptance-talbi-2009", # Require this specific source or documentation marker in the checked file.
     "DemonAcceptanceReferences.Creutz1983", # Require this specific source or documentation marker in the checked file.
     "DemonAcceptanceReferences.Talbi2009", # Require this specific source or documentation marker in the checked file.
@@ -50,11 +50,11 @@ Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\DemonBasedAcc
     "policy.CompleteTransition" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "demon-based-acceptance-talbi-2009" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "tests\MetaheuristicsPlatform.Tests\DemonBasedAcceptanceTests.cs" @(
+Require-Contains "tests\MetaheuristicsPlatform.Tests\DemonBasedAcceptanceTests.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "AcceptedMovesPreserveMinimizationEnergyInvariant", # Require this specific source or documentation marker in the checked file.
     "AcceptedMovesPreserveMaximizationEnergyInvariant", # Require this specific source or documentation marker in the checked file.
     "MaximizationMirrorsDemonEnergyOrientation", # Require this specific source or documentation marker in the checked file.
@@ -62,7 +62,7 @@ Require-Contains "tests\MetaheuristicsPlatform.Tests\DemonBasedAcceptanceTests.c
     "StableIdAndCatalogExposeDemonBasedAcceptance" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "docs\pages\algorithms\demon-based-acceptance-talbi-2009.md" @(
+Require-Contains "docs\pages\algorithms\demon-based-acceptance-talbi-2009.md" @( # Invoke Require-Contains with the inputs selected on this path.
     "conserved-credit controller", # Require this specific source or documentation marker in the checked file.
     "10.1103/PhysRevLett.50.1411", # Require the recorded publication DOI to remain present.
     "10.1002/9780470496916.ch2", # Require the recorded publication DOI to remain present.
@@ -70,8 +70,8 @@ Require-Contains "docs\pages\algorithms\demon-based-acceptance-talbi-2009.md" @(
     "@subpage acceptance_based_trajectory_methods" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-$catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
-$demon=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.demon.budget" })
+$catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json # Set the catalog for the operations that follow.
+$demon=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.demon.budget" }) # Set the demon for the operations that follow.
 if($demon.Count -ne 1 -or [string]$demon[0].status -ne "implemented") { # Check the number of matching entries before using the result.
     throw "Demon-Based Acceptance validation: conserved credit-budget component must be uniquely implemented." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.

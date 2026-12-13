@@ -107,7 +107,7 @@ public static class TabuSearchComponentCatalog
             ScientificScope = // Set the constructed object's scientific scope before using it.
                 "Uniformly sampled applicable moves; escape length follows moving-average cycle length."
         } // Finish setting the selected fields before passing the constructed object onward.
-    ];
+    ]; // Complete the sequence of values supplied as this input.
 
     private static readonly IReadOnlyDictionary<string, TabuSearchComponentDescriptor>
         ById =
@@ -116,8 +116,8 @@ public static class TabuSearchComponentCatalog
             StringComparer.Ordinal); // Use StringComparer's ordinal as an input to ToDictionary.
 
     /// <summary>The registered component descriptors for tabu search.</summary>
-    public static IReadOnlyList<TabuSearchComponentDescriptor> All =>
-        Entries;
+    public static IReadOnlyList<TabuSearchComponentDescriptor> All => // Expose the all through this member.
+        Entries; // Resolve the value returned as the all.
 
     /// <summary>Attempts to retrieve a descriptor by its registered identifier.</summary>
     /// <param name="id">Stable identifier to look up.</param>

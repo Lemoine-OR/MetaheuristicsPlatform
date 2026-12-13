@@ -32,8 +32,8 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         if (total <= 0.0) // Handle the case where the running sum has no positive value.
             return random.NextInt32(weights.Count); // Return the result produced by NextInt32 directly to the caller.
 
-        double target = random.NextDouble() * total;
-        double cumulative = 0.0;
+        double target = random.NextDouble() * total; // Keep the target local to the operation that uses it below.
+        double cumulative = 0.0; // Keep the cumulative local to the operation that uses it below.
 
         for (int i = 0; i < weights.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -69,7 +69,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         if (usageCount == 0) // Apply the case that requires these values to match.
             return currentWeight; // Pass the resulting current weight back to the caller.
 
-        double averageScore = accumulatedScore / usageCount;
+        double averageScore = accumulatedScore / usageCount; // Keep the average score local to the operation that uses it below.
 
         return ((1.0 - reactionFactor) * currentWeight) + // Return the computed value without retaining local intermediate state.
                (reactionFactor * averageScore); // Include this value in the accumulated sum.

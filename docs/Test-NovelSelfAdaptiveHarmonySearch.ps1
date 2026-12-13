@@ -8,15 +8,15 @@ function Read-Utf8File([string]$Relative) { # Keep the work and temporary values
     if(-not(Test-Path -LiteralPath $p -PathType Leaf)){throw "NSHS validation: missing '$Relative'."}
     return [System.IO.File]::ReadAllText($p,[System.Text.Encoding]::UTF8) # Return the stated value or end the helper on this control path.
 } # Return control to the caller after Read-Utf8File completes.
-$optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\NovelSelfAdaptiveHarmonySearchOptimizer.cs"
-$parameters=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\NovelSelfAdaptiveHarmonySearchParameters.cs"
-$tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\NovelSelfAdaptiveHarmonySearchTests.cs"
+$optimizer=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\NovelSelfAdaptiveHarmonySearchOptimizer.cs" # Set the optimizer for the operations that follow.
+$parameters=Read-Utf8File "src\\MetaheuristicsPlatform\\Algorithms\\HarmonySearch\\NovelSelfAdaptiveHarmonySearchParameters.cs" # Set the parameters for the operations that follow.
+$tests=Read-Utf8File "tests\\MetaheuristicsPlatform.Tests\\NovelSelfAdaptiveHarmonySearchTests.cs" # Set the tests for the operations that follow.
 $page=Read-Utf8File "docs\\pages\\algorithms\\novel-self-adaptive-harmony-search-luo-2013.md" # Retain the page for rendering or validation.
-$science=$optimizer+$parameters+$page
+$science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
     "novel-self-adaptive-harmony-search-luo-2013",
-    "10.1155/2013/653749",
+    "10.1155/2013/653749", # Provide the recorded publication DOI for the current documentation entry.
     "NovelSelfAdaptiveHarmonySearchOptimizer",
     "1.0 - (1.0 / (dimension + 1.0))",
     "0.0001",
@@ -38,8 +38,8 @@ foreach($marker in @( # Check each required content marker against the generated
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "## API example","### Problem formulation","### Update equations / iterations",
-    "### Assumptions","### Convergence conditions","### Scientific references"
+    "## API example","### Problem formulation","### Update equations / iterations", # Use this heading to identify and organize the associated documentation section.
+    "### Assumptions","### Convergence conditions","### Scientific references" # Use this heading to identify and organize the associated documentation section.
 )){
     if(-not $page.Contains($marker)){ # Check that this source or generated artifact contains the required marker.
         throw "NSHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.

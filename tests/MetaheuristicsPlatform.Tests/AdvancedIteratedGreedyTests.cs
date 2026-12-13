@@ -8,9 +8,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedIteratedGreedyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StagnationEscalatingDestructionSizeIncreasesAndCaps()
+    public void StagnationEscalatingDestructionSizeIncreasesAndCaps() // Verify the scenario for stagnation escalating destruction size increases and caps.
     { // Set up the input and exercise the contract under test.
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the value used for policy before invoking its consumers.
                 minimumDestructionSize: 2, // Set the minimum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
                 maximumDestructionSize: 5, // Set the maximum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
@@ -39,18 +39,18 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LegacyConstructorKeepsFixedParameterDestructionSize()
+    public void LegacyConstructorKeepsFixedParameterDestructionSize() // Verify the scenario for legacy constructor keeps fixed parameter destruction size.
     { // Set up the input and exercise the contract under test.
-        var observed = new List<int>();
+        var observed = new List<int>(); // Keep the observed local to the operation that uses it below.
 
-        var algorithm =
+        var algorithm = // Keep the algorithm local to the operation that uses it below.
             new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
                 new RecordingDestruction(observed), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
                 new WorseningConstruction(), // Construct the value consumed as input 3 to IteratedGreedyOptimizer<int,int>.
                 ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance); // Read the instance value for IteratedGreedyOptimizer<int,int>.
 
-        algorithm.Optimize(
+        algorithm.Optimize( // Run the configured optimizer against the supplied problem.
             new MinProblem(), // Construct the value consumed as input 1 to Optimize.
             new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
@@ -67,17 +67,17 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdaptiveDestructionUsesBestSoFarStagnation()
+    public void AdaptiveDestructionUsesBestSoFarStagnation() // Verify the scenario for adaptive destruction uses best so far stagnation.
     { // Set up the input and exercise the contract under test.
-        var observed = new List<int>();
+        var observed = new List<int>(); // Keep the observed local to the operation that uses it below.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy( // Construct the value used for policy before invoking its consumers.
                 minimumDestructionSize: 1, // Set the minimum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
                 maximumDestructionSize: 3, // Set the maximum destruction size input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
                 stagnationWindow: 1); // Set the stagnation window input explicitly for StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
-        var algorithm =
+        var algorithm = // Keep the algorithm local to the operation that uses it below.
             new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
                 new RecordingDestruction(observed), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
@@ -85,7 +85,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
                 ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance, // Read the instance value for IteratedGreedyOptimizer<int,int>.
                 policy); // Supply policy as input 5 to IteratedGreedyOptimizer<int,int>.
 
-        algorithm.Optimize(
+        algorithm.Optimize( // Run the configured optimizer against the supplied problem.
             new MinProblem(), // Construct the value consumed as input 1 to Optimize.
             new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
@@ -102,11 +102,11 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PartialImprovementRunsStrictlyBetweenDestroyAndReconstruct()
+    public void PartialImprovementRunsStrictlyBetweenDestroyAndReconstruct() // Verify the scenario for partial improvement runs strictly between destroy and reconstruct.
     { // Set up the input and exercise the contract under test.
-        var trace = new List<string>();
+        var trace = new List<string>(); // Keep the trace local to the operation that uses it below.
 
-        var algorithm =
+        var algorithm = // Keep the algorithm local to the operation that uses it below.
             new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
                 new TraceDestruction(trace), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
@@ -115,7 +115,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
                 FixedIteratedGreedyDestructionSizePolicy.Instance, // Read the instance value for IteratedGreedyOptimizer<int,int>.
                 new TracePartialImprovement(trace)); // Construct the value consumed as input 6 to IteratedGreedyOptimizer<int,int>.
 
-        algorithm.Optimize(
+        algorithm.Optimize( // Run the configured optimizer against the supplied problem.
             new MinProblem(), // Construct the value consumed as input 1 to Optimize.
             new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
@@ -129,24 +129,24 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] // Supply the expected value from the fixture's contract.
             { // List the values in the order expected by the receiving operation.
-                "destroy",
-                "partial-improve",
-                "reconstruct"
+                "destroy", // Set the deterministic fixture value at position 0.
+                "partial-improve", // Set the deterministic fixture value at position 1.
+                "reconstruct" // Set the deterministic fixture value at position 2.
             }, // Complete the ordered fixture data before the next operation.
             trace); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void StoppingAfterCandidateEvaluationSeesFiniteLastCandidateObjective()
+    public void StoppingAfterCandidateEvaluationSeesFiniteLastCandidateObjective() // Verify the scenario for stopping after candidate evaluation sees finite last candidate objective.
     { // Set up the input and exercise the contract under test.
-        var algorithm =
+        var algorithm = // Keep the algorithm local to the operation that uses it below.
             new IteratedGreedyOptimizer<int,int>( // Construct the value used for algorithm before invoking its consumers.
                 new ConstantInitial(10), // Construct the value consumed as input 1 to IteratedGreedyOptimizer<int,int>.
                 new RecordingDestruction(new List<int>()), // Construct the value consumed as input 2 to IteratedGreedyOptimizer<int,int>.
                 new ImprovingConstruction(), // Construct the value consumed as input 3 to IteratedGreedyOptimizer<int,int>.
                 ImprovingOnlyIteratedGreedyAcceptancePolicy.Instance); // Read the instance value for IteratedGreedyOptimizer<int,int>.
 
-        var result =
+        var result = // Keep the result local to the operation that uses it below.
             algorithm.Optimize( // Compute result from the inputs supplied in the following call.
                 new MinProblem(), // Construct the value consumed as input 1 to Optimize.
                 new IteratedGreedyParameters // Construct the value consumed as input 2 to Optimize.
@@ -164,7 +164,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ReviewedReferenceAuthorsAreExact()
+    public void ReviewedReferenceAuthorsAreExact() // Verify the scenario for reviewed reference authors are exact.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "Kuo-Ching Ying; Shih-Wei Lin; Chen-Yang Cheng; Cheng-Ding He", // Supply the expected value from the fixture's contract.
@@ -184,7 +184,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void InvalidAdaptiveDestructionParametersAreRejected()
+    public void InvalidAdaptiveDestructionParametersAreRejected() // Verify the scenario for invalid adaptive destruction parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
@@ -222,47 +222,47 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // Return the selected item or outcome before the caller applies the next update.
 
     private sealed class MinProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for MinProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(
             int solution) => // Use the solution representation supplied by the caller.
-            solution;
+            solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
 
     private sealed class ConstantInitial :
-        MetaheuristicsPlatform.Algorithms.Neighborhood.INeighborhoodSearchInitialSolutionGenerator<int>
+        MetaheuristicsPlatform.Algorithms.Neighborhood.INeighborhoodSearchInitialSolutionGenerator<int> // Provide the MetaheuristicsPlatform.Algorithms.Neighborhood.INeighborhoodSearchInitialSolutionGenerator<int> contract through this implementation.
     { // Keep scenario setup and checks for ConstantInitial together.
-        private readonly int _value;
+        private readonly int _value; // Retain the fixture's value for use across its operations.
 
         public ConstantInitial(
             int value) => // Receive the value through the int contract.
             _value = value; // Set the value for later work on this path.
 
-        public int Create(
+        public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             _value;
     } // End the fixture scope for ConstantInitial.
 
     private sealed class RecordingDestruction :
-        IIteratedGreedyDestruction<int,int>
+        IIteratedGreedyDestruction<int,int> // Provide the IIteratedGreedyDestruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for RecordingDestruction together.
-        private readonly List<int> _sizes;
+        private readonly List<int> _sizes; // Retain the fixture's sizes for use across its operations.
 
         public RecordingDestruction(
             List<int> sizes) => // Receive the sizes through the List<int> contract.
             _sizes = sizes; // Set the sizes for later work on this path.
 
-        public int Destroy(
+        public int Destroy( // Apply the fixture's destruction operation and return the information removed.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
-            _sizes.Add(
+            _sizes.Add( // Retain the supplied entry in the destination collection.
                 destructionSize); // Use the current destruction size for Add.
 
             partialSolution -= // Remove this contribution from the partial solution.
@@ -274,7 +274,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the fixture scope for RecordingDestruction.
 
     private sealed class WorseningConstruction :
-        IIteratedGreedyConstruction<int,int>
+        IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for WorseningConstruction together.
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
@@ -288,7 +288,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the fixture scope for WorseningConstruction.
 
     private sealed class ImprovingConstruction :
-        IIteratedGreedyConstruction<int,int>
+        IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for ImprovingConstruction together.
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
@@ -302,30 +302,30 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     } // End the fixture scope for ImprovingConstruction.
 
     private sealed class TraceDestruction :
-        IIteratedGreedyDestruction<int,int>
+        IIteratedGreedyDestruction<int,int> // Provide the IIteratedGreedyDestruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for TraceDestruction together.
-        private readonly List<string> _trace;
+        private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
         public TraceDestruction(
             List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace; // Set the trace for later work on this path.
 
-        public int Destroy(
+        public int Destroy( // Apply the fixture's destruction operation and return the information removed.
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize, // Use the caller's destruction size to scope this operation.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
-            _trace.Add("destroy");
+            _trace.Add("destroy"); // Retain the supplied entry in the destination collection.
             partialSolution -= destructionSize; // Remove this contribution from the partial solution.
             return destructionSize; // Pass the resulting destruction size back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for TraceDestruction.
 
     private sealed class TracePartialImprovement :
-        IIteratedGreedyPartialSolutionImprovement<int,int>
+        IIteratedGreedyPartialSolutionImprovement<int,int> // Provide the IIteratedGreedyPartialSolutionImprovement<int,int> contract through this implementation.
     { // Keep scenario setup and checks for TracePartialImprovement together.
-        private readonly List<string> _trace;
+        private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
         public TracePartialImprovement(
             List<string> trace) => // Receive the trace through the List<string> contract.
@@ -339,15 +339,15 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Limit intermediate state for Improve to the current operation.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            _trace.Add("partial-improve");
+            _trace.Add("partial-improve"); // Retain the supplied entry in the destination collection.
             partialSolution--;
         } // Return control to the caller after Improve completes.
     } // End the fixture scope for TracePartialImprovement.
 
     private sealed class TraceConstruction :
-        IIteratedGreedyConstruction<int,int>
+        IIteratedGreedyConstruction<int,int> // Provide the IIteratedGreedyConstruction<int,int> contract through this implementation.
     { // Keep scenario setup and checks for TraceConstruction together.
-        private readonly List<string> _trace;
+        private readonly List<string> _trace; // Retain the shared trace used to check the order of fixture operations.
 
         public TraceConstruction(
             List<string> trace) => // Receive the trace through the List<string> contract.
@@ -359,16 +359,16 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
-            _trace.Add("reconstruct");
+            _trace.Add("reconstruct"); // Retain the supplied entry in the destination collection.
             partialSolution += removedComponents; // Accumulate this contribution in the partial solution.
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for TraceConstruction.
 
     private sealed class CandidateObjectiveAwareStoppingCriterion :
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for CandidateObjectiveAwareStoppingCriterion together.
-        public string Name =>
-            "CandidateObjectiveObserved";
+        public string Name => // Expose the name through this member.
+            "CandidateObjectiveObserved"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.

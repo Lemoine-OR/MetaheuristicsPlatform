@@ -17,7 +17,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// DOI: 10.1109/TEVC.2009.2014613.
 /// </remarks>
 public sealed class JadeParameterAdaptationPolicy :
-    IDeParameterAdaptationPolicy
+    IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for JadeParameterAdaptationPolicy within this type.
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialMeanDifferentialWeight">Starting mean of the adaptive differential-weight distribution.</param>
@@ -74,12 +74,12 @@ public sealed class JadeParameterAdaptationPolicy :
     } // Complete JadeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
-    public string Id =>
-        "jade-zhang-sanderson-2009";
+    public string Id => // Expose the id through this member.
+        "jade-zhang-sanderson-2009"; // Resolve the value returned as the id.
 
     /// <summary>Gets the adaptation strategy category.</summary>
-    public DeParameterAdaptationKind Kind =>
-        DeParameterAdaptationKind.CurrentSuccessMean;
+    public DeParameterAdaptationKind Kind => // Expose the kind through this member.
+        DeParameterAdaptationKind.CurrentSuccessMean; // Resolve the value returned as the kind.
 
     /// <summary>Mean differential weight recorded for the current population or memory.</summary>
     public double MeanDifferentialWeight { get; private set; } // Mean differential weight recorded for the current population or memory.
@@ -106,7 +106,7 @@ public sealed class JadeParameterAdaptationPolicy :
             buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
-        var initial =
+        var initial = // Keep the initial local to the operation that uses it below.
             new DeControlParameters( // Construct the value used for initial before invoking its consumers.
                 MeanDifferentialWeight, // Supply MeanDifferentialWeight as input 1 to DeControlParameters.
                 MeanCrossoverProbability); // Supply MeanCrossoverProbability as input 2 to DeControlParameters.
@@ -119,7 +119,7 @@ public sealed class JadeParameterAdaptationPolicy :
                 target, // Pass the target candidate index to SetParent.
                 in initial); // Pass initial by read-only reference to SetParent.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in initial); // Pass initial by read-only reference to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -148,7 +148,7 @@ public sealed class JadeParameterAdaptationPolicy :
             var random = // Compute the caller's random stream once for the operations that follow.
                 randomStreams.Get(target); // Compute the caller's random stream using the operation and inputs below.
 
-            double cr =
+            double cr = // Keep the cr local to the operation that uses it below.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                         random, // Continue sampling from the stream supplied by the caller.
@@ -159,7 +159,7 @@ public sealed class JadeParameterAdaptationPolicy :
 
             double f;
 
-            do
+            do // Run the search or sampling step once before checking whether it must repeat.
             { // Attempt the work before checking whether another pass is needed.
                 f = // Replace the f with the value returned by SampleCauchy.
                     DeRandomDistributions.SampleCauchy( // Use the result of SampleCauchy to refresh the f.
@@ -167,7 +167,7 @@ public sealed class JadeParameterAdaptationPolicy :
                         MeanDifferentialWeight, // Supply MeanDifferentialWeight as input 2 to SampleCauchy.
                         DistributionScale); // Supply DistributionScale as input 3 to SampleCauchy.
             } // Evaluate the continuation rule after completing this attempt.
-            while (f <= 0.0 ||
+            while (f <= 0.0 || // Use the condition to decide whether to repeat after the completed pass.
                    double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
             if (f > 1.0 || // Take this branch when any of the stated alternatives holds.
@@ -176,12 +176,12 @@ public sealed class JadeParameterAdaptationPolicy :
                 f = 1.0; // Set the f for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            var trial =
+            var trial = // Keep the trial local to the operation that uses it below.
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
                     f, // Supply f as input 1 to DeControlParameters.
                     cr); // Supply cr as input 2 to DeControlParameters.
 
-            buffers.SetTrial(
+            buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
                 target, // Pass the target candidate index to SetTrial.
                 in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
@@ -210,17 +210,17 @@ public sealed class JadeParameterAdaptationPolicy :
                 nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        int successes = 0;
-        double sumCr = 0.0;
-        double sumF = 0.0;
-        double sumFSquared = 0.0;
+        int successes = 0; // Keep the successes local to the operation that uses it below.
+        double sumCr = 0.0; // Keep the sum cr local to the operation that uses it below.
+        double sumF = 0.0; // Keep the sum f local to the operation that uses it below.
+        double sumFSquared = 0.0; // Keep the sum fsquared local to the operation that uses it below.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length; // Keep this pass within the range ending at feedback.Length.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            ref readonly DeSelectionFeedback item =
-                ref feedback[target];
+            ref readonly DeSelectionFeedback item = // Keep the item local to the operation that uses it below.
+                ref feedback[target]; // Provide the initial value for the item.
 
             if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -234,7 +234,7 @@ public sealed class JadeParameterAdaptationPolicy :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            DeControlParameters successful =
+            DeControlParameters successful = // Keep the successful local to the operation that uses it below.
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
@@ -256,11 +256,11 @@ public sealed class JadeParameterAdaptationPolicy :
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double arithmeticMeanCr =
-            sumCr / successes;
+        double arithmeticMeanCr = // Keep the arithmetic mean cr local to the operation that uses it below.
+            sumCr / successes; // Provide the initial value for the arithmetic mean cr.
 
-        double lehmerMeanF =
-            sumFSquared / sumF;
+        double lehmerMeanF = // Keep the lehmer mean f local to the operation that uses it below.
+            sumFSquared / sumF; // Provide the initial value for the lehmer mean f.
 
         MeanCrossoverProbability = // Set the mean crossover probability for later work on this path.
             (1.0 - AdaptationRate) * // Use this value as a factor in the product.
@@ -275,7 +275,7 @@ public sealed class JadeParameterAdaptationPolicy :
                 lehmerMeanF; // Use the lehmer mean f as a factor in the product.
     } // Finish publication of this operation's outcome.
 
-    private static void ValidateUnitInterval(
+    private static void ValidateUnitInterval( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateUnitInterval.
@@ -288,7 +288,7 @@ public sealed class JadeParameterAdaptationPolicy :
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void ValidateActivePopulation(
+    private static void ValidateActivePopulation( // Check the supplied state or options before letting downstream operations use them.
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.

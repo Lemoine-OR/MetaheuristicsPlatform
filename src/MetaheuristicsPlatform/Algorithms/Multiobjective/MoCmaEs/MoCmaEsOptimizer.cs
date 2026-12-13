@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.MoCmaEs; // Keep the 
 /// <summary>Implements Multi-objective CMA-ES for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class MoCmaEsOptimizer :
-    IMultiobjectiveOptimizer<MoCmaEsParameters>
+    IMultiobjectiveOptimizer<MoCmaEsParameters> // Provide the IMultiobjectiveOptimizer<MoCmaEsParameters> contract through this implementation.
 { // Keep the implementation and owned state for MoCmaEsOptimizer within this type.
     private sealed class StrategyState
     { // Keep the implementation and owned state for StrategyState within this type.
@@ -26,10 +26,10 @@ public sealed class MoCmaEsOptimizer :
             SuccessProbability = successProbability; // Set the success probability for later work on this path.
         } // Complete StrategyState construction after its initialization steps.
 
-        public MoCandidate Candidate { get; }
-        public double[,] Covariance { get; }
-        public double Sigma { get; }
-        public double SuccessProbability { get; }
+        public MoCandidate Candidate { get; } // Expose the candidate through this member.
+        public double[,] Covariance { get; } // Expose the covariance through this member.
+        public double Sigma { get; } // Expose the sigma through this member.
+        public double SuccessProbability { get; } // Expose the success probability through this member.
     } // End the scope of the members that make up StrategyState.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -71,14 +71,14 @@ public sealed class MoCmaEsOptimizer :
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
 
-        List<MoCandidate> initial =
+        List<MoCandidate> initial = // Keep the initial local to the operation that uses it below.
             MultiobjectiveToolkit.Initialize( // Compute initial from the inputs supplied in the following call.
                 problem, // Provide the objective and representation used to prepare the algorithm state.
                 parameters.PopulationSize, // Use the configured population size when building the requested state or component.
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double averageRange = 0.0;
+        double averageRange = 0.0; // Keep the average range local to the operation that uses it below.
 
         for (int coordinate = 0; coordinate < dimension; coordinate++) // Index this pass using the number of decision coordinates as its boundary.
             averageRange += // Accumulate this contribution in the average range.
@@ -90,13 +90,13 @@ public sealed class MoCmaEsOptimizer :
                 dimension, // Pass the number of decision coordinates to Max.
                 1); // Compare against this second value before choosing the max.
 
-        double initialSigma =
+        double initialSigma = // Keep the initial sigma local to the operation that uses it below.
             parameters.InitialStepSizeFraction * // Use this value as a factor in the product.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 averageRange, // Use this as the first value in the max comparison.
                 1e-12); // Compare against this second value before choosing the max.
 
-        List<StrategyState> states =
+        List<StrategyState> states = // Keep the states local to the operation that uses it below.
             initial // Use the result of ToList as the states for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     candidate => // Use the candidate solution supplied by the caller.
@@ -113,16 +113,16 @@ public sealed class MoCmaEsOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            List<StrategyState> offspring =
+            List<StrategyState> offspring = // Keep the offspring local to the operation that uses it below.
                 new(states.Count); // Construct the value used for offspring before invoking its consumers.
 
             foreach (StrategyState parent in states) // Process each parent from the supplied sequence.
             { // Handle the current parent from the input sequence.
-                double[,] factor =
+                double[,] factor = // Keep the factor local to the operation that uses it below.
                     MultiobjectiveAdvancedToolkit.Cholesky( // Compute factor from the inputs supplied in the following call.
                         parent.Covariance); // Use parent's covariance as an input to Cholesky.
 
-                double[] normal =
+                double[] normal = // Keep the normal local to the operation that uses it below.
                     new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
                 for (int coordinate = 0; // Index this pass using the number of decision coordinates as its boundary.
@@ -135,12 +135,12 @@ public sealed class MoCmaEsOptimizer :
                 double[] step = // Allocate storage for the size of the proposed update before filling its entries.
                     new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-                double[] child =
-                    (double[])parent.Candidate.Position.Clone();
+                double[] child = // Keep the child local to the operation that uses it below.
+                    (double[])parent.Candidate.Position.Clone(); // Provide the initial value for the child.
 
                 for (int row = 0; row < dimension; row++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the row index.
-                    double value = 0.0;
+                    double value = 0.0; // Keep the value local to the operation that uses it below.
 
                     for (int column = 0; column <= row; column++) // Process the indexed range using column to select the current entry.
                         value += // Accumulate this contribution in the value.
@@ -154,27 +154,27 @@ public sealed class MoCmaEsOptimizer :
                     child[row] += step[row]; // Accumulate the contribution in the selected entry of child.
                 } // Finish the current indexed update before advancing row.
 
-                problem.SearchSpace.Clamp(child);
+                problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
 
-                MoCandidate evaluated =
+                MoCandidate evaluated = // Keep the evaluated local to the operation that uses it below.
                     MultiobjectiveToolkit.Evaluate( // Compute evaluated from the inputs supplied in the following call.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
-                bool success =
+                bool success = // Keep the success local to the operation that uses it below.
                     ParetoDominance.Compare( // Use this value on the left side of the range comparison.
                         evaluated.Objectives, // Use evaluated's objectives as an input to Compare.
                         parent.Candidate.Objectives, // Read the objectives value for Compare.
                         problem.ObjectiveSenses) < 0; // Use problem's objective senses as an input to Compare.
 
-                double successProbability =
+                double successProbability = // Keep the success probability local to the operation that uses it below.
                     0.9 * // Use this value as a factor in the product.
                     parent.SuccessProbability + // Use this value as a factor in the product.
                     0.1 * // Use this value as a factor in the product.
                     (success ? 1.0 : 0.0); // Use this value as a factor in the product.
 
-                double sigma =
+                double sigma = // Keep the sigma local to the operation that uses it below.
                     parent.Sigma * // Use this value as a factor in the product.
                     Math.Exp( // Use this value as a factor in the product.
                         ( // Use this value as the numerator.
@@ -187,7 +187,7 @@ public sealed class MoCmaEsOptimizer :
                                 parameters.SuccessTarget, // Subtract this value from the first term.
                                 1e-12))); // Compare against this second value before choosing the max.
 
-                double[,] covariance =
+                double[,] covariance = // Keep the covariance local to the operation that uses it below.
                     RankOneUpdate( // Compute covariance from the inputs supplied in the following call.
                         parent.Covariance, // Use parent's covariance as an input to RankOneUpdate.
                         step, // Pass the size of the proposed update to RankOneUpdate.
@@ -196,7 +196,7 @@ public sealed class MoCmaEsOptimizer :
                             1e-12), // Compare against this second value before choosing the max.
                         parameters.CovarianceLearningRate); // Use the configured covariance learning rate for this operation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     new StrategyState( // Construct the value consumed as input 1 to Add.
                         evaluated, // Carry the computed evaluated into StrategyState.
                         covariance, // Carry the computed covariance into StrategyState.
@@ -204,13 +204,13 @@ public sealed class MoCmaEsOptimizer :
                         successProbability)); // Carry the computed success probability into StrategyState.
             } // Finish the current parent before advancing the sequence.
 
-            List<StrategyState> union =
+            List<StrategyState> union = // Keep the union local to the operation that uses it below.
                 new(states.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(states); // Append the supplied group of entries in one operation.
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
-            List<MoCandidate> selected =
+            List<MoCandidate> selected = // Keep the selected local to the operation that uses it below.
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection( // Compute selected from the inputs supplied in the following call.
                     union // Use the value computed by ToList as an input to NsgaEnvironmentalSelection.
                         .Select(state => state.Candidate) // Project each input entry to the form consumed by the next stage.
@@ -218,7 +218,7 @@ public sealed class MoCmaEsOptimizer :
                     parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            Dictionary<MoCandidate, StrategyState> map =
+            Dictionary<MoCandidate, StrategyState> map = // Keep the map local to the operation that uses it below.
                 union.ToDictionary( // Compute map from the inputs supplied in the following call.
                     state => state.Candidate, // Use the current algorithm state supplied by the caller.
                     state => state); // Use the current algorithm state supplied by the caller.
@@ -240,7 +240,7 @@ public sealed class MoCmaEsOptimizer :
 
     private static double[,] Identity(int dimension)
     { // Prepare the local state needed to produce the result of Identity.
-        double[,] matrix =
+        double[,] matrix = // Keep the matrix local to the operation that uses it below.
             new double[dimension, dimension]; // Reserve the ordered storage for matrix before its entries are used.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
@@ -255,15 +255,15 @@ public sealed class MoCmaEsOptimizer :
         double sigma, // Receive the sigma through the double contract.
         double learningRate) // Receive the learning rate through the double contract.
     { // Prepare the local state needed to produce the result of RankOneUpdate.
-        int dimension = step.Length;
+        int dimension = step.Length; // Keep the dimension local to the operation that uses it below.
 
-        double[,] result =
+        double[,] result = // Keep the result local to the operation that uses it below.
             new double[dimension, dimension]; // Reserve the ordered storage for result before its entries are used.
 
         for (int row = 0; row < dimension; row++) // Index this pass using the number of decision coordinates as its boundary.
             for (int column = 0; column < dimension; column++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the column index.
-                double normalizedOuter =
+                double normalizedOuter = // Keep the normalized outer local to the operation that uses it below.
                     (step[row] / sigma) * // Use this value as a factor in the product.
                     (step[column] / sigma); // Use this value as a factor in the product.
 

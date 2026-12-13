@@ -18,14 +18,14 @@ public class BBOScientificBenchmarks // Keep the benchmark operation with the re
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private readonly ArraySolutionCloner<double> _cloner =
+    private readonly ArraySolutionCloner<double> _cloner = // Retain the cloning policy that gives mutable decision vectors independent snapshots.
         new(); // Construct the value that holds the solution snapshot policy.
 
-    private readonly BiogeographyBasedOptimizationParameters _parameters =
+    private readonly BiogeographyBasedOptimizationParameters _parameters = // Retain the fixture's parameters for use across its operations.
         new() { PopulationSize = 20, MaximumIterations = 10, EliteCount = 2 }; // Construct the value used for the method-specific settings before invoking its consumers.
 
     [Benchmark] // Include this operation in the benchmark workload.
-    public double Optimize() =>
+    public double Optimize() => // Run the configured search and return the benchmark's numeric result.
         new BiogeographyBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _parameters, // Pass the method-specific settings to Optimize.

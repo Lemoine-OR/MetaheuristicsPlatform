@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class GuidedLocalSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GuidedLocalSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GlsPenalizationEscapesOriginalLocalOptimum()
+    public void GlsPenalizationEscapesOriginalLocalOptimum() // Verify the scenario for gls penalization escapes original local optimum.
     { // Set up the input and exercise the contract under test.
-        var optimizer = CreateOptimizer(
+        var optimizer = CreateOptimizer( // Keep the optimizer local to the operation that uses it below.
             new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
@@ -37,9 +37,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GlsPenalizesAllMaximumUtilityTies()
+    public void GlsPenalizesAllMaximumUtilityTies() // Verify the scenario for gls penalizes all maximum utility ties.
     { // Set up the input and exercise the contract under test.
-        var optimizer = CreateOptimizer(
+        var optimizer = CreateOptimizer( // Keep the optimizer local to the operation that uses it below.
             new TiedFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
@@ -63,9 +63,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GlsGeneralizesPenaltyDirectionToMaximization()
+    public void GlsGeneralizesPenaltyDirectionToMaximization() // Verify the scenario for gls generalizes penalty direction to maximization.
     { // Set up the input and exercise the contract under test.
-        var optimizer = CreateOptimizer(
+        var optimizer = CreateOptimizer( // Keep the optimizer local to the operation that uses it below.
             new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
@@ -86,10 +86,10 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExactObjectiveAndPenaltyDeltasAvoidFullCandidateEvaluation()
+    public void ExactObjectiveAndPenaltyDeltasAvoidFullCandidateEvaluation() // Verify the scenario for exact objective and penalty deltas avoid full candidate evaluation.
     { // Set up the input and exercise the contract under test.
-        var problem = new CountingPiecewiseMinProblem();
-        var optimizer = CreateOptimizer(
+        var problem = new CountingPiecewiseMinProblem(); // Keep the problem local to the operation that uses it below.
+        var optimizer = CreateOptimizer( // Keep the optimizer local to the operation that uses it below.
             new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             new SingleFeaturePenaltyDeltaEvaluator(), // Construct the value consumed as input 2 to CreateOptimizer.
             new PiecewiseObjectiveDeltaEvaluator()); // Construct the value consumed as input 3 to CreateOptimizer.
@@ -111,7 +111,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void GlsParametersRejectInvalidValues()
+    public void GlsParametersRejectInvalidValues() // Verify the scenario for gls parameters reject invalid values.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
@@ -139,9 +139,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CatalogContainsGuidedLocalSearchStableId()
+    public void CatalogContainsGuidedLocalSearchStableId() // Verify the scenario for catalog contains guided local search stable id.
     { // Set up the input and exercise the contract under test.
-        MetaheuristicCatalogEntry entry =
+        MetaheuristicCatalogEntry entry = // Keep the entry local to the operation that uses it below.
             MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
                 "guided-local-search-voudouris-tsang-1999"); // Supply the fixture text expected by GetRequired.
 
@@ -152,7 +152,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublicAlgorithmIdsExposeGuidedLocalSearch()
+    public void PublicAlgorithmIdsExposeGuidedLocalSearch() // Verify the scenario for public algorithm ids expose guided local search.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "guided-local-search-voudouris-tsang-1999", // Supply the expected value from the fixture's contract.
@@ -160,9 +160,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorCarriesCanonicalGuidedLocalSearchReferences()
+    public void DescriptorCarriesCanonicalGuidedLocalSearchReferences() // Verify the scenario for descriptor carries canonical guided local search references.
     { // Set up the input and exercise the contract under test.
-        var optimizer = CreateOptimizer(
+        var optimizer = CreateOptimizer( // Keep the optimizer local to the operation that uses it below.
             new SingleFeatureModel(), // Construct the value consumed as input 1 to CreateOptimizer.
             penaltyDeltaEvaluator: null, // Set the penalty delta evaluator input explicitly for CreateOptimizer.
             objectiveDeltaEvaluator: null); // Set the objective delta evaluator input explicitly for CreateOptimizer.
@@ -178,21 +178,21 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
                 reference.Doi == "10.1016/S0377-2217(98)00099-X");
     } // End the scenario after all assertions have been evaluated.
 
-    private static GuidedLocalSearchOptimizer<
-        int,
-        int,
-        int,
-        StepEnumerator,
-        int,
-        SingleFeatureEnumerator> CreateOptimizer(
+    private static GuidedLocalSearchOptimizer< // Construct the optimizer consumed by the caller.
+        int, // Bind GuidedLocalSearchOptimizer's generic slot 1 to int.
+        int, // Bind GuidedLocalSearchOptimizer's generic slot 2 to int.
+        int, // Bind GuidedLocalSearchOptimizer's generic slot 3 to int.
+        StepEnumerator, // Bind GuidedLocalSearchOptimizer's generic slot 4 to StepEnumerator.
+        int, // Bind GuidedLocalSearchOptimizer's generic slot 5 to int.
+        SingleFeatureEnumerator> CreateOptimizer( // Bind GuidedLocalSearchOptimizer's generic slot 6 to SingleFeatureEnumerator.
             IGuidedLocalSearchFeatureModel<
-                int,
-                int,
-                SingleFeatureEnumerator> featureModel,
+                int, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to int.
+                int, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to int.
+                SingleFeatureEnumerator> featureModel, // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to SingleFeatureEnumerator.
             IGuidedLocalSearchPenaltyDeltaEvaluator<
-                int,
-                int,
-                int>? penaltyDeltaEvaluator,
+                int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to int.
+                int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to int.
+                int>? penaltyDeltaEvaluator, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to int.
             IMoveObjectiveDeltaEvaluator<int, int>? objectiveDeltaEvaluator) => // Receive the objective delta evaluator through the IMoveObjectiveDeltaEvaluator<int, int>? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateNeighborhoodSearchInitialSolutionGenerator<int>( // Construct the value consumed as input 1 to the enclosing constructor.
@@ -205,14 +205,14 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             new BoundsApplicability()); // Construct the value consumed as input 7 to the enclosing constructor.
 
     private sealed class StepNeighborhood :
-        IEnumeratedNeighborhood<int, int, StepEnumerator>
+        IEnumeratedNeighborhood<int, int, StepEnumerator> // Provide the IEnumeratedNeighborhood<int, int, StepEnumerator> contract through this implementation.
     { // Keep scenario setup and checks for StepNeighborhood together.
         public StepEnumerator GetEnumerator(in int solution) => new();
     } // End the fixture scope for StepNeighborhood.
 
     private struct StepEnumerator : INeighborhoodEnumerator<int>
     { // Keep scenario setup and checks for StepEnumerator together.
-        private int _index;
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
@@ -236,19 +236,19 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for StepEnumerator.
 
     private sealed class BoundsApplicability :
-        IMoveApplicability<int, int>
+        IMoveApplicability<int, int> // Provide the IMoveApplicability<int, int> contract through this implementation.
     { // Keep scenario setup and checks for BoundsApplicability together.
         public bool IsApplicable(
             in int solution, // Read the integer fixture state without replacing it.
             in int move) // Receive the move through the int contract.
         { // Prepare the local state needed to produce the result of IsApplicable.
-            int candidate = solution + move;
+            int candidate = solution + move; // Keep the candidate local to the operation that uses it below.
             return candidate >= 0 && candidate <= 2;
         } // End IsApplicable after resolving its result or failure path.
     } // End the fixture scope for BoundsApplicability.
 
     private sealed class IntMoveOperator :
-        IReversibleMoveOperator<int, int, int>
+        IReversibleMoveOperator<int, int, int> // Provide the IReversibleMoveOperator<int, int, int> contract through this implementation.
     { // Keep scenario setup and checks for IntMoveOperator together.
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
@@ -269,9 +269,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
     private sealed class SingleFeatureModel :
         IGuidedLocalSearchFeatureModel<
-            int,
-            int,
-            SingleFeatureEnumerator>
+            int, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to int.
+            int, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to int.
+            SingleFeatureEnumerator> // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to SingleFeatureEnumerator.
     { // Keep scenario setup and checks for SingleFeatureModel together.
         public SingleFeatureEnumerator GetEnumerator(
             in int solution) => // Use the solution representation supplied by the caller.
@@ -285,9 +285,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
     private sealed class TiedFeatureModel :
         IGuidedLocalSearchFeatureModel<
-            int,
-            int,
-            SingleFeatureEnumerator>
+            int, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to int.
+            int, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to int.
+            SingleFeatureEnumerator> // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to SingleFeatureEnumerator.
     { // Keep scenario setup and checks for TiedFeatureModel together.
         public SingleFeatureEnumerator GetEnumerator(
             in int solution) => // Use the solution representation supplied by the caller.
@@ -302,12 +302,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for TiedFeatureModel.
 
     private struct SingleFeatureEnumerator :
-        IGuidedLocalSearchFeatureEnumerator<int>
+        IGuidedLocalSearchFeatureEnumerator<int> // Provide the IGuidedLocalSearchFeatureEnumerator<int> contract through this implementation.
     { // Keep scenario setup and checks for SingleFeatureEnumerator together.
-        private readonly int _first;
-        private readonly int _second;
-        private readonly int _count;
-        private int _index;
+        private readonly int _first; // Retain the fixture's first for use across its operations.
+        private readonly int _second; // Retain the fixture's second for use across its operations.
+        private readonly int _count; // Retain the fixture's count for use across its operations.
+        private int _index; // Retain the fixture's index for use across its operations.
 
         public SingleFeatureEnumerator(int first)
         { // Establish the initial state of SingleFeatureEnumerator.
@@ -342,9 +342,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for SingleFeatureEnumerator.
 
     private sealed class PiecewiseObjectiveDeltaEvaluator :
-        IMoveObjectiveDeltaEvaluator<int, int>
+        IMoveObjectiveDeltaEvaluator<int, int> // Provide the IMoveObjectiveDeltaEvaluator<int, int> contract through this implementation.
     { // Keep scenario setup and checks for PiecewiseObjectiveDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move, // Receive the move through the int contract.
@@ -358,19 +358,19 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
     private sealed class SingleFeaturePenaltyDeltaEvaluator :
         IGuidedLocalSearchPenaltyDeltaEvaluator<
-            int,
-            int,
-            int>
+            int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to int.
+            int, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to int.
+            int> // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to int.
     { // Keep scenario setup and checks for SingleFeaturePenaltyDeltaEvaluator together.
-        public bool TryEvaluateCandidatePenaltySum(
+        public bool TryEvaluateCandidatePenaltySum( // Attempt evaluate candidate penalty sum and expose the outcome to the caller.
             in int solution, // Read the integer fixture state without replacing it.
             long currentPenaltySum, // Receive the current penalty sum through the long contract.
             in int move, // Receive the move through the int contract.
             IReadOnlyDictionary<int, int> penalties, // Use the penalties tracked by the search supplied by the caller.
             out long candidatePenaltySum) // Return the candidate penalty sum through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            int candidate = solution + move;
-            int feature = FeatureFor(candidate);
+            int candidate = solution + move; // Keep the candidate local to the operation that uses it below.
+            int feature = FeatureFor(candidate); // Keep the feature local to the operation that uses it below.
             penalties.TryGetValue(feature, out int penalty); // Look up the requested key and use the success flag before reading its value.
             candidatePenaltySum = penalty; // Set the candidate penalty sum for later work on this path.
             return true; // Report that the attempted operation succeeded.
@@ -378,12 +378,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for SingleFeaturePenaltyDeltaEvaluator.
 
     private sealed class PiecewiseMinProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PiecewiseMinProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             Value(solution);
 
         public static double Value(int solution) =>
@@ -397,12 +397,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for PiecewiseMinProblem.
 
     private sealed class CountingPiecewiseMinProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for CountingPiecewiseMinProblem together.
-        public int FullEvaluations { get; private set; }
+        public int FullEvaluations { get; private set; } // Expose the full evaluations through this member.
 
-        public OptimizationSense Sense =>
-            OptimizationSense.Minimize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(int solution)
         { // Prepare the local state needed to produce the result of Evaluate.
@@ -412,12 +412,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for CountingPiecewiseMinProblem.
 
     private sealed class PiecewiseMaxProblem :
-        IOptimizationProblem<int>
+        IOptimizationProblem<int> // Provide the IOptimizationProblem<int> contract through this implementation.
     { // Keep scenario setup and checks for PiecewiseMaxProblem together.
-        public OptimizationSense Sense =>
-            OptimizationSense.Maximize;
+        public OptimizationSense Sense => // Expose the sense through this member.
+            OptimizationSense.Maximize; // Resolve the value returned as the sense.
 
-        public double Evaluate(int solution) =>
+        public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
             solution switch
             { // Choose an outcome according to the incoming mode or category.
                 0 => 5.0, // Supply the result associated with this explicit selector value.

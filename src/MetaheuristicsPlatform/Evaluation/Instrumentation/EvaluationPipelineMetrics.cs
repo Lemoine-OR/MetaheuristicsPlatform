@@ -4,7 +4,7 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 /// Lock-free aggregate metrics sink for evaluation pipelines.
 /// </summary>
 public sealed class EvaluationPipelineMetrics :
-    IEvaluationPipelineMetricsSink
+    IEvaluationPipelineMetricsSink // Provide the IEvaluationPipelineMetricsSink contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipelineMetrics within this type.
     private const int HistogramBucketCount = 64;
 
@@ -51,31 +51,31 @@ public sealed class EvaluationPipelineMetrics :
                 ref _feedbackCount); // Allow Increment to update _feedbackCount in the caller's storage.
         } // Rejoin the enclosing operation after handling this condition.
 
-        Interlocked.Add(
+        Interlocked.Add( // Retain the supplied entry in the destination collection.
             ref _decodeTicks, // Allow Add to update _decodeTicks in the caller's storage.
             measurement.DecodeTicks); // Use measurement's decode ticks as an input to Add.
 
-        Interlocked.Add(
+        Interlocked.Add( // Retain the supplied entry in the destination collection.
             ref _repairTicks, // Allow Add to update _repairTicks in the caller's storage.
             measurement.RepairTicks); // Use measurement's repair ticks as an input to Add.
 
-        Interlocked.Add(
+        Interlocked.Add( // Retain the supplied entry in the destination collection.
             ref _improveTicks, // Allow Add to update _improveTicks in the caller's storage.
             measurement.ImproveTicks); // Use measurement's improve ticks as an input to Add.
 
-        Interlocked.Add(
+        Interlocked.Add( // Retain the supplied entry in the destination collection.
             ref _evaluateTicks, // Allow Add to update _evaluateTicks in the caller's storage.
             measurement.EvaluateTicks); // Use measurement's evaluate ticks as an input to Add.
 
-        Interlocked.Add(
+        Interlocked.Add( // Retain the supplied entry in the destination collection.
             ref _feedbackTicks, // Allow Add to update _feedbackTicks in the caller's storage.
             measurement.FeedbackTicks); // Use measurement's feedback ticks as an input to Add.
 
-        Interlocked.Add(
+        Interlocked.Add( // Retain the supplied entry in the destination collection.
             ref _totalTicks, // Allow Add to update _totalTicks in the caller's storage.
             measurement.TotalTicks); // Use measurement's total ticks as an input to Add.
 
-        int bucket =
+        int bucket = // Keep the bucket local to the operation that uses it below.
             GetHistogramBucket( // Compute bucket from the inputs supplied in the following call.
                 measurement.TotalTicks); // Use measurement's total ticks as an input to GetHistogramBucket.
 
@@ -127,7 +127,7 @@ public sealed class EvaluationPipelineMetrics :
     public EvaluationLatencyHistogramSnapshot // Copies the accumulated total evaluation latency distribution.
         GetTotalLatencyHistogram()
     { // Resolve the requested value from the available inputs and state.
-        long[] copy =
+        long[] copy = // Keep the copy local to the operation that uses it below.
             new long[HistogramBucketCount]; // Reserve the ordered storage for copy before its entries are used.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
@@ -207,12 +207,12 @@ public sealed class EvaluationPipelineMetrics :
     private static int GetHistogramBucket(
         long ticks) // Receive the ticks through the long contract.
     { // Resolve the requested value from the available inputs and state.
-        ulong value =
-            (ulong)Math.Max(
+        ulong value = // Keep the value local to the operation that uses it below.
+            (ulong)Math.Max( // Provide the initial value for the value.
                 1L, // Use this as the first value in the max comparison.
                 ticks); // Compare against this second value before choosing the max.
 
-        int bucket =
+        int bucket = // Keep the bucket local to the operation that uses it below.
             System.Numerics.BitOperations.Log2( // Compute bucket from the inputs supplied in the following call.
                 value); // Supply value as input 1 to Log2.
 

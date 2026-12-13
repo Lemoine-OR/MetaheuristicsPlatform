@@ -17,12 +17,12 @@ public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
 
 /// <summary>Delegate-backed Threshold Accepting initial-solution generator.</summary>
 public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution> :
-    IThresholdAcceptingInitialSolutionGenerator<TSolution>
+    IThresholdAcceptingInitialSolutionGenerator<TSolution> // Provide the IThresholdAcceptingInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateThresholdAcceptingInitialSolutionGenerator within this type.
     private readonly Func<
-        IOptimizationProblem<TSolution>,
-        IRandomSource,
-        TSolution> _factory;
+        IOptimizationProblem<TSolution>, // Bind Func's generic slot 1 to IOptimizationProblem<TSolution>.
+        IRandomSource, // Bind Func's generic slot 2 to IRandomSource.
+        TSolution> _factory; // Bind Func's generic slot 3 to TSolution.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="factory">Callback or factory used to create the requested run component.</param>
@@ -31,7 +31,7 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
         Func< // Callback or factory used to create the requested run component.
             IOptimizationProblem<TSolution>, // Callback or factory used to create the requested run component.
             IRandomSource, // Callback or factory used to create the requested run component.
-            TSolution> factory)
+            TSolution> factory) // Bind Func's generic slot 3 to TSolution.
     { // Establish the initial state of DelegateThresholdAcceptingInitialSolutionGenerator.
         _factory = // Set the factory for later work on this path.
             factory ?? throw new ArgumentNullException(nameof(factory)); // Compute the next factory from the following expression.

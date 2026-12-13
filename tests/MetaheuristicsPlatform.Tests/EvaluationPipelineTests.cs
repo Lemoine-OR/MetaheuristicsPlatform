@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationPipelineTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DecodeRepairEvaluate_ComposesInOrder()
+    public void DecodeRepairEvaluate_ComposesInOrder() // Verify the scenario for decode repair evaluate composes in order.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
@@ -34,9 +34,9 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                             return true; // Report the affirmative outcome for this path.
                         }));
 
-        int candidate = -5;
+        int candidate = -5; // Keep the candidate local to the operation that uses it below.
 
-        EvaluationPipelineResult<MutableSolution> result =
+        EvaluationPipelineResult<MutableSolution> result = // Keep the result local to the operation that uses it below.
             pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -49,15 +49,15 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void BaldwinianImprovement_ChangesFitnessButNotCandidate()
+    public void BaldwinianImprovement_ChangesFitnessButNotCandidate() // Verify the scenario for baldwinian improvement changes fitness but not candidate.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             CreateImprovingPipeline( // Compute pipeline from the inputs supplied in the following call.
                 ImprovementFeedbackMode.Baldwinian); // Use ImprovementFeedbackMode's baldwinian as an input to CreateImprovingPipeline.
 
-        int candidate = 10;
+        int candidate = 10; // Keep the candidate local to the operation that uses it below.
 
-        EvaluationPipelineResult<MutableSolution> result =
+        EvaluationPipelineResult<MutableSolution> result = // Keep the result local to the operation that uses it below.
             pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -69,15 +69,15 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LamarckianImprovement_ProjectsSolutionBackToValueCandidate()
+    public void LamarckianImprovement_ProjectsSolutionBackToValueCandidate() // Verify the scenario for lamarckian improvement projects solution back to value candidate.
     { // Set up the input and exercise the contract under test.
-        var pipeline =
+        var pipeline = // Keep the pipeline local to the operation that uses it below.
             CreateImprovingPipeline( // Compute pipeline from the inputs supplied in the following call.
                 ImprovementFeedbackMode.Lamarckian); // Use ImprovementFeedbackMode's lamarckian as an input to CreateImprovingPipeline.
 
-        int candidate = 10;
+        int candidate = 10; // Keep the candidate local to the operation that uses it below.
 
-        EvaluationPipelineResult<MutableSolution> result =
+        EvaluationPipelineResult<MutableSolution> result = // Keep the result local to the operation that uses it below.
             pipeline.Evaluate( // Compute result from the inputs supplied in the following call.
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -89,7 +89,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LamarckianMode_RequiresFeedback()
+    public void LamarckianMode_RequiresFeedback() // Verify the scenario for lamarckian mode requires feedback.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
@@ -108,7 +108,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                         ImprovementFeedbackMode.Lamarckian));
     } // End the scenario after all assertions have been evaluated.
 
-    private static EvaluationPipeline<int, MutableSolution>
+    private static EvaluationPipeline<int, MutableSolution> // Construct the improving pipeline consumed by the caller.
         CreateImprovingPipeline(
             ImprovementFeedbackMode mode) => // Receive the mode through the ImprovementFeedbackMode contract.
         new( // Assemble the target-typed result using the ordered inputs below.
@@ -128,7 +128,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                     { // Keep the callback's work scoped to the current invocation.
                         solution.Value /= 2; // Normalize the value by this divisor.
                         return true; // Report the affirmative outcome for this path.
-                    }),
+                    }), // Finish the fixture input before running or checking the operation.
             feedbackMode: // Set the feedback mode input explicitly for the target-typed constructor.
                 mode,
             feedback: // Set the feedback input explicitly for the target-typed constructor.
@@ -142,7 +142,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
-                        })
+                        }) // Finish the fixture input before running or checking the operation.
                     : null); // Use this alternative when the preceding condition fails.
 
     private sealed class MutableSolution
@@ -152,6 +152,6 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
             Value = value; // Set the value for later work on this path.
         } // Complete MutableSolution construction after its initialization steps.
 
-        internal int Value { get; set; }
+        internal int Value { get; set; } // Expose the value through this member.
     } // End the fixture scope for MutableSolution.
 } // End the fixture scope for EvaluationPipelineTests.

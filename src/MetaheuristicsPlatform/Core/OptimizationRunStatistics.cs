@@ -13,10 +13,10 @@ public readonly record struct OptimizationRunStatistics(
     TimeSpan LastImprovementElapsed = default) // Receive the last improvement elapsed through the TimeSpan contract.
 { // Keep the implementation and owned state for OptimizationRunStatistics within this type.
     /// <summary>Gets objective evaluations per elapsed second.</summary>
-    public double EvaluationsPerSecond =>
-        Elapsed.TotalSeconds > 0.0 ? Evaluations / Elapsed.TotalSeconds : 0.0;
+    public double EvaluationsPerSecond => // Expose the evaluations per second through this member.
+        Elapsed.TotalSeconds > 0.0 ? Evaluations / Elapsed.TotalSeconds : 0.0; // Resolve the value returned as the evaluations per second.
 
     /// <summary>Gets completed iterations per elapsed second.</summary>
-    public double IterationsPerSecond =>
-        Elapsed.TotalSeconds > 0.0 ? Iterations / Elapsed.TotalSeconds : 0.0;
+    public double IterationsPerSecond => // Expose the iterations per second through this member.
+        Elapsed.TotalSeconds > 0.0 ? Iterations / Elapsed.TotalSeconds : 0.0; // Resolve the value returned as the iterations per second.
 } // End the scope of the members that make up OptimizationRunStatistics.

@@ -17,19 +17,19 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
     /// Probability that one selected parent pair is passed to the configured crossover
     /// method. When crossover is skipped, independent parent clones become raw offspring.
     /// </summary>
-    public double CrossoverProbability { get; init; } = 0.9;
+    public double CrossoverProbability { get; init; } = 0.9; // Expose the crossover probability through this member.
 
     /// <summary>
     /// Probability that each raw offspring is passed once to the configured mutation
     /// method. Representation-specific per-locus probabilities belong inside that method.
     /// </summary>
-    public double MutationProbability { get; init; } = 1.0;
+    public double MutationProbability { get; init; } = 1.0; // Expose the mutation probability through this member.
 
     /// <summary>
     /// Number of best current members copied unchanged into the next population.
     /// Zero gives pure generational replacement without elitism.
     /// </summary>
-    public int EliteCount { get; init; } = 0;
+    public int EliteCount { get; init; } = 0; // Expose the elite count through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

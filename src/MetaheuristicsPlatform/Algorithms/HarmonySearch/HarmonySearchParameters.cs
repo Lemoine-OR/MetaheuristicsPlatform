@@ -22,7 +22,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
     /// <summary>
     /// Gets the absolute pitch-adjustment bandwidth bw in search-space coordinate units.
     /// </summary>
-    public double PitchAdjustmentBandwidth { get; init; } = 0.01;
+    public double PitchAdjustmentBandwidth { get; init; } = 0.01; // Expose the pitch adjustment bandwidth through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -61,7 +61,7 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void ValidateProbability(
+    private static void ValidateProbability( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.

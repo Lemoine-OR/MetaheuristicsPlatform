@@ -18,10 +18,10 @@ public class FireflyAlgorithmBenchmarks // Keep the benchmark operation with the
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private readonly ArraySolutionCloner<double> _cloner =
+    private readonly ArraySolutionCloner<double> _cloner = // Retain the cloning policy that gives mutable decision vectors independent snapshots.
         new(); // Construct the value that holds the solution snapshot policy.
 
-    private readonly FireflyParameters _parameters =
+    private readonly FireflyParameters _parameters = // Retain the fixture's parameters for use across its operations.
         new() // Construct the value that holds the method-specific settings.
         { // Supply the configuration values before the constructed object is used.
             PopulationSize = 20, // Fix the initial population size for this scenario.

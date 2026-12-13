@@ -10,42 +10,42 @@ internal static class V1PublicApiSurface
 { // Keep scenario setup and checks for V1PublicApiSurface together.
     internal static string[] Capture(Assembly assembly)
     { // Prepare the local state needed to produce the result of Capture.
-        var signatures = new List<string>();
+        var signatures = new List<string>(); // Keep the signatures local to the operation that uses it below.
 
         foreach (var type in assembly.GetExportedTypes().OrderBy(FormatType, StringComparer.Ordinal)) // Process each type from the supplied sequence.
         { // Handle the current type from the input sequence.
-            var typeName = FormatType(type);
-            var kind =
+            var typeName = FormatType(type); // Keep the type name local to the operation that uses it below.
+            var kind = // Keep the kind local to the operation that uses it below.
                 type.IsInterface ? "interface" : // Resolve kind using the condition that selects the appropriate value.
                 type.IsEnum ? "enum" :
                 typeof(MulticastDelegate).IsAssignableFrom(type.BaseType) ? "delegate" :
                 type.IsValueType ? "struct" :
                 "class";
 
-            signatures.Add(
+            signatures.Add( // Retain the supplied entry in the destination collection.
                 "TYPE|" + typeName + // Pass the sum of these contributions to Add.
                 "|kind=" + kind + // Include this value in the accumulated sum.
                 "|base=" + (type.BaseType is null ? "" : FormatType(type.BaseType))); // Include this value in the accumulated sum.
 
             foreach (var implemented in type.GetInterfaces().OrderBy(FormatType, StringComparer.Ordinal)) // Process each implemented from the supplied sequence.
             { // Handle the current implemented from the input sequence.
-                signatures.Add("IMPLEMENTS|" + typeName + "|" + FormatType(implemented));
+                signatures.Add("IMPLEMENTS|" + typeName + "|" + FormatType(implemented)); // Retain the supplied entry in the destination collection.
             } // Finish the current implemented before advancing the sequence.
 
             foreach (var constraint in FormatGenericConstraints(type.GetGenericArguments())) // Process each constraint from the supplied sequence.
             { // Handle the current constraint from the input sequence.
-                signatures.Add("TYPECONSTRAINT|" + typeName + "|" + constraint);
+                signatures.Add("TYPECONSTRAINT|" + typeName + "|" + constraint); // Retain the supplied entry in the destination collection.
             } // Finish the current constraint before advancing the sequence.
 
-            var flags =
-                BindingFlags.Public |
+            var flags = // Keep the flags local to the operation that uses it below.
+                BindingFlags.Public | // Provide the initial value for the flags.
                 BindingFlags.Instance |
                 BindingFlags.Static |
                 BindingFlags.DeclaredOnly;
 
             foreach (var constructor in type.GetConstructors(flags).OrderBy(FormatConstructor, StringComparer.Ordinal)) // Process each constructor from the supplied sequence.
             { // Handle the current constructor from the input sequence.
-                signatures.Add("CTOR|" + typeName + "|" + FormatConstructor(constructor));
+                signatures.Add("CTOR|" + typeName + "|" + FormatConstructor(constructor)); // Retain the supplied entry in the destination collection.
             } // Finish the current constructor before advancing the sequence.
 
             foreach (var method in type.GetMethods(flags).OrderBy(FormatMethod, StringComparer.Ordinal)) // Process each method from the supplied sequence.
@@ -59,38 +59,38 @@ internal static class V1PublicApiSurface
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
-                var methodKey = FormatMethod(method);
-                signatures.Add("METHOD|" + typeName + "|" + methodKey);
+                var methodKey = FormatMethod(method); // Keep the method key local to the operation that uses it below.
+                signatures.Add("METHOD|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
 
                 if (method.IsStatic)
                 { // Keep the work that requires this condition separate from its alternative.
-                    signatures.Add("METHODSTATIC|" + typeName + "|" + methodKey);
+                    signatures.Add("METHODSTATIC|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
-                    signatures.Add("METHODINSTANCE|" + typeName + "|" + methodKey);
+                    signatures.Add("METHODINSTANCE|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Finish the alternative path before continuing.
 
                 if (method.IsVirtual)
                 { // Keep the work that depends on this condition within the guarded path.
-                    signatures.Add("METHODVIRTUAL|" + typeName + "|" + methodKey);
+                    signatures.Add("METHODVIRTUAL|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
 
                 if (method.IsAbstract)
                 { // Keep the work that depends on this condition within the guarded path.
-                    signatures.Add("METHODABSTRACT|" + typeName + "|" + methodKey);
+                    signatures.Add("METHODABSTRACT|" + typeName + "|" + methodKey); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
 
                 foreach (var constraint in FormatGenericConstraints(method.GetGenericArguments())) // Process each constraint from the supplied sequence.
                 { // Handle the current constraint from the input sequence.
-                    signatures.Add("METHODCONSTRAINT|" + typeName + "|" + methodKey + "|" + constraint);
+                    signatures.Add("METHODCONSTRAINT|" + typeName + "|" + methodKey + "|" + constraint); // Retain the supplied entry in the destination collection.
                 } // Finish the current constraint before advancing the sequence.
             } // Finish the current method before advancing the sequence.
 
             foreach (var property in type.GetProperties(flags).OrderBy(FormatProperty, StringComparer.Ordinal)) // Process each property from the supplied sequence.
             { // Handle the current property from the input sequence.
-                var getter = property.GetMethod;
-                var setter = property.SetMethod;
+                var getter = property.GetMethod; // Keep the getter local to the operation that uses it below.
+                var setter = property.SetMethod; // Keep the setter local to the operation that uses it below.
 
                 if ((getter is null || !getter.IsPublic) && // Require all the stated predicates before taking this branch.
                     (setter is null || !setter.IsPublic)) // Require this additional condition before taking the guarded path.
@@ -98,24 +98,24 @@ internal static class V1PublicApiSurface
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
-                var propertyKey = FormatProperty(property);
-                signatures.Add("PROPERTY|" + typeName + "|" + propertyKey);
+                var propertyKey = FormatProperty(property); // Keep the property key local to the operation that uses it below.
+                signatures.Add("PROPERTY|" + typeName + "|" + propertyKey); // Retain the supplied entry in the destination collection.
 
                 if (getter is not null && getter.IsPublic) // Require all the stated predicates before taking this branch.
                 { // Keep the work that depends on this condition within the guarded path.
-                    signatures.Add("PROPERTYGET|" + typeName + "|" + propertyKey);
+                    signatures.Add("PROPERTYGET|" + typeName + "|" + propertyKey); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
 
                 if (setter is not null && setter.IsPublic) // Require all the stated predicates before taking this branch.
                 { // Keep the work that depends on this condition within the guarded path.
-                    signatures.Add("PROPERTYSET|" + typeName + "|" + propertyKey);
+                    signatures.Add("PROPERTYSET|" + typeName + "|" + propertyKey); // Retain the supplied entry in the destination collection.
                 } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current property before advancing the sequence.
 
             foreach (var eventInfo in type.GetEvents(flags).OrderBy(e => e.Name, StringComparer.Ordinal)) // Process each event info from the supplied sequence.
             { // Handle the current eventInfo from the input sequence.
-                var add = eventInfo.AddMethod;
-                var remove = eventInfo.RemoveMethod;
+                var add = eventInfo.AddMethod; // Keep the add local to the operation that uses it below.
+                var remove = eventInfo.RemoveMethod; // Keep the remove local to the operation that uses it below.
 
                 if ((add is null || !add.IsPublic) && // Require all the stated predicates before taking this branch.
                     (remove is null || !remove.IsPublic)) // Require this additional condition before taking the guarded path.
@@ -123,32 +123,32 @@ internal static class V1PublicApiSurface
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Process only entries that survive this filter.
 
-                signatures.Add(
+                signatures.Add( // Retain the supplied entry in the destination collection.
                     "EVENT|" + typeName + "|" + eventInfo.Name + ":" + // Pass the sum of these contributions to Add.
                     FormatType(eventInfo.EventHandlerType!)); // Include this value in the accumulated sum.
             } // Finish the current eventInfo before advancing the sequence.
 
             foreach (var field in type.GetFields(flags).OrderBy(f => f.Name, StringComparer.Ordinal)) // Process each field from the supplied sequence.
             { // Handle the current field from the input sequence.
-                var fieldKey = field.Name + ":" + FormatType(field.FieldType);
-                signatures.Add("FIELD|" + typeName + "|" + fieldKey);
-                signatures.Add(
+                var fieldKey = field.Name + ":" + FormatType(field.FieldType); // Keep the field key local to the operation that uses it below.
+                signatures.Add("FIELD|" + typeName + "|" + fieldKey); // Retain the supplied entry in the destination collection.
+                signatures.Add( // Retain the supplied entry in the destination collection.
                     (field.IsStatic ? "FIELDSTATIC|" : "FIELDINSTANCE|") + // Include this value in the accumulated sum.
                     typeName + "|" + fieldKey); // Include the type name in the accumulated sum.
 
                 if (field.IsLiteral)
                 { // Keep the work that requires this condition separate from its alternative.
-                    signatures.Add(
+                    signatures.Add( // Retain the supplied entry in the destination collection.
                         "FIELDCONST|" + typeName + "|" + fieldKey + "|" + // Pass the sum of these contributions to Add.
                         EscapeValue(field.GetRawConstantValue())); // Include this value in the accumulated sum.
                 } // Finish the selected case before the common continuation.
                 else if (field.IsInitOnly)
                 { // Keep the work that requires this condition separate from its alternative.
-                    signatures.Add("FIELDREADONLY|" + typeName + "|" + fieldKey);
+                    signatures.Add("FIELDREADONLY|" + typeName + "|" + fieldKey); // Retain the supplied entry in the destination collection.
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
-                    signatures.Add("FIELDMUTABLE|" + typeName + "|" + fieldKey);
+                    signatures.Add("FIELDMUTABLE|" + typeName + "|" + fieldKey); // Retain the supplied entry in the destination collection.
                 } // Finish the alternative path before continuing.
             } // Finish the current field before advancing the sequence.
         } // Finish the current type before advancing the sequence.
@@ -168,7 +168,7 @@ internal static class V1PublicApiSurface
 
     private static string FormatMethod(MethodInfo method)
     { // Prepare the local state needed to produce the result of FormatMethod.
-        var generic =
+        var generic = // Keep the generic local to the operation that uses it below.
             method.IsGenericMethodDefinition // Resolve generic using the condition that selects the appropriate value.
                 ? "<" + string.Join(",", method.GetGenericArguments().Select(argument => argument.Name)) + ">" // Use this value when the preceding condition holds.
                 : ""; // Use this alternative when the preceding condition fails.
@@ -183,8 +183,8 @@ internal static class V1PublicApiSurface
 
     private static string FormatProperty(PropertyInfo property)
     { // Prepare the local state needed to produce the result of FormatProperty.
-        var indexParameters = property.GetIndexParameters();
-        var index =
+        var indexParameters = property.GetIndexParameters(); // Keep the index parameters local to the operation that uses it below.
+        var index = // Keep the index local to the operation that uses it below.
             indexParameters.Length == 0 // Resolve index using the condition that selects the appropriate value.
                 ? "" // Use this value when the preceding condition holds.
                 : "[" + string.Join(",", indexParameters.Select(FormatParameter)) + "]"; // Use this alternative when the preceding condition fails.
@@ -194,8 +194,8 @@ internal static class V1PublicApiSurface
 
     private static string FormatParameter(ParameterInfo parameter)
     { // Prepare the local state needed to produce the result of FormatParameter.
-        var parameterType = parameter.ParameterType;
-        var modifier = "";
+        var parameterType = parameter.ParameterType; // Keep the parameter type local to the operation that uses it below.
+        var modifier = ""; // Keep the modifier local to the operation that uses it below.
 
         if (parameterType.IsByRef)
         { // Keep the work that depends on this condition within the guarded path.
@@ -215,7 +215,7 @@ internal static class V1PublicApiSurface
             parameterType = parameterType.GetElementType()!; // Set the parameter type for later work on this path.
         } // Rejoin the enclosing operation after handling this condition.
 
-        var optional =
+        var optional = // Keep the optional local to the operation that uses it below.
             parameter.IsOptional // Resolve optional using the condition that selects the appropriate value.
                 ? "=optional:" + EscapeValue(parameter.DefaultValue) // Use this value when the preceding condition holds.
                 : ""; // Use this alternative when the preceding condition fails.
@@ -231,29 +231,29 @@ internal static class V1PublicApiSurface
     { // Prepare the local state needed to produce the result of FormatGenericConstraints.
         foreach (var parameter in parameters.Where(value => value.IsGenericParameter)) // Process each parameter from the supplied sequence.
         { // Handle the current parameter from the input sequence.
-            var parts = new List<string>();
-            var attributes =
-                parameter.GenericParameterAttributes &
+            var parts = new List<string>(); // Keep the parts local to the operation that uses it below.
+            var attributes = // Keep the attributes local to the operation that uses it below.
+                parameter.GenericParameterAttributes & // Provide the initial value for the attributes.
                 GenericParameterAttributes.SpecialConstraintMask;
 
             if ((attributes & GenericParameterAttributes.ReferenceTypeConstraint) != 0) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                parts.Add("class");
+                parts.Add("class"); // Retain the supplied entry in the destination collection.
             } // Rejoin the enclosing operation after handling this condition.
 
             if ((attributes & GenericParameterAttributes.NotNullableValueTypeConstraint) != 0) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                parts.Add("struct");
+                parts.Add("struct"); // Retain the supplied entry in the destination collection.
             } // Rejoin the enclosing operation after handling this condition.
 
             foreach (var constraint in parameter.GetGenericParameterConstraints().OrderBy(FormatType, StringComparer.Ordinal)) // Process each constraint from the supplied sequence.
             { // Handle the current constraint from the input sequence.
-                parts.Add(FormatType(constraint));
+                parts.Add(FormatType(constraint)); // Retain the supplied entry in the destination collection.
             } // Finish the current constraint before advancing the sequence.
 
             if ((attributes & GenericParameterAttributes.DefaultConstructorConstraint) != 0) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                parts.Add("new()");
+                parts.Add("new()"); // Retain the supplied entry in the destination collection.
             } // Rejoin the enclosing operation after handling this condition.
 
             yield return parameter.Name + ":" + string.Join(",", parts);
@@ -285,12 +285,12 @@ internal static class V1PublicApiSurface
 
         if (type.IsGenericType)
         { // Keep the work that depends on this condition within the guarded path.
-            var definition =
+            var definition = // Keep the definition local to the operation that uses it below.
                 type.IsGenericTypeDefinition // Resolve definition using the condition that selects the appropriate value.
                     ? type // Use this value when the preceding condition holds.
                     : type.GetGenericTypeDefinition(); // Use this alternative when the preceding condition fails.
 
-            var name =
+            var name = // Keep the name local to the operation that uses it below.
                 (definition.FullName ?? definition.Name).Replace('+', '.'); // Use the result of Replace as the name for subsequent work.
 
             return name + // Return the computed value without retaining local intermediate state.
@@ -306,11 +306,11 @@ internal static class V1PublicApiSurface
     { // Prepare the local state needed to produce the result of EscapeValue.
         if (value is null)
         { // Handle the path where no optional value is available.
-            return "null";
+            return "null"; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // Keep the missing-value handling separate from the common path.
 
-        var text =
-            Convert.ToString(value, CultureInfo.InvariantCulture) ??
+        var text = // Keep the text local to the operation that uses it below.
+            Convert.ToString(value, CultureInfo.InvariantCulture) ?? // Provide the initial value for the text.
             ""; // Supply the fallback when the preferred value is unavailable.
 
         return text // Return the result produced by Replace directly to the caller.

@@ -27,24 +27,24 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         if (!double.IsFinite(speciesRadius) || speciesRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(speciesRadius)); // Stop this path and report the exception instead of returning a partial result.
 
-        int count = personalBestPositions.Count;
-        int[] order = Enumerable.Range(0, count).ToArray();
-        double[] sortableFitness = personalBestFitness.ToArray();
+        int count = personalBestPositions.Count; // Keep the count local to the operation that uses it below.
+        int[] order = Enumerable.Range(0, count).ToArray(); // Keep the order local to the operation that uses it below.
+        double[] sortableFitness = personalBestFitness.ToArray(); // Keep the sortable fitness local to the operation that uses it below.
 
         Array.Sort( // Order the supplied entries before the next selection or lookup.
             order, // Supply order as input 1 to Sort.
             (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
-                double a = sortableFitness[left];
-                double b = sortableFitness[right];
+                double a = sortableFitness[left]; // Keep the a local to the operation that uses it below.
+                double b = sortableFitness[right]; // Keep the b local to the operation that uses it below.
 
                 if (sense.IsBetter(a, b)) return -1; // Use the predicate's outcome to decide whether to enter the guarded work.
                 if (sense.IsBetter(b, a)) return 1; // Use the predicate's outcome to decide whether to enter the guarded work.
                 return left.CompareTo(right); // Return the result produced by CompareTo directly to the caller.
             }); // Finish supplying the callback before returning from the enclosing call.
 
-        int[] seedForParticle = Enumerable.Repeat(-1, count).ToArray();
-        double squaredRadius = speciesRadius * speciesRadius;
+        int[] seedForParticle = Enumerable.Repeat(-1, count).ToArray(); // Keep the seed for particle local to the operation that uses it below.
+        double squaredRadius = speciesRadius * speciesRadius; // Keep the squared radius local to the operation that uses it below.
 
         foreach (int candidateSeed in order) // Process each candidate seed from the supplied sequence.
         { // Handle the current candidateSeed from the input sequence.
@@ -52,7 +52,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             seedForParticle[candidateSeed] = candidateSeed; // Store this step's value in the selected entry of seedForParticle.
-            double[] seedPosition = personalBestPositions[candidateSeed];
+            double[] seedPosition = personalBestPositions[candidateSeed]; // Keep the seed position local to the operation that uses it below.
 
             foreach (int particle in order) // Process each particle from the supplied sequence.
             { // Handle the current particle from the input sequence.
@@ -76,7 +76,7 @@ public static class SpeciesPartitioner // Groups particles into species using a 
 
         for (int d = 0; d < left.Length; d++) // Visit each element of left in index order.
         { // Process the current item selected by the d index.
-            double delta = left[d] - right[d];
+            double delta = left[d] - right[d]; // Keep the delta local to the operation that uses it below.
             sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing d.
 

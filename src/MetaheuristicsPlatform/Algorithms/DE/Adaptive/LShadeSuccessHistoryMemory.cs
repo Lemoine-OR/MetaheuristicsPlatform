@@ -69,8 +69,8 @@ public sealed class LShadeSuccessHistoryMemory
     public int Position { get; private set; } // The circular memory slot selected for the next history update.
 
     /// <summary>Differential weights stored for the current targets.</summary>
-    public ReadOnlySpan<double> DifferentialWeights =>
-        _differentialWeights;
+    public ReadOnlySpan<double> DifferentialWeights => // Expose the differential weights through this member.
+        _differentialWeights; // Resolve the value returned as the differential weights.
 
     /// <summary>Reads the differential weight associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
@@ -164,7 +164,7 @@ public sealed class LShadeSuccessHistoryMemory
         } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after Advance completes.
 
-    private void ValidateIndex(int index)
+    private void ValidateIndex(int index) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateIndex.
         if ((uint)index >= // Reject the invalid input or state before the remaining operation can use it.
             (uint)Capacity) // Use this value on the right side of the range comparison.

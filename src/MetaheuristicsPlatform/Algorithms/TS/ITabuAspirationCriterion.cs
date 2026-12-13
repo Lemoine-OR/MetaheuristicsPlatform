@@ -11,7 +11,7 @@ public interface ITabuAspirationCriterion
     /// Gets whether a tabu candidate objective must be evaluated before the criterion
     /// can reject it. False enables a zero-evaluation fast rejection path.
     /// </summary>
-    bool RequiresCandidateObjective { get; }
+    bool RequiresCandidateObjective { get; } // Expose the requires candidate objective through this member.
 
     /// <summary>Determines whether this candidate may override its tabu status.</summary>
     /// <param name="context">Candidate and trajectory state available to the aspiration rule.</param>

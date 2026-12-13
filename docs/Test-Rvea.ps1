@@ -4,8 +4,8 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $catalogPath = Join-Path $Root "docs\algorithm-catalog.json" # Read catalog metadata from the checked-out repository.
-$catalog = [System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8) | ConvertFrom-Json
-$entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "rvea-cheng-jin-olhofer-sendhoff-2016" })
+$catalog = [System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8) | ConvertFrom-Json # Set the catalog for the operations that follow.
+$entry = @($catalog.algorithms | Where-Object { [string]$_.id -eq "rvea-cheng-jin-olhofer-sendhoff-2016" }) # Set the entry for the operations that follow.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Scientific contract: expected exactly one rvea-cheng-jin-olhofer-sendhoff-2016 catalog entry." # Fail when the result count does not meet the contract.

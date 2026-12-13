@@ -102,7 +102,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         Validate();
         ValidateGeneration(generation);
 
-        double fraction =
+        double fraction = // Keep the fraction local to the operation that uses it below.
             (double)generation / // Use this value as the numerator.
             MaximumImprovisations; // Use this denominator to scale the numerator.
 
@@ -121,7 +121,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         Validate();
         ValidateGeneration(generation);
 
-        double fraction =
+        double fraction = // Keep the fraction local to the operation that uses it below.
             (double)generation / // Use this value as the numerator.
             MaximumImprovisations; // Use this denominator to scale the numerator.
 
@@ -134,7 +134,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
                     MaximumPitchAdjustmentBandwidth)); // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private void ValidateGeneration(int generation)
+    private void ValidateGeneration(int generation) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateGeneration.
         if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
             generation > MaximumImprovisations)
@@ -146,7 +146,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
-    private static void ValidateProbability(
+    private static void ValidateProbability( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.

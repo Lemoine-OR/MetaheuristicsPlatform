@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class CooperativePsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CooperativePsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorFactoryAndDoiUseCanonicalIdentity()
+    public void DescriptorFactoryAndDoiUseCanonicalIdentity() // Verify the scenario for descriptor factory and doi use canonical identity.
     { // Set up the input and exercise the contract under test.
-        var optimizer = new CooperativeParticleSwarmOptimizer();
+        var optimizer = new CooperativeParticleSwarmOptimizer(); // Keep the optimizer local to the operation that uses it below.
         Assert.Equal(MetaheuristicAlgorithmIds.CooperativeParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2004.826069"); // Require the expected evidence within the returned sequence or text.
         Assert.NotNull(MetaheuristicFactory.Create<CooperativeParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.CooperativeParticleSwarm)); // Require a result to be available for the test.
@@ -31,7 +31,7 @@ public sealed class CooperativePsoScientificTests // Group the scenarios that ex
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void CooperativeDecompositionRunsWithMoreThanOneSubswarm()
+    public void CooperativeDecompositionRunsWithMoreThanOneSubswarm() // Verify the scenario for cooperative decomposition runs with more than one subswarm.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new CooperativeParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.

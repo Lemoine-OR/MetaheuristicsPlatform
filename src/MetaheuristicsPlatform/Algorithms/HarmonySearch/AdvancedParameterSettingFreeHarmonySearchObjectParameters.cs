@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Harmony Search scheme of Jeong, Park, Geem and Sim (2020).
 /// </summary>
 public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for AdvancedParameterSettingFreeHarmonySearchObjectParameters within this type.
     /// <summary>Gets the configured number of solutions retained in harmony memory.</summary>
     public int HarmonyMemorySize { get; init; } = 50; // Expose the capacity used when harmony memory is initialized.
@@ -16,19 +16,19 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     /// Safety ceiling supplied by the platform. The scientific Object-PSF
     /// termination quantity is TargetObjective.
     /// </summary>
-    public int MaximumImprovisations { get; init; } = 20_000;
+    public int MaximumImprovisations { get; init; } = 20_000; // Expose the maximum improvisations through this member.
 
     /// <summary>
     /// Object value Loss_obj. Equation (7) is published for global minimization.
     /// </summary>
-    public double TargetObjective { get; init; } = 0.0;
+    public double TargetObjective { get; init; } = 0.0; // Expose the target objective through this member.
 
     /// <summary>
     /// Fixed rehearsal HMCR during the first HMS improvisations.
     /// The paper leaves this "specific value" underspecified; 0.5 is the
     /// platform default consistent with the paper's PSF rehearsal examples.
     /// </summary>
-    public double RehearsalHarmonyMemoryConsiderationRate { get; init; } = 0.5;
+    public double RehearsalHarmonyMemoryConsiderationRate { get; init; } = 0.5; // Expose the rehearsal harmony memory consideration rate through this member.
 
     /// <summary>Fixed rehearsal PAR during the first HMS improvisations.</summary>
     public double RehearsalPitchAdjustmentRate { get; init; } = 0.5; // Fixed rehearsal PAR during the first HMS improvisations.
@@ -37,7 +37,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     /// Initial bandwidth before Equation (9) can be evaluated.
     /// 0.001 corresponds to the paper's typical 0.1% full-range HS bandwidth.
     /// </summary>
-    public double InitialPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001;
+    public double InitialPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001; // Expose the initial pitch adjustment bandwidth fraction of range through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -99,7 +99,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
                 nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             lossStart - // Use the loss start as the starting value of the difference.
             TargetObjective; // Subtract the target objective from the first term.
 
@@ -115,7 +115,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             return 0.5;
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        double argument =
+        double argument = // Keep the argument local to the operation that uses it below.
             10.0 - // Use this value as the starting value of the difference.
             (10.0 * // Subtract this value from the first term.
              ((lossMean - TargetObjective) / // Use this value as a factor in the product.
@@ -172,7 +172,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             throw new ArgumentOutOfRangeException(); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        double denominator =
+        double denominator = // Keep the denominator local to the operation that uses it below.
             lossStart - // Use the loss start as the starting value of the difference.
             TargetObjective; // Subtract the target objective from the first term.
 
@@ -183,7 +183,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
                 "Equation (9) requires Loss_start > Loss_obj."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        double candidate =
+        double candidate = // Keep the candidate local to the operation that uses it below.
             (previousBlockMean - // Use this value as the numerator.
              currentBlockMean) / // Subtract the current block mean from the first term.
             denominator; // Use this denominator to scale the numerator.
@@ -201,7 +201,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             0.1; // Use this value as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
-    private static void ValidateProbability(
+    private static void ValidateProbability( // Check the supplied state or options before letting downstream operations use them.
         double value, // Receive the value through the double contract.
         string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.

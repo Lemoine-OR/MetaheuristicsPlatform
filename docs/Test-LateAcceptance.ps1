@@ -23,38 +23,38 @@ function Require-Contains([string]$Relative,[string[]]$Markers) { # Define a reu
     } # Finish checking this marker before advancing the required list.
 } # Return successfully once every required marker has been checked.
 
-$version=(Read-Utf8 "version.json")|ConvertFrom-Json
+$version=(Read-Utf8 "version.json")|ConvertFrom-Json # Set the version for the operations that follow.
 if([version]([string]$version.version) -lt [version]"0.35.0") { # Check the repository version against the guard used by this validator.
     throw "Late Acceptance validation: expected version 0.35.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptancePolicy.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptancePolicy.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "CurrentReference", # Require this specific source or documentation marker in the checked file.
     "CompleteTransition", # Require this specific source or documentation marker in the checked file.
     "IsNoWorse", # Require this specific source or documentation marker in the checked file.
     "TrajectoryObjectiveComparison.IsBetter" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptanceHillClimbingOptimizer.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Algorithms\Acceptance\LateAcceptanceHillClimbingOptimizer.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "late-acceptance-hill-climbing-burke-bykov-2017", # Require this specific source or documentation marker in the checked file.
     "LateAcceptanceReferences.BurkeBykov2017", # Require this specific source or documentation marker in the checked file.
     "TrajectoryStepEvaluationAccounting.RegisterVisitedStep", # Require this specific source or documentation marker in the checked file.
     "policy.CompleteTransition" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
+Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Invoke Require-Contains with the inputs selected on this path.
     "late-acceptance-hill-climbing-burke-bykov-2017" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains "docs\pages\algorithms\late-acceptance-hill-climbing-burke-bykov-2017.md" @(
+Require-Contains "docs\pages\algorithms\late-acceptance-hill-climbing-burke-bykov-2017.md" @( # Invoke Require-Contains with the inputs selected on this path.
     "final Burke-Bykov formulation", # Require this specific source or documentation marker in the checked file.
     "10.1016/j.ejor.2016.07.012", # Require the recorded publication DOI to remain present.
     "HistoryLength = 1", # Require this specific source or documentation marker in the checked file.
     "@subpage acceptance_based_trajectory_methods" # Require this specific source or documentation marker in the checked file.
 ) # Finish the markers required for this file before moving to the next check.
 
-$catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
-$lahc=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.lahc.burke-bykov-2017" })
+$catalog=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json # Set the catalog for the operations that follow.
+$lahc=@($catalog.entries|Where-Object { [string]$_.id -eq "acceptance.lahc.burke-bykov-2017" }) # Set the lahc for the operations that follow.
 if($lahc.Count -ne 1 -or [string]$lahc[0].status -ne "implemented") { # Check the number of matching entries before using the result.
     throw "Late Acceptance validation: LAHC component entry must be uniquely implemented." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.

@@ -5,9 +5,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class EvaluationExecutionPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationExecutionPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void UnsupportedParallelEvaluation_IsAlwaysSequential()
+    public void UnsupportedParallelEvaluation_IsAlwaysSequential() // Verify the scenario for unsupported parallel evaluation is always sequential.
     { // Set up the input and exercise the contract under test.
-        var characteristics =
+        var characteristics = // Keep the characteristics local to the operation that uses it below.
             new EvaluationCharacteristics( // Construct the value used for characteristics before invoking its consumers.
                 SupportsParallelEvaluation: false, // Set the supports parallel evaluation input explicitly for EvaluationCharacteristics.
                 EvaluationCostHint.Heavy, // Read the heavy value for EvaluationCharacteristics.
@@ -22,15 +22,15 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MediumEvaluation_ParallelizesEarlierThanCheapEvaluation()
+    public void MediumEvaluation_ParallelizesEarlierThanCheapEvaluation() // Verify the scenario for medium evaluation parallelizes earlier than cheap evaluation.
     { // Set up the input and exercise the contract under test.
-        var cheap =
+        var cheap = // Keep the cheap local to the operation that uses it below.
             new EvaluationCharacteristics( // Construct the value used for cheap before invoking its consumers.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Trivial, // Read the trivial value for EvaluationCharacteristics.
                 EvaluationVariabilityHint.Uniform); // Read the uniform value for EvaluationCharacteristics.
 
-        var medium =
+        var medium = // Keep the medium local to the operation that uses it below.
             new EvaluationCharacteristics( // Construct the value used for medium before invoking its consumers.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Medium, // Read the medium value for EvaluationCharacteristics.
@@ -52,9 +52,9 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void HeavyEvaluation_CanParallelizeSmallCandidateSets()
+    public void HeavyEvaluation_CanParallelizeSmallCandidateSets() // Verify the scenario for heavy evaluation can parallelize small candidate sets.
     { // Set up the input and exercise the contract under test.
-        var heavy =
+        var heavy = // Keep the heavy local to the operation that uses it below.
             new EvaluationCharacteristics( // Construct the value used for heavy before invoking its consumers.
                 true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Heavy, // Read the heavy value for EvaluationCharacteristics.

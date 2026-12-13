@@ -19,7 +19,7 @@ function Read-Utf8([string]$Relative) { # Resolve an input relative to the confi
 } # Return to the caller after decoding the requested file.
 
 $version = # Read the repository version associated with the documentation.
-    (Read-Utf8 "version.json") |
+    (Read-Utf8 "version.json") | # Compute the value assigned to the version.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([version]([string]$version.version) -lt [version]"0.48.0") { # Check the repository version against the guard used by this validator.
@@ -27,23 +27,23 @@ if ([version]([string]$version.version) -lt [version]"0.48.0") { # Check the rep
 } # Continue only for a repository version supported by this check.
 
 foreach ($relative in @(
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsParameters.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsState.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\IpopCmaEsOptimizer.cs",
-    "src\MetaheuristicsPlatform\Algorithms\CMAES\BipopCmaEsOptimizer.cs",
-    "tests\MetaheuristicsPlatform.Tests\RestartCmaEsTests.cs",
-    "benchmarks\MetaheuristicsPlatform.Benchmarks\RestartCmaEsBenchmarks.cs",
-    "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md",
-    "docs\pages\algorithms\bipop-cma-es-hansen-2009.md"
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsParameters.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsState.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\IpopCmaEsOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "src\MetaheuristicsPlatform\Algorithms\CMAES\BipopCmaEsOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
+    "tests\MetaheuristicsPlatform.Tests\RestartCmaEsTests.cs", # Identify the source or generated artifact consumed by this operation.
+    "benchmarks\MetaheuristicsPlatform.Benchmarks\RestartCmaEsBenchmarks.cs", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\bipop-cma-es-hansen-2009.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Restart CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$kernel =
-    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs"
+$kernel = # Set the kernel for the operations that follow.
+    Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs" # Compute the value assigned to the kernel.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "new OptimizationContext<double[]>",
@@ -68,7 +68,7 @@ if (($kernel.Split(
 } # Continue only with the expected number of matches.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 "docs\cma-es-component-catalog.json") |
+    (Read-Utf8 "docs\cma-es-component-catalog.json") | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($id in @(
@@ -76,18 +76,18 @@ foreach ($id in @(
     "cma.restart.bipop"
 )) { # Finish collecting the input list before processing its entries.
     $entry = # Select the catalog entry associated with this documentation target.
-        @($catalog.entries | Where-Object { [string]$_.id -eq $id })
+        @($catalog.entries | Where-Object { [string]$_.id -eq $id }) # Compute the value assigned to the entry.
 
     if ($entry.Count -ne 1 -or
         [string]$entry[0].status -ne "implemented" -or
         [string]$entry[0].formulaMode -ne "math" -or
-        [string]::IsNullOrWhiteSpace([string]$entry[0].doi)) {
+        [string]::IsNullOrWhiteSpace([string]$entry[0].doi)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
         throw "Restart CMA-ES validation: '$id' is not one implemented mathematical component." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Complete the work for the current stable identifier before moving to the next item.
 
-$tests =
-    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\RestartCmaEsTests.cs"
+$tests = # Set the tests for the operations that follow.
+    Read-Utf8 "tests\MetaheuristicsPlatform.Tests\RestartCmaEsTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "IpopDoublesPopulationAcrossRestarts",
@@ -102,8 +102,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($pageRelative in @(
-    "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md",
-    "docs\pages\algorithms\bipop-cma-es-hansen-2009.md"
+    "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md", # Identify the source or generated artifact consumed by this operation.
+    "docs\pages\algorithms\bipop-cma-es-hansen-2009.md" # Identify the source or generated artifact consumed by this operation.
 )) { # Finish collecting the input list before processing its entries.
     $page = Read-Utf8 $pageRelative # Retain the page for rendering or validation.
 
@@ -116,6 +116,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "Restart CMA-ES validation passed: IPOP + BIPOP executable under one exact global OptimizationContext and evaluation lifecycle." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

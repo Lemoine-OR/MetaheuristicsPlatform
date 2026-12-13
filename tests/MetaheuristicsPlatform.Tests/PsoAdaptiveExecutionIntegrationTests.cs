@@ -14,14 +14,14 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoAdaptiveExecutionIntegrationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AutoAndForcedSequential_RemainDeterministicallyEquivalent()
+    public void AutoAndForcedSequential_RemainDeterministicallyEquivalent() // Verify the scenario for auto and forced sequential remain deterministically equivalent.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> sequential =
+        OptimizationResult<double[]> sequential = // Keep the sequential local to the operation that uses it below.
             Run( // Compute sequential from the inputs supplied in the following call.
                 PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 EvaluationParallelMode.Sequential); // Use EvaluationParallelMode's sequential as an input to Run.
 
-        OptimizationResult<double[]> auto =
+        OptimizationResult<double[]> auto = // Keep the auto local to the operation that uses it below.
             Run( // Compute auto from the inputs supplied in the following call.
                 PsoExecutionMode.Auto, // Use PsoExecutionMode's auto as an input to Run.
                 EvaluationParallelMode.Auto); // Use EvaluationParallelMode's auto as an input to Run.
@@ -39,7 +39,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
         PsoExecutionMode movementMode, // Receive the movement mode through the PsoExecutionMode contract.
         EvaluationParallelMode evaluationMode) // Receive the evaluation mode through the EvaluationParallelMode contract.
     { // Prepare the local state needed to produce the result of Run.
-        var problem =
+        var problem = // Keep the problem local to the operation that uses it below.
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     32, // Size this bounded fixture to the required number of coordinates.
@@ -54,7 +54,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                          i < position.Length; // Keep this pass within the range ending at position.Length.
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
-                        double x = position[i];
+                        double x = position[i]; // Keep the x local to the operation that uses it below.
 
                         sum += // Accumulate this contribution in the running sum.
                             x * x + // Compute the next sum from the following expression.
@@ -67,12 +67,12 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
-                },
+                }, // Finish the fixture input before running or checking the operation.
                 supportsParallelEvaluation: true, // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
                 evaluationCostHint: // Set the evaluation cost hint input explicitly for ContinuousOptimizationProblem.
                     EvaluationCostHint.Medium,
                 evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
-                    EvaluationVariabilityHint.Uniform);
+                    EvaluationVariabilityHint.Uniform); // Treat the fixture's evaluation times as sufficiently similar for its scheduling policy.
 
         return new ParticleSwarmOptimizer().Optimize( // Return the result of the operation configured by the following arguments.
             problem, // Supply the objective, search space, and optimization sense for this run.

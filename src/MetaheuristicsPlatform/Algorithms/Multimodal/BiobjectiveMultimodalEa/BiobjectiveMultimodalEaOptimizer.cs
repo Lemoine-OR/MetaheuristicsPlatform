@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa; 
 /// <summary>Implements Bi-Objective Evolutionary Multimodal Optimizer for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous multimodal optimization</remarks>
 public sealed class BiobjectiveMultimodalEaOptimizer :
-    IMultimodalOptimizer<BiobjectiveMultimodalEaParameters>
+    IMultimodalOptimizer<BiobjectiveMultimodalEaParameters> // Provide the IMultimodalOptimizer<BiobjectiveMultimodalEaParameters> contract through this implementation.
 { // Keep the implementation and owned state for BiobjectiveMultimodalEaOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -59,7 +59,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double mutationProbability =
+        double mutationProbability = // Resolve how often the mutation step should act on eligible candidates.
             parameters.MutationProbability < 0.0 // Resolve mutation probability using the condition that selects the appropriate value.
                 ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
                 : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
@@ -70,22 +70,22 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            List<MultimodalCandidate> offspring =
+            List<MultimodalCandidate> offspring = // Keep the offspring local to the operation that uses it below.
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
             while (offspring.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                MultimodalCandidate first =
-                    population[
+                MultimodalCandidate first = // Keep the first local to the operation that uses it below.
+                    population[ // Provide the initial value for the first.
                         random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             population.Count)]; // Set the exclusive upper endpoint of the integer draw.
 
-                MultimodalCandidate second =
-                    population[
+                MultimodalCandidate second = // Keep the second local to the operation that uses it below.
+                    population[ // Provide the initial value for the second.
                         random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             population.Count)]; // Set the exclusive upper endpoint of the integer draw.
 
-                double[] child =
+                double[] child = // Keep the child local to the operation that uses it below.
                     MultimodalToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
                         first.Position, // Use first's position as an input to SbxChild.
                         second.Position, // Use second's position as an input to SbxChild.
@@ -101,14 +101,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     mutationProbability, // Supply mutationProbability as input 4 to PolynomialMutate.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                offspring.Add(
+                offspring.Add( // Retain the supplied entry in the destination collection.
                     MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child, // Supply child as input 2 to Evaluate.
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            List<MultimodalCandidate> union =
+            List<MultimodalCandidate> union = // Keep the union local to the operation that uses it below.
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
             union.AddRange(population); // Append the supplied group of entries in one operation.
@@ -141,7 +141,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double gradientStep, // Receive the gradient step through the double contract.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Prepare the local state needed to produce the result of BuildBiobjectiveScores.
-        double[] gradientNorm =
+        double[] gradientNorm = // Keep the gradient norm local to the operation that uses it below.
             new double[candidates.Count]; // Reserve the ordered storage for gradient norm before its entries are used.
 
         for (int i = 0; i < candidates.Count; i++) // Process the indexed range using i to select the current entry.
@@ -152,46 +152,46 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     gradientStep, // Supply gradientStep as input 3 to GradientNorm.
                     ref evaluations); // Pass the objective-evaluation count to GradientNorm.
 
-        List<int> remaining =
+        List<int> remaining = // Keep the remaining local to the operation that uses it below.
             Enumerable.Range(0, candidates.Count) // Use the result of ToList as the remaining for subsequent work.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-        List<MultimodalCandidate> selected =
+        List<MultimodalCandidate> selected = // Keep the selected local to the operation that uses it below.
             new(populationSize); // Construct the value used for selected before invoking its consumers.
 
         while (remaining.Count > 0 && // Recheck the continuation condition before performing another pass.
                selected.Count < populationSize)
         { // Perform one pass while the loop condition still permits progress.
-            List<int> front = new();
+            List<int> front = new(); // Keep the front local to the operation that uses it below.
 
             foreach (int i in remaining) // Process each i from the supplied sequence.
             { // Handle the current i from the input sequence.
-                bool dominated = false;
+                bool dominated = false; // Keep the dominated local to the operation that uses it below.
 
                 foreach (int j in remaining) // Process each j from the supplied sequence.
                 { // Handle the current j from the input sequence.
                     if (i == j) // Apply the case that requires these values to match.
                         continue; // Leave this entry out of the remaining work for the current pass.
 
-                    double leftObjective =
+                    double leftObjective = // Keep the left objective local to the operation that uses it below.
                         MultimodalToolkit.Key( // Compute left objective from the inputs supplied in the following call.
                             candidates[j].Objective, // Read the objective value for Key.
                             problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-                    double rightObjective =
+                    double rightObjective = // Keep the right objective local to the operation that uses it below.
                         MultimodalToolkit.Key( // Compute right objective from the inputs supplied in the following call.
                             candidates[i].Objective, // Read the objective value for Key.
                             problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
-                    bool noWorseObjective =
-                        leftObjective <= rightObjective;
+                    bool noWorseObjective = // Keep the no worse objective local to the operation that uses it below.
+                        leftObjective <= rightObjective; // Provide the initial value for the no worse objective.
 
-                    bool noWorseGradient =
+                    bool noWorseGradient = // Keep the no worse gradient local to the operation that uses it below.
                         gradientNorm[j] <= // Use this value on the left side of the range comparison.
                         gradientNorm[i]; // Use this value on the right side of the range comparison.
 
-                    bool strictlyBetter =
-                        leftObjective < rightObjective ||
+                    bool strictlyBetter = // Keep the strictly better local to the operation that uses it below.
+                        leftObjective < rightObjective || // Provide the initial value for the strictly better.
                         gradientNorm[j] < // Use this value on the left side of the range comparison.
                         gradientNorm[i]; // Use this value on the right side of the range comparison.
 
@@ -205,7 +205,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 } // Finish the current j before advancing the sequence.
 
                 if (!dominated) // Handle the case rejected by the predicate.
-                    front.Add(i);
+                    front.Add(i); // Retain the supplied entry in the destination collection.
             } // Finish the current i before advancing the sequence.
 
             foreach (int i in // Process each i from the supplied sequence.
@@ -220,11 +220,11 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 if (selected.Count >= populationSize) // Enter this case when the value reaches the upper side of the comparison boundary.
                     break; // End the current traversal once this branch establishes its outcome.
 
-                selected.Add(candidates[i]);
+                selected.Add(candidates[i]); // Retain the supplied entry in the destination collection.
             } // Finish the current i before advancing the sequence.
 
             foreach (int i in front) // Process each i from the supplied sequence.
-                remaining.Remove(i);
+                remaining.Remove(i); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Return to the condition before attempting another pass.
 
         return selected; // Pass the resulting selected back to the caller.
@@ -236,26 +236,26 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double relativeStep, // Receive the relative step through the double contract.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Prepare the local state needed to produce the result of GradientNorm.
-        ReadOnlySpan<double> lower =
+        ReadOnlySpan<double> lower = // Read the lower endpoints through a non-owning view of the configured bounds.
             problem.SearchSpace.LowerBounds; // Read the current lower bounds into the local lower.
 
-        ReadOnlySpan<double> upper =
+        ReadOnlySpan<double> upper = // Read the upper endpoints through a non-owning view of the configured bounds.
             problem.SearchSpace.UpperBounds; // Read the current upper bounds into the local upper.
 
-        double squaredNorm = 0.0;
+        double squaredNorm = 0.0; // Keep the squared norm local to the operation that uses it below.
 
         for (int d = 0; d < position.Length; d++) // Visit each element of position in index order.
         { // Process the current item selected by the d index.
-            double width =
-                upper[d] - lower[d];
+            double width = // Keep the width local to the operation that uses it below.
+                upper[d] - lower[d]; // Provide the initial value for the width.
 
             double step = // Compute the size of the proposed update once for the operations that follow.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     relativeStep * width, // Use this as the first value in the max comparison.
                     1e-12); // Compare against this second value before choosing the max.
 
-            double[] plus = position.ToArray();
-            double[] minus = position.ToArray();
+            double[] plus = position.ToArray(); // Keep the plus local to the operation that uses it below.
+            double[] minus = position.ToArray(); // Keep the minus local to the operation that uses it below.
 
             plus[d] = // Store this step's value in the selected entry of plus.
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
@@ -267,21 +267,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     lower[d], // Use this as the first value in the max comparison.
                     position[d] - step); // Compare against this second value before choosing the max.
 
-            double denominator =
-                plus[d] - minus[d];
+            double denominator = // Keep the denominator local to the operation that uses it below.
+                plus[d] - minus[d]; // Provide the initial value for the denominator.
 
             if (denominator <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            double fPlus =
+            double fPlus = // Keep the f plus local to the operation that uses it below.
                 problem.Evaluate(plus); // Use the result of Evaluate as the f plus for subsequent work.
 
-            double fMinus =
+            double fMinus = // Keep the f minus local to the operation that uses it below.
                 problem.Evaluate(minus); // Use the result of Evaluate as the f minus for subsequent work.
 
             evaluations += 2; // Accumulate this contribution in the objective-evaluation count.
 
-            double derivative =
+            double derivative = // Keep the derivative local to the operation that uses it below.
                 (fPlus - fMinus) / // Use this value as the numerator.
                 denominator; // Use this denominator to scale the numerator.
 

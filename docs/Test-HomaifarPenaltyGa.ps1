@@ -21,9 +21,9 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         "homaifar-penalty-ga-1994",
-        "10.1177/003754979406200405"
+        "10.1177/003754979406200405" # Provide the recorded publication DOI for the current documentation entry.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for homaifar-penalty-ga-1994: {0}" -f $marker) } }
-$catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json
+$catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "homaifar-penalty-ga-1994" }) # Collect the entries for the next processing step.
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for homaifar-penalty-ga-1994." }
 if ([string]$entries[0].doi -ne "10.1177/003754979406200405") { throw "Scientific catalog DOI mismatch for homaifar-penalty-ga-1994." }

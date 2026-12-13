@@ -7,22 +7,22 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DeAdaptiveArchitectureTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ParameterBuffers_AcceptTrialCopiesTrialToParent()
+    public void ParameterBuffers_AcceptTrialCopiesTrialToParent() // Verify the scenario for parameter buffers accept trial copies trial to parent.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(4); // Construct the value used for the search workspace before invoking its consumers.
 
-        var parent =
+        var parent = // Keep the parent local to the operation that uses it below.
             new DeControlParameters(0.5, 0.2); // Construct the value used for parent before invoking its consumers.
 
-        var trial =
+        var trial = // Keep the trial local to the operation that uses it below.
             new DeControlParameters(0.8, 0.9); // Construct the value used for the proposed trial representation before invoking its consumers.
 
         buffers.SetParent(
             1, // Use this fixed numeric input at argument 1 of SetParent.
             in parent); // Pass parent by read-only reference to SetParent.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             1, // Use this fixed numeric input at argument 1 of SetTrial.
             in trial); // Pass the proposed trial representation to SetTrial.
 
@@ -34,12 +34,12 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FixedPolicy_FillsParentAndTrialParameters()
+    public void FixedPolicy_FillsParentAndTrialParameters() // Verify the scenario for fixed policy fills parent and trial parameters.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(8); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new FixedDeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 0.7, // Supply this fixed value at argument 1 of FixedDeParameterAdaptationPolicy.
                 0.9); // Supply this fixed value at argument 2 of FixedDeParameterAdaptationPolicy.
@@ -63,12 +63,12 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FixedPolicy_IsGenerationStable()
+    public void FixedPolicy_IsGenerationStable() // Verify the scenario for fixed policy is generation stable.
     { // Set up the input and exercise the contract under test.
-        var buffers =
+        var buffers = // Keep the buffers local to the operation that uses it below.
             new DeParameterBuffers(4); // Construct the value used for the search workspace before invoking its consumers.
 
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new FixedDeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
                 0.6, // Supply this fixed value at argument 1 of FixedDeParameterAdaptationPolicy.
                 0.4); // Supply this fixed value at argument 2 of FixedDeParameterAdaptationPolicy.
@@ -77,14 +77,14 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 4); // Set the active population size input explicitly for Initialize.
 
-        var changed =
+        var changed = // Keep the changed local to the operation that uses it below.
             new DeControlParameters(1.5, 0.1); // Construct the value used for changed before invoking its consumers.
 
-        buffers.SetTrial(
+        buffers.SetTrial( // Write the proposed candidate into trial storage before comparing it with its parent.
             0, // Use this fixed numeric input at argument 1 of SetTrial.
             in changed); // Pass changed by read-only reference to SetTrial.
 
-        var streams =
+        var streams = // Keep the streams local to the operation that uses it below.
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 4, // Supply this fixed value at argument 1 of DeTargetRandomStreams.
                 123UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
@@ -108,12 +108,12 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void LinearPopulationReduction_HitsEndpointsAndMidpoint()
+    public void LinearPopulationReduction_HitsEndpointsAndMidpoint() // Verify the scenario for linear population reduction hits endpoints and midpoint.
     { // Set up the input and exercise the contract under test.
-        var policy =
+        var policy = // Keep the policy local to the operation that uses it below.
             new LinearDePopulationSizeReductionPolicy(); // Construct the value used for policy before invoking its consumers.
 
-        var start =
+        var start = // Keep the start local to the operation that uses it below.
             new DePopulationSizeContext( // Construct the value used for start before invoking its consumers.
                 InitialPopulationSize: 100, // Set the initial population size input explicitly for DePopulationSizeContext.
                 CurrentPopulationSize: 100, // Set the current population size input explicitly for DePopulationSizeContext.
@@ -121,14 +121,14 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 FunctionEvaluations: 0, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 1000); // Supply the objective-call accounting for this operation or result.
 
-        var middle =
-            start with
+        var middle = // Keep the middle local to the operation that uses it below.
+            start with // Provide the initial value for the middle.
             {
                 FunctionEvaluations = 500 // Set the constructed object's function evaluations before using it.
             }; // Complete the initialized value before exposing it to subsequent work.
 
-        var end =
-            start with
+        var end = // Keep the end local to the operation that uses it below.
+            start with // Provide the initial value for the end.
             {
                 FunctionEvaluations = 1000 // Set the constructed object's function evaluations before using it.
             }; // Complete the initialized value before exposing it to subsequent work.
@@ -150,9 +150,9 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExternalArchive_CopiesVectorsAndDoesNotAliasCaller()
+    public void ExternalArchive_CopiesVectorsAndDoesNotAliasCaller() // Verify the scenario for external archive copies vectors and does not alias caller.
     { // Set up the input and exercise the contract under test.
-        var archive =
+        var archive = // Keep the archive local to the operation that uses it below.
             new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
                 capacity: 3, // Set the capacity input explicitly for DeExternalArchive.
                 dimension: 2); // Set the dimension input explicitly for DeExternalArchive.
@@ -162,16 +162,16 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 .Instance
                 .Create(99UL);
 
-        double[] source =
+        double[] source = // Keep the source local to the operation that uses it below.
             new[] { 1.0, 2.0 }; // Reserve the ordered storage for source before its entries are used.
 
-        archive.Add(
+        archive.Add( // Retain the supplied entry in the destination collection.
             source, // Supply source as input 1 to Add.
             random); // Pass the caller's random stream to Add.
 
         source[0] = 999.0; // Store this step's value in the selected entry of source.
 
-        double[] sampled =
+        double[] sampled = // Keep the sampled local to the operation that uses it below.
             new double[2]; // Reserve the ordered storage for sampled before its entries are used.
 
         archive.CopyRandomTo(
@@ -184,9 +184,9 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void ExternalArchive_NeverExceedsCapacity()
+    public void ExternalArchive_NeverExceedsCapacity() // Verify the scenario for external archive never exceeds capacity.
     { // Set up the input and exercise the contract under test.
-        var archive =
+        var archive = // Keep the archive local to the operation that uses it below.
             new DeExternalArchive( // Construct the value used for the donor or solution archive before invoking its consumers.
                 capacity: 4, // Set the capacity input explicitly for DeExternalArchive.
                 dimension: 3); // Set the dimension input explicitly for DeExternalArchive.
@@ -200,7 +200,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
              i < 100; // Keep this pass within the range ending at 100.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            double[] vector =
+            double[] vector = // Keep the vector local to the operation that uses it below.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
                     (double)i,
@@ -208,7 +208,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                     i + 2.0
                 }; // Complete the ordered fixture data before the next operation.
 
-            archive.Add(
+            archive.Add( // Retain the supplied entry in the destination collection.
                 vector, // Supply vector as input 1 to Add.
                 random); // Pass the caller's random stream to Add.
 
@@ -224,7 +224,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void AdaptiveReferences_ContainCanonicalDois()
+    public void AdaptiveReferences_ContainCanonicalDois() // Verify the scenario for adaptive references contain canonical dois.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "10.1109/TEVC.2006.872133", // Supply the expected value from the fixture's contract.

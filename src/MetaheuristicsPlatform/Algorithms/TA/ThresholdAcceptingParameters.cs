@@ -4,49 +4,49 @@ namespace MetaheuristicsPlatform.Algorithms.TA; // Keep the following types in t
 
 /// <summary>Parameters for Dueck-Scheuer Threshold Accepting.</summary>
 public sealed class ThresholdAcceptingParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for ThresholdAcceptingParameters within this type.
     /// <summary>Initial maximum accepted objective degradation.</summary>
-    public double InitialThreshold { get; init; } =
+    public double InitialThreshold { get; init; } = // Expose the initial threshold through this member.
         1.0;
 
     /// <summary>Smallest threshold enforced by the optimizer.</summary>
-    public double MinimumThreshold { get; init; } =
+    public double MinimumThreshold { get; init; } = // Expose the minimum threshold through this member.
         0.0;
 
     /// <summary>Attempted transitions before advancing one threshold level.</summary>
-    public int TransitionsPerThresholdLevel { get; init; } =
+    public int TransitionsPerThresholdLevel { get; init; } = // Expose the transitions per threshold level through this member.
         100;
 
     /// <summary>Built-in threshold schedule.</summary>
-    public ThresholdAcceptingScheduleKind ThresholdSchedule { get; init; } =
+    public ThresholdAcceptingScheduleKind ThresholdSchedule { get; init; } = // Expose the threshold schedule through this member.
         ThresholdAcceptingScheduleKind.Linear;
 
     /// <summary>
     /// Optional user schedule. When supplied it overrides the built-in schedule kind.
     /// </summary>
-    public IThresholdAcceptingSchedule? CustomThresholdSchedule { get; init; }
+    public IThresholdAcceptingSchedule? CustomThresholdSchedule { get; init; } // Expose the custom threshold schedule through this member.
 
     /// <summary>Linear decrement used by the default schedule.</summary>
-    public double LinearDecrement { get; init; } =
+    public double LinearDecrement { get; init; } = // Expose the linear decrement through this member.
         0.01;
 
     /// <summary>Geometric contraction factor in (0,1).</summary>
-    public double GeometricAlpha { get; init; } =
+    public double GeometricAlpha { get; init; } = // Expose the geometric alpha through this member.
         0.95;
 
     /// <summary>
     /// Explicit non-increasing thresholds used when ThresholdSchedule is Explicit.
     /// These values are the thresholds after successive completed levels.
     /// </summary>
-    public IReadOnlyList<double>? ExplicitThresholds { get; init; }
+    public IReadOnlyList<double>? ExplicitThresholds { get; init; } // Expose the explicit thresholds through this member.
 
     /// <summary>Stops the method once MinimumThreshold has been reached.</summary>
-    public bool StopAtMinimumThreshold { get; init; } =
+    public bool StopAtMinimumThreshold { get; init; } = // Expose the stop at minimum threshold through this member.
         true;
 
     /// <summary>Maximum consecutive failures of the stochastic neighborhood sampler.</summary>
-    public int MaximumConsecutiveSamplingFailures { get; init; } =
+    public int MaximumConsecutiveSamplingFailures { get; init; } = // Expose the maximum consecutive sampling failures through this member.
         64;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
@@ -79,7 +79,7 @@ public sealed class ThresholdAcceptingParameters :
                 nameof(MaximumConsecutiveSamplingFailures)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        IThresholdAcceptingSchedule schedule =
+        IThresholdAcceptingSchedule schedule = // Keep the schedule local to the operation that uses it below.
             CreateThresholdSchedule(); // Use the result of CreateThresholdSchedule as the schedule for subsequent work.
 
         if (schedule is ExplicitThresholdSchedule && // Reject the invalid input or state before the remaining operation can use it.
@@ -93,7 +93,7 @@ public sealed class ThresholdAcceptingParameters :
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
-    internal IThresholdAcceptingSchedule
+    internal IThresholdAcceptingSchedule // Construct the threshold schedule consumed by the caller.
         CreateThresholdSchedule()
     { // Prepare the inputs and configuration assembled by CreateThresholdSchedule.
         if (CustomThresholdSchedule is not null)

@@ -29,7 +29,7 @@ public sealed class NeighborhoodGraph
     /// <summary>
     /// Gets the number of undirected edges, including self-loops as one edge each.
     /// </summary>
-    public int EdgeCount { get; }
+    public int EdgeCount { get; } // Expose the edge count through this member.
 
     /// <summary>Gets the number of self-loop edges.</summary>
     public int SelfLoopCount { get; } // Gets the number of self-loop edges.
@@ -41,8 +41,8 @@ public sealed class NeighborhoodGraph
     public ReadOnlySpan<int> GetNeighbors(int node) // Gets the sorted neighborhood of one vertex.
     { // Resolve the requested value from the available inputs and state.
         ValidateNode(node);
-        int start = _offsets[node];
-        int length = _offsets[node + 1] - start;
+        int start = _offsets[node]; // Keep the start local to the operation that uses it below.
+        int length = _offsets[node + 1] - start; // Keep the length local to the operation that uses it below.
         return _neighbors.AsSpan(start, length); // Return the result produced by AsSpan directly to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -59,14 +59,14 @@ public sealed class NeighborhoodGraph
         ValidateNode(from);
         ValidateNode(to);
 
-        ReadOnlySpan<int> neighbors = GetNeighbors(from);
-        int low = 0;
-        int high = neighbors.Length - 1;
+        ReadOnlySpan<int> neighbors = GetNeighbors(from); // Keep the neighbors local to the operation that uses it below.
+        int low = 0; // Keep the low local to the operation that uses it below.
+        int high = neighbors.Length - 1; // Keep the high local to the operation that uses it below.
 
         while (low <= high) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            int mid = low + ((high - low) >> 1);
-            int value = neighbors[mid];
+            int mid = low + ((high - low) >> 1); // Keep the mid local to the operation that uses it below.
+            int value = neighbors[mid]; // Keep the value local to the operation that uses it below.
 
             if (value == to) // Apply the case that requires these values to match.
             { // Resolve this case immediately instead of running the rest of the operation.
@@ -86,7 +86,7 @@ public sealed class NeighborhoodGraph
         return false; // Report the negative outcome for this path.
     } // End ContainsEdge after resolving its result or failure path.
 
-    private void ValidateNode(int node)
+    private void ValidateNode(int node) // Check the supplied state or options before letting downstream operations use them.
     { // Check the preconditions handled by ValidateNode.
         if ((uint)node >= (uint)NodeCount) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.

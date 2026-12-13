@@ -26,7 +26,7 @@ function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shar
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
         $Text,
-        [System.Text.UTF8Encoding]::new($false))
+        [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 } # Finish writing the generated text before continuing with downstream checks.
 
 function Html([string]$Value) { # Encode data before inserting it into HTML.
@@ -37,34 +37,34 @@ $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\memetic-algorithm-catalog.json" # Resolve the child location relative to the selected base path.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    (Read-Utf8 $catalogPath) |
+    (Read-Utf8 $catalogPath) | # Compute the value assigned to the catalog.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $cards = # Accumulate rendered cards before composing the page.
-    New-Object System.Collections.Generic.List[string]
+    New-Object System.Collections.Generic.List[string] # Compute the value assigned to the cards.
 
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
-    $status = [string]$entry.status
+    $status = [string]$entry.status # Set the status for the operations that follow.
 
-    $badge =
+    $badge = # Set the badge for the operations that follow.
         if ($status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
         else {
             "reviewed / deferred"
-        }
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
-    $formulaMode = [string]$entry.formulaMode
-    $formula = [string]$entry.formula
-    $formulaEncoded = Html $formula
+    $formulaMode = [string]$entry.formulaMode # Set the formula mode for the operations that follow.
+    $formula = [string]$entry.formula # Set the formula for the operations that follow.
+    $formulaEncoded = Html $formula # Set the formula encoded for the operations that follow.
 
     $formulaHtml = # Retain the formula html for rendering or validation.
         if ($formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
-            '<div class="math">\[' + $formulaEncoded + '\]</div>'
+            '<div class="math">\[' + $formulaEncoded + '\]</div>' # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
         else {
-            '<div class="formula-note">' + $formulaEncoded + '</div>'
-        }
+            '<div class="formula-note">' + $formulaEncoded + '</div>' # Supply this markup fragment to the generated document.
+        } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $card = @"
 <div class="card">
@@ -75,7 +75,7 @@ $formulaHtml
 </div>
 "@
 
-    $cards.Add($card)
+    $cards.Add($card) # Add the prepared entry to the accumulated results.
 } # Complete the work for the current catalog entry before moving to the next item.
 
 $page = @"
@@ -125,39 +125,39 @@ $($cards -join "`n")
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-Write-Utf8 `
-    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-    $page
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    $page # Pass the page value to this command.
 
-$catalogTarget =
+$catalogTarget = # Set the catalog target for the operations that follow.
     Join-Path $Site "memetic-algorithm-catalog.json" # Resolve the child location relative to the selected base path.
 
-Write-Utf8 `
-    $catalogTarget `
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    $catalogTarget <# Pass the catalog target value to this command. #> <# Pass the catalog target value to this command. #> `
     (Read-Utf8 $catalogPath)
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
 
 $homeHtml = # Retain the home html for rendering or validation.
-    Read-Utf8 $homePath
+    Read-Utf8 $homePath # Compute the value assigned to the home html.
 
 if (-not $homeHtml.Contains(
-    "components/memetic-algorithm-components.html")) {
+    "components/memetic-algorithm-components.html")) { # Identify the source or generated artifact consumed by this operation.
 
     $marker = # Specify the text landmark used to find the required section.
-        '<h2 id="components">Scientific components</h2>'
+        '<h2 id="components">Scientific components</h2>' # Compute the value assigned to the marker.
 
-    $markerIndex =
-        $homeHtml.IndexOf($marker)
+    $markerIndex = # Set the marker index for the operations that follow.
+        $homeHtml.IndexOf($marker) # Compute the value assigned to the marker index.
 
     if ($markerIndex -lt 0) { # Check the stated validation precondition.
         throw "Memetic documentation: Scientific components marker is missing." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     $gridStart = # Locate the component grid within the target page.
-        $homeHtml.IndexOf(
-            '<div class="grid">',
+        $homeHtml.IndexOf( # Compute the value assigned to the grid start.
+            '<div class="grid">', # Supply this markup fragment to the generated document.
             $markerIndex)
 
     if ($gridStart -lt 0) { # Check the stated validation precondition.
@@ -165,32 +165,32 @@ if (-not $homeHtml.Contains(
     } # Continue only if this validation guard passes.
 
     $insertAt = # Compute the insertion point relative to the matched page structure.
-        $gridStart +
-        '<div class="grid">'.Length
+        $gridStart + # Compute the value assigned to the insert at.
+        '<div class="grid">'.Length # Supply this markup fragment to the generated document.
 
     $card = @'
 <div class="card"><h3><a href="components/memetic-algorithm-components.html">Memetic Algorithm Components</a></h3><div class="meta">5 local-improvement policies &middot; Lamarckian / Baldwinian learning &middot; adaptive stagnation control</div><span class="id">ma.*</span></div>
 '@
 
     $homeHtml = # Retain the home html for rendering or validation.
-        $homeHtml.Insert(
+        $homeHtml.Insert( # Compute the value assigned to the home html.
             $insertAt,
             "`n" + $card)
 
-    Write-Utf8 $homePath $homeHtml
+    Write-Utf8 $homePath $homeHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
 
 $algorithmPath = # Resolve the algorithm path for the file operation that follows.
     Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html" # Resolve the child location relative to the selected base path.
 
 $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
-    Read-Utf8 $algorithmPath
+    Read-Utf8 $algorithmPath # Compute the value assigned to the algorithm html.
 
 if (-not $algorithmHtml.Contains(
-    '../components/memetic-algorithm-components.html')) {
+    '../components/memetic-algorithm-components.html')) { # Identify the source or generated artifact consumed by this operation.
 
-    $mainEnd =
-        $algorithmHtml.LastIndexOf('</main>')
+    $mainEnd = # Set the main end for the operations that follow.
+        $algorithmHtml.LastIndexOf('</main>') # Compute the value assigned to the main end.
 
     if ($mainEnd -lt 0) { # Check the stated validation precondition.
         throw "Memetic documentation: algorithm portal main element is missing." # Stop before proceeding with invalid or incomplete inputs.
@@ -204,9 +204,9 @@ if (-not $algorithmHtml.Contains(
 '@
 
     $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
-        $algorithmHtml.Insert(
+        $algorithmHtml.Insert( # Compute the value assigned to the algorithm html.
             $mainEnd,
             $componentLink)
 
-    Write-Utf8 $algorithmPath $algorithmHtml
+    Write-Utf8 $algorithmPath $algorithmHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.

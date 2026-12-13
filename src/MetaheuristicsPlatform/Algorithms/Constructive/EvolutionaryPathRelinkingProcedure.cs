@@ -106,15 +106,15 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     "EvolutionaryPathRelinkingInsufficientPopulation")); // Supply the literal text used by Continue on this path.
         } // Finish processing the size-dependent case.
 
-        EliteSolutionPool<TSolution> population =
+        EliteSolutionPool<TSolution> population = // Keep the population local to the operation that uses it below.
             initialPopulation; // Keep initialPopulation as the initial population for this operation.
 
-        int generationsCompleted = 0;
-        long pairRelinkings = 0;
-        long pathSteps = 0;
+        int generationsCompleted = 0; // Keep the generations completed local to the operation that uses it below.
+        long pairRelinkings = 0; // Keep the pair relinkings local to the operation that uses it below.
+        long pathSteps = 0; // Keep the path steps local to the operation that uses it below.
         long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
-        long acceptedLocalMoves = 0;
-        long elitePoolUpdates = 0;
+        long acceptedLocalMoves = 0; // Keep the accepted local moves local to the operation that uses it below.
+        long elitePoolUpdates = 0; // Keep the elite pool updates local to the operation that uses it below.
 
         for (int generation = 1; // Index this pass using the generation limit as its boundary.
              generation <= maximumGenerations; // Keep this pass within the range ending at maximumGenerations.
@@ -147,7 +147,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     "EvolutionaryPathRelinkingPopulationCollapsed"); // Supply the literal text used by CreateResult on this path.
             } // Finish processing the size-dependent case.
 
-            EliteSolutionPool<TSolution> nextPopulation =
+            EliteSolutionPool<TSolution> nextPopulation = // Keep the next population local to the operation that uses it below.
                 population.CreateEmptySibling(); // Use the result of CreateEmptySibling as the next population for subsequent work.
 
             for (int firstIndex = 0; // Process the indexed range using firstIndex to select the current entry.
@@ -221,14 +221,14 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                             relinkingResult.StoppingDecision); // Read the stopping decision value for EvolutionaryPathRelinkingResult<TSolution>.
                     } // Keep the termination handling within the positive stop branch.
 
-                    TSolution offspring =
+                    TSolution offspring = // Keep the offspring local to the operation that uses it below.
                         relinkingResult.BestSolution; // Read the current best solution into the local offspring.
-                    double offspringFitness =
+                    double offspringFitness = // Keep the offspring fitness local to the operation that uses it below.
                         relinkingResult.BestFitness; // Read the current best fitness into the local offspring fitness.
 
                     if (improveOffspring) // Use the improve offspring flag to select this path.
                     { // Keep the work that depends on this condition within the guarded path.
-                        LocalSearchProcedureResult localResult =
+                        LocalSearchProcedureResult localResult = // Keep the local result local to the operation that uses it below.
                             _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                                 ref offspring, // Allow Improve to update offspring in the caller's storage.
                                 offspringFitness, // Supply offspringFitness as input 2 to Improve.
@@ -343,7 +343,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             "MaximumEvolutionaryPathRelinkingGenerations"); // Supply the literal text used by CreateResult on this path.
     } // End Evolve after resolving its result or failure path.
 
-    private static EvolutionaryPathRelinkingResult<TSolution> CreateResult(
+    private static EvolutionaryPathRelinkingResult<TSolution> CreateResult( // Construct the result consumed by the caller.
         TSolution bestSolution, // Use the best solution retained so far supplied by the caller.
         double bestFitness, // Use the best objective recorded so far supplied by the caller.
         int generationsCompleted, // Receive the generations completed through the int contract.

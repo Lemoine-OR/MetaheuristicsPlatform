@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 56,314 |
-| Test C# | 224 | 30,341 | 25,416 |
-| Benchmark C# | 145 | 10,418 | 9,430 |
+| Library C# | 809 | 66,672 | 61,285 |
+| Test C# | 224 | 30,341 | 28,505 |
+| Benchmark C# | 145 | 10,418 | 9,934 |
 | Tool C# | 2 | 149 | 149 |
-| PowerShell | 196 | 19,470 | 11,106 |
-| **Total** | **1,376** | **127,050** | **102,415**** |
+| PowerShell | 196 | 19,470 | 14,565 |
+| **Total** | **1,376** | **127,050** | **114,438**** |
 
 ### Cross-cutting contracts
 
@@ -109,6 +109,10 @@ This batch adds 13,480 qualifying same-line English annotations across 912 C# an
 ### Call continuations and script operations
 
 This batch adds 9,739 qualifying same-line English annotations across 1,014 C# and PowerShell files. It covers call arguments, assignment and return paths, generic contracts, sequence transformations, and script output and validation operations. The audit reports 102,415 of 127,050 lines with an inline comment and 24,635 remaining. Proposed insertions that changed the Roslyn parse or PowerShell tokens were excluded.
+
+### Type contracts, fixture intent, and script data
+
+This batch adds 12,023 qualifying same-line English annotations across 866 C# and PowerShell files. It documents generic slots and interface contracts, search state declarations, benchmark setup, test assertions, script parameters, and generated artifact records. PowerShell here-string payloads remain literal because inserting comments inside them would change the generated text. The audit reports 114,438 of 127,050 code lines with a same-line comment and 12,612 remaining. Roslyn and PowerShell parser checks excluded proposed insertions that changed significant syntax.
 
 ## Source equivalence
 

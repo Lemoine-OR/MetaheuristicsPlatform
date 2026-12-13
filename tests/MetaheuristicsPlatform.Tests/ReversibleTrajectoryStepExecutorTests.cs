@@ -9,16 +9,16 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReversibleTrajectoryStepExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DeltaRejectedMoveIsNeverApplied()
+    public void DeltaRejectedMoveIsNeverApplied() // Verify the scenario for delta rejected move is never applied.
     { // Set up the input and exercise the contract under test.
-        var moveOperator =
+        var moveOperator = // Keep the move operator local to the operation that uses it below.
             new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                IntSolution,
-                AddMove,
-                int>(
+                IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
+                AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
+                int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
                 moveOperator,
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
@@ -26,16 +26,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 new GreedyAcceptancePolicy(),
                 new AddMoveDeltaEvaluator());
 
-        IntSolution solution =
+        IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
-        AddMove move =
+        AddMove move = // Keep the move local to the operation that uses it below.
             new(+5); // Construct the value used for move before invoking its consumers.
 
-        TrajectoryStepResult result =
+        TrajectoryStepResult result = // Keep the result local to the operation that uses it below.
             executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0, // Set the current objective input explicitly for Execute.
@@ -72,16 +72,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DeltaAcceptedMoveIsAppliedOnceWithoutUndo()
+    public void DeltaAcceptedMoveIsAppliedOnceWithoutUndo() // Verify the scenario for delta accepted move is applied once without undo.
     { // Set up the input and exercise the contract under test.
-        var moveOperator =
+        var moveOperator = // Keep the move operator local to the operation that uses it below.
             new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                IntSolution,
-                AddMove,
-                int>(
+                IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
+                AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
+                int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
                 moveOperator,
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
@@ -89,16 +89,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 new GreedyAcceptancePolicy(),
                 new AddMoveDeltaEvaluator());
 
-        IntSolution solution =
+        IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
-        AddMove move =
+        AddMove move = // Keep the move local to the operation that uses it below.
             new(-3); // Construct the value used for move before invoking its consumers.
 
-        TrajectoryStepResult result =
+        TrajectoryStepResult result = // Keep the result local to the operation that uses it below.
             executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0, // Set the current objective input explicitly for Execute.
@@ -126,32 +126,32 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FullEvaluationRejectedMoveIsUndone()
+    public void FullEvaluationRejectedMoveIsUndone() // Verify the scenario for full evaluation rejected move is undone.
     { // Set up the input and exercise the contract under test.
-        var moveOperator =
+        var moveOperator = // Keep the move operator local to the operation that uses it below.
             new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                IntSolution,
-                AddMove,
-                int>(
+                IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
+                AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
+                int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
                 moveOperator,
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
                 new GreedyAcceptancePolicy());
 
-        IntSolution solution =
+        IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
-        AddMove move =
+        AddMove move = // Keep the move local to the operation that uses it below.
             new(+4); // Construct the value used for move before invoking its consumers.
 
-        TrajectoryStepResult result =
+        TrajectoryStepResult result = // Keep the result local to the operation that uses it below.
             executor.Execute( // Compute result from the inputs supplied in the following call.
                 ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0, // Set the current objective input explicitly for Execute.
@@ -188,16 +188,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationExceptionRestoresSolution()
+    public void EvaluationExceptionRestoresSolution() // Verify the scenario for evaluation exception restores solution.
     { // Set up the input and exercise the contract under test.
-        var moveOperator =
+        var moveOperator = // Keep the move operator local to the operation that uses it below.
             new CountingAddMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
-        var executor =
+        var executor = // Keep the executor local to the operation that uses it below.
             new ReversibleTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
-                IntSolution,
-                AddMove,
-                int>(
+                IntSolution, // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to IntSolution.
+                AddMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to AddMove.
+                int>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to int.
                 moveOperator,
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution _) =>
@@ -205,13 +205,13 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                         "test"), // Supply this fixed value at argument 1 of InvalidOperationException.
                 new GreedyAcceptancePolicy());
 
-        IntSolution solution =
+        IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
-        AddMove move =
+        AddMove move = // Keep the move local to the operation that uses it below.
             new(+4); // Construct the value used for move before invoking its consumers.
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
@@ -235,7 +235,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             moveOperator.UndoCount); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
-    private static IRandomSource CreateRandom() =>
+    private static IRandomSource CreateRandom() => // Construct the random consumed by the caller.
         Xoshiro256StarStarRandomSourceFactory
             .Instance
             .Create(123UL);
@@ -248,13 +248,13 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
 
     private sealed class CountingAddMoveOperator :
         IReversibleMoveOperator<
-            IntSolution,
-            AddMove,
-            int>
+            IntSolution, // Bind IReversibleMoveOperator's generic slot 1 to IntSolution.
+            AddMove, // Bind IReversibleMoveOperator's generic slot 2 to AddMove.
+            int> // Bind IReversibleMoveOperator's generic slot 3 to int.
     { // Keep scenario setup and checks for CountingAddMoveOperator together.
-        public int ApplyCount { get; private set; }
+        public int ApplyCount { get; private set; } // Expose the apply count through this member.
 
-        public int UndoCount { get; private set; }
+        public int UndoCount { get; private set; } // Expose the undo count through this member.
 
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
@@ -288,10 +288,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
 
     private sealed class AddMoveDeltaEvaluator :
         IMoveObjectiveDeltaEvaluator<
-            IntSolution,
-            AddMove>
+            IntSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to IntSolution.
+            AddMove> // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to AddMove.
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.
-        public bool TryEvaluateCandidateObjective(
+        public bool TryEvaluateCandidateObjective( // Attempt a candidate evaluation and use the success flag to indicate whether an objective is available.
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move, // Receive the move through the AddMove contract.

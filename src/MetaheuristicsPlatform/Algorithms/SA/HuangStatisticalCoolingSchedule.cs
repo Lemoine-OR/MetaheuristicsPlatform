@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// this class implements the published temperature-decrement component.
 /// </remarks>
 public sealed class HuangStatisticalCoolingSchedule :
-    ISimulatedAnnealingStatisticalCoolingSchedule
+    ISimulatedAnnealingStatisticalCoolingSchedule // Provide the ISimulatedAnnealingStatisticalCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for HuangStatisticalCoolingSchedule within this type.
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="lambda">Configured scale parameter of the Huang cooling law.</param>
@@ -33,8 +33,8 @@ public sealed class HuangStatisticalCoolingSchedule :
     public double Lambda { get; } // The cooling parameter scaling the effect of observed objective variation.
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>
-    public string Id =>
-        SimulatedAnnealingCoolingScheduleIds.HuangEtAl1986;
+    public string Id => // Expose the id through this member.
+        SimulatedAnnealingCoolingScheduleIds.HuangEtAl1986; // Resolve the value returned as the id.
 
     /// <summary>Computes the next temperature proposed by this cooling law.</summary>
     /// <param name="context">Temperature and transition statistics available when the cooling level ends.</param>
@@ -42,7 +42,7 @@ public sealed class HuangStatisticalCoolingSchedule :
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
-        double sigma =
+        double sigma = // Keep the sigma local to the operation that uses it below.
             RequireStandardDeviation( // Compute sigma from the inputs supplied in the following call.
                 in context); // Pass the context carrying run state and services to RequireStandardDeviation.
 
@@ -68,7 +68,7 @@ public sealed class HuangStatisticalCoolingSchedule :
                 "Huang cooling requires at least two objective samples in the completed temperature level."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        double variance =
+        double variance = // Keep the variance local to the operation that uses it below.
             context.LevelObjectiveVariance; // Read the current level objective variance into the local variance.
 
         if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.

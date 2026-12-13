@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 /// Adapts a non-Lamarckian evaluation pipeline to the standard optimization-problem API.
 /// </summary>
 public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
-    IOptimizationProblem<TCandidate>,
-    IEvaluationCharacteristicsProvider
+    IOptimizationProblem<TCandidate>, // Provide the IOptimizationProblem<TCandidate> contract through this implementation.
+    IEvaluationCharacteristicsProvider // Provide the IEvaluationCharacteristicsProvider contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipelineProblemAdapter within this type.
     private readonly IEvaluationPipeline<TCandidate, TSolution> _pipeline;
 
@@ -43,19 +43,19 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
 
     /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
     /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
-    public EvaluationCharacteristics
+    public EvaluationCharacteristics // Expose the evaluation characteristics through this member.
         EvaluationCharacteristics =>
-        _pipeline.EvaluationCharacteristics;
+        _pipeline.EvaluationCharacteristics; // Resolve the value returned as the evaluation characteristics.
 
     /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
     /// <param name="solution">Solution passed to the operation.</param>
     /// <returns>The result of evaluating the solution.</returns>
     public double Evaluate(TCandidate solution) // Evaluates the supplied solution using the configured objective or evaluator.
     { // Keep the evaluation state and temporary results scoped to this call.
-        TCandidate candidate = solution;
+        TCandidate candidate = solution; // Keep the candidate local to the operation that uses it below.
 
         return _pipeline // Expose the resulting fitness to the caller.
-            .Evaluate(
+            .Evaluate( // Evaluate this input using the supplied objective contract.
                 ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
     } // Finish this evaluation path before returning control to the caller.

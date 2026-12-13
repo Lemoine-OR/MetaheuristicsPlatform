@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// Zou, Gao, Wu and Li (2010).
 /// </summary>
 public sealed class NovelGlobalHarmonySearchParameters :
-    IMetaheuristicParameters
+    IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for NovelGlobalHarmonySearchParameters within this type.
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets Harmony Memory Size (HMS).
@@ -20,7 +20,7 @@ public sealed class NovelGlobalHarmonySearchParameters :
     /// The default 0.005 is the canonical continuous-optimization setting
     /// repeatedly reported for NGHS.
     /// </summary>
-    public double MutationProbability { get; init; } = 0.005;
+    public double MutationProbability { get; init; } = 0.005; // Expose the mutation probability through this member.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

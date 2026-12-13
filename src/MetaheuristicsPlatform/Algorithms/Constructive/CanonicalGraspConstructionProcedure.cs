@@ -9,9 +9,9 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// over the restricted candidate list without materializing that list.
 /// </summary>
 public sealed class CanonicalGraspConstructionProcedure<
-    TSolution,
-    TCandidate,
-    TEnumerator> : IGraspConstructionProcedure<TSolution>
+    TSolution, // Keep the implementation generic over TSolution.
+    TCandidate, // Keep the implementation generic over TCandidate.
+    TEnumerator> : IGraspConstructionProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CanonicalGraspConstructionProcedure within this type.
     private readonly IGraspConstructionModel<TSolution, TCandidate, TEnumerator> _model;
@@ -54,8 +54,8 @@ public sealed class CanonicalGraspConstructionProcedure<
         TSolution solution = // Compute the solution representation once for the operations that follow.
             _model.CreateInitialSolution(problem, random); // Compute the solution representation using the operation and inputs below.
 
-        int constructionSteps = 0;
-        long scoreEvaluations = 0;
+        int constructionSteps = 0; // Keep the construction steps local to the operation that uses it below.
+        long scoreEvaluations = 0; // Keep the score evaluations local to the operation that uses it below.
 
         while (!_model.IsComplete(in solution, problem)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
@@ -67,18 +67,18 @@ public sealed class CanonicalGraspConstructionProcedure<
                     "GRASP construction exceeded MaximumConstructionSteps before reaching a complete solution."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            TEnumerator rangeEnumerator =
+            TEnumerator rangeEnumerator = // Keep the range enumerator local to the operation that uses it below.
                 _model.GetCandidateEnumerator(in solution, problem); // Use the result of GetCandidateEnumerator as the range enumerator for subsequent work.
 
-            bool found = false;
+            bool found = false; // Keep the found local to the operation that uses it below.
             double best = 0.0; // Initialize the best solution retained so far before accumulating contributions.
-            double worst = 0.0;
+            double worst = 0.0; // Keep the worst local to the operation that uses it below.
 
             while (rangeEnumerator.MoveNext(out TCandidate candidate)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                double score =
+                double score = // Keep the score local to the operation that uses it below.
                     _model.EvaluateGreedyScore( // Compute score from the inputs supplied in the following call.
                         in solution, // Supply the solution representation to the evaluation operation.
                         in candidate, // Supply the candidate solution to the evaluation operation.
@@ -124,18 +124,18 @@ public sealed class CanonicalGraspConstructionProcedure<
                     alpha, // Supply alpha as input 3 to ComputeThreshold.
                     _model.GreedyScoreSense); // Use _model's greedy score sense as an input to ComputeThreshold.
 
-            TEnumerator selectionEnumerator =
+            TEnumerator selectionEnumerator = // Keep the selection enumerator local to the operation that uses it below.
                 _model.GetCandidateEnumerator(in solution, problem); // Use the result of GetCandidateEnumerator as the selection enumerator for subsequent work.
 
-            bool selected = false;
-            TCandidate selectedCandidate = default!;
+            bool selected = false; // Keep the selected local to the operation that uses it below.
+            TCandidate selectedCandidate = default!; // Keep the selected candidate local to the operation that uses it below.
             int restrictedCandidateCount = 0; // Track the restricted candidate count separately from the candidate data.
 
             while (selectionEnumerator.MoveNext(out TCandidate candidate)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                double score =
+                double score = // Keep the score local to the operation that uses it below.
                     _model.EvaluateGreedyScore( // Compute score from the inputs supplied in the following call.
                         in solution, // Supply the solution representation to the evaluation operation.
                         in candidate, // Supply the candidate solution to the evaluation operation.
@@ -197,7 +197,7 @@ public sealed class CanonicalGraspConstructionProcedure<
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 
-    private static double ComputeThreshold(
+    private static double ComputeThreshold( // Calculate the threshold from the supplied inputs.
         double best, // Use the best solution retained so far supplied by the caller.
         double worst, // Receive the worst through the double contract.
         double alpha, // Receive the alpha through the double contract.

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// <summary>Implements Differential Harmony Search for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization or maximization.</remarks>
 public sealed class DifferentialHarmonySearchOptimizer :
-    IMetaheuristic<double[], DifferentialHarmonySearchParameters>
+    IMetaheuristic<double[], DifferentialHarmonySearchParameters> // Provide the IMetaheuristic<double[], DifferentialHarmonySearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for DifferentialHarmonySearchOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -62,15 +62,15 @@ public sealed class DifferentialHarmonySearchOptimizer :
                 "Differential Harmony Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
-        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
-        int dimension = searchSpace.Dimension;
+        IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace; // Use the checked continuous problem's search space for coordinate operations.
+        int dimension = searchSpace.Dimension; // Use the representation's dimension to keep candidate storage aligned with the bounds.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException("Positive dimension required."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        int harmonyMemorySize = parameters.HarmonyMemorySize;
-        double[][] harmonyMemory = new double[harmonyMemorySize][];
+        int harmonyMemorySize = parameters.HarmonyMemorySize; // Keep the harmony memory size local to the operation that uses it below.
+        double[][] harmonyMemory = new double[harmonyMemorySize][]; // Keep the harmony memory local to the operation that uses it below.
         double[] objectiveValues = new double[harmonyMemorySize]; // Allocate storage for the objective coordinates before filling its entries.
         for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -87,7 +87,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
                 callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        HarmonySearchState state =
+        HarmonySearchState state = // Keep the state local to the operation that uses it below.
             new( // Construct the value that holds the current algorithm state.
                 Iteration: 0, // Supply the iteration value explicitly at this interface boundary.
                 Phase: HarmonySearchPhase.Initialization, // Set the phase input explicitly for the target-typed constructor.
@@ -108,7 +108,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
             objectiveValues[i] = context.Evaluate(harmonyMemory[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFiniteObjective(objectiveValues[i]);
 
-            StoppingDecision initializationStop = context.EvaluateStopping(state);
+            StoppingDecision initializationStop = context.EvaluateStopping(state); // Keep the initialization stop local to the operation that uses it below.
             if (initializationStop.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(initializationStop, state); // Finalize optimization through the shared context so its accounting is retained.
@@ -152,8 +152,8 @@ public sealed class DifferentialHarmonySearchOptimizer :
             RequireFiniteObjective(candidateObjective);
 
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
-            double replacedObjective = objectiveValues[worstIndex];
-            bool replacedWorst =
+            double replacedObjective = objectiveValues[worstIndex]; // Keep the replaced objective local to the operation that uses it below.
+            bool replacedWorst = // Keep the replaced worst local to the operation that uses it below.
                 problem.Sense.IsBetter(candidateObjective, replacedObjective); // Use the result of IsBetter as the replaced worst for subsequent work.
 
             if (replacedWorst) // Use the replaced worst flag to select this path.
@@ -213,8 +213,8 @@ public sealed class DifferentialHarmonySearchOptimizer :
                 "DHS requires at least two harmonies for differential mutation."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        ReadOnlySpan<double> lower = searchSpace.LowerBounds;
-        ReadOnlySpan<double> upper = searchSpace.UpperBounds;
+        ReadOnlySpan<double> lower = searchSpace.LowerBounds; // Keep the lower local to the operation that uses it below.
+        ReadOnlySpan<double> upper = searchSpace.UpperBounds; // Keep the upper local to the operation that uses it below.
 
         // Chakraborty et al. (2009), Eq. (5): y is first produced by
         // memory consideration/random selection, then z=y+F(x_r1-x_r2).
@@ -232,15 +232,15 @@ public sealed class DifferentialHarmonySearchOptimizer :
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
 
-        int r1 = random.NextInt32(harmonyMemory.Length);
+        int r1 = random.NextInt32(harmonyMemory.Length); // Keep the r1 local to the operation that uses it below.
         int r2;
-        do
+        do // Run the search or sampling step once before checking whether it must repeat.
         { // Attempt the work before checking whether another pass is needed.
             r2 = random.NextInt32(harmonyMemory.Length); // Replace the r2 with the value returned by NextInt32.
         } // Evaluate the continuation rule after completing this attempt.
-        while (r2 == r1);
+        while (r2 == r1); // Use the condition to decide whether to repeat after the completed pass.
 
-        double scaleFactor = random.NextDouble();
+        double scaleFactor = random.NextDouble(); // Keep the scale factor local to the operation that uses it below.
 
         for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
         { // Process the current item selected by the i index.
@@ -257,7 +257,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
-        int index = 0;
+        int index = 0; // Keep the index local to the operation that uses it below.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (sense.IsBetter(values[i], values[index])) // Use the predicate's outcome to decide whether to enter the guarded work.
@@ -272,7 +272,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
-        int index = 0;
+        int index = 0; // Keep the index local to the operation that uses it below.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             if (sense.IsBetter(values[index], values[i])) // Use the predicate's outcome to decide whether to enter the guarded work.

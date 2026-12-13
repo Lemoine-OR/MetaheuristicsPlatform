@@ -72,7 +72,7 @@ public sealed class OptimizationContext<TSolution>
     public IRandomSource Random { get; } // Gets the deterministic random source owned by this optimization run.
 
     /// <summary>Gets the current common state.</summary>
-    public OptimizationState State => new(
+    public OptimizationState State => new( // Expose the state through this member.
         _iteration, // Initialize the constructed value using the current iteration index.
         _evaluations, // Initialize the constructed value using the objective-evaluation count.
         Elapsed, // Supply Elapsed as input 3 to the enclosing constructor.
@@ -364,12 +364,12 @@ public sealed class OptimizationContext<TSolution>
         { // Keep the work that depends on this condition within the guarded path.
             // Capture the count before invoking the user-supplied Sense getter,
             // as the full state snapshot does for all other criteria.
-            long evaluations = _evaluations;
+            long evaluations = _evaluations; // Keep the evaluations local to the operation that uses it below.
             _ = _problem.Sense; // Set the  for later work on this path.
             return evaluationLimit.EvaluateEvaluations(evaluations); // Return the result produced by EvaluateEvaluations directly to the caller.
         } // Rejoin the enclosing operation after handling this condition.
 
-        OptimizationState state = State;
+        OptimizationState state = State; // Keep the state local to the operation that uses it below.
         return _stoppingCriterion.Evaluate(in state, _problem.Sense); // Return the result produced by Evaluate directly to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
@@ -430,7 +430,7 @@ public sealed class OptimizationContext<TSolution>
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        OptimizationEvent<TSolution> optimizationEvent = new(
+        OptimizationEvent<TSolution> optimizationEvent = new( // Keep the optimization event local to the operation that uses it below.
             kind, // Supply kind as input 1 to the enclosing constructor.
             State, // Supply State as input 2 to the enclosing constructor.
             _hasBestSolution ? _bestSolution : default, // Select the argument value according to the condition of this call path.
@@ -440,8 +440,8 @@ public sealed class OptimizationContext<TSolution>
         _callback.OnEvent(in optimizationEvent);
     } // Return control to the caller after Emit completes.
 
-    private TimeSpan Elapsed =>
-        _clockRunning ? Stopwatch.GetElapsedTime(_clockTicks) : Stopwatch.GetElapsedTime(0, _clockTicks);
+    private TimeSpan Elapsed => // Expose the elapsed through this member.
+        _clockRunning ? Stopwatch.GetElapsedTime(_clockTicks) : Stopwatch.GetElapsedTime(0, _clockTicks); // Resolve the value returned as the elapsed.
 
     private void EnsureRunning()
     { // Limit intermediate state for EnsureRunning to the current operation.

@@ -10,7 +10,7 @@ public interface IOptimizationCallback<TSolution>
     /// Gets the event types consumed by this callback.
     /// The common runtime avoids invoking the callback for other event types.
     /// </summary>
-    OptimizationCallbackEvents Events => OptimizationCallbackEvents.All;
+    OptimizationCallbackEvents Events => OptimizationCallbackEvents.All; // Expose the events through this member.
 
     /// <summary>Processes one optimization lifecycle event.</summary>
     void OnEvent(in OptimizationEvent<TSolution> optimizationEvent); // Processes one optimization lifecycle event.

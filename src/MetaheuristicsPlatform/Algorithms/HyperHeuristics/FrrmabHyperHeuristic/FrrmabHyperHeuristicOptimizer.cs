@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.FrrmabHyperHeuristic
 /// <summary>Implements Fitness-Rate-Rank Multi-Armed Bandit for the platform.</summary>
 /// <remarks>Catalog applicability: Reusable cross-domain heuristic selection and adaptive operator control</remarks>
 public sealed class FrrmabHyperHeuristicOptimizer :
-    IHyperHeuristicOptimizer<FrrmabHyperHeuristicParameters>
+    IHyperHeuristicOptimizer<FrrmabHyperHeuristicParameters> // Provide the IHyperHeuristicOptimizer<FrrmabHyperHeuristicParameters> contract through this implementation.
 { // Keep the implementation and owned state for FrrmabHyperHeuristicOptimizer within this type.
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -66,23 +66,23 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
         HyperHeuristicCandidate best = // Keep the best available while comparing subsequent candidates.
             new(current.Solution.Clone(), current.Objective); // Construct the value used for the best solution retained so far before invoking its consumers.
-        List<string> trace = new(parameters.MaximumIterations);
-        int count = domain.Heuristics.Count;
-        int[] pulls = new int[count];
-        double[] rewards = new double[count];
-        Queue<double>[] rewardWindows = Enumerable.Range(0, count).Select(_ => new Queue<double>()).ToArray();
+        List<string> trace = new(parameters.MaximumIterations); // Reserve room for the recorded action trace using the configured iteration limit.
+        int count = domain.Heuristics.Count; // Keep the count local to the operation that uses it below.
+        int[] pulls = new int[count]; // Keep the pulls local to the operation that uses it below.
+        double[] rewards = new double[count]; // Keep the rewards local to the operation that uses it below.
+        Queue<double>[] rewardWindows = Enumerable.Range(0, count).Select(_ => new Queue<double>()).ToArray(); // Keep the reward windows local to the operation that uses it below.
 
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            int selected = FitnessRateRank(pulls, rewards, iteration, parameters.Exploration, random);
+            int selected = FitnessRateRank(pulls, rewards, iteration, parameters.Exploration, random); // Keep the selected local to the operation that uses it below.
 
             HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
                 HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
                     domain, current, selected, random, ref evaluations); // Supply domain as input 1 to CloneAndApply.
 
-            double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
+            double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense); // Keep the reward local to the operation that uses it below.
             pulls[selected]++;
             rewards[selected] += (reward - rewards[selected]) / pulls[selected]; // Accumulate the contribution in the selected entry of rewards.
             if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -97,7 +97,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective); // Read the objective value for HyperHeuristicCandidate.
 
-            trace.Add(domain.Heuristics[selected].Id);
+            trace.Add(domain.Heuristics[selected].Id); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing iteration.
 
         return HyperHeuristicToolkit.Result( // Return the result of the operation configured by the following arguments.
@@ -107,7 +107,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     private static int FitnessRateRank(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int iteration, double exploration, IRandomSource random)
     { // Prepare the local state needed to produce the result of FitnessRateRank.
         for (int i=0;i<pulls.Count;i++) if (pulls[i]==0) return i; // Process the indexed range using i to select the current entry.
-        double[] score = new double[pulls.Count];
+        double[] score = new double[pulls.Count]; // Keep the score local to the operation that uses it below.
         for (int i=0;i<score.Length;i++) score[i]=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]); // Process the indexed range using i to select the current entry.
         return HyperHeuristicToolkit.BestScoreIndex(score, random); // Return the result produced by BestScoreIndex directly to the caller.
     } // End FitnessRateRank after resolving its result or failure path.

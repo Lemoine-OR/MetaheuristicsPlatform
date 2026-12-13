@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedParameterSettingFreeHarmonySearchObjectTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void DescriptorUsesObjectStableIdAndJeongParkGeemSimDoi()
+    public void DescriptorUsesObjectStableIdAndJeongParkGeemSimDoi() // Verify the scenario for descriptor uses object stable id and jeong park geem sim doi.
     { // Set up the input and exercise the contract under test.
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer(); // Construct the value used for optimizer before invoking its consumers.
@@ -27,7 +27,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublishedObjectHmcrEquationIsMatched()
+    public void PublishedObjectHmcrEquationIsMatched() // Verify the scenario for published object hmcr equation is matched.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -35,16 +35,16 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 TargetObjective = 0.0 // Set the constructed object's target objective before using it.
             }; // Keep the completed fixture settings together as one input.
 
-        const double lossStart = 10.0;
-        const double lossMean = 5.0;
-        const int dimension = 32;
+        const double lossStart = 10.0; // Keep the loss start local to the operation that uses it below.
+        const double lossMean = 5.0; // Keep the loss mean local to the operation that uses it below.
+        const int dimension = 32; // Keep the dimension local to the operation that uses it below.
 
-        double argument =
+        double argument = // Keep the argument local to the operation that uses it below.
             10.0 - // Use this value as the starting value of the difference.
             (10.0 * ((lossMean - 0.0) / (lossStart - 0.0))) - // Subtract this value from the first term.
             (5.0 / Math.Log(dimension)); // Subtract this value from the first term.
 
-        double expected =
+        double expected = // Keep the expected local to the operation that uses it below.
             0.5 + // Include this value in the accumulated sum.
             (0.5 / // Include this value in the accumulated sum.
              (1.0 + // Use this denominator to scale the numerator.
@@ -60,11 +60,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void PublishedParEquationIsMatched()
+    public void PublishedParEquationIsMatched() // Verify the scenario for published par equation is matched.
     { // Set up the input and exercise the contract under test.
-        const double hmcr = 0.8;
+        const double hmcr = 0.8; // Keep the hmcr local to the operation that uses it below.
 
-        double expected =
+        double expected = // Keep the expected local to the operation that uses it below.
             hmcr / // Use the hmcr as the numerator.
             (1.0 + // Use this denominator to scale the numerator.
              Math.Exp( // Include this value in the accumulated sum.
@@ -80,7 +80,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EquationNineUsesImprovementBranchAtThreshold()
+    public void EquationNineUsesImprovementBranchAtThreshold() // Verify the scenario for equation nine uses improvement branch at threshold.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -98,7 +98,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EquationNineUsesFallbackWhenImprovementIsTooSmall()
+    public void EquationNineUsesFallbackWhenImprovementIsTooSmall() // Verify the scenario for equation nine uses fallback when improvement is too small.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -106,7 +106,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 TargetObjective = 0.0 // Set the constructed object's target objective before using it.
             }; // Keep the completed fixture settings together as one input.
 
-        double expected =
+        double expected = // Keep the expected local to the operation that uses it below.
             (1.0 - // Use this value as a factor in the product.
              ((10.0 - 8.0) / // Subtract this value from the first term.
               10.0)) * // Use this denominator to scale the numerator.
@@ -122,7 +122,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void OneDimensionUsesDocumentedRightHandLimit()
+    public void OneDimensionUsesDocumentedRightHandLimit() // Verify the scenario for one dimension uses documented right hand limit.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -140,11 +140,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void MaximizationIsRejectedBecausePublishedEquationIsForMinimum()
+    public void MaximizationIsRejectedBecausePublishedEquationIsForMinimum() // Verify the scenario for maximization is rejected because published equation is for minimum.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<NotSupportedException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
+                new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer() // Run the configured optimizer against the supplied problem.
                     .Optimize( // Measure or verify the production search with the configured fixture.
                         CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
                             OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
@@ -162,7 +162,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void TargetCanStopDuringInitialization()
+    public void TargetCanStopDuringInitialization() // Verify the scenario for target can stop during initialization.
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer() // Use the result of Optimize as the result for subsequent work.
@@ -213,9 +213,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void FactoryCreatesEightDistinctHarmonySearchIdentities()
+    public void FactoryCreatesEightDistinctHarmonySearchIdentities() // Verify the scenario for factory creates eight distinct harmony search identities.
     { // Set up the input and exercise the contract under test.
-        string[] ids =
+        string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.HarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
@@ -233,7 +233,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchIteration).Descriptor.Id, // Use MetaheuristicAlgorithmIds's advanced parameter setting free harmony search iteration as an input to Create.
             MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchObjectOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchObject).Descriptor.Id // Use MetaheuristicAlgorithmIds's advanced parameter setting free harmony search object as an input to Create.
-        ];
+        ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             8, // Supply the expected value from the fixture's contract.
@@ -242,7 +242,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
-        new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
+        new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer() // Run the configured optimizer against the supplied problem.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateShiftedSphere( // Use the value computed by CreateShiftedSphere as an input to Optimize.
                     dimension: 5, // Set the dimension input explicitly for CreateShiftedSphere.
@@ -260,7 +260,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-    private static ContinuousOptimizationProblem CreateShiftedSphere(
+    private static ContinuousOptimizationProblem CreateShiftedSphere( // Construct the shifted sphere consumed by the caller.
         int dimension, // Size the constructed representation for this many coordinates.
         double offset) => // Receive the offset through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
@@ -273,7 +273,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 offset + // Include the offset in the accumulated sum.
                 Sphere(x)); // Include this value in the accumulated sum.
 
-    private static ContinuousOptimizationProblem CreateConstantProblem(
+    private static ContinuousOptimizationProblem CreateConstantProblem( // Construct the constant problem consumed by the caller.
         double value) => // Receive the value through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -283,7 +283,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             _ => value); // Provide the callback that supplies this argument's behavior when invoked.
 
-    private static ContinuousOptimizationProblem CreateLinearProblem(
+    private static ContinuousOptimizationProblem CreateLinearProblem( // Construct the linear problem consumed by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
@@ -311,15 +311,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
     } // End Sphere after resolving its result or failure path.
 
     private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
-        IStoppingCriterion
+        IStoppingCriterion // Provide the IStoppingCriterion contract through this implementation.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
-        public string Name =>
-            "Never";
+        public string Name => // Expose the name through this member.
+            "Never"; // Resolve the value returned as the name.
 
         public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-            StoppingDecision.Continue(
+            StoppingDecision.Continue( // Allow this search to proceed until another applicable limit stops it.
                 Name); // Supply Name as input 1 to Continue.
     } // End the fixture scope for NeverStoppingCriterion.
 } // End the fixture scope for AdvancedParameterSettingFreeHarmonySearchObjectTests.

@@ -13,7 +13,7 @@ if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path 
     throw "README quality: README.md is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
-$readme =
+$readme = # Set the readme for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $readmePath,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -27,8 +27,8 @@ function Test-HasTrailingWhitespace([string]$Line) { # Keep the work and tempora
         return $false # Return the stated value or end the helper on this control path.
     } # Complete the actions selected by whether the optional input is available.
 
-    $last =
-        $Line[$Line.Length - 1]
+    $last = # Set the last for the operations that follow.
+        $Line[$Line.Length - 1] # Compute the value assigned to the last.
 
     return ( # Return the stated value or end the helper on this control path.
         $last -eq ' ' -or
@@ -43,17 +43,17 @@ if (-not (Test-HasTrailingWhitespace "x ")) { # Check the stated validation prec
     throw "README quality self-test: trailing space was not detected." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$tabSelfTest =
-    "x" + [char]9
+$tabSelfTest = # Set the tab self test for the operations that follow.
+    "x" + [char]9 # Compute the value assigned to the tab self test.
 
 if (-not (Test-HasTrailingWhitespace $tabSelfTest)) { # Check the stated validation precondition.
     throw "README quality self-test: trailing tab was not detected." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$readmeLines =
-    $readme -split "`r?`n"
+$readmeLines = # Set the readme lines for the operations that follow.
+    $readme -split "`r?`n" # Compute the value assigned to the readme lines.
 
-for ($index = 0; $index -lt $readmeLines.Count; $index++) {
+for ($index = 0; $index -lt $readmeLines.Count; $index++) { # Set the index for the operations that follow.
     if (Test-HasTrailingWhitespace $readmeLines[$index]) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README quality: trailing whitespace at line {0}." -f
@@ -73,8 +73,8 @@ if ([regex]::IsMatch(
     throw "README quality: scientific component cards must live inside the Scientific components table." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-$algorithmSection =
-    [regex]::Match(
+$algorithmSection = # Set the algorithm section for the operations that follow.
+    [regex]::Match( # Compute the value assigned to the algorithm section.
         $readme,
         '(?ms)^## All algorithms\s*(?<body>.*?)(?=^## Scientific components\s*$)')
 
@@ -91,8 +91,8 @@ foreach ($cell in [regex]::Matches(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-$componentSection =
-    [regex]::Match(
+$componentSection = # Set the component section for the operations that follow.
+    [regex]::Match( # Compute the value assigned to the component section.
         $readme,
         '(?ms)^## Scientific components\s*(?<body>.*)\z')
 
@@ -116,10 +116,10 @@ foreach ($linkedTitle in @(
     "Advanced Ant Colony Optimization",
     "Memetic Algorithm Components"
 )) { # Finish collecting the input list before processing its entries.
-    $pattern =
-        '<a\s+href="[^"]+"><strong>' +
-        [regex]::Escape($linkedTitle) +
-        '</strong></a>'
+    $pattern = # Set the pattern for the operations that follow.
+        '<a\s+href="[^"]+"><strong>' + # Compute the value assigned to the pattern.
+        [regex]::Escape($linkedTitle) + # Run the Escape operation using the supplied arguments.
+        '</strong></a>' # Supply this markup fragment to the generated document.
 
     if (-not [regex]::IsMatch(
         $readme,
@@ -143,10 +143,10 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $algorithms = # Collect the records to inspect or render in the next stage.
-    @($catalog.algorithms)
+    @($catalog.algorithms) # Compute the value assigned to the algorithms.
 
-$publicCountMarker =
-    "$($algorithms.Count) public algorithms"
+$publicCountMarker = # Set the public count marker for the operations that follow.
+    "$($algorithms.Count) public algorithms" # Compute the value assigned to the public count marker.
 
 if (-not $readme.Contains($publicCountMarker)) { # Check that this source or generated artifact contains the required marker.
     throw "README quality: dynamic public-algorithm count marker '$publicCountMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -154,14 +154,14 @@ if (-not $readme.Contains($publicCountMarker)) { # Check that this source or gen
 
 $swarmCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $algorithms |
+        $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "swarm-intelligence"
         }
     ).Count
 
-$swarmCountMarker =
-    "$swarmCount swarm methods"
+$swarmCountMarker = # Set the swarm count marker for the operations that follow.
+    "$swarmCount swarm methods" # Compute the value assigned to the swarm count marker.
 
 if (-not $readme.Contains($swarmCountMarker)) { # Check that this source or generated artifact contains the required marker.
     throw "README quality: dynamic swarm count marker '$swarmCountMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -169,14 +169,14 @@ if (-not $readme.Contains($swarmCountMarker)) { # Check that this source or gene
 
 $evolutionaryCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $algorithms |
+        $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "evolutionary-methods"
         }
     ).Count
 
-$evolutionaryCountMarker =
-    "$evolutionaryCount evolutionary methods"
+$evolutionaryCountMarker = # Set the evolutionary count marker for the operations that follow.
+    "$evolutionaryCount evolutionary methods" # Compute the value assigned to the evolutionary count marker.
 
 if (-not $readme.Contains($evolutionaryCountMarker)) { # Check that this source or generated artifact contains the required marker.
     throw "README quality: dynamic evolutionary count marker '$evolutionaryCountMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -184,14 +184,14 @@ if (-not $readme.Contains($evolutionaryCountMarker)) { # Check that this source 
 
 $trajectoryCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        $algorithms |
+        $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "trajectory-based-methods"
         }
     ).Count
 
-$trajectoryCountMarker =
-    "$trajectoryCount trajectory methods"
+$trajectoryCountMarker = # Set the trajectory count marker for the operations that follow.
+    "$trajectoryCount trajectory methods" # Compute the value assigned to the trajectory count marker.
 
 if (-not $readme.Contains($trajectoryCountMarker)) { # Check that this source or generated artifact contains the required marker.
     throw "README quality: dynamic trajectory count marker '$trajectoryCountMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -205,14 +205,14 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
         throw "README quality: stable ID '$id' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    $cardPattern =
-        '(?is)<td\b[^>]*>' +
+    $cardPattern = # Set the card pattern for the operations that follow.
+        '(?is)<td\b[^>]*>' + # Compute the value assigned to the card pattern.
         '(?:(?!</td>).)*' +
-        '<a\s+href="[^"]+"><strong>[^<]+</strong></a>' +
+        '<a\s+href="[^"]+"><strong>[^<]+</strong></a>' + # Supply this markup fragment to the generated document.
         '(?:(?!</td>).)*' +
-        [regex]::Escape($id) +
+        [regex]::Escape($id) + # Run the Escape operation using the supplied arguments.
         '(?:(?!</td>).)*' +
-        '</td>'
+        '</td>' # Supply this markup fragment to the generated document.
 
     if (-not [regex]::IsMatch(
             $readme,
@@ -223,6 +223,6 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

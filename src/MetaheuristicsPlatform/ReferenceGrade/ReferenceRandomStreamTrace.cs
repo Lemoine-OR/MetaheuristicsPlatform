@@ -48,15 +48,15 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "The same named random stream ordinal cannot be registered twice."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        byte[] nameBytes = Encoding.UTF8.GetBytes(streamName.Trim());
-        byte[] payload = new byte[12 + nameBytes.Length];
+        byte[] nameBytes = Encoding.UTF8.GetBytes(streamName.Trim()); // Keep the name bytes local to the operation that uses it below.
+        byte[] payload = new byte[12 + nameBytes.Length]; // Keep the payload local to the operation that uses it below.
         BinaryPrimitives.WriteUInt64LittleEndian(payload.AsSpan(0, 8), MasterSeed);
         BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(8, 4), ordinal);
         nameBytes.AsSpan().CopyTo(payload.AsSpan(12));
 
-        byte[] hash = SHA256.HashData(payload);
+        byte[] hash = SHA256.HashData(payload); // Keep the hash local to the operation that uses it below.
         ulong seed = BinaryPrimitives.ReadUInt64LittleEndian(hash.AsSpan(0, 8)); // Compute the seed controlling the stochastic sequence once for the operations that follow.
-        _entries.Add(new ReferenceRandomStreamEntry(streamName.Trim(), ordinal, seed));
+        _entries.Add(new ReferenceRandomStreamEntry(streamName.Trim(), ordinal, seed)); // Retain the supplied entry in the destination collection.
         return seed; // Return the seed controlling the stochastic sequence to the caller.
     } // End DeriveSeed after resolving its result or failure path.
 } // End the scope of the members that make up ReferenceRandomStreamTrace.

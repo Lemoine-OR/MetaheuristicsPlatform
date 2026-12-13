@@ -12,8 +12,8 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
         if (swarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(swarmSize)); // Reject the invalid input or state before the remaining operation can use it.
         if ((uint)particleIndex >= (uint)swarmSize) throw new ArgumentOutOfRangeException(nameof(particleIndex)); // Reject the invalid input or state before the remaining operation can use it.
 
-        double exponent =
-            10.0 * particleIndex / (swarmSize - 1.0);
+        double exponent = // Keep the exponent local to the operation that uses it below.
+            10.0 * particleIndex / (swarmSize - 1.0); // Provide the initial value for the exponent.
 
         return // Return the computed value without retaining local intermediate state.
             0.05 + // Include this value in the accumulated sum.
@@ -35,7 +35,7 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
         double finalWeight) // The inertia weight at the end of the schedule.
     { // Prepare the local state needed to produce the result of InertiaWeight.
         if (maximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(maximumIterations)); // Handle the case where the iteration limit has no positive value.
-        double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0);
+        double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0); // Keep the progress local to the operation that uses it below.
         return initialWeight + (finalWeight - initialWeight) * progress; // Return the computed value without retaining local intermediate state.
     } // End InertiaWeight after resolving its result or failure path.
 } // End the scope of the members that make up ComprehensiveLearningPsoSchedule.

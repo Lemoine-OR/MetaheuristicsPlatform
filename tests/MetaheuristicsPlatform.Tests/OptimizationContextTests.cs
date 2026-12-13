@@ -7,9 +7,9 @@ namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the tes
 public sealed class OptimizationContextTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for OptimizationContextTests together.
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Context_TracksEvaluationsIterationsAndBest()
+    public void Context_TracksEvaluationsIterationsAndBest() // Verify the scenario for context tracks evaluations iterations and best.
     { // Set up the input and exercise the contract under test.
-        var descriptor = new MetaheuristicDescriptor
+        var descriptor = new MetaheuristicDescriptor // Keep the descriptor local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             Id = "test", // Set the id for later work on this path.
             Name = "Test Algorithm", // Set the constructed object's name before using it.
@@ -19,23 +19,23 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
             SearchSpaces = SearchSpaceKind.Continuous // Set the constructed object's search spaces before using it.
         }; // Keep the completed fixture settings together as one input.
 
-        var problem = new ScalarProblem();
-        var context = new OptimizationContext<double>(
+        var problem = new ScalarProblem(); // Keep the problem local to the operation that uses it below.
+        var context = new OptimizationContext<double>( // Keep the context local to the operation that uses it below.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             problem, // Pass the problem definition to OptimizationContext<double>.
             new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
             new MaxIterationsStoppingCriterion(2)); // Construct the value consumed as input 4 to OptimizationContext<double>.
 
         Assert.Equal(TimeSpan.Zero, context.State.Elapsed); // Compare the observed result with the fixture's expectation.
-        context.Start();
-        TimeSpan runningElapsed = context.State.Elapsed;
-        context.Evaluate(5.0);
+        context.Start(); // Publish the start of the run before its search steps proceed.
+        TimeSpan runningElapsed = context.State.Elapsed; // Keep the running elapsed local to the operation that uses it below.
+        context.Evaluate(5.0); // Evaluate this input using the supplied objective contract.
         context.CompleteIteration();
-        context.Evaluate(3.0);
+        context.Evaluate(3.0); // Evaluate this input using the supplied objective contract.
         context.CompleteIteration();
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
-        OptimizationResult<double> result = context.Complete(stop);
+        OptimizationResult<double> result = context.Complete(stop); // Keep the result local to the operation that uses it below.
 
         Assert.True(stop.ShouldStop); // Require the predicate for this scenario to hold.
         Assert.Equal(3.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
@@ -47,9 +47,9 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void EvaluationLimit_UsesCountBeforeReadingProblemSense()
+    public void EvaluationLimit_UsesCountBeforeReadingProblemSense() // Verify the scenario for evaluation limit uses count before reading problem sense.
     { // Set up the input and exercise the contract under test.
-        var descriptor = new MetaheuristicDescriptor
+        var descriptor = new MetaheuristicDescriptor // Keep the descriptor local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             Id = "evaluation-limit-test", // Set the id for later work on this path.
             Name = "Evaluation limit test", // Set the constructed object's name before using it.
@@ -60,7 +60,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         }; // Keep the completed fixture settings together as one input.
 
         OptimizationContext<double>? context = null; // Start without the context carrying run state and services; populate it only when the operation finds a suitable value.
-        var problem = new ScalarProblem
+        var problem = new ScalarProblem // Keep the problem local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
             OnSenseRead = () => context?.RegisterExternalProbeEvaluation(1.0) // Set the constructed object's on sense read before using it.
         }; // Keep the completed fixture settings together as one input.
@@ -69,7 +69,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
             problem, // Pass the problem definition to OptimizationContext<double>.
             new ImmutableSolutionCloner<double>(), // Construct the value consumed as input 3 to OptimizationContext<double>.
             new MaxEvaluationsStoppingCriterion(1)); // Construct the value consumed as input 4 to OptimizationContext<double>.
-        context.Start();
+        context.Start(); // Publish the start of the run before its search steps proceed.
 
         Assert.False(context.EvaluateStopping().ShouldStop); // Require the predicate for this rejection case to be false.
         Assert.Equal(1, context.State.Evaluations); // Compare the observed result with the fixture's expectation.
@@ -79,9 +79,9 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
     { // Keep scenario setup and checks for ScalarProblem together.
-        public Action? OnSenseRead { get; init; }
+        public Action? OnSenseRead { get; init; } // Expose the on sense read through this member.
 
-        public OptimizationSense Sense
+        public OptimizationSense Sense // Expose the sense through this member.
         { // Keep the property's read and write policies with its declaration.
             get
             { // Resolve the value exposed by this property.
