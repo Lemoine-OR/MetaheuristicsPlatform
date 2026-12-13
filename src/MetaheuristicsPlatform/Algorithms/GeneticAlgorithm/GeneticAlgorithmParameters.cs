@@ -34,34 +34,34 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 2)
-            throw new ArgumentOutOfRangeException(nameof(PopulationSize));
+        if (PopulationSize < 2) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (MaximumGenerations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
+        if (MaximumGenerations <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumGenerations)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (!double.IsFinite(CrossoverProbability) ||
+        if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(CrossoverProbability));
+                nameof(CrossoverProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(MutationProbability) ||
+        if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
             MutationProbability < 0.0 ||
             MutationProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MutationProbability));
+                nameof(MutationProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (EliteCount < 0 ||
+        if (EliteCount < 0 || // Reject the invalid input or state before the remaining operation can use it.
             EliteCount >= PopulationSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(EliteCount),
-                "EliteCount must be non-negative and strictly smaller than PopulationSize.");
+                nameof(EliteCount), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "EliteCount must be non-negative and strictly smaller than PopulationSize."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GeneticAlgorithmParameters.

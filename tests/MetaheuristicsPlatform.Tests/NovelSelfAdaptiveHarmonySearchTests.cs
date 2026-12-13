@@ -13,7 +13,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
     public void DescriptorUsesStableIdAndDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = new NovelSelfAdaptiveHarmonySearchOptimizer();
-        Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", optimizer.Descriptor.Id);
+        Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1155/2013/653749");
@@ -25,13 +25,13 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                CreateShortParameters(),
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(result.Statistics.Evaluations >= 2);
+        Assert.True(result.Statistics.Evaluations >= 2); // Require the predicate for this scenario to hold.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -49,8 +49,8 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
     { // Set up the input and exercise the contract under test.
         var instance =
             MetaheuristicFactory.Create<NovelSelfAdaptiveHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.NovelSelfAdaptiveHarmonySearch);
-        Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", instance.Descriptor.Id);
+                MetaheuristicAlgorithmIds.NovelSelfAdaptiveHarmonySearch); // Use MetaheuristicAlgorithmIds's novel self adaptive harmony search as an input to Create.
+        Assert.Equal("novel-self-adaptive-harmony-search-luo-2013", instance.Descriptor.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -60,7 +60,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
             0.8, // Supply the expected value from the fixture's contract.
             NovelSelfAdaptiveHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .GetHarmonyMemoryConsiderationRate(4),
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -75,10 +75,10 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsRejected()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<NotSupportedException>(() =>
+        Assert.Throws<NotSupportedException>(() => // Check how the operation rejects this invalid input or state.
             new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinear(OptimizationSense.Maximize),
-                CreateShortParameters(),
+                CreateLinear(OptimizationSense.Maximize), // Use the value computed by CreateLinear as an input to Optimize.
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
@@ -89,7 +89,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new NovelSelfAdaptiveHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            CreateShortParameters(),
+            CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.

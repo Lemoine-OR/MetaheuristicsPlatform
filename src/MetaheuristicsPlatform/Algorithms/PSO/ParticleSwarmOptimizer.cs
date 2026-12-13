@@ -33,7 +33,7 @@ public sealed class ParticleSwarmOptimizer :
                 MetaheuristicFamily.SwarmIntelligence,
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Swarm |
-                MetaheuristicMechanism.Adaptive,
+                MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -75,12 +75,12 @@ public sealed class ParticleSwarmOptimizer :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not
+        if (problem is not // Reject the invalid input or state before the remaining operation can use it.
             ISpanContinuousOptimizationProblem continuousProblem)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "The high-performance continuous PSO requires " +
-                "ISpanContinuousOptimizationProblem.");
+                "The high-performance continuous PSO requires " + // Include this value in the accumulated sum.
+                "ISpanContinuousOptimizationProblem."); // Include this value in the accumulated sum.
         } // Continue into the operation only when the guard permits it.
 
         OptimizationOptions runtimeOptions =
@@ -115,11 +115,11 @@ public sealed class ParticleSwarmOptimizer :
 
         IRandomSource topologyRandom =
             runtimeOptions.RandomSourceFactory.Create(
-                RandomStreamSeed.Derive(
-                    runtimeOptions.Seed,
-                    0x50534F5F544F504FUL)) ??
+                RandomStreamSeed.Derive( // Use the value computed by Derive as an input to Create.
+                    runtimeOptions.Seed, // Use runtimeOptions's seed as an input to Derive.
+                    0x50534F5F544F504FUL)) ?? // Use this fixed numeric input at argument 2 of Derive.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Random-source factory returned null for the topology stream.");
+                "Random-source factory returned null for the topology stream."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         double[] velocityLimits =
             CreateVelocityLimits( // Compute velocity limits from the inputs supplied in the following call.
@@ -178,7 +178,7 @@ public sealed class ParticleSwarmOptimizer :
         NeighborhoodGraphHolder graphHolder =
             new(); // Construct the value used for graph holder before invoking its consumers.
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -227,14 +227,14 @@ public sealed class ParticleSwarmOptimizer :
 
             if (parameters.InfluencePolicy is
                 CanonicalBestInfluencePolicy)
-            {
-                PsoNeighborhoodGuideCache.Fill(
+            { // Keep the work that depends on this condition within the guarded path.
+                PsoNeighborhoodGuideCache.Fill( // Initialize the selected region with a uniform value.
                     neighborhoodBestGuides,
                     socialContext,
                     parameters.Topology, // Use the configured topology for this operation.
                     parameters.MovementExecution, // Use the configured movement execution for this operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             MovePopulation(
                 buffers, // Pass the search workspace to MovePopulation.
@@ -258,7 +258,7 @@ public sealed class ParticleSwarmOptimizer :
                 context, // Pass the context carrying run state and services to CommitEvaluations.
                 buffers); // Pass the search workspace to CommitEvaluations.
 
-            algorithmState =
+            algorithmState = // Replace the algorithm state with the value returned by CreateIterationState.
                 CreateIterationState(
                     parameters, // Capture the method-specific settings in the state snapshot.
                     dimension); // Capture the number of decision coordinates in the state snapshot.
@@ -284,9 +284,9 @@ public sealed class ParticleSwarmOptimizer :
                 PsoTopologyDynamics.AdaptiveDynamic or
                 PsoTopologyDynamics.SelfOrganizing or
                 PsoTopologyDynamics.DynamicRandom)
-            {
-                graphHolder.Graph = null;
-            }
+            { // Keep the work that depends on this condition within the guarded path.
+                graphHolder.Graph = null; // Update the graph on the existing instance.
+            } // Rejoin the enclosing operation after handling this condition.
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.
 
@@ -304,10 +304,10 @@ public sealed class ParticleSwarmOptimizer :
             searchSpace.UpperBounds.ToArray(); // Compute the upper bound using the operation and inputs below.
 
         PsoRangeExecutor.ForParticles(
-            buffers.SwarmSize,
+            buffers.SwarmSize, // Use buffers's swarm size as an input to ForParticles.
             buffers.Dimension, // Pass the number of decision coordinates to ForParticles.
             parameters.MovementExecution, // Use the configured movement execution for this operation.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end; // Keep this pass within the range ending at end.
@@ -331,14 +331,14 @@ public sealed class ParticleSwarmOptimizer :
                          d++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the d index.
                         double maxInitialVelocity =
-                            (upper[d] - lower[d]) *
-                            parameters.InitialVelocityRangeFraction;
+                            (upper[d] - lower[d]) * // Use this value as a factor in the product.
+                            parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
                         velocity[d] = // Write the indexed entry from the particle velocity data into its indexed slot.
-                            ((2.0 *
-                              random.NextDouble()) -
-                             1.0) *
-                            maxInitialVelocity;
+                            ((2.0 * // Use this value as a factor in the product.
+                              random.NextDouble()) - // Draw the stochastic input from the current random source.
+                             1.0) * // Subtract this value from the first term.
+                            maxInitialVelocity; // Use the max initial velocity as a factor in the product.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the current indexed update before advancing particle.
             },
@@ -361,11 +361,11 @@ public sealed class ParticleSwarmOptimizer :
                 parameters); // Pass the method-specific settings to ResolveEvaluationCharacteristics.
 
         EvaluationExecutor.ForCandidates(
-            buffers.SwarmSize,
+            buffers.SwarmSize, // Use buffers's swarm size as an input to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             characteristics,
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end; // Keep this pass within the range ending at end.
@@ -382,7 +382,7 @@ public sealed class ParticleSwarmOptimizer :
                     buffers.CurrentFitness[particle] = // Store this step's value in the selected entry of buffers.CurrentFitness.
                         fitness;
 
-                    position.CopyTo(
+                    position.CopyTo( // Transfer the values in source order into the selected destination.
                         buffers.GetPersonalBestPosition( // Write the copied values into this destination while preserving source order.
                             particle)); // Pass the index of the particle being processed to GetPersonalBestPosition.
 
@@ -412,11 +412,11 @@ public sealed class ParticleSwarmOptimizer :
             problem.Sense;
 
         EvaluationExecutor.ForCandidates(
-            buffers.SwarmSize,
+            buffers.SwarmSize, // Use buffers's swarm size as an input to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             characteristics,
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end; // Keep this pass within the range ending at end.
@@ -438,11 +438,11 @@ public sealed class ParticleSwarmOptimizer :
                             particle];
 
                     if (double.IsNaN(personalBest) ||
-                        sense.IsBetter(
+                        sense.IsBetter( // Allow this alternative condition to satisfy the check.
                             fitness, // Pass the fitness data to IsBetter.
                             personalBest)) // Pass the particle's historical best state to IsBetter.
                     { // Enter the replacement path only for a better objective under the configured sense.
-                        position.CopyTo(
+                        position.CopyTo( // Transfer the values in source order into the selected destination.
                             buffers.GetPersonalBestPosition( // Write the copied values into this destination while preserving source order.
                                 particle)); // Pass the index of the particle being processed to GetPersonalBestPosition.
 
@@ -460,9 +460,9 @@ public sealed class ParticleSwarmOptimizer :
             PsoParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         if (parameters.EnableParallelObjectiveEvaluation)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return parameters.EvaluationExecution;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return new EvaluationExecutionOptions // Package this path's result using EvaluationExecutionOptions.
         { // Supply the configuration values before the constructed object is used.
@@ -477,9 +477,9 @@ public sealed class ParticleSwarmOptimizer :
             PsoParameters parameters) // Use the method-specific settings supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
         if (parameters.EnableParallelObjectiveEvaluation)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return problem.EvaluationCharacteristics;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         EvaluationCharacteristics source =
             problem.EvaluationCharacteristics;
@@ -520,8 +520,8 @@ public sealed class ParticleSwarmOptimizer :
     } // Return control to the caller after CommitEvaluations completes.
 
     private static void EnsureGraph(
-        NeighborhoodGraphHolder holder,
-        IPsoTopology topology,
+        NeighborhoodGraphHolder holder, // Receive the holder through the NeighborhoodGraphHolder contract.
+        IPsoTopology topology, // Receive the topology through the IPsoTopology contract.
         PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         long iteration, // Use the current iteration index supplied by the caller.
@@ -542,7 +542,7 @@ public sealed class ParticleSwarmOptimizer :
                 personalBestFitness: // Set the personal best fitness input explicitly for PsoTopologyContext.
                     buffers.PersonalBestFitness);
 
-        holder.Graph =
+        holder.Graph = // Update the graph on the existing instance.
             topology.CreateGraph(
                 topologyContext, // Carry the computed topology context into CreateGraph.
                 topologyRandom); // Carry the computed topology random into CreateGraph.
@@ -550,21 +550,21 @@ public sealed class ParticleSwarmOptimizer :
 
     private static void MovePopulation(
         PsoSwarmBuffers buffers, // Use the search workspace supplied by the caller.
-        PsoSocialContext socialContext,
+        PsoSocialContext socialContext, // Receive the social context through the PsoSocialContext contract.
         PsoParameters parameters, // Use the method-specific settings supplied by the caller.
-        PsoVelocityCoefficients dynamics,
+        PsoVelocityCoefficients dynamics, // Receive the dynamics through the PsoVelocityCoefficients contract.
         PsoParticleRandomStreams randomStreams, // Use the indexed random streams for this run supplied by the caller.
-        int[] neighborhoodBestGuides,
+        int[] neighborhoodBestGuides, // Receive the neighborhood best guides through the int[] contract.
         PsoBoundsCache bounds, // Use the applicable variable bounds supplied by the caller.
-        double[] velocityLimits,
-        double[] attractionScratch,
+        double[] velocityLimits, // Receive the velocity limits through the double[] contract.
+        double[] attractionScratch, // Receive the attraction scratch through the double[] contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for MovePopulation to the current operation.
         PsoRangeExecutor.ForParticles(
-            buffers.SwarmSize,
+            buffers.SwarmSize, // Use buffers's swarm size as an input to ForParticles.
             buffers.Dimension, // Pass the number of decision coordinates to ForParticles.
             parameters.MovementExecution, // Use the configured movement execution for this operation.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 PsoMovementKernel.UpdateRange(
                     start, // Carry the computed start into UpdateRange.
@@ -586,12 +586,12 @@ public sealed class ParticleSwarmOptimizer :
 
     private static double[] CreateVelocityLimits(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        double? rangeFraction)
+        double? rangeFraction) // Receive the range fraction through the double? contract.
     { // Prepare the inputs and configuration assembled by CreateVelocityLimits.
         if (!rangeFraction.HasValue)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return Array.Empty<double>();
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double[] limits =
             new double[searchSpace.Dimension]; // Reserve the ordered storage for limits before its entries are used.
@@ -607,8 +607,8 @@ public sealed class ParticleSwarmOptimizer :
              d++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the d index.
             limits[d] = // Store this step's value in the selected entry of limits.
-                (upper[d] - lower[d]) *
-                rangeFraction.Value;
+                (upper[d] - lower[d]) * // Use this value as a factor in the product.
+                rangeFraction.Value; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing d.
 
         return limits; // Pass the resulting limits back to the caller.

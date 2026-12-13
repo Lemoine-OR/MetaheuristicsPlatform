@@ -56,14 +56,14 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("WOA requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("WOA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         int n = parameters.PopulationSize;
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
-            throw new InvalidOperationException("WOA requires a positive dimension.");
+            throw new InvalidOperationException("WOA requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         double[][] whales = CreatePopulation(n, dimension);
         double[][] next = CreatePopulation(n, dimension);
@@ -79,11 +79,11 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new WhaleOptimizationAlgorithmState(
-            0,
+            0, // Supply this fixed value at argument 1 of WhaleOptimizationAlgorithmState.
             WhaleOptimizationAlgorithmPhase.Initialization,
             n, // Carry the computed n into WhaleOptimizationAlgorithmState.
-            2.0,
-            null);
+            2.0, // Supply this fixed value at argument 4 of WhaleOptimizationAlgorithmState.
+            null); // Supply this fixed value at argument 5 of WhaleOptimizationAlgorithmState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -109,13 +109,13 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
 
             double sourceTime = iteration - 1.0;
             double a =
-                2.0 -
-                sourceTime *
-                (2.0 / parameters.MaximumIterations);
+                2.0 - // Use this value as the starting value of the difference.
+                sourceTime * // Use the source time as a factor in the product.
+                (2.0 / parameters.MaximumIterations); // Use this value as a factor in the product.
 
             double a2 =
-                -1.0 -
-                sourceTime /
+                -1.0 - // Use this value as the starting value of the difference.
+                sourceTime / // Use the source time as the numerator.
                 parameters.MaximumIterations; // Use the configured iteration limit as the normalization divisor.
 
             state = new WhaleOptimizationAlgorithmState( // Update the current algorithm state for the current search step.
@@ -132,16 +132,16 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                 double coefficientA = 2.0 * a * r1 - a;
                 double coefficientC = 2.0 * r2;
                 double l =
-                    (a2 - 1.0) *
-                    context.Random.NextDouble() +
-                    1.0;
+                    (a2 - 1.0) * // Use this value as a factor in the product.
+                    context.Random.NextDouble() + // Draw the stochastic input from the current random source.
+                    1.0; // Include this value in the accumulated sum.
                 double p = context.Random.NextDouble();
 
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
-                    if (p < 0.5)
+                    if (p < 0.5) // Enter this case when the value reaches the lower side of the comparison boundary.
                     { // Keep the work that requires this condition separate from its alternative.
-                        if (Math.Abs(coefficientA) >= 1.0)
+                        if (Math.Abs(coefficientA) >= 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
                         { // Keep the work that requires this condition separate from its alternative.
                             int randomIndex = context.Random.NextInt32(n); // Record the random index for later lookup or update.
                             double randomLeader = whales[randomIndex][d];
@@ -149,7 +149,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                                 coefficientC * randomLeader - whales[i][d]);
 
                             next[i][d] = // Store this step's value in the selected entry of next[i].
-                                randomLeader -
+                                randomLeader - // Use the random leader as the starting value of the difference.
                                 coefficientA * distance;
                         } // Finish the selected case before the common continuation.
                         else // Select the alternative path when the preceding guard does not hold.
@@ -158,7 +158,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                                 coefficientC * leader[d] - whales[i][d]);
 
                             next[i][d] = // Store this step's value in the selected entry of next[i].
-                                leader[d] -
+                                leader[d] - // Use this value as the starting value of the difference.
                                 coefficientA * distance;
                         } // Finish the alternative path before continuing.
                     } // Finish the selected case before the common continuation.
@@ -168,9 +168,9 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
 
                         next[i][d] = // Store this step's value in the selected entry of next[i].
                             distance * // Use the computed distance in the multiplicative term.
-                            Math.Exp(parameters.SpiralConstant * l) *
-                            Math.Cos(2.0 * Math.PI * l) +
-                            leader[d];
+                            Math.Exp(parameters.SpiralConstant * l) * // Use this value as a factor in the product.
+                            Math.Cos(2.0 * Math.PI * l) + // Use this value as a factor in the product.
+                            leader[d]; // Include this value in the accumulated sum.
                     } // Finish the alternative path before continuing.
                 } // Finish the current indexed update before advancing d.
 
@@ -201,7 +201,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumWhaleOptimizationIterations",
                 "The configured WOA iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -229,6 +229,6 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("WOA requires finite objective values.");
+            throw new InvalidOperationException("WOA requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up WhaleOptimizationAlgorithmOptimizer.

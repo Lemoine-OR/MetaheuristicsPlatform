@@ -49,38 +49,38 @@ public sealed class ScatterSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (DiversificationPopulationSize <= 0)
-            throw new ArgumentOutOfRangeException(nameof(DiversificationPopulationSize));
+        if (DiversificationPopulationSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(DiversificationPopulationSize)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (ReferenceSetSize < 2)
-            throw new ArgumentOutOfRangeException(nameof(ReferenceSetSize));
+        if (ReferenceSetSize < 2) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(ReferenceSetSize)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (DiversificationPopulationSize < ReferenceSetSize)
+        if (DiversificationPopulationSize < ReferenceSetSize) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(DiversificationPopulationSize),
-                "The diversified population must be at least as large as the reference set.");
+                nameof(DiversificationPopulationSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "The diversified population must be at least as large as the reference set."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
 
-        if (QualityReferenceSetSize <= 0 ||
+        if (QualityReferenceSetSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             QualityReferenceSetSize >= ReferenceSetSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(QualityReferenceSetSize),
-                "The initial RefSet must reserve at least one position for quality and one for diversity.");
+                nameof(QualityReferenceSetSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "The initial RefSet must reserve at least one position for quality and one for diversity."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
 
-        if (!Enum.IsDefined(ReferenceSetRefreshMode))
-            throw new ArgumentOutOfRangeException(nameof(ReferenceSetRefreshMode));
+        if (!Enum.IsDefined(ReferenceSetRefreshMode)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(ReferenceSetRefreshMode)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (MaximumReferenceSetRebuilds < 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumReferenceSetRebuilds));
+        if (MaximumReferenceSetRebuilds < 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumReferenceSetRebuilds)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (RebuildDiversificationPopulationSize <= 0)
+        if (RebuildDiversificationPopulationSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(RebuildDiversificationPopulationSize));
+                nameof(RebuildDiversificationPopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ScatterSearchParameters.

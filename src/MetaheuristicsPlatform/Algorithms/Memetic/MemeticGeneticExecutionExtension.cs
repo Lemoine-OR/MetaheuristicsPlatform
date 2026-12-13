@@ -24,21 +24,21 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     private double _lastLocalSearchProbability;
 
     public MemeticGeneticExecutionExtension(
-        ILocalSearchProcedure<TSolution> localSearch,
-        IMemeticLocalSearchPolicy localSearchPolicy,
-        IMemeticLearningPolicy learningPolicy)
+        ILocalSearchProcedure<TSolution> localSearch, // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
+        IMemeticLocalSearchPolicy localSearchPolicy, // Receive the local search policy through the IMemeticLocalSearchPolicy contract.
+        IMemeticLearningPolicy learningPolicy) // Receive the learning policy through the IMemeticLearningPolicy contract.
     { // Establish the initial state of MemeticGeneticExecutionExtension.
         _localSearch =
             localSearch ??
-            throw new ArgumentNullException(nameof(localSearch));
+            throw new ArgumentNullException(nameof(localSearch)); // Supply the fallback when the preferred value is unavailable.
 
         _localSearchPolicy =
             localSearchPolicy ??
-            throw new ArgumentNullException(nameof(localSearchPolicy));
+            throw new ArgumentNullException(nameof(localSearchPolicy)); // Supply the fallback when the preferred value is unavailable.
 
         _learningPolicy =
             learningPolicy ??
-            throw new ArgumentNullException(nameof(learningPolicy));
+            throw new ArgumentNullException(nameof(learningPolicy)); // Supply the fallback when the preferred value is unavailable.
     } // Complete MemeticGeneticExecutionExtension construction after its initialization steps.
 
     public void Reset()
@@ -70,7 +70,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             _learningPolicy.Mode);
 
     public StoppingDecision ProcessCompletedGeneration(
-        List<GeneticPopulationMember<TSolution>> nextPopulation,
+        List<GeneticPopulationMember<TSolution>> nextPopulation, // Receive the next population through the List<GeneticPopulationMember<TSolution>> contract.
         in GeneticAlgorithmState state, // Use the current algorithm state supplied by the caller.
         OptimizationContext<TSolution> context, // Use the context carrying run state and services supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner, // Use the solution snapshot policy supplied by the caller.
@@ -87,10 +87,10 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 nextPopulation.Count); // Supply the largest value admitted by the projection.
 
         int offspringCount = // Track the offspring count separately from the candidate data.
-            nextPopulation.Count -
-            firstOffspringIndex;
+            nextPopulation.Count - // Use this value as the starting value of the difference.
+            firstOffspringIndex; // Subtract the first offspring index from the first term.
 
-        if (offspringCount <= 0)
+        if (offspringCount <= 0) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             return StoppingDecision.Continue( // Return the result of the operation configured by the following arguments.
                 "NoMemeticOffspring");
@@ -99,13 +99,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         int[]? ranks = null;
 
         if (_localSearchPolicy.RequiresRanking)
-        {
-            ranks =
+        { // Keep the work that depends on this condition within the guarded path.
+            ranks = // Replace the ranks with the value returned by BuildOffspringRanks.
                 BuildOffspringRanks(
                     nextPopulation,
                     firstOffspringIndex, // Use the current first offspring index for BuildOffspringRanks.
                     context.Problem.Sense); // Pass the configured optimization direction to BuildOffspringRanks.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         double bestObjective = // Compute the best objective recorded so far once for the operations that follow.
             BestObjective( // Compute the best objective recorded so far using the operation and inputs below.
@@ -122,13 +122,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 nextPopulation[index];
 
             int offspringIndex = // Record the offspring index for later lookup or update.
-                index -
-                firstOffspringIndex;
+                index - // Use the index as the starting value of the difference.
+                firstOffspringIndex; // Subtract the first offspring index from the first term.
 
             int offspringRank =
                 ranks is null // Resolve offspring rank using the condition that selects the appropriate value.
-                    ? offspringIndex
-                    : ranks[index];
+                    ? offspringIndex // Use this value when the preceding condition holds.
+                    : ranks[index]; // Use this alternative when the preceding condition fails.
 
             var policyContext =
                 new MemeticLocalSearchCandidateContext( // Construct the value used for policy context before invoking its consumers.
@@ -147,13 +147,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     policyContext,
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            if (!double.IsFinite(
-                    localSearchDecision.Probability) ||
+            if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
+                    localSearchDecision.Probability) || // Use localSearchDecision's probability as an input to IsFinite.
                 localSearchDecision.Probability < 0.0 ||
                 localSearchDecision.Probability > 1.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "The memetic local-search policy returned an invalid probability.");
+                    "The memetic local-search policy returned an invalid probability."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             _lastLocalSearchProbability =
@@ -164,49 +164,49 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
             TSolution phenotype =
                 solutionCloner.Clone( // Compute phenotype from the inputs supplied in the following call.
-                    member.Solution);
+                    member.Solution); // Use member's solution as an input to Clone.
 
             LocalSearchProcedureResult localResult =
                 _localSearch.Improve( // Compute local result from the inputs supplied in the following call.
                     ref phenotype, // Allow Improve to update phenotype in the caller's storage.
-                    member.Objective,
+                    member.Objective, // Use member's objective as an input to Improve.
                     context, // Pass the context carrying run state and services to Improve.
                     solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             _localSearchInvocations++;
-            _acceptedLocalSearchMoves +=
+            _acceptedLocalSearchMoves += // Accumulate this contribution in the accepted local search moves.
                 localResult.AcceptedMoves;
 
-            if (context.Problem.Sense.IsBetter(
-                    member.Objective,
-                    localResult.Fitness))
+            if (context.Problem.Sense.IsBetter( // Reject the invalid input or state before the remaining operation can use it.
+                    member.Objective, // Use member's objective as an input to IsBetter.
+                    localResult.Fitness)) // Use localResult's fitness as an input to IsBetter.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "A memetic local-search procedure returned a solution worse than its starting objective.");
+                    "A memetic local-search procedure returned a solution worse than its starting objective."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             bool improved =
                 context.Problem.Sense.IsBetter( // Compute improved from the inputs supplied in the following call.
-                    localResult.Fitness,
-                    member.Objective);
+                    localResult.Fitness, // Use localResult's fitness as an input to IsBetter.
+                    member.Objective); // Use member's objective as an input to IsBetter.
 
             if (improved)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 _successfulLocalSearches++;
 
                 if (double.IsFinite(member.Objective) &&
-                    double.IsFinite(localResult.Fitness))
+                    double.IsFinite(localResult.Fitness)) // Require this additional condition before taking the guarded path.
                 { // Handle the relevant numerical validity case before proceeding.
-                    _cumulativeLocalSearchGain +=
+                    _cumulativeLocalSearchGain += // Accumulate this contribution in the cumulative local search gain.
                         context.Problem.Sense ==
                         OptimizationSense.Minimize // Treat lower objective values as preferable.
-                            ? member.Objective -
-                              localResult.Fitness
-                            : localResult.Fitness -
-                              member.Objective;
+                            ? member.Objective - // Use this value when the preceding condition holds.
+                              localResult.Fitness // Subtract this value from the first term.
+                            : localResult.Fitness - // Use this alternative when the preceding condition fails.
+                              member.Objective; // Subtract this value from the first term.
                 } // Finish handling numerical validity before rejoining the common path.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             var learningContext =
                 new MemeticLearningContext( // Construct the value used for learning context before invoking its consumers.
@@ -218,18 +218,18 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 _learningPolicy.Decide( // Compute learning decision from the inputs supplied in the following call.
                     learningContext);
 
-            if (double.IsNaN(
-                    learningDecision.SelectionObjective))
+            if (double.IsNaN( // Reject the invalid input or state before the remaining operation can use it.
+                    learningDecision.SelectionObjective)) // Use learningDecision's selection objective as an input to IsNaN.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "The memetic learning policy returned NaN as its selection objective.");
+                    "The memetic learning policy returned NaN as its selection objective."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             nextPopulation[index] = // Store this step's value in the selected entry of nextPopulation.
                 new GeneticPopulationMember<TSolution>(
                     learningDecision.InheritImprovedPhenotype
-                        ? phenotype
-                        : member.Solution,
+                        ? phenotype // Use this value when the preceding condition holds.
+                        : member.Solution, // Use this alternative when the preceding condition fails.
                     learningDecision.SelectionObjective);
 
             if (localResult.StoppingDecision.ShouldStop)
@@ -250,7 +250,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     } // End ProcessCompletedGeneration after resolving its result or failure path.
 
     public void CompleteGeneration(
-        bool improvedGlobalBest)
+        bool improvedGlobalBest) // Receive the improved global best through the bool contract.
     { // Resolve the final state and accounting for this operation.
         if (improvedGlobalBest)
         { // Keep the work that requires this condition separate from its alternative.
@@ -271,13 +271,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             Enumerable // Compute the selected indices using the operation and inputs below.
                 .Range(
                     firstOffspringIndex, // Use the current first offspring index for Range.
-                    population.Count -
-                    firstOffspringIndex)
+                    population.Count - // Use this value as the starting value of the difference.
+                    firstOffspringIndex) // Subtract the first offspring index from the first term.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        Array.Sort(
+        Array.Sort( // Order the supplied entries before the next selection or lookup.
             indices, // Pass the selected indices to Sort.
-            (left, right) =>
+            (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
                 CompareObjectives(
                     population[left].Objective,
                     population[right].Objective,
@@ -321,8 +321,8 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     } // End BestObjective after resolving its result or failure path.
 
     private static int CompareObjectives(
-        double left,
-        double right,
+        double left, // Receive the left through the double contract.
+        double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right))

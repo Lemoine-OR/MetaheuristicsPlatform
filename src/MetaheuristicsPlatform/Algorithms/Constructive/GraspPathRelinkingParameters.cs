@@ -111,39 +111,39 @@ public sealed class GraspPathRelinkingParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(Alpha) || Alpha < 0.0 || Alpha > 1.0)
+        if (!double.IsFinite(Alpha) || Alpha < 0.0 || Alpha > 1.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(Alpha));
+            throw new ArgumentOutOfRangeException(nameof(Alpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (MaximumConstructionSteps <= 0)
+        if (MaximumConstructionSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
+            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (ElitePoolSize <= 0)
+        if (ElitePoolSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(ElitePoolSize));
+            throw new ArgumentOutOfRangeException(nameof(ElitePoolSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MinimumEliteDistance <= 0)
+        if (MinimumEliteDistance <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MinimumEliteDistance));
+            throw new ArgumentOutOfRangeException(nameof(MinimumEliteDistance)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumPathSteps <= 0)
+        if (MaximumPathSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumPathSteps));
+            throw new ArgumentOutOfRangeException(nameof(MaximumPathSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumEvolutionaryGenerations <= 0)
+        if (MaximumEvolutionaryGenerations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryGenerations));
+            throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryGenerations)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumEvolutionaryPathSteps <= 0)
+        if (MaximumEvolutionaryPathSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryPathSteps));
+            throw new ArgumentOutOfRangeException(nameof(MaximumEvolutionaryPathSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         CreatePathRelinkingExecutionOptions().Validate();

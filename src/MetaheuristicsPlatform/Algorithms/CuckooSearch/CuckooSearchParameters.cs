@@ -19,15 +19,15 @@ public sealed class CuckooSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (NestCount < 3)
-            throw new ArgumentOutOfRangeException(nameof(NestCount));
+        if (NestCount < 3) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NestCount)); // Stop this path and report the exception instead of returning a partial result.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
-        if (!double.IsFinite(DiscoveryProbability) ||
+        if (!double.IsFinite(DiscoveryProbability) || // Reject the invalid input or state before the remaining operation can use it.
             DiscoveryProbability <= 0.0 ||
             DiscoveryProbability >= 1.0)
-            throw new ArgumentOutOfRangeException(nameof(DiscoveryProbability));
-        if (!double.IsFinite(LevyScale) || LevyScale <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(LevyScale));
+            throw new ArgumentOutOfRangeException(nameof(DiscoveryProbability)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(LevyScale) || LevyScale <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(LevyScale)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up CuckooSearchParameters.

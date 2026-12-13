@@ -4,8 +4,8 @@ namespace MetaheuristicsPlatform.Classification;
 /// Bibliographic reference attached to an algorithm implementation or variant.
 /// </summary>
 public sealed record ScientificReference(
-    string Authors,
-    int Year,
-    string Title,
-    string? Venue = null,
-    string? Doi = null);
+    string Authors, // Receive the authors through the string contract.
+    int Year, // Receive the year through the int contract.
+    string Title, // Receive the title through the string contract.
+    string? Venue = null, // Receive the venue through the string? contract.
+    string? Doi = null); // Receive the doi through the string? contract.

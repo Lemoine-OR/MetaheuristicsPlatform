@@ -18,9 +18,9 @@ public sealed class CrowSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (!double.IsFinite(FlightLength) || FlightLength <= 0.0) throw new ArgumentOutOfRangeException(nameof(FlightLength));
-        if (!double.IsFinite(AwarenessProbability) || AwarenessProbability < 0.0 || AwarenessProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(AwarenessProbability));
+        if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(FlightLength) || FlightLength <= 0.0) throw new ArgumentOutOfRangeException(nameof(FlightLength)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(AwarenessProbability) || AwarenessProbability < 0.0 || AwarenessProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(AwarenessProbability)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up CrowSearchParameters.

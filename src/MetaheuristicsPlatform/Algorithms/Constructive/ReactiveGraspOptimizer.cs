@@ -19,8 +19,8 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
     /// <summary>Creates a Reactive GRASP composition.</summary>
     public ReactiveGraspOptimizer( // Creates a Reactive GRASP composition.
-        IGraspConstructionProcedure<TSolution> construction,
-        ILocalSearchProcedure<TSolution> localSearch)
+        IGraspConstructionProcedure<TSolution> construction, // Receive the construction through the IGraspConstructionProcedure<TSolution> contract.
+        ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of ReactiveGraspOptimizer.
         _construction =
             construction ?? throw new ArgumentNullException(nameof(construction));
@@ -37,18 +37,18 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Constructive |
-            MetaheuristicFamily.LocalSearch,
+            MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Constructive |
-            MetaheuristicMechanism.Neighborhood |
-            MetaheuristicMechanism.Adaptive,
+            MetaheuristicMechanism.Neighborhood | // Include this flag alongside the other capabilities described by the mask.
+            MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Mixed | // Include this representation in the descriptor's supported-space mask.
-            SearchSpaceKind.Continuous,
+            SearchSpaceKind.Continuous, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
@@ -127,9 +127,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            totalConstructionSteps +=
+            totalConstructionSteps += // Accumulate this contribution in the total construction steps.
                 constructionResult.ConstructionSteps;
-            totalGreedyScoreEvaluations +=
+            totalGreedyScoreEvaluations += // Accumulate this contribution in the total greedy score evaluations.
                 constructionResult.GreedyScoreEvaluations;
 
             state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
@@ -166,7 +166,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             fitness = localResult.Fitness; // Update the fitness data for the current search step.
-            totalAcceptedLocalMoves +=
+            totalAcceptedLocalMoves += // Accumulate this contribution in the total accepted local moves.
                 localResult.AcceptedMoves;
 
             if (localResult.StoppingDecision.ShouldStop)
@@ -181,7 +181,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     controller.ProbabilityUpdates);
 
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    localResult.StoppingDecision,
+                    localResult.StoppingDecision, // Use localResult's stopping decision as an input to Complete.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the termination handling within the positive stop branch.
 
@@ -212,7 +212,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         } // Finish the current indexed update before advancing outerIteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumReactiveGraspIterations",
                 "The configured Reactive GRASP outer-iteration limit was reached."),
             new ReactiveGraspState(
@@ -228,10 +228,10 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
 /// <summary>Observable Reactive GRASP state for callbacks and custom stopping criteria.</summary>
 public readonly record struct ReactiveGraspState(
-    int OuterIterationsCompleted,
-    long ConstructionSteps,
-    long GreedyScoreEvaluations,
-    long AcceptedLocalMoves,
-    double CurrentAlpha,
-    int DistinctAlphaValuesObserved,
-    int ProbabilityUpdates);
+    int OuterIterationsCompleted, // Receive the outer iterations completed through the int contract.
+    long ConstructionSteps, // Receive the construction steps through the long contract.
+    long GreedyScoreEvaluations, // Receive the greedy score evaluations through the long contract.
+    long AcceptedLocalMoves, // Receive the accepted local moves through the long contract.
+    double CurrentAlpha, // Receive the current alpha through the double contract.
+    int DistinctAlphaValuesObserved, // Receive the distinct alpha values observed through the int contract.
+    int ProbabilityUpdates); // Receive the probability updates through the int contract.

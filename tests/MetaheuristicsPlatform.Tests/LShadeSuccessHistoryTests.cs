@@ -24,7 +24,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                 memory.GetCrossoverProbability(i)); // Read the observed result to compare against the expectation.
 
             Assert.False( // Require the scenario's rejection or negative predicate to hold.
-                memory.IsCrossoverTerminal(i));
+                memory.IsCrossoverTerminal(i)); // Use the value computed by IsCrossoverTerminal as an input to False.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -38,7 +38,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
         memory.UpdateTerminalCrossover();
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            memory.IsCrossoverTerminal(0));
+            memory.IsCrossoverTerminal(0)); // Use the value computed by IsCrossoverTerminal as an input to True.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
@@ -49,7 +49,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             weightedLehmerMeanF: 0.7); // Set the weighted lehmer mean f input explicitly for Update.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            memory.IsCrossoverTerminal(0));
+            memory.IsCrossoverTerminal(0)); // Use the value computed by IsCrossoverTerminal as an input to True.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
@@ -81,11 +81,11 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                 CrossoverProbability: 0.9); // Set the crossover probability input explicitly for DeControlParameters.
 
         buffers.SetTrial(
-            0,
+            0, // Use this fixed numeric input at argument 1 of SetTrial.
             in first); // Pass first by read-only reference to SetTrial.
 
         buffers.SetTrial(
-            1,
+            1, // Use this fixed numeric input at argument 1 of SetTrial.
             in second); // Pass second by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -99,13 +99,13 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    0,
+                    0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
                     Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
                 new DeSelectionFeedback(
-                    1,
+                    1, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 7.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
@@ -118,15 +118,15 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             feedback);
 
         double expectedCr =
-            (0.25 * 0.3 * 0.3 +
+            (0.25 * 0.3 * 0.3 + // Use this value as the numerator.
              0.75 * 0.9 * 0.9) /
-            (0.25 * 0.3 +
+            (0.25 * 0.3 + // Use this denominator to scale the numerator.
              0.75 * 0.9);
 
         double expectedF =
-            (0.25 * 0.2 * 0.2 +
+            (0.25 * 0.2 * 0.2 + // Use this value as the numerator.
              0.75 * 0.8 * 0.8) /
-            (0.25 * 0.2 +
+            (0.25 * 0.2 + // Use this denominator to scale the numerator.
              0.75 * 0.8);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -164,7 +164,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                 CrossoverProbability: 0.0); // Set the crossover probability input explicitly for DeControlParameters.
 
         buffers.SetTrial(
-            0,
+            0, // Use this fixed numeric input at argument 1 of SetTrial.
             in zeroCr); // Pass zeroCr by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -178,7 +178,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    0,
+                    0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 2.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 1.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
@@ -191,6 +191,6 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
             feedback);
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            policy.Memory.IsCrossoverTerminal(0));
+            policy.Memory.IsCrossoverTerminal(0)); // Use the value computed by IsCrossoverTerminal as an input to True.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for LShadeSuccessHistoryTests.

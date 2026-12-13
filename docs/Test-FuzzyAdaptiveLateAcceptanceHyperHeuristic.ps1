@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         "docs\pages\algorithms\fuzzy-adaptive-late-acceptance-hh-jackson-ozcan-john-2014.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
@@ -44,4 +44,4 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host "Hyper-heuristic scientific contract GREEN: fuzzy-adaptive-late-acceptance-hh-jackson-ozcan-john-2014" -ForegroundColor Green
+Write-Host "Hyper-heuristic scientific contract GREEN: fuzzy-adaptive-late-acceptance-hh-jackson-ozcan-john-2014" -ForegroundColor Green # Emit the operation status to the runner log.

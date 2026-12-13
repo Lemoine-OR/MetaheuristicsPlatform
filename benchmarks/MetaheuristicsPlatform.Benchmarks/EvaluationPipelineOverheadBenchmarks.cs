@@ -23,20 +23,20 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
         _plain =
             new EvaluationPipeline<int, Box>(
                 new DelegateSolutionDecoder<int, Box>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new Box(candidate)),
                 new DelegateSolutionEvaluator<Box>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value * solution.Value),
                 characteristics);
 
         _instrumented =
             new EvaluationPipeline<int, Box>(
                 new DelegateSolutionDecoder<int, Box>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new Box(candidate)),
                 new DelegateSolutionEvaluator<Box>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value * solution.Value),
                 characteristics,
                 metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, Box>.

@@ -20,8 +20,8 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 12.5, 9.0);
 
-        Assert.True(policy.ShouldAccept(in context, random));
-        Assert.Equal(0, random.NextDoubleCalls);
+        Assert.True(policy.ShouldAccept(in context, random)); // Require the predicate for this scenario to hold.
+        Assert.Equal(0, random.NextDoubleCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -31,7 +31,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 12.5, 9.0);
 
-        Assert.False(policy.ShouldAccept(in context, new FixedRandomSource()));
+        Assert.False(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -39,13 +39,13 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     { // Set up the input and exercise the contract under test.
         var policy = new DemonAcceptancePolicy(2.0);
         var step = new TrajectoryStepResult(
-            true, true, true, false,
-            10.0, 7.0, 7.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 7.0, 7.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving);
 
         policy.CompleteTransition(OptimizationSense.Minimize, in step);
 
-        Assert.Equal(5.0, policy.Credit);
+        Assert.Equal(5.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -53,13 +53,13 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     { // Set up the input and exercise the contract under test.
         var policy = new DemonAcceptancePolicy(5.0);
         var step = new TrajectoryStepResult(
-            true, true, true, false,
-            10.0, 13.0, 13.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 13.0, 13.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening);
 
         policy.CompleteTransition(OptimizationSense.Minimize, in step);
 
-        Assert.Equal(2.0, policy.Credit);
+        Assert.Equal(2.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -67,13 +67,13 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     { // Set up the input and exercise the contract under test.
         var policy = new DemonAcceptancePolicy(2.0);
         var step = new TrajectoryStepResult(
-            false, true, false, false,
-            10.0, 13.0, 10.0,
+            false, true, false, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 13.0, 10.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening);
 
         policy.CompleteTransition(OptimizationSense.Minimize, in step);
 
-        Assert.Equal(2.0, policy.Credit);
+        Assert.Equal(2.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -83,18 +83,18 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         const double initialTotal = 10.0 + 4.0;
 
         var improve = new TrajectoryStepResult(
-            true, true, true, false,
-            10.0, 8.0, 8.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 8.0, 8.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving);
         policy.CompleteTransition(OptimizationSense.Minimize, in improve);
-        Assert.Equal(initialTotal, 8.0 + policy.Credit, 12);
+        Assert.Equal(initialTotal, 8.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
 
         var worsen = new TrajectoryStepResult(
-            true, true, true, false,
-            8.0, 11.0, 11.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            8.0, 11.0, 11.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening);
         policy.CompleteTransition(OptimizationSense.Minimize, in worsen);
-        Assert.Equal(initialTotal, 11.0 + policy.Credit, 12);
+        Assert.Equal(initialTotal, 11.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -106,15 +106,15 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         var reject = new TrajectoryAcceptanceContext(
             OptimizationSense.Maximize, 1, 10.0, 6.0, 12.0);
 
-        Assert.True(policy.ShouldAccept(in accept, new FixedRandomSource()));
-        Assert.False(policy.ShouldAccept(in reject, new FixedRandomSource()));
+        Assert.True(policy.ShouldAccept(in accept, new FixedRandomSource())); // Require the predicate for this scenario to hold.
+        Assert.False(policy.ShouldAccept(in reject, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
 
         var step = new TrajectoryStepResult(
-            true, true, true, false,
-            10.0, 8.0, 8.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 8.0, 8.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening);
         policy.CompleteTransition(OptimizationSense.Maximize, in step);
-        Assert.Equal(1.0, policy.Credit);
+        Assert.Equal(1.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -124,18 +124,18 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         const double initialTotal = -10.0 + 4.0;
 
         var improve = new TrajectoryStepResult(
-            true, true, true, false,
-            10.0, 12.0, 12.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 12.0, 12.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving);
         policy.CompleteTransition(OptimizationSense.Maximize, in improve);
-        Assert.Equal(initialTotal, -12.0 + policy.Credit, 12);
+        Assert.Equal(initialTotal, -12.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
 
         var worsen = new TrajectoryStepResult(
-            true, true, true, false,
-            12.0, 9.0, 9.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            12.0, 9.0, 9.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening);
         policy.CompleteTransition(OptimizationSense.Maximize, in worsen);
-        Assert.Equal(initialTotal, -9.0 + policy.Credit, 12);
+        Assert.Equal(initialTotal, -9.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -145,14 +145,14 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 7.0, 7.0);
 
-        Assert.True(policy.ShouldAccept(in context, new FixedRandomSource()));
+        Assert.True(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this scenario to hold.
 
         var step = new TrajectoryStepResult(
-            true, true, true, false,
-            10.0, 7.0, 7.0,
+            true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
+            10.0, 7.0, 7.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving);
         policy.CompleteTransition(OptimizationSense.Minimize, in step);
-        Assert.Equal(3.0, policy.Credit);
+        Assert.Equal(3.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -172,9 +172,9 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             new MaxEvaluationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0, result.BestSolution);
-        Assert.Equal(0, op.ApplyCalls);
-        Assert.Equal(0, op.UndoCalls);
+        Assert.Equal(0, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, op.ApplyCalls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, op.UndoCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -185,10 +185,10 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             MetaheuristicAlgorithmIds.DemonBasedAcceptance); // Read the observed result to compare against the expectation.
 
         var entry = MetaheuristicCatalog.GetRequired(
-            MetaheuristicAlgorithmIds.DemonBasedAcceptance);
+            MetaheuristicAlgorithmIds.DemonBasedAcceptance); // Use MetaheuristicAlgorithmIds's demon based acceptance as an input to GetRequired.
 
-        Assert.True(entry.RequiresComposition);
-        Assert.Equal("10.1002/9780470496916.ch2", entry.Doi);
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
+        Assert.Equal("10.1002/9780470496916.ch2", entry.Doi); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -252,7 +252,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         public bool TryEvaluateCandidateObjective(
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in int move,
+            in int move, // Receive the move through the int contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.

@@ -13,9 +13,9 @@ public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that e
     public void DescriptorFactoryAndDoiUseCanonicalIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new SpeciesBasedParticleSwarmOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2005.859468");
-        Assert.NotNull(MetaheuristicFactory.Create<SpeciesBasedParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm));
+        Assert.Equal(MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2005.859468"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<SpeciesBasedParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.SpeciesBasedParticleSwarm)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -45,16 +45,16 @@ public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that e
             positions, // Pass the particle coordinates to AssignSpeciesSeeds.
             fitness, // Pass the fitness data to AssignSpeciesSeeds.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            0.5);
+            0.5); // Use this fixed numeric input at argument 4 of AssignSpeciesSeeds.
 
-        Assert.Equal(0, seeds[0]);
-        Assert.Equal(0, seeds[1]);
-        Assert.Equal(2, seeds[2]);
+        Assert.Equal(0, seeds[0]); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, seeds[1]); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, seeds[2]); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new SpeciesBasedParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(6),
+            CreateSphere(6), // Use the value computed by CreateSphere as an input to Optimize.
             new SpeciesBasedPsoParameters { SwarmSize = 6, MaximumIterations = 2, SpeciesRadiusFraction = 0.2 }, // Bound the search effort so the fixture exercises a small, known run.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

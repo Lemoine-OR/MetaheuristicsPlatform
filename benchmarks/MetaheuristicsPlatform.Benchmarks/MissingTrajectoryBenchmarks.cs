@@ -104,7 +104,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
             _moves), _reactive);
 
     private OptimizationResult<int> Run<TParameters>(
-        IMetaheuristic<int, TParameters> optimizer,
+        IMetaheuristic<int, TParameters> optimizer, // Receive the optimizer through the IMetaheuristic<int, TParameters> contract.
         TParameters parameters) // Use the method-specific settings supplied by the caller.
         where TParameters : IMetaheuristicParameters
     { // Prepare the local state needed to produce the result of Run.
@@ -139,7 +139,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
     { // Keep scenario setup and checks for RingNeighborhood together.
         public bool TrySampleMove(in int solution, IRandomSource random, out int move)
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            move = Step(random.NextInt32(MoveCount));
+            move = Step(random.NextInt32(MoveCount)); // Replace the move with the value returned by Step.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
 
@@ -152,13 +152,13 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
 
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            if (_index == MoveCount)
+            if (_index == MoveCount) // Apply the case that requires these values to match.
             { // Apply the case selected by the size of the inputs or current state.
                 move = default;
                 return false;
             } // Finish processing the size-dependent case.
 
-            move = Step(_index++);
+            move = Step(_index++); // Replace the move with the value returned by Step.
             return true;
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for RingEnumerator.

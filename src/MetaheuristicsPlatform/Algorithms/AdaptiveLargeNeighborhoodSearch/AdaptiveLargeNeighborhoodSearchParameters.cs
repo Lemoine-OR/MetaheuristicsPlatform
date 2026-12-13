@@ -37,25 +37,25 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (DestructionSize <= 0) throw new ArgumentOutOfRangeException(nameof(DestructionSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (SegmentLength <= 0) throw new ArgumentOutOfRangeException(nameof(SegmentLength));
-        if (!double.IsFinite(ReactionFactor) || ReactionFactor < 0.0 || ReactionFactor > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(ReactionFactor));
-        if (!double.IsFinite(InitialOperatorWeight) || InitialOperatorWeight <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialOperatorWeight));
+        if (DestructionSize <= 0) throw new ArgumentOutOfRangeException(nameof(DestructionSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (SegmentLength <= 0) throw new ArgumentOutOfRangeException(nameof(SegmentLength)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(ReactionFactor) || ReactionFactor < 0.0 || ReactionFactor > 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(ReactionFactor)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(InitialOperatorWeight) || InitialOperatorWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialOperatorWeight)); // Stop this path and report the exception instead of returning a partial result.
         ValidateReward(GlobalBestReward, nameof(GlobalBestReward));
         ValidateReward(ImprovingReward, nameof(ImprovingReward));
         ValidateReward(AcceptedReward, nameof(AcceptedReward));
-        if (!double.IsFinite(InitialTemperature) || InitialTemperature <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialTemperature));
-        if (!double.IsFinite(CoolingRate) || CoolingRate <= 0.0 || CoolingRate > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(CoolingRate));
+        if (!double.IsFinite(InitialTemperature) || InitialTemperature <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialTemperature)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(CoolingRate) || CoolingRate <= 0.0 || CoolingRate > 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(CoolingRate)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateReward(double reward, string name)
     { // Check the preconditions handled by ValidateReward.
-        if (!double.IsFinite(reward) || reward < 0.0)
-            throw new ArgumentOutOfRangeException(name);
+        if (!double.IsFinite(reward) || reward < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodSearchParameters.

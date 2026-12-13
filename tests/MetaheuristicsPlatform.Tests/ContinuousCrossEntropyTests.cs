@@ -123,7 +123,7 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                    CreateSphere(2),
+                    CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                     new ContinuousCrossEntropyParameters
                     { // Supply the configuration values before the constructed object is used.
                         SampleCount = 8, // Set the constructed object's sample count before using it.
@@ -142,14 +142,14 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         ContinuousCrossEntropyOptimizer optimizer =
             MetaheuristicFactory.Create<ContinuousCrossEntropyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ContinuousCrossEntropy);
+                MetaheuristicAlgorithmIds.ContinuousCrossEntropy); // Use MetaheuristicAlgorithmIds's continuous cross entropy as an input to Create.
 
-        Assert.NotNull(optimizer);
+        Assert.NotNull(optimizer); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ContinuousCrossEntropyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(6),
+            CreateSphere(6), // Use the value computed by CreateSphere as an input to Optimize.
             new ContinuousCrossEntropyParameters
             { // Supply the configuration values before the constructed object is used.
                 SampleCount = 30, // Set the constructed object's sample count before using it.
@@ -181,8 +181,8 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

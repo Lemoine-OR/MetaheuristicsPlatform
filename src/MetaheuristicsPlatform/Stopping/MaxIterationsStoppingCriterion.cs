@@ -12,7 +12,7 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
     { // Establish the initial state of MaxIterationsStoppingCriterion.
         if (maxIterations <= 0) // Handle the case where the iteration limit has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maxIterations));
+            throw new ArgumentOutOfRangeException(nameof(maxIterations)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         MaxIterations = maxIterations;
@@ -30,6 +30,6 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the completed iteration count reaches the limit.
         state.Iteration >= MaxIterations
-            ? StoppingDecision.Stop(Name, $"Maximum number of iterations ({MaxIterations}) reached.")
-            : StoppingDecision.Continue(Name);
+            ? StoppingDecision.Stop(Name, $"Maximum number of iterations ({MaxIterations}) reached.") // Use this value when the preceding condition holds.
+            : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
 } // End the scope of the members that make up MaxIterationsStoppingCriterion.

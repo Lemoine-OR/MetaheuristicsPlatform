@@ -12,15 +12,15 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     public CompositeOptimizationCallback(params IOptimizationCallback<TSolution>[] callbacks) // Initializes the composite callback.
     { // Establish the initial state of CompositeOptimizationCallback.
         ArgumentNullException.ThrowIfNull(callbacks);
-        if (callbacks.Any(static callback => callback is null))
+        if (callbacks.Any(static callback => callback is null)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentException("Callback collection cannot contain null elements.", nameof(callbacks));
+            throw new ArgumentException("Callback collection cannot contain null elements.", nameof(callbacks)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _callbacks = callbacks;
 
         OptimizationCallbackEvents events = OptimizationCallbackEvents.None;
-        foreach (IOptimizationCallback<TSolution> callback in callbacks)
+        foreach (IOptimizationCallback<TSolution> callback in callbacks) // Process each callback from the supplied sequence.
         { // Handle the current callback from the input sequence.
             events |= callback.Events;
         } // Finish the current callback before advancing the sequence.
@@ -36,12 +36,12 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
     { // Limit intermediate state for OnEvent to the current operation.
         OptimizationCallbackEvents eventFlag = optimizationEvent.Kind.ToCallbackFlag();
 
-        foreach (IOptimizationCallback<TSolution> callback in _callbacks)
+        foreach (IOptimizationCallback<TSolution> callback in _callbacks) // Process each callback from the supplied sequence.
         { // Handle the current callback from the input sequence.
-            if ((callback.Events & eventFlag) != 0)
-            {
+            if ((callback.Events & eventFlag) != 0) // Handle the case where the compared values differ.
+            { // Keep the work that depends on this condition within the guarded path.
                 callback.OnEvent(in optimizationEvent);
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current callback before advancing the sequence.
     } // Return control to the caller after OnEvent completes.
 } // End the scope of the members that make up CompositeOptimizationCallback.

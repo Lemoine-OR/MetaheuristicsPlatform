@@ -155,6 +155,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

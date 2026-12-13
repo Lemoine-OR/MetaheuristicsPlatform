@@ -56,14 +56,14 @@ public sealed class SineCosineAlgorithmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("SCA requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("SCA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         int n = parameters.PopulationSize;
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
-            throw new InvalidOperationException("SCA requires a positive dimension.");
+            throw new InvalidOperationException("SCA requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         double[][] agents = CreatePopulation(n, dimension);
         double[][] next = CreatePopulation(n, dimension);
@@ -79,11 +79,11 @@ public sealed class SineCosineAlgorithmOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new SineCosineAlgorithmState(
-            0,
+            0, // Supply this fixed value at argument 1 of SineCosineAlgorithmState.
             SineCosineAlgorithmPhase.Initialization,
             n, // Carry the computed n into SineCosineAlgorithmState.
             parameters.InitialAmplitude, // Use the configured initial amplitude for this operation.
-            null);
+            null); // Supply this fixed value at argument 5 of SineCosineAlgorithmState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -109,8 +109,8 @@ public sealed class SineCosineAlgorithmOptimizer :
 
             double sourceTime = iteration - 1.0;
             double r1 =
-                parameters.InitialAmplitude *
-                (1.0 - sourceTime / parameters.MaximumIterations);
+                parameters.InitialAmplitude * // Use this value as a factor in the product.
+                (1.0 - sourceTime / parameters.MaximumIterations); // Use this value as a factor in the product.
 
             state = new SineCosineAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration - 1,
@@ -131,11 +131,11 @@ public sealed class SineCosineAlgorithmOptimizer :
 
                     double oscillation =
                         r4 < 0.5 // Resolve oscillation using the condition that selects the appropriate value.
-                            ? Math.Sin(r2)
-                            : Math.Cos(r2);
+                            ? Math.Sin(r2) // Use this value when the preceding condition holds.
+                            : Math.Cos(r2); // Use this alternative when the preceding condition fails.
 
                     next[i][d] = // Store this step's value in the selected entry of next[i].
-                        agents[i][d] +
+                        agents[i][d] + // Include this value in the accumulated sum.
                         r1 * oscillation * distance;
                 } // Finish the current indexed update before advancing d.
 
@@ -166,7 +166,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumSineCosineIterations",
                 "The configured SCA iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -194,6 +194,6 @@ public sealed class SineCosineAlgorithmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("SCA requires finite objective values.");
+            throw new InvalidOperationException("SCA requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up SineCosineAlgorithmOptimizer.

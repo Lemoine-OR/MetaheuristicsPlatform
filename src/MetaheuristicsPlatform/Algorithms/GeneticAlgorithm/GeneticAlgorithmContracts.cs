@@ -29,8 +29,8 @@ public sealed class GeneticPopulationMember<TSolution>
 /// Two complete offspring produced by one crossover event.
 /// </summary>
 public readonly record struct GeneticOffspringPair<TSolution>(
-    TSolution First,
-    TSolution Second);
+    TSolution First, // Receive the first through the TSolution contract.
+    TSolution Second); // Receive the second through the TSolution contract.
 
 /// <summary>
 /// Creates one complete initial population member.
@@ -157,7 +157,7 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     { // Establish the initial state of DelegateGeneticPopulationInitializer.
         _initializer =
             initializer ??
-            throw new ArgumentNullException(nameof(initializer));
+            throw new ArgumentNullException(nameof(initializer)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticPopulationInitializer construction after its initialization steps.
 
     /// <summary>Produces a starting solution for the supplied problem.</summary>
@@ -185,7 +185,7 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
     { // Establish the initial state of DelegateGeneticParentSelectionMethod.
         _selection =
             selection ??
-            throw new ArgumentNullException(nameof(selection));
+            throw new ArgumentNullException(nameof(selection)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticParentSelectionMethod construction after its initialization steps.
 
     /// <summary>Selects a parent from the current genetic population.</summary>
@@ -215,7 +215,7 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
     { // Establish the initial state of DelegateGeneticCrossoverMethod.
         _crossover =
             crossover ??
-            throw new ArgumentNullException(nameof(crossover));
+            throw new ArgumentNullException(nameof(crossover)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Combines two parent representations using the configured crossover.</summary>
@@ -251,7 +251,7 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
     { // Establish the initial state of DelegateGeneticMutationMethod.
         _mutation =
             mutation ??
-            throw new ArgumentNullException(nameof(mutation));
+            throw new ArgumentNullException(nameof(mutation)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateGeneticMutationMethod construction after its initialization steps.
 
     /// <summary>Applies the candidate mutation used by the genetic search.</summary>

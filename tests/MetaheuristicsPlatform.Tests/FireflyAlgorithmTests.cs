@@ -31,8 +31,8 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Minimize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Minimize), // Use OptimizationSense's minimize as an input to CreateLinearProblem.
                 new FireflyParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
@@ -59,8 +59,8 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Minimize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Minimize), // Use OptimizationSense's minimize as an input to CreateLinearProblem.
                 new FireflyParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
@@ -87,7 +87,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateConstantProblem(3),
+                CreateConstantProblem(3), // Use the value computed by CreateConstantProblem as an input to Optimize.
                 new FireflyParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
@@ -108,8 +108,8 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FireflyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Maximize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
                 new FireflyParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 2, // Fix the initial population size for this scenario.
@@ -173,7 +173,7 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         FireflyOptimizer optimizer =
             MetaheuristicFactory.Create<FireflyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.Firefly);
+                MetaheuristicAlgorithmIds.Firefly); // Use MetaheuristicAlgorithmIds's firefly as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             optimizer);
@@ -234,8 +234,8 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

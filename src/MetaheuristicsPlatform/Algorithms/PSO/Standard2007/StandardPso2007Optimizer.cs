@@ -58,12 +58,12 @@ public sealed class StandardPso2007Optimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("SPSO-2007 requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("SPSO-2007 requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         int n = parameters.ResolveSwarmSize(dimension);
-        if (n <= 1) throw new InvalidOperationException("SPSO-2007 requires at least two particles.");
+        if (n <= 1) throw new InvalidOperationException("SPSO-2007 requires at least two particles."); // Reject the invalid input or state before the remaining operation can use it.
 
         double[] lower = searchSpace.LowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
         double[] upper = searchSpace.UpperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
@@ -79,7 +79,7 @@ public sealed class StandardPso2007Optimizer :
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new StandardPso2007State(
-            0, n, parameters.ExpectedInformerCount, null);
+            0, n, parameters.ExpectedInformerCount, null); // Supply this fixed value at argument 1 of StandardPso2007State.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
@@ -89,9 +89,9 @@ public sealed class StandardPso2007Optimizer :
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                    (lower[d] - positions[particle][d]) +
-                    context.Random.NextDouble() *
-                    (upper[d] - lower[d]);
+                    (lower[d] - positions[particle][d]) + // Include this value in the accumulated sum.
+                    context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (upper[d] - lower[d]); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
@@ -129,12 +129,12 @@ public sealed class StandardPso2007Optimizer :
                 { // Process the current item selected by the d index.
                     velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                         parameters.InertiaWeight * velocities[particle][d] +
-                        parameters.AccelerationCoefficient *
-                            context.Random.NextDouble() *
-                            (personalBest[particle][d] - positions[particle][d]) +
-                        parameters.AccelerationCoefficient *
-                            context.Random.NextDouble() *
-                            (personalBest[neighborhoodBest][d] - positions[particle][d]);
+                        parameters.AccelerationCoefficient * // Use this value as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (personalBest[particle][d] - positions[particle][d]) + // Use this value as a factor in the product.
+                        parameters.AccelerationCoefficient * // Use this value as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (personalBest[neighborhoodBest][d] - positions[particle][d]); // Use this value as a factor in the product.
 
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
@@ -155,7 +155,7 @@ public sealed class StandardPso2007Optimizer :
             } // Finish the current indexed update before advancing particle.
 
             globalBestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the global best index before downstream comparisons or updates.
-            globalBestFitness = personalBestFitness[globalBestIndex];
+            globalBestFitness = personalBestFitness[globalBestIndex]; // Refresh the global best fitness from the selected indexed value.
 
             if (!problem.Sense.IsBetter(globalBestFitness, previousGlobalBest))
                 RandomizeInformerGraph(informs, parameters.ExpectedInformerCount, context);
@@ -171,21 +171,21 @@ public sealed class StandardPso2007Optimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumSpso2007Iterations",
                 "The configured SPSO-2007 iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static void RandomizeInformerGraph(
-        bool[][] informs,
-        int informingAttempts,
+        bool[][] informs, // Receive the informs through the bool[][] contract.
+        int informingAttempts, // Receive the informing attempts through the int contract.
         OptimizationContext<double[]> context) // Use the context carrying run state and services supplied by the caller.
     { // Limit intermediate state for RandomizeInformerGraph to the current operation.
         int n = informs.Length;
 
         for (int source = 0; source < n; source++)
-            Array.Clear(informs[source]);
+            Array.Clear(informs[source]); // Discard the previous contents before this storage is reused.
 
         for (int source = 0; source < n; source++)
         { // Process the current item selected by the source index.
@@ -201,20 +201,20 @@ public sealed class StandardPso2007Optimizer :
 
     private static int NextIndex(
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
-        int count)
+        int count) // Receive the count through the int contract.
     { // Prepare the local state needed to produce the result of NextIndex.
         int index =
             (int)(context.Random.NextDouble() * count);
 
         return index >= count // Choose the caller-visible result according to the condition below.
-            ? count - 1
-            : index;
+            ? count - 1 // Use this value when the preceding condition holds.
+            : index; // Use this alternative when the preceding condition fails.
     } // End NextIndex after resolving its result or failure path.
 
     private static int BestInformerForTarget(
         int target, // Use the target candidate index supplied by the caller.
-        bool[][] informs,
-        ReadOnlySpan<double> personalBestFitness,
+        bool[][] informs, // Receive the informs through the bool[][] contract.
+        ReadOnlySpan<double> personalBestFitness, // Receive the personal best fitness through the ReadOnlySpan<double> contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestInformerForTarget.
         int best = target; // Keep the best available while comparing subsequent candidates.
@@ -226,9 +226,9 @@ public sealed class StandardPso2007Optimizer :
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             if (!found ||
-                sense.IsBetter(
-                    personalBestFitness[source],
-                    personalBestFitness[best]))
+                sense.IsBetter( // Allow this alternative condition to satisfy the check.
+                    personalBestFitness[source], // Pass the selected entry from personalBestFitness to IsBetter.
+                    personalBestFitness[best])) // Pass the selected entry from personalBestFitness to IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.
                 best = source; // Update the best solution retained so far for the current search step.
                 found = true;
@@ -268,6 +268,6 @@ public sealed class StandardPso2007Optimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("SPSO-2007 requires finite objective values.");
+            throw new InvalidOperationException("SPSO-2007 requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up StandardPso2007Optimizer.

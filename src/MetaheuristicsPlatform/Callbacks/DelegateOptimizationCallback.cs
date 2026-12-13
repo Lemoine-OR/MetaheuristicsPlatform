@@ -9,8 +9,8 @@ public sealed class DelegateOptimizationCallback<TSolution> : IOptimizationCallb
 
     /// <summary>Initializes a delegate callback.</summary>
     public DelegateOptimizationCallback( // Initializes a delegate callback.
-        OptimizationEventHandler<TSolution> handler,
-        OptimizationCallbackEvents events = OptimizationCallbackEvents.All)
+        OptimizationEventHandler<TSolution> handler, // Receive the handler through the OptimizationEventHandler<TSolution> contract.
+        OptimizationCallbackEvents events = OptimizationCallbackEvents.All) // Receive the events through the OptimizationCallbackEvents contract.
     { // Establish the initial state of DelegateOptimizationCallback.
         _handler = handler ?? throw new ArgumentNullException(nameof(handler));
         Events = events;

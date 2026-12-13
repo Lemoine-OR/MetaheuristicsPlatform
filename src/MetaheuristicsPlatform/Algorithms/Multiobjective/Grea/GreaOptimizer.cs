@@ -46,7 +46,7 @@ public sealed class GreaOptimizer :
         IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
                 options, // Use the configured execution controls when building the requested state or component.
-                out ulong seed);
+                out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
@@ -59,8 +59,8 @@ public sealed class GreaOptimizer :
 
         double mutationProbability =
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
-                ? 1.0 / problem.SearchSpace.Dimension
-                : parameters.MutationProbability;
+                ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+                : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -76,8 +76,8 @@ public sealed class GreaOptimizer :
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
-            while (offspring.Count <
-                   parameters.PopulationSize)
+            while (offspring.Count < // Recheck the continuation condition before performing another pass.
+                   parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
@@ -93,8 +93,8 @@ public sealed class GreaOptimizer :
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                        first.Position,
-                        second.Position,
+                        first.Position, // Use first's position as an input to SbxChild.
+                        second.Position, // Use second's position as an input to SbxChild.
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -110,7 +110,7 @@ public sealed class GreaOptimizer :
                 problem.SearchSpace.Clamp(child);
 
                 offspring.Add(
-                    MultiobjectiveToolkit.Evaluate(
+                    MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child,
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
@@ -119,8 +119,8 @@ public sealed class GreaOptimizer :
             List<MoCandidate> union =
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
-            union.AddRange(population);
-            union.AddRange(offspring);
+            union.AddRange(population); // Append the supplied group of entries in one operation.
+            union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
                 EnvironmentalSelection(
@@ -131,9 +131,9 @@ public sealed class GreaOptimizer :
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(
+            MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
                 population, // Pass the parent population to ResultFront.
-                problem.ObjectiveSenses),
+                problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
@@ -141,7 +141,7 @@ public sealed class GreaOptimizer :
 
     private static void AssignGridFitness(
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
-        int divisions,
+        int divisions, // Receive the divisions through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignGridFitness to the current operation.
         Dictionary<string, int> density = new();
@@ -152,7 +152,7 @@ public sealed class GreaOptimizer :
         { // Process the current item selected by the i index.
             double[] normalized =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Compute normalized from the inputs supplied in the following call.
-                    population[i],
+                    population[i], // Pass the selected entry from population to NormalizeObjectives.
                     population, // Pass the parent population to NormalizeObjectives.
                     senses); // Pass the directions for the objective coordinates to NormalizeObjectives.
 
@@ -166,12 +166,12 @@ public sealed class GreaOptimizer :
                 coordinates[objective] = // Write the indexed entry from the coordinate values into its indexed slot.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         (int)Math.Floor( // Project this proposed value into the permitted interval.
-                            normalized[objective] *
-                            divisions),
+                            normalized[objective] * // Use this value as a factor in the product.
+                            divisions), // Use the divisions as a factor in the product.
                         0, // Supply the smallest value admitted by the projection.
                         divisions - 1); // Supply the largest value admitted by the projection.
 
-                rank += coordinates[objective];
+                rank += coordinates[objective]; // Accumulate this contribution in the rank.
             } // Finish the current indexed update before advancing objective.
 
             string cell =
@@ -183,26 +183,26 @@ public sealed class GreaOptimizer :
             gridRanks[i] = rank; // Store this step's value in the selected entry of gridRanks.
 
             density[cell] = // Store this step's value in the selected entry of density.
-                density.TryGetValue(
+                density.TryGetValue( // Look up the requested key and use the success flag before reading its value.
                     cell,
-                    out int count)
-                    ? count + 1
-                    : 1;
+                    out int count) // Receive the count produced by TryGetValue in this scope.
+                    ? count + 1 // Use this value when the preceding condition holds.
+                    : 1; // Use this alternative when the preceding condition fails.
         } // Finish the current indexed update before advancing i.
 
         for (int i = 0; i < population.Count; i++)
         { // Process the current item selected by the i index.
             double convergence =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Compute convergence from the inputs supplied in the following call.
-                    population[i],
+                    population[i], // Pass the selected entry from population to NormalizeObjectives.
                     population, // Pass the parent population to NormalizeObjectives.
                     senses) // Pass the directions for the objective coordinates to NormalizeObjectives.
                 .Sum();
 
-            population[i].Fitness =
-                gridRanks[i] +
-                density[cells[i]] /
-                    (double)Math.Max(
+            population[i].Fitness = // Update the fitness on the existing instance.
+                gridRanks[i] + // Include this value in the accumulated sum.
+                density[cells[i]] / // Use this value as the numerator.
+                    (double)Math.Max( // Use this denominator to scale the numerator.
                         population.Count, // Use this as the first value in the max comparison.
                         1) + // Compare against this second value before choosing the max.
                 1e-6 * convergence;
@@ -210,9 +210,9 @@ public sealed class GreaOptimizer :
     } // Return control to the caller after AssignGridFitness completes.
 
     private static List<MoCandidate> EnvironmentalSelection(
-        IReadOnlyList<MoCandidate> union,
-        int size,
-        int divisions,
+        IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
+        int size, // Receive the size through the int contract.
+        int divisions, // Receive the divisions through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<MoCandidate> working =

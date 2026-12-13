@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
-        Join-Path $Root $Relative
+        Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Artificial Bee Colony validation: missing '$Relative'." # Report the missing path as a validation failure.
@@ -41,7 +41,7 @@ foreach ($relative in @(
     } # Continue only after the required path has been found.
 }
 
-$source =
+$source = # Keep the current input text available for the checks or transformations below.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs"
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -99,6 +99,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Artificial Bee Colony validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

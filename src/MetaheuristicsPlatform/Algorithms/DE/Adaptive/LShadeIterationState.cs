@@ -26,10 +26,10 @@ public readonly record struct LShadeIterationState(
     /// <summary>Fraction of the evaluation budget consumed, clamped to the unit interval.</summary>
     public double EvaluationProgress =>
         MaximumFunctionEvaluations <= 0
-            ? 0.0
-            : Math.Clamp(
+            ? 0.0 // Use this value when the preceding condition holds.
+            : Math.Clamp( // Use this alternative when the preceding condition fails.
                 (double)FunctionEvaluations / // Project this proposed value into the permitted interval.
-                MaximumFunctionEvaluations,
+                MaximumFunctionEvaluations, // Use this denominator to scale the numerator.
                 0.0, // Supply the smallest value admitted by the projection.
                 1.0); // Supply the largest value admitted by the projection.
 } // End the scope of the members that make up LShadeIterationState.

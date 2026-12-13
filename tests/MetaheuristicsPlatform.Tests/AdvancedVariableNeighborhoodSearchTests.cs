@@ -14,7 +14,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
         var second = new CountingPerturbation(static (ref int x) => x = 10);
 
         var optimizer = new ReducedVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] { first, second });
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -24,18 +24,18 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal("MaximumReducedVnsCycles", result.StopDecision.Criterion);
-        Assert.Equal(2, first.Calls);
-        Assert.Equal(2, second.Calls);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumReducedVnsCycles", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, first.Calls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, second.Calls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void GvnsUsesVariableNeighborhoodDescentAsImprovementPhase()
     { // Set up the input and exercise the contract under test.
         var optimizer = new GeneralVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 5)
@@ -44,7 +44,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             { // List the values in the order expected by the receiving operation.
                 new ConditionalLocalSearch(5, 8),
                 new ConditionalLocalSearch(8, 10)
-            });
+            }); // Complete the initialized argument before invoking the surrounding operation.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(10),
@@ -57,22 +57,22 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal("MaximumGeneralVnsCycles", result.StopDecision.Criterion);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumGeneralVnsCycles", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void SvnsAcceptsWorseDistantCandidateAndEscapesValley()
     { // Set up the input and exercise the contract under test.
         var optimizer = new SkewedVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(
-                    static (ref int x) =>
+                    static (ref int x) => // Supply a callback that the enclosing operation invokes with its current input.
                     { // List the expected fixture values in the order they are consumed.
-                        if (x < 2)
+                        if (x < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
                         { // List the expected fixture values in the order they are consumed.
                             x++;
                         } // Complete the ordered fixture data before the next operation.
@@ -92,16 +92,16 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(2, result.BestSolution);
-        Assert.Equal(-10.0, result.BestFitness, 12);
-        Assert.Equal("MaximumSkewedVnsCycles", result.StopDecision.Criterion);
+        Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(-10.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumSkewedVnsCycles", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void SvnsWithZeroAlphaRejectsStrictlyWorseRecentering()
     { // Set up the input and exercise the contract under test.
         var optimizer = new SkewedVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 1)
@@ -120,15 +120,15 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
+        Assert.Equal(0, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void SvnsRejectsInvalidDomainDistance()
     { // Set up the input and exercise the contract under test.
         var optimizer = new SkewedVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 1)
@@ -136,7 +136,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             new IdentityLocalSearch(),
             new InvalidDistance());
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new ThreePointValleyProblem(),
                 new SkewedVariableNeighborhoodSearchParameters
@@ -180,23 +180,23 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedVnsRequiresItsCompositionComponents()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new ReducedVariableNeighborhoodSearchOptimizer<int>(
-                Initial(0),
-                Array.Empty<ISolutionPerturbation<int>>()));
+                Initial(0), // Use the value computed by Initial as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
+                Array.Empty<ISolutionPerturbation<int>>())); // Use the value computed by Empty as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new GeneralVariableNeighborhoodSearchOptimizer<int>(
-                Initial(0),
+                Initial(0), // Use the value computed by Initial as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
                 new ISolutionPerturbation<int>[]
                 { // List the values in the order expected by the receiving operation.
                     Perturb(static (ref int _) => { })
                 }, // Complete the ordered fixture data before the next operation.
-                Array.Empty<ILocalSearchProcedure<int>>()));
+                Array.Empty<ILocalSearchProcedure<int>>())); // Use the value computed by Empty as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
 
-        Assert.Throws<ArgumentNullException>(() =>
+        Assert.Throws<ArgumentNullException>(() => // Check how the operation rejects this invalid input or state.
             new SkewedVariableNeighborhoodSearchOptimizer<int>(
-                Initial(0),
+                Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
                 new ISolutionPerturbation<int>[]
                 { // List the values in the order expected by the receiving operation.
                     Perturb(static (ref int _) => { })
@@ -208,7 +208,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     [Fact] // Run this scenario once with its fixed fixture.
     public void CatalogContainsAdvancedVariableNeighborhoodStableIds()
     { // Set up the input and exercise the contract under test.
-        foreach (string id in new[]
+        foreach (string id in new[] // Process each id from the supplied sequence.
                  { // List the values in the order expected by the receiving operation.
                      "reduced-variable-neighborhood-search",
                      "general-variable-neighborhood-search",
@@ -216,8 +216,8 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
                  }) // Complete the ordered fixture data before the next operation.
         { // Handle the current id from the input sequence.
             MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
-            Assert.Equal(id, entry.Id);
-            Assert.True(entry.RequiresComposition);
+            Assert.Equal(id, entry.Id); // Compare the observed result with the fixture's expectation.
+            Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
         } // Finish the current id before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
@@ -241,14 +241,14 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     public void AdvancedVnsDescriptorsCarryCanonicalReferences()
     { // Set up the input and exercise the contract under test.
         var rvns = new ReducedVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
-            });
+            }); // Complete the initialized argument before invoking the surrounding operation.
 
         var svns = new SkewedVariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
@@ -313,14 +313,14 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
-            if (solution != _from)
-            {
+            if (solution != _from) // Handle the case where the compared values differ.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                    0,
+                    0, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                    StoppingDecision.Continue("LocalOptimum"));
-            }
+                    StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             double candidateFitness = context.Evaluate(_to); // Compute the proposed fitness once for the operations that follow.
 
@@ -328,18 +328,18 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             { // Enter the replacement path only for a better objective under the configured sense.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                    0,
+                    0, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                    StoppingDecision.Continue("LocalOptimum"));
+                    StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
             } // Keep the improvement update within the successful comparison branch.
 
             solution = _to; // Update the solution representation for the current search step.
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 candidateFitness, // Pass the proposed fitness to LocalSearchProcedureResult.
-                1,
+                1, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("LocalOptimum"));
+                StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for ConditionalLocalSearch.
 
@@ -361,7 +361,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     private sealed class AbsoluteDistance : ISolutionDistance<int>
     { // Keep scenario setup and checks for AbsoluteDistance together.
         public double Distance(in int first, in int second) =>
-            Math.Abs(first - second);
+            Math.Abs(first - second); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for AbsoluteDistance.
 
     private sealed class InvalidDistance : ISolutionDistance<int>
@@ -388,9 +388,9 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
         public double Evaluate(int solution) =>
             solution switch
             { // Choose an outcome according to the incoming mode or category.
-                0 => 0.0,
-                1 => 1.0,
-                2 => -10.0,
+                0 => 0.0, // Supply the result associated with this explicit selector value.
+                1 => 1.0, // Supply the result associated with this explicit selector value.
+                2 => -10.0, // Supply the result associated with this explicit selector value.
                 _ => 1000.0 // Use this fallback for modes that have no more specific branch.
             };
     } // End the fixture scope for ThreePointValleyProblem.

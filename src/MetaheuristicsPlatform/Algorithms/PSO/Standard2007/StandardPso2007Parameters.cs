@@ -26,10 +26,10 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize.HasValue && SwarmSize.Value <= 1)
-            throw new ArgumentOutOfRangeException(nameof(SwarmSize));
-        if (ExpectedInformerCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(ExpectedInformerCount));
+        if (SwarmSize.HasValue && SwarmSize.Value <= 1) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Stop this path and report the exception instead of returning a partial result.
+        if (ExpectedInformerCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(ExpectedInformerCount)); // Stop this path and report the exception instead of returning a partial result.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         RequirePositive(InertiaWeight, nameof(InertiaWeight));
@@ -38,7 +38,7 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
 
     private static void RequirePositive(double value, string name)
     { // Limit intermediate state for RequirePositive to the current operation.
-        if (!double.IsFinite(value) || value <= 0.0)
-            throw new ArgumentOutOfRangeException(name);
+        if (!double.IsFinite(value) || value <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequirePositive completes.
 } // End the scope of the members that make up StandardPso2007Parameters.

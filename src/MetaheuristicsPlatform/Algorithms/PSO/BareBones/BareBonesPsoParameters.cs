@@ -13,7 +13,7 @@ public sealed class BareBonesPsoParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BareBonesPsoParameters.

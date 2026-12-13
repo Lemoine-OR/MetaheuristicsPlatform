@@ -48,7 +48,7 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
             List<MoCandidate> children = new(parameters.PopulationSize);
-            while (children.Count < parameters.PopulationSize)
+            while (children.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first = MultiobjectiveToolkit.Tournament(population, random);
                 MoCandidate second = MultiobjectiveToolkit.Tournament(population, random);
@@ -57,25 +57,25 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
                 problem.SearchSpace.Clamp(child);
                 children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
             } // Return to the condition before attempting another pass.
-            population.AddRange(children);
+            population.AddRange(children); // Append the supplied group of entries in one operation.
             population = Select( // Update the parent population for the current search step.
                 population, parameters.PopulationSize, problem.ObjectiveSenses, // Use the parent population when determining the next selection.
                 references, parameters.Alpha, // Carry the computed references into Select.
                 (generation + 1.0) / parameters.MaximumGenerations);
-            if ((generation + 1) % parameters.AdaptationFrequency == 0)
-                references = Adapt(baseReferences, population, problem.ObjectiveSenses);
+            if ((generation + 1) % parameters.AdaptationFrequency == 0) // Apply the case that requires these values to match.
+                references = Adapt(baseReferences, population, problem.ObjectiveSenses); // Replace the references with the value returned by Adapt.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static List<MoCandidate> Select(
-        IReadOnlyList<MoCandidate> candidates,
-        int size,
+        IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
+        int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
-        double[][] references,
-        double alpha,
-        double progress)
+        double[][] references, // Receive the references through the double[][] contract.
+        double alpha, // Receive the alpha through the double contract.
+        double progress) // Receive the progress through the double contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(candidates, senses);
         Dictionary<int, (MoCandidate Candidate, double Apd)> best = new(); // Keep the best available while comparing subsequent candidates.
@@ -87,11 +87,11 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             double angle = Math.Asin(Math.Clamp(ratio, 0.0, 1.0));
             double gamma = ReferenceGamma(references, association.Reference);
             double apd = magnitude * (
-                1.0 +
-                senses.Count *
-                Math.Pow(progress, alpha) *
-                angle /
-                Math.Max(gamma, 1e-12));
+                1.0 + // Include this value in the accumulated sum.
+                senses.Count * // Use this value as a factor in the product.
+                Math.Pow(progress, alpha) * // Use this value as a factor in the product.
+                angle / // Use the angle as a factor in the product.
+                Math.Max(gamma, 1e-12)); // Use this denominator to scale the numerator.
             if (!best.TryGetValue(association.Reference, out var current) ||
                 apd < current.Apd)
                 best[association.Reference] = (candidates[i], apd); // Write the indexed entry from the best solution retained so far into its indexed slot.
@@ -101,9 +101,9 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             .Select(item => item.Candidate)
             .Take(size)
             .ToList(); // Materialize the sequence for stable indexed access or local changes.
-        if (selected.Count < size)
+        if (selected.Count < size) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
-            foreach (MoCandidate candidate in
+            foreach (MoCandidate candidate in // Process each candidate from the supplied sequence.
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection(candidates, size, senses))
             { // Handle the current candidate from the input sequence.
                 if (!selected.Contains(candidate) && selected.Count < size)
@@ -119,20 +119,20 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         double best = double.PositiveInfinity; // Keep the best available while comparing subsequent candidates.
         for (int j = 0; j < references.Length; j++) // Visit each element of references in index order.
         { // Process the current item selected by the j index.
-            if (j == index) continue;
+            if (j == index) continue; // Apply the case that requires these values to match.
             double[] second = references[j];
             double secondNorm = Math.Sqrt(second.Sum(value => value * value));
             double dot = 0.0;
             for (int k = 0; k < first.Length; k++) // Visit each element of first in index order.
-                dot += first[k] * second[k];
+                dot += first[k] * second[k]; // Accumulate this contribution in the dot.
             double cosine = dot / Math.Max(firstNorm * secondNorm, 1e-12);
             double angle = Math.Acos(Math.Clamp(cosine, -1.0, 1.0));
-            if (angle < best) best = angle;
+            if (angle < best) best = angle; // Enter this case when the value reaches the lower side of the comparison boundary.
         } // Finish the current indexed update before advancing j.
         return double.IsFinite(best) ? best : Math.PI / 2.0; // Choose the caller-visible result according to the condition below.
     } // End ReferenceGamma after resolving its result or failure path.
     private static double[][] Adapt(
-        double[][] baseReferences,
+        double[][] baseReferences, // Receive the base references through the double[][] contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Adapt.
@@ -145,9 +145,9 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             for (int i = 0; i < population.Count; i++)
             { // Process the current item selected by the i index.
                 double value = MultiobjectiveToolkit.Normalize(
-                    population[i].Objectives[objective], senses[objective]);
-                min = Math.Min(min, value);
-                max = Math.Max(max, value);
+                    population[i].Objectives[objective], senses[objective]); // Pass the selected entry from population[i].Objectives to Normalize.
+                min = Math.Min(min, value); // Replace the min with the value returned by Min.
+                max = Math.Max(max, value); // Replace the max with the value returned by Max.
             } // Finish the current indexed update before advancing i.
             ranges[objective] = Math.Max(max - min, 1e-12); // Store this step's value in the selected entry of ranges.
         } // Finish the current indexed update before advancing objective.
@@ -159,10 +159,10 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
             for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
             { // Process the current item selected by the objective index.
                 adapted[i][objective] = baseReferences[i][objective] * ranges[objective]; // Store this step's value in the selected entry of adapted[i].
-                norm += adapted[i][objective] * adapted[i][objective];
+                norm += adapted[i][objective] * adapted[i][objective]; // Accumulate this contribution in the norm.
             } // Finish the current indexed update before advancing objective.
-            norm = Math.Sqrt(norm);
-            if (norm > 0.0)
+            norm = Math.Sqrt(norm); // Replace the norm with the value returned by Sqrt.
+            if (norm > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
                 for (int objective = 0; objective < objectives; objective++) // Index this pass using the objective coordinates as its boundary.
                     adapted[i][objective] /= norm;
         } // Finish the current indexed update before advancing i.

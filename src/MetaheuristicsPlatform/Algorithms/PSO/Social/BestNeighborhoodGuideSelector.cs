@@ -17,7 +17,7 @@ public static class BestNeighborhoodGuideSelector
         ReadOnlySpan<int> neighbors =
             context.Graph.GetNeighbors(particle);
 
-        if (neighbors.IsEmpty)
+        if (neighbors.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");

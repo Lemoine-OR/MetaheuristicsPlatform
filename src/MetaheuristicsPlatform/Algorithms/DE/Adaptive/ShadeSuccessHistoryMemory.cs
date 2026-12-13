@@ -23,35 +23,35 @@ public sealed class ShadeSuccessHistoryMemory
         int capacity, // Number of entries that the storage can hold.
         double initialValue = 0.5) // Value stored at initialization.
     { // Establish the initial state of ShadeSuccessHistoryMemory.
-        if (capacity <= 0)
+        if (capacity <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(capacity));
+                nameof(capacity)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(initialValue) ||
+        if (!double.IsFinite(initialValue) || // Reject the invalid input or state before the remaining operation can use it.
             initialValue <= 0.0 ||
             initialValue > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(initialValue));
+                nameof(initialValue)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Capacity = capacity;
 
-        _differentialWeights =
+        _differentialWeights = // Replace the differential weights with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
-        _crossoverProbabilities =
+        _crossoverProbabilities = // Replace the crossover probabilities with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
-        Array.Fill(
+        Array.Fill( // Initialize the selected region with a uniform value.
             _differentialWeights,
             initialValue);
 
-        Array.Fill(
+        Array.Fill( // Initialize the selected region with a uniform value.
             _crossoverProbabilities,
             initialValue);
     } // Complete ShadeSuccessHistoryMemory construction after its initialization steps.
@@ -99,20 +99,20 @@ public sealed class ShadeSuccessHistoryMemory
         double weightedArithmeticMeanCr, // The weighted arithmetic mean of successful crossover probabilities.
         double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
     { // Keep the intermediate state for Update local to this update.
-        if (!double.IsFinite(weightedArithmeticMeanCr) ||
+        if (!double.IsFinite(weightedArithmeticMeanCr) || // Reject the invalid input or state before the remaining operation can use it.
             weightedArithmeticMeanCr < 0.0 ||
             weightedArithmeticMeanCr > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(weightedArithmeticMeanCr));
+                nameof(weightedArithmeticMeanCr)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(weightedLehmerMeanF) ||
+        if (!double.IsFinite(weightedLehmerMeanF) || // Reject the invalid input or state before the remaining operation can use it.
             weightedLehmerMeanF <= 0.0 ||
             weightedLehmerMeanF > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(weightedLehmerMeanF));
+                nameof(weightedLehmerMeanF)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         _crossoverProbabilities[Position] = // Store this step's value in the selected entry of _crossoverProbabilities.
@@ -123,19 +123,19 @@ public sealed class ShadeSuccessHistoryMemory
 
         Position++;
 
-        if (Position == Capacity)
-        {
+        if (Position == Capacity) // Apply the case that requires these values to match.
+        { // Keep the work that depends on this condition within the guarded path.
             Position = 0;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
     } // Finish the update before the next search step observes the resulting state.
 
     private void ValidateIndex(int index)
     { // Check the preconditions handled by ValidateIndex.
-        if ((uint)index >=
-            (uint)Capacity)
+        if ((uint)index >= // Reject the invalid input or state before the remaining operation can use it.
+            (uint)Capacity) // Use this value on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(index));
+                nameof(index)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ShadeSuccessHistoryMemory.

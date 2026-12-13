@@ -31,13 +31,13 @@ public sealed class GreedyAcceptancePolicy :
 
         return context.Quality switch
         { // Choose an outcome according to the incoming mode or category.
-            TrajectoryTransitionQuality.Improving =>
+            TrajectoryTransitionQuality.Improving => // Resolve the result for this explicit selection case.
                 true,
 
-            TrajectoryTransitionQuality.Equal =>
+            TrajectoryTransitionQuality.Equal => // Resolve the result for this explicit selection case.
                 AcceptEqual,
 
-            TrajectoryTransitionQuality.Worsening =>
+            TrajectoryTransitionQuality.Worsening => // Resolve the result for this explicit selection case.
                 false,
 
             _ => // Use this fallback for modes that have no more specific branch.

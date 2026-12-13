@@ -30,23 +30,23 @@ public sealed class DeExecutionOptions
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (MaxDegreeOfParallelism == 0 ||
+        if (MaxDegreeOfParallelism == 0 || // Reject the invalid input or state before the remaining operation can use it.
             MaxDegreeOfParallelism < -1)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaxDegreeOfParallelism));
+                nameof(MaxDegreeOfParallelism)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (RangesPerWorker <= 0)
+        if (RangesPerWorker <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(RangesPerWorker));
+                nameof(RangesPerWorker)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MinimumParallelWork < 0)
+        if (MinimumParallelWork < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumParallelWork));
+                nameof(MinimumParallelWork)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -69,21 +69,21 @@ public sealed class DeExecutionOptions
 
         return Mode switch
         { // Choose an outcome according to the incoming mode or category.
-            DeExecutionMode.Sequential =>
+            DeExecutionMode.Sequential => // Resolve the result for this explicit selection case.
                 false,
 
-            DeExecutionMode.Parallel =>
+            DeExecutionMode.Parallel => // Resolve the result for this explicit selection case.
                 true,
 
-            DeExecutionMode.Auto =>
+            DeExecutionMode.Auto => // Resolve the result for this explicit selection case.
                 MinimumParallelWork > 0
-                    ? (long)populationSize *
+                    ? (long)populationSize * // Use this value when the preceding condition holds.
                         dimension >= // Use the number of decision coordinates in the multiplicative term.
-                        MinimumParallelWork
-                    : DeAutoExecutionPolicy.ShouldParallelize(
+                        MinimumParallelWork // Use the minimum parallel work on the right side of the range comparison.
+                    : DeAutoExecutionPolicy.ShouldParallelize( // Use this alternative when the preceding condition fails.
                         populationSize, // Pass the active population size to ShouldParallelize.
                         dimension, // Pass the number of decision coordinates to ShouldParallelize.
-                        Environment.ProcessorCount),
+                        Environment.ProcessorCount), // Use Environment's processor count as an input to ShouldParallelize.
 
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException()

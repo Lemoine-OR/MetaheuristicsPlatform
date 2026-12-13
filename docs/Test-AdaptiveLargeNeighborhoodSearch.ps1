@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
-        Join-Path $Root $Relative
+        Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Adaptive Large Neighborhood Search validation: missing '$Relative'." # Report the missing path as a validation failure.
@@ -48,7 +48,7 @@ foreach ($relative in @(
     } # Continue only after the required path has been found.
 }
 
-$source =
+$source = # Keep the current input text available for the checks or transformations below.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs"
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -191,6 +191,6 @@ if ([int]$components.implementedCount -ne 4 -or
     throw "Adaptive Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Adaptive Large Neighborhood Search validation passed: independent roulette pools + novelty-aware sigma rewards + segmented reaction-factor learning + geometric Metropolis acceptance." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -8,13 +8,13 @@ public sealed class ReproducibilityManifestTests // Group the scenarios that exe
     public void CanonicalFingerprint_IsStable()
     { // Set up the input and exercise the contract under test.
         var manifest = new ReproducibilityManifest(
-            "algorithm-id", "0.167.0", 42UL,
-            "params-sha", "dataset-sha", "provenance-sha", "net10.0");
+            "algorithm-id", "0.167.0", 42UL, // Supply this fixed value at argument 1 of ReproducibilityManifest.
+            "params-sha", "dataset-sha", "provenance-sha", "net10.0"); // Supply this fixed value at argument 4 of ReproducibilityManifest.
 
         string first = manifest.CanonicalFingerprint();
         string second = manifest.CanonicalFingerprint();
 
-        Assert.Equal(first, second);
-        Assert.Equal(64, first.Length);
+        Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(64, first.Length); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ReproducibilityManifestTests.

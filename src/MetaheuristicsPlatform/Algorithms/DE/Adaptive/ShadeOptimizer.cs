@@ -40,7 +40,7 @@ public sealed class ShadeOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.MemoryBased,
+                MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous,
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -81,17 +81,17 @@ public sealed class ShadeOptimizer :
 
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem is not
+        if (problem is not // Reject the invalid input or state before the remaining operation can use it.
             ISpanContinuousOptimizationProblem continuousProblem)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "The high-performance continuous SHADE implementation requires " +
-                "ISpanContinuousOptimizationProblem.");
+                "The high-performance continuous SHADE implementation requires " + // Include this value in the accumulated sum.
+                "ISpanContinuousOptimizationProblem."); // Include this value in the accumulated sum.
         } // Continue into the operation only when the guard permits it.
 
         OptimizationOptions runtimeOptions =
             options ??
-            new OptimizationOptions();
+            new OptimizationOptions(); // Supply the fallback when the preferred value is unavailable.
 
         runtimeOptions.Validate();
 
@@ -125,10 +125,10 @@ public sealed class ShadeOptimizer :
 
         DeExternalArchive? archive =
             parameters.UseExternalArchive // Resolve the donor or solution archive using the condition that selects the appropriate value.
-                ? new DeExternalArchive(
+                ? new DeExternalArchive( // Use this value when the preceding condition holds.
                     populationSize, // Pass the active population size to DeExternalArchive.
                     dimension) // Pass the number of decision coordinates to DeExternalArchive.
-                : null;
+                : null; // Use this alternative when the preceding condition fails.
 
         var ranking =
             new int[populationSize]; // Reserve the ordered storage for ranking before its entries are used.
@@ -219,7 +219,7 @@ public sealed class ShadeOptimizer :
 
         int generation = 0; // Initialize the current generation index before accumulating contributions.
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -323,9 +323,9 @@ public sealed class ShadeOptimizer :
     private static ShadeIterationState CreateState(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int dimension, // Size the constructed representation for this many coordinates.
-        int successfulTrials,
+        int successfulTrials, // Receive the successful trials through the int contract.
         int archiveCount, // Use the caller's archive count to scope this operation.
-        ShadeParameterAdaptationPolicy adaptation)
+        ShadeParameterAdaptationPolicy adaptation) // Receive the adaptation through the ShadeParameterAdaptationPolicy contract.
     { // Prepare the inputs and configuration assembled by CreateState.
         ReadOnlySpan<double> memoryF =
             adaptation.Memory.DifferentialWeights;
@@ -340,8 +340,8 @@ public sealed class ShadeOptimizer :
              i < memoryF.Length; // Keep this pass within the range ending at memoryF.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            sumF += memoryF[i];
-            sumCr += memoryCr[i];
+            sumF += memoryF[i]; // Accumulate this contribution in the sum f.
+            sumCr += memoryCr[i]; // Accumulate this contribution in the sum cr.
         } // Finish the current indexed update before advancing i.
 
         return new ShadeIterationState( // Package this path's result using ShadeIterationState.
@@ -357,7 +357,7 @@ public sealed class ShadeOptimizer :
     private static void InitializePopulation(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        DeExecutionOptions execution,
+        DeExecutionOptions execution, // Receive the execution through the DeExecutionOptions contract.
         DeTargetRandomStreams randomStreams, // Use the indexed random streams for this run supplied by the caller.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the state consumed by the first search update.
@@ -365,15 +365,15 @@ public sealed class ShadeOptimizer :
             buffers.PopulationSize, // Pass the configured population size to ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     searchSpace.Sample(
-                        randomStreams.Get(target),
-                        buffers.GetVector(target));
+                        randomStreams.Get(target), // Use the value computed by Get as an input to Sample.
+                        buffers.GetVector(target)); // Use the value computed by GetVector as an input to Sample.
                 } // Finish the current indexed update before advancing target.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -381,17 +381,17 @@ public sealed class ShadeOptimizer :
 
     private static void EvaluatePopulation(
         ISpanContinuousOptimizationProblem problem, // Use the problem definition supplied by the caller.
-        EvaluationExecutionOptions execution,
+        EvaluationExecutionOptions execution, // Receive the execution through the EvaluationExecutionOptions contract.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        bool useTrialPopulation,
+        bool useTrialPopulation, // Receive the use trial population through the bool contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutor.ForCandidates(
             buffers.PopulationSize, // Pass the configured population size to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
-            problem.EvaluationCharacteristics,
+            problem.EvaluationCharacteristics, // Use problem's evaluation characteristics as an input to ForCandidates.
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end; // Keep this pass within the range ending at end.
@@ -399,8 +399,8 @@ public sealed class ShadeOptimizer :
                 { // Process the current item selected by the target index.
                     ReadOnlySpan<double> vector =
                         useTrialPopulation // Resolve vector using the condition that selects the appropriate value.
-                            ? buffers.GetTrialVectorReadOnly(target)
-                            : buffers.GetVectorReadOnly(target);
+                            ? buffers.GetTrialVectorReadOnly(target) // Use this value when the preceding condition holds.
+                            : buffers.GetVectorReadOnly(target); // Use this alternative when the preceding condition fails.
 
                     double fitness = // Compute the fitness data once for the operations that follow.
                         problem.Evaluate(vector); // Compute the fitness data using the operation and inputs below.
@@ -425,7 +425,7 @@ public sealed class ShadeOptimizer :
     private static void CommitPopulationEvaluations(
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        bool useTrialPopulation)
+        bool useTrialPopulation) // Receive the use trial population through the bool contract.
     { // Limit intermediate state for CommitPopulationEvaluations to the current operation.
         for (int target = 0; // Index this pass using the configured population size as its boundary.
              target < buffers.PopulationSize; // Keep this pass within the range ending at buffers.PopulationSize.
@@ -433,15 +433,15 @@ public sealed class ShadeOptimizer :
         { // Process the current item selected by the target index.
             double value =
                 useTrialPopulation // Resolve value using the condition that selects the appropriate value.
-                    ? buffers.GetTrialFitness(target)
-                    : buffers.GetFitness(target);
+                    ? buffers.GetTrialFitness(target) // Use this value when the preceding condition holds.
+                    : buffers.GetFitness(target); // Use this alternative when the preceding condition fails.
 
             if (context.WouldImprove(value))
             { // Keep the work that requires this condition separate from its alternative.
                 double[] snapshot =
-                    (useTrialPopulation
-                        ? buffers.GetTrialVectorReadOnly(target)
-                        : buffers.GetVectorReadOnly(target))
+                    (useTrialPopulation // Materialize the current sequence as an array for subsequent use.
+                        ? buffers.GetTrialVectorReadOnly(target) // Use this value when the preceding condition holds.
+                        : buffers.GetVectorReadOnly(target)) // Use this alternative when the preceding condition fails.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
                 context.RegisterOwnedExternalEvaluationSnapshot(
@@ -457,14 +457,14 @@ public sealed class ShadeOptimizer :
     } // Return control to the caller after CommitPopulationEvaluations completes.
 
     private static void RankBestCandidates(
-        Span<int> ranking,
+        Span<int> ranking, // Receive the ranking through the Span<int> contract.
         int pBestCount, // Use the caller's p best count to scope this operation.
-        Comparison<int> compareRank,
-        bool canPartition)
+        Comparison<int> compareRank, // Receive the compare rank through the Comparison<int> contract.
+        bool canPartition) // Receive the can partition through the bool contract.
     { // Limit intermediate state for RankBestCandidates to the current operation.
         if (!canPartition || ranking.Length < 32 || pBestCount > ranking.Length / 2)
         { // Apply the case selected by the size of the inputs or current state.
-            ranking.Sort(compareRank);
+            ranking.Sort(compareRank); // Order the supplied entries before the next selection or lookup.
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
@@ -475,24 +475,24 @@ public sealed class ShadeOptimizer :
 
         // Until the cutoff is isolated, leave each partition wholly on its side
         // of the final prefix. Only the prefix needs the original sorted order.
-        while (left < right)
+        while (left < right) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            if (remainingPartitions-- == 0)
-            {
-                ranking.Sort(compareRank);
+            if (remainingPartitions-- == 0) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
+                ranking.Sort(compareRank); // Order the supplied entries before the next selection or lookup.
                 return; // Exit this path before performing the remaining work of the operation.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             int pivot = ranking[left + (right - left) / 2];
             int low = left;
             int high = right;
-            while (true)
+            while (true) // Use the exit checks inside the loop to determine when the work is finished.
             { // Perform one pass while the loop condition still permits progress.
-                while (compareRank(ranking[low], pivot) < 0)
+                while (compareRank(ranking[low], pivot) < 0) // Recheck the continuation condition before performing another pass.
                     low++;
-                while (compareRank(ranking[high], pivot) > 0)
+                while (compareRank(ranking[high], pivot) > 0) // Recheck the continuation condition before performing another pass.
                     high--;
-                if (low >= high)
+                if (low >= high) // Enter this case when the value reaches the upper side of the comparison boundary.
                     break; // End the current traversal once this branch establishes its outcome.
 
                 (ranking[low], ranking[high]) = (ranking[high], ranking[low]);
@@ -500,20 +500,20 @@ public sealed class ShadeOptimizer :
                 high--;
             } // Return to the condition before attempting another pass.
 
-            if (lastBest <= high)
+            if (lastBest <= high) // Enter this case when the value reaches the lower side of the comparison boundary.
                 right = high;
             else // Select the alternative path when the preceding guard does not hold.
                 left = high + 1;
         } // Return to the condition before attempting another pass.
 
-        ranking[..pBestCount].Sort(compareRank);
+        ranking[..pBestCount].Sort(compareRank); // Order the supplied entries before the next selection or lookup.
     } // Return control to the caller after RankBestCandidates completes.
 
     private static void BuildTrialPopulation(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        DeParameterBuffers parameterBuffers,
+        DeParameterBuffers parameterBuffers, // Receive the parameter buffers through the DeParameterBuffers contract.
         DeExternalArchive? archive, // Use the donor or solution archive supplied by the caller.
-        int[] ranking,
+        int[] ranking, // Receive the ranking through the int[] contract.
         int pBestCount, // Use the caller's p best count to scope this operation.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         ShadeParameters parameters, // Use the method-specific settings supplied by the caller.
@@ -525,7 +525,7 @@ public sealed class ShadeOptimizer :
             buffers.PopulationSize, // Pass the configured population size to ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 ReadOnlySpan<double> lower =
                     searchSpace.LowerBounds;
@@ -549,7 +549,7 @@ public sealed class ShadeOptimizer :
 
                     do
                     { // Attempt the work before checking whether another pass is needed.
-                        r1 =
+                        r1 = // Replace the r1 with the value returned by NextInt32.
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                                 buffers.PopulationSize); // Pass the configured population size to NextInt32.
                     } // Evaluate the continuation rule after completing this attempt.
@@ -585,9 +585,9 @@ public sealed class ShadeOptimizer :
 
                     ReadOnlySpan<double> r2Vector =
                         r2FromArchive // Resolve r2 vector using the condition that selects the appropriate value.
-                            ? archive!.GetVectorReadOnly(
+                            ? archive!.GetVectorReadOnly( // Use this value when the preceding condition holds.
                                 r2Index) // Use the current r2 index for GetVectorReadOnly.
-                            : buffers.GetVectorReadOnly(
+                            : buffers.GetVectorReadOnly( // Use this alternative when the preceding condition fails.
                                 r2Index); // Use the current r2 index for GetVectorReadOnly.
 
                     Span<double> trial = // Compute the proposed trial representation once for the operations that follow.
@@ -604,32 +604,32 @@ public sealed class ShadeOptimizer :
                     { // Process the current item selected by the d index.
                         bool fromMutant =
                             d == forcedDimension ||
-                            random.NextDouble() <
-                                control.CrossoverProbability;
+                            random.NextDouble() < // Draw the stochastic input from the current random source.
+                                control.CrossoverProbability; // Use this value on the right side of the range comparison.
 
                         if (!fromMutant)
-                        {
+                        { // Keep the work that depends on this condition within the guarded path.
                             trial[d] = // Load the indexed entry from the proposed trial representation from the selected buffer position.
                                 current[d];
 
                             continue; // Leave this entry out of the remaining work for the current pass.
-                        }
+                        } // Rejoin the enclosing operation after handling this condition.
 
                         double mutant =
                             current[d] + // Include the indexed entry from the incumbent solution as an additive contribution.
-                            control.DifferentialWeight *
-                                (pBestVector[d] -
+                            control.DifferentialWeight * // Use this value as a factor in the product.
+                                (pBestVector[d] - // Use this value as a factor in the product.
                                  current[d]) + // Use the indexed entry from the incumbent solution as the reference being subtracted.
-                            control.DifferentialWeight *
-                                (r1Vector[d] -
-                                 r2Vector[d]);
+                            control.DifferentialWeight * // Use this value as a factor in the product.
+                                (r1Vector[d] - // Use this value as a factor in the product.
+                                 r2Vector[d]); // Subtract this value from the first term.
 
                         trial[d] = // Write the indexed entry from the proposed trial representation into its indexed slot.
                             HandleBoundary(
                                 mutant,
-                                current[d],
-                                lower[d],
-                                upper[d],
+                                current[d], // Pass the selected entry from current to HandleBoundary.
+                                lower[d], // Pass the selected entry from lower to HandleBoundary.
+                                upper[d], // Pass the selected entry from upper to HandleBoundary.
                                 parameters.BoundaryHandling); // Use the configured boundary handling for this operation.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the current indexed update before advancing target.
@@ -648,62 +648,62 @@ public sealed class ShadeOptimizer :
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int unionCount = // Track the union count separately from the candidate data.
             populationSize + // Include the active population size as an additive contribution.
-            archiveCount;
+            archiveCount; // Include the archive count in the accumulated sum.
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             int selected =
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     unionCount); // Set the exclusive upper endpoint of the integer draw.
 
-            if (selected < populationSize)
-            {
+            if (selected < populationSize) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 if (selected == target ||
                     selected == r1)
-                {
+                { // Exclude the current entry from the rest of this iteration.
                     continue; // Exclude the already selected target from this pass.
-                }
+                } // Process only entries that survive this filter.
 
                 fromArchive = false;
                 index = selected;
                 return; // Exit this path before performing the remaining work of the operation.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             fromArchive = true;
             index =
-                selected -
+                selected - // Use the selected as the starting value of the difference.
                 populationSize; // Use the active population size as the reference being subtracted.
             return;
         } // Return to the condition before attempting another pass.
     } // Return the selected item or outcome before the caller applies the next update.
 
     private static double HandleBoundary(
-        double value,
-        double targetValue,
+        double value, // Receive the value through the double contract.
+        double targetValue, // Receive the target value through the double contract.
         double lower, // Use the lower bound supplied by the caller.
         double upper, // Use the upper bound supplied by the caller.
-        JadeBoundaryHandling handling)
+        JadeBoundaryHandling handling) // Receive the handling through the JadeBoundaryHandling contract.
     { // Prepare the local state needed to produce the result of HandleBoundary.
         if (value >= lower &&
             value <= upper)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return value; // Pass the resulting value back to the caller.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return handling switch
         { // Choose an outcome according to the incoming mode or category.
-            JadeBoundaryHandling.MidpointToTarget =>
+            JadeBoundaryHandling.MidpointToTarget => // Resolve the result for this explicit selection case.
                 value < lower
-                    ? 0.5 * (lower + targetValue)
-                    : 0.5 * (upper + targetValue),
+                    ? 0.5 * (lower + targetValue) // Use this value when the preceding condition holds.
+                    : 0.5 * (upper + targetValue), // Use this alternative when the preceding condition fails.
 
-            JadeBoundaryHandling.Clamp =>
+            JadeBoundaryHandling.Clamp => // Resolve the result for this explicit selection case.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     value, // Project this proposed value into the permitted interval.
                     lower, // Pass the lower bound to Clamp.
                     upper), // Pass the upper bound to Clamp.
 
-            JadeBoundaryHandling.Reflect =>
+            JadeBoundaryHandling.Reflect => // Resolve the result for this explicit selection case.
                 Reflect(
                     value,
                     lower, // Pass the lower bound to Reflect.
@@ -711,12 +711,12 @@ public sealed class ShadeOptimizer :
 
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(handling))
+                    nameof(handling)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         };
     } // End HandleBoundary after resolving its result or failure path.
 
     private static double Reflect(
-        double value,
+        double value, // Receive the value through the double contract.
         double lower, // Use the lower bound supplied by the caller.
         double upper) // Use the upper bound supplied by the caller.
     { // Prepare the local state needed to produce the result of Reflect.
@@ -732,33 +732,33 @@ public sealed class ShadeOptimizer :
         double modulo =
             shifted % period;
 
-        if (modulo < 0.0)
-        {
-            modulo += period;
-        }
+        if (modulo < 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
+        { // Keep the work that depends on this condition within the guarded path.
+            modulo += period; // Accumulate this contribution in the modulo.
+        } // Rejoin the enclosing operation after handling this condition.
 
         return modulo <= width // Choose the caller-visible result according to the condition below.
-            ? lower + modulo
-            : upper - (modulo - width);
+            ? lower + modulo // Use this value when the preceding condition holds.
+            : upper - (modulo - width); // Use this alternative when the preceding condition fails.
     } // End Reflect after resolving its result or failure path.
 
     private static int CompareGeneration(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        DeSelectionFeedback[] feedback,
-        bool[] selected,
-        bool[] successful,
+        DeSelectionFeedback[] feedback, // Receive the feedback through the DeSelectionFeedback[] contract.
+        bool[] selected, // Receive the selected through the bool[] contract.
+        bool[] successful, // Receive the successful through the bool[] contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        DeExecutionOptions execution,
+        DeExecutionOptions execution, // Receive the execution through the DeExecutionOptions contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the local state needed to produce the result of CompareGeneration.
-        Array.Clear(
+        Array.Clear( // Discard the previous contents before this storage is reused.
             selected,
-            0,
+            0, // Use this fixed numeric input at argument 2 of Clear.
             buffers.PopulationSize); // Pass the configured population size to Clear.
 
-        Array.Clear(
+        Array.Clear( // Discard the previous contents before this storage is reused.
             successful,
-            0,
+            0, // Use this fixed numeric input at argument 2 of Clear.
             buffers.PopulationSize); // Pass the configured population size to Clear.
 
         int successCount = 0; // Track the success count separately from the candidate data.
@@ -767,7 +767,7 @@ public sealed class ShadeOptimizer :
             buffers.PopulationSize, // Pass the configured population size to ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 int localSuccesses = 0;
 
@@ -794,17 +794,17 @@ public sealed class ShadeOptimizer :
 
                     selected[target] = // Store this step's value in the selected entry of selected.
                         strictlyBetter ||
-                        equal;
+                        equal; // Allow this alternative condition to satisfy the check.
 
                     successful[target] = // Store this step's value in the selected entry of successful.
                         strictlyBetter;
 
                     double improvement =
                         strictlyBetter // Resolve improvement using the condition that selects the appropriate value.
-                            ? Math.Abs(
-                                parentFitness -
+                            ? Math.Abs( // Use this value when the preceding condition holds.
+                                parentFitness - // Use the parent fitness as the starting value of the difference.
                                 trialFitness) // Use the proposed fitness as the reference being subtracted.
-                            : 0.0;
+                            : 0.0; // Use this alternative when the preceding condition fails.
 
                     feedback[target] = // Store this step's value in the selected entry of feedback.
                         new DeSelectionFeedback(
@@ -815,17 +815,17 @@ public sealed class ShadeOptimizer :
                             improvement);
 
                     if (strictlyBetter)
-                    {
+                    { // Keep the work that depends on this condition within the guarded path.
                         localSuccesses++;
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing target.
 
-                if (localSuccesses != 0)
-                {
+                if (localSuccesses != 0) // Handle the case where the compared values differ.
+                { // Keep the work that depends on this condition within the guarded path.
                     Interlocked.Add(
                         ref successCount, // Allow Add to update successCount in the caller's storage.
                         localSuccesses);
-                }
+                } // Rejoin the enclosing operation after handling this condition.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
@@ -835,7 +835,7 @@ public sealed class ShadeOptimizer :
     private static void ArchiveSuccessfulParents(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         DeExternalArchive archive, // Use the donor or solution archive supplied by the caller.
-        bool[] successful,
+        bool[] successful, // Receive the successful through the bool[] contract.
         DeTargetRandomStreams randomStreams) // Use the indexed random streams for this run supplied by the caller.
     { // Limit intermediate state for ArchiveSuccessfulParents to the current operation.
         for (int target = 0; // Index this pass using the configured population size as its boundary.
@@ -843,36 +843,36 @@ public sealed class ShadeOptimizer :
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             if (!successful[target])
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             archive.Add(
-                buffers.GetVectorReadOnly(target),
-                randomStreams.Get(target));
+                buffers.GetVectorReadOnly(target), // Use the value computed by GetVectorReadOnly as an input to Add.
+                randomStreams.Get(target)); // Use the value computed by Get as an input to Add.
         } // Finish the current indexed update before advancing target.
     } // Return control to the caller after ArchiveSuccessfulParents completes.
 
     private static void CommitSelectedTrials(
         DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
-        bool[] selected,
-        DeExecutionOptions execution,
+        bool[] selected, // Receive the selected through the bool[] contract.
+        DeExecutionOptions execution, // Receive the execution through the DeExecutionOptions contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for CommitSelectedTrials to the current operation.
         DeRangeExecutor.ForTargets(
             buffers.PopulationSize, // Pass the configured population size to ForTargets.
             buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end; // Keep this pass within the range ending at end.
                      target++) // Advance the target candidate index after accounting for the current item.
                 { // Process the current item selected by the target index.
                     if (!selected[target])
-                    {
+                    { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
-                    }
+                    } // Process only entries that survive this filter.
 
                     buffers
                         .GetTrialVectorReadOnly(target)
@@ -881,7 +881,7 @@ public sealed class ShadeOptimizer :
 
                     buffers.SetFitness(
                         target, // Supply the target candidate index to the evaluation operation.
-                        buffers.GetTrialFitness(target));
+                        buffers.GetTrialFitness(target)); // Use the value computed by GetTrialFitness as an input to SetFitness.
                 } // Finish the current indexed update before advancing target.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.

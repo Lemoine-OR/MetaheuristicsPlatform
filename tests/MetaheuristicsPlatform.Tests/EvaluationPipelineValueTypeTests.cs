@@ -12,10 +12,10 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
         var pipeline =
             new EvaluationPipeline<int, ValueSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, ValueSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new ValueSolution(candidate)),
                 new DelegateSolutionEvaluator<ValueSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
                 new EvaluationCharacteristics(false),
                 repair: // Set the repair input explicitly for EvaluationPipeline<int, ValueSolution>.
@@ -52,18 +52,18 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.True(result.WasRepaired);
-        Assert.True(result.WasImproved);
-        Assert.Equal(18.0, result.Fitness);
-        Assert.Equal(18, result.Solution.Value);
-        Assert.Equal(4, candidate);
+        Assert.True(result.WasRepaired); // Require the predicate for this scenario to hold.
+        Assert.True(result.WasImproved); // Require the predicate for this scenario to hold.
+        Assert.Equal(18.0, result.Fitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(18, result.Solution.Value); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(4, candidate); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ByValueDelegateAdapter_RejectsValueTypeRepair()
     { // Set up the input and exercise the contract under test.
         SolutionMutationDelegate<ValueSolution> repair =
-            static (solution, _) =>
+            static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 solution = // Update the solution representation for the current search step.
                     new ValueSolution(
@@ -72,7 +72,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                 return true;
             };
 
-        Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new DelegateSolutionRepair<ValueSolution>(
                     repair));
@@ -84,10 +84,10 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
         var pipeline =
             new EvaluationPipeline<int, ReferenceSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, ReferenceSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new ReferenceSolution(candidate)),
                 new DelegateSolutionEvaluator<ReferenceSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
                 new EvaluationCharacteristics(false),
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, ReferenceSolution>.
@@ -112,8 +112,8 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(15.0, result.Fitness);
-        Assert.Equal(15, result.Solution.Value);
+        Assert.Equal(15.0, result.Fitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(15, result.Solution.Value); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private readonly record struct ValueSolution(int Value);

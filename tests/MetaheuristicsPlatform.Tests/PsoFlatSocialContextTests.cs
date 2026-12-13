@@ -31,8 +31,8 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
-                    3,
-                    0,
+                    3, // Supply this fixed value at argument 1 of PsoTopologyContext.
+                    0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
@@ -59,7 +59,7 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
 internal static class SpanTestExtensions
 { // Keep scenario setup and checks for SpanTestExtensions together.
     public static void CopyFrom(
-        this Span<double> destination,
-        ReadOnlySpan<double> source) =>
-        source.CopyTo(destination);
+        this Span<double> destination, // Receive the destination through the Span<double> contract.
+        ReadOnlySpan<double> source) => // Receive the source through the ReadOnlySpan<double> contract.
+        source.CopyTo(destination); // Transfer the values in source order into the selected destination.
 } // End the fixture scope for SpanTestExtensions.

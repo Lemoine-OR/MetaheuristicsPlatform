@@ -15,8 +15,8 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         string id, // Stable identifier under which the component can be selected.
         ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> @operator) // Implementation invoked for the registered operation.
     { // Establish the initial state of AdaptiveLargeNeighborhoodDestroyOperator.
-        if (string.IsNullOrWhiteSpace(id))
-            throw new ArgumentException("Adaptive LNS destroy-operator ID must be non-empty.", nameof(id));
+        if (string.IsNullOrWhiteSpace(id)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentException("Adaptive LNS destroy-operator ID must be non-empty.", nameof(id)); // Stop this path and report the exception instead of returning a partial result.
 
         Id = id;
         Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
@@ -41,8 +41,8 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
         string id, // Stable identifier under which the component can be selected.
         ILargeNeighborhoodRepairOperator<TSolution,TRemoved> @operator) // Implementation invoked for the registered operation.
     { // Establish the initial state of AdaptiveLargeNeighborhoodRepairOperator.
-        if (string.IsNullOrWhiteSpace(id))
-            throw new ArgumentException("Adaptive LNS repair-operator ID must be non-empty.", nameof(id));
+        if (string.IsNullOrWhiteSpace(id)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentException("Adaptive LNS repair-operator ID must be non-empty.", nameof(id)); // Stop this path and report the exception instead of returning a partial result.
 
         Id = id;
         Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));

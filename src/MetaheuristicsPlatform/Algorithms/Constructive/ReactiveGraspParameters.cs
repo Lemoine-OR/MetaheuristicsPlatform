@@ -42,43 +42,43 @@ public sealed class ReactiveGraspParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         } // Continue into the operation only when the guard permits it.
 
-        if (_alphaValues.Length == 0)
+        if (_alphaValues.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Reactive GRASP requires at least one alpha value.",
-                nameof(AlphaValues));
+                "Reactive GRASP requires at least one alpha value.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(AlphaValues)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         for (int i = 0; i < _alphaValues.Length; i++) // Visit each element of _alphaValues in index order.
         { // Process the current item selected by the i index.
             double alpha = _alphaValues[i];
 
-            if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0)
+            if (!double.IsFinite(alpha) || alpha < 0.0 || alpha > 1.0) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(AlphaValues),
-                    "Every Reactive GRASP alpha value must be finite and lie in [0,1].");
+                    nameof(AlphaValues), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                    "Every Reactive GRASP alpha value must be finite and lie in [0,1]."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Keep the validation failure inside the guard condition.
 
             for (int j = 0; j < i; j++)
             { // Process the current item selected by the j index.
-                if (_alphaValues[j].Equals(alpha))
+                if (_alphaValues[j].Equals(alpha)) // Reject the invalid input or state before the remaining operation can use it.
                 { // Stop at the input or state boundary when the preceding guard fails.
                     throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                        "Reactive GRASP alpha values must be unique.",
-                        nameof(AlphaValues));
+                        "Reactive GRASP alpha values must be unique.", // Supply this fixed value at argument 1 of ArgumentException.
+                        nameof(AlphaValues)); // Use the value computed by nameof as an input to ArgumentException.
                 } // Continue into the operation only when the guard permits it.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
-        if (ProbabilityUpdatePeriod <= 0)
+        if (ProbabilityUpdatePeriod <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(ProbabilityUpdatePeriod));
+            throw new ArgumentOutOfRangeException(nameof(ProbabilityUpdatePeriod)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumConstructionSteps <= 0)
+        if (MaximumConstructionSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
+            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ReactiveGraspParameters.

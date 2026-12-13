@@ -53,15 +53,15 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
         input.BenchmarkProtocol.Validate();
         input.Composition.ValidateAcyclic();
 
-        if (input.ParameterSchemas.AlgorithmIds.Count == 0)
+        if (input.ParameterSchemas.AlgorithmIds.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Reference-grade gate requires at least one parameter schema.");
-        if (input.RandomTrace.Entries.Count == 0)
+                "Reference-grade gate requires at least one parameter schema."); // Supply this fixed value at argument 1 of InvalidOperationException.
+        if (input.RandomTrace.Entries.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Reference-grade gate requires at least one derived random stream.");
-        if (input.References.Count == 0)
+                "Reference-grade gate requires at least one derived random stream."); // Supply this fixed value at argument 1 of InvalidOperationException.
+        if (input.References.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Reference-grade gate requires at least one locked scientific reference.");
+                "Reference-grade gate requires at least one locked scientific reference."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         string provenance = input.Provenance.ComputeFingerprint();
         string reproducibility = input.Reproducibility.CanonicalFingerprint();
@@ -79,7 +79,7 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
         }; // Complete the initialized value before exposing it to subsequent work.
 
         return new ReferenceGradeGateReport( // Package this path's result using ReferenceGradeGateReport.
-            true,
+            true, // Supply this fixed value at argument 1 of ReferenceGradeGateReport.
             checks,
             provenance,
             reproducibility,

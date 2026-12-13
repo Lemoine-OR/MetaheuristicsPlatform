@@ -56,7 +56,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("ICA requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("ICA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -89,9 +89,9 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Assimilation, empires.Count, null); // Update the current algorithm state for the current search step.
 
-            foreach (Empire empire in empires)
+            foreach (Empire empire in empires) // Process each empire from the supplied sequence.
             { // Handle the current empire from the input sequence.
-                foreach (int colony in empire.Colonies.ToArray())
+                foreach (int colony in empire.Colonies.ToArray()) // Process each colony from the supplied sequence.
                 { // Handle the current colony from the input sequence.
                     Assimilate(countries[colony], countries[empire.ImperialistIndex], candidate, direction, orthogonal, parameters, context.Random);
                     searchSpace.Clamp(candidate);
@@ -107,11 +107,11 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             } // Finish the current empire before advancing the sequence.
 
             state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Revolution, empires.Count, null); // Update the current algorithm state for the current search step.
-            foreach (Empire empire in empires)
+            foreach (Empire empire in empires) // Process each empire from the supplied sequence.
             { // Handle the current empire from the input sequence.
-                foreach (int colony in empire.Colonies.ToArray())
+                foreach (int colony in empire.Colonies.ToArray()) // Process each colony from the supplied sequence.
                 { // Handle the current colony from the input sequence.
-                    if (context.Random.NextDouble() >= parameters.RevolutionRate) continue;
+                    if (context.Random.NextDouble() >= parameters.RevolutionRate) continue; // Enter this case when the value reaches the upper side of the comparison boundary.
                     searchSpace.Sample(context.Random, countries[colony]);
                     objectives[colony] = context.Evaluate(countries[colony], state); // Write the indexed entry from the objective coordinates into its indexed slot.
                     RequireFinite(objectives[colony]);
@@ -123,7 +123,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             } // Finish the current empire before advancing the sequence.
 
             state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Competition, empires.Count, null); // Update the current algorithm state for the current search step.
-            if (empires.Count > 1)
+            if (empires.Count > 1) // Enter this case when the value reaches the upper side of the comparison boundary.
                 ImperialisticCompetition(empires, objectives, problem.Sense, parameters.ColonyCostWeight, context.Random);
 
             int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
@@ -145,12 +145,12 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         for (int d = 0; d < colony.Length; d++) direction[d] /= distance;
         double step = parameters.AssimilationCoefficient * distance * random.NextDouble();
         double angle = parameters.AssimilationAngleCoefficient * (2.0 * random.NextDouble() - 1.0);
-        if (colony.Length == 1) { candidate[0] = colony[0] + step * direction[0]; return; }
+        if (colony.Length == 1) { candidate[0] = colony[0] + step * direction[0]; return; } // Apply the case that requires these values to match.
         double dot = 0.0;
         double normSquared = 0.0;
         for (int d = 0; d < colony.Length; d++) { orthogonal[d] = 2.0 * random.NextDouble() - 1.0; dot += orthogonal[d] * direction[d]; }
         for (int d = 0; d < colony.Length; d++) { orthogonal[d] -= dot * direction[d]; normSquared += orthogonal[d] * orthogonal[d]; }
-        if (normSquared <= double.Epsilon) { Array.Clear(orthogonal, 0, orthogonal.Length); orthogonal[0] = -direction[1]; orthogonal[1] = direction[0]; normSquared = orthogonal[0]*orthogonal[0] + orthogonal[1]*orthogonal[1]; }
+        if (normSquared <= double.Epsilon) { Array.Clear(orthogonal, 0, orthogonal.Length); orthogonal[0] = -direction[1]; orthogonal[1] = direction[0]; normSquared = orthogonal[0]*orthogonal[0] + orthogonal[1]*orthogonal[1]; } // Enter this case when the value reaches the lower side of the comparison boundary.
         double invNorm = 1.0 / Math.Sqrt(normSquared);
         double ca = Math.Cos(angle), sa = Math.Sin(angle);
         for (int d = 0; d < colony.Length; d++) candidate[d] = colony[d] + step * (ca * direction[d] + sa * orthogonal[d] * invNorm);
@@ -181,12 +181,12 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         double totalPower = 0.0;
         for (int i = 0; i < empires.Count; i++) { if (i == weakest) continue; power[i] = maxCost - totalCosts[i] + 1e-12; totalPower += power[i]; }
         int winner = Roulette(power, totalPower, random);
-        if (winner == weakest) winner = Enumerable.Range(0, empires.Count).First(i => i != weakest);
-        if (weak.Colonies.Count > 0) weak.Colonies.Remove(transferable);
+        if (winner == weakest) winner = Enumerable.Range(0, empires.Count).First(i => i != weakest); // Apply the case that requires these values to match.
+        if (weak.Colonies.Count > 0) weak.Colonies.Remove(transferable); // Enter this case when the value reaches the upper side of the comparison boundary.
         empires[winner].Colonies.Add(transferable);
-        if (weak.Colonies.Count == 0)
+        if (weak.Colonies.Count == 0) // Apply the case that requires these values to match.
         { // Apply the case selected by the size of the inputs or current state.
-            if (transferable != weak.ImperialistIndex) empires[winner].Colonies.Add(weak.ImperialistIndex);
+            if (transferable != weak.ImperialistIndex) empires[winner].Colonies.Add(weak.ImperialistIndex); // Handle the case where the compared values differ.
             empires.RemoveAt(weakest);
         } // Finish processing the size-dependent case.
     } // Return control to the caller after ImperialisticCompetition completes.
@@ -194,7 +194,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     private static double TotalCost(Empire e, double[] objectives, OptimizationSense sense, double weight)
     { // Prepare the local state needed to produce the result of TotalCost.
         double result = OrientedCost(objectives[e.ImperialistIndex], sense);
-        if (e.Colonies.Count == 0) return result;
+        if (e.Colonies.Count == 0) return result; // Apply the case that requires these values to match.
         double mean = e.Colonies.Average(i => OrientedCost(objectives[i], sense)); // Compute the current mean once for the operations that follow.
         return result + weight * mean;
     } // End TotalCost after resolving its result or failure path.

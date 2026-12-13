@@ -11,9 +11,9 @@ public sealed class UndirectedGraphBuilder
     /// <summary>Initializes a graph builder.</summary>
     public UndirectedGraphBuilder(int nodeCount) // Initializes a graph builder.
     { // Establish the initial state of UndirectedGraphBuilder.
-        if (nodeCount <= 0)
+        if (nodeCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(nodeCount));
+            throw new ArgumentOutOfRangeException(nameof(nodeCount)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         NodeCount = nodeCount;
@@ -47,9 +47,9 @@ public sealed class UndirectedGraphBuilder
             ValidateNode(nodes[i]);
 
             if (includeSelf)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 AddEdge(nodes[i], nodes[i]);
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             for (int j = i + 1; j < nodes.Length; j++)
             { // Process the current item selected by the j index.
@@ -69,13 +69,13 @@ public sealed class UndirectedGraphBuilder
 
         int selfLoopCount = 0; // Track the self loop count separately from the candidate data.
 
-        foreach (ulong encoded in _edges)
+        foreach (ulong encoded in _edges) // Process each encoded from the supplied sequence.
         { // Handle the current encoded from the input sequence.
             Decode(encoded, out int first, out int second);
 
             adjacency[first].Add(second);
 
-            if (first == second)
+            if (first == second) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
                 selfLoopCount++; // Advance the self loop count before processing the next candidate.
             } // Finish the selected case before the common continuation.
@@ -90,9 +90,9 @@ public sealed class UndirectedGraphBuilder
 
         for (int i = 0; i < NodeCount; i++)
         { // Process the current item selected by the i index.
-            adjacency[i].Sort();
+            adjacency[i].Sort(); // Order the supplied entries before the next selection or lookup.
             offsets[i] = totalArcs; // Store this step's value in the selected entry of offsets.
-            totalArcs += adjacency[i].Count;
+            totalArcs += adjacency[i].Count; // Accumulate this contribution in the total arcs.
         } // Finish the current indexed update before advancing i.
 
         offsets[NodeCount] = totalArcs; // Store this step's value in the selected entry of offsets.
@@ -102,8 +102,8 @@ public sealed class UndirectedGraphBuilder
 
         for (int i = 0; i < NodeCount; i++)
         { // Process the current item selected by the i index.
-            adjacency[i].CopyTo(neighbors, write);
-            write += adjacency[i].Count;
+            adjacency[i].CopyTo(neighbors, write); // Transfer the values in source order into the selected destination.
+            write += adjacency[i].Count; // Accumulate this contribution in the write.
         } // Finish the current indexed update before advancing i.
 
         return new NeighborhoodGraph( // Package this path's result using NeighborhoodGraph.
@@ -129,9 +129,9 @@ public sealed class UndirectedGraphBuilder
 
     private void ValidateNode(int node)
     { // Check the preconditions handled by ValidateNode.
-        if ((uint)node >= (uint)NodeCount)
+        if ((uint)node >= (uint)NodeCount) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(node));
+            throw new ArgumentOutOfRangeException(nameof(node)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up UndirectedGraphBuilder.

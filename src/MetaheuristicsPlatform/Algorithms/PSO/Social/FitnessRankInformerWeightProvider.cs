@@ -25,22 +25,22 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
     { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
-        if (weights.Length != informers.Length)
+        if (weights.Length != informers.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Weight buffer length must equal informer count.",
-                nameof(weights));
+                "Weight buffer length must equal informer count.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(weights)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         if (informers.IsEmpty)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         Span<int> order =
             informers.Length <= 128 // Resolve order using the condition that selects the appropriate value.
-                ? stackalloc int[informers.Length]
-                : new int[informers.Length];
+                ? stackalloc int[informers.Length] // Use this value when the preceding condition holds.
+                : new int[informers.Length]; // Use this alternative when the preceding condition fails.
 
         for (int i = 0; i < order.Length; i++) // Visit each element of order in index order.
         { // Process the current item selected by the i index.
@@ -54,10 +54,10 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
             int key = order[i];
             int j = i - 1;
 
-            while (j >= 0 &&
-                   ComesBefore(
+            while (j >= 0 && // Recheck the continuation condition before performing another pass.
+                   ComesBefore( // Require this additional condition before taking the guarded path.
                        key,
-                       order[j],
+                       order[j], // Pass the selected entry from order to ComesBefore.
                        informers,
                        context)) // Pass the context carrying run state and services to ComesBefore.
             { // Perform one pass while the loop condition still permits progress.
@@ -68,7 +68,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
             order[j + 1] = key; // Store this step's value in the selected entry of order.
         } // Finish the current indexed update before advancing i.
 
-        weights.Clear();
+        weights.Clear(); // Discard the previous contents before this storage is reused.
 
         for (int rank = 0; rank < order.Length; rank++) // Visit each element of order in index order.
         { // Process the current item selected by the rank index.
@@ -80,7 +80,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
     private static bool ComesBefore(
         int leftOrderIndex, // Use the caller's left order index to scope this operation.
         int rightOrderIndex, // Use the caller's right order index to scope this operation.
-        ReadOnlySpan<int> informers,
+        ReadOnlySpan<int> informers, // Receive the informers through the ReadOnlySpan<int> contract.
         PsoSocialContext context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of ComesBefore.
         int leftInformer = informers[leftOrderIndex];

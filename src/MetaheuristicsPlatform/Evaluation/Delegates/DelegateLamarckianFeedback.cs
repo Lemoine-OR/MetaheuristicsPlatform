@@ -17,7 +17,7 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
         _apply =
             apply ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(apply));
+                nameof(apply)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateLamarckianFeedback construction after its initialization steps.
 
     /// <summary>Writes an improvement back into the candidate representation.</summary>

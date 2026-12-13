@@ -16,4 +16,4 @@ $page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 if(-not $page.Contains("10.1016/j.ins.2012.08.023") -or -not $page.Contains("black-hole-algorithm-hatamlou-2013") -or -not $page.Contains("### Update equations / iterations")){throw "Scientific contract page lacks structured identity/equation sections."}
 $source=[System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 if(-not $source.Contains("MetaheuristicAlgorithmIds.BlackHoleAlgorithm") -or -not $source.Contains("BlackHoleReferences")){throw "Scientific contract source is not bound to the canonical ID/reference object."}
-Write-Host "Scientific structured contract GREEN: black-hole-algorithm-hatamlou-2013" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: black-hole-algorithm-hatamlou-2013" -ForegroundColor Green # Emit the operation status to the runner log.

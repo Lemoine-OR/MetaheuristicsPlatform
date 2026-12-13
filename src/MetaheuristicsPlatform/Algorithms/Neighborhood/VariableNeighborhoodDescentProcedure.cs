@@ -16,21 +16,21 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
     /// <summary>Creates an ordered VND procedure.</summary>
     public VariableNeighborhoodDescentProcedure( // Creates an ordered VND procedure.
-        IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods,
-        int maximumNeighborhoodRestarts = 10_000)
+        IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods, // Receive the neighborhoods through the IReadOnlyList<ILocalSearchProcedure<TSolution>> contract.
+        int maximumNeighborhoodRestarts = 10_000) // Receive the maximum neighborhood restarts through the int contract.
     { // Establish the initial state of VariableNeighborhoodDescentProcedure.
         ArgumentNullException.ThrowIfNull(neighborhoods);
 
-        if (neighborhoods.Count == 0)
+        if (neighborhoods.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "At least one local-search neighborhood is required.",
-                nameof(neighborhoods));
+                "At least one local-search neighborhood is required.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(neighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (maximumNeighborhoodRestarts <= 0)
+        if (maximumNeighborhoodRestarts <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maximumNeighborhoodRestarts));
+            throw new ArgumentOutOfRangeException(nameof(maximumNeighborhoodRestarts)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
@@ -38,8 +38,8 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         { // Process the current item selected by the i index.
             _neighborhoods[i] = neighborhoods[i] ?? // Store this step's value in the selected entry of _neighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Local-search neighborhoods must not contain null entries.",
-                    nameof(neighborhoods));
+                    "Local-search neighborhoods must not contain null entries.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(neighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current indexed update before advancing i.
 
         _maximumNeighborhoodRestarts = maximumNeighborhoodRestarts;
@@ -63,7 +63,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
         int restarts = 0;
         long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
-        while (neighborhoodIndex < _neighborhoods.Length)
+        while (neighborhoodIndex < _neighborhoods.Length) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -93,14 +93,14 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             { // Enter the replacement path only for a better objective under the configured sense.
                 restarts++;
 
-                if (restarts >= _maximumNeighborhoodRestarts)
-                {
+                if (restarts >= _maximumNeighborhoodRestarts) // Enter this case when the value reaches the upper side of the comparison boundary.
+                { // Resolve this case immediately instead of running the rest of the operation.
                     return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                         currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                         acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                         localOptimum: false, // Set the local optimum input explicitly for LocalSearchProcedureResult.
-                        StoppingDecision.Continue("MaximumNeighborhoodRestarts"));
-                }
+                        StoppingDecision.Continue("MaximumNeighborhoodRestarts")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
+                } // Continue into the remaining work only when this early-return condition does not hold.
 
                 neighborhoodIndex = 0;
             } // Keep the improvement update within the successful comparison branch.
@@ -131,7 +131,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
             currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
             acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
             localOptimum: true, // Set the local optimum input explicitly for LocalSearchProcedureResult.
-            StoppingDecision.Continue("VariableNeighborhoodLocalOptimum"));
+            StoppingDecision.Continue("VariableNeighborhoodLocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
     } // End Improve after resolving its result or failure path.
 } // End the scope of the members that make up VariableNeighborhoodDescentProcedure.
 
@@ -139,5 +139,5 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 public readonly record struct VariableNeighborhoodDescentState(
     int NeighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
     int NeighborhoodCount, // Use the caller's neighborhood count to scope this operation.
-    int NeighborhoodRestarts,
-    long AcceptedLocalMoves);
+    int NeighborhoodRestarts, // Receive the neighborhood restarts through the int contract.
+    long AcceptedLocalMoves); // Receive the accepted local moves through the long contract.

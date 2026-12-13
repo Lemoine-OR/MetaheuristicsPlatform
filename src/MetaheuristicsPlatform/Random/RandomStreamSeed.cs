@@ -14,17 +14,17 @@ public static class RandomStreamSeed
     public static ulong Derive(ulong rootSeed, ulong streamId)
     { // Prepare the local state needed to produce the result of Derive.
         ulong value =
-            rootSeed +
-            0x9E3779B97F4A7C15UL *
-            unchecked(streamId + 1UL);
+            rootSeed + // Include the root seed in the accumulated sum.
+            0x9E3779B97F4A7C15UL * // Use this value as a factor in the product.
+            unchecked(streamId + 1UL); // Use this value as a factor in the product.
 
         value =
-            (value ^ (value >> 30)) *
-            0xBF58476D1CE4E5B9UL;
+            (value ^ (value >> 30)) * // Use this value as a factor in the product.
+            0xBF58476D1CE4E5B9UL; // Use this value as a factor in the product.
 
         value =
-            (value ^ (value >> 27)) *
-            0x94D049BB133111EBUL;
+            (value ^ (value >> 27)) * // Use this value as a factor in the product.
+            0x94D049BB133111EBUL; // Use this value as a factor in the product.
 
         return value ^ (value >> 31);
     } // End Derive after resolving its result or failure path.

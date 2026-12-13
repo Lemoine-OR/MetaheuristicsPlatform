@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "dominance-based-tournament-ga-coello-mezura-2002" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for dominance-based-tournament-ga-coello-mezura-2002." }
 if ([string]$entries[0].doi -ne "10.1016/S1474-0346(02)00011-3") { throw "Scientific catalog DOI mismatch for dominance-based-tournament-ga-coello-mezura-2002." }
-Write-Host "Scientific structured contract GREEN: dominance-based-tournament-ga-coello-mezura-2002" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: dominance-based-tournament-ga-coello-mezura-2002" -ForegroundColor Green # Emit the operation status to the runner log.

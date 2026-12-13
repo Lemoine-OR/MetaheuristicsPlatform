@@ -16,7 +16,7 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
         _evaluate =
             evaluate ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(evaluate));
+                nameof(evaluate)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionEvaluator construction after its initialization steps.
 
     /// <summary>Obtains the objective value for one decoded solution.</summary>

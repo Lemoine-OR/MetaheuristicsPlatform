@@ -11,12 +11,12 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 
 $root =
-    Split-Path `
+    Split-Path <# Separate the requested part of the path for the next file operation. #> `
         -Parent `
         $PSScriptRoot
 
 $project =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $PSScriptRoot `
         "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"
 
@@ -24,13 +24,13 @@ $timestamp =
     Get-Date -Format "yyyyMMdd-HHmmss"
 
 $report =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $PSScriptRoot `
         "Reports\DeCalibration\$timestamp"
 
-New-Item `
+New-Item <# Prepare the requested file or directory before consumers access it. #> `
     -ItemType Directory `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $report | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
@@ -73,15 +73,15 @@ try { # Keep this operation under the cleanup that follows.
     }
 
     $artifacts =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
             $root `
             "BenchmarkDotNet.Artifacts\results"
 
     if (Test-Path $artifacts) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
-            -Destination $report <# Place the output in this explicit destination. #> `
-            -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+            -Destination $report <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+            -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
             -ErrorAction SilentlyContinue
     } # Complete the actions selected by the path existence check.
 
@@ -96,9 +96,9 @@ Processors: $([Environment]::ProcessorCount)
 "@,
         [System.Text.UTF8Encoding]::new($false))
 
-    Write-Host ""
-    Write-Host "DE calibration completed." -ForegroundColor Green
-    Write-Host "Report: $report"
+    Write-Host "" # Emit the operation status to the runner log.
+    Write-Host "DE calibration completed." -ForegroundColor Green # Emit the operation status to the runner log.
+    Write-Host "Report: $report" # Emit the operation status to the runner log.
 }
 finally {
     Pop-Location # Restore the calling location after the checkout-scoped operation.

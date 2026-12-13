@@ -87,19 +87,19 @@ public sealed class OptimizationContext<TSolution>
     /// <summary>Starts the common lifecycle.</summary>
     public void Start(object? algorithmState = null) // Starts the common lifecycle.
     { // Limit intermediate state for Start to the current operation.
-        if (_started)
+        if (_started) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new InvalidOperationException("Optimization context has already been started.");
+            throw new InvalidOperationException("Optimization context has already been started."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _started = true;
         _algorithmState = algorithmState;
-        _clockTicks = Stopwatch.GetTimestamp();
+        _clockTicks = Stopwatch.GetTimestamp(); // Replace the clock ticks with the value returned by GetTimestamp.
         _clockRunning = true;
 
         Emit(
-            OptimizationCallbackEvents.Started,
-            OptimizationEventKind.Started,
+            OptimizationCallbackEvents.Started, // Use OptimizationCallbackEvents's started as an input to Emit.
+            OptimizationEventKind.Started, // Use OptimizationEventKind's started as an input to Emit.
             currentFitness: null, // Set the current fitness input explicitly for Emit.
             algorithmData: algorithmState); // Set the algorithm data input explicitly for Emit.
     } // Return control to the caller after Start completes.
@@ -116,8 +116,8 @@ public sealed class OptimizationContext<TSolution>
         _evaluations++;
 
         Emit(
-            OptimizationCallbackEvents.EvaluationCompleted,
-            OptimizationEventKind.EvaluationCompleted,
+            OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
+            OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
             algorithmData);
 
@@ -132,8 +132,8 @@ public sealed class OptimizationContext<TSolution>
             _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
-                OptimizationCallbackEvents.BestImproved,
-                OptimizationEventKind.BestImproved,
+                OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
+                OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
                 fitness, // Pass the fitness data to Emit.
                 algorithmData);
         } // Keep the improvement update within the successful comparison branch.
@@ -150,7 +150,7 @@ public sealed class OptimizationContext<TSolution>
         EnsureRunning();
 
         return !_hasBestSolution ||
-            _problem.Sense.IsBetter(
+            _problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness); // Pass the best objective recorded so far to IsBetter.
     } // End WouldImprove after resolving its result or failure path.
@@ -163,21 +163,21 @@ public sealed class OptimizationContext<TSolution>
     /// </summary>
     public void RegisterExternalEvaluation(
         double fitness, // Use the fitness data supplied by the caller.
-        object? algorithmData = null)
+        object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
         EnsureRunning();
 
-        if (WouldImprove(fitness))
+        if (WouldImprove(fitness)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "An improving external evaluation must provide its candidate solution.");
+                "An improving external evaluation must provide its candidate solution."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         _evaluations++;
 
         Emit(
-            OptimizationCallbackEvents.EvaluationCompleted,
-            OptimizationEventKind.EvaluationCompleted,
+            OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
+            OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
             algorithmData);
     } // Return control to the caller after RegisterExternalEvaluation completes.
@@ -189,26 +189,26 @@ public sealed class OptimizationContext<TSolution>
     public void RegisterExternalEvaluation(
         TSolution solution, // Use the solution representation supplied by the caller.
         double fitness, // Use the fitness data supplied by the caller.
-        object? algorithmData = null)
+        object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for RegisterExternalEvaluation to the current operation.
         EnsureRunning();
 
         _evaluations++;
 
         Emit(
-            OptimizationCallbackEvents.EvaluationCompleted,
-            OptimizationEventKind.EvaluationCompleted,
+            OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
+            OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
             algorithmData);
 
         if (!_hasBestSolution ||
-            _problem.Sense.IsBetter(
+            _problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness)) // Pass the best objective recorded so far to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
             _bestSolution = // Update the best solution retained so far for the current search step.
-                _solutionCloner.Clone(solution);
+                _solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
             _hasBestSolution = true;
             _lastImprovementIteration =
                 _iteration;
@@ -219,8 +219,8 @@ public sealed class OptimizationContext<TSolution>
             _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
-                OptimizationCallbackEvents.BestImproved,
-                OptimizationEventKind.BestImproved,
+                OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
+                OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
                 fitness, // Pass the fitness data to Emit.
                 algorithmData);
         } // Keep the improvement update within the successful comparison branch.
@@ -231,22 +231,22 @@ public sealed class OptimizationContext<TSolution>
     /// is performed.
     /// </summary>
     public void RegisterOwnedExternalEvaluationSnapshot(
-        TSolution ownedSnapshot,
+        TSolution ownedSnapshot, // Receive the owned snapshot through the TSolution contract.
         double fitness, // Use the fitness data supplied by the caller.
-        object? algorithmData = null)
+        object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for RegisterOwnedExternalEvaluationSnapshot to the current operation.
         EnsureRunning();
 
         _evaluations++;
 
         Emit(
-            OptimizationCallbackEvents.EvaluationCompleted,
-            OptimizationEventKind.EvaluationCompleted,
+            OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
+            OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
             algorithmData);
 
         if (!_hasBestSolution ||
-            _problem.Sense.IsBetter(
+            _problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 fitness, // Pass the fitness data to IsBetter.
                 _bestFitness)) // Pass the best objective recorded so far to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
@@ -262,8 +262,8 @@ public sealed class OptimizationContext<TSolution>
             _improvementCount++; // Advance the improvement count before processing the next candidate.
 
             Emit(
-                OptimizationCallbackEvents.BestImproved,
-                OptimizationEventKind.BestImproved,
+                OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
+                OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
                 fitness, // Pass the fitness data to Emit.
                 algorithmData);
         } // Keep the improvement update within the successful comparison branch.
@@ -276,15 +276,15 @@ public sealed class OptimizationContext<TSolution>
     /// </summary>
     public long RegisterExternalProbeEvaluation(
         double fitness, // Use the fitness data supplied by the caller.
-        object? algorithmData = null)
+        object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Prepare the local state needed to produce the result of RegisterExternalProbeEvaluation.
         EnsureRunning();
 
         _evaluations++;
 
         Emit(
-            OptimizationCallbackEvents.EvaluationCompleted,
-            OptimizationEventKind.EvaluationCompleted,
+            OptimizationCallbackEvents.EvaluationCompleted, // Use OptimizationCallbackEvents's evaluation completed as an input to Emit.
+            OptimizationEventKind.EvaluationCompleted, // Use OptimizationEventKind's evaluation completed as an input to Emit.
             fitness, // Pass the fitness data to Emit.
             algorithmData);
 
@@ -296,20 +296,20 @@ public sealed class OptimizationContext<TSolution>
     /// second objective evaluation. The supplied solution must already be an owned snapshot.
     /// </summary>
     public void PromoteOwnedExternalProbeSnapshot(
-        TSolution ownedSnapshot,
+        TSolution ownedSnapshot, // Receive the owned snapshot through the TSolution contract.
         double fitness, // Use the fitness data supplied by the caller.
         long evaluationIndex, // Use the caller's evaluation index to scope this operation.
-        object? algorithmData = null)
+        object? algorithmData = null) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for PromoteOwnedExternalProbeSnapshot to the current operation.
         EnsureRunning();
 
-        if (evaluationIndex <= 0 || evaluationIndex > _evaluations)
+        if (evaluationIndex <= 0 || evaluationIndex > _evaluations) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(evaluationIndex));
+            throw new ArgumentOutOfRangeException(nameof(evaluationIndex)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (_hasBestSolution &&
-            !_problem.Sense.IsBetter(fitness, _bestFitness))
+            !_problem.Sense.IsBetter(fitness, _bestFitness)) // Require this additional condition before taking the guarded path.
         { // Enter the replacement path only for a better objective under the configured sense.
             return; // Exit this path before performing the remaining work of the operation.
         } // Keep the improvement update within the successful comparison branch.
@@ -323,8 +323,8 @@ public sealed class OptimizationContext<TSolution>
         _improvementCount++; // Advance the improvement count before processing the next candidate.
 
         Emit(
-            OptimizationCallbackEvents.BestImproved,
-            OptimizationEventKind.BestImproved,
+            OptimizationCallbackEvents.BestImproved, // Use OptimizationCallbackEvents's best improved as an input to Emit.
+            OptimizationEventKind.BestImproved, // Use OptimizationEventKind's best improved as an input to Emit.
             fitness, // Pass the fitness data to Emit.
             algorithmData);
     } // Return control to the caller after PromoteOwnedExternalProbeSnapshot completes.
@@ -337,13 +337,13 @@ public sealed class OptimizationContext<TSolution>
         _algorithmState = algorithmState;
 
         if (_callback is not null && (_iteration % _options.IterationCallbackFrequency) == 0)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             Emit(
-                OptimizationCallbackEvents.IterationCompleted,
-                OptimizationEventKind.IterationCompleted,
+                OptimizationCallbackEvents.IterationCompleted, // Use OptimizationCallbackEvents's iteration completed as an input to Emit.
+                OptimizationEventKind.IterationCompleted, // Use OptimizationEventKind's iteration completed as an input to Emit.
                 currentFitness, // Pass the current fitness to Emit.
                 algorithmState);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
     } // Finish publication of this operation's outcome.
 
     /// <summary>
@@ -356,18 +356,18 @@ public sealed class OptimizationContext<TSolution>
         _algorithmState = algorithmState;
 
         if (_cancellationToken.IsCancellationRequested)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return StoppingDecision.Stop("Cancellation", "Cancellation was requested.");
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (_stoppingCriterion is MaxEvaluationsStoppingCriterion evaluationLimit)
-        {
+        if (_stoppingCriterion is MaxEvaluationsStoppingCriterion evaluationLimit) // Use the specialized MaxEvaluationsStoppingCriterion path when the value supports that contract.
+        { // Keep the work that depends on this condition within the guarded path.
             // Capture the count before invoking the user-supplied Sense getter,
             // as the full state snapshot does for all other criteria.
             long evaluations = _evaluations;
             _ = _problem.Sense;
             return evaluationLimit.EvaluateEvaluations(evaluations);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         OptimizationState state = State;
         return _stoppingCriterion.Evaluate(in state, _problem.Sense);
@@ -378,14 +378,14 @@ public sealed class OptimizationContext<TSolution>
     { // Resolve the final state and accounting for this operation.
         EnsureRunning();
 
-        if (!stopDecision.ShouldStop)
+        if (!stopDecision.ShouldStop) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentException("A completed optimization requires a stopping decision.", nameof(stopDecision));
+            throw new ArgumentException("A completed optimization requires a stopping decision.", nameof(stopDecision)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!_hasBestSolution || _bestSolution is null)
+        if (!_hasBestSolution || _bestSolution is null) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new InvalidOperationException("The optimization completed without evaluating a valid best solution.");
+            throw new InvalidOperationException("The optimization completed without evaluating a valid best solution."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _completed = true;
@@ -393,8 +393,8 @@ public sealed class OptimizationContext<TSolution>
         _clockRunning = false;
 
         Emit(
-            OptimizationCallbackEvents.Completed,
-            OptimizationEventKind.Completed,
+            OptimizationCallbackEvents.Completed, // Use OptimizationCallbackEvents's completed as an input to Emit.
+            OptimizationEventKind.Completed, // Use OptimizationEventKind's completed as an input to Emit.
             _bestFitness, // Pass the best objective recorded so far to Emit.
             algorithmData);
 
@@ -418,17 +418,17 @@ public sealed class OptimizationContext<TSolution>
     } // Finish publication of this operation's outcome.
 
     private void Emit(
-        OptimizationCallbackEvents requiredFlag,
-        OptimizationEventKind kind,
+        OptimizationCallbackEvents requiredFlag, // Receive the required flag through the OptimizationCallbackEvents contract.
+        OptimizationEventKind kind, // Receive the kind through the OptimizationEventKind contract.
         double? currentFitness, // Use the current fitness supplied by the caller.
-        object? algorithmData)
+        object? algorithmData) // Receive the algorithm data through the object? contract.
     { // Limit intermediate state for Emit to the current operation.
         if (_callback is null ||
             (_options.CallbackEvents & requiredFlag) == 0 ||
             (_callback.Events & requiredFlag) == 0)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         OptimizationEvent<TSolution> optimizationEvent = new(
             kind,
@@ -445,14 +445,14 @@ public sealed class OptimizationContext<TSolution>
 
     private void EnsureRunning()
     { // Limit intermediate state for EnsureRunning to the current operation.
-        if (!_started)
+        if (!_started) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new InvalidOperationException("Optimization context has not been started.");
+            throw new InvalidOperationException("Optimization context has not been started."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (_completed)
+        if (_completed) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new InvalidOperationException("Optimization context has already been completed.");
+            throw new InvalidOperationException("Optimization context has already been completed."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return control to the caller after EnsureRunning completes.
 } // End the scope of the members that make up OptimizationContext.

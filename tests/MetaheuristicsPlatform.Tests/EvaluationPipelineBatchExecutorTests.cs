@@ -20,18 +20,18 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value * solution.Value),
                 new EvaluationCharacteristics(
-                    true,
+                    true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                     EvaluationCostHint.Heavy,
                     EvaluationVariabilityHint.High),
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
-                        static (solution, _) =>
+                        static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value /= 2;
                             return true;

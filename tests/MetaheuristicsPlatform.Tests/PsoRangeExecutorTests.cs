@@ -10,13 +10,13 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
         int[] visits = new int[100];
 
         PsoRangeExecutor.ForParticles(
-            100,
-            10,
+            100, // Use this fixed numeric input at argument 1 of ForParticles.
+            10, // Use this fixed numeric input at argument 2 of ForParticles.
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Sequential // Select the behavior branch that this fixture is intended to exercise.
             }, // Keep the completed fixture settings together as one input.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
@@ -36,19 +36,19 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
         int[] visits = new int[1_000];
 
         PsoRangeExecutor.ForParticles(
-            1_000,
-            100,
+            1_000, // Use this fixed numeric input at argument 1 of ForParticles.
+            100, // Use this fixed numeric input at argument 2 of ForParticles.
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel, // Select the behavior branch that this fixture is intended to exercise.
                 MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
                     Interlocked.Increment(
-                        ref visits[i]);
+                        ref visits[i]); // Pass the selected entry from visits to Increment.
                 } // Finish the current indexed update before advancing i.
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

@@ -13,9 +13,9 @@ public sealed class WOAScientificTests // Group the scenarios that exercise this
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new WhaleOptimizationAlgorithmOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.advengsoft.2016.01.008");
-        Assert.NotNull(MetaheuristicFactory.Create<WhaleOptimizationAlgorithmOptimizer>(MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm));
+        Assert.Equal(MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.advengsoft.2016.01.008"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<WhaleOptimizationAlgorithmOptimizer>(MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -50,7 +50,7 @@ public sealed class WOAScientificTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new WhaleOptimizationAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearMaximizationProblem(4),
+                CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
                 new WhaleOptimizationAlgorithmParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

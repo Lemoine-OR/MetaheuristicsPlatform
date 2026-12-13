@@ -23,16 +23,16 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicParameters : IMetaheu
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
 
-        if (!double.IsFinite(LearningRate) ||
+        if (!double.IsFinite(LearningRate) || // Reject the invalid input or state before the remaining operation can use it.
             LearningRate <= 0.0 ||
             LearningRate > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(LearningRate));
+            throw new ArgumentOutOfRangeException(nameof(LearningRate)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (!double.IsFinite(Exploration) ||
+        if (!double.IsFinite(Exploration) || // Reject the invalid input or state before the remaining operation can use it.
             Exploration < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(Exploration));
+            throw new ArgumentOutOfRangeException(nameof(Exploration)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (HistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(HistoryLength));
-        if (!double.IsFinite(ChoiceRecencyWeight) || ChoiceRecencyWeight < 0.0) throw new ArgumentOutOfRangeException(nameof(ChoiceRecencyWeight));
+        if (HistoryLength <= 0) throw new ArgumentOutOfRangeException(nameof(HistoryLength)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(ChoiceRecencyWeight) || ChoiceRecencyWeight < 0.0) throw new ArgumentOutOfRangeException(nameof(ChoiceRecencyWeight)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LateAcceptanceCrossDomainHyperHeuristicParameters.

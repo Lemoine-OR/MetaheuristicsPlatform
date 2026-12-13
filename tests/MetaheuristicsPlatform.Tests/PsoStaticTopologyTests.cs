@@ -15,12 +15,12 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var topology = new FullyConnectedTopology();
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(6),
+            Context(6), // Use the value computed by Context as an input to CreateGraph.
             Random); // Carry the computed random into CreateGraph.
 
         for (int i = 0; i < 6; i++)
         { // Process the current item selected by the i index.
-            Assert.Equal(6, graph.GetNeighborCount(i));
+            Assert.Equal(6, graph.GetNeighborCount(i)); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -29,7 +29,7 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var topology = new RingTopology(radius: 1, includeSelf: true);
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(8),
+            Context(8), // Use the value computed by Context as an input to CreateGraph.
             Random); // Carry the computed random into CreateGraph.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -45,12 +45,12 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             includeSelf: true); // Set the include self input explicitly for HubAndSpokeTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(6),
+            Context(6), // Use the value computed by Context as an input to CreateGraph.
             Random); // Carry the computed random into CreateGraph.
 
-        Assert.Equal(6, graph.GetNeighborCount(2));
-        Assert.Equal(2, graph.GetNeighborCount(0));
-        Assert.True(graph.ContainsEdge(0, 2));
+        Assert.Equal(6, graph.GetNeighborCount(2)); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, graph.GetNeighborCount(0)); // Compare the observed result with the fixture's expectation.
+        Assert.True(graph.ContainsEdge(0, 2)); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -62,12 +62,12 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             includeSelf: true); // Set the include self input explicitly for ToroidalVonNeumannTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(20),
+            Context(20), // Use the value computed by Context as an input to CreateGraph.
             Random); // Carry the computed random into CreateGraph.
 
         for (int i = 0; i < 20; i++)
         { // Process the current item selected by the i index.
-            Assert.Equal(5, graph.GetNeighborCount(i));
+            Assert.Equal(5, graph.GetNeighborCount(i)); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -79,13 +79,13 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             includeSelf: false); // Set the include self input explicitly for RandomConnectedTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(30),
+            Context(30), // Use the value computed by Context as an input to CreateGraph.
             new Xoshiro256StarStarRandomSource(42UL));
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 
-        Assert.Equal(1, metrics.ConnectedComponents);
-        Assert.Equal(29, graph.EdgeCount);
+        Assert.Equal(1, metrics.ConnectedComponents); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(29, graph.EdgeCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -97,12 +97,12 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             includeSelf: false); // Set the include self input explicitly for BarabasiAlbertScaleFreeTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(50),
+            Context(50), // Use the value computed by Context as an input to CreateGraph.
             new Xoshiro256StarStarRandomSource(42UL));
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 
-        Assert.Equal(1, metrics.ConnectedComponents);
+        Assert.Equal(1, metrics.ConnectedComponents); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -114,14 +114,14 @@ public sealed class PsoStaticTopologyTests // Group the scenarios that exercise 
             includeSelf: true); // Set the include self input explicitly for WattsStrogatzSmallWorldTopology.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            Context(30),
+            Context(30), // Use the value computed by Context as an input to CreateGraph.
             new Xoshiro256StarStarRandomSource(42UL));
 
-        Assert.Equal(30, graph.NodeCount);
+        Assert.Equal(30, graph.NodeCount); // Compare the observed result with the fixture's expectation.
 
         for (int i = 0; i < 30; i++)
         { // Process the current item selected by the i index.
-            Assert.True(graph.ContainsEdge(i, i));
+            Assert.True(graph.ContainsEdge(i, i)); // Require the predicate for this scenario to hold.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 

@@ -13,9 +13,9 @@ public sealed class InertiaWeightPsoScientificTests // Group the scenarios that 
     public void DescriptorFactoryAndDoiUseCanonicalIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new InertiaWeightParticleSwarmOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/ICEC.1998.699146");
-        Assert.NotNull(MetaheuristicFactory.Create<InertiaWeightParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm));
+        Assert.Equal(MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/ICEC.1998.699146"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<InertiaWeightParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,7 +32,7 @@ public sealed class InertiaWeightPsoScientificTests // Group the scenarios that 
 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new InertiaWeightParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(6),
+            CreateSphere(6), // Use the value computed by CreateSphere as an input to Optimize.
             new InertiaWeightPsoParameters { SwarmSize = 6, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

@@ -25,7 +25,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -81,18 +81,18 @@ public sealed class KernelPumpMatheuristicOptimizer :
         MatheuristicPoint relaxation =
             relaxationResult.Point ??
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Kernel Pump initial relaxation returned no point.");
+                "Kernel Pump initial relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         List<int[]> buckets =
             BuildKernelPumpBuckets( // Compute buckets from the inputs supplied in the following call.
                 domain,
                 relaxation,
                 parameters.BucketCount, // Use the configured bucket count for this operation.
-                out HashSet<int> kernel);
+                out HashSet<int> kernel); // Receive the kernel produced by BuildKernelPumpBuckets in this scope.
 
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
-        foreach (int[] bucket in buckets)
+        foreach (int[] bucket in buckets) // Process each bucket from the supplied sequence.
         { // Handle the current bucket from the input sequence.
             kernel.UnionWith(bucket);
 
@@ -109,7 +109,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                         currentRelaxation);
 
                 if (target.IsIntegerFeasible)
-                {
+                { // Keep the work that depends on this condition within the guarded path.
                     if (ExactRepairToolkit.Better(
                             target, // Pass the target candidate index to Better.
                             best, // Pass the best solution retained so far to Better.
@@ -125,7 +125,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                         relaxationSolves,
                         iteration, // Pass the current iteration index to Result.
                         seed); // Pass the seed controlling the stochastic sequence to Result.
-                }
+                } // Rejoin the enclosing operation after handling this condition.
 
                 MatheuristicSolveResult projected =
                     ExactRepairToolkit.SolveRelaxation( // Compute projected from the inputs supplied in the following call.
@@ -149,7 +149,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                 currentRelaxation =
                     projected.Point ??
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "Kernel Pump projection returned no point.");
+                        "Kernel Pump projection returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Finish the current indexed update before advancing pump.
         } // Finish the current bucket before advancing the sequence.
 
@@ -168,15 +168,15 @@ public sealed class KernelPumpMatheuristicOptimizer :
         trace.Add("kernel-pump-exact-finish");
 
         if (exactFinish.HasSolution)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             MatheuristicPoint candidate =
                 exactFinish.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Kernel Pump exact finish returned no point.");
+                    "Kernel Pump exact finish returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
                 best = candidate; // Update the best solution retained so far for the current search step.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
@@ -188,8 +188,8 @@ public sealed class KernelPumpMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static List<int[]> BuildKernelPumpBuckets(
-        IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint relaxation,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
+        MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
         int bucketCount, // Use the caller's bucket count to scope this operation.
         out HashSet<int> kernel) // Return the kernel through this output parameter.
     { // Prepare the local state needed to produce the result of BuildKernelPumpBuckets.
@@ -198,21 +198,21 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
         int[] ranked =
             binary.OrderBy( // Compute ranked from the inputs supplied in the following call.
-                    index =>
-                        Math.Abs(
-                            relaxation.Values[index] -
-                            Math.Round(
-                                relaxation.Values[index],
-                                MidpointRounding.AwayFromZero)))
+                    index => // Supply a callback that the enclosing operation invokes with its current input.
+                        Math.Abs( // Use the magnitude so the sign does not affect this quantity.
+                            relaxation.Values[index] - // Use this value as the starting value of the difference.
+                            Math.Round( // Subtract this value from the first term.
+                                relaxation.Values[index], // Pass the selected entry from relaxation.Values to Round.
+                                MidpointRounding.AwayFromZero))) // Use MidpointRounding's away from zero as an input to Round.
                 .ThenBy(
-                    index =>
+                    index => // Supply a callback that the enclosing operation invokes with its current input.
                         relaxation.ReducedCosts.Count ==
                             domain.VariableKinds.Count
-                            ? relaxation.ReducedCosts[index]
-                            : 0.0)
+                            ? relaxation.ReducedCosts[index] // Use this value when the preceding condition holds.
+                            : 0.0) // Use this alternative when the preceding condition fails.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        if (ranked.Length == 0)
+        if (ranked.Length == 0) // Apply the case that requires these values to match.
         { // Apply the case selected by the size of the inputs or current state.
             kernel = new HashSet<int>();
             return new List<int[]> // Package this path's result using List<int[]>.
@@ -225,18 +225,18 @@ public sealed class KernelPumpMatheuristicOptimizer :
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
-                    ranked.Length /
-                    (double)(bucketCount + 1)));
+                    ranked.Length / // Use this value as the numerator.
+                    (double)(bucketCount + 1))); // Use this denominator to scale the numerator.
 
         kernel =
             new HashSet<int>(
-                ranked.Take(bucketSize));
+                ranked.Take(bucketSize)); // Use the value computed by Take as an input to HashSet<int>.
 
         List<int[]> buckets = new();
 
         int offset = bucketSize;
 
-        while (offset < ranked.Length)
+        while (offset < ranked.Length) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             int[] bucket =
                 ranked.Skip(offset)
@@ -244,10 +244,10 @@ public sealed class KernelPumpMatheuristicOptimizer :
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             buckets.Add(bucket);
-            offset += bucket.Length;
+            offset += bucket.Length; // Accumulate this contribution in the offset.
         } // Return to the condition before attempting another pass.
 
-        if (buckets.Count == 0)
+        if (buckets.Count == 0) // Apply the case that requires these values to match.
             buckets.Add(Array.Empty<int>());
 
         return buckets; // Pass the resulting buckets back to the caller.

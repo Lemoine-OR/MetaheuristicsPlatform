@@ -67,17 +67,17 @@ public sealed class ThresholdAcceptingOptimizer<
         _initialSolutionGenerator =
             initialSolutionGenerator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(initialSolutionGenerator));
+                nameof(initialSolutionGenerator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _neighborhood =
             neighborhood ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(neighborhood));
+                nameof(neighborhood)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _moveOperator =
             moveOperator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(moveOperator));
+                nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator =
             deltaEvaluator;
@@ -97,10 +97,10 @@ public sealed class ThresholdAcceptingOptimizer<
                 MetaheuristicSolutionModel.SingleSolution,
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
-                MetaheuristicFamily.LocalSearch,
+                MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
-                MetaheuristicMechanism.Trajectory,
+                MetaheuristicMechanism.Trajectory, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -254,26 +254,26 @@ public sealed class ThresholdAcceptingOptimizer<
 
         if (parameters.StopAtMinimumThreshold &&
             threshold <= parameters.MinimumThreshold)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return
                 context.Complete(
-                    StoppingDecision.Stop(
+                    StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                         "MinimumThreshold",
                         "The Threshold Accepting threshold is already at the configured minimum."),
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         long transitionIndex = 0; // Record the transition index for later lookup or update.
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(
                     in solution, // Use the solution representation when determining the next selection.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    out TMove move))
-            {
+                    out TMove move)) // Receive the move produced by TrySampleMove in this scope.
+            { // Keep the work that depends on this condition within the guarded path.
                 consecutiveSamplingFailures++;
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -286,16 +286,16 @@ public sealed class ThresholdAcceptingOptimizer<
                         in statistics, // Pass statistics by read-only reference to CreateState.
                         consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
-                if (consecutiveSamplingFailures >=
-                    parameters.MaximumConsecutiveSamplingFailures)
-                {
+                if (consecutiveSamplingFailures >= // Enter this case when the value reaches the upper side of the comparison boundary.
+                    parameters.MaximumConsecutiveSamplingFailures) // Use this value on the right side of the range comparison.
+                { // Resolve this case immediately instead of running the rest of the operation.
                     return
                         context.Complete(
-                            StoppingDecision.Stop(
+                            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                                 "NeighborhoodExhausted",
                                 "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
-                }
+                } // Continue into the remaining work only when this early-return condition does not hold.
 
                 stop = // Update the checkpoint decision for the current search step.
                     context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -310,7 +310,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 } // Keep the early return scoped to a positive stop decision.
 
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             consecutiveSamplingFailures = 0;
             transitionIndex++; // Advance the transition index before processing the next candidate.
@@ -343,9 +343,9 @@ public sealed class ThresholdAcceptingOptimizer<
 
             transitionsInLevel++;
 
-            if (transitionsInLevel >=
-                parameters.TransitionsPerThresholdLevel)
-            {
+            if (transitionsInLevel >= // Enter this case when the value reaches the upper side of the comparison boundary.
+                parameters.TransitionsPerThresholdLevel) // Use this value on the right side of the range comparison.
+            { // Keep the work that depends on this condition within the guarded path.
                 thresholdLevel++;
 
                 var scheduleContext =
@@ -365,17 +365,17 @@ public sealed class ThresholdAcceptingOptimizer<
                     thresholdSchedule.GetNextThreshold( // Compute next threshold from the inputs supplied in the following call.
                         in scheduleContext); // Pass scheduleContext by read-only reference to GetNextThreshold.
 
-                if (!double.IsFinite(nextThreshold) ||
+                if (!double.IsFinite(nextThreshold) || // Reject the invalid input or state before the remaining operation can use it.
                     nextThreshold < 0.0)
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "The Threshold Accepting schedule returned a non-finite or negative threshold.");
+                        "The Threshold Accepting schedule returned a non-finite or negative threshold."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Keep the validation failure inside the guard condition.
 
-                if (nextThreshold > threshold)
+                if (nextThreshold > threshold) // Reject the invalid input or state before the remaining operation can use it.
                 { // Stop at the input or state boundary when the preceding guard fails.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "The v0.33 monotone Threshold Accepting schedule returned a threshold larger than the current threshold. Non-monotone threshold control is reserved for dedicated acceptance methods.");
+                        "The v0.33 monotone Threshold Accepting schedule returned a threshold larger than the current threshold. Non-monotone threshold control is reserved for dedicated acceptance methods."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Continue into the operation only when the guard permits it.
 
                 threshold = // Update the decision threshold for the current search step.
@@ -384,7 +384,7 @@ public sealed class ThresholdAcceptingOptimizer<
                         parameters.MinimumThreshold); // Use the configured minimum threshold for this operation.
 
                 transitionsInLevel = 0;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
@@ -401,16 +401,16 @@ public sealed class ThresholdAcceptingOptimizer<
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             if (parameters.StopAtMinimumThreshold &&
-                threshold <=
-                    parameters.MinimumThreshold)
-            {
+                threshold <= // Use the decision threshold on the left side of the range comparison.
+                    parameters.MinimumThreshold) // Use this value on the right side of the range comparison.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return
                     context.Complete(
-                        StoppingDecision.Stop(
+                        StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                             "MinimumThreshold",
                             "The Threshold Accepting threshold reached the configured minimum."),
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             stop = // Update the checkpoint decision for the current search step.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -430,10 +430,10 @@ public sealed class ThresholdAcceptingOptimizer<
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
         double threshold, // Use the decision threshold supplied by the caller.
-        long thresholdLevel,
-        int transitionsInLevel,
-        in TrajectoryStatisticsAccumulator statistics,
-        int consecutiveSamplingFailures) =>
+        long thresholdLevel, // Receive the threshold level through the long contract.
+        int transitionsInLevel, // Receive the transitions in level through the int contract.
+        in TrajectoryStatisticsAccumulator statistics, // Receive the statistics through the TrajectoryStatisticsAccumulator contract.
+        int consecutiveSamplingFailures) => // Receive the consecutive sampling failures through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             currentObjective, // Initialize the constructed value using the incumbent objective.
             bestObjective, // Initialize the constructed value using the best objective recorded so far.

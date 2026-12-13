@@ -52,44 +52,44 @@ public sealed class ThresholdAcceptingParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (!double.IsFinite(InitialThreshold) ||
+        if (!double.IsFinite(InitialThreshold) || // Reject the invalid input or state before the remaining operation can use it.
             InitialThreshold < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(InitialThreshold));
+                nameof(InitialThreshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(MinimumThreshold) ||
+        if (!double.IsFinite(MinimumThreshold) || // Reject the invalid input or state before the remaining operation can use it.
             MinimumThreshold < 0.0 ||
             MinimumThreshold > InitialThreshold)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumThreshold));
+                nameof(MinimumThreshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (TransitionsPerThresholdLevel <= 0)
+        if (TransitionsPerThresholdLevel <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(TransitionsPerThresholdLevel));
+                nameof(TransitionsPerThresholdLevel)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumConsecutiveSamplingFailures <= 0)
+        if (MaximumConsecutiveSamplingFailures <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumConsecutiveSamplingFailures));
+                nameof(MaximumConsecutiveSamplingFailures)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         IThresholdAcceptingSchedule schedule =
             CreateThresholdSchedule();
 
-        if (schedule is ExplicitThresholdSchedule &&
-            ExplicitThresholds is not null &&
+        if (schedule is ExplicitThresholdSchedule && // Reject the invalid input or state before the remaining operation can use it.
+            ExplicitThresholds is not null && // Require this additional condition before taking the guarded path.
             ExplicitThresholds.Count > 0 &&
             ExplicitThresholds[0] > InitialThreshold)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(ExplicitThresholds),
-                "The first explicit next threshold cannot exceed InitialThreshold.");
+                nameof(ExplicitThresholds), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "The first explicit next threshold cannot exceed InitialThreshold."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -105,23 +105,23 @@ public sealed class ThresholdAcceptingParameters :
         return
             ThresholdSchedule switch
             { // Choose an outcome according to the incoming mode or category.
-                ThresholdAcceptingScheduleKind.Linear =>
+                ThresholdAcceptingScheduleKind.Linear => // Resolve the result for this explicit selection case.
                     new LinearThresholdSchedule(
                         LinearDecrement),
 
-                ThresholdAcceptingScheduleKind.Geometric =>
+                ThresholdAcceptingScheduleKind.Geometric => // Resolve the result for this explicit selection case.
                     new GeometricThresholdSchedule(
                         GeometricAlpha),
 
-                ThresholdAcceptingScheduleKind.Explicit =>
+                ThresholdAcceptingScheduleKind.Explicit => // Resolve the result for this explicit selection case.
                     new ExplicitThresholdSchedule(
                         ExplicitThresholds ??
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                            "ExplicitThresholds must be supplied for the Explicit schedule.")),
+                            "ExplicitThresholds must be supplied for the Explicit schedule.")), // Supply this fixed value at argument 1 of InvalidOperationException.
 
                 _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                        nameof(ThresholdSchedule))
+                        nameof(ThresholdSchedule)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
             };
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up ThresholdAcceptingParameters.

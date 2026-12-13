@@ -37,7 +37,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             random, // Pass the caller's random stream to ValidateParents.
             _comparer);
 
-        if (firstParent.Length < 2)
+        if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             return new( // Package the values below in the result type declared by this method.
                 (T[])firstParent.Clone(),
@@ -45,7 +45,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         } // Finish processing the size-dependent case.
 
         int left =
-            random.NextInt32(firstParent.Length - 1);
+            random.NextInt32(firstParent.Length - 1); // Draw an integer from the current random source.
 
         int right =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
@@ -92,14 +92,14 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             T firstCandidate = secondParent[index];
             int firstGuard = 0;
 
-            while (firstSegment.Contains(firstCandidate))
+            while (firstSegment.Contains(firstCandidate)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                firstCandidate = firstToSecond[firstCandidate];
+                firstCandidate = firstToSecond[firstCandidate]; // Refresh the first candidate from the selected indexed value.
 
-                if (++firstGuard > firstParent.Length)
+                if (++firstGuard > firstParent.Length) // Reject the invalid input or state before the remaining operation can use it.
                 { // Stop at the input or state boundary when the preceding guard fails.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "PMX mapping did not leave the copied segment.");
+                        "PMX mapping did not leave the copied segment."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Continue into the operation only when the guard permits it.
             } // Return to the condition before attempting another pass.
 
@@ -108,14 +108,14 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             T secondCandidate = firstParent[index];
             int secondGuard = 0;
 
-            while (secondSegment.Contains(secondCandidate))
+            while (secondSegment.Contains(secondCandidate)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                secondCandidate = secondToFirst[secondCandidate];
+                secondCandidate = secondToFirst[secondCandidate]; // Refresh the second candidate from the selected indexed value.
 
-                if (++secondGuard > firstParent.Length)
+                if (++secondGuard > firstParent.Length) // Reject the invalid input or state before the remaining operation can use it.
                 { // Stop at the input or state boundary when the preceding guard fails.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "PMX mapping did not leave the copied segment.");
+                        "PMX mapping did not leave the copied segment."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Continue into the operation only when the guard permits it.
             } // Return to the condition before attempting another pass.
 
@@ -160,7 +160,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
             random, // Pass the caller's random stream to ValidateParents.
             _comparer);
 
-        if (firstParent.Length < 2)
+        if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             return new( // Package the values below in the result type declared by this method.
                 (T[])firstParent.Clone(),
@@ -168,7 +168,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         } // Finish processing the size-dependent case.
 
         int left =
-            random.NextInt32(firstParent.Length - 1);
+            random.NextInt32(firstParent.Length - 1); // Draw an integer from the current random source.
 
         int right =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
@@ -193,10 +193,10 @@ public sealed class OrderGeneticCrossoverMethod<T> :
     } // End Crossover after resolving its result or failure path.
 
     private T[] CreateChild(
-        T[] segmentParent,
-        T[] orderParent,
-        int left,
-        int right)
+        T[] segmentParent, // Receive the segment parent through the T[] contract.
+        T[] orderParent, // Receive the order parent through the T[] contract.
+        int left, // Receive the left through the int contract.
+        int right) // Receive the right through the int contract.
     { // Prepare the inputs and configuration assembled by CreateChild.
         int length = segmentParent.Length;
         T[] child = new T[length];
@@ -226,7 +226,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
             if (used.Contains(candidate))
                 continue; // Leave this item out when it fails the membership criterion above.
 
-            while (assigned[write])
+            while (assigned[write]) // Recheck the continuation condition before performing another pass.
                 write = (write + 1) % length;
 
             child[write] = candidate; // Store this step's value in the selected entry of child.
@@ -242,10 +242,10 @@ public sealed class OrderGeneticCrossoverMethod<T> :
 internal static class PermutationGeneticCrossoverUtilities
 { // Keep the implementation and owned state for PermutationGeneticCrossoverUtilities within this type.
     public static void ValidateParents<T>(
-        T[] firstParent,
-        T[] secondParent,
+        T[] firstParent, // Receive the first parent through the T[] contract.
+        T[] secondParent, // Receive the second parent through the T[] contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        IEqualityComparer<T> comparer)
+        IEqualityComparer<T> comparer) // Receive the comparer through the IEqualityComparer<T> contract.
         where T : notnull
     { // Check the preconditions handled by ValidateParents.
         ArgumentNullException.ThrowIfNull(firstParent);
@@ -253,10 +253,10 @@ internal static class PermutationGeneticCrossoverUtilities
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         ArgumentNullException.ThrowIfNull(comparer);
 
-        if (firstParent.Length != secondParent.Length)
+        if (firstParent.Length != secondParent.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Permutation crossover requires parents with equal lengths.");
+                "Permutation crossover requires parents with equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         var firstSet =
@@ -265,17 +265,17 @@ internal static class PermutationGeneticCrossoverUtilities
         var secondSet =
             new HashSet<T>(secondParent, comparer); // Construct the value used for second set before invoking its consumers.
 
-        if (firstSet.Count != firstParent.Length ||
+        if (firstSet.Count != firstParent.Length || // Reject the invalid input or state before the remaining operation can use it.
             secondSet.Count != secondParent.Length)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Permutation crossover requires unique alleles in each parent.");
+                "Permutation crossover requires unique alleles in each parent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!firstSet.SetEquals(secondSet))
+        if (!firstSet.SetEquals(secondSet)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Permutation crossover requires parents containing the same allele set.");
+                "Permutation crossover requires parents containing the same allele set."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PermutationGeneticCrossoverUtilities.

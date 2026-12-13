@@ -117,7 +117,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     private static int CompleteFromMask(int pool, IRandomSource random)
     { // Resolve the final state and accounting for this operation.
         int subset = 0;
-        while (BitOperations.PopCount((uint)subset) < SelectionSize)
+        while (BitOperations.PopCount((uint)subset) < SelectionSize) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             int bit = PickBit(pool, random);
             subset |= bit;
@@ -140,19 +140,19 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
 
     private static int GreedyComplete(int partial)
     { // Prepare the local state needed to produce the result of GreedyComplete.
-        while (BitOperations.PopCount((uint)partial) < SelectionSize)
+        while (BitOperations.PopCount((uint)partial) < SelectionSize) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             var candidates = new BitEnumerator(ItemMask ^ partial);
             int bestBit = 0; // Keep the best bit available while comparing subsequent candidates.
             int bestCost = int.MaxValue; // Keep the best cost available while comparing subsequent candidates.
-            while (candidates.MoveNext(out int bit))
+            while (candidates.MoveNext(out int bit)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 int cost = SubsetProblem.Cost(partial | bit);
-                if (cost < bestCost)
-                {
+                if (cost < bestCost) // Enter this case when the value reaches the lower side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     bestCost = cost;
                     bestBit = bit;
-                }
+                } // Rejoin the enclosing operation after handling this condition.
             } // Return to the condition before attempting another pass.
 
             partial |= bestBit;
@@ -162,7 +162,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     } // End GreedyComplete after resolving its result or failure path.
 
     private static int DestroySubset(
-        ref int subset, int destructionSize, IOptimizationProblem<int> problem, IRandomSource random)
+        ref int subset, int destructionSize, IOptimizationProblem<int> problem, IRandomSource random) // Receive the subset through the int contract.
     { // Prepare the local state needed to produce the result of DestroySubset.
         for (int i = 0; i < destructionSize; i++)
         { // Process the current item selected by the i index.
@@ -173,8 +173,8 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     } // End DestroySubset after resolving its result or failure path.
 
     private static void ReconstructSubset(
-        ref int subset, in int removedCount, IOptimizationProblem<int> problem, IRandomSource random) =>
-        subset = GreedyComplete(subset);
+        ref int subset, in int removedCount, IOptimizationProblem<int> problem, IRandomSource random) => // Receive the subset through the int contract.
+        subset = GreedyComplete(subset); // Replace the subset with the value returned by GreedyComplete.
 
     private sealed class SubsetProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for SubsetProblem together.
@@ -182,9 +182,9 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
 
         public double Evaluate(int subset)
         { // Prepare the local state needed to produce the result of Evaluate.
-            if (BitOperations.PopCount((uint)subset) != SelectionSize)
+            if (BitOperations.PopCount((uint)subset) != SelectionSize) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
-                throw new ArgumentException("Only complete subsets can be evaluated.", nameof(subset));
+                throw new ArgumentException("Only complete subsets can be evaluated.", nameof(subset)); // Stop this path and report the exception instead of returning a partial result.
             } // Continue into the operation only when the guard permits it.
 
             return Cost(subset);
@@ -195,10 +195,10 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
             // Adjacent choices interact, so the greedy scores depend on the partial subset.
             int cost = 1 + 7 * BitOperations.PopCount((uint)(subset & (subset >> 1)));
             var items = new BitEnumerator(subset);
-            while (items.MoveNext(out int bit))
+            while (items.MoveNext(out int bit)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 int index = BitOperations.TrailingZeroCount((uint)bit);
-                cost += 1 + (11 * index) % 19;
+                cost += 1 + (11 * index) % 19; // Accumulate this contribution in the cost.
             } // Return to the condition before attempting another pass.
 
             return cost; // Pass the resulting cost back to the caller.
@@ -245,13 +245,13 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
             int added;
-            while (!_additions.MoveNext(out added))
+            while (!_additions.MoveNext(out added)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 if (!_removals.MoveNext(out _removed))
-                {
+                { // Keep the work that depends on this condition within the guarded path.
                     move = 0;
                     return false;
-                }
+                } // Rejoin the enclosing operation after handling this condition.
 
                 _additions = new BitEnumerator(additions);
             } // Return to the condition before attempting another pass.

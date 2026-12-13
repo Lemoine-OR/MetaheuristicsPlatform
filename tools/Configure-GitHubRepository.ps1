@@ -37,7 +37,7 @@ $topicArgs = @(
 & gh @topicArgs | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Unable to update repository topics." }
 
-Write-Host "Repository metadata updated successfully." -ForegroundColor Green
-Write-Host "Description: $description"
-Write-Host "Homepage: $homepage"
-Write-Host "Note: GitHub does not expose a per-repository browser favicon. Configure Social preview manually in Settings if desired."
+Write-Host "Repository metadata updated successfully." -ForegroundColor Green # Emit the operation status to the runner log.
+Write-Host "Description: $description" # Emit the operation status to the runner log.
+Write-Host "Homepage: $homepage" # Emit the operation status to the runner log.
+Write-Host "Note: GitHub does not expose a per-repository browser favicon. Configure Social preview manually in Settings if desired." # Emit the operation status to the runner log.

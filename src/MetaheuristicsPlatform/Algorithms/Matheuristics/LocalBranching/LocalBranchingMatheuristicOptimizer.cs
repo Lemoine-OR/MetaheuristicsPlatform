@@ -25,7 +25,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -91,7 +91,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
             MatheuristicPoint candidate =
                 result.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Local Branching exact solve returned no point.");
+                    "Local Branching exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             if (!ExactRepairToolkit.Better(
                     candidate, // Pass the candidate solution to Better.
@@ -113,7 +113,7 @@ public sealed class LocalBranchingMatheuristicOptimizer :
 
     private static ExactRepairRequest BuildLocalBranchingRequest(
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
-        int hammingRadius,
+        int hammingRadius, // Receive the hamming radius through the int contract.
         int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.

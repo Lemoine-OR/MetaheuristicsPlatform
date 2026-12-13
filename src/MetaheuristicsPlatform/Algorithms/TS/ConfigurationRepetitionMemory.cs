@@ -17,9 +17,9 @@ public sealed class ConfigurationRepetitionMemory
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConfigurationRepetitionMemory(int initialCapacity = 256) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConfigurationRepetitionMemory.
-        if (initialCapacity < 0)
+        if (initialCapacity < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(initialCapacity));
+            throw new ArgumentOutOfRangeException(nameof(initialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _entries = new Dictionary<ulong, Entry>(initialCapacity);
@@ -38,16 +38,16 @@ public sealed class ConfigurationRepetitionMemory
     { // Prepare the local state needed to produce the result of Observe.
         if (iteration < 0) // Handle a negative value for the current iteration index.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(iteration));
+            throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (_entries.TryGetValue(signature, out Entry previous))
         { // Use the lookup result only on the path that found a stored value.
             long cycleLength = iteration - previous.LastIteration;
-            if (cycleLength <= 0)
+            if (cycleLength <= 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "A repeated configuration must be observed at a strictly later iteration.");
+                    "A repeated configuration must be observed at a strictly later iteration."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             long visits = checked(previous.VisitCount + 1);

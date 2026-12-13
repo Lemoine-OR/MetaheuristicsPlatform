@@ -67,9 +67,9 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             new MemeticGeneticExecutionExtension<TSolution>(
                 localSearch,
                 localSearchPolicy ??
-                    new EveryOffspringMemeticLocalSearchPolicy(),
+                    new EveryOffspringMemeticLocalSearchPolicy(), // Supply the fallback when the preferred value is unavailable.
                 learningPolicy ??
-                    new LamarckianMemeticLearningPolicy());
+                    new LamarckianMemeticLearningPolicy()); // Supply the fallback when the preferred value is unavailable.
 
         _engine =
             new GenerationalGeneticAlgorithmOptimizer<TSolution>(
@@ -90,12 +90,12 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.Evolutionary |
-            MetaheuristicFamily.LocalSearch |
+            MetaheuristicFamily.LocalSearch | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicFamily.Hybrid, // Include hybrid search in the descriptor's family classification.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.EvolutionaryOperators |
-            MetaheuristicMechanism.Hybrid |
-            MetaheuristicMechanism.Adaptive,
+            MetaheuristicMechanism.Hybrid | // Include this flag alongside the other capabilities described by the mask.
+            MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.

@@ -25,7 +25,7 @@ public sealed class DeTargetRandomStreams
         if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(populationSize));
+                nameof(populationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(factory);
@@ -41,14 +41,14 @@ public sealed class DeTargetRandomStreams
             ulong streamSeed =
                 RandomStreamSeed.Derive( // Compute stream seed from the inputs supplied in the following call.
                     rootSeed,
-                    0x4445000000000000UL +
-                    (ulong)target);
+                    0x4445000000000000UL + // Include this value in the accumulated sum.
+                    (ulong)target); // Include this value in the accumulated sum.
 
             _streams[target] = // Store this step's value in the selected entry of _streams.
                 factory.Create(
                     streamSeed) ?? // Carry the computed stream seed into Create.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Random-source factory returned null.");
+                    "Random-source factory returned null."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Finish the current indexed update before advancing target.
     } // Complete DeTargetRandomStreams construction after its initialization steps.
 

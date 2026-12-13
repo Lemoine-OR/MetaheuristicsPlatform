@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "epsilon-constrained-de-takahama-sakai-iwane-2006" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for epsilon-constrained-de-takahama-sakai-iwane-2006." }
 if ([string]$entries[0].doi -ne "10.1109/ICSMC.2006.385209") { throw "Scientific catalog DOI mismatch for epsilon-constrained-de-takahama-sakai-iwane-2006." }
-Write-Host "Scientific structured contract GREEN: epsilon-constrained-de-takahama-sakai-iwane-2006" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: epsilon-constrained-de-takahama-sakai-iwane-2006" -ForegroundColor Green # Emit the operation status to the runner log.

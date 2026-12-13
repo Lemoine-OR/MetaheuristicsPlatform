@@ -16,7 +16,7 @@ function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer s
 
     if ($directory -and
         -not (Test-Path -LiteralPath $directory)) {
-        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -26,7 +26,7 @@ function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer s
 } # Finish writing the generated text before continuing with downstream checks.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\advanced-adaptive-large-neighborhood-search-catalog.json"
+    Join-Path $Root "docs\advanced-adaptive-large-neighborhood-search-catalog.json" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
     throw "Advanced ALNS documentation: component catalog is missing." # Report the missing path as a validation failure.
@@ -41,11 +41,11 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
+New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "advanced-adaptive-large-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "advanced-adaptive-large-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -53,11 +53,11 @@ $cards = # Accumulate rendered cards before composing the page.
 
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $formulaBlock =
-        if ([string]$entry.formulaMode -eq "math") {
+        if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' +
             (Html ([string]$entry.formula)) +
             '\]</div>'
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             '<div class="formula-note">' +
             (Html ([string]$entry.formula)) +
@@ -115,7 +115,7 @@ $($cards -join "`n")
 "@
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "advanced-adaptive-large-neighborhood-search-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "advanced-adaptive-large-neighborhood-search-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 $homePath = # Locate the generated home page before inspecting or updating its links.

@@ -51,16 +51,16 @@ public sealed class MatheuristicPoint // Stores coordinates and solver informati
     { // Establish the initial state of MatheuristicPoint.
         ArgumentNullException.ThrowIfNull(values); // Require the input values before inspecting dimensions or entries.
 
-        if (!double.IsFinite(objective))
-            throw new ArgumentOutOfRangeException(nameof(objective));
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(objective)); // Stop this path and report the exception instead of returning a partial result.
 
-        Values = values.ToArray();
+        Values = values.ToArray(); // Replace the values with the value returned by ToArray.
         Objective = objective;
         IsIntegerFeasible = isIntegerFeasible;
         ReducedCosts =
             reducedCosts is null
-                ? Array.Empty<double>()
-                : reducedCosts.ToArray();
+                ? Array.Empty<double>() // Use this value when the preceding condition holds.
+                : reducedCosts.ToArray(); // Use this alternative when the preceding condition fails.
     } // Complete MatheuristicPoint construction after its initialization steps.
 
     /// <summary>Coordinate values carried by the point or subproblem record.</summary>
@@ -203,7 +203,7 @@ public sealed class MatheuristicOptimizationResult // Stores the selected soluti
                 best.IsIntegerFeasible,
                 best.ReducedCosts);
 
-        ExactRepairTrace = exactRepairTrace.ToArray();
+        ExactRepairTrace = exactRepairTrace.ToArray(); // Replace the exact repair trace with the value returned by ToArray.
         ExactSolves = exactSolves;
         RelaxationSolves = relaxationSolves;
         Iterations = iterations;
@@ -259,14 +259,14 @@ internal static class ExactRepairToolkit
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(domain.VariableKinds);
 
-        if (domain.VariableKinds.Count == 0)
+        if (domain.VariableKinds.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "An exact-repair matheuristic domain requires at least one variable.",
-                nameof(domain));
+                "An exact-repair matheuristic domain requires at least one variable.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(domain)); // Use the value computed by nameof as an input to ArgumentException.
     } // Return normally once the applicable validation checks have passed.
 
     public static MatheuristicPoint Initialize(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the state consumed by the first search update.
         MatheuristicPoint initial = domain.CreateInitial(random);
@@ -275,10 +275,10 @@ internal static class ExactRepairToolkit
     } // End initialization after setting up the initial search state.
 
     public static MatheuristicSolveResult SolveRelaxation(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         ExactRepairRequest request, // Receive the subproblem objective and restrictions imposed by the caller.
         CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
-        ref int relaxationSolves)
+        ref int relaxationSolves) // Receive the relaxation solves through the int contract.
     { // Prepare the local state needed to produce the result of SolveRelaxation.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
@@ -289,27 +289,27 @@ internal static class ExactRepairToolkit
         relaxationSolves++;
 
         if (result.HasSolution)
-        {
-            if (result.Point is null)
+        { // Keep the work that depends on this condition within the guarded path.
+            if (result.Point is null) // Reject the invalid input or state before the remaining operation can use it.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Relaxation solver reported a solution without a point.");
+                    "Relaxation solver reported a solution without a point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             ValidatePoint(domain, result.Point, requireIntegerFeasible: false);
 
-            if (result.Point.ReducedCosts.Count != 0 &&
+            if (result.Point.ReducedCosts.Count != 0 && // Reject the invalid input or state before the remaining operation can use it.
                 result.Point.ReducedCosts.Count != domain.VariableKinds.Count)
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Relaxation reduced costs must be empty or match the variable count.");
-        }
+                    "Relaxation reduced costs must be empty or match the variable count."); // Supply this fixed value at argument 1 of InvalidOperationException.
+        } // Rejoin the enclosing operation after handling this condition.
 
         return result; // Pass the resulting result back to the caller.
     } // End SolveRelaxation after resolving its result or failure path.
 
     public static MatheuristicSolveResult SolveExact(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         ExactRepairRequest request, // Receive the subproblem objective and restrictions imposed by the caller.
         CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
-        ref int exactSolves)
+        ref int exactSolves) // Receive the exact solves through the int contract.
     { // Prepare the local state needed to produce the result of SolveExact.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
         ValidateRequest(domain, request);
@@ -320,20 +320,20 @@ internal static class ExactRepairToolkit
         exactSolves++;
 
         if (result.HasSolution)
-        {
-            if (result.Point is null)
+        { // Keep the work that depends on this condition within the guarded path.
+            if (result.Point is null) // Reject the invalid input or state before the remaining operation can use it.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Exact solver reported a solution without a point.");
+                    "Exact solver reported a solution without a point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             ValidatePoint(domain, result.Point, requireIntegerFeasible: true);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return result; // Pass the resulting result back to the caller.
     } // End SolveExact after resolving its result or failure path.
 
     public static MatheuristicPoint RoundRelaxation(
-        IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint relaxation)
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
+        MatheuristicPoint relaxation) // Receive the relaxation through the MatheuristicPoint contract.
     { // Prepare the local state needed to produce the result of RoundRelaxation.
         double[] values = relaxation.Values.ToArray(); // Compute the coordinate values once for the operations that follow.
 
@@ -354,14 +354,14 @@ internal static class ExactRepairToolkit
 
         double objective = domain.Evaluate(values); // Compute the objective value once for the operations that follow.
 
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Rounded objective must be finite.");
+                "Rounded objective must be finite."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         return new MatheuristicPoint( // Package this path's result using MatheuristicPoint.
             values, // Pass the coordinate values to MatheuristicPoint.
             objective, // Pass the objective value to MatheuristicPoint.
-            domain.IsIntegerFeasible(values));
+            domain.IsIntegerFeasible(values)); // Use the value computed by IsIntegerFeasible as an input to MatheuristicPoint.
     } // End RoundRelaxation after resolving its result or failure path.
 
     public static bool Better(
@@ -369,24 +369,24 @@ internal static class ExactRepairToolkit
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         sense == OptimizationSense.Minimize
-            ? candidate.Objective < incumbent.Objective
-            : candidate.Objective > incumbent.Objective;
+            ? candidate.Objective < incumbent.Objective // Use this value when the preceding condition holds.
+            : candidate.Objective > incumbent.Objective; // Use this alternative when the preceding condition fails.
 
     public static double ImprovementCutoff(
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double amount) =>
+        double amount) => // Receive the amount through the double contract.
         sense == OptimizationSense.Minimize
-            ? incumbent.Objective - amount
-            : incumbent.Objective + amount;
+            ? incumbent.Objective - amount // Use this value when the preceding condition holds.
+            : incumbent.Objective + amount; // Use this alternative when the preceding condition fails.
 
     public static double AbsoluteDistance(
-        IReadOnlyList<double> first,
-        IReadOnlyList<double> second)
+        IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of AbsoluteDistance.
-        if (first.Count != second.Count)
+        if (first.Count != second.Count) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Distance vectors must have the same dimension.");
+                "Distance vectors must have the same dimension."); // Supply this fixed value at argument 1 of ArgumentException.
 
         double distance = 0.0; // Initialize the computed distance before accumulating contributions.
 
@@ -397,23 +397,23 @@ internal static class ExactRepairToolkit
     } // End AbsoluteDistance after resolving its result or failure path.
 
     public static int HammingDistance(
-        IReadOnlyList<double> first,
-        IReadOnlyList<double> second,
-        IReadOnlyList<MatheuristicVariableKind> kinds)
+        IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> second, // Receive the second through the IReadOnlyList<double> contract.
+        IReadOnlyList<MatheuristicVariableKind> kinds) // Receive the kinds through the IReadOnlyList<MatheuristicVariableKind> contract.
     { // Prepare the local state needed to produce the result of HammingDistance.
-        if (first.Count != second.Count ||
+        if (first.Count != second.Count || // Reject the invalid input or state before the remaining operation can use it.
             first.Count != kinds.Count)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Hamming vectors and variable kinds must have the same dimension.");
+                "Hamming vectors and variable kinds must have the same dimension."); // Supply this fixed value at argument 1 of ArgumentException.
 
         int distance = 0; // Initialize the computed distance before accumulating contributions.
 
         for (int index = 0; index < first.Count; index++) // Pair coordinates by index while comparing the two inputs.
         { // Process the current item selected by the index index.
-            if (kinds[index] != MatheuristicVariableKind.Binary)
+            if (kinds[index] != MatheuristicVariableKind.Binary) // Handle the case where the compared values differ.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            if ((first[index] >= 0.5) != (second[index] >= 0.5))
+            if ((first[index] >= 0.5) != (second[index] >= 0.5)) // Handle the case where the compared values differ.
                 distance++; // Advance the computed distance after accounting for the current item.
         } // Finish the current indexed update before advancing index.
 
@@ -426,17 +426,17 @@ internal static class ExactRepairToolkit
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static int[] ActiveBinaryIndices(
-        IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint point) =>
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
+        MatheuristicPoint point) => // Receive the point through the MatheuristicPoint contract.
         BinaryIndices(domain)
             .Where(index => point.Values[index] >= 0.5)
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static MatheuristicOptimizationResult Result(
         MatheuristicPoint best, // Use the best solution retained so far supplied by the caller.
-        IReadOnlyList<string> trace,
-        int exactSolves,
-        int relaxationSolves,
+        IReadOnlyList<string> trace, // Receive the trace through the IReadOnlyList<string> contract.
+        int exactSolves, // Receive the exact solves through the int contract.
+        int relaxationSolves, // Receive the relaxation solves through the int contract.
         int iterations, // Use the iteration count supplied by the caller.
         ulong seed) => // Use the seed controlling the stochastic sequence supplied by the caller.
         new( // Assemble the target-typed result using the ordered inputs below.
@@ -448,84 +448,84 @@ internal static class ExactRepairToolkit
             seed); // Initialize the constructed value using the seed controlling the stochastic sequence.
 
     private static void ValidatePoint(
-        IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint point,
-        bool requireIntegerFeasible)
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
+        MatheuristicPoint point, // Receive the point through the MatheuristicPoint contract.
+        bool requireIntegerFeasible) // Receive the require integer feasible through the bool contract.
     { // Check the preconditions handled by ValidatePoint.
         ArgumentNullException.ThrowIfNull(point);
 
-        if (point.Values.Count != domain.VariableKinds.Count)
+        if (point.Values.Count != domain.VariableKinds.Count) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Matheuristic point dimension does not match the domain variable count.");
+                "Matheuristic point dimension does not match the domain variable count."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        if (!double.IsFinite(point.Objective))
+        if (!double.IsFinite(point.Objective)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Matheuristic point objective must be finite.");
+                "Matheuristic point objective must be finite."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-        if (requireIntegerFeasible &&
-            (!point.IsIntegerFeasible ||
-             !domain.IsIntegerFeasible(point.Values)))
+        if (requireIntegerFeasible && // Reject the invalid input or state before the remaining operation can use it.
+            (!point.IsIntegerFeasible || // Require this additional condition before taking the guarded path.
+             !domain.IsIntegerFeasible(point.Values))) // Allow this alternative condition to satisfy the check.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Exact-repair point must be integer feasible.");
+                "Exact-repair point must be integer feasible."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateRequest(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         ExactRepairRequest request) // Receive the subproblem objective and restrictions imposed by the caller.
     { // Check the preconditions handled by ValidateRequest.
         ArgumentNullException.ThrowIfNull(request);
 
-        if (request.NodeLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(request.NodeLimit));
+        if (request.NodeLimit <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(request.NodeLimit)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (!double.IsFinite(request.OriginalObjectiveWeight) ||
+        if (!double.IsFinite(request.OriginalObjectiveWeight) || // Reject the invalid input or state before the remaining operation can use it.
             request.OriginalObjectiveWeight < 0.0 ||
             request.OriginalObjectiveWeight > 1.0)
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(request.OriginalObjectiveWeight));
+                nameof(request.OriginalObjectiveWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
 
-        if (request.TargetValues is not null &&
+        if (request.TargetValues is not null && // Reject the invalid input or state before the remaining operation can use it.
             request.TargetValues.Count != domain.VariableKinds.Count)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Target vector dimension mismatch.",
-                nameof(request));
+                "Target vector dimension mismatch.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(request)); // Use the value computed by nameof as an input to ArgumentException.
 
-        if (request.ReferenceValues is not null &&
+        if (request.ReferenceValues is not null && // Reject the invalid input or state before the remaining operation can use it.
             request.ReferenceValues.Count != domain.VariableKinds.Count)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Reference vector dimension mismatch.",
-                nameof(request));
+                "Reference vector dimension mismatch.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(request)); // Use the value computed by nameof as an input to ArgumentException.
 
-        foreach (KeyValuePair<int, double> fixedValue in request.FixedValues)
+        foreach (KeyValuePair<int, double> fixedValue in request.FixedValues) // Process each fixed value from the supplied sequence.
         { // Handle the current fixedValue from the input sequence.
-            if (fixedValue.Key < 0 ||
+            if (fixedValue.Key < 0 || // Reject the invalid input or state before the remaining operation can use it.
                 fixedValue.Key >= domain.VariableKinds.Count ||
-                !double.IsFinite(fixedValue.Value))
+                !double.IsFinite(fixedValue.Value)) // Allow this alternative condition to satisfy the check.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Invalid exact-repair fixing.",
-                    nameof(request));
+                    "Invalid exact-repair fixing.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(request)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current fixedValue before advancing the sequence.
 
-        foreach (KeyValuePair<int, MatheuristicVariableBound> bound in request.Bounds)
+        foreach (KeyValuePair<int, MatheuristicVariableBound> bound in request.Bounds) // Process each bound from the supplied sequence.
         { // Handle the current bound from the input sequence.
-            if (bound.Key < 0 ||
+            if (bound.Key < 0 || // Reject the invalid input or state before the remaining operation can use it.
                 bound.Key >= domain.VariableKinds.Count ||
-                !double.IsFinite(bound.Value.Lower) ||
-                !double.IsFinite(bound.Value.Upper) ||
+                !double.IsFinite(bound.Value.Lower) || // Allow this alternative condition to satisfy the check.
+                !double.IsFinite(bound.Value.Upper) || // Allow this alternative condition to satisfy the check.
                 bound.Value.Lower > bound.Value.Upper)
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Invalid exact-repair variable bound.",
-                    nameof(request));
+                    "Invalid exact-repair variable bound.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(request)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current bound before advancing the sequence.
 
         if (request.AllowedActiveIndices is not null) // Use the permitted set of active coordinates only when available.
         { // Use the optional input only after verifying that it was supplied.
-            foreach (int index in request.AllowedActiveIndices)
+            foreach (int index in request.AllowedActiveIndices) // Process each index from the supplied sequence.
             { // Handle the current index from the input sequence.
-                if (index < 0 || index >= domain.VariableKinds.Count)
+                if (index < 0 || index >= domain.VariableKinds.Count) // Reject the invalid input or state before the remaining operation can use it.
                     throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                        "Invalid allowed-active variable index.",
-                        nameof(request));
+                        "Invalid allowed-active variable index.", // Supply this fixed value at argument 1 of ArgumentException.
+                        nameof(request)); // Use the value computed by nameof as an input to ArgumentException.
             } // Finish the current index before advancing the sequence.
         } // Rejoin the common path after processing the available optional input.
     } // Return normally once the applicable validation checks have passed.

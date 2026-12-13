@@ -29,26 +29,26 @@ public static class EvaluationPipelineBatchExecutor
         ArgumentNullException.ThrowIfNull(pipeline);
         ArgumentNullException.ThrowIfNull(executionOptions);
 
-        if (candidates.Length == 0)
+        if (candidates.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Candidate batch cannot be empty.",
-                nameof(candidates));
+                "Candidate batch cannot be empty.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(candidates)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (fitness.Length != candidates.Length)
+        if (fitness.Length != candidates.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Fitness buffer length must equal candidate count.",
-                nameof(fitness));
+                "Fitness buffer length must equal candidate count.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(fitness)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         EvaluationExecutor.ForCandidates(
-            candidates.Length,
+            candidates.Length, // Use candidates's length as an input to ForCandidates.
             representationDimension,
-            pipeline.EvaluationCharacteristics,
+            pipeline.EvaluationCharacteristics, // Use pipeline's evaluation characteristics as an input to ForCandidates.
             executionOptions, // Pass the configured execution controls to ForCandidates.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int candidateIndex = start;
                      candidateIndex < end; // Keep this pass within the range ending at end.

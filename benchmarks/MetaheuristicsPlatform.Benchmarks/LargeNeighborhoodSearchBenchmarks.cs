@@ -39,7 +39,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
 
         public double Evaluate(
             int solution) => // Use the solution representation supplied by the caller.
-            Math.Abs(
+            Math.Abs( // Use the magnitude so the sign does not affect this quantity.
                 solution); // Pass the solution representation to Abs.
     } // End the fixture scope for SyntheticProblem.
 
@@ -62,10 +62,10 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             int removed =
-                destructionSize +
-                random.NextInt32(0, 5);
+                destructionSize + // Include the destruction size in the accumulated sum.
+                random.NextInt32(0, 5); // Draw an integer from the current random source.
 
-            partialSolution -=
+            partialSolution -= // Remove this contribution from the partial solution.
                 removed;
 
             return removed; // Pass the resulting removed back to the caller.
@@ -77,14 +77,14 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
     { // Keep scenario setup and checks for SyntheticRepair together.
         public void Repair(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Apply the proposed operation to the supplied candidate or state.
-            partialSolution +=
-                removedComponents -
-                1 -
-                random.NextInt32(0, 2);
+            partialSolution += // Accumulate this contribution in the partial solution.
+                removedComponents - // Use the removed components as the starting value of the difference.
+                1 - // Subtract this value from the first term.
+                random.NextInt32(0, 2); // Draw an integer from the current random source.
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for SyntheticRepair.
 } // End the fixture scope for LargeNeighborhoodSearchBenchmarks.

@@ -9,10 +9,10 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 $errors = New-Object System.Collections.Generic.List[string]
 
 $markdownFiles = @(
-    Get-ChildItem `
-        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
-        -Recurse <# Include nested directories when locating inputs. #> `
-        -File <# Consider only regular files in this enumeration. #> `
+    Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+        -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+        -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
         -Filter "*.md" # Limit the enumerated inputs to files matching this filter.
 ) # Finish collecting the inputs for the next operation.
 
@@ -40,11 +40,11 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
 } # Complete the work for the current file before moving to the next item.
 
 $site =
-    Join-Path $Root "Documentation\site"
+    Join-Path $Root "Documentation\site" # Resolve the child location relative to the selected base path.
 
 if (Test-Path $site) { # Choose this path based on the path existence check.
     $htmlFiles = @(
-        Get-ChildItem $site -Recurse -File -Filter "*.html"
+        Get-ChildItem $site -Recurse -File -Filter "*.html" # Collect the matching file-system entries before applying downstream filters.
     ) # Finish collecting the inputs for the next operation.
 
     foreach ($file in $htmlFiles) { # Process the current file before advancing the input collection.
@@ -75,4 +75,4 @@ if ($errors.Count -gt 0) { # Check the number of matching entries before using t
     throw ("Documentation link validation failed:`n" + ($errors -join "`n")) # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Write-Host "Documentation link validation passed: no broken local href/src targets found." -ForegroundColor Green
+Write-Host "Documentation link validation passed: no broken local href/src targets found." -ForegroundColor Green # Emit the operation status to the runner log.

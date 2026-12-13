@@ -46,7 +46,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
         _cheapProblem = new ContinuousOptimizationProblem(
             space,
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -66,7 +66,7 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
         _mediumProblem = new ContinuousOptimizationProblem(
             space,
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -76,8 +76,8 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
 
                     // Deliberately more CPU-intensive but deterministic/pure.
                     double local = x * x;
-                    local += 10.0 * (1.0 - Math.Cos(2.0 * Math.PI * x));
-                    local += Math.Abs(Math.Sin(x)) * 0.01;
+                    local += 10.0 * (1.0 - Math.Cos(2.0 * Math.PI * x)); // Accumulate this contribution in the local.
+                    local += Math.Abs(Math.Sin(x)) * 0.01; // Accumulate this contribution in the local.
                     sum += local; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing i.
 
@@ -89,11 +89,11 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             evaluationVariabilityHint: // Set the evaluation variability hint input explicitly for ContinuousOptimizationProblem.
                 EvaluationVariabilityHint.Uniform);
 
-        _sequential = CreateParameters(
-            PsoExecutionMode.Sequential);
+        _sequential = CreateParameters( // Replace the sequential with the value returned by CreateParameters.
+            PsoExecutionMode.Sequential); // Use PsoExecutionMode's sequential as an input to CreateParameters.
 
-        _parallel = CreateParameters(
-            PsoExecutionMode.Parallel);
+        _parallel = CreateParameters( // Replace the parallel with the value returned by CreateParameters.
+            PsoExecutionMode.Parallel); // Use PsoExecutionMode's parallel as an input to CreateParameters.
 
         _runtime = new OptimizationOptions
         { // Supply the configuration values before the constructed object is used.
@@ -121,15 +121,15 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
         Run(_mediumProblem, _parallel);
 
     private PsoParameters CreateParameters(
-        PsoExecutionMode mode) =>
+        PsoExecutionMode mode) => // Receive the mode through the PsoExecutionMode contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             SwarmSize = SwarmSize, // Set the constructed object's swarm size before using it.
             Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
             InfluencePolicy = // Set the constructed object's influence policy before using it.
                 new CanonicalBestInfluencePolicy(
-                    2.05,
-                    2.05),
+                    2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                    2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
             VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                 new ClercKennedyConstrictionDynamics(4.10),
             Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.

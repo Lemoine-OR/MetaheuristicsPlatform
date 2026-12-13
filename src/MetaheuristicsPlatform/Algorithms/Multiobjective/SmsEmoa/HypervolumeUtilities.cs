@@ -4,21 +4,21 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.SmsEmoa;
 internal static class HypervolumeUtilities
 { // Keep the implementation and owned state for HypervolumeUtilities within this type.
     public static double Contribution(
-        IReadOnlyList<MoCandidate> front,
-        int index,
+        IReadOnlyList<MoCandidate> front, // Receive the front through the IReadOnlyList<MoCandidate> contract.
+        int index, // Receive the index through the int contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Contribution.
         double total = Hypervolume(front, senses); // Compute the running sum once for the operations that follow.
         List<MoCandidate> reduced = new(front.Count - 1);
         for (int i = 0; i < front.Count; i++)
-            if (i != index) reduced.Add(front[i]);
+            if (i != index) reduced.Add(front[i]); // Handle the case where the compared values differ.
         return Math.Max(0.0, total - Hypervolume(reduced, senses));
     } // End Contribution after resolving its result or failure path.
     private static double Hypervolume(
-        IReadOnlyList<MoCandidate> points,
+        IReadOnlyList<MoCandidate> points, // Receive the points through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of Hypervolume.
-        if (points.Count == 0) return 0.0;
+        if (points.Count == 0) return 0.0; // Apply the case that requires these values to match.
         int dimensions = senses.Count;
         double[][] normalized = new double[points.Count][];
         double[] reference = new double[dimensions];
@@ -35,8 +35,8 @@ internal static class HypervolumeUtilities
             double max = double.NegativeInfinity;
             for (int i = 0; i < normalized.Length; i++) // Visit each element of normalized in index order.
             { // Process the current item selected by the i index.
-                min = Math.Min(min, normalized[i][objective]);
-                max = Math.Max(max, normalized[i][objective]);
+                min = Math.Min(min, normalized[i][objective]); // Replace the min with the value returned by Min.
+                max = Math.Max(max, normalized[i][objective]); // Replace the max with the value returned by Max.
             } // Finish the current indexed update before advancing i.
             reference[objective] = max + Math.Max(1e-9, 0.1 * Math.Max(max - min, 1e-9)); // Store this step's value in the selected entry of reference.
         } // Finish the current indexed update before advancing objective.
@@ -44,12 +44,12 @@ internal static class HypervolumeUtilities
     } // End Hypervolume after resolving its result or failure path.
     private static double Recursive(double[][] points, double[] reference, int dimensions)
     { // Prepare the local state needed to produce the result of Recursive.
-        if (points.Length == 0) return 0.0;
-        if (dimensions == 1)
-        {
+        if (points.Length == 0) return 0.0; // Apply the case that requires these values to match.
+        if (dimensions == 1) // Apply the case that requires these values to match.
+        { // Keep the work that depends on this condition within the guarded path.
             double best = points.Min(point => point[0]); // Compute the best solution retained so far once for the operations that follow.
             return Math.Max(0.0, reference[0] - best);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
         double volume = 0.0;
         double bound = reference[dimensions - 1];
         double[][] ordered = points.OrderBy(point => point[dimensions - 1]).ToArray();
@@ -57,8 +57,8 @@ internal static class HypervolumeUtilities
         { // Process the current item selected by the i index.
             double value = ordered[i][dimensions - 1];
             double height = bound - value;
-            if (height > 0.0)
-            {
+            if (height > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 double[][] slice = new double[i + 1][];
                 for (int row = 0; row <= i; row++)
                 { // Process the current item selected by the row index.
@@ -67,9 +67,9 @@ internal static class HypervolumeUtilities
                 } // Finish the current indexed update before advancing row.
                 double[] subReference = new double[dimensions - 1];
                 Array.Copy(reference, subReference, dimensions - 1);
-                volume += Recursive(slice, subReference, dimensions - 1) * height;
+                volume += Recursive(slice, subReference, dimensions - 1) * height; // Accumulate this contribution in the volume.
                 bound = value;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
         return volume; // Pass the resulting volume back to the caller.
     } // End Recursive after resolving its result or failure path.

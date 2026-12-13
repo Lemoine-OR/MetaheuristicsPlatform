@@ -6,8 +6,8 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection(
     int DestroyIndex, // Use the caller's destroy index to scope this operation.
     int RepairIndex, // Use the caller's repair index to scope this operation.
-    double DestroySelectionMetric,
-    double RepairSelectionMetric);
+    double DestroySelectionMetric, // Receive the destroy selection metric through the double contract.
+    double RepairSelectionMetric); // Receive the repair selection metric through the double contract.
 
 /// <summary>
 /// Stateless factory for one run-local ALNS operator-selection session.
@@ -98,11 +98,11 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     { // Prepare the inputs and configuration assembled by CreateSession.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
-        if (destroyOperatorCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount));
+        if (destroyOperatorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (repairOperatorCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(repairOperatorCount));
+        if (repairOperatorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(repairOperatorCount)); // Stop this path and report the exception instead of returning a partial result.
 
         return new Session( // Package this path's result using Session.
             destroyOperatorCount, // Use the current destroy operator count for Session.
@@ -129,12 +129,12 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             _parameters = // Update the method-specific settings for the current search step.
                 parameters;
 
-            _destroyWeights =
+            _destroyWeights = // Replace the destroy weights with the value returned by CreateUniform.
                 CreateUniform(
                     destroyOperatorCount, // Use the current destroy operator count for CreateUniform.
                     parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
 
-            _repairWeights =
+            _repairWeights = // Replace the repair weights with the value returned by CreateUniform.
                 CreateUniform(
                     repairOperatorCount, // Use the current repair operator count for CreateUniform.
                     parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
@@ -164,7 +164,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
             int destroyIndex = // Record the destroy index for later lookup or update.
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex( // Compute destroy index from the inputs supplied in the following call.
@@ -184,11 +184,11 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         } // Return the selected item or outcome before the caller applies the next update.
 
         public void RecordOutcome(
-            in AdaptiveLargeNeighborhoodOperatorSelection selection,
-            double reward)
+            in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
+            double reward) // Receive the reward through the double contract.
         { // Limit intermediate state for RecordOutcome to the current operation.
-            if (!double.IsFinite(reward) || reward < 0.0)
-                throw new ArgumentOutOfRangeException(nameof(reward));
+            if (!double.IsFinite(reward) || reward < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(reward)); // Stop this path and report the exception instead of returning a partial result.
 
             _destroyScores[selection.DestroyIndex] += // Accumulate the contribution in the selected entry of _destroyScores.
                 reward;
@@ -204,32 +204,32 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the final state and accounting for this operation.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
-            if ((iteration % _parameters.SegmentLength) != 0)
+            if ((iteration % _parameters.SegmentLength) != 0) // Handle the case where the compared values differ.
                 return;
 
             Update(
                 _destroyWeights, // Carry the computed destroy weights into Update.
                 _destroyScores, // Carry the computed destroy scores into Update.
                 _destroyUsage, // Carry the computed destroy usage into Update.
-                _parameters.ReactionFactor);
+                _parameters.ReactionFactor); // Use _parameters's reaction factor as an input to Update.
 
             Update(
                 _repairWeights, // Carry the computed repair weights into Update.
                 _repairScores, // Carry the computed repair scores into Update.
                 _repairUsage, // Carry the computed repair usage into Update.
-                _parameters.ReactionFactor);
+                _parameters.ReactionFactor); // Use _parameters's reaction factor as an input to Update.
 
             SegmentUpdateCount++; // Advance the segment update count before processing the next candidate.
         } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
-            in AdaptiveLargeNeighborhoodOperatorSelection selection,
+            in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
             return new AdaptiveLargeNeighborhoodOperatorSelection( // Package this path's result using AdaptiveLargeNeighborhoodOperatorSelection.
                 selection.DestroyIndex,
@@ -239,13 +239,13 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         } // End the lookup after resolving the requested value or its failure path.
 
         private static double[] CreateUniform(
-            int length,
-            double value)
+            int length, // Receive the length through the int contract.
+            double value) // Receive the value through the double contract.
         { // Prepare the inputs and configuration assembled by CreateUniform.
             var result =
                 new double[length]; // Reserve the ordered storage for result before its entries are used.
 
-            Array.Fill(
+            Array.Fill( // Initialize the selected region with a uniform value.
                 result,
                 value);
 
@@ -254,17 +254,17 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
 
         private static void Update(
             double[] weights, // Use the configured weight data supplied by the caller.
-            double[] scores,
-            int[] usage,
-            double reactionFactor)
+            double[] scores, // Receive the scores through the double[] contract.
+            int[] usage, // Receive the usage through the int[] contract.
+            double reactionFactor) // Receive the reaction factor through the double contract.
         { // Keep the intermediate state for Update local to this update.
             for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
             { // Process the current item selected by the i index.
                 weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
-                        weights[i],
-                        scores[i],
-                        usage[i],
+                        weights[i], // Pass the selected entry from weights to UpdateWeight.
+                        scores[i], // Pass the selected entry from scores to UpdateWeight.
+                        usage[i], // Pass the selected entry from usage to UpdateWeight.
                         reactionFactor); // Carry the computed reaction factor into UpdateWeight.
 
                 scores[i] = // Store this step's value in the selected entry of scores.

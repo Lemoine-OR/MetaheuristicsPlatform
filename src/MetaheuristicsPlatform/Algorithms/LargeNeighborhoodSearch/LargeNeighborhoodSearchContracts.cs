@@ -41,7 +41,7 @@ public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
 
 /// <summary>Delegate signature for a domain-defined LNS destruction operator.</summary>
 public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
-    ref TSolution partialSolution,
+    ref TSolution partialSolution, // Receive the partial solution through the TSolution contract.
     int destructionSize, // Use the caller's destruction size to scope this operation.
     IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -60,7 +60,7 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
     { // Establish the initial state of DelegateLargeNeighborhoodDestroyOperator.
         _destroy =
             destroy ??
-            throw new ArgumentNullException(nameof(destroy));
+            throw new ArgumentNullException(nameof(destroy)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateLargeNeighborhoodDestroyOperator construction after its initialization steps.
 
     /// <summary>Removes selected components as part of the destruction phase.</summary>
@@ -83,8 +83,8 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 
 /// <summary>Delegate signature for a domain-defined LNS repair operator.</summary>
 public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
-    ref TSolution partialSolution,
-    in TRemoved removedComponents,
+    ref TSolution partialSolution, // Receive the partial solution through the TSolution contract.
+    in TRemoved removedComponents, // Receive the removed components through the TRemoved contract.
     IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
@@ -102,7 +102,7 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
     { // Establish the initial state of DelegateLargeNeighborhoodRepairOperator.
         _repair =
             repair ??
-            throw new ArgumentNullException(nameof(repair));
+            throw new ArgumentNullException(nameof(repair)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateLargeNeighborhoodRepairOperator construction after its initialization steps.
 
     /// <summary>Repairs the candidate after its destruction step.</summary>
@@ -125,10 +125,10 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
 /// <summary>Context supplied to an LNS incumbent-acceptance policy.</summary>
 public readonly record struct LargeNeighborhoodAcceptanceContext(
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
-    int Iteration,
-    double CurrentObjective,
-    double CandidateObjective,
-    double BestObjective);
+    int Iteration, // Receive the iteration through the int contract.
+    double CurrentObjective, // Receive the current objective through the double contract.
+    double CandidateObjective, // Receive the candidate objective through the double contract.
+    double BestObjective); // Receive the best objective through the double contract.
 
 /// <summary>
 /// Decides whether a fully repaired and evaluated LNS candidate replaces the incumbent.
@@ -170,7 +170,7 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Sense.IsBetter( // Return the result of the operation configured by the following arguments.
-            context.CandidateObjective,
-            context.CurrentObjective);
+            context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
+            context.CurrentObjective); // Use context's current objective as an input to IsBetter.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ImprovingOnlyLargeNeighborhoodAcceptancePolicy.

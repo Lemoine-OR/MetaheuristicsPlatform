@@ -15,14 +15,14 @@ public sealed class AllStoppingCriterion : IStoppingCriterion
     public AllStoppingCriterion(params IStoppingCriterion[] criteria) // Groups an ordered collection of child stopping criteria.
     { // Establish the initial state of AllStoppingCriterion.
         ArgumentNullException.ThrowIfNull(criteria);
-        if (criteria.Length == 0)
+        if (criteria.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentException("At least one stopping criterion is required.", nameof(criteria));
+            throw new ArgumentException("At least one stopping criterion is required.", nameof(criteria)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (criteria.Any(static criterion => criterion is null))
+        if (criteria.Any(static criterion => criterion is null)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentException("Stopping criteria cannot contain null elements.", nameof(criteria));
+            throw new ArgumentException("Stopping criteria cannot contain null elements.", nameof(criteria)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _criteria = criteria;
@@ -37,7 +37,7 @@ public sealed class AllStoppingCriterion : IStoppingCriterion
     /// <returns>A composite stop when every child stops, otherwise a composite continue.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Continues as soon as one child asks to continue.
     { // Keep the evaluation state and temporary results scoped to this call.
-        foreach (IStoppingCriterion criterion in _criteria)
+        foreach (IStoppingCriterion criterion in _criteria) // Process each criterion from the supplied sequence.
         { // Handle the current criterion from the input sequence.
             StoppingDecision decision = criterion.Evaluate(in state, sense); // Compute the checkpoint decision once for the operations that follow.
             if (!decision.ShouldStop)

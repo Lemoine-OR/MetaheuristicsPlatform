@@ -34,15 +34,15 @@ public static class TrajectoryStepEvaluationAccounting
             context.RegisterExternalProbeEvaluation(step.CandidateObjective, step);
 
         if (step.Accepted && context.WouldImprove(step.CandidateObjective))
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             TSolution snapshot = solutionCloner.Clone(currentSolution);
 
             context.PromoteOwnedExternalProbeSnapshot(
                 snapshot,
-                step.CandidateObjective,
+                step.CandidateObjective, // Use step's candidate objective as an input to PromoteOwnedExternalProbeSnapshot.
                 evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.
                 step); // Pass the size of the proposed update to PromoteOwnedExternalProbeSnapshot.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return evaluationIndex; // Pass the resulting evaluation index back to the caller.
     } // End RegisterVisitedStep after resolving its result or failure path.

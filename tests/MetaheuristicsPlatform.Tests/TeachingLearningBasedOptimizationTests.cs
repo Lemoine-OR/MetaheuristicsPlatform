@@ -13,9 +13,9 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new TeachingLearningBasedOptimizationOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.cad.2010.12.015");
-        Assert.NotNull(MetaheuristicFactory.Create<TeachingLearningBasedOptimizationOptimizer>(MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization));
+        Assert.Equal(MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.cad.2010.12.015"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<TeachingLearningBasedOptimizationOptimizer>(MetaheuristicAlgorithmIds.TeachingLearningBasedOptimization)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -49,7 +49,7 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new TeachingLearningBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearMaximizationProblem(4),
+                CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
                 new TeachingLearningBasedOptimizationParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

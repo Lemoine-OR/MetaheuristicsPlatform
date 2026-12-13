@@ -87,7 +87,7 @@ public sealed class FPAScientificTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new FlowerPollinationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearMaximizationProblem(4),
+                CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
                 new FlowerPollinationParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 6, // Fix the initial population size for this scenario.

@@ -67,9 +67,9 @@ public interface IGraspConstructionModel<
 
 /// <summary>Result of one canonical GRASP construction phase.</summary>
 public readonly record struct GraspConstructionResult<TSolution>(
-    TSolution Solution,
-    int ConstructionSteps,
-    long GreedyScoreEvaluations);
+    TSolution Solution, // Receive the solution through the TSolution contract.
+    int ConstructionSteps, // Receive the construction steps through the int contract.
+    long GreedyScoreEvaluations); // Receive the greedy score evaluations through the long contract.
 
 /// <summary>Reusable GRASP construction procedure.</summary>
 public interface IGraspConstructionProcedure<TSolution>
@@ -78,7 +78,7 @@ public interface IGraspConstructionProcedure<TSolution>
     GraspConstructionResult<TSolution> Construct( // Builds one complete randomized greedy solution.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        double alpha,
-        int maximumConstructionSteps,
+        double alpha, // Receive the alpha through the double contract.
+        int maximumConstructionSteps, // Receive the maximum construction steps through the int contract.
         CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up IGraspConstructionProcedure.

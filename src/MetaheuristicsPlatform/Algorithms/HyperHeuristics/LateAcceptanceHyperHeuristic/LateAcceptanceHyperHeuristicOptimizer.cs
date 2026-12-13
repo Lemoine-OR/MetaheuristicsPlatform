@@ -25,7 +25,7 @@ public sealed class LateAcceptanceHyperHeuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -92,12 +92,12 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
 
             if (HyperHeuristicToolkit.Better(
-                    current.Objective,
-                    best.Objective,
+                    current.Objective, // Use current's objective as an input to Better.
+                    best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
-                        current.Solution.Clone(),
+                        current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective);
 
             trace.Add(domain.Heuristics[selected].Id);

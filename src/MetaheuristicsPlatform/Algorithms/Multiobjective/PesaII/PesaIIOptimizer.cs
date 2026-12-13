@@ -40,14 +40,14 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
         List<MoCandidate> archive = new();
-        foreach (MoCandidate candidate in population)
+        foreach (MoCandidate candidate in population) // Process each candidate from the supplied sequence.
             MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             List<MoCandidate> next = new(parameters.PopulationSize);
-            while (next.Count < parameters.PopulationSize)
+            while (next.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first = MultiobjectiveToolkit.SelectAdaptiveGridLeader(archive, parameters.GridDivisions, problem.ObjectiveSenses, random);
                 MoCandidate second = MultiobjectiveToolkit.SelectAdaptiveGridLeader(archive, parameters.GridDivisions, problem.ObjectiveSenses, random);
@@ -61,7 +61,7 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
             population = next; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up PesaIIOptimizer.

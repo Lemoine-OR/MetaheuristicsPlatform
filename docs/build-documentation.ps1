@@ -14,7 +14,7 @@ function Html([string]$value) { # Encode data before inserting it into HTML.
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $path
     if ($directory -and -not (Test-Path $directory)) { # Choose this path based on the path existence check.
-        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -30,7 +30,7 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
         throw "Canonical algorithm page not found: '$RelativePage'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    $text =
+    $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $path, # Supply the already resolved file path to the read operation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -62,7 +62,7 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
         throw "Canonical algorithm page not found: '$RelativePage'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    $text =
+    $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $path, # Supply the already resolved file path to the read operation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -72,9 +72,9 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
             $text,
             '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
 
-    if ($explicit.Success) {
+    if ($explicit.Success) { # Apply this part of the workflow only when its input or state condition holds.
         return $explicit.Groups["id"].Value + ".html"
-    }
+    } # Return to the common path after the condition-dependent work.
 
     $relative =
         $RelativePage.Replace('\','/')
@@ -83,13 +83,13 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
             'docs/',
             [System.StringComparison]::OrdinalIgnoreCase)) {
         $relative = $relative.Substring(5)
-    }
+    } # Return to the common path after the condition-dependent work.
 
     if ($relative.EndsWith(
             '.md',
             [System.StringComparison]::OrdinalIgnoreCase)) {
         $relative = $relative.Substring(0, $relative.Length - 3)
-    }
+    } # Return to the common path after the condition-dependent work.
 
     return 'md_' + $relative.Replace('/', '_2') + '.html'
 } # Return control to the caller after Get-DoxygenPageFile completes.
@@ -144,16 +144,16 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $projectVersion = (([System.IO.File]::ReadAllText((Join-Path $Root "version.json"), [System.Text.Encoding]::UTF8) | ConvertFrom-Json).version).ToString()
 
 $site =
-    Join-Path $Root "Documentation\site"
+    Join-Path $Root "Documentation\site" # Resolve the child location relative to the selected base path.
 
 if (Test-Path $site) { # Choose this path based on the path existence check.
     Remove-Item $site -Recurse -Force
 } # Complete the actions selected by the path existence check.
 
-New-Item -ItemType Directory -Force -Path $site | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $site "assets") | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $site "algorithms") | Out-Null
-New-Item -ItemType Directory -Force -Path (Join-Path $site "families") | Out-Null
+New-Item -ItemType Directory -Force -Path $site | Out-Null # Prepare the requested file or directory before consumers access it.
+New-Item -ItemType Directory -Force -Path (Join-Path $site "assets") | Out-Null # Prepare the requested file or directory before consumers access it.
+New-Item -ItemType Directory -Force -Path (Join-Path $site "algorithms") | Out-Null # Prepare the requested file or directory before consumers access it.
+New-Item -ItemType Directory -Force -Path (Join-Path $site "families") | Out-Null # Prepare the requested file or directory before consumers access it.
 
 Copy-Item (Join-Path $Root "docs\portal\site.css") (Join-Path $site "assets\site.css") -Force # Stage a copy of the input artifact for the next build or validation step.
 Copy-Item (Join-Path $Root "docs\assets\metaheuristicsplatform-logo.svg") (Join-Path $site "assets\metaheuristicsplatform-logo.svg") -Force # Stage a copy of the input artifact for the next build or validation step.
@@ -163,9 +163,9 @@ Copy-Item (Join-Path $Root "docs\algorithm-catalog.json") (Join-Path $site "algo
 
 $familyCards = New-Object System.Collections.Generic.List[string]
 foreach ($family in @($catalog.families)) { # Process the current scientific family before advancing the input collection.
-    $count = @(
+    $count = @( # Keep the count for the later report or validation condition.
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             $_.category -eq $family.id -or
             ($_.PSObject.Properties.Name -contains "additionalCategories" -and
              @($_.additionalCategories) -contains $family.id)
@@ -200,7 +200,7 @@ foreach ($family in @($catalog.families)) { # Process the current scientific fam
     # MULTI-FAMILY-ITEMS
     $items = @(
         $catalog.algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             $_.category -eq $family.id -or
             ($_.PSObject.Properties.Name -contains "additionalCategories" -and
              @($_.additionalCategories) -contains $family.id)
@@ -283,12 +283,12 @@ if ($null -eq $doxygen) { # Choose this path based on whether the optional input
         throw "Doxygen is not installed. Run tools/Install-Doxygen.ps1 or pass -SkipDoxygenIfUnavailable." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    New-Item -ItemType Directory -Force -Path (Join-Path $site "api") | Out-Null
+    New-Item -ItemType Directory -Force -Path (Join-Path $site "api") | Out-Null # Prepare the requested file or directory before consumers access it.
     Write-Utf8 (Join-Path $site "api\index.html") (PageShell "API unavailable" "<h1>Generated API</h1><p>Doxygen was not available during this local build.</p>" "../")
 } # Complete the actions selected by whether the optional input is available.
 else {
     $doxygenBuildLog =
-        Join-Path $Root "Documentation\doxygen-build.log"
+        Join-Path $Root "Documentation\doxygen-build.log" # Resolve the child location relative to the selected base path.
 
     if (Test-Path -LiteralPath $doxygenBuildLog) { # Choose this path based on the path existence check.
         Remove-Item -LiteralPath $doxygenBuildLog -Force
@@ -310,7 +310,7 @@ else {
 
     $doxygenText =
         @($doxygenOutput |
-          ForEach-Object { [string]$_ })
+          ForEach-Object { [string]$_ }) # Apply the following mapping to each pipeline input.
 
     [System.IO.File]::WriteAllLines(
         $doxygenBuildLog,
@@ -320,7 +320,7 @@ else {
     $doxygenDiagnostics =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $doxygenText |
-            Where-Object {
+            Where-Object { # Keep only the entries matching the following predicate.
                 $_ -match '(?i)(^|:\s)(warning|error):'
             }
         ) # Finish collecting the inputs for the next operation.
@@ -339,7 +339,7 @@ else {
     } # Continue only with the expected number of matches.
 
     $doxygenHtml =
-        Join-Path $Root "Documentation\doxygen\html"
+        Join-Path $Root "Documentation\doxygen\html" # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path $doxygenHtml)) { # Check that the required path exists before accessing it.
         throw "Doxygen did not produce Documentation/doxygen/html." # Report the missing path as a validation failure.
@@ -383,8 +383,8 @@ foreach ($htmlPage in $allHtmlPages) {
 & (Join-Path $Root "docs\Test-TextEncoding.ps1") -Root $Root -AdditionalPath $site
 & (Join-Path $Root "docs\Test-DocumentationLinks.ps1") -Root $Root
 
-Write-Host ""
-Write-Host "MetaheuristicsPlatform documentation successfully built and validated." -ForegroundColor Green
-Write-Host "Portal: $site"
-Write-Host "Algorithms: $(@($catalog.algorithms).Count)"
-Write-Host "Families: $(@($catalog.families).Count)"
+Write-Host "" # Emit the operation status to the runner log.
+Write-Host "MetaheuristicsPlatform documentation successfully built and validated." -ForegroundColor Green # Emit the operation status to the runner log.
+Write-Host "Portal: $site" # Emit the operation status to the runner log.
+Write-Host "Algorithms: $(@($catalog.algorithms).Count)" # Emit the operation status to the runner log.
+Write-Host "Families: $(@($catalog.families).Count)" # Emit the operation status to the runner log.

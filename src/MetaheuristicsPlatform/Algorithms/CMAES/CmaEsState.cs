@@ -2,9 +2,9 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 
 /// <summary>Observable state of one completed CMA-ES generation.</summary>
 public readonly record struct CmaEsState(
-    int Generation,
+    int Generation, // Receive the generation through the int contract.
     int PopulationSize, // Use the caller's population size to scope this operation.
     int ParentCount, // Use the caller's parent count to scope this operation.
     double StepSize, // Use the caller's step size to scope this operation.
-    double ConditionNumberEstimate,
-    double? GenerationBestFitness);
+    double ConditionNumberEstimate, // Receive the condition number estimate through the double contract.
+    double? GenerationBestFitness); // Receive the generation best fitness through the double? contract.

@@ -16,9 +16,9 @@ public sealed class LargeNeighborhoodSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (DestructionSize <= 0)
+        if (DestructionSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(DestructionSize));
+            throw new ArgumentOutOfRangeException(nameof(DestructionSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.

@@ -29,21 +29,21 @@ public sealed class BatAlgorithmParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 2)
-            throw new ArgumentOutOfRangeException(nameof(PopulationSize));
+        if (PopulationSize < 2) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Stop this path and report the exception instead of returning a partial result.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
-        if (!double.IsFinite(MinimumFrequency) || MinimumFrequency < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(MinimumFrequency));
-        if (!double.IsFinite(MaximumFrequency) || MaximumFrequency < MinimumFrequency)
-            throw new ArgumentOutOfRangeException(nameof(MaximumFrequency));
-        if (!double.IsFinite(InitialLoudness) || InitialLoudness <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialLoudness));
-        if (!double.IsFinite(InitialPulseRate) || InitialPulseRate < 0.0 || InitialPulseRate > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialPulseRate));
-        if (!double.IsFinite(LoudnessDecay) || LoudnessDecay <= 0.0 || LoudnessDecay >= 1.0)
-            throw new ArgumentOutOfRangeException(nameof(LoudnessDecay));
-        if (!double.IsFinite(PulseGrowth) || PulseGrowth <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(PulseGrowth));
+        if (!double.IsFinite(MinimumFrequency) || MinimumFrequency < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MinimumFrequency)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(MaximumFrequency) || MaximumFrequency < MinimumFrequency) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumFrequency)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(InitialLoudness) || InitialLoudness <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialLoudness)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(InitialPulseRate) || InitialPulseRate < 0.0 || InitialPulseRate > 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialPulseRate)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(LoudnessDecay) || LoudnessDecay <= 0.0 || LoudnessDecay >= 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(LoudnessDecay)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(PulseGrowth) || PulseGrowth <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(PulseGrowth)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BatAlgorithmParameters.

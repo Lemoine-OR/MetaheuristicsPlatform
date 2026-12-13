@@ -18,7 +18,7 @@ public sealed class ScientificReferenceIntegrityTests // Group the scenarios tha
 
         string first = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(refs);
         string second = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(refs);
-        Assert.Equal(first, second);
-        Assert.Equal(64, first.Length);
+        Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(64, first.Length); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ScientificReferenceIntegrityTests.

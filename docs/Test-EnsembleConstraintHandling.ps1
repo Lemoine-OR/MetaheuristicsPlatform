@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "ensemble-constraint-handling-mallipeddi-suganthan-2010" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for ensemble-constraint-handling-mallipeddi-suganthan-2010." }
 if ([string]$entries[0].doi -ne "10.1109/TEVC.2009.2033582") { throw "Scientific catalog DOI mismatch for ensemble-constraint-handling-mallipeddi-suganthan-2010." }
-Write-Host "Scientific structured contract GREEN: ensemble-constraint-handling-mallipeddi-suganthan-2010" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: ensemble-constraint-handling-mallipeddi-suganthan-2010" -ForegroundColor Green # Emit the operation status to the runner log.

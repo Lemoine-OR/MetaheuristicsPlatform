@@ -19,20 +19,20 @@ public sealed class EliteSolutionPool<TSolution>
 
     /// <summary>Creates a fixed-capacity elite pool.</summary>
     public EliteSolutionPool( // Creates a fixed-capacity elite pool.
-        int capacity,
-        int minimumDistance,
+        int capacity, // Receive the capacity through the int contract.
+        int minimumDistance, // Receive the minimum distance through the int contract.
         IPathRelinkingDistance<TSolution> distance, // Use the computed distance supplied by the caller.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         ISolutionCloner<TSolution> solutionCloner) // Use the solution snapshot policy supplied by the caller.
     { // Establish the initial state of EliteSolutionPool.
-        if (capacity <= 0)
+        if (capacity <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(capacity));
+            throw new ArgumentOutOfRangeException(nameof(capacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (minimumDistance <= 0)
+        if (minimumDistance <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(minimumDistance));
+            throw new ArgumentOutOfRangeException(nameof(minimumDistance)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _distance = // Update the computed distance for the current search step.
@@ -68,27 +68,27 @@ public sealed class EliteSolutionPool<TSolution>
         int exactDuplicate =
             FindExactDuplicate(in solution);
 
-        if (exactDuplicate >= 0)
-        {
+        if (exactDuplicate >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return ReplaceDuplicateIfBetter( // Return the result of the operation configured by the following arguments.
                 exactDuplicate,
                 in solution, // Pass the solution representation to ReplaceDuplicateIfBetter.
                 fitness, // Pass the fitness data to ReplaceDuplicateIfBetter.
                 out replaced); // Receive replaced as an output of ReplaceDuplicateIfBetter.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (_count < Capacity)
-        {
+        if (_count < Capacity) // Enter this case when the value reaches the lower side of the comparison boundary.
+        { // Keep the work that depends on this condition within the guarded path.
             if (!IsSufficientlyDiverse(
                     in solution, // Pass the solution representation to IsSufficientlyDiverse.
                     excludedIndex: -1)) // Set the excluded index input explicitly for IsSufficientlyDiverse.
-            {
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return false; // Report that this attempt could not produce a usable result.
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             AddOwned(in solution, fitness);
             return true; // Report that the attempted operation succeeded.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int worstIndex = // Record the worst index for later lookup or update.
             FindWorstIndex();
@@ -103,9 +103,9 @@ public sealed class EliteSolutionPool<TSolution>
         if (!IsSufficientlyDiverse(
                 in solution, // Pass the solution representation to IsSufficientlyDiverse.
                 worstIndex)) // Use the current worst index for IsSufficientlyDiverse.
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that this attempt could not produce a usable result.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         ReplaceOwned(
             worstIndex, // Use the current worst index for ReplaceOwned.
@@ -131,27 +131,27 @@ public sealed class EliteSolutionPool<TSolution>
         int exactDuplicate =
             FindExactDuplicate(in solution);
 
-        if (exactDuplicate >= 0)
-        {
+        if (exactDuplicate >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return ReplaceDuplicateIfBetter( // Return the result of the operation configured by the following arguments.
                 exactDuplicate,
                 in solution, // Pass the solution representation to ReplaceDuplicateIfBetter.
                 fitness, // Pass the fitness data to ReplaceDuplicateIfBetter.
                 out replaced); // Receive replaced as an output of ReplaceDuplicateIfBetter.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (_count < Capacity)
-        {
+        if (_count < Capacity) // Enter this case when the value reaches the lower side of the comparison boundary.
+        { // Keep the work that depends on this condition within the guarded path.
             if (!IsSufficientlyDiverse(
                     in solution, // Pass the solution representation to IsSufficientlyDiverse.
                     excludedIndex: -1)) // Set the excluded index input explicitly for IsSufficientlyDiverse.
-            {
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return false; // Report that this attempt could not produce a usable result.
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             AddOwned(in solution, fitness);
             return true; // Report that the attempted operation succeeded.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int bestIndex = // Keep the best index available while comparing subsequent candidates.
             FindBestIndex();
@@ -169,17 +169,17 @@ public sealed class EliteSolutionPool<TSolution>
                 _fitness[worstIndex]); // Interpret the indexed entry from the fitness data in the comparison without recomputing it.
 
         if (!improvesBest && !improvesWorst)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that this attempt could not produce a usable result.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         if (!improvesBest &&
-            !IsSufficientlyDiverse(
+            !IsSufficientlyDiverse( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to IsSufficientlyDiverse.
                 excludedIndex: -1)) // Set the excluded index input explicitly for IsSufficientlyDiverse.
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that this attempt could not produce a usable result.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         int replacementIndex = -1; // Record the replacement index for later lookup or update.
         int closestDistance = int.MaxValue; // Retain the closest distance for the comparison or update below.
@@ -196,19 +196,19 @@ public sealed class EliteSolutionPool<TSolution>
             int distance = // Compute the computed distance once for the operations that follow.
                 GetValidatedDistance( // Compute the computed distance using the operation and inputs below.
                     in solution, // Use the solution representation as an input to the comparison.
-                    in _solutions[i]);
+                    in _solutions[i]); // Pass the selected entry from _solutions to GetValidatedDistance.
 
-            if (distance < closestDistance)
-            {
+            if (distance < closestDistance) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 closestDistance = distance;
                 replacementIndex = i;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
-        if (replacementIndex < 0)
-        {
+        if (replacementIndex < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that this attempt could not produce a usable result.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         ReplaceOwned(
             replacementIndex, // Use the current replacement index for ReplaceOwned.
@@ -224,12 +224,12 @@ public sealed class EliteSolutionPool<TSolution>
         out TSolution solution, // Use the solution representation supplied by the caller.
         out double fitness) // Use the fitness data supplied by the caller.
     { // Attempt the operation while keeping an explicit outcome for the caller.
-        if (_count == 0)
-        {
+        if (_count == 0) // Apply the case that requires these values to match.
+        { // Keep the work that depends on this condition within the guarded path.
             solution = default!; // Update the solution representation for the current search step.
             fitness = double.NaN; // Update the fitness data for the current search step.
             return false; // Report that this attempt could not produce a usable result.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int index =
             FindBestIndex();
@@ -243,13 +243,13 @@ public sealed class EliteSolutionPool<TSolution>
     /// Returns one retained elite by slot index. Treat the returned solution as read-only.
     /// </summary>
     public void GetAt( // Returns one retained elite by slot index. Treat the returned solution as read-only.
-        int index,
+        int index, // Receive the index through the int contract.
         out TSolution solution, // Use the solution representation supplied by the caller.
         out double fitness) // Use the fitness data supplied by the caller.
     { // Resolve the requested value from the available inputs and state.
-        if ((uint)index >= (uint)_count)
+        if ((uint)index >= (uint)_count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(index));
+            throw new ArgumentOutOfRangeException(nameof(index)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         solution = _solutions[index]; // Load the solution representation from the selected buffer position.
@@ -261,7 +261,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// Reservoir sampling avoids a temporary candidate list.
     /// </summary>
     public bool TrySelectGuide(
-        in TSolution initiatingSolution,
+        in TSolution initiatingSolution, // Receive the initiating solution through the TSolution contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution) => // Return the guiding solution through this output parameter.
         TrySelectGuide(
@@ -274,7 +274,7 @@ public sealed class EliteSolutionPool<TSolution>
     /// Selects a distinct guide and returns the objective value already stored with it.
     /// </summary>
     public bool TrySelectGuide( // Selects a distinct guide and returns the objective value already stored with it.
-        in TSolution initiatingSolution,
+        in TSolution initiatingSolution, // Receive the initiating solution through the TSolution contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution, // Return the guiding solution through this output parameter.
         out double guidingFitness) // Return the guiding fitness through this output parameter.
@@ -286,30 +286,30 @@ public sealed class EliteSolutionPool<TSolution>
 
         for (int i = 0; i < _count; i++)
         { // Process the current item selected by the i index.
-            if (GetValidatedDistance(
+            if (GetValidatedDistance( // Apply the case that requires these values to match.
                     in initiatingSolution, // Pass initiatingSolution by read-only reference to GetValidatedDistance.
-                    in _solutions[i]) == 0)
-            {
+                    in _solutions[i]) == 0) // Pass the selected entry from _solutions to GetValidatedDistance.
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             eligible++;
 
-            if (random.NextInt32(eligible) == 0)
-            {
+            if (random.NextInt32(eligible) == 0) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 selectedIndex = i;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
-        if (selectedIndex < 0)
-        {
+        if (selectedIndex < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
+        { // Keep the work that depends on this condition within the guarded path.
             guidingSolution = default!;
             guidingFitness = double.NaN;
             return false; // Report that this attempt could not produce a usable result.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
-        guidingSolution = _solutions[selectedIndex];
-        guidingFitness = _fitness[selectedIndex];
+        guidingSolution = _solutions[selectedIndex]; // Refresh the guiding solution from the selected indexed value.
+        guidingFitness = _fitness[selectedIndex]; // Refresh the guiding fitness from the selected indexed value.
         return true; // Report that the attempted operation succeeded.
     } // Return the outcome after resolving the method's success and failure paths.
 
@@ -326,12 +326,12 @@ public sealed class EliteSolutionPool<TSolution>
     { // Prepare the local state needed to produce the result of FindExactDuplicate.
         for (int i = 0; i < _count; i++)
         { // Process the current item selected by the i index.
-            if (GetValidatedDistance(
+            if (GetValidatedDistance( // Apply the case that requires these values to match.
                     in solution, // Use the solution representation as an input to the comparison.
-                    in _solutions[i]) == 0)
-            {
+                    in _solutions[i]) == 0) // Pass the selected entry from _solutions to GetValidatedDistance.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return i;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
         return -1;
@@ -377,17 +377,17 @@ public sealed class EliteSolutionPool<TSolution>
     { // Prepare the local state needed to produce the result of IsSufficientlyDiverse.
         for (int i = 0; i < _count; i++)
         { // Process the current item selected by the i index.
-            if (i == excludedIndex)
-            {
+            if (i == excludedIndex) // Apply the case that requires these values to match.
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
-            if (GetValidatedDistance(
+            if (GetValidatedDistance( // Enter this case when the value reaches the lower side of the comparison boundary.
                     in solution, // Use the solution representation as an input to the comparison.
-                    in _solutions[i]) < _minimumDistance)
-            {
+                    in _solutions[i]) < _minimumDistance) // Pass the selected entry from _solutions to GetValidatedDistance.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return false; // Report that the tested condition fails on this path.
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
         return true; // Report that the tested condition holds on this path.
@@ -422,33 +422,33 @@ public sealed class EliteSolutionPool<TSolution>
         double fitness) // Use the fitness data supplied by the caller.
     { // Limit intermediate state for AddOwned to the current operation.
         _solutions[_count] = // Store this step's value in the selected entry of _solutions.
-            _solutionCloner.Clone(solution);
+            _solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
         _fitness[_count] = fitness; // Write the indexed entry from the fitness data into its indexed slot.
         _count++;
     } // Return control to the caller after AddOwned completes.
 
     private void ReplaceOwned(
-        int index,
+        int index, // Receive the index through the int contract.
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness) // Use the fitness data supplied by the caller.
     { // Limit intermediate state for ReplaceOwned to the current operation.
         _solutions[index] = // Store this step's value in the selected entry of _solutions.
-            _solutionCloner.Clone(solution);
+            _solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
         _fitness[index] = fitness; // Write the indexed entry from the fitness data into its indexed slot.
     } // Return control to the caller after ReplaceOwned completes.
 
     private static void ValidateFitness(
         double fitness) // Use the fitness data supplied by the caller.
     { // Check the preconditions handled by ValidateFitness.
-        if (double.IsNaN(fitness))
+        if (double.IsNaN(fitness)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(fitness));
+            throw new ArgumentOutOfRangeException(nameof(fitness)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
     private int GetValidatedDistance(
-        in TSolution first,
-        in TSolution second)
+        in TSolution first, // Receive the first through the TSolution contract.
+        in TSolution second) // Receive the second through the TSolution contract.
     { // Resolve the requested value from the available inputs and state.
         int distance = // Compute the computed distance once for the operations that follow.
             _distance.GetDistance( // Compute the computed distance using the operation and inputs below.
@@ -459,7 +459,7 @@ public sealed class EliteSolutionPool<TSolution>
         if (distance < 0) // Handle a negative value for the computed distance.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Elite-pool distance must be non-negative.");
+                "Elite-pool distance must be non-negative."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.

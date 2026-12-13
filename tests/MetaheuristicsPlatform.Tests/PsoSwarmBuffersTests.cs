@@ -18,8 +18,8 @@ public sealed class PsoSwarmBuffersTests // Group the scenarios that exercise th
         Span<double> second =
             buffers.GetPosition(1);
 
-        first.Fill(1.0);
-        second.Fill(2.0);
+        first.Fill(1.0); // Initialize the selected region with a uniform value.
+        second.Fill(2.0); // Initialize the selected region with a uniform value.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] // Supply the expected value from the fixture's contract.

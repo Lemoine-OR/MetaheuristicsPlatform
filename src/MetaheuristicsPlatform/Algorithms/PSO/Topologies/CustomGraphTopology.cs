@@ -43,10 +43,10 @@ public sealed class CustomGraphTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (_graph.NodeCount != context.SwarmSize)
+        if (_graph.NodeCount != context.SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Custom graph node count must equal swarm size.");
+                "Custom graph node count must equal swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         return _graph; // Pass the resulting graph back to the caller.

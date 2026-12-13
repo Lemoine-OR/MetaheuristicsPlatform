@@ -127,6 +127,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Advanced CMA-ES validation passed: weighted Active CMA-ES + linear-memory sep-CMA-ES executable with stable v0.47 identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

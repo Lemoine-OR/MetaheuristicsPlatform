@@ -25,7 +25,7 @@ public sealed class CmsaMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -73,7 +73,7 @@ public sealed class CmsaMatheuristicOptimizer :
         {
             HashSet<int> components = new();
 
-            foreach (int existing in ages.Keys)
+            foreach (int existing in ages.Keys) // Process each existing from the supplied sequence.
                 components.Add(existing);
 
             for (int construction = 0;
@@ -85,7 +85,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         domain,
                         random); // Use the caller's random stream when building the requested state or component.
 
-                foreach (int active in
+                foreach (int active in // Process each active from the supplied sequence.
                     ExactRepairToolkit.ActiveBinaryIndices(
                         domain,
                         sample))
@@ -108,13 +108,13 @@ public sealed class CmsaMatheuristicOptimizer :
             HashSet<int> used = new();
 
             if (exactResult.HasSolution)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate =
                     exactResult.Point ??
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "CMSA exact solve returned no point.");
+                        "CMSA exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-                foreach (int active in
+                foreach (int active in // Process each active from the supplied sequence.
                     ExactRepairToolkit.ActiveBinaryIndices(
                         domain,
                         candidate)) // Pass the candidate solution to ActiveBinaryIndices.
@@ -122,7 +122,7 @@ public sealed class CmsaMatheuristicOptimizer :
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
                     best = candidate; // Update the best solution retained so far for the current search step.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             UpdateComponentAges(
                 components, // Carry the computed components into UpdateComponentAges.
@@ -141,34 +141,34 @@ public sealed class CmsaMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static void UpdateComponentAges(
-        IEnumerable<int> components,
-        IReadOnlySet<int> used,
-        Dictionary<int, int> ages,
-        int maximumAge)
+        IEnumerable<int> components, // Receive the components through the IEnumerable<int> contract.
+        IReadOnlySet<int> used, // Receive the used through the IReadOnlySet<int> contract.
+        Dictionary<int, int> ages, // Receive the ages through the Dictionary<int, int> contract.
+        int maximumAge) // Receive the maximum age through the int contract.
     { // Keep the intermediate state for UpdateComponentAges local to this update.
-        foreach (int component in components)
+        foreach (int component in components) // Process each component from the supplied sequence.
         { // Handle the current component from the input sequence.
             if (used.Contains(component))
                 ages[component] = 0; // Store this step's value in the selected entry of ages.
             else // Select the alternative path when the preceding guard does not hold.
                 ages[component] = // Store this step's value in the selected entry of ages.
-                    ages.TryGetValue(
+                    ages.TryGetValue( // Look up the requested key and use the success flag before reading its value.
                         component,
-                        out int age)
-                        ? age + 1
-                        : 1;
+                        out int age) // Receive the age produced by TryGetValue in this scope.
+                        ? age + 1 // Use this value when the preceding condition holds.
+                        : 1; // Use this alternative when the preceding condition fails.
         } // Finish the current component before advancing the sequence.
 
         int[] expired =
             ages.Where( // Compute expired from the inputs supplied in the following call.
-                    pair =>
+                    pair => // Supply a callback that the enclosing operation invokes with its current input.
                         pair.Value > maximumAge)
                 .Select(
-                    pair =>
+                    pair => // Supply a callback that the enclosing operation invokes with its current input.
                         pair.Key)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        foreach (int component in expired)
+        foreach (int component in expired) // Process each component from the supplied sequence.
             ages.Remove(component);
     } // Finish the update before the next search step observes the resulting state.
 } // End the scope of the members that make up CmsaMatheuristicOptimizer.

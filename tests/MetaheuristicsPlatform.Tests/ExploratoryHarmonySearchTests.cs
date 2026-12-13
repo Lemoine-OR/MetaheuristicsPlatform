@@ -13,7 +13,7 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
     public void DescriptorUsesStableIdAndDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = new ExploratoryHarmonySearchOptimizer();
-        Assert.Equal("exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", optimizer.Descriptor.Id);
+        Assert.Equal("exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1109/TSMCB.2010.2046035");
@@ -25,13 +25,13 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ExploratoryHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                CreateShortParameters(),
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(result.Statistics.Evaluations >= 2);
+        Assert.True(result.Statistics.Evaluations >= 2); // Require the predicate for this scenario to hold.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -49,8 +49,8 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var instance =
             MetaheuristicFactory.Create<ExploratoryHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ExploratoryHarmonySearch);
-        Assert.Equal("exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", instance.Descriptor.Id);
+                MetaheuristicAlgorithmIds.ExploratoryHarmonySearch); // Use MetaheuristicAlgorithmIds's exploratory harmony search as an input to Create.
+        Assert.Equal("exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", instance.Descriptor.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -59,7 +59,7 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             1.17, // Supply the expected value from the fixture's contract.
             new ExploratoryHarmonySearchParameters().StandardDeviationMultiplier, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -73,18 +73,18 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
                 .Average();
 
         double expected =
-            new ExploratoryHarmonySearchParameters()
+            new ExploratoryHarmonySearchParameters() // Use this value as a factor in the product.
                 .StandardDeviationMultiplier *
-            Math.Sqrt(variance);
+            Math.Sqrt(variance); // Take the square root after computing the supplied expression.
 
-        Assert.Equal(1.17 * Math.Sqrt(1.25), expected, 12);
+        Assert.Equal(1.17 * Math.Sqrt(1.25), expected, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ExploratoryHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            CreateShortParameters(),
+            CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.

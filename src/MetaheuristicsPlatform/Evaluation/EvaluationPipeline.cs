@@ -40,32 +40,32 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         _decoder =
             decoder ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(decoder));
+                nameof(decoder)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _evaluator =
             evaluator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(evaluator));
+                nameof(evaluator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _repair = repair;
         _improver = improver;
         _feedback = feedback;
         _metricsSink = metricsSink;
 
-        if (feedbackMode != ImprovementFeedbackMode.None &&
-            improver is null)
+        if (feedbackMode != ImprovementFeedbackMode.None && // Reject the invalid input or state before the remaining operation can use it.
+            improver is null) // Require this additional condition before taking the guarded path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Baldwinian or Lamarckian feedback requires an improvement stage.",
-                nameof(improver));
+                "Baldwinian or Lamarckian feedback requires an improvement stage.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(improver)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (feedbackMode == ImprovementFeedbackMode.Lamarckian &&
-            feedback is null)
+        if (feedbackMode == ImprovementFeedbackMode.Lamarckian && // Reject the invalid input or state before the remaining operation can use it.
+            feedback is null) // Require this additional condition before taking the guarded path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Lamarckian feedback requires an ILamarckianFeedback implementation.",
-                nameof(feedback));
+                "Lamarckian feedback requires an ILamarckianFeedback implementation.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         FeedbackMode = feedbackMode;
@@ -120,7 +120,7 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         if (_repair is not null)
         { // Use the optional input only after verifying that it was supplied.
-            repaired =
+            repaired = // Replace the repaired with the value returned by Repair.
                 _repair.Repair(
                     ref solution, // Pass the solution representation to the update or repair operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
@@ -128,14 +128,14 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         bool improved = false;
 
-        if (FeedbackMode !=
+        if (FeedbackMode != // Handle the case where the compared values differ.
             ImprovementFeedbackMode.None)
-        {
-            improved =
+        { // Keep the work that depends on this condition within the guarded path.
+            improved = // Replace the improved with the value returned by Improve.
                 _improver!.Improve(
                     ref solution, // Pass the solution representation to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         double fitness = // Compute the fitness data once for the operations that follow.
             _evaluator.Evaluate( // Compute the fitness data using the operation and inputs below.
@@ -144,16 +144,16 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
 
         bool feedbackApplied = false;
 
-        if (FeedbackMode ==
+        if (FeedbackMode == // Apply the case that requires these values to match.
             ImprovementFeedbackMode.Lamarckian)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             _feedback!.Apply(
                 solution, // Pass the solution representation to the update or repair operation.
                 ref candidate, // Pass the candidate solution to the update or repair operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             feedbackApplied = true;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return new EvaluationPipelineResult<TSolution>( // Package this path's result using EvaluationPipelineResult<TSolution>.
             fitness, // Pass the fitness data to EvaluationPipelineResult<TSolution>.
@@ -182,47 +182,47 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long decodeTicks =
-            System.Diagnostics.Stopwatch.GetTimestamp() -
-            stageStart;
+            System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
+            stageStart; // Subtract the stage start from the first term.
 
         bool repaired = false;
         long repairTicks = 0;
 
         if (_repair is not null)
         { // Use the optional input only after verifying that it was supplied.
-            stageStart =
+            stageStart = // Replace the stage start with the value returned by GetTimestamp.
                 System.Diagnostics.Stopwatch.GetTimestamp();
 
-            repaired =
+            repaired = // Replace the repaired with the value returned by Repair.
                 _repair.Repair(
                     ref solution, // Pass the solution representation to the update or repair operation.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             repairTicks =
-                System.Diagnostics.Stopwatch.GetTimestamp() -
-                stageStart;
+                System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
+                stageStart; // Subtract the stage start from the first term.
         } // Rejoin the common path after processing the available optional input.
 
         bool improved = false;
         long improveTicks = 0;
 
-        if (FeedbackMode !=
+        if (FeedbackMode != // Handle the case where the compared values differ.
             ImprovementFeedbackMode.None)
-        {
-            stageStart =
+        { // Keep the work that depends on this condition within the guarded path.
+            stageStart = // Replace the stage start with the value returned by GetTimestamp.
                 System.Diagnostics.Stopwatch.GetTimestamp();
 
-            improved =
+            improved = // Replace the improved with the value returned by Improve.
                 _improver!.Improve(
                     ref solution, // Pass the solution representation to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             improveTicks =
-                System.Diagnostics.Stopwatch.GetTimestamp() -
-                stageStart;
-        }
+                System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
+                stageStart; // Subtract the stage start from the first term.
+        } // Rejoin the enclosing operation after handling this condition.
 
-        stageStart =
+        stageStart = // Replace the stage start with the value returned by GetTimestamp.
             System.Diagnostics.Stopwatch.GetTimestamp();
 
         double fitness = // Compute the fitness data once for the operations that follow.
@@ -231,16 +231,16 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long evaluateTicks =
-            System.Diagnostics.Stopwatch.GetTimestamp() -
-            stageStart;
+            System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
+            stageStart; // Subtract the stage start from the first term.
 
         bool feedbackApplied = false;
         long feedbackTicks = 0;
 
-        if (FeedbackMode ==
+        if (FeedbackMode == // Apply the case that requires these values to match.
             ImprovementFeedbackMode.Lamarckian)
-        {
-            stageStart =
+        { // Keep the work that depends on this condition within the guarded path.
+            stageStart = // Replace the stage start with the value returned by GetTimestamp.
                 System.Diagnostics.Stopwatch.GetTimestamp();
 
             _feedback!.Apply(
@@ -249,15 +249,15 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             feedbackTicks =
-                System.Diagnostics.Stopwatch.GetTimestamp() -
-                stageStart;
+                System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
+                stageStart; // Subtract the stage start from the first term.
 
             feedbackApplied = true;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         long totalTicks =
-            System.Diagnostics.Stopwatch.GetTimestamp() -
-            totalStart;
+            System.Diagnostics.Stopwatch.GetTimestamp() - // Use this value as the starting value of the difference.
+            totalStart; // Subtract the total start from the first term.
 
         var measurement =
             new EvaluationPipelineMeasurement( // Construct the value used for measurement before invoking its consumers.

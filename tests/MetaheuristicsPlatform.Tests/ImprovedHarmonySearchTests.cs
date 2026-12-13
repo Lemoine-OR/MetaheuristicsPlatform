@@ -21,8 +21,8 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Families.HasFlag(
-                MetaheuristicFamily.Other));
+            optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Other)); // Use MetaheuristicFamily's other as an input to HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -45,33 +45,33 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
             }; // Keep the completed fixture settings together as one input.
 
         double expectedParAtOne =
-            0.01 +
-            ((0.99 - 0.01) / 100.0);
+            0.01 + // Include this value in the accumulated sum.
+            ((0.99 - 0.01) / 100.0); // Include this value in the accumulated sum.
 
         double expectedBwAtOne =
             Math.Exp( // Compute expected bw at one from the inputs supplied in the following call.
-                Math.Log(0.0001 / 1.0) /
-                100.0);
+                Math.Log(0.0001 / 1.0) / // Use this value as the numerator.
+                100.0); // Use this denominator to scale the numerator.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedParAtOne, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentRate(1), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedBwAtOne, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentBandwidth(1), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.99, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentRate(100), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0001, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentBandwidth(100), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -79,7 +79,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
@@ -114,7 +114,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(2),
+                CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
@@ -144,8 +144,8 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Maximize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
@@ -192,7 +192,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidScheduleParametersAreRejected()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
@@ -207,7 +207,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
                     MinimumPitchAdjustmentBandwidth = 0.0 // Set the constructed object's minimum pitch adjustment bandwidth before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
-        Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new ImprovedHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
@@ -221,11 +221,11 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         ImprovedHarmonySearchOptimizer improved =
             MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ImprovedHarmonySearch);
+                MetaheuristicAlgorithmIds.ImprovedHarmonySearch); // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
 
         HarmonySearchOptimizer canonical =
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.HarmonySearch);
+                MetaheuristicAlgorithmIds.HarmonySearch); // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             improved);
@@ -233,7 +233,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             canonical);
 
-        Assert.NotEqual(
+        Assert.NotEqual( // Check that the result differs from the excluded value.
             improved.Descriptor.Id,
             canonical.Descriptor.Id);
     } // End the scenario after all assertions have been evaluated.
@@ -285,8 +285,8 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

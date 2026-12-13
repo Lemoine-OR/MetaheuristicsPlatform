@@ -5,10 +5,10 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 /// Counters are cumulative for the current run.
 /// </summary>
 public readonly record struct GeneticAlgorithmState(
-    int Generation,
+    int Generation, // Receive the generation through the int contract.
     int PopulationCount, // Use the caller's population count to scope this operation.
-    long OffspringEvaluated,
-    long ParentSelections,
-    long CrossoverEvents,
-    long MutationEvents,
+    long OffspringEvaluated, // Receive the offspring evaluated through the long contract.
+    long ParentSelections, // Receive the parent selections through the long contract.
+    long CrossoverEvents, // Receive the crossover events through the long contract.
+    long MutationEvents, // Receive the mutation events through the long contract.
     int EliteCount); // Use the caller's elite count to scope this operation.

@@ -58,7 +58,7 @@ public sealed class CooperativeParticleSwarmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("CPSO-SK requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("CPSO-SK requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -105,12 +105,12 @@ public sealed class CooperativeParticleSwarmOptimizer :
                     int globalD = starts[s] + d;
                     positions[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle coordinates into its indexed slot.
                         lower[globalD] + // Include the indexed entry from the lower bound as an additive contribution.
-                        context.Random.NextDouble() *
-                        (upper[globalD] - lower[globalD]);
+                        context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                        (upper[globalD] - lower[globalD]); // Use this value as a factor in the product.
 
                     double vmax =
-                        (upper[globalD] - lower[globalD]) *
-                        parameters.InitialVelocityRangeFraction;
+                        (upper[globalD] - lower[globalD]) * // Use this value as a factor in the product.
+                        parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
                     velocities[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                         (2.0 * context.Random.NextDouble() - 1.0) * vmax;
@@ -152,12 +152,12 @@ public sealed class CooperativeParticleSwarmOptimizer :
                     { // Process the current item selected by the d index.
                         velocities[s][p][d] = // Write the indexed entry from the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                             parameters.InertiaWeight * velocities[s][p][d] +
-                            parameters.CognitiveCoefficient *
-                                context.Random.NextDouble() *
-                                (personalBest[s][p][d] - positions[s][p][d]) +
-                            parameters.SocialCoefficient *
-                                context.Random.NextDouble() *
-                                (bestComponent[s][d] - positions[s][p][d]);
+                            parameters.CognitiveCoefficient * // Use this value as a factor in the product.
+                                context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                                (personalBest[s][p][d] - positions[s][p][d]) + // Use this value as a factor in the product.
+                            parameters.SocialCoefficient * // Use this value as a factor in the product.
+                                context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                                (bestComponent[s][d] - positions[s][p][d]); // Use this value as a factor in the product.
 
                         positions[s][p][d] += velocities[s][p][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the indexed entry from the particle coordinates.
 
@@ -198,14 +198,14 @@ public sealed class CooperativeParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumCpsoIterations",
                 "The configured CPSO-SK iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static double EvaluateContext(
-        double[] vector,
+        double[] vector, // Receive the vector through the double[] contract.
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         CooperativePsoState state) // Use the current algorithm state supplied by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
@@ -216,9 +216,9 @@ public sealed class CooperativeParticleSwarmOptimizer :
 
     private static void BuildBalancedPartition(
         int dimension, // Use the coordinate count of the representation processed by this operation.
-        int groups,
-        int[] starts,
-        int[] lengths)
+        int groups, // Receive the groups through the int contract.
+        int[] starts, // Receive the starts through the int[] contract.
+        int[] lengths) // Receive the lengths through the int[] contract.
     { // Limit intermediate state for BuildBalancedPartition to the current operation.
         int baseLength = dimension / groups;
         int remainder = dimension % groups;
@@ -229,26 +229,26 @@ public sealed class CooperativeParticleSwarmOptimizer :
             int length = baseLength + (group < remainder ? 1 : 0);
             starts[group] = offset; // Store this step's value in the selected entry of starts.
             lengths[group] = length; // Store this step's value in the selected entry of lengths.
-            offset += length;
+            offset += length; // Accumulate this contribution in the offset.
         } // Finish the current indexed update before advancing group.
     } // Return control to the caller after BuildBalancedPartition completes.
 
     private static void Compose(
-        double[] destination,
+        double[] destination, // Receive the destination through the double[] contract.
         double[] context, // Use the context carrying run state and services supplied by the caller.
-        double[] component,
-        int start,
-        int length)
+        double[] component, // Receive the component through the double[] contract.
+        int start, // Receive the start through the int contract.
+        int length) // Receive the length through the int contract.
     { // Limit intermediate state for Compose to the current operation.
         Array.Copy(context, destination, context.Length);
         Array.Copy(component, 0, destination, start, length);
     } // Return control to the caller after Compose completes.
 
     private static void CopyComponent(
-        double[] component,
+        double[] component, // Receive the component through the double[] contract.
         double[] context, // Use the context carrying run state and services supplied by the caller.
-        int start,
-        int length) =>
+        int start, // Receive the start through the int contract.
+        int length) => // Receive the length through the int contract.
         Array.Copy(component, 0, context, start, length);
 
     private static double[][] CreateMatrix(int rows, int columns)
@@ -271,6 +271,6 @@ public sealed class CooperativeParticleSwarmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("CPSO-SK requires finite objective values.");
+            throw new InvalidOperationException("CPSO-SK requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up CooperativeParticleSwarmOptimizer.

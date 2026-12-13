@@ -21,9 +21,9 @@ public sealed class AttributeFrequencyMemory<TAttribute>
         int initialCapacity = 128, // Initial storage capacity requested for the component.
         IEqualityComparer<TAttribute>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of AttributeFrequencyMemory.
-        if (initialCapacity < 0)
+        if (initialCapacity < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(initialCapacity));
+            throw new ArgumentOutOfRangeException(nameof(initialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _frequency = new Dictionary<TAttribute, long>(
@@ -38,9 +38,9 @@ public sealed class AttributeFrequencyMemory<TAttribute>
     /// <param name="attribute">The attribute tracked by the tabu memory.</param>
     /// <returns>The stored occurrence count.</returns>
     public long GetFrequency(in TAttribute attribute) => // Looks up the number of times a tabu attribute has been recorded.
-        _frequency.TryGetValue(attribute, out long count)
-            ? count
-            : 0L;
+        _frequency.TryGetValue(attribute, out long count) // Look up the requested key and use the success flag before reading its value.
+            ? count // Use this value when the preceding condition holds.
+            : 0L; // Use this alternative when the preceding condition fails.
 
     /// <summary>Increments the occurrence count of a tabu attribute.</summary>
     /// <param name="attribute">The attribute tracked by the tabu memory.</param>

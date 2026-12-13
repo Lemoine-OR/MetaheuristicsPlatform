@@ -11,9 +11,9 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "single-probe",
-            MetaheuristicSolutionModel.SingleSolution,
-            MetaheuristicFamily.TrajectoryBased,
-            MetaheuristicMechanism.Trajectory);
+            MetaheuristicSolutionModel.SingleSolution, // Use MetaheuristicSolutionModel's single solution as an input to Descriptor.
+            MetaheuristicFamily.TrajectoryBased, // Use MetaheuristicFamily's trajectory based as an input to Descriptor.
+            MetaheuristicMechanism.Trajectory); // Use MetaheuristicMechanism's trajectory as an input to Descriptor.
 
         var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
         context.Start();
@@ -21,13 +21,13 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         double current = 8.0;
         context.Evaluate(current);
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 OptimizationResult<double> result = context.Complete(stop);
-                Assert.Equal(5.0, result.BestFitness);
+                Assert.Equal(5.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
                 Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
                 return; // Exit this path before performing the remaining work of the operation.
             } // Keep the early return scoped to a positive stop decision.
@@ -43,9 +43,9 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "population-probe",
-            MetaheuristicSolutionModel.Population,
-            MetaheuristicFamily.Evolutionary,
-            MetaheuristicMechanism.EvolutionaryOperators);
+            MetaheuristicSolutionModel.Population, // Use MetaheuristicSolutionModel's population as an input to Descriptor.
+            MetaheuristicFamily.Evolutionary, // Use MetaheuristicFamily's evolutionary as an input to Descriptor.
+            MetaheuristicMechanism.EvolutionaryOperators); // Use MetaheuristicMechanism's evolutionary operators as an input to Descriptor.
 
         var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
         context.Start();
@@ -57,9 +57,9 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             new[] { 5.0, 4.0, 8.0 }
         }; // Complete the ordered fixture data before the next operation.
 
-        foreach (double[] population in populations)
+        foreach (double[] population in populations) // Process each population from the supplied sequence.
         { // Handle the current population from the input sequence.
-            foreach (double candidate in population)
+            foreach (double candidate in population) // Process each candidate from the supplied sequence.
             { // Handle the current candidate from the input sequence.
                 context.Evaluate(candidate);
             } // Finish the current candidate before advancing the sequence.
@@ -70,8 +70,8 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop);
 
-        Assert.True(stop.ShouldStop);
-        Assert.Equal(4.0, result.BestFitness);
+        Assert.True(stop.ShouldStop); // Require the predicate for this scenario to hold.
+        Assert.Equal(4.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
         Assert.Equal(9, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(3, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
@@ -81,7 +81,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "neighborhood-probe",
-            MetaheuristicSolutionModel.SingleSolution,
+            MetaheuristicSolutionModel.SingleSolution, // Use MetaheuristicSolutionModel's single solution as an input to Descriptor.
             MetaheuristicFamily.LocalSearch | MetaheuristicFamily.TrajectoryBased,
             MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory);
 
@@ -106,8 +106,8 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop);
 
-        Assert.True(stop.ShouldStop);
-        Assert.Equal(7.0, result.BestFitness);
+        Assert.True(stop.ShouldStop); // Require the predicate for this scenario to hold.
+        Assert.Equal(7.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
         Assert.Equal(7, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
     } // End the scenario after all assertions have been evaluated.
 
@@ -121,9 +121,9 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
 
     private static MetaheuristicDescriptor Descriptor(
         string id,
-        MetaheuristicSolutionModel solutionModel,
-        MetaheuristicFamily family,
-        MetaheuristicMechanism mechanism) =>
+        MetaheuristicSolutionModel solutionModel, // Receive the solution model through the MetaheuristicSolutionModel contract.
+        MetaheuristicFamily family, // Receive the family through the MetaheuristicFamily contract.
+        MetaheuristicMechanism mechanism) => // Receive the mechanism through the MetaheuristicMechanism contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = id,

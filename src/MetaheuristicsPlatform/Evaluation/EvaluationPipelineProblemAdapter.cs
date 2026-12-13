@@ -23,16 +23,16 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         _pipeline =
             pipeline ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(pipeline));
+                nameof(pipeline)); // Use the value computed by nameof as an input to ArgumentNullException.
 
-        if (pipeline.FeedbackMode ==
+        if (pipeline.FeedbackMode == // Reject the invalid input or state before the remaining operation can use it.
             ImprovementFeedbackMode.Lamarckian)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "The standard IOptimizationProblem<T> API cannot expose Lamarckian " +
-                "candidate replacement. Use the evaluation pipeline directly or an " +
-                "algorithm that consumes IEvaluationPipeline.",
-                nameof(pipeline));
+                "The standard IOptimizationProblem<T> API cannot expose Lamarckian " + // Include this value in the accumulated sum.
+                "candidate replacement. Use the evaluation pipeline directly or an " + // Include this value in the accumulated sum.
+                "algorithm that consumes IEvaluationPipeline.", // Include this value in the accumulated sum.
+                nameof(pipeline)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         Sense = sense;

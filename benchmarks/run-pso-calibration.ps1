@@ -16,13 +16,13 @@ if (-not (Test-Path $project)) { # Check that the required path exists before ac
 
 $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $reportRoot = Join-Path $PSScriptRoot "Reports\PsoCalibration\$timestamp"
-New-Item -ItemType Directory -Force -Path $reportRoot | Out-Null
+New-Item -ItemType Directory -Force -Path $reportRoot | Out-Null # Prepare the requested file or directory before consumers access it.
 
 Push-Location $root # Use the selected checkout as the base for relative paths in this operation.
 
 try { # Keep this operation under the cleanup that follows.
-    Write-Host ""
-    Write-Host "=== BUILD RELEASE ===" -ForegroundColor Cyan
+    Write-Host "" # Emit the operation status to the runner log.
+    Write-Host "=== BUILD RELEASE ===" -ForegroundColor Cyan # Emit the operation status to the runner log.
     & dotnet build "MetaheuristicsPlatform.sln" -c Release
     if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
         throw "Release build failed." # Propagate the failing external command as an error.
@@ -56,8 +56,8 @@ try { # Keep this operation under the cleanup that follows.
     }
 
     foreach ($filter in $filters) {
-        Write-Host ""
-        Write-Host "=== BENCHMARK $filter ===" -ForegroundColor Cyan
+        Write-Host "" # Emit the operation status to the runner log.
+        Write-Host "=== BENCHMARK $filter ===" -ForegroundColor Cyan # Emit the operation status to the runner log.
 
         & dotnet run `
             -c Release `
@@ -74,10 +74,10 @@ try { # Keep this operation under the cleanup that follows.
     $artifactRoot = Join-Path $root "BenchmarkDotNet.Artifacts"
 
     if (Test-Path $artifactRoot) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
             $artifactRoot `
-            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Recurse <# Include nested directories when locating inputs. #> `
+            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
             -Force # Allow this operation to proceed when the expected destination already exists.
     } # Complete the actions selected by the path existence check.
 
@@ -95,12 +95,12 @@ try { # Keep this operation under the cleanup that follows.
 
     $machineInfo |
         Set-Content `
-            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
             -Encoding utf8 # Use the selected text encoding for this transfer.
 
-    Write-Host ""
-    Write-Host "Calibration completed." -ForegroundColor Green
-    Write-Host "Report: $reportRoot"
+    Write-Host "" # Emit the operation status to the runner log.
+    Write-Host "Calibration completed." -ForegroundColor Green # Emit the operation status to the runner log.
+    Write-Host "Report: $reportRoot" # Emit the operation status to the runner log.
 }
 finally {
     Pop-Location # Restore the calling location after the checkout-scoped operation.

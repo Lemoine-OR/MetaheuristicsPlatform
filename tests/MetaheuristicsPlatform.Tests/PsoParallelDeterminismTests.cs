@@ -13,28 +13,28 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
 
         double[] sequential =
             Run( // Compute sequential from the inputs supplied in the following call.
-                PsoExecutionMode.Sequential,
+                PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 swarmSize, // Pass the number of particles in the swarm to Run.
                 dimension); // Pass the number of decision coordinates to Run.
 
         double[] parallel =
             Run( // Compute parallel from the inputs supplied in the following call.
-                PsoExecutionMode.Parallel,
+                PsoExecutionMode.Parallel, // Use PsoExecutionMode's parallel as an input to Run.
                 swarmSize, // Pass the number of particles in the swarm to Run.
                 dimension); // Pass the number of decision coordinates to Run.
 
-        Assert.Equal(sequential, parallel);
+        Assert.Equal(sequential, parallel); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static double[] Run(
-        PsoExecutionMode mode,
+        PsoExecutionMode mode, // Receive the mode through the PsoExecutionMode contract.
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Prepare the local state needed to produce the result of Run.
         var streams =
             new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
                 swarmSize, // Pass the number of particles in the swarm to PsoParticleRandomStreams.
-                20260814UL,
+                20260814UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         double[] result =
@@ -48,7 +48,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
                 Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                 MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end; // Keep this pass within the range ending at end.

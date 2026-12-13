@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $readmePath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path $Root "README.md"
+    Join-Path $Root "README.md" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path exists before accessing it.
     throw "README quality: README.md is missing." # Report the missing path as a validation failure.
@@ -142,7 +142,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$algorithms =
+$algorithms = # Collect the records to inspect or render in the next stage.
     @($catalog.algorithms)
 
 $publicCountMarker =
@@ -152,10 +152,10 @@ if (-not $readme.Contains($publicCountMarker)) { # Check that this source or gen
     throw "README quality: dynamic public-algorithm count marker '$publicCountMarker' is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$swarmCount =
+$swarmCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "swarm-intelligence"
         }
     ).Count
@@ -167,10 +167,10 @@ if (-not $readme.Contains($swarmCountMarker)) { # Check that this source or gene
     throw "README quality: dynamic swarm count marker '$swarmCountMarker' is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$evolutionaryCount =
+$evolutionaryCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "evolutionary-methods"
         }
     ).Count
@@ -182,10 +182,10 @@ if (-not $readme.Contains($evolutionaryCountMarker)) { # Check that this source 
     throw "README quality: dynamic evolutionary count marker '$evolutionaryCountMarker' is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$trajectoryCount =
+$trajectoryCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq "trajectory-based-methods"
         }
     ).Count
@@ -223,6 +223,6 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -120,7 +120,7 @@ $futureTokens = @(
 
 ) # Finish collecting the inputs for the next operation.
 $neighborhoodFiles = Get-ChildItem `
-    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     -Filter "*.cs" -File # Limit the enumerated inputs to files matching this filter.
 
 foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.
@@ -132,4 +132,4 @@ foreach ($file in $neighborhoodFiles) { # Process the current file before advanc
     }
 } # Complete the work for the current file before moving to the next item.
 
-Write-Host "Variable Neighborhood Search validation passed: VND + canonical basic VNS." -ForegroundColor Green
+Write-Host "Variable Neighborhood Search validation passed: VND + canonical basic VNS." -ForegroundColor Green # Emit the operation status to the runner log.

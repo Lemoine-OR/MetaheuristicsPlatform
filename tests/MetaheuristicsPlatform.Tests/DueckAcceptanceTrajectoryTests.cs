@@ -19,9 +19,9 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,8.0,10.0,7.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,2,8.0,10.0001,7.0);
 
-        Assert.True(p.ShouldAccept(in a,r));
-        Assert.False(p.ShouldAccept(in b,r));
-        Assert.Equal(0,r.NextDoubleCalls);
+        Assert.True(p.ShouldAccept(in a,r)); // Require the predicate for this scenario to hold.
+        Assert.False(p.ShouldAccept(in b,r)); // Require the predicate for this rejection case to be false.
+        Assert.Equal(0,r.NextDoubleCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -31,8 +31,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,1,12.0,10.0,14.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,2,12.0,9.9999,14.0);
 
-        Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
-        Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
+        Assert.True(p.ShouldAccept(in a,new FixedRandomSource())); // Require the predicate for this scenario to hold.
+        Assert.False(p.ShouldAccept(in b,new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -40,7 +40,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var p = new GreatDelugeAcceptancePolicy(5.0);
         var c = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,10.0,7.0,6.0);
-        Assert.False(p.ShouldAccept(in c,new FixedRandomSource()));
+        Assert.False(p.ShouldAccept(in c,new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -48,11 +48,11 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var min = new GreatDelugeAcceptancePolicy(10.0);
         min.AdvanceLevel(OptimizationSense.Minimize,0.25);
-        Assert.Equal(9.75,min.WaterLevel,12);
+        Assert.Equal(9.75,min.WaterLevel,12); // Compare the observed result with the fixture's expectation.
 
         var max = new GreatDelugeAcceptancePolicy(10.0);
         max.AdvanceLevel(OptimizationSense.Maximize,0.25);
-        Assert.Equal(10.25,max.WaterLevel,12);
+        Assert.Equal(10.25,max.WaterLevel,12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -62,8 +62,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,20.0,12.0,10.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,2,20.0,12.0001,10.0);
 
-        Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
-        Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
+        Assert.True(p.ShouldAccept(in a,new FixedRandomSource())); // Require the predicate for this scenario to hold.
+        Assert.False(p.ShouldAccept(in b,new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -73,8 +73,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,1,5.0,8.0,10.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Maximize,2,5.0,7.9999,10.0);
 
-        Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
-        Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
+        Assert.True(p.ShouldAccept(in a,new FixedRandomSource())); // Require the predicate for this scenario to hold.
+        Assert.False(p.ShouldAccept(in b,new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -84,8 +84,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         var a = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,1,10.0,8.0,8.0);
         var b = new TrajectoryAcceptanceContext(OptimizationSense.Minimize,2,8.0,8.000001,8.0);
 
-        Assert.True(p.ShouldAccept(in a,new FixedRandomSource()));
-        Assert.False(p.ShouldAccept(in b,new FixedRandomSource()));
+        Assert.True(p.ShouldAccept(in a,new FixedRandomSource())); // Require the predicate for this scenario to hold.
+        Assert.False(p.ShouldAccept(in b,new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -102,9 +102,9 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
             new MaxEvaluationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0,result.BestSolution);
-        Assert.Equal(0,op.ApplyCalls);
-        Assert.Equal(0,op.UndoCalls);
+        Assert.Equal(0,result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0,op.ApplyCalls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0,op.UndoCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -121,8 +121,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
             new MaxEvaluationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0,result.BestSolution);
-        Assert.Equal(0,op.ApplyCalls);
+        Assert.Equal(0,result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0,op.ApplyCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -139,8 +139,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
             new MaxEvaluationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0,result.BestSolution);
-        Assert.Equal(1,op.ApplyCalls);
+        Assert.Equal(0,result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1,op.ApplyCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -159,22 +159,22 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
             new MaxEvaluationsStoppingCriterion(3),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(9,result.BestSolution);
+        Assert.Equal(9,result.BestSolution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdsAndCatalogExposeDueckMethods()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal("great-deluge-dueck-1993",MetaheuristicAlgorithmIds.GreatDeluge);
-        Assert.Equal("record-to-record-travel-dueck-1993",MetaheuristicAlgorithmIds.RecordToRecordTravel);
+        Assert.Equal("great-deluge-dueck-1993",MetaheuristicAlgorithmIds.GreatDeluge); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("record-to-record-travel-dueck-1993",MetaheuristicAlgorithmIds.RecordToRecordTravel); // Compare the observed result with the fixture's expectation.
 
         var g = MetaheuristicCatalog.GetRequired(MetaheuristicAlgorithmIds.GreatDeluge);
         var r = MetaheuristicCatalog.GetRequired(MetaheuristicAlgorithmIds.RecordToRecordTravel);
 
-        Assert.True(g.RequiresComposition);
-        Assert.True(r.RequiresComposition);
-        Assert.Equal("10.1006/jcph.1993.1010",g.Doi);
-        Assert.Equal("10.1006/jcph.1993.1010",r.Doi);
+        Assert.True(g.RequiresComposition); // Require the predicate for this scenario to hold.
+        Assert.True(r.RequiresComposition); // Require the predicate for this scenario to hold.
+        Assert.Equal("10.1006/jcph.1993.1010",g.Doi); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("10.1006/jcph.1993.1010",r.Doi); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -218,8 +218,8 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
         public SequenceMoves(params int[] moves) => _moves = moves;
         public bool TrySampleMove(in int solution,IRandomSource random,out int move)
         { // Attempt the operation while keeping an explicit outcome for the caller.
-            if (_index >= _moves.Length) { move = default; return false; }
-            move = _moves[_index++];
+            if (_index >= _moves.Length) { move = default; return false; } // Enter this case when the value reaches the upper side of the comparison boundary.
+            move = _moves[_index++]; // Refresh the move from the selected indexed value.
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SequenceMoves.

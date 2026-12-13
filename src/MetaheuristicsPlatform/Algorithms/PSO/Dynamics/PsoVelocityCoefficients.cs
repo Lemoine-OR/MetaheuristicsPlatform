@@ -4,5 +4,5 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 /// Multipliers applied to previous velocity and stochastic attraction.
 /// </summary>
 public readonly record struct PsoVelocityCoefficients(
-    double PreviousVelocityMultiplier,
-    double AttractionMultiplier);
+    double PreviousVelocityMultiplier, // Receive the previous velocity multiplier through the double contract.
+    double AttractionMultiplier); // Receive the attraction multiplier through the double contract.

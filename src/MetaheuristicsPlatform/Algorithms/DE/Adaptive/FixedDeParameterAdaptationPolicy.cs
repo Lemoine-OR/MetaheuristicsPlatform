@@ -74,7 +74,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
@@ -99,14 +99,14 @@ public sealed class FixedDeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
-        if (feedback.Length !=
+        if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
             context.ActivePopulationSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Feedback length must match the active population size.",
-                nameof(feedback));
+                "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         // Classical fixed DE has no adaptive state to update.
@@ -116,11 +116,11 @@ public sealed class FixedDeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
-        if (activePopulationSize <= 0 ||
+        if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             activePopulationSize > buffers.Capacity)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(activePopulationSize));
+                nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up FixedDeParameterAdaptationPolicy.

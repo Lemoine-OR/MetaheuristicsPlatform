@@ -27,52 +27,52 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HarmonyMemorySize),
+                nameof(HarmonyMemorySize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
-                "Harmony memory size must be positive.");
+                "Harmony memory size must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumImprovisations),
+                nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MaximumImprovisations,
-                "Maximum improvisations must be positive.");
+                "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateProbability(
             HarmonyMemoryConsiderationRate, // Use the current harmony memory consideration rate for ValidateProbability.
-            nameof(HarmonyMemoryConsiderationRate));
+            nameof(HarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
         ValidateProbability(
             PitchAdjustmentRate, // Use the current pitch adjustment rate for ValidateProbability.
-            nameof(PitchAdjustmentRate));
+            nameof(PitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        if (!double.IsFinite(PitchAdjustmentBandwidth) ||
+        if (!double.IsFinite(PitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
             PitchAdjustmentBandwidth < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PitchAdjustmentBandwidth),
+                nameof(PitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 PitchAdjustmentBandwidth,
-                "Pitch-adjustment bandwidth must be finite and non-negative.");
+                "Pitch-adjustment bandwidth must be finite and non-negative."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
     private static void ValidateProbability(
-        double value,
-        string parameterName)
+        double value, // Receive the value through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
-        if (!double.IsFinite(value) ||
+        if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
             value < 0.0 ||
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
-                "Probability parameters must be finite and in [0,1].");
+                "Probability parameters must be finite and in [0,1]."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up HarmonySearchParameters.

@@ -16,4 +16,4 @@ $page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 if(-not $page.Contains("10.1007/s00521-015-1870-7") -or -not $page.Contains("multi-verse-optimizer-mirjalili-mirjalili-hatamlou-2016") -or -not $page.Contains("### Update equations / iterations")){throw "Scientific contract page lacks structured identity/equation sections."}
 $source=[System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 if(-not $source.Contains("MetaheuristicAlgorithmIds.MultiVerseOptimizer") -or -not $source.Contains("MultiVerseOptimizerReferences")){throw "Scientific contract source is not bound to the canonical ID/reference object."}
-Write-Host "Scientific structured contract GREEN: multi-verse-optimizer-mirjalili-mirjalili-hatamlou-2016" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: multi-verse-optimizer-mirjalili-mirjalili-hatamlou-2016" -ForegroundColor Green # Emit the operation status to the runner log.

@@ -25,7 +25,7 @@ public sealed class SeparableCmaEsOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.MemoryBased,
+                MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -59,7 +59,7 @@ public sealed class SeparableCmaEsOptimizer :
         CancellationToken cancellationToken = default) => // Token the run can observe when cancellation is requested.
         AdvancedCmaEsKernel.Optimize(
             Descriptor,
-            AdvancedCmaEsMode.SeparableCovariance,
+            AdvancedCmaEsMode.SeparableCovariance, // Use AdvancedCmaEsMode's separable covariance as an input to Optimize.
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters, // Apply the method-specific configuration selected by the caller.
             solutionCloner, // Use the selected cloning policy when a solution snapshot must be retained.

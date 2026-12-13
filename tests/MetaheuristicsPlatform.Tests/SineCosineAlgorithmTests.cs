@@ -13,9 +13,9 @@ public sealed class SCAScientificTests // Group the scenarios that exercise this
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new SineCosineAlgorithmOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.SineCosineAlgorithm, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.knosys.2015.12.022");
-        Assert.NotNull(MetaheuristicFactory.Create<SineCosineAlgorithmOptimizer>(MetaheuristicAlgorithmIds.SineCosineAlgorithm));
+        Assert.Equal(MetaheuristicAlgorithmIds.SineCosineAlgorithm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.knosys.2015.12.022"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<SineCosineAlgorithmOptimizer>(MetaheuristicAlgorithmIds.SineCosineAlgorithm)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -50,7 +50,7 @@ public sealed class SCAScientificTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SineCosineAlgorithmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearMaximizationProblem(4),
+                CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
                 new SineCosineAlgorithmParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

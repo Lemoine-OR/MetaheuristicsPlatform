@@ -17,15 +17,15 @@ public sealed class NeighborhoodContractsTests // Group the scenarios that exerc
                 in solution); // Pass the solution representation to GetEnumerator.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            cursor.MoveNext(
-                out int first));
+            cursor.MoveNext( // Use the value computed by MoveNext as an input to True.
+                out int first)); // Receive the first produced by MoveNext in this scope.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            cursor.MoveNext(
-                out int second));
+            cursor.MoveNext( // Use the value computed by MoveNext as an input to True.
+                out int second)); // Receive the second produced by MoveNext in this scope.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            cursor.MoveNext(
+            cursor.MoveNext( // Use the value computed by MoveNext as an input to False.
                 out _));
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

@@ -49,7 +49,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     IRandomSource random = // Resolve the random source used by the operations that follow.
         MultimodalToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
             options, // Use the configured execution controls when building the requested state or component.
-            out ulong seed);
+            out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
@@ -62,8 +62,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     double mutationProbability =
         parameters.MutationProbability < 0.0 // Resolve mutation probability using the condition that selects the appropriate value.
-            ? 1.0 / problem.SearchSpace.Dimension
-            : parameters.MutationProbability;
+            ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+            : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
     for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
          generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -74,7 +74,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         List<MultimodalCandidate> offspring =
             new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
-        while (offspring.Count < parameters.PopulationSize)
+        while (offspring.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             MultimodalCandidate first =
                 population[
@@ -88,8 +88,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             double[] child =
                 MultimodalToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                    first.Position,
-                    second.Position,
+                    first.Position, // Use first's position as an input to SbxChild.
+                    second.Position, // Use second's position as an input to SbxChild.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to SbxChild.
                     parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -103,7 +103,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
             offspring.Add(
-                MultimodalToolkit.Evaluate(
+                MultimodalToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                     problem, // Supply the problem definition to the evaluation operation.
                     child,
                     ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
@@ -112,15 +112,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         List<MultimodalCandidate> union =
             new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
-        union.AddRange(population);
-        union.AddRange(offspring);
+        union.AddRange(population); // Append the supplied group of entries in one operation.
+        union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
         population = // Update the parent population for the current search step.
             SelectBySharedFitness(union, parameters.PopulationSize, parameters.SharingAlpha, problem.Sense);
     } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
-        MultimodalToolkit.ExtractDistinctOptima(
+        MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
             population, // Pass the parent population to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             parameters.NicheRadius, // Use the configured niche radius for this operation.
@@ -133,7 +133,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     private static List<MultimodalCandidate> SelectBySharedFitness(
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
-        double alpha,
+        double alpha, // Receive the alpha through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         double radius =
@@ -142,7 +142,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         double minimumKey =
             population.Min(candidate =>
                 MultimodalToolkit.Key(
-                    candidate.Objective,
+                    candidate.Objective, // Use candidate's objective as an input to Key.
                     sense)); // Pass the objective direction to Key.
 
         for (int i = 0; i < population.Count; i++)
@@ -156,26 +156,26 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         population[i].Position,
                         population[j].Position);
 
-                if (distance >= radius)
+                if (distance >= radius) // Enter this case when the value reaches the upper side of the comparison boundary.
                     continue; // Leave this entry out of the remaining work for the current pass.
 
-                sharing +=
-                    1.0 -
+                sharing += // Accumulate this contribution in the sharing.
+                    1.0 - // Use this value as the starting value of the difference.
                     Math.Pow( // Apply the specified exponent to the supplied base.
                         distance / radius,
                         alpha);
             } // Finish the current indexed update before advancing j.
 
             double shiftedFitness =
-                MultimodalToolkit.Key(
+                MultimodalToolkit.Key( // Use this value as the starting value of the difference.
                     population[i].Objective,
                     sense) - // Pass the objective direction to Key.
-                minimumKey +
-                1.0;
+                minimumKey + // Subtract the minimum key from the first term.
+                1.0; // Include this value in the accumulated sum.
 
-            population[i].Score =
-                shiftedFitness *
-                Math.Max(sharing, 1.0);
+            population[i].Score = // Update the score on the existing instance.
+                shiftedFitness * // Use the shifted fitness as a factor in the product.
+                Math.Max(sharing, 1.0); // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return population

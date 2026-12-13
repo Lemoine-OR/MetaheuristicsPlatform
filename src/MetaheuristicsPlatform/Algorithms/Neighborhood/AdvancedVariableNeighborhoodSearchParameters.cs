@@ -12,9 +12,9 @@ public sealed class ReducedVariableNeighborhoodSearchParameters :
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (MaximumCycles <= 0)
+        if (MaximumCycles <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
+            throw new ArgumentOutOfRangeException(nameof(MaximumCycles)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ReducedVariableNeighborhoodSearchParameters.
@@ -32,14 +32,14 @@ public sealed class GeneralVariableNeighborhoodSearchParameters :
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (MaximumCycles <= 0)
+        if (MaximumCycles <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
+            throw new ArgumentOutOfRangeException(nameof(MaximumCycles)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumNeighborhoodRestarts <= 0)
+        if (MaximumNeighborhoodRestarts <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumNeighborhoodRestarts));
+            throw new ArgumentOutOfRangeException(nameof(MaximumNeighborhoodRestarts)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GeneralVariableNeighborhoodSearchParameters.
@@ -60,14 +60,14 @@ public sealed class SkewedVariableNeighborhoodSearchParameters :
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (MaximumCycles <= 0)
+        if (MaximumCycles <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumCycles));
+            throw new ArgumentOutOfRangeException(nameof(MaximumCycles)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(Alpha) || Alpha < 0.0)
+        if (!double.IsFinite(Alpha) || Alpha < 0.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(Alpha));
+            throw new ArgumentOutOfRangeException(nameof(Alpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up SkewedVariableNeighborhoodSearchParameters.

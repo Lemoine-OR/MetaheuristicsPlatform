@@ -49,19 +49,19 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     { // Establish the initial state of LargeNeighborhoodSearchOptimizer.
         _initial =
             initialSolutionGenerator ??
-            throw new ArgumentNullException(nameof(initialSolutionGenerator));
+            throw new ArgumentNullException(nameof(initialSolutionGenerator)); // Supply the fallback when the preferred value is unavailable.
 
         _destroy =
             destroy ??
-            throw new ArgumentNullException(nameof(destroy));
+            throw new ArgumentNullException(nameof(destroy)); // Supply the fallback when the preferred value is unavailable.
 
         _repair =
             repair ??
-            throw new ArgumentNullException(nameof(repair));
+            throw new ArgumentNullException(nameof(repair)); // Supply the fallback when the preferred value is unavailable.
 
         _acceptance =
             acceptance ??
-            throw new ArgumentNullException(nameof(acceptance));
+            throw new ArgumentNullException(nameof(acceptance)); // Supply the fallback when the preferred value is unavailable.
     } // Complete LargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -75,8 +75,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             Families = MetaheuristicFamily.TrajectoryBased, // Set the constructed object's families before using it.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
-                MetaheuristicMechanism.Trajectory |
-                MetaheuristicMechanism.Constructive,
+                MetaheuristicMechanism.Trajectory | // Include this flag alongside the other capabilities described by the mask.
+                MetaheuristicMechanism.Constructive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
@@ -138,9 +138,9 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
         var initialState =
             new LargeNeighborhoodSearchState( // Construct the value used for initial state before invoking its consumers.
-                0,
+                0, // Supply this fixed value at argument 1 of LargeNeighborhoodSearchState.
                 double.NaN,
-                problem.Sense.WorstValue(),
+                problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to LargeNeighborhoodSearchState.
                 double.NaN,
                 parameters.DestructionSize, // Use the configured destruction size for this operation.
                 destroyInvocations, // Carry the computed destroy invocations into LargeNeighborhoodSearchState.
@@ -165,7 +165,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
 
         LargeNeighborhoodSearchState state = // Compute the current algorithm state once for the operations that follow.
             CreateState( // Compute the current algorithm state using the operation and inputs below.
-                0,
+                0, // Use this fixed numeric input at argument 1 of CreateState.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -312,22 +312,22 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumLargeNeighborhoodSearchIterations",
                 "The configured Large Neighborhood Search iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static LargeNeighborhoodSearchState CreateState(
-        int iterationsCompleted,
+        int iterationsCompleted, // Receive the iterations completed through the int contract.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
-        double lastCandidateObjective,
+        double lastCandidateObjective, // Receive the last candidate objective through the double contract.
         int destructionSize, // Use the caller's destruction size to scope this operation.
-        long destroyInvocations,
-        long repairInvocations,
-        long acceptedCandidates,
-        long rejectedCandidates) =>
+        long destroyInvocations, // Receive the destroy invocations through the long contract.
+        long repairInvocations, // Receive the repair invocations through the long contract.
+        long acceptedCandidates, // Receive the accepted candidates through the long contract.
+        long rejectedCandidates) => // Receive the rejected candidates through the long contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             iterationsCompleted,
             currentObjective, // Initialize the constructed value using the incumbent objective.
@@ -342,10 +342,10 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     private static void RequireFiniteObjective(
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Large Neighborhood Search requires finite objective values.");
+                "Large Neighborhood Search requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up LargeNeighborhoodSearchOptimizer.

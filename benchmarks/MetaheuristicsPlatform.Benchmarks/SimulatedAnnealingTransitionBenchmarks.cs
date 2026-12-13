@@ -8,7 +8,7 @@ using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class SimulatedAnnealingTransitionBenchmarks
+public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for SimulatedAnnealingTransitionBenchmarks together.
     private double[] _deltaSolution = null!;
     private double[] _fullSolution = null!;
@@ -41,11 +41,11 @@ public class SimulatedAnnealingTransitionBenchmarks
 
         _move =
             new SetComponentMove(
-                Index: Dimension / 2,
-                NewValue: 1.0);
+                Index: Dimension / 2, // Set the index input explicitly for SetComponentMove.
+                NewValue: 1.0); // Supply this fixed value at argument 2 of SetComponentMove.
 
         var moveOperator =
-            new SetComponentMoveOperator();
+            new SetComponentMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         _deltaExecutor =
             new ReversibleTrajectoryStepExecutor<
@@ -55,7 +55,7 @@ public class SimulatedAnnealingTransitionBenchmarks
                 moveOperator,
                 EvaluateSphere,
                 new MetropolisAcceptancePolicy(
-                    temperature: 1e-9),
+                    temperature: 1e-9), // Supply this fixed value at argument 1 of MetropolisAcceptancePolicy.
                 new SphereSetDeltaEvaluator());
 
         _fullExecutor =
@@ -66,73 +66,73 @@ public class SimulatedAnnealingTransitionBenchmarks
                 moveOperator,
                 EvaluateSphere,
                 new MetropolisAcceptancePolicy(
-                    temperature: 1e-9));
+                    temperature: 1e-9)); // Supply this fixed value at argument 1 of MetropolisAcceptancePolicy.
 
-        _deltaRandom =
+        _deltaRandom = // Replace the delta random with the value returned by Create.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(123UL);
 
-        _fullRandom =
+        _fullRandom = // Replace the full random with the value returned by Create.
             Xoshiro256StarStarRandomSourceFactory
                 .Instance
                 .Create(456UL);
     } // Leave the timed benchmark with its prepared inputs.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public TrajectoryStepResult FullEvaluationReject()
-    {
+    { // Prepare the local state needed to produce the result of FullEvaluationReject.
         SetComponentMove move =
             _move;
 
         return
             _fullExecutor.Execute(
-                ref _fullSolution,
-                currentObjective: 0.0,
-                bestObjective: 0.0,
-                in move,
-                iteration: 1,
+                ref _fullSolution, // Allow Execute to update _fullSolution in the caller's storage.
+                currentObjective: 0.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 0.0, // Set the best objective input explicitly for Execute.
+                in move, // Pass move by read-only reference to Execute.
+                iteration: 1, // Set the iteration input explicitly for Execute.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 _fullRandom);
-    }
+    } // End FullEvaluationReject after resolving its result or failure path.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public TrajectoryStepResult DeltaEvaluationReject()
-    {
+    { // Prepare the local state needed to produce the result of DeltaEvaluationReject.
         SetComponentMove move =
             _move;
 
         return
             _deltaExecutor.Execute(
-                ref _deltaSolution,
-                currentObjective: 0.0,
-                bestObjective: 0.0,
-                in move,
-                iteration: 1,
+                ref _deltaSolution, // Allow Execute to update _deltaSolution in the caller's storage.
+                currentObjective: 0.0, // Set the current objective input explicitly for Execute.
+                bestObjective: 0.0, // Set the best objective input explicitly for Execute.
+                in move, // Pass move by read-only reference to Execute.
+                iteration: 1, // Set the iteration input explicitly for Execute.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 _deltaRandom);
-    }
+    } // End DeltaEvaluationReject after resolving its result or failure path.
 
     private static double EvaluateSphere(
-        in double[] solution)
-    {
-        double sum = 0.0;
+        in double[] solution) // Use the solution representation supplied by the caller.
+    { // Prepare the local state needed to produce the result of EvaluateSphere.
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0;
-             i < solution.Length;
-             i++)
+             i < solution.Length; // Keep this pass within the range ending at solution.Length.
+             i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            sum +=
-                solution[i] *
-                solution[i];
+            sum += // Accumulate this contribution in the sum.
+                solution[i] * // Use the indexed entry from the solution representation in the multiplicative term.
+                solution[i]; // Use the indexed entry from the solution representation in the multiplicative term.
         } // Finish the current indexed update before advancing i.
 
-        return sum;
-    }
+        return sum; // Pass the resulting sum back to the caller.
+    } // End EvaluateSphere after resolving its result or failure path.
 
     private readonly record struct SetComponentMove(
-        int Index,
-        double NewValue);
+        int Index, // Use the caller's index to scope this operation.
+        double NewValue); // Receive the new value through the double contract.
 
     private sealed class SetComponentMoveOperator :
         IReversibleMoveOperator<
@@ -141,26 +141,26 @@ public class SimulatedAnnealingTransitionBenchmarks
             double>
     { // Keep scenario setup and checks for SetComponentMoveOperator together.
         public double CaptureUndo(
-            in double[] solution,
-            in SetComponentMove move) =>
+            in double[] solution, // Use the solution representation supplied by the caller.
+            in SetComponentMove move) => // Receive the move through the SetComponentMove contract.
             solution[move.Index];
 
         public void Apply(
-            ref double[] solution,
-            in SetComponentMove move)
-        {
+            ref double[] solution, // Allow this operation to update the solution representation in the caller.
+            in SetComponentMove move) // Receive the move through the SetComponentMove contract.
+        { // Limit intermediate state for Apply to the current operation.
             solution[move.Index] =
                 move.NewValue;
-        }
+        } // Return control to the caller after Apply completes.
 
         public void Undo(
-            ref double[] solution,
-            in SetComponentMove move,
-            in double undo)
-        {
+            ref double[] solution, // Allow this operation to update the solution representation in the caller.
+            in SetComponentMove move, // Receive the move through the SetComponentMove contract.
+            in double undo) // Receive the undo through the double contract.
+        { // Limit intermediate state for Undo to the current operation.
             solution[move.Index] =
                 undo;
-        }
+        } // Return control to the caller after Undo completes.
     } // End the fixture scope for SetComponentMoveOperator.
 
     private sealed class SphereSetDeltaEvaluator :
@@ -169,21 +169,21 @@ public class SimulatedAnnealingTransitionBenchmarks
             SetComponentMove>
     { // Keep scenario setup and checks for SphereSetDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in double[] solution,
+            in double[] solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in SetComponentMove move,
-            out double candidateObjective)
-        {
+            in SetComponentMove move, // Receive the move through the SetComponentMove contract.
+            out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
+        { // Prepare the local state needed to produce the result of TryEvaluateCandidateObjective.
             double old =
                 solution[move.Index];
 
-            candidateObjective =
-                currentObjective -
+            candidateObjective = // Update the proposed candidate objective for the current search step.
+                currentObjective - // Use the incumbent objective as the starting value of the difference.
                 old * old +
-                move.NewValue *
-                move.NewValue;
+                move.NewValue * // Use this value as a factor in the product.
+                move.NewValue; // Use this value as a factor in the product.
 
-            return true;
-        }
+            return true; // Report that the attempted operation succeeded.
+        } // End TryEvaluateCandidateObjective after resolving its result or failure path.
     } // End the fixture scope for SphereSetDeltaEvaluator.
 } // End the fixture scope for SimulatedAnnealingTransitionBenchmarks.

@@ -46,7 +46,7 @@ public sealed class NsgaOptimizer :
         IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
                 options, // Use the configured execution controls when building the requested state or component.
-                out ulong seed);
+                out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
@@ -59,8 +59,8 @@ public sealed class NsgaOptimizer :
 
         double mutationProbability =
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
-                ? 1.0 / problem.SearchSpace.Dimension
-                : parameters.MutationProbability;
+                ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+                : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -70,15 +70,15 @@ public sealed class NsgaOptimizer :
 
             AssignSharedRankFitness(
                 population, // Supply the parent population to the evaluation operation.
-                problem.ObjectiveSenses,
+                problem.ObjectiveSenses, // Use problem's objective senses as an input to AssignSharedRankFitness.
                 parameters.SharingRadius, // Use the configured sharing radius for this operation.
                 parameters.SharingAlpha); // Use the configured sharing alpha for this operation.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
-            while (offspring.Count <
-                   parameters.PopulationSize)
+            while (offspring.Count < // Recheck the continuation condition before performing another pass.
+                   parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
@@ -94,8 +94,8 @@ public sealed class NsgaOptimizer :
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                        first.Position,
-                        second.Position,
+                        first.Position, // Use first's position as an input to SbxChild.
+                        second.Position, // Use second's position as an input to SbxChild.
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -111,7 +111,7 @@ public sealed class NsgaOptimizer :
                 problem.SearchSpace.Clamp(child);
 
                 offspring.Add(
-                    MultiobjectiveToolkit.Evaluate(
+                    MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child,
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
@@ -121,9 +121,9 @@ public sealed class NsgaOptimizer :
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(
+            MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
                 population, // Pass the parent population to ResultFront.
-                problem.ObjectiveSenses),
+                problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
@@ -132,8 +132,8 @@ public sealed class NsgaOptimizer :
     private static void AssignSharedRankFitness(
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
-        double radius,
-        double alpha)
+        double radius, // Receive the radius through the double contract.
+        double alpha) // Receive the alpha through the double contract.
     { // Limit intermediate state for AssignSharedRankFitness to the current operation.
         List<List<MoCandidate>> fronts =
             MultiobjectiveToolkit.SortFronts( // Compute fronts from the inputs supplied in the following call.
@@ -146,11 +146,11 @@ public sealed class NsgaOptimizer :
         { // Process the current item selected by the rank index.
             List<MoCandidate> front = fronts[rank];
 
-            foreach (MoCandidate candidate in front)
+            foreach (MoCandidate candidate in front) // Process each candidate from the supplied sequence.
             { // Handle the current candidate from the input sequence.
                 double nicheCount = 0.0; // Track the niche count separately from the candidate data.
 
-                foreach (MoCandidate other in front)
+                foreach (MoCandidate other in front) // Process each other from the supplied sequence.
                 { // Handle the current other from the input sequence.
                     double distance = // Compute the computed distance once for the operations that follow.
                         MultiobjectiveAdvancedToolkit.ObjectiveDistance( // Compute the computed distance using the operation and inputs below.
@@ -159,9 +159,9 @@ public sealed class NsgaOptimizer :
                             population, // Use the parent population as an input to the comparison.
                             senses); // Use the directions for the objective coordinates as an input to the comparison.
 
-                    if (distance < radius)
-                        nicheCount +=
-                            1.0 -
+                    if (distance < radius) // Enter this case when the value reaches the lower side of the comparison boundary.
+                        nicheCount += // Accumulate this contribution in the niche count.
+                            1.0 - // Use this value as the starting value of the difference.
                             Math.Pow( // Apply the specified exponent to the supplied base.
                                 distance / radius,
                                 alpha);
@@ -172,8 +172,8 @@ public sealed class NsgaOptimizer :
                         1.0, // Use this as the first value in the max comparison.
                         baseFitness - rank); // Compare against this second value before choosing the max.
 
-                candidate.Fitness =
-                    -raw /
+                candidate.Fitness = // Update the fitness on the existing instance.
+                    -raw / // Use this value as the numerator.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         nicheCount, // Use this as the first value in the max comparison.
                         1e-12); // Compare against this second value before choosing the max.

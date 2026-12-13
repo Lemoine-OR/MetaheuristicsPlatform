@@ -14,7 +14,7 @@ public sealed class BitFlipGeneticMutationMethod :
     { // Establish the initial state of BitFlipGeneticMutationMethod.
         ValidateProbability(
             perBitProbability,
-            nameof(perBitProbability));
+            nameof(perBitProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         PerBitProbability = perBitProbability;
     } // Complete BitFlipGeneticMutationMethod construction after its initialization steps.
@@ -39,7 +39,7 @@ public sealed class BitFlipGeneticMutationMethod :
              index < solution.Length; // Keep this pass within the range ending at solution.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (random.NextDouble() < PerBitProbability)
+            if (random.NextDouble() < PerBitProbability) // Enter this case when the value reaches the lower side of the comparison boundary.
                 solution[index] = !solution[index]; // Write the indexed entry from the solution representation into its indexed slot.
         } // Finish the current indexed update before advancing index.
 
@@ -47,14 +47,14 @@ public sealed class BitFlipGeneticMutationMethod :
     } // End Mutate after resolving its result or failure path.
 
     internal static void ValidateProbability(
-        double probability,
-        string parameterName)
+        double probability, // Receive the probability through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
-        if (!double.IsFinite(probability) ||
+        if (!double.IsFinite(probability) || // Reject the invalid input or state before the remaining operation can use it.
             probability < 0.0 ||
             probability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(parameterName);
+            throw new ArgumentOutOfRangeException(parameterName); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BitFlipGeneticMutationMethod.
@@ -82,38 +82,38 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         ArgumentNullException.ThrowIfNull(inclusiveLowerBounds);
         ArgumentNullException.ThrowIfNull(exclusiveUpperBounds);
 
-        if (inclusiveLowerBounds.Count != exclusiveUpperBounds.Count)
+        if (inclusiveLowerBounds.Count != exclusiveUpperBounds.Count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Integer mutation bound vectors must have equal lengths.");
+                "Integer mutation bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         BitFlipGeneticMutationMethod.ValidateProbability(
             perGeneProbability,
-            nameof(perGeneProbability));
+            nameof(perGeneProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        _inclusiveLowerBounds = inclusiveLowerBounds.ToArray();
-        _exclusiveUpperBounds = exclusiveUpperBounds.ToArray();
+        _inclusiveLowerBounds = inclusiveLowerBounds.ToArray(); // Replace the inclusive lower bounds with the value returned by ToArray.
+        _exclusiveUpperBounds = exclusiveUpperBounds.ToArray(); // Replace the exclusive upper bounds with the value returned by ToArray.
 
         for (int index = 0;
              index < _inclusiveLowerBounds.Length; // Keep this pass within the range ending at _inclusiveLowerBounds.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (_exclusiveUpperBounds[index] <=
-                _inclusiveLowerBounds[index])
+            if (_exclusiveUpperBounds[index] <= // Reject the invalid input or state before the remaining operation can use it.
+                _inclusiveLowerBounds[index]) // Use this value on the right side of the range comparison.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Each integer mutation interval must be non-empty.");
+                    "Each integer mutation interval must be non-empty."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             long intervalWidth =
-                (long)_exclusiveUpperBounds[index] -
-                _inclusiveLowerBounds[index];
+                (long)_exclusiveUpperBounds[index] - // Use this value as the starting value of the difference.
+                _inclusiveLowerBounds[index]; // Subtract this value from the first term.
 
-            if (intervalWidth > int.MaxValue)
+            if (intervalWidth > int.MaxValue) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Each integer mutation interval width must fit the IRandomSource.NextInt32 contract.");
+                    "Each integer mutation interval width must fit the IRandomSource.NextInt32 contract."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
         } // Finish the current indexed update before advancing index.
 
@@ -136,11 +136,11 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (solution.Length != _inclusiveLowerBounds.Length)
+        if (solution.Length != _inclusiveLowerBounds.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Integer solution and bound vectors must have equal lengths.",
-                nameof(solution));
+                "Integer solution and bound vectors must have equal lengths.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(solution)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         for (int index = 0;
@@ -151,27 +151,27 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
             int upper = _exclusiveUpperBounds[index]; // Read the upper bound from the relevant indexed position.
             int current = solution[index]; // Read the incumbent solution from the relevant indexed position.
 
-            if (current < lower || current >= upper)
+            if (current < lower || current >= upper) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(solution),
-                    "Integer mutation requires the current solution inside configured bounds.");
+                    nameof(solution), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                    "Integer mutation requires the current solution inside configured bounds."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Continue into the operation only when the guard permits it.
 
-            if (random.NextDouble() >= PerGeneProbability)
+            if (random.NextDouble() >= PerGeneProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             int range = checked(upper - lower);
 
-            if (range <= 1)
+            if (range <= 1) // Enter this case when the value reaches the lower side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             int currentOffset = current - lower;
             int sampled = random.NextInt32(range - 1);
             int newOffset =
                 sampled >= currentOffset // Resolve new offset using the condition that selects the appropriate value.
-                    ? sampled + 1
-                    : sampled;
+                    ? sampled + 1 // Use this value when the preceding condition holds.
+                    : sampled; // Use this alternative when the preceding condition fails.
 
             solution[index] = lower + newOffset; // Write the indexed entry from the solution representation into its indexed slot.
         } // Finish the current indexed update before advancing index.
@@ -197,13 +197,13 @@ public sealed class SwapGeneticMutationMethod<T> :
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (solution.Length < 2)
+        if (solution.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return solution; // Return the solution representation to the caller.
 
         int first = random.NextInt32(solution.Length);
         int second = random.NextInt32(solution.Length - 1);
 
-        if (second >= first)
+        if (second >= first) // Enter this case when the value reaches the upper side of the comparison boundary.
             second++;
 
         (solution[first], solution[second]) =
@@ -230,7 +230,7 @@ public sealed class InversionGeneticMutationMethod<T> :
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (solution.Length < 2)
+        if (solution.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return solution; // Return the solution representation to the caller.
 
         int left = random.NextInt32(solution.Length - 1);
@@ -242,7 +242,7 @@ public sealed class InversionGeneticMutationMethod<T> :
         int low = left;
         int high = right - 1;
 
-        while (low < high)
+        while (low < high) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             (solution[low], solution[high]) =
                 (solution[high], solution[low]);
@@ -280,12 +280,12 @@ public sealed class BoundedGaussianGeneticMutationMethod :
                 lowerBounds,
                 upperBounds);
 
-        if (!double.IsFinite(standardDeviation) || standardDeviation < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(standardDeviation));
+        if (!double.IsFinite(standardDeviation) || standardDeviation < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(standardDeviation)); // Stop this path and report the exception instead of returning a partial result.
 
         BitFlipGeneticMutationMethod.ValidateProbability(
             perGeneProbability,
-            nameof(perGeneProbability));
+            nameof(perGeneProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         StandardDeviation = standardDeviation;
         PerGeneProbability = perGeneProbability;
@@ -316,14 +316,14 @@ public sealed class BoundedGaussianGeneticMutationMethod :
              index < solution.Length; // Keep this pass within the range ending at solution.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (random.NextDouble() >= PerGeneProbability)
+            if (random.NextDouble() >= PerGeneProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            if (_lowerBounds[index] == _upperBounds[index])
-            {
+            if (_lowerBounds[index] == _upperBounds[index]) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 solution[index] = _lowerBounds[index]; // Load the indexed entry from the solution representation from the selected buffer position.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             double z =
                 RealMutationUtilities.NextStandardNormal(random);
@@ -363,12 +363,12 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                 lowerBounds,
                 upperBounds);
 
-        if (!double.IsFinite(distributionIndex) || distributionIndex < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(distributionIndex));
+        if (!double.IsFinite(distributionIndex) || distributionIndex < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(distributionIndex)); // Stop this path and report the exception instead of returning a partial result.
 
         BitFlipGeneticMutationMethod.ValidateProbability(
             perGeneProbability,
-            nameof(perGeneProbability));
+            nameof(perGeneProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         DistributionIndex = distributionIndex;
         PerGeneProbability = perGeneProbability;
@@ -402,17 +402,17 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
              index < solution.Length; // Keep this pass within the range ending at solution.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (random.NextDouble() >= PerGeneProbability)
+            if (random.NextDouble() >= PerGeneProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             double lower = _lowerBounds[index]; // Read the lower bound from the relevant indexed position.
             double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
 
-            if (lower == upper)
-            {
+            if (lower == upper) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 solution[index] = lower; // Write the indexed entry from the solution representation into its indexed slot.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             double value = solution[index];
             double range = upper - lower;
@@ -421,13 +421,13 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             double randomValue = random.NextDouble();
             double deltaQ;
 
-            if (randomValue <= 0.5)
+            if (randomValue <= 0.5) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 double xy = 1.0 - delta1;
                 double term =
                     2.0 * randomValue +
-                    (1.0 - 2.0 * randomValue) *
-                    Math.Pow(xy, DistributionIndex + 1.0);
+                    (1.0 - 2.0 * randomValue) * // Use this value as a factor in the product.
+                    Math.Pow(xy, DistributionIndex + 1.0); // Use this value as a factor in the product.
 
                 deltaQ =
                     Math.Pow(term, mutationPower) - 1.0;
@@ -438,7 +438,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                 double term =
                     2.0 * (1.0 - randomValue) +
                     2.0 * (randomValue - 0.5) *
-                    Math.Pow(xy, DistributionIndex + 1.0);
+                    Math.Pow(xy, DistributionIndex + 1.0); // Use this value as a factor in the product.
 
                 deltaQ =
                     1.0 - Math.Pow(term, mutationPower);
@@ -458,16 +458,16 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
 internal static class RealMutationUtilities
 { // Keep the implementation and owned state for RealMutationUtilities within this type.
     public static (double[] Lower,double[] Upper) CopyAndValidateBounds(
-        IReadOnlyList<double> lowerBounds,
-        IReadOnlyList<double> upperBounds)
+        IReadOnlyList<double> lowerBounds, // Receive the lower bounds through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> upperBounds) // Receive the upper bounds through the IReadOnlyList<double> contract.
     { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(lowerBounds);
         ArgumentNullException.ThrowIfNull(upperBounds);
 
-        if (lowerBounds.Count != upperBounds.Count)
+        if (lowerBounds.Count != upperBounds.Count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Real mutation bound vectors must have equal lengths.");
+                "Real mutation bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         double[] lower = lowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
@@ -477,12 +477,12 @@ internal static class RealMutationUtilities
              index < lower.Length; // Keep this pass within the range ending at lower.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (!double.IsFinite(lower[index]) ||
-                !double.IsFinite(upper[index]) ||
+            if (!double.IsFinite(lower[index]) || // Reject the invalid input or state before the remaining operation can use it.
+                !double.IsFinite(upper[index]) || // Allow this alternative condition to satisfy the check.
                 lower[index] > upper[index])
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Real mutation bounds must be finite and lower <= upper.");
+                    "Real mutation bounds must be finite and lower <= upper."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
 
@@ -491,31 +491,31 @@ internal static class RealMutationUtilities
 
     public static void ValidateSolution(
         double[] solution, // Use the solution representation supplied by the caller.
-        IReadOnlyList<double> lowerBounds,
-        IReadOnlyList<double> upperBounds,
+        IReadOnlyList<double> lowerBounds, // Receive the lower bounds through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> upperBounds, // Receive the upper bounds through the IReadOnlyList<double> contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidateSolution.
         ArgumentNullException.ThrowIfNull(solution);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (solution.Length != lowerBounds.Count)
+        if (solution.Length != lowerBounds.Count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Real solution and bound vectors must have equal lengths.",
-                nameof(solution));
+                "Real solution and bound vectors must have equal lengths.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(solution)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         for (int index = 0;
              index < solution.Length; // Keep this pass within the range ending at solution.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (!double.IsFinite(solution[index]) ||
+            if (!double.IsFinite(solution[index]) || // Reject the invalid input or state before the remaining operation can use it.
                 solution[index] < lowerBounds[index] ||
                 solution[index] > upperBounds[index])
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(solution),
-                    "Real mutation requires a finite solution inside configured bounds.");
+                    nameof(solution), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                    "Real mutation requires a finite solution inside configured bounds."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
     } // Return normally once the applicable validation checks have passed.
@@ -527,6 +527,6 @@ internal static class RealMutationUtilities
         double u2 = random.NextDouble();
 
         return Math.Sqrt(-2.0 * Math.Log(u1)) *
-               Math.Cos(2.0 * Math.PI * u2);
+               Math.Cos(2.0 * Math.PI * u2); // Use this value as a factor in the product.
     } // End NextStandardNormal after resolving its result or failure path.
 } // End the scope of the members that make up RealMutationUtilities.

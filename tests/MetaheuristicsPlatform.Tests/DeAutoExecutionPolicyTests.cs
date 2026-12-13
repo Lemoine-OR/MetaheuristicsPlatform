@@ -17,7 +17,7 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
     public void ReferenceSixteenThreadPolicy_MatchesCalibration(
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int dimension, // Use the coordinate count of the representation processed by this operation.
-        bool expected)
+        bool expected) // Receive the expected through the bool contract.
     { // Set up the input and exercise the contract under test.
         bool actual =
             DeAutoExecutionPolicy.ShouldParallelize( // Compute actual from the inputs supplied in the following call.
@@ -52,7 +52,7 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
         int processorCount) // Use the caller's processor count to scope this operation.
     { // Set up the input and exercise the contract under test.
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            DeAutoExecutionPolicy.ShouldParallelize(
+            DeAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to False.
                 populationSize: 256, // Set the population size input explicitly for ShouldParallelize.
                 dimension: 256, // Set the dimension input explicitly for ShouldParallelize.
                 processorCount)); // Use the current processor count for ShouldParallelize.
@@ -69,10 +69,10 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
                 MinimumParallelWork = 1 // Set the constructed object's minimum parallel work before using it.
             }; // Keep the completed fixture settings together as one input.
 
-        if (Environment.ProcessorCount > 1)
+        if (Environment.ProcessorCount > 1) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             Assert.True( // Require the predicate below to hold for the resulting state.
-                options.ShouldParallelize(
+                options.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to True.
                     populationSize: 2, // Set the population size input explicitly for ShouldParallelize.
                     dimension: 1)); // Set the dimension input explicitly for ShouldParallelize.
         } // Finish processing the size-dependent case.

@@ -20,7 +20,7 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
 function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $Path
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
-        New-Item -ItemType Directory -Path $directory -Force | Out-Null
+        New-Item -ItemType Directory -Path $directory -Force | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -34,7 +34,7 @@ function Html([string]$Value) { # Encode data before inserting it into HTML.
 } # Keep the HTML encoding local to this helper.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\memetic-algorithm-catalog.json"
+    Join-Path $Root "docs\memetic-algorithm-catalog.json" # Resolve the child location relative to the selected base path.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 $catalogPath) |
@@ -47,9 +47,9 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     $status = [string]$entry.status
 
     $badge =
-        if ($status -eq "implemented") {
+        if ($status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             "reviewed / deferred"
         }
@@ -59,9 +59,9 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     $formulaEncoded = Html $formula
 
     $formulaHtml =
-        if ($formulaMode -eq "math") {
+        if ($formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' + $formulaEncoded + '\]</div>'
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             '<div class="formula-note">' + $formulaEncoded + '</div>'
         }
@@ -126,11 +126,11 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 $catalogTarget =
-    Join-Path $Site "memetic-algorithm-catalog.json"
+    Join-Path $Site "memetic-algorithm-catalog.json" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 `
     $catalogTarget `
@@ -145,7 +145,7 @@ $homeHtml =
 if (-not $homeHtml.Contains(
     "components/memetic-algorithm-components.html")) {
 
-    $marker =
+    $marker = # Specify the text landmark used to find the required section.
         '<h2 id="components">Scientific components</h2>'
 
     $markerIndex =
@@ -181,7 +181,7 @@ if (-not $homeHtml.Contains(
 } # Complete the actions selected by the expected content check.
 
 $algorithmPath =
-    Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html"
+    Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html" # Resolve the child location relative to the selected base path.
 
 $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
     Read-Utf8 $algorithmPath

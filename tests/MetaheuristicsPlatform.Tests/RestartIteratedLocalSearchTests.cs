@@ -22,9 +22,9 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(5, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal("MaximumStarts", result.StopDecision.Criterion);
+        Assert.Equal(5, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumStarts", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
         Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
     } // End the scenario after all assertions have been evaluated.
 
@@ -32,10 +32,10 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     public void IlsPerturbationCanEscapeInitialBasin()
     { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
             new TwoBasinLocalSearch(),
             new DelegateSolutionPerturbation<int>(
-                static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
+                static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution += 6)); // Accumulate this contribution in the solution representation.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -49,19 +49,19 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal("MaximumIlsIterations", result.StopDecision.Criterion);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumIlsIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void IlsAlwaysAcceptanceNeverLosesBestSoFar()
     { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
-            Initial(10),
+            Initial(10), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
             new IdentityLocalSearch(),
             new DelegateSolutionPerturbation<int>(
-                static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
+                static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution = 0));
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -75,8 +75,8 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -104,11 +104,11 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             "iterated-local-search-lourenco-martin-stutzle"
         ];
 
-        foreach (string id in ids)
+        foreach (string id in ids) // Process each id from the supplied sequence.
         { // Handle the current id from the input sequence.
             MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
-            Assert.Equal(id, entry.Id);
-            Assert.True(entry.RequiresComposition);
+            Assert.Equal(id, entry.Id); // Compare the observed result with the fixture's expectation.
+            Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
         } // Finish the current id before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
@@ -127,10 +127,10 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     public void IlsDescriptorCarriesCanonicalScientificReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = new IteratedLocalSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to IteratedLocalSearchOptimizer<int>.
             new IdentityLocalSearch(),
             new DelegateSolutionPerturbation<int>(
-                static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
+                static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution++)); // Advance the solution representation after accounting for the current item.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
@@ -183,22 +183,22 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             int localOptimum = solution >= 6 ? 10 : 0;
-            if (solution == localOptimum)
-            {
+            if (solution == localOptimum) // Apply the case that requires these values to match.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                    0,
+                    0, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                    StoppingDecision.Continue("LocalOptimum"));
-            }
+                    StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             solution = localOptimum; // Update the solution representation for the current search step.
             double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
-                1,
+                1, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("LocalOptimum"));
+                StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TwoBasinLocalSearch.
 

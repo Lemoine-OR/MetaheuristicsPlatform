@@ -29,19 +29,19 @@ public sealed class LinearDePopulationSizeReductionPolicy :
                 context.MaximumFunctionEvaluations); // Supply the largest value admitted by the projection.
 
         double progress =
-            (double)boundedEvaluations /
-            context.MaximumFunctionEvaluations;
+            (double)boundedEvaluations / // Use this value as the numerator.
+            context.MaximumFunctionEvaluations; // Use this denominator to scale the numerator.
 
         double interpolated =
-            context.InitialPopulationSize +
-            (context.MinimumPopulationSize -
-                context.InitialPopulationSize) *
-            progress;
+            context.InitialPopulationSize + // Include this value in the accumulated sum.
+            (context.MinimumPopulationSize - // Use this value as a factor in the product.
+                context.InitialPopulationSize) * // Subtract this value from the first term.
+            progress; // Use the progress as a factor in the product.
 
         int target =
             (int)Math.Round(
                 interpolated,
-                MidpointRounding.AwayFromZero);
+                MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
         return Math.Clamp( // Return the result of the operation configured by the following arguments.
             target, // Pass the target candidate index to Clamp.
@@ -52,24 +52,24 @@ public sealed class LinearDePopulationSizeReductionPolicy :
     private static void Validate(
         in DePopulationSizeContext context) // Use the context carrying run state and services supplied by the caller.
     { // Check the preconditions handled by Validate.
-        if (context.InitialPopulationSize <= 0)
+        if (context.InitialPopulationSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(context));
+                nameof(context)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (context.MinimumPopulationSize <= 0 ||
-            context.MinimumPopulationSize >
-                context.InitialPopulationSize)
+        if (context.MinimumPopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
+            context.MinimumPopulationSize > // Use this value on the left side of the range comparison.
+                context.InitialPopulationSize) // Use this value on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(context));
+                nameof(context)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (context.MaximumFunctionEvaluations <= 0)
+        if (context.MaximumFunctionEvaluations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(context));
+                nameof(context)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LinearDePopulationSizeReductionPolicy.

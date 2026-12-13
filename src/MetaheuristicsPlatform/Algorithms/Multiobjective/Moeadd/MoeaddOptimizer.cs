@@ -47,7 +47,7 @@ public sealed class MoeaddOptimizer :
         IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
                 options, // Use the configured execution controls when building the requested state or component.
-                out ulong seed);
+                out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
@@ -60,13 +60,13 @@ public sealed class MoeaddOptimizer :
 
         double[][] references =
             ReferenceDirectionUtilities.DasDennis( // Compute references from the inputs supplied in the following call.
-                problem.ObjectiveCount,
+                problem.ObjectiveCount, // Use problem's objective count as an input to DasDennis.
                 parameters.ReferenceDivisions); // Use the configured reference divisions for this operation.
 
         double mutationProbability =
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
-                ? 1.0 / problem.SearchSpace.Dimension
-                : parameters.MutationProbability;
+                ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+                : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -81,8 +81,8 @@ public sealed class MoeaddOptimizer :
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
-            while (offspring.Count <
-                   parameters.PopulationSize)
+            while (offspring.Count < // Recheck the continuation condition before performing another pass.
+                   parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     MultiobjectiveToolkit.Tournament( // Compute first from the inputs supplied in the following call.
@@ -96,8 +96,8 @@ public sealed class MoeaddOptimizer :
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                        first.Position,
-                        second.Position,
+                        first.Position, // Use first's position as an input to SbxChild.
+                        second.Position, // Use second's position as an input to SbxChild.
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -113,7 +113,7 @@ public sealed class MoeaddOptimizer :
                 problem.SearchSpace.Clamp(child);
 
                 offspring.Add(
-                    MultiobjectiveToolkit.Evaluate(
+                    MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child,
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
@@ -122,8 +122,8 @@ public sealed class MoeaddOptimizer :
             List<MoCandidate> union =
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
-            union.AddRange(population);
-            union.AddRange(offspring);
+            union.AddRange(population); // Append the supplied group of entries in one operation.
+            union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
                 Select(
@@ -135,19 +135,19 @@ public sealed class MoeaddOptimizer :
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(
+            MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
                 population, // Pass the parent population to ResultFront.
-                problem.ObjectiveSenses),
+                problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> Select(
-        IReadOnlyList<MoCandidate> candidates,
-        int size,
-        double[][] references,
-        double theta,
+        IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
+        int size, // Receive the size through the int contract.
+        double[][] references, // Receive the references through the double[][] contract.
+        double theta, // Receive the theta through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<List<MoCandidate>> fronts =
@@ -158,20 +158,20 @@ public sealed class MoeaddOptimizer :
         List<MoCandidate> selected =
             new(size); // Construct the value used for selected before invoking its consumers.
 
-        foreach (List<MoCandidate> front in fronts)
+        foreach (List<MoCandidate> front in fronts) // Process each front from the supplied sequence.
         { // Handle the current front from the input sequence.
-            if (selected.Count + front.Count <= size)
+            if (selected.Count + front.Count <= size) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Apply the case selected by the size of the inputs or current state.
-                selected.AddRange(front);
+                selected.AddRange(front); // Append the supplied group of entries in one operation.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
             int needed =
-                size -
-                selected.Count;
+                size - // Use the size as the starting value of the difference.
+                selected.Count; // Subtract this value from the first term.
 
-            selected.AddRange(
-                DecompositionPick(
+            selected.AddRange( // Append the supplied group of entries in one operation.
+                DecompositionPick( // Use the value computed by DecompositionPick as an input to AddRange.
                     front,
                     candidates,
                     references,
@@ -188,17 +188,17 @@ public sealed class MoeaddOptimizer :
     } // Return the selected item or outcome before the caller applies the next update.
 
     private static IEnumerable<MoCandidate> DecompositionPick(
-        IReadOnlyList<MoCandidate> front,
+        IReadOnlyList<MoCandidate> front, // Receive the front through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> population, // Use the parent population supplied by the caller.
-        double[][] references,
-        double theta,
+        double[][] references, // Receive the references through the double[][] contract.
+        double theta, // Receive the theta through the double contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
-        int needed)
+        int needed) // Receive the needed through the int contract.
     { // Prepare the local state needed to produce the result of DecompositionPick.
         Dictionary<int, List<(MoCandidate Candidate, double Value)>> regions =
             new(); // Construct the value used for regions before invoking its consumers.
 
-        foreach (MoCandidate candidate in front)
+        foreach (MoCandidate candidate in front) // Process each candidate from the supplied sequence.
         { // Handle the current candidate from the input sequence.
             double[] normalized =
                 MultiobjectiveAdvancedToolkit.NormalizeObjectives( // Compute normalized from the inputs supplied in the following call.
@@ -214,34 +214,34 @@ public sealed class MoeaddOptimizer :
             double value =
                 MultiobjectiveAdvancedToolkit.Pbi( // Compute value from the inputs supplied in the following call.
                     normalized,
-                    references[association.Reference],
+                    references[association.Reference], // Pass the selected entry from references to Pbi.
                     theta);
 
             if (!regions.TryGetValue(
-                    association.Reference,
-                    out List<(MoCandidate Candidate, double Value)>? list))
-            {
+                    association.Reference, // Use association's reference as an input to TryGetValue.
+                    out List<(MoCandidate Candidate, double Value)>? list)) // Receive the list produced by TryGetValue in this scope.
+            { // Keep the work that depends on this condition within the guarded path.
                 list = new();
                 regions[association.Reference] = list; // Store this step's value in the selected entry of regions.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             list.Add((candidate, value));
         } // Finish the current candidate before advancing the sequence.
 
         List<MoCandidate> chosen = new();
 
-        while (chosen.Count < needed &&
+        while (chosen.Count < needed && // Recheck the continuation condition before performing another pass.
                regions.Count > 0)
         { // Perform one pass while the loop condition still permits progress.
-            foreach (int region in regions.Keys.ToArray())
+            foreach (int region in regions.Keys.ToArray()) // Process each region from the supplied sequence.
             { // Handle the current region from the input sequence.
-                if (chosen.Count >= needed)
+                if (chosen.Count >= needed) // Enter this case when the value reaches the upper side of the comparison boundary.
                     break; // End the current traversal once this branch establishes its outcome.
 
                 List<(MoCandidate Candidate, double Value)> list =
                     regions[region];
 
-                if (list.Count == 0)
+                if (list.Count == 0) // Apply the case that requires these values to match.
                 { // Apply the case selected by the size of the inputs or current state.
                     regions.Remove(region);
                     continue; // Leave this entry out of the remaining work for the current pass.
@@ -257,7 +257,7 @@ public sealed class MoeaddOptimizer :
 
                 list.RemoveAt(best);
 
-                if (list.Count == 0)
+                if (list.Count == 0) // Apply the case that requires these values to match.
                     regions.Remove(region);
             } // Finish the current region before advancing the sequence.
         } // Return to the condition before attempting another pass.

@@ -14,12 +14,12 @@ public enum RestartCmaEsRegime // Restart regime exposed through the common algo
 /// <summary>Observable state shared by IPOP-CMA-ES and BIPOP-CMA-ES.</summary>
 public sealed record RestartCmaEsState(
     int RestartIndex, // Use the caller's restart index to scope this operation.
-    RestartCmaEsRegime Regime,
-    int GenerationInRestart,
+    RestartCmaEsRegime Regime, // Receive the regime through the RestartCmaEsRegime contract.
+    int GenerationInRestart, // Receive the generation in restart through the int contract.
     int PopulationSize, // Use the caller's population size to scope this operation.
     int ParentCount, // Use the caller's parent count to scope this operation.
     double StepSize, // Use the caller's step size to scope this operation.
-    double ConditionNumberEstimate,
-    long LargePopulationEvaluationBudget,
-    long SmallPopulationEvaluationBudget,
-    double? GenerationBestFitness);
+    double ConditionNumberEstimate, // Receive the condition number estimate through the double contract.
+    long LargePopulationEvaluationBudget, // Receive the large population evaluation budget through the long contract.
+    long SmallPopulationEvaluationBudget, // Receive the small population evaluation budget through the long contract.
+    double? GenerationBestFitness); // Receive the generation best fitness through the double? contract.

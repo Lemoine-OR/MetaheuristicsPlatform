@@ -23,26 +23,26 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         var improving =
             new TrajectoryAcceptanceContext( // Construct the value used for improving before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                1,
-                10.0,
-                9.0,
-                10.0);
+                1, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                9.0, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                10.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         var equal =
             new TrajectoryAcceptanceContext( // Construct the value used for equal before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                2,
-                10.0,
-                10.0,
-                9.0);
+                2, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to True.
                 in improving, // Pass improving by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to True.
                 in equal, // Pass equal by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
@@ -59,26 +59,26 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         var boundary =
             new TrajectoryAcceptanceContext( // Construct the value used for boundary before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                1,
-                10.0,
-                12.0,
-                9.0);
+                1, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                12.0, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         var outside =
             new TrajectoryAcceptanceContext( // Construct the value used for outside before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                2,
-                10.0,
-                12.0001,
-                9.0);
+                2, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                12.0001, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to True.
                 in boundary, // Pass boundary by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to False.
                 in outside, // Pass outside by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
@@ -99,26 +99,26 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         var accepted =
             new TrajectoryAcceptanceContext( // Construct the value used for accepted before invoking its consumers.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
-                1,
-                10.0,
-                8.5,
-                12.0);
+                1, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                8.5, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                12.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         var rejected =
             new TrajectoryAcceptanceContext( // Construct the value used for rejected before invoking its consumers.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
-                2,
-                10.0,
-                8.4,
-                12.0);
+                2, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                8.4, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                12.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to True.
                 in accepted, // Pass accepted by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to False.
                 in rejected, // Pass rejected by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
@@ -132,13 +132,13 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         var worsening =
             new TrajectoryAcceptanceContext( // Construct the value used for worsening before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                1,
-                3.0,
-                3.000001,
-                2.0);
+                1, // Supply this fixed value at argument 2 of TrajectoryAcceptanceContext.
+                3.0, // Supply this fixed value at argument 3 of TrajectoryAcceptanceContext.
+                3.000001, // Supply this fixed value at argument 4 of TrajectoryAcceptanceContext.
+                2.0); // Supply this fixed value at argument 5 of TrajectoryAcceptanceContext.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            policy.ShouldAccept(
+            policy.ShouldAccept( // Use the value computed by ShouldAccept as an input to False.
                 in worsening, // Pass worsening by read-only reference to ShouldAccept.
                 new FixedRandomSource()));
     } // End the scenario after all assertions have been evaluated.
@@ -151,11 +151,11 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ThresholdAcceptingScheduleContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                1,
-                100,
-                50,
-                1.0,
-                0.2);
+                1, // Supply this fixed value at argument 1 of ThresholdAcceptingScheduleContext.
+                100, // Supply this fixed value at argument 2 of ThresholdAcceptingScheduleContext.
+                50, // Supply this fixed value at argument 3 of ThresholdAcceptingScheduleContext.
+                1.0, // Supply this fixed value at argument 4 of ThresholdAcceptingScheduleContext.
+                0.2); // Supply this fixed value at argument 5 of ThresholdAcceptingScheduleContext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
@@ -171,23 +171,23 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new ThresholdAcceptingScheduleContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
-                1,
-                100,
-                50,
-                10.0,
-                5.0);
+                1, // Supply this fixed value at argument 1 of ThresholdAcceptingScheduleContext.
+                100, // Supply this fixed value at argument 2 of ThresholdAcceptingScheduleContext.
+                50, // Supply this fixed value at argument 3 of ThresholdAcceptingScheduleContext.
+                10.0, // Supply this fixed value at argument 4 of ThresholdAcceptingScheduleContext.
+                5.0); // Supply this fixed value at argument 5 of ThresholdAcceptingScheduleContext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             4.0, // Supply the expected value from the fixture's contract.
             schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
                 in context), // Pass the context carrying run state and services to GetNextThreshold.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExplicitScheduleRequiresMonotoneThresholdSequence()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new ExplicitThresholdSchedule(
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
@@ -203,23 +203,23 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                     0.8,
                     0.3,
                     0.0
-                });
+                }); // Complete the initialized argument before invoking the surrounding operation.
 
         var first =
             new ThresholdAcceptingScheduleContext( // Construct the value used for first before invoking its consumers.
-                1,
-                0,
-                0,
-                1.0,
-                1.0);
+                1, // Supply this fixed value at argument 1 of ThresholdAcceptingScheduleContext.
+                0, // Supply this fixed value at argument 2 of ThresholdAcceptingScheduleContext.
+                0, // Supply this fixed value at argument 3 of ThresholdAcceptingScheduleContext.
+                1.0, // Supply this fixed value at argument 4 of ThresholdAcceptingScheduleContext.
+                1.0); // Supply this fixed value at argument 5 of ThresholdAcceptingScheduleContext.
 
         var third =
             new ThresholdAcceptingScheduleContext( // Construct the value used for third before invoking its consumers.
-                3,
-                0,
-                0,
-                1.0,
-                0.3);
+                3, // Supply this fixed value at argument 1 of ThresholdAcceptingScheduleContext.
+                0, // Supply this fixed value at argument 2 of ThresholdAcceptingScheduleContext.
+                0, // Supply this fixed value at argument 3 of ThresholdAcceptingScheduleContext.
+                1.0, // Supply this fixed value at argument 4 of ThresholdAcceptingScheduleContext.
+                0.3); // Supply this fixed value at argument 5 of ThresholdAcceptingScheduleContext.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.8, // Supply the expected value from the fixture's contract.
@@ -329,10 +329,10 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
-                MetaheuristicAlgorithmIds.ThresholdAccepting);
+                MetaheuristicAlgorithmIds.ThresholdAccepting); // Use MetaheuristicAlgorithmIds's threshold accepting as an input to GetRequired.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            entry.RequiresComposition);
+            entry.RequiresComposition); // Use entry's requires composition as an input to True.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ThresholdAcceptingOptimizer< // Construct the value used for optimizer before invoking its consumers.
@@ -377,7 +377,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 TransitionsPerThresholdLevel = 0 // Set the constructed object's transitions per threshold level before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             new ThresholdAcceptingParameters
             { // Supply the configuration values before the constructed object is used.
                 ThresholdSchedule = // Set the constructed object's threshold schedule before using it.
@@ -402,7 +402,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         private readonly int _value;
 
         public ConstantInitialSolutionGenerator(
-            int value)
+            int value) // Receive the value through the int contract.
         { // Establish the initial state of ConstantInitialSolutionGenerator.
             _value = value;
         } // Complete ConstantInitialSolutionGenerator construction after its initialization steps.
@@ -419,7 +419,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         private readonly int _move;
 
         public ConstantMoveNeighborhood(
-            int move)
+            int move) // Receive the move through the int contract.
         { // Establish the initial state of ConstantMoveNeighborhood.
             _move = move;
         } // Complete ConstantMoveNeighborhood construction after its initialization steps.
@@ -445,12 +445,12 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
-            in int move) =>
+            in int move) => // Receive the move through the int contract.
             solution;
 
         public void Apply(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int move)
+            in int move) // Receive the move through the int contract.
         { // Apply the proposed operation to the supplied candidate or state.
             ApplyCalls++;
             solution += // Accumulate this contribution in the solution representation.
@@ -459,8 +459,8 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
 
         public void Undo(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int move,
-            in int undo)
+            in int move, // Receive the move through the int contract.
+            in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
             UndoCalls++;
             solution = // Update the solution representation for the current search step.
@@ -474,12 +474,12 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public bool TryEvaluateCandidateObjective(
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in int move,
+            in int move, // Receive the move through the int contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 solution + // Include the solution representation as an additive contribution.
-                move;
+                move; // Include the move in the accumulated sum.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -502,16 +502,16 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(
-            int exclusiveMax) =>
+            int exclusiveMax) => // Receive the exclusive max through the int contract.
             0;
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax) =>
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin;
 
         public void Fill(
             Span<byte> buffer) => // Use the search workspace supplied by the caller.
-            buffer.Clear();
+            buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for FixedRandomSource.
 } // End the fixture scope for ThresholdAcceptingTests.

@@ -26,38 +26,38 @@ public sealed class LShadeSuccessHistoryMemory
         int capacity, // Number of entries that the storage can hold.
         double initialValue = 0.5) // Value stored at initialization.
     { // Establish the initial state of LShadeSuccessHistoryMemory.
-        if (capacity <= 0)
+        if (capacity <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(capacity));
+                nameof(capacity)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(initialValue) ||
+        if (!double.IsFinite(initialValue) || // Reject the invalid input or state before the remaining operation can use it.
             initialValue <= 0.0 ||
             initialValue > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(initialValue));
+                nameof(initialValue)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Capacity = capacity;
 
-        _differentialWeights =
+        _differentialWeights = // Replace the differential weights with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
-        _crossoverProbabilities =
+        _crossoverProbabilities = // Replace the crossover probabilities with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
         _terminalCrossover =
             new bool[capacity];
 
-        Array.Fill(
+        Array.Fill( // Initialize the selected region with a uniform value.
             _differentialWeights,
             initialValue);
 
-        Array.Fill(
+        Array.Fill( // Initialize the selected region with a uniform value.
             _crossoverProbabilities,
             initialValue);
     } // Complete LShadeSuccessHistoryMemory construction after its initialization steps.
@@ -103,8 +103,8 @@ public sealed class LShadeSuccessHistoryMemory
         ValidateIndex(index);
 
         return _terminalCrossover[index] // Choose the caller-visible result according to the condition below.
-            ? 0.0
-            : _crossoverProbabilities[index];
+            ? 0.0 // Use this value when the preceding condition holds.
+            : _crossoverProbabilities[index]; // Use this alternative when the preceding condition fails.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Marks the current crossover memory slot as terminal and advances the write position.</summary>
@@ -124,25 +124,25 @@ public sealed class LShadeSuccessHistoryMemory
         double weightedLehmerMeanF) // The weighted Lehmer mean of successful differential weights.
     { // Keep the intermediate state for Update local to this update.
         if (_terminalCrossover[Position])
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             Advance();
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
-        if (!double.IsFinite(weightedLehmerMeanCr) ||
+        if (!double.IsFinite(weightedLehmerMeanCr) || // Reject the invalid input or state before the remaining operation can use it.
             weightedLehmerMeanCr <= 0.0 ||
             weightedLehmerMeanCr > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(weightedLehmerMeanCr));
+                nameof(weightedLehmerMeanCr)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(weightedLehmerMeanF) ||
+        if (!double.IsFinite(weightedLehmerMeanF) || // Reject the invalid input or state before the remaining operation can use it.
             weightedLehmerMeanF <= 0.0 ||
             weightedLehmerMeanF > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(weightedLehmerMeanF));
+                nameof(weightedLehmerMeanF)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         _crossoverProbabilities[Position] = // Store this step's value in the selected entry of _crossoverProbabilities.
@@ -158,19 +158,19 @@ public sealed class LShadeSuccessHistoryMemory
     { // Limit intermediate state for Advance to the current operation.
         Position++;
 
-        if (Position == Capacity)
-        {
+        if (Position == Capacity) // Apply the case that requires these values to match.
+        { // Keep the work that depends on this condition within the guarded path.
             Position = 0;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after Advance completes.
 
     private void ValidateIndex(int index)
     { // Check the preconditions handled by ValidateIndex.
-        if ((uint)index >=
-            (uint)Capacity)
+        if ((uint)index >= // Reject the invalid input or state before the remaining operation can use it.
+            (uint)Capacity) // Use this value on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(index));
+                nameof(index)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LShadeSuccessHistoryMemory.

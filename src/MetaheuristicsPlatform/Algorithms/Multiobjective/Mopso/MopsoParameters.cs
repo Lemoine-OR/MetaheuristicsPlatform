@@ -19,11 +19,11 @@ public sealed class MopsoParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize < 4) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
-        if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (GridDivisions < 2) throw new ArgumentOutOfRangeException(nameof(GridDivisions));
-        if (!double.IsFinite(InertiaWeight) || InertiaWeight < 0) throw new ArgumentOutOfRangeException(nameof(InertiaWeight));
-        if (!double.IsFinite(MutationRate) || MutationRate <= 0) throw new ArgumentOutOfRangeException(nameof(MutationRate));
+        if (SwarmSize < 4) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (GridDivisions < 2) throw new ArgumentOutOfRangeException(nameof(GridDivisions)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(InertiaWeight) || InertiaWeight < 0) throw new ArgumentOutOfRangeException(nameof(InertiaWeight)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(MutationRate) || MutationRate <= 0) throw new ArgumentOutOfRangeException(nameof(MutationRate)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up MopsoParameters.

@@ -25,15 +25,15 @@ function Assert-BalancedBraces(
     $depth = 0
 
     foreach ($character in $Formula.ToCharArray()) {
-        if ($character -eq '{') {
+        if ($character -eq '{') { # Apply this part of the workflow only when its input or state condition holds.
             $depth++
-        }
-        elseif ($character -eq '}') {
+        } # Return to the common path after the condition-dependent work.
+        elseif ($character -eq '}') { # Apply this part of the workflow only when its input or state condition holds.
             $depth--
             if ($depth -lt 0) { # Check the stated validation precondition.
                 throw "Scientific formula quality: '$Id/$Field' has an unmatched closing brace." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
-        }
+        } # Return to the common path after the condition-dependent work.
     }
 
     if ($depth -ne 0) { # Check the stated validation precondition.
@@ -259,7 +259,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-$implementationCount =
+$implementationCount = # Keep the count for the later report or validation condition.
     [regex]::Matches(
         $builder,
         '\$algorithm\.implementation').Count
@@ -308,7 +308,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "Scientific formula quality validation passed: {0} algorithms, {1} aligned update blocks, {2} component math models, {3} prose-only composite models." -f
     $algorithms.Count,
     $algorithms.Count,

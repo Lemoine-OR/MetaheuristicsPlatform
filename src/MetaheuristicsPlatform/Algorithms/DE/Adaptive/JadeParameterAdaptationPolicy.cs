@@ -33,31 +33,31 @@ public sealed class JadeParameterAdaptationPolicy :
     { // Establish the initial state of JadeParameterAdaptationPolicy.
         ValidateUnitInterval(
             initialMeanDifferentialWeight,
-            nameof(initialMeanDifferentialWeight));
+            nameof(initialMeanDifferentialWeight)); // Use the value computed by nameof as an input to ValidateUnitInterval.
 
         ValidateUnitInterval(
             initialMeanCrossoverProbability,
-            nameof(initialMeanCrossoverProbability));
+            nameof(initialMeanCrossoverProbability)); // Use the value computed by nameof as an input to ValidateUnitInterval.
 
-        if (initialMeanDifferentialWeight <= 0.0)
+        if (initialMeanDifferentialWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(initialMeanDifferentialWeight));
+                nameof(initialMeanDifferentialWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(adaptationRate) ||
+        if (!double.IsFinite(adaptationRate) || // Reject the invalid input or state before the remaining operation can use it.
             adaptationRate <= 0.0 ||
             adaptationRate > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(adaptationRate));
+                nameof(adaptationRate)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(distributionScale) ||
+        if (!double.IsFinite(distributionScale) || // Reject the invalid input or state before the remaining operation can use it.
             distributionScale <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(distributionScale));
+                nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         MeanDifferentialWeight =
@@ -139,7 +139,7 @@ public sealed class JadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
@@ -161,20 +161,20 @@ public sealed class JadeParameterAdaptationPolicy :
 
             do
             { // Attempt the work before checking whether another pass is needed.
-                f =
+                f = // Replace the f with the value returned by SampleCauchy.
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
                         MeanDifferentialWeight,
                         DistributionScale);
             } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
-                   double.IsNaN(f));
+                   double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
             if (f > 1.0 ||
-                double.IsPositiveInfinity(f))
-            {
+                double.IsPositiveInfinity(f)) // Allow this alternative condition to satisfy the check.
+            { // Keep the work that depends on this condition within the guarded path.
                 f = 1.0;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
@@ -200,14 +200,14 @@ public sealed class JadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
-        if (feedback.Length !=
+        if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
             context.ActivePopulationSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Feedback length must match the active population size.",
-                nameof(feedback));
+                "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         int successes = 0;
@@ -222,17 +222,17 @@ public sealed class JadeParameterAdaptationPolicy :
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
-            if (item.TargetIndex != target)
+            if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Selection feedback must be ordered by target index.",
-                    nameof(feedback));
+                    "Selection feedback must be ordered by target index.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             if (!item.Accepted)
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             DeControlParameters successful =
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
@@ -240,21 +240,21 @@ public sealed class JadeParameterAdaptationPolicy :
 
             successes++;
 
-            sumCr +=
+            sumCr += // Accumulate this contribution in the sum cr.
                 successful.CrossoverProbability;
 
-            sumF +=
+            sumF += // Accumulate this contribution in the sum f.
                 successful.DifferentialWeight;
 
-            sumFSquared +=
-                successful.DifferentialWeight *
-                successful.DifferentialWeight;
+            sumFSquared += // Accumulate this contribution in the sum fsquared.
+                successful.DifferentialWeight * // Use this value as a factor in the product.
+                successful.DifferentialWeight; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing target.
 
-        if (successes == 0)
-        {
+        if (successes == 0) // Apply the case that requires these values to match.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double arithmeticMeanCr =
             sumCr / successes;
@@ -263,23 +263,23 @@ public sealed class JadeParameterAdaptationPolicy :
             sumFSquared / sumF;
 
         MeanCrossoverProbability =
-            (1.0 - AdaptationRate) *
-                MeanCrossoverProbability +
-            AdaptationRate *
-                arithmeticMeanCr;
+            (1.0 - AdaptationRate) * // Use this value as a factor in the product.
+                MeanCrossoverProbability + // Use the mean crossover probability as a factor in the product.
+            AdaptationRate * // Use the adaptation rate as a factor in the product.
+                arithmeticMeanCr; // Use the arithmetic mean cr as a factor in the product.
 
         MeanDifferentialWeight =
-            (1.0 - AdaptationRate) *
-                MeanDifferentialWeight +
-            AdaptationRate *
-                lehmerMeanF;
+            (1.0 - AdaptationRate) * // Use this value as a factor in the product.
+                MeanDifferentialWeight + // Use the mean differential weight as a factor in the product.
+            AdaptationRate * // Use the adaptation rate as a factor in the product.
+                lehmerMeanF; // Use the lehmer mean f as a factor in the product.
     } // Finish publication of this operation's outcome.
 
     private static void ValidateUnitInterval(
-        double value,
-        string parameterName)
+        double value, // Receive the value through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateUnitInterval.
-        if (!double.IsFinite(value) ||
+        if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
             value < 0.0 ||
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -292,11 +292,11 @@ public sealed class JadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
-        if (activePopulationSize <= 0 ||
+        if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             activePopulationSize > buffers.Capacity)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(activePopulationSize));
+                nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up JadeParameterAdaptationPolicy.

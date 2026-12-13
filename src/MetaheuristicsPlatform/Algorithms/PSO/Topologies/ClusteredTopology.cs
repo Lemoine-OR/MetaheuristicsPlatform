@@ -23,14 +23,14 @@ public sealed class ClusteredTopology : IPsoTopology
         int gatewaysPerAdjacentPair = 1, // Number of gateways requested between adjacent clusters.
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of ClusteredTopology.
-        if (clusterCount <= 0)
+        if (clusterCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(clusterCount));
+            throw new ArgumentOutOfRangeException(nameof(clusterCount)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (gatewaysPerAdjacentPair <= 0)
+        if (gatewaysPerAdjacentPair <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(gatewaysPerAdjacentPair));
+            throw new ArgumentOutOfRangeException(nameof(gatewaysPerAdjacentPair)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         ClusterCount = clusterCount;
@@ -65,21 +65,21 @@ public sealed class ClusteredTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (ClusterCount > context.SwarmSize)
+        if (ClusterCount > context.SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Cluster count cannot exceed swarm size.");
+                "Cluster count cannot exceed swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
         List<int[]> clusters = BuildClusters(context.SwarmSize);
 
-        foreach (int[] cluster in clusters)
+        foreach (int[] cluster in clusters) // Process each cluster from the supplied sequence.
         { // Handle the current cluster from the input sequence.
             builder.AddClique(cluster);
         } // Finish the current cluster before advancing the sequence.
 
-        if (clusters.Count > 1)
+        if (clusters.Count > 1) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
             for (int cluster = 0; cluster < clusters.Count; cluster++)
             { // Process the current item selected by the cluster index.
@@ -91,8 +91,8 @@ public sealed class ClusteredTopology : IPsoTopology
                 for (int gateway = 0; gateway < gatewayCount; gateway++)
                 { // Process the current item selected by the gateway index.
                     builder.AddEdge(
-                        clusters[cluster][gateway],
-                        clusters[next][gateway]);
+                        clusters[cluster][gateway], // Pass the selected entry from clusters[cluster] to AddEdge.
+                        clusters[next][gateway]); // Pass the selected entry from clusters[next] to AddEdge.
                 } // Finish the current indexed update before advancing gateway.
             } // Finish the current indexed update before advancing cluster.
         } // Finish processing the size-dependent case.

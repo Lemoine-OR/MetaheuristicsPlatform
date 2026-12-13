@@ -45,4 +45,4 @@ foreach($marker in @( # Check each required content marker against the generated
         throw "DHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
-Write-Host "DHS scientific validation passed." -ForegroundColor Green
+Write-Host "DHS scientific validation passed." -ForegroundColor Green # Emit the operation status to the runner log.

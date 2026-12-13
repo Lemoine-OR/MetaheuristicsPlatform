@@ -11,17 +11,17 @@ public enum MemeticLearningMode // Inheritance semantics after individual local 
 
 /// <summary>Information exposed to the learning policy after local search.</summary>
 public readonly record struct MemeticLearningContext(
-    double GenotypeObjective,
-    double PhenotypeObjective,
-    bool Improved);
+    double GenotypeObjective, // Receive the genotype objective through the double contract.
+    double PhenotypeObjective, // Receive the phenotype objective through the double contract.
+    bool Improved); // Receive the improved through the bool contract.
 
 /// <summary>
 /// Determines whether the locally improved phenotype is inherited and which objective
 /// value participates in evolutionary selection.
 /// </summary>
 public readonly record struct MemeticLearningDecision(
-    bool InheritImprovedPhenotype,
-    double SelectionObjective);
+    bool InheritImprovedPhenotype, // Receive the inherit improved phenotype through the bool contract.
+    double SelectionObjective); // Receive the selection objective through the double contract.
 
 /// <summary>Defines how a local improvement is incorporated into the candidate and its evaluation.</summary>
 public interface IMemeticLearningPolicy // Defines how a local improvement is incorporated into the candidate and its evaluation.

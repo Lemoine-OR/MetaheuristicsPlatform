@@ -17,10 +17,10 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
 
         int selected =
             BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
-                0,
+                0, // Use this fixed numeric input at argument 1 of Select.
                 context); // Use the context carrying run state and services when determining the next selection.
 
-        Assert.Equal(1, selected);
+        Assert.Equal(1, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,10 +32,10 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
 
         int selected =
             BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
-                0,
+                0, // Use this fixed numeric input at argument 1 of Select.
                 context); // Use the context carrying run state and services when determining the next selection.
 
-        Assert.Equal(2, selected);
+        Assert.Equal(2, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static PsoSocialContext CreateContext(
@@ -63,8 +63,8 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
-                    3,
-                    0,
+                    3, // Supply this fixed value at argument 1 of PsoTopologyContext.
+                    0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     sense), // Pass the objective direction to PsoTopologyContext.
                 new Xoshiro256StarStarRandomSource(1UL));
 

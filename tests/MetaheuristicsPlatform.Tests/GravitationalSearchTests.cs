@@ -13,9 +13,9 @@ public sealed class GSAScientificTests // Group the scenarios that exercise this
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new GravitationalSearchOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.GravitationalSearch, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.ins.2009.03.004");
-        Assert.NotNull(MetaheuristicFactory.Create<GravitationalSearchOptimizer>(MetaheuristicAlgorithmIds.GravitationalSearch));
+        Assert.Equal(MetaheuristicAlgorithmIds.GravitationalSearch, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.ins.2009.03.004"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<GravitationalSearchOptimizer>(MetaheuristicAlgorithmIds.GravitationalSearch)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -49,7 +49,7 @@ public sealed class GSAScientificTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new GravitationalSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearMaximizationProblem(4),
+                CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
                 new GravitationalSearchParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

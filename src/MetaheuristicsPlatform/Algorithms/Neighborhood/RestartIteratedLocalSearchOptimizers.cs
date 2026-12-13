@@ -18,8 +18,8 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 
     /// <summary>Creates a multi-start local-search composition.</summary>
     public MultiStartLocalSearchOptimizer( // Creates a multi-start local-search composition.
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        ILocalSearchProcedure<TSolution> localSearch)
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Receive the initial generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
+        ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of MultiStartLocalSearchOptimizer.
         _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _localSearch = localSearch ?? throw new ArgumentNullException(nameof(localSearch));
@@ -35,7 +35,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
-                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
@@ -115,7 +115,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         } // Finish the current indexed update before advancing start.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumStarts",
                 "The configured multi-start limit was reached."),
             new MultiStartLocalSearchState(parameters.MaximumStarts, acceptedMoves));
@@ -135,9 +135,9 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
     /// <summary>Creates an Iterated Local Search composition.</summary>
     public IteratedLocalSearchOptimizer( // Creates an Iterated Local Search composition.
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        ILocalSearchProcedure<TSolution> localSearch,
-        ISolutionPerturbation<TSolution> perturbation)
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Receive the initial generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
+        ILocalSearchProcedure<TSolution> localSearch, // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
+        ISolutionPerturbation<TSolution> perturbation) // Receive the perturbation through the ISolutionPerturbation<TSolution> contract.
     { // Establish the initial state of IteratedLocalSearchOptimizer.
         _initialGenerator = initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _localSearch = localSearch ?? throw new ArgumentNullException(nameof(localSearch));
@@ -154,7 +154,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
-                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
@@ -246,7 +246,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 solutionCloner, // Pass the solution snapshot policy to Improve.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
-            acceptedLocalMoves += localResult.AcceptedMoves;
+            acceptedLocalMoves += localResult.AcceptedMoves; // Accumulate this contribution in the accepted local moves.
 
             if (localResult.StoppingDecision.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
@@ -258,11 +258,11 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                     candidateFitness, // Pass the proposed fitness to ShouldAccept.
                     currentFitness, // Pass the current fitness to ShouldAccept.
                     parameters.Acceptance)) // Use the configured acceptance for this operation.
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 current = candidate; // Update the incumbent solution for the current search step.
                 currentFitness = candidateFitness; // Update the current fitness for the current search step.
                 acceptedCandidates++;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             state = new IteratedLocalSearchState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
@@ -278,7 +278,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumIlsIterations",
                 "The configured iterated-local-search cycle limit was reached."),
             new IteratedLocalSearchState(
@@ -292,21 +292,21 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidateFitness, // Use the proposed fitness supplied by the caller.
         double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
-        NeighborhoodAcceptanceKind acceptance)
+        NeighborhoodAcceptanceKind acceptance) // Receive the acceptance through the NeighborhoodAcceptanceKind contract.
     { // Prepare the local state needed to produce the result of ShouldAccept.
         if (double.IsNaN(candidateFitness))
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return acceptance switch
         { // Choose an outcome according to the incoming mode or category.
-            NeighborhoodAcceptanceKind.ImprovingOnly =>
+            NeighborhoodAcceptanceKind.ImprovingOnly => // Resolve the result for this explicit selection case.
                 sense.IsBetter(candidateFitness, currentFitness),
-            NeighborhoodAcceptanceKind.ImprovingOrEqual =>
+            NeighborhoodAcceptanceKind.ImprovingOrEqual => // Resolve the result for this explicit selection case.
                 sense.IsBetter(candidateFitness, currentFitness) ||
-                candidateFitness.Equals(currentFitness),
-            NeighborhoodAcceptanceKind.Always => true,
+                candidateFitness.Equals(currentFitness), // Allow this alternative condition to satisfy the check.
+            NeighborhoodAcceptanceKind.Always => true, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(acceptance)) // Use this fallback for modes that have no more specific branch.
         };
     } // End ShouldAccept after resolving its result or failure path.
@@ -314,12 +314,12 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
 /// <summary>Observable algorithm state supplied to custom stopping criteria during multi-start search.</summary>
 public readonly record struct MultiStartLocalSearchState(
-    int StartsCompleted,
-    long AcceptedLocalMoves);
+    int StartsCompleted, // Receive the starts completed through the int contract.
+    long AcceptedLocalMoves); // Receive the accepted local moves through the long contract.
 
 /// <summary>Observable algorithm state supplied to custom stopping criteria during ILS.</summary>
 public readonly record struct IteratedLocalSearchState(
-    int IterationsCompleted,
-    int AcceptedCandidates,
-    long AcceptedLocalMoves,
-    NeighborhoodAcceptanceKind Acceptance);
+    int IterationsCompleted, // Receive the iterations completed through the int contract.
+    int AcceptedCandidates, // Receive the accepted candidates through the int contract.
+    long AcceptedLocalMoves, // Receive the accepted local moves through the long contract.
+    NeighborhoodAcceptanceKind Acceptance); // Receive the acceptance through the NeighborhoodAcceptanceKind contract.

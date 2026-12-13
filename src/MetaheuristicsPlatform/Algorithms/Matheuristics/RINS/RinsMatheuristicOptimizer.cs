@@ -25,7 +25,7 @@ public sealed class RinsMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -83,7 +83,7 @@ public sealed class RinsMatheuristicOptimizer :
             MatheuristicPoint relaxation =
                 relaxationResult.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "RINS relaxation returned no point.");
+                    "RINS relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             IReadOnlyDictionary<int, double> fixings =
                 BuildRinsFixings( // Compute fixings from the inputs supplied in the following call.
@@ -111,7 +111,7 @@ public sealed class RinsMatheuristicOptimizer :
             MatheuristicPoint candidate =
                 exactResult.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "RINS exact solve returned no point.");
+                    "RINS exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             if (!ExactRepairToolkit.Better(candidate, best, domain.Sense))
                 break; // End the current traversal once this branch establishes its outcome.
@@ -129,22 +129,22 @@ public sealed class RinsMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static IReadOnlyDictionary<int, double> BuildRinsFixings(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
-        MatheuristicPoint relaxation,
-        double tolerance)
+        MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
+        double tolerance) // Receive the tolerance through the double contract.
     { // Prepare the local state needed to produce the result of BuildRinsFixings.
         Dictionary<int, double> fixings = new();
 
         for (int index = 0; index < domain.VariableKinds.Count; index++)
         { // Process the current item selected by the index index.
-            if (domain.VariableKinds[index] ==
+            if (domain.VariableKinds[index] == // Apply the case that requires these values to match.
                     MatheuristicVariableKind.Continuous)
                 continue; // Leave this entry out of the remaining work for the current pass.
 
-            if (Math.Abs(
-                    incumbent.Values[index] -
-                    relaxation.Values[index]) <= tolerance)
+            if (Math.Abs( // Enter this case when the value reaches the lower side of the comparison boundary.
+                    incumbent.Values[index] - // Use this value as the starting value of the difference.
+                    relaxation.Values[index]) <= tolerance) // Subtract this value from the first term.
                 fixings[index] = incumbent.Values[index]; // Store this step's value in the selected entry of fixings.
         } // Finish the current indexed update before advancing index.
 

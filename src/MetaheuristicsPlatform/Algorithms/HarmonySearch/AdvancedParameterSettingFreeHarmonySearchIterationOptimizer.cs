@@ -37,7 +37,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
-                MetaheuristicMechanism.Adaptive,
+                MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -81,7 +81,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Iteration Advanced PSF-HS requires ISpanContinuousOptimizationProblem.");
+                "Iteration Advanced PSF-HS requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
@@ -93,7 +93,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Iteration Advanced PSF-HS requires a positive dimension.");
+                "Iteration Advanced PSF-HS requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateFinitePositiveSpans(
@@ -129,8 +129,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         GetBandwidthRange(
             searchSpace, // Pass the search-space representation and bounds to GetBandwidthRange.
             parameters.PitchAdjustmentBandwidthFractionOfRange, // Use the configured pitch adjustment bandwidth fraction of range for this operation.
-            out double minimumBandwidth,
-            out double maximumBandwidth);
+            out double minimumBandwidth, // Receive the minimum bandwidth produced by GetBandwidthRange in this scope.
+            out double maximumBandwidth); // Receive the maximum bandwidth produced by GetBandwidthRange in this scope.
 
         AdvancedParameterSettingFreeHarmonySearchIterationState state =
             new( // Construct the value that holds the current algorithm state.
@@ -155,15 +155,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         { // Process the current item selected by the row index.
             searchSpace.Sample(
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                harmonyMemory[row]);
+                harmonyMemory[row]); // Pass the selected entry from harmonyMemory to Sample.
 
             objectiveValues[row] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                    harmonyMemory[row],
+                    harmonyMemory[row], // Pass the selected entry from harmonyMemory to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
-                objectiveValues[row]);
+                objectiveValues[row]); // Pass the selected entry from objectiveValues to RequireFiniteObjective.
 
             StoppingDecision initializationStop =
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -249,13 +249,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
                     objectiveValues[worstIndex]); // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
 
             if (replacedWorst)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 candidate.AsSpan().CopyTo(
                     harmonyMemory[worstIndex]); // Write the copied values into this destination while preserving source order.
 
                 objectiveValues[worstIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     candidateObjective;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
                 FindBestIndex(
@@ -298,18 +298,18 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations",
                 "The configured iteration Advanced PSF-HS improvisation limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static void ImproviseHarmony(
-        double[][] harmonyMemory,
-        Span<double> destination,
-        double hmcr,
-        double par,
-        double bandwidthFraction,
+        double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
+        Span<double> destination, // Receive the destination through the Span<double> contract.
+        double hmcr, // Receive the hmcr through the double contract.
+        double par, // Receive the par through the double contract.
+        double bandwidthFraction, // Receive the bandwidth fraction through the double contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for ImproviseHarmony to the current operation.
@@ -331,40 +331,40 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
 
             double value;
 
-            if (random.NextDouble() <
-                hmcr)
+            if (random.NextDouble() < // Enter this case when the value reaches the lower side of the comparison boundary.
+                hmcr) // Use the hmcr on the right side of the range comparison.
             { // Keep the work that requires this condition separate from its alternative.
                 int sourceHarmony =
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         harmonyMemory.Length); // Set the exclusive upper endpoint of the integer draw.
 
-                value =
+                value = // Refresh the value from the selected indexed value.
                     harmonyMemory[sourceHarmony][coordinate];
 
-                if (random.NextDouble() <
-                    par)
-                {
+                if (random.NextDouble() < // Enter this case when the value reaches the lower side of the comparison boundary.
+                    par) // Use the par on the right side of the range comparison.
+                { // Keep the work that depends on this condition within the guarded path.
                     double bandwidth =
-                        bandwidthFraction *
-                        (upper - lower);
+                        bandwidthFraction * // Use the bandwidth fraction as a factor in the product.
+                        (upper - lower); // Use this value as a factor in the product.
 
-                    value +=
-                        ((2.0 * random.NextDouble()) - 1.0) *
-                        bandwidth;
-                }
+                    value += // Accumulate this contribution in the value.
+                        ((2.0 * random.NextDouble()) - 1.0) * // Use this value as a factor in the product.
+                        bandwidth; // Use the bandwidth as a factor in the product.
+                } // Rejoin the enclosing operation after handling this condition.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 value =
                     lower + // Include the lower bound as an additive contribution.
-                    (random.NextDouble() *
-                     (upper - lower));
+                    (random.NextDouble() * // Include this value in the accumulated sum.
+                     (upper - lower)); // Use this value as a factor in the product.
             } // Finish the alternative path before continuing.
 
             if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Iteration Advanced PSF-HS produced a non-finite coordinate.");
+                    "Iteration Advanced PSF-HS produced a non-finite coordinate."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             destination[coordinate] = // Store this step's value in the selected entry of destination.
@@ -389,21 +389,21 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double span =
-                upper[i] -
+                upper[i] - // Use the indexed entry from the upper bound as the starting value of the difference.
                 lower[i]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
-            if (!double.IsFinite(span) ||
+            if (!double.IsFinite(span) || // Reject the invalid input or state before the remaining operation can use it.
                 span <= 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Iteration Advanced PSF-HS requires finite positive coordinate spans.");
+                    "Iteration Advanced PSF-HS requires finite positive coordinate spans."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing i.
     } // Return normally once the applicable validation checks have passed.
 
     private static void GetBandwidthRange(
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
-        double bandwidthFraction,
+        double bandwidthFraction, // Receive the bandwidth fraction through the double contract.
         out double minimum, // Return the minimum through this output parameter.
         out double maximum) // Return the maximum through this output parameter.
     { // Resolve the requested value from the available inputs and state.
@@ -424,15 +424,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             double bandwidth =
-                bandwidthFraction *
-                (upper[i] - lower[i]);
+                bandwidthFraction * // Use the bandwidth fraction as a factor in the product.
+                (upper[i] - lower[i]); // Use this value as a factor in the product.
 
-            minimum =
+            minimum = // Replace the minimum with the value returned by Min.
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     minimum, // Use this as the first value in the min comparison.
                     bandwidth); // Compare against this second value before choosing the min.
 
-            maximum =
+            maximum = // Replace the maximum with the value returned by Max.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     maximum, // Use this as the first value in the max comparison.
                     bandwidth); // Compare against this second value before choosing the max.
@@ -484,10 +484,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationOptimizer 
     private static void RequireFiniteObjective(
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Iteration Advanced PSF-HS requires finite objective values.");
+                "Iteration Advanced PSF-HS requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up AdvancedParameterSettingFreeHarmonySearchIterationOptimizer.

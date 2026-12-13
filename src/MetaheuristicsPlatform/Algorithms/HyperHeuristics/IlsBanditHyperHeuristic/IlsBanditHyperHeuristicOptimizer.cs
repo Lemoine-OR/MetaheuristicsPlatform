@@ -25,7 +25,7 @@ public sealed class IlsBanditHyperHeuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -85,15 +85,15 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
             pulls[selected]++;
             rewards[selected] += (reward - rewards[selected]) / pulls[selected]; // Accumulate the contribution in the selected entry of rewards.
-            if (reward > 0.0) current = candidate;
+            if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
 
             if (HyperHeuristicToolkit.Better(
-                    current.Objective,
-                    best.Objective,
+                    current.Objective, // Use current's objective as an input to Better.
+                    best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
-                        current.Solution.Clone(),
+                        current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective);
 
             trace.Add(domain.Heuristics[selected].Id);
@@ -106,9 +106,9 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     private static int SelectEffectiveSubset(IReadOnlyList<int> pulls, IReadOnlyList<double> rewards, int subsetSize, int iteration, double exploration, IRandomSource random)
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int[] subset = Enumerable.Range(0,rewards.Count).OrderByDescending(i => pulls[i]==0 ? double.PositiveInfinity : rewards[i]).Take(Math.Min(subsetSize,rewards.Count)).ToArray();
-        foreach (int i in subset) if (pulls[i]==0) return i;
+        foreach (int i in subset) if (pulls[i]==0) return i; // Process each i from the supplied sequence.
         double best=double.NegativeInfinity; int selected=subset[0]; // Keep the best available while comparing subsequent candidates.
-        foreach (int i in subset) { double score=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]); if(score>best){best=score;selected=i;} }
+        foreach (int i in subset) { double score=rewards[i]+exploration*Math.Sqrt(Math.Log(Math.Max(2,iteration+1))/pulls[i]); if(score>best){best=score;selected=i;} } // Process each i from the supplied sequence.
         return selected; // Pass the resulting selected back to the caller.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up IlsBanditHyperHeuristicOptimizer.

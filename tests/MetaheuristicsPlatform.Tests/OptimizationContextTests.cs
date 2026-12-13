@@ -26,7 +26,7 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(2));
 
-        Assert.Equal(TimeSpan.Zero, context.State.Elapsed);
+        Assert.Equal(TimeSpan.Zero, context.State.Elapsed); // Compare the observed result with the fixture's expectation.
         context.Start();
         TimeSpan runningElapsed = context.State.Elapsed;
         context.Evaluate(5.0);
@@ -37,13 +37,13 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop);
 
-        Assert.True(stop.ShouldStop);
-        Assert.Equal(3.0, result.BestFitness);
+        Assert.True(stop.ShouldStop); // Require the predicate for this scenario to hold.
+        Assert.Equal(3.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
         Assert.Equal(2, result.Statistics.Iterations); // Check how many iterations the run actually completed.
         Assert.Equal(2, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
-        Assert.Equal(2, result.Statistics.Improvements);
-        Assert.True(result.Statistics.Elapsed >= runningElapsed);
-        Assert.Equal(result.Statistics.Elapsed, context.State.Elapsed);
+        Assert.Equal(2, result.Statistics.Improvements); // Compare the observed result with the fixture's expectation.
+        Assert.True(result.Statistics.Elapsed >= runningElapsed); // Require the predicate for this scenario to hold.
+        Assert.Equal(result.Statistics.Elapsed, context.State.Elapsed); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -71,10 +71,10 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
             new MaxEvaluationsStoppingCriterion(1));
         context.Start();
 
-        Assert.False(context.EvaluateStopping().ShouldStop);
-        Assert.Equal(1, context.State.Evaluations);
-        Assert.True(context.EvaluateStopping().ShouldStop);
-        Assert.Equal(2, context.State.Evaluations);
+        Assert.False(context.EvaluateStopping().ShouldStop); // Require the predicate for this rejection case to be false.
+        Assert.Equal(1, context.State.Evaluations); // Compare the observed result with the fixture's expectation.
+        Assert.True(context.EvaluateStopping().ShouldStop); // Require the predicate for this scenario to hold.
+        Assert.Equal(2, context.State.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>

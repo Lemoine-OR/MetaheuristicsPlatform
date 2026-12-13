@@ -48,7 +48,7 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
         var streams =
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
-                20260814UL,
+                20260814UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -72,14 +72,14 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
                     target); // Pass the target candidate index to GetTrial.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                sampled.DifferentialWeight,
+                sampled.DifferentialWeight, // Use sampled's differential weight as an input to InRange.
                 double.Epsilon,
-                1.0);
+                1.0); // Use this fixed numeric input at argument 3 of InRange.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                sampled.CrossoverProbability,
-                0.0,
-                1.0);
+                sampled.CrossoverProbability, // Use sampled's crossover probability as an input to InRange.
+                0.0, // Use this fixed numeric input at argument 2 of InRange.
+                1.0); // Use this fixed numeric input at argument 3 of InRange.
         } // Finish the current indexed update before advancing target.
     } // End the scenario after all assertions have been evaluated.
 
@@ -102,20 +102,20 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
 
         var first =
             new DeControlParameters( // Construct the value used for first before invoking its consumers.
-                0.2,
-                0.3);
+                0.2, // Supply this fixed value at argument 1 of DeControlParameters.
+                0.3); // Supply this fixed value at argument 2 of DeControlParameters.
 
         var second =
             new DeControlParameters( // Construct the value used for second before invoking its consumers.
-                0.8,
-                0.9);
+                0.8, // Supply this fixed value at argument 1 of DeControlParameters.
+                0.9); // Supply this fixed value at argument 2 of DeControlParameters.
 
         buffers.SetTrial(
-            0,
+            0, // Use this fixed numeric input at argument 1 of SetTrial.
             in first); // Pass first by read-only reference to SetTrial.
 
         buffers.SetTrial(
-            1,
+            1, // Use this fixed numeric input at argument 1 of SetTrial.
             in second); // Pass second by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -129,13 +129,13 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    0,
+                    0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
                     Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
                 new DeSelectionFeedback(
-                    1,
+                    1, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 12.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 11.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
@@ -186,7 +186,7 @@ public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios th
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    0,
+                    0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: false, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 1.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 2.0, // Set the trial fitness input explicitly for DeSelectionFeedback.

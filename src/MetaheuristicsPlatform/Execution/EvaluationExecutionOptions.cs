@@ -25,18 +25,18 @@ public sealed class EvaluationExecutionOptions
     public void Validate() // Checks the worker limit and coarse-range configuration.
     { // Check the preconditions handled by Validate.
         // ParallelOptions accepts minus one as its runtime-defined limit and positive explicit caps.
-        if (MaxDegreeOfParallelism == 0 ||
+        if (MaxDegreeOfParallelism == 0 || // Reject the invalid input or state before the remaining operation can use it.
             MaxDegreeOfParallelism < -1)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaxDegreeOfParallelism));
+                nameof(MaxDegreeOfParallelism)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         // Coarse partitioning requires a positive range budget per available worker.
-        if (RangesPerWorker <= 0)
+        if (RangesPerWorker <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(RangesPerWorker));
+                nameof(RangesPerWorker)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up EvaluationExecutionOptions.

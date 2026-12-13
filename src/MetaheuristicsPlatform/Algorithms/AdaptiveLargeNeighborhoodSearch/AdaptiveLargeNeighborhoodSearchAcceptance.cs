@@ -16,10 +16,10 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         double initialTemperature, // Temperature used when the acceptance policy starts.
         double coolingRate) // Factor used when the policy reduces temperature.
     { // Establish the initial state of GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy.
-        if (!double.IsFinite(initialTemperature) || initialTemperature <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(initialTemperature));
-        if (!double.IsFinite(coolingRate) || coolingRate <= 0.0 || coolingRate > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(coolingRate));
+        if (!double.IsFinite(initialTemperature) || initialTemperature <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(initialTemperature)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(coolingRate) || coolingRate <= 0.0 || coolingRate > 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(coolingRate)); // Stop this path and report the exception instead of returning a partial result.
 
         InitialTemperature = initialTemperature;
         CoolingRate = coolingRate;
@@ -36,7 +36,7 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     public double GetTemperature(int iteration) // Applies geometric cooling to the initial temperature.
     { // Resolve the requested value from the available inputs and state.
         if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-            throw new ArgumentOutOfRangeException(nameof(iteration));
+            throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
         return InitialTemperature * Math.Pow(CoolingRate, iteration - 1);
     } // End the lookup after resolving the requested value or its failure path.
@@ -54,10 +54,10 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         double degradation =
             TrajectoryObjectiveComparison.ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
-                context.CurrentObjective,
-                context.CandidateObjective);
+                context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.
+                context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
-        if (degradation <= 0.0)
+        if (degradation <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
             return true;
 
         double temperature = GetTemperature(context.Iteration); // Compute the current temperature once for the operations that follow.

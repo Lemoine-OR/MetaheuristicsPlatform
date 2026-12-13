@@ -40,11 +40,11 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
 
         IReadOnlyList<ConvergencePoint> points = trace.GetSnapshot();
 
-        Assert.Equal(3, points.Count);
-        Assert.Equal(OptimizationEventKind.BestImproved, points[0].EventKind);
-        Assert.Equal(OptimizationEventKind.BestImproved, points[1].EventKind);
-        Assert.Equal(OptimizationEventKind.Completed, points[2].EventKind);
-        Assert.Equal(3.0, points[2].BestFitness);
+        Assert.Equal(3, points.Count); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(OptimizationEventKind.BestImproved, points[0].EventKind); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(OptimizationEventKind.BestImproved, points[1].EventKind); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(OptimizationEventKind.Completed, points[2].EventKind); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3.0, points[2].BestFitness); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>

@@ -14,7 +14,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new QueueDiversification(0, 1, 5, 10),
-                static subset =>
+                static subset => // Supply a callback that the enclosing operation invokes with its current input.
                     new[] { Average(subset) });
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -29,7 +29,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             MetaheuristicCatalog.GetRequired( // Compute metadata from the inputs supplied in the following call.
                 optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
-        Assert.True(metadata.RequiresComposition);
+        Assert.True(metadata.RequiresComposition); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -60,10 +60,10 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new ImmutableSolutionCloner<int>());
 
-        Assert.Equal(3, referenceSet.Count);
-        Assert.Contains(referenceSet, point => point.Solution == 0);
-        Assert.Contains(referenceSet, point => point.Solution == 1);
-        Assert.Contains(referenceSet, point => point.Solution == 11);
+        Assert.Equal(3, referenceSet.Count); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(referenceSet, point => point.Solution == 0); // Require the expected evidence within the returned sequence or text.
+        Assert.Contains(referenceSet, point => point.Solution == 1); // Require the expected evidence within the returned sequence or text.
+        Assert.Contains(referenceSet, point => point.Solution == 11); // Require the expected evidence within the returned sequence or text.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -83,10 +83,10 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         IReadOnlyList<ScatterSearchSubset<int>> subsets =
             generator.Generate(referenceSet);
 
-        Assert.Equal(2, subsets.Count);
+        Assert.Equal(2, subsets.Count); // Compare the observed result with the fixture's expectation.
         Assert.All( // Apply the property being tested to every returned element.
             subsets,
-            subset =>
+            subset => // Supply a callback that the enclosing operation invokes with its current input.
                 Assert.Contains( // Require the collection or text to contain the expected evidence.
                     subset.Members, // Supply the value or collection used by this containment assertion.
                     member => member.Solution == 2));
@@ -109,14 +109,14 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         bool accepted =
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet,
-                Point(3),
+                Point(3), // Use the value computed by Point as an input to TryUpdate.
                 new AbsoluteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
-        Assert.True(accepted);
-        Assert.DoesNotContain(referenceSet, point => point.Solution == 9);
-        Assert.Contains(referenceSet, point => point.Solution == 3);
+        Assert.True(accepted); // Require the predicate for this scenario to hold.
+        Assert.DoesNotContain(referenceSet, point => point.Solution == 9); // Check that the excluded evidence is absent from the returned sequence or text.
+        Assert.Contains(referenceSet, point => point.Solution == 3); // Require the expected evidence within the returned sequence or text.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -136,12 +136,12 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         bool accepted =
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet,
-                Point(1),
+                Point(1), // Use the value computed by Point as an input to TryUpdate.
                 new AbsoluteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
-        Assert.False(accepted);
+        Assert.False(accepted); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -161,14 +161,14 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         bool accepted =
             updater.TryUpdate( // Compute accepted from the inputs supplied in the following call.
                 referenceSet,
-                Point(7),
+                Point(7), // Use the value computed by Point as an input to TryUpdate.
                 new AbsoluteDistance(),
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ImmutableSolutionCloner<int>());
 
-        Assert.True(accepted);
-        Assert.DoesNotContain(referenceSet, point => point.Solution == 1);
-        Assert.Contains(referenceSet, point => point.Solution == 7);
+        Assert.True(accepted); // Require the predicate for this scenario to hold.
+        Assert.DoesNotContain(referenceSet, point => point.Solution == 1); // Check that the excluded evidence is absent from the returned sequence or text.
+        Assert.Contains(referenceSet, point => point.Solution == 7); // Require the expected evidence within the returned sequence or text.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -180,18 +180,18 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var diversification =
             new TraceDiversification( // Construct the value used for diversification before invoking its consumers.
                 trace,
-                0, 2, 8, 10);
+                0, 2, 8, 10); // Supply this fixed value at argument 2 of TraceDiversification.
 
         var improvement =
             new TraceImprovement(trace); // Construct the value used for improvement before invoking its consumers.
 
         var combination =
             new DelegateScatterSearchSolutionCombinationMethod<int>( // Construct the value used for combination before invoking its consumers.
-                (subset, problem, random) =>
+                (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     trace.Add("combine");
                     return new[] { Average(subset) };
-                });
+                }); // Finish supplying the callback before returning from the enclosing call.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ScatterSearchOptimizer<int>( // Construct the value used for optimizer before invoking its consumers.
@@ -216,10 +216,10 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                 new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Contains("diversify", trace);
-        Assert.Contains("improve", trace);
-        Assert.Contains("combine", trace);
-        Assert.True(result.Statistics.Evaluations >= 4);
+        Assert.Contains("diversify", trace); // Require the expected evidence within the returned sequence or text.
+        Assert.Contains("improve", trace); // Require the expected evidence within the returned sequence or text.
+        Assert.Contains("combine", trace); // Require the expected evidence within the returned sequence or text.
+        Assert.True(result.Statistics.Evaluations >= 4); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -228,7 +228,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new QueueDiversification(0, 2, 8, 10),
-                static subset =>
+                static subset => // Supply a callback that the enclosing operation invokes with its current input.
                     new[] { 100 + Average(subset) });
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
@@ -249,7 +249,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             "ReferenceSetStable", // Supply the expected value from the fixture's contract.
             result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
 
-        Assert.True(result.Statistics.Iterations < 50);
+        Assert.True(result.Statistics.Iterations < 50); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -266,7 +266,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
 
         var combination =
             new DelegateScatterSearchSolutionCombinationMethod<MutableBox>( // Construct the value used for combination before invoking its consumers.
-                (subset, problem, random) =>
+                (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
                     new[] { subset.Members[0].Solution });
 
         int improvementCallCount = 0; // Track the improvement call count separately from the candidate data.
@@ -284,9 +284,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                     // The first three calls improve the diversified population.
                     // Mutate only a later, combined candidate so this test isolates
                     // the combination-aliasing invariant.
-                    if (improvementCallCount > 3)
-                        candidate.Value = 1000;
-                });
+                    if (improvementCallCount > 3) // Enter this case when the value reaches the upper side of the comparison boundary.
+                        candidate.Value = 1000; // Update the value on the existing instance.
+                }); // Finish supplying the callback before returning from the enclosing call.
 
         var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ScatterSearchOptimizer<MutableBox>( // Construct the value used for optimizer before invoking its consumers.
@@ -297,7 +297,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                 combination,
                 new BoxDistance());
 
-        _ = optimizer.Optimize(
+        _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
             new BoxMinProblem(),
             new ScatterSearchParameters
             { // Supply the configuration values before the constructed object is used.
@@ -311,7 +311,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         // The original object handed to diversification must never become a RefSet alias.
-        Assert.Equal(10, shared.Value);
+        Assert.Equal(10, shared.Value); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -357,40 +357,40 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
                 Point(2) // Compute the parent population using the operation and inputs below.
             }; // Complete the ordered fixture data before the next operation.
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             updater.Initialize(
                 new List<ScatterSearchReferencePoint<int>>(),
                 population, // Use the parent population when building the requested state or component.
-                2,
-                1,
+                2, // Use this fixed numeric input at argument 3 of Initialize.
+                1, // Use this fixed numeric input at argument 4 of Initialize.
                 new NonFiniteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ImmutableSolutionCloner<int>()));
     } // End the scenario after all assertions have been evaluated.
 
     private static ScatterSearchOptimizer<int> CreateOptimizer(
-        IScatterSearchDiversificationGenerationMethod<int> diversification,
-        Func<ScatterSearchSubset<int>,IEnumerable<int>> combination) =>
+        IScatterSearchDiversificationGenerationMethod<int> diversification, // Receive the diversification through the IScatterSearchDiversificationGenerationMethod<int> contract.
+        Func<ScatterSearchSubset<int>,IEnumerable<int>> combination) => // Receive the combination through the Func<ScatterSearchSubset<int>,IEnumerable<int>> contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             diversification,
             new DelegateScatterSearchSolutionCombinationMethod<int>(
-                (subset, problem, random) =>
+                (subset, problem, random) => // Supply a callback that the enclosing operation invokes with its current input.
                     combination(subset)),
             new AbsoluteDistance());
 
     private static ScatterSearchReferencePoint<int> Point(
-        int value) =>
+        int value) => // Receive the value through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             value,
             value,
-            true);
+            true); // Use this fixed value in constructor argument 3.
 
     private static int Average(
-        ScatterSearchSubset<int> subset) =>
+        ScatterSearchSubset<int> subset) => // Receive the subset through the ScatterSearchSubset<int> contract.
         (int)Math.Round(
-            subset.Members.Average(
+            subset.Members.Average( // Use the value computed by Average as an input to Round.
                 static point => point.Solution),
-            MidpointRounding.AwayFromZero);
+            MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
     private sealed class MinProblem :
         IOptimizationProblem<int>
@@ -426,7 +426,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         private readonly Queue<int> _values;
 
         public TraceDiversification(
-            List<string> trace,
+            List<string> trace, // Receive the trace through the List<string> contract.
             params int[] values) // Use the coordinate values supplied by the caller.
         { // Establish the initial state of TraceDiversification.
             _trace = trace;
@@ -449,7 +449,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         private readonly List<string> _trace;
 
         public TraceImprovement(
-            List<string> trace) =>
+            List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace;
 
         public void Improve(
@@ -467,17 +467,17 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         IScatterSearchDistance<int>
     { // Keep scenario setup and checks for AbsoluteDistance together.
         public double Distance(
-            in int left,
-            in int right) =>
-            Math.Abs(left - right);
+            in int left, // Receive the left through the int contract.
+            in int right) => // Receive the right through the int contract.
+            Math.Abs(left - right); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for AbsoluteDistance.
 
     private sealed class NonFiniteDistance :
         IScatterSearchDistance<int>
     { // Keep scenario setup and checks for NonFiniteDistance together.
         public double Distance(
-            in int left,
-            in int right) =>
+            in int left, // Receive the left through the int contract.
+            in int right) => // Receive the right through the int contract.
             double.NaN;
     } // End the fixture scope for NonFiniteDistance.
 
@@ -528,8 +528,8 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         IScatterSearchDistance<MutableBox>
     { // Keep scenario setup and checks for BoxDistance together.
         public double Distance(
-            in MutableBox left,
-            in MutableBox right) =>
-            Math.Abs(left.Value - right.Value);
+            in MutableBox left, // Receive the left through the MutableBox contract.
+            in MutableBox right) => // Receive the right through the MutableBox contract.
+            Math.Abs(left.Value - right.Value); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for BoxDistance.
 } // End the fixture scope for ScatterSearchTests.

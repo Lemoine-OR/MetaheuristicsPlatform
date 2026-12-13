@@ -11,11 +11,11 @@ public sealed class ConstantInertiaDynamics :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantInertiaDynamics(double inertiaWeight) // Initializes the component with the supplied settings.
     { // Establish the initial state of ConstantInertiaDynamics.
-        if (!double.IsFinite(inertiaWeight) ||
+        if (!double.IsFinite(inertiaWeight) || // Reject the invalid input or state before the remaining operation can use it.
             inertiaWeight < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(inertiaWeight));
+                nameof(inertiaWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         InertiaWeight = inertiaWeight;
@@ -34,5 +34,5 @@ public sealed class ConstantInertiaDynamics :
         long iteration) => // Search iteration at which this operation is invoked.
         new( // Assemble the target-typed result using the ordered inputs below.
             InertiaWeight,
-            1.0);
+            1.0); // Use this fixed value in constructor argument 2.
 } // End the scope of the members that make up ConstantInertiaDynamics.

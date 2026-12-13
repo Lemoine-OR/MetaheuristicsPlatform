@@ -107,7 +107,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(5, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
-        Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
+        Assert.Equal("MaxEvaluations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
         Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -147,9 +147,9 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(a.BestSolution, b.BestSolution);
-        Assert.Equal(a.BestFitness, b.BestFitness);
-        Assert.Equal(a.Statistics.Evaluations, b.Statistics.Evaluations);
+        Assert.Equal(a.BestSolution, b.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(a.BestFitness, b.BestFitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(a.Statistics.Evaluations, b.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -158,20 +158,20 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         var policy =
             new PositiveInverseObjectiveAntSystemDepositPolicy<int>(); // Construct the value used for policy before invoking its consumers.
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => policy.GetDeposit( // Defer the invalid call until the assertion can observe its exception.
-                1,
-                1.0,
-                0,
-                1,
+                1, // Use this fixed numeric input at argument 1 of GetDeposit.
+                1.0, // Use this fixed numeric input at argument 2 of GetDeposit.
+                0, // Use this fixed numeric input at argument 3 of GetDeposit.
+                1, // Use this fixed numeric input at argument 4 of GetDeposit.
                 new MaximizeProblem()));
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => policy.GetDeposit( // Defer the invalid call until the assertion can observe its exception.
-                1,
-                0.0,
-                0,
-                1,
+                1, // Use this fixed numeric input at argument 1 of GetDeposit.
+                0.0, // Use this fixed numeric input at argument 2 of GetDeposit.
+                0, // Use this fixed numeric input at argument 3 of GetDeposit.
+                1, // Use this fixed numeric input at argument 4 of GetDeposit.
                 new TargetProblem()));
     } // End the scenario after all assertions have been evaluated.
 
@@ -183,7 +183,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new EmptyModel(),
                 new ConstantAntSystemDepositPolicy<int>());
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
                 new TargetProblem(),
                 new AntSystemParameters
@@ -205,7 +205,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
                 new ZeroHeuristicModel(),
                 new ConstantAntSystemDepositPolicy<int>());
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
                 new TargetProblem(),
                 new AntSystemParameters
@@ -227,16 +227,16 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
             CreateOptimizer();
 
         MetaheuristicFactory.Register(
-            MetaheuristicAlgorithmIds.AntSystem,
+            MetaheuristicAlgorithmIds.AntSystem, // Use MetaheuristicAlgorithmIds's ant system as an input to Register.
             () => configured,
             replace: true); // Set the replace input explicitly for Register.
 
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> created =
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>>(
-                MetaheuristicAlgorithmIds.AntSystem);
+                MetaheuristicAlgorithmIds.AntSystem); // Use MetaheuristicAlgorithmIds's ant system as an input to Create.
 
-        Assert.Same(configured, created);
+        Assert.Same(configured, created); // Verify that the operation preserves reference identity.
     } // End the scenario after all assertions have been evaluated.
 
     private static AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>
@@ -250,7 +250,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
-            Math.Abs(10 - solution) + 1.0;
+            Math.Abs(10 - solution) + 1.0; // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for TargetProblem.
 
     private sealed class MaximizeProblem : IOptimizationProblem<int>
@@ -269,11 +269,11 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
-            if (_index <= 3)
-            {
+            if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 component = _index;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             component = default;
             return false;
@@ -309,19 +309,19 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             (solution * 10) + component;
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             1.0 / (1.0 + Math.Abs(10 - (solution + component)));
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution += component; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for SumToTargetConstructionModel.
@@ -345,19 +345,19 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             component;
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             0.0;
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution = component; // Update the solution representation for the current search step.
     } // End the fixture scope for ZeroHeuristicModel.
@@ -381,19 +381,19 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             component;
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             1.0;
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
         { // Apply the proposed operation to the supplied candidate or state.
         } // End the update before the surrounding search consumes the resulting state.

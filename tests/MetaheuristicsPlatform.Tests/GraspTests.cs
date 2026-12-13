@@ -25,9 +25,9 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(1, result.Solution);
-        Assert.Equal(1, result.ConstructionSteps);
-        Assert.Equal(6, result.GreedyScoreEvaluations);
+        Assert.Equal(1, result.Solution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, result.ConstructionSteps); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(6, result.GreedyScoreEvaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -45,7 +45,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(3, result.Solution);
+        Assert.Equal(3, result.Solution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -63,7 +63,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(3, result.Solution);
+        Assert.Equal(3, result.Solution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -83,10 +83,10 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 maximumConstructionSteps: 10, // Set the maximum construction steps input explicitly for Construct.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(5, result.Solution);
-        Assert.Equal(2, result.ConstructionSteps);
-        Assert.Equal(12, result.GreedyScoreEvaluations);
-        Assert.Equal(12, model.ScoreCalls);
+        Assert.Equal(5, result.Solution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, result.ConstructionSteps); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(12, result.GreedyScoreEvaluations); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(12, model.ScoreCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -96,7 +96,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             new CanonicalGraspConstructionProcedure<int, int, ThreeCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new NonFiniteConstructionModel());
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             procedure.Construct(
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
@@ -112,7 +112,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             new CanonicalGraspConstructionProcedure<int, int, EmptyCandidateEnumerator>( // Construct the value used for procedure before invoking its consumers.
                 new EmptyConstructionModel());
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             procedure.Construct(
                 new DistanceProblem(),
                 new AlwaysReplaceRandomSource(),
@@ -141,9 +141,9 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness);
-        Assert.Equal("MaximumGraspIterations", result.StopDecision.Criterion);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumGraspIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -171,10 +171,10 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
-                MetaheuristicAlgorithmIds.Grasp);
+                MetaheuristicAlgorithmIds.Grasp); // Use MetaheuristicAlgorithmIds's grasp as an input to GetRequired.
 
-        Assert.Equal("constructive-methods", entry.Category);
-        Assert.True(entry.RequiresComposition);
+        Assert.Equal("constructive-methods", entry.Category); // Compare the observed result with the fixture's expectation.
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -200,7 +200,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
-            Math.Abs(10 - solution);
+            Math.Abs(10 - solution); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for DistanceProblem.
 
     private struct ThreeCandidateEnumerator :
@@ -217,11 +217,11 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
-            if (_index <= 3)
-            {
+            if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 candidate = _index; // Update the candidate solution for the current search step.
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             candidate = default;
             return false;
@@ -394,8 +394,8 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public GraspConstructionResult<int> Construct(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            double alpha,
-            int maximumConstructionSteps,
+            double alpha, // Receive the alpha through the double contract.
+            int maximumConstructionSteps, // Receive the maximum construction steps through the int contract.
             CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(_solution, 1, 1);
     } // End the fixture scope for FixedConstructionProcedure.
@@ -417,7 +417,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
                 acceptedMoves: 1, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("TargetLocalSearch"));
+                StoppingDecision.Continue("TargetLocalSearch")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TargetLocalSearchProcedure.
 
@@ -442,11 +442,11 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public int NextInt32(int exclusiveMax) => 0;
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax) =>
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin;
 
         public void Fill(Span<byte> buffer) =>
-            buffer.Clear();
+            buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for AlwaysReplaceRandomSource.
 } // End the fixture scope for GraspTests.

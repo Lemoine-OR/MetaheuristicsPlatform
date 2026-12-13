@@ -56,12 +56,12 @@ public sealed class CrowSearchOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("CSA requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("CSA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
-            throw new InvalidOperationException("CSA requires a positive dimension.");
+            throw new InvalidOperationException("CSA requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         int n = parameters.PopulationSize;
         double[][] positions = CreatePopulation(n, dimension); // Compute the particle coordinates once for the operations that follow.
@@ -76,7 +76,7 @@ public sealed class CrowSearchOptimizer :
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new CrowSearchState(
-            0, CrowSearchPhase.Initialization, n, 0, null);
+            0, CrowSearchPhase.Initialization, n, 0, null); // Supply this fixed value at argument 1 of CrowSearchState.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -101,7 +101,7 @@ public sealed class CrowSearchOptimizer :
                 CrowSearchPhase.Search,
                 n, // Carry the computed n into CrowSearchState.
                 randomRelocations, // Carry the computed random relocations into CrowSearchState.
-                BestObjective(memoryObjectives, problem.Sense));
+                BestObjective(memoryObjectives, problem.Sense)); // Use the value computed by BestObjective as an input to CrowSearchState.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
@@ -109,7 +109,7 @@ public sealed class CrowSearchOptimizer :
                 do { followedCrow = context.Random.NextInt32(n); } while (followedCrow == i);
 
                 double awarenessDraw = context.Random.NextDouble();
-                if (awarenessDraw >= parameters.AwarenessProbability)
+                if (awarenessDraw >= parameters.AwarenessProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that requires this condition separate from its alternative.
                     double r = context.Random.NextDouble();
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
@@ -117,7 +117,7 @@ public sealed class CrowSearchOptimizer :
                         nextPositions[i][d] = // Store this step's value in the selected entry of nextPositions[i].
                             positions[i][d] + // Include the indexed entry from the indexed entry from the particle coordinates as an additive contribution.
                             r * parameters.FlightLength *
-                            (memories[followedCrow][d] - positions[i][d]);
+                            (memories[followedCrow][d] - positions[i][d]); // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
@@ -159,7 +159,7 @@ public sealed class CrowSearchOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumCrowSearchIterations",
                 "The configured CSA iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -183,6 +183,6 @@ public sealed class CrowSearchOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("CSA requires finite objective values.");
+            throw new InvalidOperationException("CSA requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up CrowSearchOptimizer.

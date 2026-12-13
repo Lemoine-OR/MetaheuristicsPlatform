@@ -24,10 +24,10 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
             V1PublicApiSurface.Capture(typeof(IMetaheuristic<>).Assembly);
 
         if (string.Equals(
-                Environment.GetEnvironmentVariable(GenerateVariable),
+                Environment.GetEnvironmentVariable(GenerateVariable), // Use the value computed by GetEnvironmentVariable as an input to Equals.
                 "1",
-                StringComparison.Ordinal))
-        {
+                StringComparison.Ordinal)) // Use StringComparison's ordinal as an input to Equals.
+        { // Keep the work that depends on this condition within the guarded path.
             var payload = new
             {
                 schemaVersion = 1,
@@ -42,7 +42,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                     new JsonSerializerOptions
                     { // Supply the configuration values before the constructed object is used.
                         WriteIndented = true // Set the constructed object's write indented before using it.
-                    });
+                    }); // Complete the initialized argument before invoking the surrounding operation.
 
             File.WriteAllText(
                 baselinePath,
@@ -50,10 +50,10 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                 new UTF8Encoding(false));
 
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            File.Exists(baselinePath),
+            File.Exists(baselinePath), // Use the value computed by Exists as an input to True.
             "The v1 public API baseline is missing.");
 
         using var document =
@@ -96,9 +96,9 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             missing.Length == 0,
-            "Breaking v1 public API change detected. Missing baseline signature(s):" +
-            Environment.NewLine +
-            string.Join(Environment.NewLine, missing));
+            "Breaking v1 public API change detected. Missing baseline signature(s):" + // Include this value in the accumulated sum.
+            Environment.NewLine + // Include this value in the accumulated sum.
+            string.Join(Environment.NewLine, missing)); // Include this value in the accumulated sum.
     } // End the scenario after all assertions have been evaluated.
 
     private static string FindRepositoryRoot()
@@ -106,18 +106,18 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
         DirectoryInfo? directory =
             new DirectoryInfo(AppContext.BaseDirectory); // Construct the value used for directory before invoking its consumers.
 
-        while (directory is not null)
+        while (directory is not null) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             if (File.Exists(Path.Combine(directory.FullName, "version.json")) &&
-                Directory.Exists(Path.Combine(directory.FullName, "src")))
-            {
+                Directory.Exists(Path.Combine(directory.FullName, "src"))) // Require this additional condition before taking the guarded path.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return directory.FullName;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             directory = directory.Parent;
         } // Return to the condition before attempting another pass.
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-            "Unable to locate the MetaheuristicsPlatform repository root.");
+            "Unable to locate the MetaheuristicsPlatform repository root."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // End FindRepositoryRoot after resolving its result or failure path.
 } // End the fixture scope for V1PublicApiFreezeTests.

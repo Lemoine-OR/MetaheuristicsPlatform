@@ -20,19 +20,19 @@ internal sealed class DeFitnessIndexComparer :
         _population = // Update the parent population for the current search step.
             population ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(population));
+                nameof(population)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _sense = sense; // Update the objective direction for the current search step.
     } // Complete DeFitnessIndexComparer construction after its initialization steps.
 
     public int Compare(
-        int left,
-        int right)
+        int left, // Receive the left through the int contract.
+        int right) // Receive the right through the int contract.
     { // Prepare the local state needed to produce the result of Compare.
-        if (left == right)
-        {
+        if (left == right) // Apply the case that requires these values to match.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return 0;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double leftFitness =
             _population.GetFitness(left);

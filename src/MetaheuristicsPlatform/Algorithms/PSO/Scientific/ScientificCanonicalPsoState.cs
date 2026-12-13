@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
 internal sealed record ScientificCanonicalPsoState(
-    int CompletedIterations,
-    string Variant,
+    int CompletedIterations, // Receive the completed iterations through the int contract.
+    string Variant, // Receive the variant through the string contract.
     int SwarmSize, // Use the caller's swarm size to scope this operation.
-    double? BestPersonalFitness);
+    double? BestPersonalFitness); // Receive the best personal fitness through the double? contract.

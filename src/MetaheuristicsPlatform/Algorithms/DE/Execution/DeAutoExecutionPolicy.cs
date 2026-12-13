@@ -44,7 +44,7 @@ public static class DeAutoExecutionPolicy
                 96L * processorCount); // Compare against this second value before choosing the max.
 
         long work =
-            (long)populationSize *
+            (long)populationSize * // Use this value as a factor in the product.
             dimension; // Use the number of decision coordinates in the multiplicative term.
 
         return
@@ -58,10 +58,10 @@ public static class DeAutoExecutionPolicy
     public static int GetMinimumPopulation( // Computes the population crossover point for automatic scheduling.
         int processorCount) // The processor count considered by the scheduling heuristic.
     { // Resolve the requested value from the available inputs and state.
-        if (processorCount <= 0)
+        if (processorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(processorCount));
+                nameof(processorCount)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         return Math.Max( // Return the result of the operation configured by the following arguments.
@@ -76,10 +76,10 @@ public static class DeAutoExecutionPolicy
     public static long GetMinimumWork( // Computes the workload crossover point for automatic scheduling.
         int processorCount) // The processor count considered by the scheduling heuristic.
     { // Resolve the requested value from the available inputs and state.
-        if (processorCount <= 0)
+        if (processorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(processorCount));
+                nameof(processorCount)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         return Math.Max( // Return the result of the operation configured by the following arguments.

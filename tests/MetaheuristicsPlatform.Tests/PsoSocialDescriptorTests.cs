@@ -25,15 +25,15 @@ public sealed class PsoSocialDescriptorTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         var policy =
             new WeightedFullyInformedInfluencePolicy( // Construct the value used for policy before invoking its consumers.
-                4.1,
+                4.1, // Supply this fixed value at argument 1 of WeightedFullyInformedInfluencePolicy.
                 EqualInformerWeightProvider.Instance);
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.Descriptor.IsPublishedExactStructure);
 
-        Assert.DoesNotContain(
+        Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             "sfipso",
             policy.Descriptor.Id,
-            StringComparison.OrdinalIgnoreCase);
+            StringComparison.OrdinalIgnoreCase); // Use StringComparison's ordinal ignore case as an input to DoesNotContain.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoSocialDescriptorTests.

@@ -12,15 +12,15 @@ public sealed class ShadeSuccessHistoryMemoryTests // Group the scenarios that e
                 capacity: 100); // Set the capacity input explicitly for ShadeSuccessHistoryMemory.
 
         Assert.All( // Apply the property being tested to every returned element.
-            memory.DifferentialWeights.ToArray(),
-            value =>
+            memory.DifferentialWeights.ToArray(), // Materialize the current sequence as an array for subsequent use.
+            value => // Supply a callback that the enclosing operation invokes with its current input.
                 Assert.Equal( // Compare the observed result with the value required by this scenario.
                     0.5, // Supply the expected value from the fixture's contract.
                     value)); // Read the observed result to compare against the expectation.
 
         Assert.All( // Apply the property being tested to every returned element.
-            memory.CrossoverProbabilities.ToArray(),
-            value =>
+            memory.CrossoverProbabilities.ToArray(), // Materialize the current sequence as an array for subsequent use.
+            value => // Supply a callback that the enclosing operation invokes with its current input.
                 Assert.Equal( // Compare the observed result with the value required by this scenario.
                     0.5, // Supply the expected value from the fixture's contract.
                     value)); // Read the observed result to compare against the expectation.

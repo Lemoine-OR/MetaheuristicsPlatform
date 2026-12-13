@@ -23,11 +23,11 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         double totalAccelerationCoefficient, // Total acceleration assigned across informers.
         IInformerWeightProvider weightProvider) // Component that supplies individual informer weights.
     { // Establish the initial state of WeightedFullyInformedInfluencePolicy.
-        if (!double.IsFinite(totalAccelerationCoefficient) ||
+        if (!double.IsFinite(totalAccelerationCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
             totalAccelerationCoefficient < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(totalAccelerationCoefficient));
+                nameof(totalAccelerationCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         TotalAccelerationCoefficient =
@@ -35,7 +35,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         _weightProvider = weightProvider ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(weightProvider));
+                nameof(weightProvider)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete WeightedFullyInformedInfluencePolicy construction after its initialization steps.
 
     /// <summary>Total acceleration distributed across informers.</summary>
@@ -72,18 +72,18 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (destination.Length != context.Dimension)
+        if (destination.Length != context.Dimension) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                $"Expected destination dimension {context.Dimension}, " +
-                $"received {destination.Length}.",
-                nameof(destination));
+                $"Expected destination dimension {context.Dimension}, " + // Include this value in the accumulated sum.
+                $"received {destination.Length}.", // Include this value in the accumulated sum.
+                nameof(destination)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         ReadOnlySpan<int> informers =
             context.Graph.GetNeighbors(particle);
 
-        if (informers.IsEmpty)
+        if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
@@ -91,8 +91,8 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         Span<double> weights =
             informers.Length <= 128 // Resolve the configured weight data using the condition that selects the appropriate value.
-                ? stackalloc double[informers.Length]
-                : new double[informers.Length];
+                ? stackalloc double[informers.Length] // Use this value when the preceding condition holds.
+                : new double[informers.Length]; // Use this alternative when the preceding condition fails.
 
         _weightProvider.GetWeights(
             particle, // Pass the index of the particle being processed to GetWeights.
@@ -106,24 +106,24 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         { // Process the current item selected by the i index.
             double weight = weights[i]; // Read the configured weight data from the relevant indexed position.
 
-            if (!double.IsFinite(weight) ||
+            if (!double.IsFinite(weight) || // Reject the invalid input or state before the remaining operation can use it.
                 weight < 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Informer weights must be finite and non-negative.");
+                    "Informer weights must be finite and non-negative."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
-            totalWeight += weight;
+            totalWeight += weight; // Accumulate this contribution in the total weight.
         } // Finish the current indexed update before advancing i.
 
-        if (!(totalWeight > 0.0) ||
-            !double.IsFinite(totalWeight))
+        if (!(totalWeight > 0.0) || // Reject the invalid input or state before the remaining operation can use it.
+            !double.IsFinite(totalWeight)) // Allow this alternative condition to satisfy the check.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "At least one strictly positive finite informer weight is required.");
+                "At least one strictly positive finite informer weight is required."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        destination.Clear();
+        destination.Clear(); // Discard the previous contents before this storage is reused.
 
         ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
             context.GetPosition(particle); // Compute the incumbent solution using the operation and inputs below.
@@ -133,26 +133,26 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
              informerIndex++) // Advance the informer index before processing the next candidate.
         { // Process the current item selected by the informerIndex index.
             double normalizedCoefficient =
-                TotalAccelerationCoefficient *
-                (weights[informerIndex] / totalWeight);
+                TotalAccelerationCoefficient * // Use the total acceleration coefficient as a factor in the product.
+                (weights[informerIndex] / totalWeight); // Use this value as a factor in the product.
 
-            if (normalizedCoefficient == 0.0)
-            {
+            if (normalizedCoefficient == 0.0) // Apply the case that requires these values to match.
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             ReadOnlySpan<double> informerBest =
                 context.GetPersonalBestPosition( // Compute informer best from the inputs supplied in the following call.
-                    informers[informerIndex]);
+                    informers[informerIndex]); // Pass the selected entry from informers to GetPersonalBestPosition.
 
             for (int d = 0;
                  d < destination.Length; // Keep this pass within the range ending at destination.Length.
                  d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
                 destination[d] += // Accumulate the contribution in the selected entry of destination.
-                    normalizedCoefficient *
-                    random.NextDouble() *
-                    (informerBest[d] - current[d]);
+                    normalizedCoefficient * // Use the normalized coefficient as a factor in the product.
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (informerBest[d] - current[d]); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing d.
         } // Finish the current indexed update before advancing informerIndex.
     } // Complete the calculation before returning to the surrounding algorithm.

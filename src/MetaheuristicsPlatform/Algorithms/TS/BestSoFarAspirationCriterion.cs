@@ -18,6 +18,6 @@ public sealed class BestSoFarAspirationCriterion : ITabuAspirationCriterion
         in TabuAspirationContext context, // Candidate and trajectory state available to the aspiration rule.
         OptimizationSense sense) => // Optimization direction used for objective comparisons.
         sense.IsBetter(
-            context.CandidateObjective,
+            context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
             context.BestObjective); // Pass the best recorded objective to IsBetter.
 } // End the scope of the members that make up BestSoFarAspirationCriterion.

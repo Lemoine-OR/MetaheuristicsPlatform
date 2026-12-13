@@ -62,7 +62,7 @@ public sealed class CuckooSearchOptimizer :
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Cuckoo Search requires ISpanContinuousOptimizationProblem.");
+                "Cuckoo Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
         IBoundedContinuousSearchSpace searchSpace =
             continuousProblem.SearchSpace;
@@ -72,7 +72,7 @@ public sealed class CuckooSearchOptimizer :
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Cuckoo Search requires a positive dimension.");
+                "Cuckoo Search requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         int n =
             parameters.NestCount;
@@ -98,12 +98,12 @@ public sealed class CuckooSearchOptimizer :
 
         var state =
             new CuckooSearchState( // Construct the value used for the current algorithm state before invoking its consumers.
-                0,
+                0, // Supply this fixed value at argument 1 of CuckooSearchState.
                 CuckooSearchPhase.Initialization,
                 n, // Carry the computed n into CuckooSearchState.
-                0,
-                0,
-                null);
+                0, // Supply this fixed value at argument 4 of CuckooSearchState.
+                0, // Supply this fixed value at argument 5 of CuckooSearchState.
+                null); // Supply this fixed value at argument 6 of CuckooSearchState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -111,11 +111,11 @@ public sealed class CuckooSearchOptimizer :
         { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                nests[i]);
+                nests[i]); // Pass the selected entry from nests to Sample.
 
             objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                    nests[i],
+                    nests[i], // Pass the selected entry from nests to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFinite(objectives[i]);
@@ -146,17 +146,17 @@ public sealed class CuckooSearchOptimizer :
                     n, // Carry the computed n into CuckooSearchState.
                     levyFlights, // Carry the computed levy flights into CuckooSearchState.
                     abandonedNests, // Carry the computed abandoned nests into CuckooSearchState.
-                    BestObjective(objectives, problem.Sense));
+                    BestObjective(objectives, problem.Sense)); // Use the value computed by BestObjective as an input to CuckooSearchState.
 
             int cuckoo =
-                context.Random.NextInt32(n);
+                context.Random.NextInt32(n); // Draw an integer from the current random source.
 
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
-                    nests[cuckoo][d] +
-                    parameters.LevyScale *
-                    LevyStep(context.Random);
+                    nests[cuckoo][d] + // Include this value in the accumulated sum.
+                    parameters.LevyScale * // Use this value as a factor in the product.
+                    LevyStep(context.Random); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing d.
 
             searchSpace.Clamp(
@@ -180,7 +180,7 @@ public sealed class CuckooSearchOptimizer :
             { // Enter the replacement path only for a better objective under the configured sense.
                 Array.Copy(
                     candidate, // Pass the candidate solution to Copy.
-                    nests[target],
+                    nests[target], // Pass the selected entry from nests to Copy.
                     dimension); // Pass the number of decision coordinates to Copy.
 
                 objectives[target] = // Write the indexed entry from the objective coordinates into its indexed slot.
@@ -217,11 +217,11 @@ public sealed class CuckooSearchOptimizer :
 
                 searchSpace.Sample(
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    nests[index]);
+                    nests[index]); // Pass the selected entry from nests to Sample.
 
                 objectives[index] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                        nests[index],
+                        nests[index], // Pass the selected entry from nests to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(objectives[index]);
@@ -248,10 +248,10 @@ public sealed class CuckooSearchOptimizer :
                     n, // Carry the computed n into CuckooSearchState.
                     levyFlights, // Carry the computed levy flights into CuckooSearchState.
                     abandonedNests, // Carry the computed abandoned nests into CuckooSearchState.
-                    BestObjective(objectives, problem.Sense));
+                    BestObjective(objectives, problem.Sense)); // Use the value computed by BestObjective as an input to CuckooSearchState.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                state.IterationBestFitness,
+                state.IterationBestFitness, // Use state's iteration best fitness as an input to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
@@ -262,7 +262,7 @@ public sealed class CuckooSearchOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumCuckooSearchIterations",
                 "The configured Cuckoo Search iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -272,18 +272,18 @@ public sealed class CuckooSearchOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of LevyStep.
         double u =
-            MantegnaSigmaBeta15 *
-            StandardNormal(random);
+            MantegnaSigmaBeta15 * // Use the mantegna sigma beta15 as a factor in the product.
+            StandardNormal(random); // Use this value as a factor in the product.
 
         double v =
             StandardNormal(random);
 
         double denominator =
             Math.Pow( // Apply the specified exponent to the supplied base.
-                Math.Abs(v),
+                Math.Abs(v), // Use the magnitude so the sign does not affect this quantity.
                 2.0 / 3.0);
 
-        if (denominator < 1e-15)
+        if (denominator < 1e-15) // Enter this case when the value reaches the lower side of the comparison boundary.
             denominator = 1e-15;
 
         return u / denominator;
@@ -298,12 +298,12 @@ public sealed class CuckooSearchOptimizer :
                 1e-15); // Compare against this second value before choosing the max.
 
         double u2 =
-            random.NextDouble();
+            random.NextDouble(); // Draw the stochastic input from the current random source.
 
         return
             Math.Sqrt( // Take the square root of the expression assembled below.
                 -2.0 * Math.Log(u1)) *
-            Math.Cos(
+            Math.Cos( // Use this value as a factor in the product.
                 2.0 * Math.PI * u2);
     } // End StandardNormal after resolving its result or failure path.
 
@@ -313,25 +313,25 @@ public sealed class CuckooSearchOptimizer :
     { // Prepare the local state needed to produce the result of RankWorstFirst.
         int[] order =
             Enumerable.Range( // Compute order from the inputs supplied in the following call.
-                0,
-                values.Length).ToArray();
+                0, // Use this fixed numeric input at argument 1 of Range.
+                values.Length).ToArray(); // Use values's length as an input to Range.
 
         double[] snapshot =
-            values.ToArray();
+            values.ToArray(); // Materialize the current sequence as an array for subsequent use.
 
-        Array.Sort(
+        Array.Sort( // Order the supplied entries before the next selection or lookup.
             order,
-            (left, right) =>
+            (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
-                if (snapshot[left] == snapshot[right])
+                if (snapshot[left] == snapshot[right]) // Apply the case that requires these values to match.
                     return left.CompareTo(right);
 
                 return sense.IsBetter( // Choose the caller-visible result according to the condition below.
-                    snapshot[left],
-                    snapshot[right])
-                    ? 1
-                    : -1;
-            });
+                    snapshot[left], // Pass the selected entry from snapshot to IsBetter.
+                    snapshot[right]) // Pass the selected entry from snapshot to IsBetter.
+                    ? 1 // Use this value when the preceding condition holds.
+                    : -1; // Use this alternative when the preceding condition fails.
+            }); // Finish supplying the callback before returning from the enclosing call.
 
         return order; // Pass the resulting order back to the caller.
     } // End RankWorstFirst after resolving its result or failure path.
@@ -357,7 +357,7 @@ public sealed class CuckooSearchOptimizer :
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Cuckoo Search requires finite objective values.");
+                "Cuckoo Search requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up CuckooSearchOptimizer.

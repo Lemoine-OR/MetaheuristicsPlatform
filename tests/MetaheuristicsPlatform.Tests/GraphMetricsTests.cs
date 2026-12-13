@@ -12,8 +12,8 @@ public sealed class GraphMetricsTests // Group the scenarios that exercise this 
     { // Set up the input and exercise the contract under test.
         var topology = new FullyConnectedTopology(includeSelf: true);
         var context = new PsoTopologyContext(
-            5,
-            0,
+            5, // Supply this fixed value at argument 1 of PsoTopologyContext.
+            0, // Supply this fixed value at argument 2 of PsoTopologyContext.
             OptimizationSense.Minimize);
 
         NeighborhoodGraph graph = topology.CreateGraph(
@@ -22,12 +22,12 @@ public sealed class GraphMetricsTests // Group the scenarios that exercise this 
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);
 
-        Assert.Equal(1, metrics.ConnectedComponents);
-        Assert.Equal(4, metrics.MinimumDegree);
-        Assert.Equal(4, metrics.MaximumDegree);
-        Assert.Equal(1.0, metrics.Density, 12);
-        Assert.Equal(1, metrics.Diameter);
-        Assert.Equal(1.0, metrics.AveragePathLength, 12);
-        Assert.Equal(1.0, metrics.AverageClusteringCoefficient, 12);
+        Assert.Equal(1, metrics.ConnectedComponents); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(4, metrics.MinimumDegree); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(4, metrics.MaximumDegree); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0, metrics.Density, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, metrics.Diameter); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0, metrics.AveragePathLength, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0, metrics.AverageClusteringCoefficient, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for GraphMetricsTests.

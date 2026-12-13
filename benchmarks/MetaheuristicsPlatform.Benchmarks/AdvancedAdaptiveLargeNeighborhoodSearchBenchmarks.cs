@@ -22,13 +22,13 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
             new AlphaUcbOperatorPairSelectionStrategy( // Compute session from the inputs supplied in the following call.
                 alpha: 0.05) // Set the alpha input explicitly for AlphaUcbOperatorPairSelectionStrategy.
                 .CreateSession(
-                    8,
-                    6,
+                    8, // Use this fixed numeric input at argument 1 of CreateSession.
+                    6, // Use this fixed numeric input at argument 2 of CreateSession.
                     _parameters); // Use the method-specific settings when building the requested state or component.
 
         var random =
             new Xoshiro256StarStarRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
-                123456UL);
+                123456UL); // Supply this fixed value at argument 1 of Xoshiro256StarStarRandomSource.
 
         int checksum =
             0;
@@ -40,9 +40,9 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                     random, // Continue sampling from the stream supplied by the caller.
                     iteration); // Use the current iteration index when determining the next selection.
 
-            checksum +=
-                selection.DestroyIndex +
-                selection.RepairIndex;
+            checksum += // Accumulate this contribution in the checksum.
+                selection.DestroyIndex + // Include this value in the accumulated sum.
+                selection.RepairIndex; // Include this value in the accumulated sum.
 
             session.RecordOutcome(
                 in selection, // Pass selection by read-only reference to RecordOutcome.
@@ -61,13 +61,13 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy()
                 .CreateSession(
-                    8,
-                    6,
+                    8, // Use this fixed numeric input at argument 1 of CreateSession.
+                    6, // Use this fixed numeric input at argument 2 of CreateSession.
                     _parameters); // Use the method-specific settings when building the requested state or component.
 
         var random =
             new Xoshiro256StarStarRandomSource( // Construct the value used for the caller's random stream before invoking its consumers.
-                123456UL);
+                123456UL); // Supply this fixed value at argument 1 of Xoshiro256StarStarRandomSource.
 
         int checksum =
             0;
@@ -79,9 +79,9 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                     random, // Continue sampling from the stream supplied by the caller.
                     iteration); // Use the current iteration index when determining the next selection.
 
-            checksum +=
-                selection.DestroyIndex +
-                selection.RepairIndex;
+            checksum += // Accumulate this contribution in the checksum.
+                selection.DestroyIndex + // Include this value in the accumulated sum.
+                selection.RepairIndex; // Include this value in the accumulated sum.
 
             session.RecordOutcome(
                 in selection, // Pass selection by read-only reference to RecordOutcome.

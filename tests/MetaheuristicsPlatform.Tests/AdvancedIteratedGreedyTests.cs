@@ -188,24 +188,24 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-                0, 3, 1));
+                0, 3, 1)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-                4, 3, 1));
+                4, 3, 1)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-                1, 3, 0));
+                1, 3, 0)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new StagnationEscalatingIteratedGreedyDestructionSizePolicy(
-                1, 3, 1, 0));
+                1, 3, 1, 0)); // Supply this fixed value at argument 1 of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
     } // End the scenario after all assertions have been evaluated.
 
     private static int Select(
-        IIteratedGreedyDestructionSizePolicy policy,
-        int stagnation)
+        IIteratedGreedyDestructionSizePolicy policy, // Receive the policy through the IIteratedGreedyDestructionSizePolicy contract.
+        int stagnation) // Receive the stagnation through the int contract.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new IteratedGreedyDestructionSizeContext( // Construct the value used for the context carrying run state and services before invoking its consumers.
@@ -238,7 +238,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         private readonly int _value;
 
         public ConstantInitial(
-            int value) =>
+            int value) => // Receive the value through the int contract.
             _value = value;
 
         public int Create(
@@ -253,7 +253,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         private readonly List<int> _sizes;
 
         public RecordingDestruction(
-            List<int> sizes) =>
+            List<int> sizes) => // Receive the sizes through the List<int> contract.
             _sizes = sizes;
 
         public int Destroy(
@@ -265,7 +265,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             _sizes.Add(
                 destructionSize); // Use the current destruction size for Add.
 
-            partialSolution -=
+            partialSolution -= // Remove this contribution from the partial solution.
                 destructionSize;
 
             return // Pass the resulting destruction size back to the caller.
@@ -278,7 +278,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     { // Keep scenario setup and checks for WorseningConstruction together.
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
@@ -292,7 +292,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
     { // Keep scenario setup and checks for ImprovingConstruction together.
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
@@ -307,7 +307,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         private readonly List<string> _trace;
 
         public TraceDestruction(
-            List<string> trace) =>
+            List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace;
 
         public int Destroy(
@@ -317,7 +317,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             _trace.Add("destroy");
-            partialSolution -= destructionSize;
+            partialSolution -= destructionSize; // Remove this contribution from the partial solution.
             return destructionSize; // Pass the resulting destruction size back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for TraceDestruction.
@@ -328,12 +328,12 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         private readonly List<string> _trace;
 
         public TracePartialImprovement(
-            List<string> trace) =>
+            List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace;
 
         public void Improve(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -350,17 +350,17 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         private readonly List<string> _trace;
 
         public TraceConstruction(
-            List<string> trace) =>
+            List<string> trace) => // Receive the trace through the List<string> contract.
             _trace = trace;
 
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
             _trace.Add("reconstruct");
-            partialSolution += removedComponents;
+            partialSolution += removedComponents; // Accumulate this contribution in the partial solution.
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for TraceConstruction.
 
@@ -374,14 +374,14 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
         { // Prepare the local state needed to produce the result of Evaluate.
-            if (state.Evaluations < 2)
+            if (state.Evaluations < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
                 return StoppingDecision.Continue(Name);
 
-            if (state.AlgorithmState is not IteratedGreedyState igState ||
-                !double.IsFinite(igState.LastCandidateObjective))
+            if (state.AlgorithmState is not IteratedGreedyState igState || // Reject the invalid input or state before the remaining operation can use it.
+                !double.IsFinite(igState.LastCandidateObjective)) // Allow this alternative condition to satisfy the check.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Stopping criterion received stale Iterated Greedy candidate state.");
+                    "Stopping criterion received stale Iterated Greedy candidate state."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             return StoppingDecision.Stop(Name);

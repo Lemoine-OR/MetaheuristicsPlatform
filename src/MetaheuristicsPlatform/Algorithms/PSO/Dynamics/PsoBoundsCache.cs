@@ -8,8 +8,8 @@ internal sealed class PsoBoundsCache // Cached array form of immutable continuou
     internal PsoBoundsCache(
         IBoundedContinuousSearchSpace searchSpace) // Use the bounds and dimension from the supplied continuous representation.
     { // Establish the initial state of PsoBoundsCache.
-        Lower = searchSpace.LowerBounds.ToArray();
-        Upper = searchSpace.UpperBounds.ToArray();
+        Lower = searchSpace.LowerBounds.ToArray(); // Replace the lower with the value returned by ToArray.
+        Upper = searchSpace.UpperBounds.ToArray(); // Replace the upper with the value returned by ToArray.
     } // Complete PsoBoundsCache construction after its initialization steps.
 
     internal double[] Lower { get; }

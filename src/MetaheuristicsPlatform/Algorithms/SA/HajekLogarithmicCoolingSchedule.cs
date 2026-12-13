@@ -27,12 +27,12 @@ public sealed class HajekLogarithmicCoolingSchedule :
     { // Resolve the requested value from the available inputs and state.
         double denominator =
             Math.Log( // Compute denominator from the inputs supplied in the following call.
-                context.CompletedTemperatureLevels +
-                2.0);
+                context.CompletedTemperatureLevels + // Include this value in the accumulated sum.
+                2.0); // Include this value in the accumulated sum.
 
         return
-            context.InitialTemperature *
-            Math.Log(2.0) /
-            denominator;
+            context.InitialTemperature * // Use this value as a factor in the product.
+            Math.Log(2.0) / // Use this value as a factor in the product.
+            denominator; // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up HajekLogarithmicCoolingSchedule.

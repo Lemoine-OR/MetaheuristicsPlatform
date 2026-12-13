@@ -12,7 +12,7 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
     } # Continue only if this validation guard passes.
 
     $Root =
-        Split-Path `
+        Split-Path <# Separate the requested part of the path for the next file operation. #> `
             -Parent `
             $PSScriptRoot
 } # Complete the actions selected by whether the required text is present.
@@ -63,7 +63,7 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
 } # Return control to the caller after Get-CanonicalTextSha256FromText completes.
 
 function Get-CanonicalTextSha256([string]$Path) { # Keep the work and temporary values for Get-CanonicalTextSha256 local to this helper.
-    $text =
+    $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -113,22 +113,22 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
 } # Return control to the caller after Read-Json completes.
 
 $manifestPath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\v1-compatibility-freeze-manifest.json"
 
 $catalogBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\v1-scientific-catalog-baseline.json"
 
 $apiBaselinePath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\v1-public-api-baseline.json"
 
 $currentCatalogPath =
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -227,7 +227,7 @@ $duplicateCurrentIds =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $currentAlgorithms |
         Group-Object id |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             @($_.Group).Length -ne 1
         }
     ) # Finish collecting the inputs for the next operation.
@@ -381,7 +381,7 @@ if ($documentationParity.IndexOf(
     throw "Documentation parity regressed to a release-specific current-version literal." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "V1 COMPATIBILITY FREEZE GREEN: {0} baseline public signatures preserved; {1} frozen scientific IDs and {2} family IDs remain stable; additive 1.x extensions remain allowed." -f
     @($apiSignatures).Length,
     @($baselineAlgorithms).Length,

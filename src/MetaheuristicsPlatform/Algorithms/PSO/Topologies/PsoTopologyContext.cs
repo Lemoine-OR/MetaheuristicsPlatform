@@ -18,12 +18,12 @@ public sealed class PsoTopologyContext
         long iteration, // Use the current iteration index supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double[]? currentFitness = null, // Use the current fitness supplied by the caller.
-        double[]? personalBestFitness = null,
+        double[]? personalBestFitness = null, // Receive the personal best fitness through the double[]? contract.
         IReadOnlyList<double[]>? positions = null) // Use the particle coordinates supplied by the caller.
     { // Establish the initial state of PsoTopologyContext.
         if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(swarmSize));
+            throw new ArgumentOutOfRangeException(nameof(swarmSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         SwarmSize = swarmSize;
@@ -33,27 +33,27 @@ public sealed class PsoTopologyContext
         _personalBestFitness = personalBestFitness ?? Array.Empty<double>();
         _positions = positions; // Update the particle coordinates for the current search step.
 
-        if (_currentFitness.Length != 0 &&
+        if (_currentFitness.Length != 0 && // Reject the invalid input or state before the remaining operation can use it.
             _currentFitness.Length != swarmSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Current-fitness length must equal swarm size.",
-                nameof(currentFitness));
+                "Current-fitness length must equal swarm size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(currentFitness)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (_personalBestFitness.Length != 0 &&
+        if (_personalBestFitness.Length != 0 && // Reject the invalid input or state before the remaining operation can use it.
             _personalBestFitness.Length != swarmSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Personal-best-fitness length must equal swarm size.",
-                nameof(personalBestFitness));
+                "Personal-best-fitness length must equal swarm size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(personalBestFitness)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (_positions is not null && _positions.Count != swarmSize)
+        if (_positions is not null && _positions.Count != swarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Position count must equal swarm size.",
-                nameof(positions));
+                "Position count must equal swarm size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(positions)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
     } // Complete PsoTopologyContext construction after its initialization steps.
 
@@ -77,10 +77,10 @@ public sealed class PsoTopologyContext
     public double GetCurrentFitness(int particle) // Reads the objective at the current position of a particle.
     { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle);
-        if (!HasCurrentFitness)
+        if (!HasCurrentFitness) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Current fitness is required but was not supplied.");
+                "Current fitness is required but was not supplied."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         return _currentFitness[particle]; // Return the indexed entry from the current fitness to the caller.
@@ -92,10 +92,10 @@ public sealed class PsoTopologyContext
     public double GetPersonalBestFitness(int particle) // Obtains the personal-best fitness recorded for a particle.
     { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle);
-        if (!HasPersonalBestFitness)
+        if (!HasPersonalBestFitness) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Personal-best fitness is required but was not supplied.");
+                "Personal-best fitness is required but was not supplied."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         return _personalBestFitness[particle];
@@ -110,7 +110,7 @@ public sealed class PsoTopologyContext
         if (_positions is null) // Handle missing the particle coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Particle positions are required but were not supplied.");
+                "Particle positions are required but were not supplied."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         return _positions[particle]; // Return the indexed entry from the particle coordinates to the caller.
@@ -118,9 +118,9 @@ public sealed class PsoTopologyContext
 
     private void ValidateParticle(int particle)
     { // Check the preconditions handled by ValidateParticle.
-        if ((uint)particle >= (uint)SwarmSize)
+        if ((uint)particle >= (uint)SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(particle));
+            throw new ArgumentOutOfRangeException(nameof(particle)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PsoTopologyContext.

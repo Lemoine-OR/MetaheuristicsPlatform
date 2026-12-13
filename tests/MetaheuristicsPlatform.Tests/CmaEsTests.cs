@@ -97,7 +97,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 10, // Fix the initial population size for this scenario.
@@ -139,9 +139,9 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     { // Set up the input and exercise the contract under test.
         CmaEsOptimizer created =
             MetaheuristicFactory.Create<CmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.CmaEs);
+                MetaheuristicAlgorithmIds.CmaEs); // Use MetaheuristicAlgorithmIds's cma es as an input to Create.
 
-        Assert.NotNull(created);
+        Assert.NotNull(created); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -152,7 +152,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
-                CreateSphere(2),
+                CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.

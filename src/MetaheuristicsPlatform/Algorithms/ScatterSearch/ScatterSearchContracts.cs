@@ -39,10 +39,10 @@ public sealed class ScatterSearchSubset<TSolution>
     { // Establish the initial state of ScatterSearchSubset.
         ArgumentNullException.ThrowIfNull(members);
 
-        if (members.Count < 2)
+        if (members.Count < 2) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "A Scatter Search combination subset must contain at least two reference points.",
-                nameof(members));
+                "A Scatter Search combination subset must contain at least two reference points.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(members)); // Use the value computed by nameof as an input to ArgumentException.
 
         Members = members;
     } // Complete ScatterSearchSubset construction after its initialization steps.
@@ -220,7 +220,7 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
     { // Establish the initial state of DelegateScatterSearchDiversificationGenerationMethod.
         _generator =
             generator ??
-            throw new ArgumentNullException(nameof(generator));
+            throw new ArgumentNullException(nameof(generator)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchDiversificationGenerationMethod construction after its initialization steps.
 
     /// <summary>Produces candidates for the supplied problem.</summary>
@@ -248,7 +248,7 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
     { // Establish the initial state of DelegateScatterSearchImprovementMethod.
         _improvement =
             improvement ??
-            throw new ArgumentNullException(nameof(improvement));
+            throw new ArgumentNullException(nameof(improvement)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchImprovementMethod construction after its initialization steps.
 
     /// <summary>Applies local improvement to the supplied solution.</summary>
@@ -283,7 +283,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
     { // Establish the initial state of DelegateScatterSearchDistance.
         _distance = // Update the computed distance for the current search step.
             distance ??
-            throw new ArgumentNullException(nameof(distance));
+            throw new ArgumentNullException(nameof(distance)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchDistance construction after its initialization steps.
 
     /// <summary>Measures separation between two candidate solutions.</summary>
@@ -311,7 +311,7 @@ public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
     { // Establish the initial state of DelegateScatterSearchSolutionCombinationMethod.
         _combination =
             combination ??
-            throw new ArgumentNullException(nameof(combination));
+            throw new ArgumentNullException(nameof(combination)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateScatterSearchSolutionCombinationMethod construction after its initialization steps.
 
     /// <summary>Combines members of a reference subset into candidate solutions.</summary>

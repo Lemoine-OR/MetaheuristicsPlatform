@@ -49,7 +49,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
-            SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+            SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = [ LateAcceptanceReferences.BurkeBykov2017 ] // Set the constructed object's references before using it.
     }; // Complete the initialized value before exposing it to subsequent work.
@@ -91,11 +91,11 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
 
         var initialState = new LateAcceptanceState(
             double.NaN,
-            problem.Sense.WorstValue(),
+            problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to LateAcceptanceState.
             double.NaN,
             parameters.HistoryLength, // Use the configured history length for this operation.
-            0,
-            0,0,0,0,0,0,0,0);
+            0, // Supply this fixed value at argument 5 of LateAcceptanceState.
+            0,0,0,0,0,0,0,0); // Supply this fixed value at argument 6 of LateAcceptanceState.
 
         context.Start(initialState);
         double current = context.Evaluate(solution, initialState); // Compute the incumbent solution once for the operations that follow.
@@ -120,12 +120,12 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
 
         long transition = 0;
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(in solution, context.Random, out TMove move))
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 failures++;
                 state = CreateState( // Update the current algorithm state for the current search step.
                     current, // Capture the incumbent solution in the state snapshot.
@@ -134,21 +134,21 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
                     in statistics, // Pass statistics by read-only reference to CreateState.
                     failures); // Carry the computed failures into CreateState.
 
-                if (failures >= parameters.MaximumConsecutiveSamplingFailures)
-                {
+                if (failures >= parameters.MaximumConsecutiveSamplingFailures) // Enter this case when the value reaches the upper side of the comparison boundary.
+                { // Resolve this case immediately instead of running the rest of the operation.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        StoppingDecision.Stop(
+                        StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                             "NeighborhoodExhausted",
                             "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
-                }
+                } // Continue into the remaining work only when this early-return condition does not hold.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
 
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             failures = 0;
             transition++;
@@ -193,9 +193,9 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
     private static LateAcceptanceState CreateState(
         double current, // Use the incumbent solution supplied by the caller.
         double best, // Use the best solution retained so far supplied by the caller.
-        LateAcceptancePolicy policy,
-        in TrajectoryStatisticsAccumulator statistics,
-        int failures) =>
+        LateAcceptancePolicy policy, // Receive the policy through the LateAcceptancePolicy contract.
+        in TrajectoryStatisticsAccumulator statistics, // Receive the statistics through the TrajectoryStatisticsAccumulator contract.
+        int failures) => // Receive the failures through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             current, // Initialize the constructed value using the incumbent solution.
             best, // Initialize the constructed value using the best solution retained so far.

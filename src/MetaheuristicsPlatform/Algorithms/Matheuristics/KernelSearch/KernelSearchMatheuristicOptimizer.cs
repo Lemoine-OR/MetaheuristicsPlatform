@@ -25,7 +25,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -81,7 +81,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
         MatheuristicPoint relaxation =
             relaxationResult.Point ??
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Kernel Search relaxation returned no point.");
+                "Kernel Search relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         List<int[]> buckets =
             BuildKernelBuckets( // Compute buckets from the inputs supplied in the following call.
@@ -89,11 +89,11 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 relaxation,
                 parameters.KernelSize, // Use the configured kernel size for this operation.
                 parameters.BucketSize, // Use the configured bucket size for this operation.
-                out HashSet<int> kernel);
+                out HashSet<int> kernel); // Receive the kernel produced by BuildKernelBuckets in this scope.
 
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
-        foreach (int[] bucket in buckets)
+        foreach (int[] bucket in buckets) // Process each bucket from the supplied sequence.
         { // Handle the current bucket from the input sequence.
             HashSet<int> allowed =
                 new(kernel); // Construct the value used for allowed before invoking its consumers.
@@ -120,12 +120,12 @@ public sealed class KernelSearchMatheuristicOptimizer :
             MatheuristicPoint candidate =
                 exactResult.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Kernel Search exact solve returned no point.");
+                    "Kernel Search exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
                 best = candidate; // Update the best solution retained so far for the current search step.
 
-            foreach (int active in
+            foreach (int active in // Process each active from the supplied sequence.
                 ExactRepairToolkit.ActiveBinaryIndices(
                     domain,
                     candidate)) // Pass the candidate solution to ActiveBinaryIndices.
@@ -143,8 +143,8 @@ public sealed class KernelSearchMatheuristicOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static List<int[]> BuildKernelBuckets(
-        IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint relaxation,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
+        MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
         int kernelSize, // Use the caller's kernel size to scope this operation.
         int bucketSize, // Use the caller's bucket size to scope this operation.
         out HashSet<int> kernel) // Return the kernel through this output parameter.
@@ -154,20 +154,20 @@ public sealed class KernelSearchMatheuristicOptimizer :
 
         int[] ranked =
             binary.OrderByDescending( // Compute ranked from the inputs supplied in the following call.
-                    index =>
+                    index => // Supply a callback that the enclosing operation invokes with its current input.
                         relaxation.Values[index])
                 .ThenBy(
-                    index =>
+                    index => // Supply a callback that the enclosing operation invokes with its current input.
                         relaxation.ReducedCosts.Count ==
                             domain.VariableKinds.Count
-                            ? Math.Abs(
-                                relaxation.ReducedCosts[index])
-                            : 0.0)
+                            ? Math.Abs( // Use this value when the preceding condition holds.
+                                relaxation.ReducedCosts[index]) // Pass the selected entry from relaxation.ReducedCosts to Abs.
+                            : 0.0) // Use this alternative when the preceding condition fails.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         kernel =
             new HashSet<int>(
-                ranked.Take(
+                ranked.Take( // Use the value computed by Take as an input to HashSet<int>.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         kernelSize, // Use this as the first value in the min comparison.
                         ranked.Length))); // Compare against this second value before choosing the min.
@@ -176,7 +176,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
 
         int offset = kernel.Count;
 
-        while (offset < ranked.Length)
+        while (offset < ranked.Length) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             int[] bucket =
                 ranked.Skip(offset)
@@ -184,10 +184,10 @@ public sealed class KernelSearchMatheuristicOptimizer :
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             buckets.Add(bucket);
-            offset += bucket.Length;
+            offset += bucket.Length; // Accumulate this contribution in the offset.
         } // Return to the condition before attempting another pass.
 
-        if (buckets.Count == 0)
+        if (buckets.Count == 0) // Apply the case that requires these values to match.
             buckets.Add(Array.Empty<int>());
 
         return buckets; // Pass the resulting buckets back to the caller.

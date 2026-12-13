@@ -15,7 +15,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
         Func<int, int, double> weight) // Fixed weight supplied by the informer policy.
     { // Establish the initial state of FixedInformerWeightProvider.
         _weight = weight ?? // Update the configured weight data for the current search step.
-            throw new ArgumentNullException(nameof(weight));
+            throw new ArgumentNullException(nameof(weight)); // Supply the fallback when the preferred value is unavailable.
     } // Complete FixedInformerWeightProvider construction after its initialization steps.
 
     /// <summary>Writes weights for the selected informers into caller-supplied storage.</summary>
@@ -31,24 +31,24 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
     { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
-        if (weights.Length != informers.Length)
+        if (weights.Length != informers.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Weight buffer length must equal informer count.",
-                nameof(weights));
+                "Weight buffer length must equal informer count.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(weights)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         for (int i = 0; i < informers.Length; i++) // Visit each element of informers in index order.
         { // Process the current item selected by the i index.
             double value = _weight(
                 particle, // Pass the index of the particle being processed to _weight.
-                informers[i]);
+                informers[i]); // Pass the selected entry from informers to _weight.
 
-            if (!double.IsFinite(value) ||
+            if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
                 value < 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Informer weights must be finite and non-negative.");
+                    "Informer weights must be finite and non-negative."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             weights[i] = value; // Write the indexed entry from the configured weight data into its indexed slot.

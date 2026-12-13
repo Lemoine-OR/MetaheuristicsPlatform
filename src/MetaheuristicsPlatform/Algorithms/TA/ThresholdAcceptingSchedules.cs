@@ -13,11 +13,11 @@ public enum ThresholdAcceptingScheduleKind // Built-in monotone Threshold Accept
 
 /// <summary>Context supplied when a threshold level is completed.</summary>
 public readonly record struct ThresholdAcceptingScheduleContext(
-    long CompletedThresholdLevels,
-    long AttemptedTransitions,
-    long AcceptedTransitions,
-    double InitialThreshold,
-    double CurrentThreshold);
+    long CompletedThresholdLevels, // Receive the completed threshold levels through the long contract.
+    long AttemptedTransitions, // Receive the attempted transitions through the long contract.
+    long AcceptedTransitions, // Receive the accepted transitions through the long contract.
+    double InitialThreshold, // Receive the initial threshold through the double contract.
+    double CurrentThreshold); // Receive the current threshold through the double contract.
 
 /// <summary>Produces the threshold for the next trajectory level.</summary>
 public interface IThresholdAcceptingSchedule // Produces the threshold for the next trajectory level.
@@ -41,11 +41,11 @@ public sealed class LinearThresholdSchedule :
     public LinearThresholdSchedule( // Initializes the component with the supplied settings.
         double decrement) // Amount subtracted at each threshold update.
     { // Establish the initial state of LinearThresholdSchedule.
-        if (!double.IsFinite(decrement) ||
+        if (!double.IsFinite(decrement) || // Reject the invalid input or state before the remaining operation can use it.
             decrement <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(decrement));
+                nameof(decrement)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Decrement =
@@ -63,7 +63,7 @@ public sealed class LinearThresholdSchedule :
         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
             0.0, // Use this as the first value in the max comparison.
             context.CurrentThreshold - // Compare against this second value before choosing the max.
-            Decrement);
+            Decrement); // Subtract the decrement from the first term.
 } // End the scope of the members that make up LinearThresholdSchedule.
 
 /// <summary>
@@ -78,12 +78,12 @@ public sealed class GeometricThresholdSchedule :
     public GeometricThresholdSchedule( // Initializes the component with the supplied settings.
         double alpha) // Coefficient supplied to the policy's update rule.
     { // Establish the initial state of GeometricThresholdSchedule.
-        if (!double.IsFinite(alpha) ||
+        if (!double.IsFinite(alpha) || // Reject the invalid input or state before the remaining operation can use it.
             alpha <= 0.0 ||
             alpha >= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(alpha));
+                nameof(alpha)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Alpha =
@@ -98,8 +98,8 @@ public sealed class GeometricThresholdSchedule :
     /// <returns>The proposed acceptance threshold.</returns>
     public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
         in ThresholdAcceptingScheduleContext context) => // Search state used by this operation.
-        context.CurrentThreshold *
-        Alpha;
+        context.CurrentThreshold * // Use this value as a factor in the product.
+        Alpha; // Use the alpha as a factor in the product.
 } // End the scope of the members that make up GeometricThresholdSchedule.
 
 /// <summary>
@@ -124,14 +124,14 @@ public sealed class ExplicitThresholdSchedule :
     { // Establish the initial state of ExplicitThresholdSchedule.
         ArgumentNullException.ThrowIfNull(thresholds);
 
-        _thresholds =
-            thresholds.ToArray();
+        _thresholds = // Replace the thresholds with the value returned by ToArray.
+            thresholds.ToArray(); // Materialize the current sequence as an array for subsequent use.
 
-        if (_thresholds.Length == 0)
+        if (_thresholds.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "At least one explicit threshold is required.",
-                nameof(thresholds));
+                "At least one explicit threshold is required.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(thresholds)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         double previous =
@@ -144,19 +144,19 @@ public sealed class ExplicitThresholdSchedule :
             double threshold = // Read the decision threshold from the relevant indexed position.
                 _thresholds[i];
 
-            if (!double.IsFinite(threshold) ||
+            if (!double.IsFinite(threshold) || // Reject the invalid input or state before the remaining operation can use it.
                 threshold < 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(thresholds),
-                    "Explicit thresholds must be finite and non-negative.");
+                    nameof(thresholds), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                    "Explicit thresholds must be finite and non-negative."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Keep the validation failure inside the guard condition.
 
-            if (threshold > previous)
+            if (threshold > previous) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Explicit thresholds must be non-increasing.",
-                    nameof(thresholds));
+                    "Explicit thresholds must be non-increasing.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(thresholds)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             previous =

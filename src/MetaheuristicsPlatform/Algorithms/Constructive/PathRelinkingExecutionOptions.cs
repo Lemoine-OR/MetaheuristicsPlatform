@@ -34,10 +34,10 @@ public enum PathRelinkingMoveSelectionStrategy // Move-selection policy inside a
 /// <see cref="PathFraction"/> because the literature applies it to multiple directions.
 /// </summary>
 public readonly record struct PathRelinkingExecutionOptions(
-    PathRelinkingDirectionStrategy Direction,
-    PathRelinkingMoveSelectionStrategy MoveSelection,
-    double PathFraction,
-    double GreedyRandomizedAlpha)
+    PathRelinkingDirectionStrategy Direction, // Receive the direction through the PathRelinkingDirectionStrategy contract.
+    PathRelinkingMoveSelectionStrategy MoveSelection, // Receive the move selection through the PathRelinkingMoveSelectionStrategy contract.
+    double PathFraction, // Receive the path fraction through the double contract.
+    double GreedyRandomizedAlpha) // Receive the greedy randomized alpha through the double contract.
 { // Keep the implementation and owned state for PathRelinkingExecutionOptions within this type.
     /// <summary>Canonical v0.30.x behavior.</summary>
     public static PathRelinkingExecutionOptions CanonicalForward { get; } =
@@ -56,28 +56,28 @@ public readonly record struct PathRelinkingExecutionOptions(
     /// <summary>Validates the execution policy.</summary>
     public void Validate() // Validates the execution policy.
     { // Check the preconditions handled by Validate.
-        if (!Enum.IsDefined(Direction))
+        if (!Enum.IsDefined(Direction)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(Direction));
+            throw new ArgumentOutOfRangeException(nameof(Direction)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!Enum.IsDefined(MoveSelection))
+        if (!Enum.IsDefined(MoveSelection)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MoveSelection));
+            throw new ArgumentOutOfRangeException(nameof(MoveSelection)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(PathFraction) ||
+        if (!double.IsFinite(PathFraction) || // Reject the invalid input or state before the remaining operation can use it.
             PathFraction <= 0.0 ||
             PathFraction > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(PathFraction));
+            throw new ArgumentOutOfRangeException(nameof(PathFraction)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(GreedyRandomizedAlpha) ||
+        if (!double.IsFinite(GreedyRandomizedAlpha) || // Reject the invalid input or state before the remaining operation can use it.
             GreedyRandomizedAlpha < 0.0 ||
             GreedyRandomizedAlpha > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(GreedyRandomizedAlpha));
+            throw new ArgumentOutOfRangeException(nameof(GreedyRandomizedAlpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PathRelinkingExecutionOptions.

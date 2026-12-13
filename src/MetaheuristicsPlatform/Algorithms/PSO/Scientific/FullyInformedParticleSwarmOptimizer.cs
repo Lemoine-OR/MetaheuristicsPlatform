@@ -57,7 +57,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("FIPS requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("FIPS requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -126,17 +126,17 @@ public sealed class FullyInformedParticleSwarmOptimizer :
 
                     for (int informer = 0; informer < n; informer++)
                     { // Process the current item selected by the informer index.
-                        attraction +=
-                            coefficientPerInformer *
-                            context.Random.NextDouble() *
-                            (personalBest[informer][d] - current);
+                        attraction += // Accumulate this contribution in the attraction.
+                            coefficientPerInformer * // Use the coefficient per informer as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (personalBest[informer][d] - current); // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing informer.
 
                     velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                        coefficients.PreviousVelocityMultiplier *
+                        coefficients.PreviousVelocityMultiplier * // Use this value as a factor in the product.
                             velocities[particle][d] + // Use the indexed entry from the indexed entry from the particle velocity data in the multiplicative term.
-                        coefficients.AttractionMultiplier *
-                            attraction;
+                        coefficients.AttractionMultiplier * // Use this value as a factor in the product.
+                            attraction; // Use the attraction as a factor in the product.
 
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
@@ -164,7 +164,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop("MaximumFipsIterations", "The configured FIPS iteration limit was reached."),
+            StoppingDecision.Stop("MaximumFipsIterations", "The configured FIPS iteration limit was reached."), // Use the value computed by Stop as an input to Complete.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -186,6 +186,6 @@ public sealed class FullyInformedParticleSwarmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("FIPS requires finite objective values.");
+            throw new InvalidOperationException("FIPS requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up FullyInformedParticleSwarmOptimizer.

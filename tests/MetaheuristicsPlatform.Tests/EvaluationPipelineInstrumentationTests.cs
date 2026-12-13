@@ -16,22 +16,22 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
                 new EvaluationCharacteristics(false),
                 repair: // Set the repair input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionRepair<MutableSolution>(
-                        static (solution, _) =>
+                        static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value++;
                             return true;
                         }),
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
-                        static (solution, _) =>
+                        static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
                             solution.Value++;
                             return true;
@@ -61,18 +61,18 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
         EvaluationPipelineMetricsSnapshot snapshot =
             metrics.Snapshot();
 
-        Assert.Equal(7.0, result.Fitness);
-        Assert.Equal(7, candidate);
-        Assert.Equal(1, snapshot.EvaluationCount);
-        Assert.Equal(1, snapshot.RepairCount);
-        Assert.Equal(1, snapshot.ImprovementCount);
-        Assert.Equal(1, snapshot.FeedbackCount);
-        Assert.True(snapshot.TotalTicks > 0);
-        Assert.True(snapshot.DecodeTicks >= 0);
-        Assert.True(snapshot.RepairTicks >= 0);
-        Assert.True(snapshot.ImproveTicks >= 0);
-        Assert.True(snapshot.EvaluateTicks >= 0);
-        Assert.True(snapshot.FeedbackTicks >= 0);
+        Assert.Equal(7.0, result.Fitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(7, candidate); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, snapshot.EvaluationCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, snapshot.RepairCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, snapshot.ImprovementCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, snapshot.FeedbackCount); // Compare the observed result with the fixture's expectation.
+        Assert.True(snapshot.TotalTicks > 0); // Require the predicate for this scenario to hold.
+        Assert.True(snapshot.DecodeTicks >= 0); // Require the predicate for this scenario to hold.
+        Assert.True(snapshot.RepairTicks >= 0); // Require the predicate for this scenario to hold.
+        Assert.True(snapshot.ImproveTicks >= 0); // Require the predicate for this scenario to hold.
+        Assert.True(snapshot.EvaluateTicks >= 0); // Require the predicate for this scenario to hold.
+        Assert.True(snapshot.FeedbackTicks >= 0); // Require the predicate for this scenario to hold.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             1, // Supply the expected value from the fixture's contract.
             metrics // Read the observed result to compare against the expectation.
@@ -94,9 +94,9 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
         EvaluationPipelineMetricsSnapshot snapshot =
             metrics.Snapshot();
 
-        Assert.Equal(0, snapshot.CacheHitCount);
-        Assert.Equal(0, snapshot.CacheMissCount);
-        Assert.Equal(0, snapshot.EvaluationCount);
+        Assert.Equal(0, snapshot.CacheHitCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, snapshot.CacheMissCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, snapshot.EvaluationCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class MutableSolution

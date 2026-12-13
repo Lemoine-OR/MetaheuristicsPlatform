@@ -52,7 +52,7 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
         var streams =
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
-                20260814UL,
+                20260814UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -79,14 +79,14 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
                     target); // Pass the target candidate index to GetTrial.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                trial.DifferentialWeight,
-                0.1,
-                1.0);
+                trial.DifferentialWeight, // Use trial's differential weight as an input to InRange.
+                0.1, // Use this fixed numeric input at argument 2 of InRange.
+                1.0); // Use this fixed numeric input at argument 3 of InRange.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                trial.CrossoverProbability,
-                0.0,
-                1.0);
+                trial.CrossoverProbability, // Use trial's crossover probability as an input to InRange.
+                0.0, // Use this fixed numeric input at argument 2 of InRange.
+                1.0); // Use this fixed numeric input at argument 3 of InRange.
 
             observedChangedF |=
                 trial.DifferentialWeight != 0.5;
@@ -117,20 +117,20 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
 
         var acceptedTrial =
             new DeControlParameters( // Construct the value used for accepted trial before invoking its consumers.
-                0.25,
-                0.35);
+                0.25, // Supply this fixed value at argument 1 of DeControlParameters.
+                0.35); // Supply this fixed value at argument 2 of DeControlParameters.
 
         var rejectedTrial =
             new DeControlParameters( // Construct the value used for rejected trial before invoking its consumers.
-                0.75,
-                0.15);
+                0.75, // Supply this fixed value at argument 1 of DeControlParameters.
+                0.15); // Supply this fixed value at argument 2 of DeControlParameters.
 
         buffers.SetTrial(
-            0,
+            0, // Use this fixed numeric input at argument 1 of SetTrial.
             in acceptedTrial); // Pass acceptedTrial by read-only reference to SetTrial.
 
         buffers.SetTrial(
-            1,
+            1, // Use this fixed numeric input at argument 1 of SetTrial.
             in rejectedTrial); // Pass rejectedTrial by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -144,13 +144,13 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new DeSelectionFeedback(
-                    0,
+                    0, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: true, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 9.0, // Set the trial fitness input explicitly for DeSelectionFeedback.
                     Improvement: 1.0), // Set the improvement input explicitly for DeSelectionFeedback.
                 new DeSelectionFeedback(
-                    1,
+                    1, // Supply this fixed value at argument 1 of DeSelectionFeedback.
                     Accepted: false, // Set the accepted input explicitly for DeSelectionFeedback.
                     ParentFitness: 10.0, // Set the parent fitness input explicitly for DeSelectionFeedback.
                     TrialFitness: 11.0, // Set the trial fitness input explicitly for DeSelectionFeedback.

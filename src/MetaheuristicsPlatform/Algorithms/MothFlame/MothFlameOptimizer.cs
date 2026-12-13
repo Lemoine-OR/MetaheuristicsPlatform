@@ -57,7 +57,7 @@ public sealed class MothFlameOptimizer :
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "MFO requires ISpanContinuousOptimizationProblem.");
+                "MFO requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
         IBoundedContinuousSearchSpace searchSpace =
             continuousProblem.SearchSpace;
@@ -66,7 +66,7 @@ public sealed class MothFlameOptimizer :
         int n = parameters.PopulationSize;
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
-            throw new InvalidOperationException("MFO requires a positive dimension.");
+            throw new InvalidOperationException("MFO requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         double[][] moths = CreatePopulation(n, dimension);
         double[][] nextMoths = CreatePopulation(n, dimension);
@@ -86,12 +86,12 @@ public sealed class MothFlameOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new MothFlameOptimizerState(
-            0,
+            0, // Supply this fixed value at argument 1 of MothFlameOptimizerState.
             MothFlameOptimizerPhase.Initialization,
             n, // Carry the computed n into MothFlameOptimizerState.
             n, // Carry the computed n into MothFlameOptimizerState.
-            -1.0,
-            null);
+            -1.0, // Supply this fixed value at argument 5 of MothFlameOptimizerState.
+            null); // Supply this fixed value at argument 6 of MothFlameOptimizerState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -122,16 +122,16 @@ public sealed class MothFlameOptimizer :
 
             int flameCount = Math.Clamp( // Track the flame count separately from the candidate data.
                 (int)Math.Round( // Project this proposed value into the permitted interval.
-                    n -
+                    n - // Use this value as the starting value of the difference.
                     iteration * // Use the current iteration index in the multiplicative term.
-                    ((n - 1.0) / parameters.MaximumIterations),
-                    MidpointRounding.AwayFromZero),
+                    ((n - 1.0) / parameters.MaximumIterations), // Use this value as a factor in the product.
+                    MidpointRounding.AwayFromZero), // Use MidpointRounding's away from zero as an input to Round.
                 1, // Supply the smallest value admitted by the projection.
                 n); // Supply the largest value admitted by the projection.
 
             double a =
-                -1.0 -
-                (double)iteration /
+                -1.0 - // Use this value as the starting value of the difference.
+                (double)iteration / // Use this value as the numerator.
                 parameters.MaximumIterations; // Use the configured iteration limit as the normalization divisor.
 
             state = new MothFlameOptimizerState( // Update the current algorithm state for the current search step.
@@ -151,19 +151,19 @@ public sealed class MothFlameOptimizer :
                 { // Process the current item selected by the d index.
                     double distance = // Compute the computed distance once for the operations that follow.
                         Math.Abs( // Compute the computed distance using the operation and inputs below.
-                            flames[flameIndex][d] -
-                            moths[i][d]);
+                            flames[flameIndex][d] - // Use this value as the starting value of the difference.
+                            moths[i][d]); // Subtract this value from the first term.
 
                     double tau =
-                        (a - 1.0) *
-                        context.Random.NextDouble() +
-                        1.0;
+                        (a - 1.0) * // Use this value as a factor in the product.
+                        context.Random.NextDouble() + // Draw the stochastic input from the current random source.
+                        1.0; // Include this value in the accumulated sum.
 
                     nextMoths[i][d] = // Store this step's value in the selected entry of nextMoths[i].
                         distance * // Use the computed distance in the multiplicative term.
-                        Math.Exp(parameters.SpiralConstant * tau) *
-                        Math.Cos(2.0 * Math.PI * tau) +
-                        flames[flameIndex][d];
+                        Math.Exp(parameters.SpiralConstant * tau) * // Use this value as a factor in the product.
+                        Math.Cos(2.0 * Math.PI * tau) + // Use this value as a factor in the product.
+                        flames[flameIndex][d]; // Include this value in the accumulated sum.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(nextMoths[i]);
@@ -200,7 +200,7 @@ public sealed class MothFlameOptimizer :
                 flameObjectives[0]);
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                state.BestFlameFitness,
+                state.BestFlameFitness, // Use state's best flame fitness as an input to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
@@ -211,7 +211,7 @@ public sealed class MothFlameOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumMothFlameIterations",
                 "The configured MFO iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -226,10 +226,10 @@ public sealed class MothFlameOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static void InitializeFlames(
-        double[][] moths,
+        double[][] moths, // Receive the moths through the double[][] contract.
         double[] objectives, // Use the objective coordinates supplied by the caller.
-        double[][] flames,
-        double[] flameObjectives,
+        double[][] flames, // Receive the flames through the double[][] contract.
+        double[] flameObjectives, // Receive the flame objectives through the double[] contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Prepare the state consumed by the first search update.
@@ -244,12 +244,12 @@ public sealed class MothFlameOptimizer :
     } // End initialization after setting up the initial search state.
 
     private static void MergeAndSelectFlames(
-        double[][] moths,
+        double[][] moths, // Receive the moths through the double[][] contract.
         double[] objectives, // Use the objective coordinates supplied by the caller.
-        double[][] flames,
-        double[] flameObjectives,
-        double[][] merged,
-        double[] mergedObjectives,
+        double[][] flames, // Receive the flames through the double[][] contract.
+        double[] flameObjectives, // Receive the flame objectives through the double[] contract.
+        double[][] merged, // Receive the merged through the double[][] contract.
+        double[] mergedObjectives, // Receive the merged objectives through the double[] contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Limit intermediate state for MergeAndSelectFlames to the current operation.
@@ -280,17 +280,17 @@ public sealed class MothFlameOptimizer :
         int[] order = Enumerable.Range(0, values.Length).ToArray();
         double[] snapshot = values.ToArray();
 
-        Array.Sort(
+        Array.Sort( // Order the supplied entries before the next selection or lookup.
             order,
-            (left, right) =>
+            (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
-                if (snapshot[left] == snapshot[right])
+                if (snapshot[left] == snapshot[right]) // Apply the case that requires these values to match.
                     return left.CompareTo(right);
 
                 return sense.IsBetter(snapshot[left], snapshot[right]) // Choose the caller-visible result according to the condition below.
-                    ? -1
-                    : 1;
-            });
+                    ? -1 // Use this value when the preceding condition holds.
+                    : 1; // Use this alternative when the preceding condition fails.
+            }); // Finish supplying the callback before returning from the enclosing call.
 
         return order; // Pass the resulting order back to the caller.
     } // End RankBestFirst after resolving its result or failure path.
@@ -298,6 +298,6 @@ public sealed class MothFlameOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("MFO requires finite objective values.");
+            throw new InvalidOperationException("MFO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up MothFlameOptimizer.

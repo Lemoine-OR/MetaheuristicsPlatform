@@ -56,23 +56,23 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem.Sense != OptimizationSense.Minimize)
+        if (problem.Sense != OptimizationSense.Minimize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "This published Harmony Search variant is implemented for minimization only.");
+                "This published Harmony Search variant is implemented for minimization only."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Improved Harmony Search Based on Differential Mutation Operator requires ISpanContinuousOptimizationProblem.");
+                "Improved Harmony Search Based on Differential Mutation Operator requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new InvalidOperationException("Positive dimension required.");
+            throw new InvalidOperationException("Positive dimension required."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         int harmonyMemorySize = parameters.HarmonyMemorySize;
@@ -163,10 +163,10 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
                 problem.Sense.IsBetter(candidateObjective, replacedObjective);
 
             if (replacedWorst)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
                 objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = FindBestIndex(objectiveValues, problem.Sense); // Refresh the best index before downstream comparisons or updates.
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
@@ -194,7 +194,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumImprovedHarmonySearchDifferentialMutationImprovisations",
                 "The configured scientific Harmony Search improvisation limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -202,13 +202,13 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
 
     private static void ImproviseHarmony(
-        double[][] harmonyMemory,
+        double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         double[] objectiveValues, // Use the objective coordinates supplied by the caller.
-        Span<double> destination,
+        Span<double> destination, // Receive the destination through the Span<double> contract.
         ImprovedHarmonySearchDifferentialMutationParameters parameters, // Use the method-specific settings supplied by the caller.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        int improvisation)
+        int improvisation) // Receive the improvisation through the int contract.
     { // Limit intermediate state for ImproviseHarmony to the current operation.
         _ = objectiveValues;
         _ = improvisation;
@@ -218,20 +218,20 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
 
         for (int coordinate = 0; coordinate < destination.Length; coordinate++) // Visit each element of destination in index order.
         { // Process the current item selected by the coordinate index.
-            if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate)
+            if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 int j = random.NextInt32(harmonyMemory.Length);
                 int r1;
                 do
                 { // Attempt the work before checking whether another pass is needed.
-                    r1 = random.NextInt32(harmonyMemory.Length);
+                    r1 = random.NextInt32(harmonyMemory.Length); // Replace the r1 with the value returned by NextInt32.
                 } // Evaluate the continuation rule after completing this attempt.
                 while (r1 == j);
 
                 int r2;
                 do
                 { // Attempt the work before checking whether another pass is needed.
-                    r2 = random.NextInt32(harmonyMemory.Length);
+                    r2 = random.NextInt32(harmonyMemory.Length); // Replace the r2 with the value returned by NextInt32.
                 } // Evaluate the continuation rule after completing this attempt.
                 while (r2 == j || r2 == r1);
 
@@ -239,17 +239,17 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
                 double scaleFactor = 0.6 + (0.4 * random.NextDouble());
 
                 destination[coordinate] = // Store this step's value in the selected entry of destination.
-                    harmonyMemory[j][coordinate] +
-                    scaleFactor *
-                    (harmonyMemory[r1][coordinate] -
-                     harmonyMemory[r2][coordinate]);
+                    harmonyMemory[j][coordinate] + // Include this value in the accumulated sum.
+                    scaleFactor * // Use the scale factor as a factor in the product.
+                    (harmonyMemory[r1][coordinate] - // Use this value as a factor in the product.
+                     harmonyMemory[r2][coordinate]); // Subtract this value from the first term.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 destination[coordinate] = // Store this step's value in the selected entry of destination.
                     lower[coordinate] + // Include the indexed entry from the lower bound as an additive contribution.
-                    random.NextDouble() *
-                    (upper[coordinate] - lower[coordinate]);
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (upper[coordinate] - lower[coordinate]); // Use this value as a factor in the product.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing coordinate.
 
@@ -292,7 +292,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationOptimizer :
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Harmony Search variant requires finite objective values.");
+                "Harmony Search variant requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 

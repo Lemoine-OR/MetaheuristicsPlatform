@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 function Get-DocumentationTextWithoutCodeFences(
     [string]$Path) {
 
-    $text =
+    $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $Path,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -68,15 +68,15 @@ if (@(Get-InvalidDoxygenMathEscapes $invalidFixture).Count -lt 2) { # Check the 
 
 $files =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Join-Path $Root "docs\mainpage.md"
+        Join-Path $Root "docs\mainpage.md" # Resolve the child location relative to the selected base path.
     ) +
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
             -Filter "*.md" | # Limit the enumerated inputs to files matching this filter.
-        ForEach-Object {
+        ForEach-Object { # Apply the following mapping to each pipeline input.
             $_.FullName
         }
     ) # Finish collecting the inputs for the next operation.
@@ -86,7 +86,7 @@ foreach ($path in $files) { # Process the current source or artifact path before
         continue
     } # Complete the actions selected by the path existence check.
 
-    $text =
+    $text = # Keep the current input text available for the checks or transformations below.
         Get-DocumentationTextWithoutCodeFences `
             -Path $path # Use this path as the location for the file operation.
 
@@ -108,6 +108,6 @@ foreach ($path in $files) { # Process the current source or artifact path before
     } # Complete the actions selected by the number of matches.
 } # Complete the work for the current source or artifact path before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

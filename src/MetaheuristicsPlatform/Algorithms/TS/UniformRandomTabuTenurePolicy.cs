@@ -20,15 +20,15 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
         int minimumTenure, // Lower bound on the tabu tenure.
         int maximumTenure) // Upper bound on the tabu tenure.
     { // Establish the initial state of UniformRandomTabuTenurePolicy.
-        if (minimumTenure <= 0)
+        if (minimumTenure <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(minimumTenure));
+            throw new ArgumentOutOfRangeException(nameof(minimumTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (maximumTenure < minimumTenure ||
+        if (maximumTenure < minimumTenure || // Reject the invalid input or state before the remaining operation can use it.
             maximumTenure == int.MaxValue)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maximumTenure));
+            throw new ArgumentOutOfRangeException(nameof(maximumTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         MinimumTenure = minimumTenure;

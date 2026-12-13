@@ -23,13 +23,13 @@ public sealed class DePopulationBuffers
         if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(populationSize));
+                nameof(populationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(dimension));
+                nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         PopulationSize = populationSize;
@@ -37,14 +37,14 @@ public sealed class DePopulationBuffers
 
         int vectorCount = // Track the vector count separately from the candidate data.
             checked(
-                populationSize *
+                populationSize * // Use the active population size as a factor in the product.
                 dimension); // Use the number of decision coordinates in the multiplicative term.
 
         _population = // Update the parent population for the current search step.
             GC.AllocateUninitializedArray<double>(
                 vectorCount); // Use the current vector count for AllocateUninitializedArray.
 
-        _trialPopulation =
+        _trialPopulation = // Replace the trial population with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 vectorCount); // Use the current vector count for AllocateUninitializedArray.
 
@@ -176,11 +176,11 @@ public sealed class DePopulationBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void ValidateTarget(int target)
     { // Check the preconditions handled by ValidateTarget.
-        if ((uint)target >=
-            (uint)PopulationSize)
+        if ((uint)target >= // Reject the invalid input or state before the remaining operation can use it.
+            (uint)PopulationSize) // Use this value on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(target));
+                nameof(target)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up DePopulationBuffers.

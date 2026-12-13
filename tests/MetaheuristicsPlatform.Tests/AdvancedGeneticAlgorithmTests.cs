@@ -32,10 +32,10 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             GeneticAlgorithmComponentIds.SteadyStateReplacement
         ];
 
-        Assert.Equal(ids.Length, ids.Distinct().Count());
+        Assert.Equal(ids.Length, ids.Distinct().Count()); // Compare the observed result with the fixture's expectation.
         Assert.All(ids, id => Assert.StartsWith("ga.", id));
-        Assert.Equal("ga.crossover.pmx", GeneticAlgorithmComponentIds.PartiallyMappedCrossover);
-        Assert.Equal("ga.crossover.ox1", GeneticAlgorithmComponentIds.OrderCrossover);
+        Assert.Equal("ga.crossover.pmx", GeneticAlgorithmComponentIds.PartiallyMappedCrossover); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("ga.crossover.ox1", GeneticAlgorithmComponentIds.OrderCrossover); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -46,11 +46,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int selected =
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
-                Population(9.0, 1.0, 5.0, 2.0),
+                Population(9.0, 1.0, 5.0, 2.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource(ints: [1]));
 
-        Assert.Equal(3, selected);
+        Assert.Equal(3, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,11 +61,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int selected =
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
-                Population(9.0, 1.0, 5.0, 2.0),
+                Population(9.0, 1.0, 5.0, 2.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ScriptedRandomSource(ints: [0]));
 
-        Assert.Equal(0, selected);
+        Assert.Equal(0, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -76,11 +76,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int selected =
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
-                Population(10.0, 1.0, 5.0),
+                Population(10.0, 1.0, 5.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.0]));
 
-        Assert.Equal(1, selected);
+        Assert.Equal(1, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -91,11 +91,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int selected =
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
-                Population(10.0, 1.0, 5.0),
+                Population(10.0, 1.0, 5.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.0]));
 
-        Assert.Equal(0, selected);
+        Assert.Equal(0, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -106,11 +106,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int selected =
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
-                Population(-1000000.0, -2.0, -1.0),
+                Population(-1000000.0, -2.0, -1.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.0]));
 
-        Assert.Equal(2, selected);
+        Assert.Equal(2, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -122,11 +122,11 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int selected =
             selector.SelectParent( // Compute selected from the inputs supplied in the following call.
-                Population(100.0, -100.0, 0.0),
+                Population(100.0, -100.0, 0.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource(doubles: [0.9]));
 
-        Assert.Equal(2, selected);
+        Assert.Equal(2, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -136,9 +136,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new ExplicitFitnessProportionateGeneticParentSelectionMethod<int>( // Construct the value used for selector before invoking its consumers.
                 (member, sense) => -1.0);
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
             selector.SelectParent(
-                Population(1.0, 2.0),
+                Population(1.0, 2.0), // Use the value computed by Population as an input to SelectParent.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new ScriptedRandomSource()));
     } // End the scenario after all assertions have been evaluated.
@@ -155,8 +155,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource(ints: [1]));
 
-        Assert.Equal(new[] {1, 2, 7, 6}, pair.First);
-        Assert.Equal(new[] {9, 8, 3, 4}, pair.Second);
+        Assert.Equal(new[] {1, 2, 7, 6}, pair.First); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] {9, 8, 3, 4}, pair.Second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -171,8 +171,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource(ints: [1, 2]));
 
-        Assert.Equal(new[] {1, 8, 7, 6, 5}, pair.First);
-        Assert.Equal(new[] {9, 2, 3, 4, 0}, pair.Second);
+        Assert.Equal(new[] {1, 8, 7, 6, 5}, pair.First); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] {9, 2, 3, 4, 0}, pair.Second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -188,8 +188,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource(doubles: [0.9, 0.9, 0.9]));
 
-        Assert.Equal(new[] {4, 5, 6}, pair.First);
-        Assert.Equal(new[] {1, 2, 3}, pair.Second);
+        Assert.Equal(new[] {4, 5, 6}, pair.First); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] {1, 2, 3}, pair.Second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -205,8 +205,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource(doubles: [0.0, 0.0]));
 
-        Assert.Equal(new[] {1, 2}, pair.First);
-        Assert.Equal(new[] {3, 4}, pair.Second);
+        Assert.Equal(new[] {1, 2}, pair.First); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] {3, 4}, pair.Second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -214,7 +214,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = new OnePointGeneticCrossoverMethod<int>();
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
                 [1, 2],
                 [1],
@@ -238,9 +238,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource(ints: [1, 2]));
 
-        Assert.Equal(first.OrderBy(value => value).ToArray(), pair.First.OrderBy(value => value).ToArray());
-        Assert.Equal(second.OrderBy(value => value).ToArray(), pair.Second.OrderBy(value => value).ToArray());
-        Assert.Equal(first[1], pair.First[1]);
+        Assert.Equal(first.OrderBy(value => value).ToArray(), pair.First.OrderBy(value => value).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(second.OrderBy(value => value).ToArray(), pair.Second.OrderBy(value => value).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(first[1], pair.First[1]); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -249,7 +249,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         var method =
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
                 [1, 1, 2],
                 [1, 2, 3],
@@ -263,7 +263,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         var method =
             new PartiallyMappedGeneticCrossoverMethod<int>(); // Construct the value used for method before invoking its consumers.
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
                 [1, 2, 3],
                 [1, 2, 4],
@@ -287,9 +287,9 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new ArrayProblem<int>(),
                 new ScriptedRandomSource(ints: [1, 2]));
 
-        Assert.Equal(first.OrderBy(value => value).ToArray(), pair.First.OrderBy(value => value).ToArray());
-        Assert.Equal(first[1], pair.First[1]);
-        Assert.Equal(first[2], pair.First[2]);
+        Assert.Equal(first.OrderBy(value => value).ToArray(), pair.First.OrderBy(value => value).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(first[1], pair.First[1]); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(first[2], pair.First[2]); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -330,8 +330,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 new DoubleArrayProblem(),
                 new ScriptedRandomSource(doubles: [0.0]));
 
-        Assert.Equal(0.25, pair.First[0]);
-        Assert.Equal(0.25, pair.Second[0]);
+        Assert.Equal(0.25, pair.First[0]); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.25, pair.Second[0]); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -364,7 +364,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new ScriptedRandomSource(
                 doubles: [0.1, 0.9, 0.2, 0.8])); // Set the doubles input explicitly for ScriptedRandomSource.
 
-        Assert.Equal(new[] {true, false, false, true}, solution);
+        Assert.Equal(new[] {true, false, false, true}, solution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -385,16 +385,16 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
                 doubles: [0.0, 0.0], // Set the doubles input explicitly for ScriptedRandomSource.
                 ints: [0, 1])); // Set the ints input explicitly for ScriptedRandomSource.
 
-        Assert.InRange(solution[0], 0, 2);
-        Assert.InRange(solution[1], 10, 12);
-        Assert.NotEqual(1, solution[0]);
-        Assert.NotEqual(11, solution[1]);
+        Assert.InRange(solution[0], 0, 2); // Verify that the observed value lies within the specified interval.
+        Assert.InRange(solution[1], 10, 12); // Verify that the observed value lies within the specified interval.
+        Assert.NotEqual(1, solution[0]); // Check that the result differs from the excluded value.
+        Assert.NotEqual(11, solution[1]); // Check that the result differs from the excluded value.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void IntegerRandomResetRejectsIntervalWiderThanRandomContract()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new IntegerRandomResetGeneticMutationMethod(
                 [int.MinValue],
                 [int.MaxValue],
@@ -414,7 +414,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new IntArrayProblem(),
             new ScriptedRandomSource(ints: [1, 1]));
 
-        Assert.Equal(new[] {1, 3, 2, 4}, solution);
+        Assert.Equal(new[] {1, 3, 2, 4}, solution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -430,8 +430,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new IntArrayProblem(),
             new ScriptedRandomSource(ints: [1, 2]));
 
-        Assert.Equal(5, solution.Length);
-        Assert.Equal(new[] {1, 4, 3, 2, 5}, solution);
+        Assert.Equal(5, solution.Length); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] {1, 4, 3, 2, 5}, solution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -452,7 +452,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new ScriptedRandomSource(
                 doubles: [0.0, 0.5, 0.0])); // Set the doubles input explicitly for ScriptedRandomSource.
 
-        Assert.InRange(solution[0], 0.0, 1.0);
+        Assert.InRange(solution[0], 0.0, 1.0); // Verify that the observed value lies within the specified interval.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -473,8 +473,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new ScriptedRandomSource(
                 doubles: [0.0, 0.1, 0.0, 0.9])); // Set the doubles input explicitly for ScriptedRandomSource.
 
-        Assert.InRange(solution[0], 0.0, 1.0);
-        Assert.InRange(solution[1], -2.0, 2.0);
+        Assert.InRange(solution[0], 0.0, 1.0); // Verify that the observed value lies within the specified interval.
+        Assert.InRange(solution[1], -2.0, 2.0); // Verify that the observed value lies within the specified interval.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -493,7 +493,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             new DoubleArrayProblem(),
             new ScriptedRandomSource(doubles: [0.0]));
 
-        Assert.Equal(0.25, solution[0]);
+        Assert.Equal(0.25, solution[0]); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -536,7 +536,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             "10.5555/1625135.1625164", // Supply the expected value from the fixture's contract.
             AdvancedGeneticAlgorithmReferences.Davis1985.Doi); // Read the observed result to compare against the expectation.
 
-        Assert.Null(
+        Assert.Null( // Verify that this path produces no value.
             AdvancedGeneticAlgorithmReferences.DebAgrawal1995.Doi);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -552,7 +552,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         params double[] objectives) => // Use the objective coordinates supplied by the caller.
         objectives
             .Select(
-                (objective, index) =>
+                (objective, index) => // Supply a callback that the enclosing operation invokes with its current input.
                     new GeneticPopulationMember<int>(
                         index,
                         objective)) // Pass the objective value to GeneticPopulationMember<int>.
@@ -597,8 +597,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         private int _doubleIndex;
 
         public ScriptedRandomSource(
-            int[]? ints = null,
-            double[]? doubles = null)
+            int[]? ints = null, // Receive the ints through the int[]? contract.
+            double[]? doubles = null) // Receive the doubles through the double[]? contract.
         { // Establish the initial state of ScriptedRandomSource.
             _ints = ints ?? [0];
             _doubles = doubles ?? [0.0];
@@ -616,17 +616,17 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
             _doubleIndex++; // Advance the double index before processing the next candidate.
 
-            if (value < 0.0 || value >= 1.0)
-                throw new InvalidOperationException("Scripted double must be in [0,1).");
+            if (value < 0.0 || value >= 1.0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new InvalidOperationException("Scripted double must be in [0,1)."); // Stop this path and report the exception instead of returning a partial result.
 
             return value; // Pass the resulting value back to the caller.
         } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(
-            int exclusiveMax)
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (exclusiveMax <= 0)
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+            if (exclusiveMax <= 0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
             int raw =
                 _ints[_intIndex % _ints.Length];
@@ -634,24 +634,24 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
             _intIndex++; // Advance the int index before processing the next candidate.
 
             int value = raw % exclusiveMax;
-            if (value < 0)
-                value += exclusiveMax;
+            if (value < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
+                value += exclusiveMax; // Accumulate this contribution in the value.
 
             return value; // Pass the resulting value back to the caller.
         } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax)
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (exclusiveMax <= inclusiveMin)
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+            if (exclusiveMax <= inclusiveMin) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
             return inclusiveMin +
-                NextInt32(exclusiveMax - inclusiveMin);
+                NextInt32(exclusiveMax - inclusiveMin); // Draw an integer from the current random source.
         } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(Span<byte> buffer) =>
-            buffer.Clear();
+            buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for ScriptedRandomSource.
 } // End the fixture scope for AdvancedGeneticAlgorithmTests.

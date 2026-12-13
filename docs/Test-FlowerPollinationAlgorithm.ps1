@@ -10,10 +10,10 @@ $catalogPath = # Resolve the catalog path before reading its records.
     Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root "docs\pages\algorithms\flower-pollination-algorithm-yang-2012.md"
+    Join-Path $Root "docs\pages\algorithms\flower-pollination-algorithm-yang-2012.md" # Resolve the child location relative to the selected base path.
 
 $sourcePath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\FlowerPollination\FlowerPollinationOptimizer.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\FlowerPollination\FlowerPollinationOptimizer.cs" # Resolve the child location relative to the selected base path.
 
 foreach ($requiredPath in @(
     $catalogPath, # Supply the path to the catalog used by this check.
@@ -66,7 +66,7 @@ if (-not $page.Contains("10.1007/978-3-642-32894-7_27") -or
     throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-$source =
+$source = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $sourcePath,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -76,4 +76,4 @@ if (-not $source.Contains("MetaheuristicAlgorithmIds.FlowerPollinationAlgorithm"
     throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host "Scientific structured contract GREEN: flower-pollination-algorithm-yang-2012" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: flower-pollination-algorithm-yang-2012" -ForegroundColor Green # Emit the operation status to the runner log.

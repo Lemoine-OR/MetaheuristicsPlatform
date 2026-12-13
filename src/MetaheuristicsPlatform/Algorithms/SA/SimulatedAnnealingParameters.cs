@@ -87,51 +87,51 @@ public sealed class SimulatedAnnealingParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (!double.IsFinite(
+        if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 InitialTemperature) ||
             InitialTemperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(InitialTemperature));
+                nameof(InitialTemperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(
+        if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 MinimumTemperature) ||
             MinimumTemperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumTemperature));
+                nameof(MinimumTemperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (MinimumTemperature >=
-            InitialTemperature)
+        if (MinimumTemperature >= // Reject the invalid input or state before the remaining operation can use it.
+            InitialTemperature) // Use the initial temperature on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumTemperature),
-                "Minimum temperature must be smaller than initial temperature.");
+                nameof(MinimumTemperature), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "Minimum temperature must be smaller than initial temperature."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (TransitionsPerTemperatureLevel <= 0)
+        if (TransitionsPerTemperatureLevel <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(TransitionsPerTemperatureLevel));
+                nameof(TransitionsPerTemperatureLevel)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumConsecutiveSamplingFailures <= 0)
+        if (MaximumConsecutiveSamplingFailures <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumConsecutiveSamplingFailures));
+                nameof(MaximumConsecutiveSamplingFailures)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ISimulatedAnnealingCoolingSchedule schedule =
             CreateCoolingSchedule();
 
-        if (schedule is ISimulatedAnnealingStatisticalCoolingSchedule &&
+        if (schedule is ISimulatedAnnealingStatisticalCoolingSchedule && // Reject the invalid input or state before the remaining operation can use it.
             TransitionsPerTemperatureLevel < 2)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(TransitionsPerTemperatureLevel),
-                "Statistical cooling schedules require at least two transitions per temperature level.");
+                nameof(TransitionsPerTemperatureLevel), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "Statistical cooling schedules require at least two transitions per temperature level."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -147,48 +147,48 @@ public sealed class SimulatedAnnealingParameters :
         return
             CoolingSchedule switch
             { // Choose an outcome according to the incoming mode or category.
-                SimulatedAnnealingCoolingScheduleKind.Geometric =>
+                SimulatedAnnealingCoolingScheduleKind.Geometric => // Resolve the result for this explicit selection case.
                     new GeometricCoolingSchedule(
                         GeometricAlpha),
 
-                SimulatedAnnealingCoolingScheduleKind.LundyMees =>
+                SimulatedAnnealingCoolingScheduleKind.LundyMees => // Resolve the result for this explicit selection case.
                     new LundyMeesCoolingSchedule(
                         LundyMeesBeta),
 
-                SimulatedAnnealingCoolingScheduleKind.Linear =>
+                SimulatedAnnealingCoolingScheduleKind.Linear => // Resolve the result for this explicit selection case.
                     new LinearCoolingSchedule(
                         LinearDecrement),
 
-                SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic =>
+                SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic => // Resolve the result for this explicit selection case.
                     new HajekLogarithmicCoolingSchedule(),
 
-                SimulatedAnnealingCoolingScheduleKind.SzuHartleyFastCauchy =>
+                SimulatedAnnealingCoolingScheduleKind.SzuHartleyFastCauchy => // Resolve the result for this explicit selection case.
                     new SzuHartleyFastCauchyCoolingSchedule(),
 
-                SimulatedAnnealingCoolingScheduleKind.IngberVeryFast =>
+                SimulatedAnnealingCoolingScheduleKind.IngberVeryFast => // Resolve the result for this explicit selection case.
                     new IngberVeryFastCoolingSchedule(
                         IngberDimension,
                         IngberC),
 
-                SimulatedAnnealingCoolingScheduleKind.TsallisStarioloGeneralized =>
+                SimulatedAnnealingCoolingScheduleKind.TsallisStarioloGeneralized => // Resolve the result for this explicit selection case.
                     new TsallisStarioloGeneralizedCoolingSchedule(
                         TsallisVisitingQ),
 
-                SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical =>
+                SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical => // Resolve the result for this explicit selection case.
                     new AartsVanLaarhovenStatisticalCoolingSchedule(
                         AartsVanLaarhovenDelta),
 
-                SimulatedAnnealingCoolingScheduleKind.HuangStatistical =>
+                SimulatedAnnealingCoolingScheduleKind.HuangStatistical => // Resolve the result for this explicit selection case.
                     new HuangStatisticalCoolingSchedule(
                         HuangLambda),
 
-                SimulatedAnnealingCoolingScheduleKind.TrikiAdaptive =>
+                SimulatedAnnealingCoolingScheduleKind.TrikiAdaptive => // Resolve the result for this explicit selection case.
                     new TrikiAdaptiveCoolingSchedule(
                         TrikiTargetMeanObjectiveDecrease),
 
                 _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                        nameof(CoolingSchedule))
+                        nameof(CoolingSchedule)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
             };
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up SimulatedAnnealingParameters.

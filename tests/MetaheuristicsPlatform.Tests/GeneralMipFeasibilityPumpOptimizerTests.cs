@@ -23,11 +23,11 @@ public sealed class GeneralMipFeasibilityPumpOptimizerTests // Group the scenari
                 }, // Keep the completed fixture settings together as one input.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(double.IsFinite(result.BestObjective));
-        Assert.True(result.Best.IsIntegerFeasible);
-        Assert.NotEmpty(result.ExactRepairTrace);
-        Assert.True(result.BestObjective <= 7.0);
-        Assert.True(result.ExactSolves + result.RelaxationSolves > 0);
+        Assert.True(double.IsFinite(result.BestObjective)); // Require the predicate for this scenario to hold.
+        Assert.True(result.Best.IsIntegerFeasible); // Require the predicate for this scenario to hold.
+        Assert.NotEmpty(result.ExactRepairTrace); // Require the returned sequence to contain at least one entry.
+        Assert.True(result.BestObjective <= 7.0); // Require the predicate for this scenario to hold.
+        Assert.True(result.ExactSolves + result.RelaxationSolves > 0); // Require the predicate for this scenario to hold.
 
         Assert.IsType<GeneralMipFeasibilityPumpOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
             MetaheuristicFactory.Create<GeneralMipFeasibilityPumpOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.

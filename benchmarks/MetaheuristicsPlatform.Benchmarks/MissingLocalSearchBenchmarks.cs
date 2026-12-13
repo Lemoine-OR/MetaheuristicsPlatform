@@ -150,11 +150,11 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
             move = _index == 0 ? -step : step;
-            if (_index < 2)
-            {
+            if (_index < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 _index++;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             return false;
         } // End MoveNext after resolving its result or failure path.
@@ -199,9 +199,9 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
         { // Prepare the local state needed to produce the result of MoveNext.
             feature = location;
             if (_emitted)
-            {
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return false;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             _emitted = true;
             return true;

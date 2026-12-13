@@ -16,4 +16,4 @@ $page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 if(-not $page.Contains("10.1016/j.knosys.2019.105190") -or -not $page.Contains("equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020") -or -not $page.Contains("### Update equations / iterations")){throw "Scientific contract page lacks structured identity/equation sections."}
 $source=[System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 if(-not $source.Contains("MetaheuristicAlgorithmIds.EquilibriumOptimizer") -or -not $source.Contains("EquilibriumOptimizerReferences")){throw "Scientific contract source is not bound to the canonical ID/reference object."}
-Write-Host "Scientific structured contract GREEN: equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: equilibrium-optimizer-faramarzi-heidarinejad-stephens-mirjalili-2020" -ForegroundColor Green # Emit the operation status to the runner log.

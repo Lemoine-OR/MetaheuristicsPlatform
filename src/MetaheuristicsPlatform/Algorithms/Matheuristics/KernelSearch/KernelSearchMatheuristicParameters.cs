@@ -17,11 +17,11 @@ public sealed class KernelSearchMatheuristicParameters : IMetaheuristicParameter
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (KernelSize <= 0)
-            throw new ArgumentOutOfRangeException(nameof(KernelSize));
-        if (BucketSize <= 0)
-            throw new ArgumentOutOfRangeException(nameof(BucketSize));
-        if (NodeLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(NodeLimit));
+        if (KernelSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(KernelSize)); // Stop this path and report the exception instead of returning a partial result.
+        if (BucketSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(BucketSize)); // Stop this path and report the exception instead of returning a partial result.
+        if (NodeLimit <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NodeLimit)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up KernelSearchMatheuristicParameters.

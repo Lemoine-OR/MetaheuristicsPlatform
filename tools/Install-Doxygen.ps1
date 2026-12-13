@@ -1,9 +1,9 @@
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 
-if (Get-Command doxygen -ErrorAction SilentlyContinue) {
+if (Get-Command doxygen -ErrorAction SilentlyContinue) { # Apply this part of the workflow only when its input or state condition holds.
     & doxygen --version
     exit 0
-}
+} # Return to the common path after the condition-dependent work.
 
 if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { # Check the stated validation precondition.
     throw "Doxygen is missing and Chocolatey is unavailable." # Stop before proceeding with invalid or incomplete inputs.
@@ -11,9 +11,9 @@ if (-not (Get-Command choco -ErrorAction SilentlyContinue)) { # Check the stated
 
 choco install doxygen.install -y --no-progress
 
-if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) {
+if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) { # Apply this part of the workflow only when its input or state condition holds.
     $possible =
-        Get-ChildItem "C:\ProgramData\chocolatey\lib" -Recurse -File -Filter "doxygen.exe" -ErrorAction SilentlyContinue |
+        Get-ChildItem "C:\ProgramData\chocolatey\lib" -Recurse -File -Filter "doxygen.exe" -ErrorAction SilentlyContinue | # Collect the matching file-system entries before applying downstream filters.
         Select-Object -First 1 # Select the properties or entries needed by the next operation.
 
     if ($null -eq $possible) { # Check the stated validation precondition.
@@ -22,6 +22,6 @@ if (-not (Get-Command doxygen -ErrorAction SilentlyContinue)) {
 
     $env:PATH =
         "$($possible.Directory.FullName);$env:PATH"
-}
+} # Return to the common path after the condition-dependent work.
 
 & doxygen --version

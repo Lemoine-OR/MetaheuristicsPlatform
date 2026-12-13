@@ -6,13 +6,13 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies;
 internal static class PsoTopologyUtilities
 { // Keep the implementation and owned state for PsoTopologyUtilities within this type.
     internal static void AddOptionalSelfLoops(
-        UndirectedGraphBuilder builder,
-        bool includeSelf)
+        UndirectedGraphBuilder builder, // Receive the builder through the UndirectedGraphBuilder contract.
+        bool includeSelf) // Receive the include self through the bool contract.
     { // Limit intermediate state for AddOptionalSelfLoops to the current operation.
         if (includeSelf)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             builder.AddSelfLoops();
-        }
+        } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after AddOptionalSelfLoops completes.
 
     internal static void ValidateSwarm(

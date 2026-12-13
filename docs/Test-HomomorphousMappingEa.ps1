@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "homomorphous-mapping-ea-koziel-michalewicz-1999" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for homomorphous-mapping-ea-koziel-michalewicz-1999." }
 if ([string]$entries[0].doi -ne "10.1162/evco.1999.7.1.19") { throw "Scientific catalog DOI mismatch for homomorphous-mapping-ea-koziel-michalewicz-1999." }
-Write-Host "Scientific structured contract GREEN: homomorphous-mapping-ea-koziel-michalewicz-1999" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: homomorphous-mapping-ea-koziel-michalewicz-1999" -ForegroundColor Green # Emit the operation status to the runner log.

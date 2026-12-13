@@ -19,13 +19,13 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(populationSize));
+                nameof(populationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(dimension));
+                nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
@@ -34,18 +34,18 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         if (!options.ShouldParallelize(
                 populationSize, // Pass the active population size to ShouldParallelize.
                 dimension)) // Pass the number of decision coordinates to ShouldParallelize.
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, populationSize);
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int processors =
             options.MaxDegreeOfParallelism > 0 // Resolve processors using the condition that selects the appropriate value.
-                ? Math.Min(
+                ? Math.Min( // Use this value when the preceding condition holds.
                     options.MaxDegreeOfParallelism, // Use this as the first value in the min comparison.
                     populationSize) // Pass the active population size to Min.
-                : Math.Min(
+                : Math.Min( // Use this alternative when the preceding condition fails.
                     Environment.ProcessorCount, // Use this as the first value in the min comparison.
                     populationSize); // Pass the active population size to Min.
 
@@ -53,20 +53,20 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 populationSize, // Pass the active population size to Min.
                 checked( // Compare against this second value before choosing the min.
-                    processors *
-                    options.RangesPerWorker));
+                    processors * // Use the processors as a factor in the product.
+                    options.RangesPerWorker)); // Use this value as a factor in the product.
 
         int rangeSize =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (populationSize + // Compare against this second value before choosing the max.
-                    requestedRanges - 1) /
-                requestedRanges);
+                    requestedRanges - 1) / // Include the requested ranges in the accumulated sum.
+                requestedRanges); // Use this denominator to scale the numerator.
 
         int rangeCount = // Track the range count separately from the candidate data.
-            (populationSize +
-                rangeSize - 1) /
-            rangeSize;
+            (populationSize + // Use this value as the numerator.
+                rangeSize - 1) / // Include the range size in the accumulated sum.
+            rangeSize; // Use this denominator to scale the numerator.
 
         var parallelOptions =
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
@@ -78,14 +78,14 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             }; // Complete the initialized value before exposing it to subsequent work.
 
         Parallel.For(
-            0,
+            0, // Use this fixed numeric input at argument 1 of For.
             rangeCount, // Use the current range count for For.
             parallelOptions,
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
                 int start =
-                    rangeIndex *
-                    rangeSize;
+                    rangeIndex * // Use the range index as a factor in the product.
+                    rangeSize; // Use the range size as a factor in the product.
 
                 int end =
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
@@ -93,6 +93,6 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                         start + rangeSize); // Compare against this second value before choosing the min.
 
                 action(start, end);
-            });
+            }); // Finish supplying the callback before returning from the enclosing call.
     } // Return control to the caller after ForTargets completes.
 } // End the scope of the members that make up DeRangeExecutor.

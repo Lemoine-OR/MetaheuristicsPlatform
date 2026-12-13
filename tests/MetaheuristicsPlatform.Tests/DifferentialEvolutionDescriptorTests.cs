@@ -17,16 +17,16 @@ public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios 
             descriptor.SolutionModel); // Read the observed result to compare against the expectation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Families.HasFlag(
-                MetaheuristicFamily.Evolutionary));
+            descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Evolutionary)); // Use MetaheuristicFamily's evolutionary as an input to HasFlag.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Mechanisms.HasFlag(
-                MetaheuristicMechanism.EvolutionaryOperators));
+            descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicMechanism.EvolutionaryOperators)); // Use MetaheuristicMechanism's evolutionary operators as an input to HasFlag.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.SearchSpaces.HasFlag(
-                SearchSpaceKind.Continuous));
+            descriptor.SearchSpaces.HasFlag( // Use the value computed by HasFlag as an input to True.
+                SearchSpaceKind.Continuous)); // Use SearchSpaceKind's continuous as an input to HasFlag.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

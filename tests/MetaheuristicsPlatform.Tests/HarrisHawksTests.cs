@@ -13,9 +13,9 @@ public sealed class HHOScientificTests // Group the scenarios that exercise this
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new HarrisHawksOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.HarrisHawksOptimization, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.future.2019.02.028");
-        Assert.NotNull(MetaheuristicFactory.Create<HarrisHawksOptimizer>(MetaheuristicAlgorithmIds.HarrisHawksOptimization));
+        Assert.Equal(MetaheuristicAlgorithmIds.HarrisHawksOptimization, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1016/j.future.2019.02.028"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<HarrisHawksOptimizer>(MetaheuristicAlgorithmIds.HarrisHawksOptimization)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -41,7 +41,7 @@ public sealed class HHOScientificTests // Group the scenarios that exercise this
                 new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.InRange(result.Statistics.Evaluations, 12, 18);
+        Assert.InRange(result.Statistics.Evaluations, 12, 18); // Verify that the observed value lies within the specified interval.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -50,7 +50,7 @@ public sealed class HHOScientificTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new HarrisHawksOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearMaximizationProblem(4),
+                CreateLinearMaximizationProblem(4), // Use the value computed by CreateLinearMaximizationProblem as an input to Optimize.
                 new HarrisHawksOptimizerParameters { PopulationSize = 6, MaximumIterations = 1 }, // Bound the search effort so the fixture exercises a small, known run.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

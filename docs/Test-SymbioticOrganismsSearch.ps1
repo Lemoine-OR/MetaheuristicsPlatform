@@ -16,4 +16,4 @@ $page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 if(-not $page.Contains("10.1016/j.compstruc.2014.03.007") -or -not $page.Contains("symbiotic-organisms-search-cheng-prayogo-2014") -or -not $page.Contains("### Update equations / iterations")){throw "Scientific contract page lacks structured identity/equation sections."}
 $source=[System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 if(-not $source.Contains("MetaheuristicAlgorithmIds.SymbioticOrganismsSearch") -or -not $source.Contains("SymbioticOrganismsSearchReferences")){throw "Scientific contract source is not bound to the canonical ID/reference object."}
-Write-Host "Scientific structured contract GREEN: symbiotic-organisms-search-cheng-prayogo-2014" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: symbiotic-organisms-search-cheng-prayogo-2014" -ForegroundColor Green # Emit the operation status to the runner log.

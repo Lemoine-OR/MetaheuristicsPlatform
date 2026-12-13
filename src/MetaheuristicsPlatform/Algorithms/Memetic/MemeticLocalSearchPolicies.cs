@@ -4,20 +4,20 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 
 /// <summary>Inputs available to a memetic local-search application policy.</summary>
 public readonly record struct MemeticLocalSearchCandidateContext(
-    int Generation,
+    int Generation, // Receive the generation through the int contract.
     int OffspringIndex, // Use the caller's offspring index to scope this operation.
-    int OffspringRank,
+    int OffspringRank, // Receive the offspring rank through the int contract.
     int OffspringCount, // Use the caller's offspring count to scope this operation.
-    double Objective,
-    double BestObjective,
-    int ConsecutiveNonImprovingGenerations,
-    long LocalSearchInvocations,
-    long SuccessfulLocalSearches);
+    double Objective, // Receive the objective through the double contract.
+    double BestObjective, // Receive the best objective through the double contract.
+    int ConsecutiveNonImprovingGenerations, // Receive the consecutive non improving generations through the int contract.
+    long LocalSearchInvocations, // Receive the local search invocations through the long contract.
+    long SuccessfulLocalSearches); // Receive the successful local searches through the long contract.
 
 /// <summary>Decision returned by a memetic local-search application policy.</summary>
 public readonly record struct MemeticLocalSearchDecision(
-    bool Apply,
-    double Probability);
+    bool Apply, // Receive the apply through the bool contract.
+    double Probability); // Receive the probability through the double contract.
 
 /// <summary>
 /// Chooses which newly generated population members receive local improvement.
@@ -75,8 +75,8 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
     public PeriodicMemeticLocalSearchPolicy( // Creates the policy with the supplied configuration.
         int period) // Interval between applications of the periodic policy.
     { // Establish the initial state of PeriodicMemeticLocalSearchPolicy.
-        if (period <= 0)
-            throw new ArgumentOutOfRangeException(nameof(period));
+        if (period <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(period)); // Stop this path and report the exception instead of returning a partial result.
 
         Period = period;
     } // Complete PeriodicMemeticLocalSearchPolicy construction after its initialization steps.
@@ -118,12 +118,12 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
     public ProbabilisticMemeticLocalSearchPolicy( // Creates the policy with the supplied configuration.
         double probability) // Probability with which the policy attempts the operation.
     { // Establish the initial state of ProbabilisticMemeticLocalSearchPolicy.
-        if (!double.IsFinite(probability) ||
+        if (!double.IsFinite(probability) || // Reject the invalid input or state before the remaining operation can use it.
             probability < 0.0 ||
             probability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(probability));
+                nameof(probability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Probability = probability;
@@ -147,14 +147,14 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Decide.
-        if (Probability <= 0.0)
+        if (Probability <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
             return new(false, 0.0); // Package the values below in the result type declared by this method.
 
-        if (Probability >= 1.0)
+        if (Probability >= 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
             return new(true, 1.0); // Package the values below in the result type declared by this method.
 
         return new( // Package the values below in the result type declared by this method.
-            random.NextDouble() < Probability,
+            random.NextDouble() < Probability, // Draw the stochastic input from the current random source.
             Probability);
     } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up ProbabilisticMemeticLocalSearchPolicy.
@@ -172,12 +172,12 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
     public TopFractionMemeticLocalSearchPolicy( // Creates the policy with the supplied configuration.
         double fraction) // Fraction of eligible candidates selected by the policy.
     { // Establish the initial state of TopFractionMemeticLocalSearchPolicy.
-        if (!double.IsFinite(fraction) ||
+        if (!double.IsFinite(fraction) || // Reject the invalid input or state before the remaining operation can use it.
             fraction <= 0.0 ||
             fraction > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(fraction));
+                nameof(fraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Fraction = fraction;
@@ -205,8 +205,8 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
-                    context.OffspringCount *
-                    Fraction));
+                    context.OffspringCount * // Use this value as a factor in the product.
+                    Fraction)); // Use the fraction as a factor in the product.
 
         bool apply =
             context.OffspringRank < selected;
@@ -234,26 +234,26 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         double maximumProbability = 1.0, // Upper endpoint of the adaptive probability range.
         int stagnationWindow = 10) // Number of non-improving steps considered by the stagnation policy.
     { // Establish the initial state of StagnationAdaptiveMemeticLocalSearchPolicy.
-        if (!double.IsFinite(minimumProbability) ||
+        if (!double.IsFinite(minimumProbability) || // Reject the invalid input or state before the remaining operation can use it.
             minimumProbability < 0.0 ||
             minimumProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(minimumProbability));
+                nameof(minimumProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(maximumProbability) ||
+        if (!double.IsFinite(maximumProbability) || // Reject the invalid input or state before the remaining operation can use it.
             maximumProbability < minimumProbability ||
             maximumProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(maximumProbability));
+                nameof(maximumProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (stagnationWindow <= 0)
+        if (stagnationWindow <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(stagnationWindow));
+                nameof(stagnationWindow)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         MinimumProbability = minimumProbability;
@@ -289,21 +289,21 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 1.0, // Use this as the first value in the min comparison.
                 (double)context.ConsecutiveNonImprovingGenerations / // Compare against this second value before choosing the min.
-                StagnationWindow);
+                StagnationWindow); // Use this denominator to scale the numerator.
 
         double probability =
-            MinimumProbability +
-            (MaximumProbability - MinimumProbability) *
-            pressure;
+            MinimumProbability + // Include the minimum probability in the accumulated sum.
+            (MaximumProbability - MinimumProbability) * // Use this value as a factor in the product.
+            pressure; // Use the pressure as a factor in the product.
 
-        if (probability <= 0.0)
+        if (probability <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
             return new(false, 0.0); // Package the values below in the result type declared by this method.
 
-        if (probability >= 1.0)
+        if (probability >= 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
             return new(true, 1.0); // Package the values below in the result type declared by this method.
 
         return new( // Package the values below in the result type declared by this method.
-            random.NextDouble() < probability,
+            random.NextDouble() < probability, // Draw the stochastic input from the current random source.
             probability);
     } // End Decide after resolving its result or failure path.
 } // End the scope of the members that make up StagnationAdaptiveMemeticLocalSearchPolicy.

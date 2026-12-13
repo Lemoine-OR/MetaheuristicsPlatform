@@ -88,10 +88,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 int competitor =
                     ClosestCompetitorIndex( // Compute competitor from the inputs supplied in the following call.
                         population, // Pass the parent population to ClosestCompetitorIndex.
-                        trial.Position);
+                        trial.Position); // Use trial's position as an input to ClosestCompetitorIndex.
 
                 if (MultimodalToolkit.Better(
-                        trial.Objective,
+                        trial.Objective, // Use trial's objective as an input to Better.
                         population[competitor].Objective,
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     population[competitor] = trial; // Write the indexed entry from the parent population into its indexed slot.
@@ -99,7 +99,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
-            MultimodalToolkit.ExtractDistinctOptima(
+            MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
                 population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.NicheRadius, // Use the configured niche radius for this operation.
@@ -111,7 +111,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     private static int ClosestCompetitorIndex(
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
-        ReadOnlySpan<double> position)
+        ReadOnlySpan<double> position) // Receive the position through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of ClosestCompetitorIndex.
         return MultimodalToolkit.ClosestIndex( // Return the result of the operation configured by the following arguments.
             population, // Pass the parent population to ClosestIndex.

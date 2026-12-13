@@ -25,7 +25,7 @@ public sealed class RensMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -75,11 +75,11 @@ public sealed class RensMatheuristicOptimizer :
                 ref relaxationSolves); // Allow SolveRelaxation to update relaxationSolves in the caller's storage.
 
         if (relaxationResult.HasSolution)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             MatheuristicPoint relaxation =
                 relaxationResult.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "RENS relaxation returned no point.");
+                    "RENS relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             ExactRepairRequest request =
                 BuildRensBounds( // Compute request from the inputs supplied in the following call.
@@ -98,30 +98,30 @@ public sealed class RensMatheuristicOptimizer :
             trace.Add("rens-optimal-rounding");
 
             if (exactResult.HasSolution)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate =
                     exactResult.Point ??
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "RENS exact rounding returned no point.");
+                        "RENS exact rounding returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
                     best = candidate; // Update the best solution retained so far for the current search step.
-            }
-        }
+            } // Rejoin the enclosing operation after handling this condition.
+        } // Rejoin the enclosing operation after handling this condition.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            1,
+            1, // Use this fixed numeric input at argument 5 of Result.
             seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest BuildRensBounds(
-        IExactRepairMatheuristicDomain domain,
-        MatheuristicPoint relaxation,
-        double tolerance,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
+        MatheuristicPoint relaxation, // Receive the relaxation through the MatheuristicPoint contract.
+        double tolerance, // Receive the tolerance through the double contract.
         int nodeLimit) // Use the caller's node limit to scope this operation.
     { // Prepare the local state needed to produce the result of BuildRensBounds.
         Dictionary<int, double> fixings = new();
@@ -129,7 +129,7 @@ public sealed class RensMatheuristicOptimizer :
 
         for (int index = 0; index < domain.VariableKinds.Count; index++)
         { // Process the current item selected by the index index.
-            if (domain.VariableKinds[index] ==
+            if (domain.VariableKinds[index] == // Apply the case that requires these values to match.
                     MatheuristicVariableKind.Continuous)
                 continue; // Leave this entry out of the remaining work for the current pass.
 
@@ -139,15 +139,15 @@ public sealed class RensMatheuristicOptimizer :
             double rounded =
                 Math.Round( // Compute rounded from the inputs supplied in the following call.
                     value,
-                    MidpointRounding.AwayFromZero);
+                    MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
-            if (Math.Abs(value - rounded) <= tolerance)
+            if (Math.Abs(value - rounded) <= tolerance) // Enter this case when the value reaches the lower side of the comparison boundary.
                 fixings[index] = rounded; // Store this step's value in the selected entry of fixings.
             else // Select the alternative path when the preceding guard does not hold.
                 bounds[index] = // Write the indexed entry from the applicable variable bounds into its indexed slot.
                     new MatheuristicVariableBound(
-                        Math.Floor(value),
-                        Math.Ceiling(value));
+                        Math.Floor(value), // Use the value computed by Floor as an input to MatheuristicVariableBound.
+                        Math.Ceiling(value)); // Use the value computed by Ceiling as an input to MatheuristicVariableBound.
         } // Finish the current indexed update before advancing index.
 
         return new ExactRepairRequest // Package this path's result using ExactRepairRequest.

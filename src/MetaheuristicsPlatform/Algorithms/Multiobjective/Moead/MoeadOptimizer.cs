@@ -54,28 +54,28 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                 int[] neighbors = neighborhoods[i];
                 int r1 = neighbors[random.NextInt32(neighbors.Length)];
                 int r2 = neighbors[random.NextInt32(neighbors.Length)];
-                while (r2 == r1) r2 = neighbors[random.NextInt32(neighbors.Length)];
+                while (r2 == r1) r2 = neighbors[random.NextInt32(neighbors.Length)]; // Recheck the continuation condition before performing another pass.
                 int r3 = neighbors[random.NextInt32(neighbors.Length)];
-                while (r3 == r1 || r3 == r2) r3 = neighbors[random.NextInt32(neighbors.Length)];
+                while (r3 == r1 || r3 == r2) r3 = neighbors[random.NextInt32(neighbors.Length)]; // Recheck the continuation condition before performing another pass.
                 double[] child = (double[])population[r1].Position.Clone();
                 int forced = random.NextInt32(d);
                 for (int coordinate = 0; coordinate < d; coordinate++) // Walk the decision coordinates in representation order.
                     if (coordinate == forced || random.NextDouble() < parameters.CrossoverProbability)
                         child[coordinate] = // Store this step's value in the selected entry of child.
-                            population[r1].Position[coordinate] +
-                            parameters.DifferentialWeight *
-                            (population[r2].Position[coordinate] - population[r3].Position[coordinate]);
+                            population[r1].Position[coordinate] + // Include this value in the accumulated sum.
+                            parameters.DifferentialWeight * // Use this value as a factor in the product.
+                            (population[r2].Position[coordinate] - population[r3].Position[coordinate]); // Use this value as a factor in the product.
                 problem.SearchSpace.Clamp(child);
                 MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations); // Compute the candidate solution once for the operations that follow.
                 UpdateIdeal(new[] { candidate }, ideal, problem.ObjectiveSenses);
-                foreach (int neighbor in neighbors)
-                    if (MultiobjectiveToolkit.Tchebycheff(candidate.Objectives, weights[neighbor], ideal, problem.ObjectiveSenses) <=
-                        MultiobjectiveToolkit.Tchebycheff(population[neighbor].Objectives, weights[neighbor], ideal, problem.ObjectiveSenses))
+                foreach (int neighbor in neighbors) // Process each neighbor from the supplied sequence.
+                    if (MultiobjectiveToolkit.Tchebycheff(candidate.Objectives, weights[neighbor], ideal, problem.ObjectiveSenses) <= // Enter this case when the value reaches the lower side of the comparison boundary.
+                        MultiobjectiveToolkit.Tchebycheff(population[neighbor].Objectives, weights[neighbor], ideal, problem.ObjectiveSenses)) // Use this value on the right side of the range comparison.
                         population[neighbor] = MultiobjectiveToolkit.Clone(candidate); // Write the indexed entry from the parent population into its indexed slot.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static double[][] CreateWeights(int n, int m, IRandomSource random)
@@ -84,7 +84,7 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             weights[i] = new double[m]; // Write the indexed entry from the configured weight data into its indexed slot.
-            if (m == 2)
+            if (m == 2) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
                 weights[i][0] = i / (double)(n - 1); // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
                 weights[i][1] = 1.0 - weights[i][0]; // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
@@ -127,11 +127,11 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         return sum; // Return the running sum to the caller.
     } // End SquaredDistance after resolving its result or failure path.
     private static void UpdateIdeal(
-        IEnumerable<MoCandidate> candidates,
-        double[] ideal,
+        IEnumerable<MoCandidate> candidates, // Receive the candidates through the IEnumerable<MoCandidate> contract.
+        double[] ideal, // Receive the ideal through the double[] contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Keep the intermediate state for UpdateIdeal local to this update.
-        foreach (MoCandidate candidate in candidates)
+        foreach (MoCandidate candidate in candidates) // Process each candidate from the supplied sequence.
             for (int objective = 0; objective < ideal.Length; objective++) // Visit each element of ideal in index order.
                 ideal[objective] = Math.Min( // Store this step's value in the selected entry of ideal.
                     ideal[objective], // Use this as the first value in the min comparison.

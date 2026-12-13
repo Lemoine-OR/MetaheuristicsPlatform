@@ -13,8 +13,8 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RecordToRecordTravelAcceptancePolicy(double deviation) // Creates the policy with the supplied configuration.
     { // Establish the initial state of RecordToRecordTravelAcceptancePolicy.
-        if (!double.IsFinite(deviation) || deviation < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(deviation));
+        if (!double.IsFinite(deviation) || deviation < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(deviation)); // Stop this path and report the exception instead of returning a partial result.
 
         Deviation = deviation;
     } // Complete RecordToRecordTravelAcceptancePolicy construction after its initialization steps.
@@ -36,7 +36,7 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
         double d = TrajectoryObjectiveComparison.ComputeDegradation(
             context.Sense, // Pass the configured optimization direction to ComputeDegradation.
             context.BestObjective, // Pass the best recorded objective to ComputeDegradation.
-            context.CandidateObjective);
+            context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
         return d <= Deviation;
     } // End ShouldAccept after resolving its result or failure path.

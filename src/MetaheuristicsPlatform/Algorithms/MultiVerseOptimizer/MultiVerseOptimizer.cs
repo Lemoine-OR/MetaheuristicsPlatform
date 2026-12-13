@@ -29,15 +29,15 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
     public OptimizationResult<double[]> Optimize(IOptimizationProblem<double[]> problem,MultiVerseOptimizerParameters parameters,ISolutionCloner<double[]> solutionCloner,IStoppingCriterion stoppingCriterion,OptimizationOptions? options=null,IOptimizationCallback<double[]>? callback=null,CancellationToken cancellationToken=default) // Start the platform lifecycle with the problem and policies chosen by the caller.
     { // Enter the optimization pipeline for the supplied problem and controls.
         ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);ArgumentNullException.ThrowIfNull(solutionCloner);ArgumentNullException.ThrowIfNull(stoppingCriterion);parameters.Validate();
-        if(problem.Sense != OptimizationSense.Minimize)throw new NotSupportedException("Canonical MVO preserves the original minimization-oriented inflation-rate roulette and requires minimization.");
-        if(problem is not ISpanContinuousOptimizationProblem continuousProblem)throw new NotSupportedException("MVO requires ISpanContinuousOptimizationProblem.");
+        if(problem.Sense != OptimizationSense.Minimize)throw new NotSupportedException("Canonical MVO preserves the original minimization-oriented inflation-rate roulette and requires minimization."); // Reject the invalid input or state before the remaining operation can use it.
+        if(problem is not ISpanContinuousOptimizationProblem continuousProblem)throw new NotSupportedException("MVO requires ISpanContinuousOptimizationProblem."); // Reject the invalid input or state before the remaining operation can use it.
         IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace;int d=searchSpace.Dimension;if(d<=0)throw new InvalidOperationException("MVO requires a positive dimension.");
         int n=parameters.PopulationSize;double[][] u=CreatePopulation(n,d);double[] f=new double[n];var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken);var state=new MultiVerseOptimizerState(0,MultiVerseOptimizerPhase.Initialization,parameters.WormholeExistenceProbabilityMinimum,1.0,null);context.Start(state);
         for(int i=0;i<n;i++){searchSpace.Sample(context.Random,u[i]);f[i]=context.Evaluate(u[i],state);RequireNonNegative(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
         double[] best=new double[d]; // Allocate storage for the best solution retained so far before filling its entries.
         for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
-            cancellationToken.ThrowIfCancellationRequested();int[] order=Enumerable.Range(0,n).OrderBy(i=>f[i]).ToArray();Array.Copy(u[order[0]],best,d);double bestFitness=f[order[0]];
+            cancellationToken.ThrowIfCancellationRequested();int[] order=Enumerable.Range(0,n).OrderBy(i=>f[i]).ToArray();Array.Copy(u[order[0]],best,d);double bestFitness=f[order[0]]; // Observe cancellation before doing more work at this point.
             double norm=Math.Sqrt(order.Sum(i=>f[i]*f[i]));double[] ni=new double[n];if(norm>0.0)for(int rank=0;rank<n;rank++)ni[rank]=f[order[rank]]/norm;
             double wep=parameters.WormholeExistenceProbabilityMinimum+(double)iteration/parameters.MaximumIterations*(parameters.WormholeExistenceProbabilityMaximum-parameters.WormholeExistenceProbabilityMinimum);double tdr=1.0-Math.Pow((double)iteration/parameters.MaximumIterations,1.0/parameters.ExploitationAccuracy);
             double[][] next=CreatePopulation(n,d);Array.Copy(best,next[0],d);ReadOnlySpan<double> lo=searchSpace.LowerBounds,hi=searchSpace.UpperBounds;
@@ -46,8 +46,8 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
                 int sourceIndex=order[rank];Array.Copy(u[sourceIndex],next[rank],d); // Record the source index for later lookup or update.
                 for(int j=0;j<d;j++)
                 { // Process the current item selected by the j index.
-                    if(context.Random.NextDouble()<ni[rank]){int donorRank=OriginalRoulette(ni,context.Random);next[rank][j]=u[order[donorRank]][j];}
-                    if(context.Random.NextDouble()<wep){double step=tdr*((hi[j]-lo[j])*context.Random.NextDouble()+lo[j]);next[rank][j]=context.Random.NextDouble()<0.5?best[j]+step:best[j]-step;}
+                    if(context.Random.NextDouble()<ni[rank]){int donorRank=OriginalRoulette(ni,context.Random);next[rank][j]=u[order[donorRank]][j];} // Enter this case when the value reaches the lower side of the comparison boundary.
+                    if(context.Random.NextDouble()<wep){double step=tdr*((hi[j]-lo[j])*context.Random.NextDouble()+lo[j]);next[rank][j]=context.Random.NextDouble()<0.5?best[j]+step:best[j]-step;} // Enter this case when the value reaches the lower side of the comparison boundary.
                 } // Finish the current indexed update before advancing j.
                 searchSpace.Clamp(next[rank]);
             } // Finish the current indexed update before advancing rank.

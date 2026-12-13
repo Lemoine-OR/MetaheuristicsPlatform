@@ -10,10 +10,10 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
         int[] visits = new int[100];
 
         EvaluationExecutor.ForCandidates(
-            100,
-            10,
+            100, // Use this fixed numeric input at argument 1 of ForCandidates.
+            10, // Use this fixed numeric input at argument 2 of ForCandidates.
             new EvaluationCharacteristics(
-                true,
+                true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Light,
                 EvaluationVariabilityHint.Uniform),
             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
@@ -21,7 +21,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
                     EvaluationExecutionMode.Sequential
             }, // Keep the completed fixture settings together as one input.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
@@ -32,8 +32,8 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
 
         Assert.All( // Apply the property being tested to every returned element.
             visits,
-            static count =>
-                Assert.Equal(1, count));
+            static count => // Supply a callback that the enclosing operation invokes with its current input.
+                Assert.Equal(1, count)); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -42,10 +42,10 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
         int[] visits = new int[100];
 
         EvaluationExecutor.ForCandidates(
-            100,
-            1,
+            100, // Use this fixed numeric input at argument 1 of ForCandidates.
+            1, // Use this fixed numeric input at argument 2 of ForCandidates.
             new EvaluationCharacteristics(
-                true,
+                true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High),
             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
@@ -54,19 +54,19 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
                     EvaluationExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++)
                 { // Process the current item selected by the i index.
                     Interlocked.Increment(
-                        ref visits[i]);
+                        ref visits[i]); // Pass the selected entry from visits to Increment.
                 } // Finish the current indexed update before advancing i.
             },
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All( // Apply the property being tested to every returned element.
             visits,
-            static count =>
-                Assert.Equal(1, count));
+            static count => // Supply a callback that the enclosing operation invokes with its current input.
+                Assert.Equal(1, count)); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for EvaluationExecutorTests.

@@ -42,35 +42,35 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionParameters : IMeta
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(HarmonyMemorySize));
+            throw new ArgumentOutOfRangeException(nameof(HarmonyMemorySize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumImprovisations));
+            throw new ArgumentOutOfRangeException(nameof(MaximumImprovisations)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
-        if (!double.IsFinite(HarmonyMemoryConsiderationRate) ||
+        if (!double.IsFinite(HarmonyMemoryConsiderationRate) || // Reject the invalid input or state before the remaining operation can use it.
             HarmonyMemoryConsiderationRate < 0.0 ||
             HarmonyMemoryConsiderationRate > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(HarmonyMemoryConsiderationRate));
+            throw new ArgumentOutOfRangeException(nameof(HarmonyMemoryConsiderationRate)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
-        if (MinimumHarmonyMemorySize < 5)
+        if (MinimumHarmonyMemorySize < 5) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MinimumHarmonyMemorySize));
+            throw new ArgumentOutOfRangeException(nameof(MinimumHarmonyMemorySize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
-        if (MaximumHarmonyMemorySizePerDimension <= 0 ||
+        if (MaximumHarmonyMemorySizePerDimension <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             MaximumFunctionEvaluationsPerDimension <= 0 ||
             LearningPeriod <= 0)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumHarmonyMemorySizePerDimension));
+                nameof(MaximumHarmonyMemorySizePerDimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
-        if (!double.IsFinite(PitchAdjustmentBandwidth) ||
+        if (!double.IsFinite(PitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
             PitchAdjustmentBandwidth < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(PitchAdjustmentBandwidth));
+            throw new ArgumentOutOfRangeException(nameof(PitchAdjustmentBandwidth)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
     } // Return normally once the applicable validation checks have passed.

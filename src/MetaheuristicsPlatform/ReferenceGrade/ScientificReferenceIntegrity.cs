@@ -18,7 +18,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
 { // Keep the implementation and owned state for ScientificReferenceIntegrity within this type.
     private static readonly Regex DoiPattern =
         new( // Construct the value used for doi pattern before invoking its consumers.
-            @"^10\.\d{4,9}/\S+$",
+            @"^10\.\d{4,9}/\S+$", // Use this fixed value in constructor argument 1.
             RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
     /// <summary>Normalizes a DOI for comparison and reference validation.</summary>
@@ -26,22 +26,22 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     /// <returns>The normalized DOI.</returns>
     public static string NormalizeDoi(string value) // Normalizes a DOI for comparison and reference validation.
     { // Prepare the local state needed to produce the result of NormalizeDoi.
-        if (string.IsNullOrWhiteSpace(value))
+        if (string.IsNullOrWhiteSpace(value)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "DOI must not be empty.",
-                nameof(value));
+                "DOI must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(value)); // Use the value computed by nameof as an input to ArgumentException.
 
         string normalized = value.Trim();
-        normalized = Regex.Replace(
+        normalized = Regex.Replace( // Replace the normalized with the value returned by Replace.
             normalized,
             @"^(https?://(dx\.)?doi\.org/|doi:\s*)",
             string.Empty,
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
-        normalized = normalized.ToLowerInvariant();
-        if (!DoiPattern.IsMatch(normalized))
-            throw new FormatException(
-                "Primary identifier is not a valid DOI.");
+        normalized = normalized.ToLowerInvariant(); // Replace the normalized with the value returned by ToLowerInvariant.
+        if (!DoiPattern.IsMatch(normalized)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new FormatException( // Stop this path and report the exception instead of returning a partial result.
+                "Primary identifier is not a valid DOI."); // Supply this fixed value at argument 1 of FormatException.
 
         return normalized; // Pass the resulting normalized back to the caller.
     } // End NormalizeDoi after resolving its result or failure path.
@@ -54,16 +54,16 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     { // Perform this calculation using local intermediate values.
         ArgumentNullException.ThrowIfNull(references);
         LockedScientificReference[] items = references.ToArray();
-        if (items.Length == 0)
+        if (items.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Reference set must not be empty.",
-                nameof(references));
+                "Reference set must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(references)); // Use the value computed by nameof as an input to ArgumentException.
 
-        if (items.Any(x =>
+        if (items.Any(x => // Reject the invalid input or state before the remaining operation can use it.
                 string.IsNullOrWhiteSpace(x.StableId) ||
-                string.IsNullOrWhiteSpace(x.Citation)))
+                string.IsNullOrWhiteSpace(x.Citation))) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Scientific reference identity fields must not be empty.");
+                "Scientific reference identity fields must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
         string[] canonical = items
             .Select(x => new
@@ -76,17 +76,17 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
             .Select(x => $"{x.StableId}|{x.Doi}|{x.Citation.Trim()}")
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        if (canonical.Select(x => x.Split('|')[0]).Distinct(StringComparer.Ordinal).Count() != canonical.Length)
+        if (canonical.Select(x => x.Split('|')[0]).Distinct(StringComparer.Ordinal).Count() != canonical.Length) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Stable IDs must be unique in a scientific reference set.");
-        if (items.Select(x => NormalizeDoi(x.PrimaryIdentifier)).Distinct(StringComparer.Ordinal).Count() != items.Length)
+                "Stable IDs must be unique in a scientific reference set."); // Supply this fixed value at argument 1 of ArgumentException.
+        if (items.Select(x => NormalizeDoi(x.PrimaryIdentifier)).Distinct(StringComparer.Ordinal).Count() != items.Length) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Primary identifiers must be unique in a scientific reference set.");
+                "Primary identifiers must be unique in a scientific reference set."); // Supply this fixed value at argument 1 of ArgumentException.
 
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
-                SHA256.HashData(
-                    Encoding.UTF8.GetBytes(
-                        string.Join("\n", canonical))))
+                SHA256.HashData( // Use the value computed by HashData as an input to ToHexString.
+                    Encoding.UTF8.GetBytes( // Use the value computed by GetBytes as an input to HashData.
+                        string.Join("\n", canonical)))) // Use the value computed by Join as an input to GetBytes.
             .ToLowerInvariant();
     } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up ScientificReferenceIntegrity.

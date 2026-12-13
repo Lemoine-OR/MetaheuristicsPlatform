@@ -110,4 +110,4 @@ foreach ($file in $neighborhoodFiles) { # Process the current file before advanc
     }
 } # Complete the work for the current file before moving to the next item.
 
-Write-Host "v0.24 restart / ILS validation passed." -ForegroundColor Green
+Write-Host "v0.24 restart / ILS validation passed." -ForegroundColor Green # Emit the operation status to the runner log.

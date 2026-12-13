@@ -111,8 +111,8 @@ public abstract class LocalSearchOptimizerBase<
 
         string criterion = result.IsLocalOptimum ? "LocalOptimum" : "MaximumAcceptedMoves";
         string message = result.IsLocalOptimum
-            ? "No strictly improving move remains in the configured neighborhood."
-            : "The configured accepted-move limit was reached.";
+            ? "No strictly improving move remains in the configured neighborhood." // Use this value when the preceding condition holds.
+            : "The configured accepted-move limit was reached."; // Use this alternative when the preceding condition fails.
         return context.Complete(StoppingDecision.Stop(criterion, message)); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up LocalSearchOptimizerBase.
@@ -151,7 +151,7 @@ public sealed class BestImprovementLocalSearchOptimizer<
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
-                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = false, // Set the constructed object's is stochastic before using it.
         References = new[] { NeighborhoodSearchReferences.Talbi2009 } // Set the constructed object's references before using it.
     }; // Complete the initialized value before exposing it to subsequent work.
@@ -191,7 +191,7 @@ public sealed class FirstImprovementLocalSearchOptimizer<
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
-                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = false, // Set the constructed object's is stochastic before using it.
         References = new[] { NeighborhoodSearchReferences.Talbi2009 } // Set the constructed object's references before using it.
     }; // Complete the initialized value before exposing it to subsequent work.

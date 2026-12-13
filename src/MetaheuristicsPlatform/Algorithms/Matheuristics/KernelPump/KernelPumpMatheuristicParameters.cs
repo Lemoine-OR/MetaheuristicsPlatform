@@ -17,11 +17,11 @@ public sealed class KernelPumpMatheuristicParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (BucketCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(BucketCount));
-        if (MaximumPumpIterations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumPumpIterations));
-        if (NodeLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(NodeLimit));
+        if (BucketCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(BucketCount)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumPumpIterations <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumPumpIterations)); // Stop this path and report the exception instead of returning a partial result.
+        if (NodeLimit <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NodeLimit)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up KernelPumpMatheuristicParameters.

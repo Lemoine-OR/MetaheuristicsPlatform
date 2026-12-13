@@ -50,7 +50,7 @@ public sealed class SpeaOptimizer :
         IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
                 options, // Use the configured execution controls when building the requested state or component.
-                out ulong seed);
+                out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
@@ -65,8 +65,8 @@ public sealed class SpeaOptimizer :
 
         double mutationProbability =
             parameters.MutationProbability < 0.0 // Resolve mutation probability using the condition that selects the appropriate value.
-                ? 1.0 / problem.SearchSpace.Dimension
-                : parameters.MutationProbability;
+                ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+                : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -76,11 +76,11 @@ public sealed class SpeaOptimizer :
 
             List<MoCandidate> union =
                 new( // Construct the value used for union before invoking its consumers.
-                    population.Count +
-                    archive.Count);
+                    population.Count + // Include this value in the accumulated sum.
+                    archive.Count); // Include this value in the accumulated sum.
 
-            union.AddRange(population);
-            union.AddRange(archive);
+            union.AddRange(population); // Append the supplied group of entries in one operation.
+            union.AddRange(archive); // Append the supplied group of entries in one operation.
 
             archive = // Update the donor or solution archive for the current search step.
                 EnvironmentalSelection(
@@ -95,14 +95,14 @@ public sealed class SpeaOptimizer :
 
             IReadOnlyList<MoCandidate> mating =
                 archive.Count >= 2 // Resolve mating using the condition that selects the appropriate value.
-                    ? archive
-                    : population;
+                    ? archive // Use this value when the preceding condition holds.
+                    : population; // Use this alternative when the preceding condition fails.
 
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
-            while (offspring.Count <
-                   parameters.PopulationSize)
+            while (offspring.Count < // Recheck the continuation condition before performing another pass.
+                   parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     mating[
@@ -118,8 +118,8 @@ public sealed class SpeaOptimizer :
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                        first.Position,
-                        second.Position,
+                        first.Position, // Use first's position as an input to SbxChild.
+                        second.Position, // Use second's position as an input to SbxChild.
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -135,7 +135,7 @@ public sealed class SpeaOptimizer :
                 problem.SearchSpace.Clamp(child);
 
                 offspring.Add(
-                    MultiobjectiveToolkit.Evaluate(
+                    MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child,
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
@@ -146,72 +146,72 @@ public sealed class SpeaOptimizer :
 
         List<MoCandidate> finalUnion =
             new( // Construct the value used for final union before invoking its consumers.
-                population.Count +
-                archive.Count);
+                population.Count + // Include this value in the accumulated sum.
+                archive.Count); // Include this value in the accumulated sum.
 
-        finalUnion.AddRange(population);
-        finalUnion.AddRange(archive);
+        finalUnion.AddRange(population); // Append the supplied group of entries in one operation.
+        finalUnion.AddRange(archive); // Append the supplied group of entries in one operation.
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(
+            MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
                 finalUnion,
-                problem.ObjectiveSenses),
+                problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static void AssignStrengthFitness(
-        IReadOnlyList<MoCandidate> union,
+        IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<MoCandidate> archive, // Use the donor or solution archive supplied by the caller.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignStrengthFitness to the current operation.
         Dictionary<MoCandidate, double> strength = new();
 
-        foreach (MoCandidate elite in archive)
+        foreach (MoCandidate elite in archive) // Process each elite from the supplied sequence.
         { // Handle the current elite from the input sequence.
             int dominated = 0;
 
-            foreach (MoCandidate candidate in union)
+            foreach (MoCandidate candidate in union) // Process each candidate from the supplied sequence.
                 if (!ReferenceEquals(elite, candidate) &&
-                    ParetoDominance.Compare(
-                        elite.Objectives,
-                        candidate.Objectives,
+                    ParetoDominance.Compare( // Use this value on the left side of the range comparison.
+                        elite.Objectives, // Use elite's objectives as an input to Compare.
+                        candidate.Objectives, // Use candidate's objectives as an input to Compare.
                         senses) < 0) // Interpret each objective coordinate in its own optimization direction.
                     dominated++;
 
             strength[elite] = // Store this step's value in the selected entry of strength.
-                dominated /
-                (double)Math.Max(
+                dominated / // Use the dominated as the numerator.
+                (double)Math.Max( // Use this denominator to scale the numerator.
                     union.Count, // Use this as the first value in the max comparison.
                     1); // Compare against this second value before choosing the max.
         } // Finish the current elite before advancing the sequence.
 
-        foreach (MoCandidate candidate in union)
+        foreach (MoCandidate candidate in union) // Process each candidate from the supplied sequence.
         { // Handle the current candidate from the input sequence.
             double fitness = 1.0;
 
-            foreach (MoCandidate elite in archive)
-                if (ParetoDominance.Compare(
-                        elite.Objectives,
-                        candidate.Objectives,
+            foreach (MoCandidate elite in archive) // Process each elite from the supplied sequence.
+                if (ParetoDominance.Compare( // Enter this case when the value reaches the lower side of the comparison boundary.
+                        elite.Objectives, // Use elite's objectives as an input to Compare.
+                        candidate.Objectives, // Use candidate's objectives as an input to Compare.
                         senses) < 0) // Interpret each objective coordinate in its own optimization direction.
                     fitness += strength[elite]; // Accumulate this contribution in the fitness data.
 
-            candidate.Fitness = fitness;
+            candidate.Fitness = fitness; // Update the fitness on the existing instance.
         } // Finish the current candidate before advancing the sequence.
 
-        foreach (MoCandidate elite in archive)
-            elite.Fitness =
-                strength.TryGetValue(
+        foreach (MoCandidate elite in archive) // Process each elite from the supplied sequence.
+            elite.Fitness = // Update the fitness on the existing instance.
+                strength.TryGetValue( // Look up the requested key and use the success flag before reading its value.
                     elite,
-                    out double value)
-                    ? value
-                    : 0.0;
+                    out double value) // Receive the value produced by TryGetValue in this scope.
+                    ? value // Use this value when the preceding condition holds.
+                    : 0.0; // Use this alternative when the preceding condition fails.
     } // Return control to the caller after AssignStrengthFitness completes.
 
     private static List<MoCandidate> EnvironmentalSelection(
-        IReadOnlyList<MoCandidate> union,
+        IReadOnlyList<MoCandidate> union, // Receive the union through the IReadOnlyList<MoCandidate> contract.
         int archiveSize, // Use the caller's archive size to scope this operation.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
@@ -220,7 +220,7 @@ public sealed class SpeaOptimizer :
                 union,
                 senses); // Pass the directions for the objective coordinates to Nondominated.
 
-        if (nondominated.Count <= archiveSize)
+        if (nondominated.Count <= archiveSize) // Enter this case when the value reaches the lower side of the comparison boundary.
             return nondominated
                 .Select(MultiobjectiveToolkit.Clone)
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.

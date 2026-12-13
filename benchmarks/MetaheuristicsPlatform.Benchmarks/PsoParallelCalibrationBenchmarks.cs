@@ -51,7 +51,7 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -64,11 +64,11 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
             },
             supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
-        _sequential = CreateParameters(
-            PsoExecutionMode.Sequential);
+        _sequential = CreateParameters( // Replace the sequential with the value returned by CreateParameters.
+            PsoExecutionMode.Sequential); // Use PsoExecutionMode's sequential as an input to CreateParameters.
 
-        _parallel = CreateParameters(
-            PsoExecutionMode.Parallel);
+        _parallel = CreateParameters( // Replace the parallel with the value returned by CreateParameters.
+            PsoExecutionMode.Parallel); // Use PsoExecutionMode's parallel as an input to CreateParameters.
 
         _runtime = new OptimizationOptions
         { // Supply the configuration values before the constructed object is used.
@@ -88,15 +88,15 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
         Run(_parallel);
 
     private PsoParameters CreateParameters(
-        PsoExecutionMode mode) =>
+        PsoExecutionMode mode) => // Receive the mode through the PsoExecutionMode contract.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             SwarmSize = _swarmSize, // Set the constructed object's swarm size before using it.
             Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
             InfluencePolicy = // Set the constructed object's influence policy before using it.
                 new CanonicalBestInfluencePolicy(
-                    2.05,
-                    2.05),
+                    2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                    2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
             VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                 new ClercKennedyConstrictionDynamics(4.10),
             BoundaryHandling = // Set the constructed object's boundary handling before using it.

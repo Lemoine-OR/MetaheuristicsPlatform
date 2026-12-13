@@ -47,38 +47,38 @@ public sealed class DifferentialEvolutionParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize <= 0)
+        if (PopulationSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PopulationSize));
+                nameof(PopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(DifferentialWeight) ||
+        if (!double.IsFinite(DifferentialWeight) || // Reject the invalid input or state before the remaining operation can use it.
             DifferentialWeight <= 0.0 ||
             DifferentialWeight > 2.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(DifferentialWeight),
-                "F must be finite and in (0, 2].");
+                nameof(DifferentialWeight), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "F must be finite and in (0, 2]."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(CrossoverProbability) ||
+        if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(CrossoverProbability),
-                "CR must be finite and in [0, 1].");
+                nameof(CrossoverProbability), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "CR must be finite and in [0, 1]."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         int minimum =
             MinimumPopulationSizeFor( // Compute minimum from the inputs supplied in the following call.
                 MutationStrategy);
 
-        if (PopulationSize < minimum)
+        if (PopulationSize < minimum) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PopulationSize),
+                nameof(PopulationSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 $"Mutation strategy {MutationStrategy} requires at least {minimum} individuals.");
         } // Continue into the operation only when the guard permits it.
 
@@ -99,11 +99,11 @@ public sealed class DifferentialEvolutionParameters :
         DeMutationStrategy strategy) => // The donor strategy for differential mutation.
         strategy switch
         { // Choose an outcome according to the incoming mode or category.
-            DeMutationStrategy.Rand1 => 4,
-            DeMutationStrategy.Best1 => 4,
-            DeMutationStrategy.CurrentToBest1 => 4,
-            DeMutationStrategy.Rand2 => 6,
+            DeMutationStrategy.Rand1 => 4, // Supply the result associated with this explicit selector value.
+            DeMutationStrategy.Best1 => 4, // Supply the result associated with this explicit selector value.
+            DeMutationStrategy.CurrentToBest1 => 4, // Supply the result associated with this explicit selector value.
+            DeMutationStrategy.Rand2 => 6, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException( // Use this fallback for modes that have no more specific branch.
-                nameof(strategy))
+                nameof(strategy)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         };
 } // End the scope of the members that make up DifferentialEvolutionParameters.

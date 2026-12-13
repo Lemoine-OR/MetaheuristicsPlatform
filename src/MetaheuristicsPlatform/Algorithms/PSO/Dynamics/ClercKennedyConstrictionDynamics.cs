@@ -15,7 +15,7 @@ public sealed class ClercKennedyConstrictionDynamics :
     { // Establish the initial state of ClercKennedyConstrictionDynamics.
         Phi = phi;
         Kappa = kappa;
-        Chi =
+        Chi = // Replace the chi with the value returned by Compute.
             PsoConstrictionFactor.Compute(
                 phi,
                 kappa);

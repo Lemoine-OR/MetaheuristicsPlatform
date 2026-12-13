@@ -53,15 +53,15 @@ public sealed record ReproducibilityManifest(
             JsonSerializer.SerializeToUtf8Bytes(canonical);
 
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
-                SHA256.HashData(payload))
+                SHA256.HashData(payload)) // Use the value computed by HashData as an input to ToHexString.
             .ToLowerInvariant();
     } // End CanonicalFingerprint after resolving its result or failure path.
 
     private static void Require(string value, string name)
     { // Limit intermediate state for Require to the current operation.
-        if (string.IsNullOrWhiteSpace(value))
+        if (string.IsNullOrWhiteSpace(value)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Reproducibility manifest fields must not be empty.",
+                "Reproducibility manifest fields must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
                 name);
     } // Return control to the caller after Require completes.
 } // End the scope of the members that make up ReproducibilityManifest.

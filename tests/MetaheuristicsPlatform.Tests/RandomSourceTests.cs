@@ -12,7 +12,7 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
 
         for (int i = 0; i < 1000; i++)
         { // Process the current item selected by the i index.
-            Assert.Equal(first.NextUInt64(), second.NextUInt64());
+            Assert.Equal(first.NextUInt64(), second.NextUInt64()); // Compare the observed result with the fixture's expectation.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -22,7 +22,7 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
         var first = new Xoshiro256StarStarRandomSource(1UL);
         var second = new Xoshiro256StarStarRandomSource(2UL);
 
-        Assert.NotEqual(first.NextUInt64(), second.NextUInt64());
+        Assert.NotEqual(first.NextUInt64(), second.NextUInt64()); // Check that the result differs from the excluded value.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -33,8 +33,8 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
         for (int i = 0; i < 10000; i++)
         { // Process the current item selected by the i index.
             double value = random.NextDouble();
-            Assert.True(value >= 0.0);
-            Assert.True(value < 1.0);
+            Assert.True(value >= 0.0); // Require the predicate for this scenario to hold.
+            Assert.True(value < 1.0); // Require the predicate for this scenario to hold.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -46,7 +46,7 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
         for (int i = 0; i < 10000; i++)
         { // Process the current item selected by the i index.
             int value = random.NextInt32(-17, 23);
-            Assert.InRange(value, -17, 22);
+            Assert.InRange(value, -17, 22); // Verify that the observed value lies within the specified interval.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -59,9 +59,9 @@ public sealed class RandomSourceTests // Group the scenarios that exercise this 
         byte[] firstBytes = new byte[37];
         byte[] secondBytes = new byte[37];
 
-        first.Fill(firstBytes);
-        second.Fill(secondBytes);
+        first.Fill(firstBytes); // Initialize the selected region with a uniform value.
+        second.Fill(secondBytes); // Initialize the selected region with a uniform value.
 
-        Assert.Equal(firstBytes, secondBytes);
+        Assert.Equal(firstBytes, secondBytes); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for RandomSourceTests.

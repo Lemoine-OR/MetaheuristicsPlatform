@@ -245,7 +245,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     $ids[$algorithm.id] = $true
 
     $pagePath = # Resolve the documentation page in the configured checkout.
-        Join-Path $Root $algorithm.page
+        Join-Path $Root $algorithm.page # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path $pagePath)) { # Check that the required path exists before accessing it.
         throw "Documentation parity: missing page '$($algorithm.page)'." # Report the missing path as a validation failure.
@@ -280,7 +280,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
     } # Finish checking this marker before advancing the required list.
 
     $sourcePath = # Resolve the input path used for the subsequent read or validation.
-        Join-Path $Root $algorithm.sourcePath
+        Join-Path $Root $algorithm.sourcePath # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path $sourcePath)) { # Check that the required path exists before accessing it.
         throw "Documentation parity: catalog source path does not exist: '$($algorithm.sourcePath)'." # Report the missing path as a validation failure.
@@ -289,7 +289,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
 
 foreach ($family in $families) { # Process the current scientific family before advancing the input collection.
     $familyPath =
-        Join-Path $Root "docs\pages\families\$($family.id).md"
+        Join-Path $Root "docs\pages\families\$($family.id).md" # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path $familyPath)) { # Check that the required path exists before accessing it.
         throw "Documentation parity: missing family page '$($family.id)'." # Report the missing path as a validation failure.
@@ -301,7 +301,7 @@ foreach ($family in $families) { # Process the current scientific family before 
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     foreach ($familyLine in $familyLines) {
-        $subpageCount =
+        $subpageCount = # Keep the count for the later report or validation condition.
             [regex]::Matches(
                 [string]$familyLine,
                 [regex]::Escape("@subpage")).Count
@@ -705,7 +705,7 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
 
 
 $idsSourcePath =
-    Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path $idsSourcePath)) { # Check that the required path exists before accessing it.
     throw "Documentation parity: MetaheuristicAlgorithmIds.cs is missing." # Report the missing path as a validation failure.
@@ -739,7 +739,7 @@ if ([string]::IsNullOrWhiteSpace($currentVersion) -or
 } # Continue only if this validation guard passes.
 
 $citationPath =
-    Join-Path $Root "CITATION.cff"
+    Join-Path $Root "CITATION.cff" # Resolve the child location relative to the selected base path.
 
 $citationText =
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -810,7 +810,7 @@ if ($apiStabilityText.IndexOf(
         $apiVersionMarker)
 } # Continue only if this validation guard passes.
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "CURRENT RELEASE VERSION CONTRACT GREEN: version.json, CITATION.cff, CHANGELOG.md and API-STABILITY.md agree on {0}." -f
     $currentVersion) -ForegroundColor Green
 
@@ -869,14 +869,14 @@ Write-Host (
 & (Join-Path $Root "docs\Test-ScientificFormulaQuality.ps1") -Root $Root
 & (Join-Path $Root "docs\Test-DoxygenDiagnosticQuality.ps1") -Root $Root
 
-Write-Host "Documentation parity validation passed: $($algorithms.Count) algorithms, $($families.Count) family pages." -ForegroundColor Green
+Write-Host "Documentation parity validation passed: $($algorithms.Count) algorithms, $($families.Count) family pages." -ForegroundColor Green # Emit the operation status to the runner log.
 
 # xUnit analyzer safety: xUnit2031
 # Assert.Single(collection.Where(predicate)) is rejected by xUnit analyzers.
 # Use Assert.Single(collection, predicate) so violations fail during documentation
 # parity before the more expensive build stage.
 $testRoot =
-    Join-Path $Root "tests"
+    Join-Path $Root "tests" # Resolve the child location relative to the selected base path.
 
 if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path based on the path existence check.
     $xunit2031Pattern =
@@ -884,13 +884,13 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
 
     $xunit2031Violations =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem `
-                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Recurse <# Include nested directories when locating inputs. #> `
-                -File <# Consider only regular files in this enumeration. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+                -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
                 -Filter "*.cs" | # Limit the enumerated inputs to files matching this filter.
-            Where-Object {
-                $source =
+            Where-Object { # Keep only the entries matching the following predicate.
+                $source = # Keep the current input text available for the checks or transformations below.
                     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
                         $_.FullName,
                         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -907,6 +907,6 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
             "Replace Assert.Single(collection.Where(predicate)) with " +
             "Assert.Single(collection, predicate)." -f
             (($xunit2031Violations |
-                ForEach-Object { $_.FullName }) -join "; "))
+                ForEach-Object { $_.FullName }) -join "; ")) # Apply the following mapping to each pipeline input.
     } # Continue only with the expected number of matches.
 } # Complete the actions selected by the path existence check.

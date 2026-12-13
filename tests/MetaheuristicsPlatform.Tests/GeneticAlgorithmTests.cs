@@ -24,15 +24,15 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             optimizer.Descriptor.SolutionModel); // Read the observed result to compare against the expectation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Families.HasFlag(
-                MetaheuristicFamily.Evolutionary));
+            optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Evolutionary)); // Use MetaheuristicFamily's evolutionary as an input to HasFlag.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Mechanisms.HasFlag(
-                MetaheuristicMechanism.EvolutionaryOperators));
+            optimizer.Descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicMechanism.EvolutionaryOperators)); // Use MetaheuristicMechanism's evolutionary operators as an input to HasFlag.
 
-        Assert.True(optimizer.Descriptor.IsStochastic);
-        Assert.Equal(3, optimizer.Descriptor.References.Count);
+        Assert.True(optimizer.Descriptor.IsStochastic); // Require the predicate for this scenario to hold.
+        Assert.Equal(3, optimizer.Descriptor.References.Count); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => // Match scientific reference evidence using the predicate that follows.
@@ -101,7 +101,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 new SequenceRandomSource(0, 1));
 
-        Assert.Equal(1, selected);
+        Assert.Equal(1, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -124,7 +124,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 OptimizationSense.Maximize, // Treat higher objective values as preferable.
                 new SequenceRandomSource(0, 1));
 
-        Assert.Equal(0, selected);
+        Assert.Equal(0, selected); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -132,7 +132,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         var initializer =
             new CountingInitializer( // Construct the value used for initializer before invoking its consumers.
-                5, 3, 8, 1, 7);
+                5, 3, 8, 1, 7); // Supply this fixed value at argument 1 of CountingInitializer.
 
         GenerationalGeneticAlgorithmOptimizer<int> optimizer =
             CreateIntOptimizer(initializer);
@@ -149,10 +149,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 new MaxEvaluationsStoppingCriterion(3),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(3L, result.Statistics.Evaluations);
-        Assert.Equal(0L, result.Statistics.Iterations);
-        Assert.Equal(3.0, result.BestFitness);
-        Assert.Equal(3, result.BestSolution);
+        Assert.Equal(3L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0L, result.Statistics.Iterations); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3, result.BestSolution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -168,8 +168,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 populationSize: 4, // Set the population size input explicitly for RunOneGeneration.
                 eliteCount: 0); // Set the elite count input explicitly for RunOneGeneration.
 
-        Assert.Equal(8L, result.Statistics.Evaluations);
-        Assert.Equal(1L, result.Statistics.Iterations);
+        Assert.Equal(8L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1L, result.Statistics.Iterations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -185,8 +185,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 populationSize: 4, // Set the population size input explicitly for RunOneGeneration.
                 eliteCount: 1); // Set the elite count input explicitly for RunOneGeneration.
 
-        Assert.Equal(7L, result.Statistics.Evaluations);
-        Assert.Equal(1L, result.Statistics.Iterations);
+        Assert.Equal(7L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1L, result.Statistics.Iterations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -202,8 +202,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 populationSize: 5, // Set the population size input explicitly for RunOneGeneration.
                 eliteCount: 0); // Set the elite count input explicitly for RunOneGeneration.
 
-        Assert.Equal(10L, result.Statistics.Evaluations);
-        Assert.Equal(1L, result.Statistics.Iterations);
+        Assert.Equal(10L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1L, result.Statistics.Iterations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -230,7 +230,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 new MaxIterationsStoppingCriterion(1),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(8L, result.Statistics.Evaluations);
+        Assert.Equal(8L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -257,7 +257,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 new MaxIterationsStoppingCriterion(1),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(8L, result.Statistics.Evaluations);
+        Assert.Equal(8L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -294,10 +294,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 new MaxIterationsStoppingCriterion(1),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(4, selection.Calls);
-        Assert.Equal(2, crossover.Calls);
-        Assert.Equal(4, mutation.Calls);
-        Assert.Equal(8L, result.Statistics.Evaluations);
+        Assert.Equal(4, selection.Calls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, crossover.Calls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(4, mutation.Calls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(8L, result.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -338,7 +338,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
                 crossover,
                 new NoOpArrayMutation());
 
-        _ = optimizer.Optimize(
+        _ = optimizer.Optimize( // Replace the  with the value returned by Optimize.
             new ArrayLinearProblem(),
             new GeneticAlgorithmParameters
             { // Supply the configuration values before the constructed object is used.
@@ -353,7 +353,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
 
         int[] observedParents =
             Assert.IsType<int[]>( // Verify that the returned instance has the expected concrete implementation type.
-                crossover.FirstObservedParents);
+                crossover.FirstObservedParents); // Use crossover's first observed parents as an input to IsType.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             new[] { 1, 2 }, // Supply the expected value from the fixture's contract.
@@ -367,20 +367,20 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             CreateIntOptimizer();
 
         MetaheuristicFactory.Register(
-            MetaheuristicAlgorithmIds.GeneticAlgorithm,
+            MetaheuristicAlgorithmIds.GeneticAlgorithm, // Use MetaheuristicAlgorithmIds's genetic algorithm as an input to Register.
             () => optimizer,
             replace: true); // Set the replace input explicitly for Register.
 
         GenerationalGeneticAlgorithmOptimizer<int> created =
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 GenerationalGeneticAlgorithmOptimizer<int>>(
-                MetaheuristicAlgorithmIds.GeneticAlgorithm);
+                MetaheuristicAlgorithmIds.GeneticAlgorithm); // Use MetaheuristicAlgorithmIds's genetic algorithm as an input to Create.
 
-        Assert.Same(optimizer, created);
+        Assert.Same(optimizer, created); // Verify that the operation preserves reference identity.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<int> RunOneGeneration(
-        GenerationalGeneticAlgorithmOptimizer<int> optimizer,
+        GenerationalGeneticAlgorithmOptimizer<int> optimizer, // Receive the optimizer through the GenerationalGeneticAlgorithmOptimizer<int> contract.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int eliteCount) => // Use the caller's elite count to scope this operation.
         optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -427,10 +427,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
     } // End RunSeeded after resolving its result or failure path.
 
     private static GenerationalGeneticAlgorithmOptimizer<int> CreateIntOptimizer(
-        IGeneticPopulationInitializer<int>? initializer = null) =>
+        IGeneticPopulationInitializer<int>? initializer = null) => // Receive the initializer through the IGeneticPopulationInitializer<int>? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             initializer ??
-            new CountingInitializer(0, 1, 2, 3),
+            new CountingInitializer(0, 1, 2, 3), // Supply the fallback when the preferred value is unavailable.
             new FixedParentSelection(),
             new CountingCrossover(),
             new NoOpMutation());
@@ -480,7 +480,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            random.NextInt32(-100, 101);
+            random.NextInt32(-100, 101); // Draw an integer from the current random source.
     } // End the fixture scope for RandomInitializer.
 
     private sealed class FixedParentSelection :
@@ -511,8 +511,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         public int Calls { get; private set; }
 
         public GeneticOffspringPair<int> Crossover(
-            int firstParent,
-            int secondParent,
+            int firstParent, // Receive the first parent through the int contract.
+            int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Crossover.
@@ -528,8 +528,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         IGeneticCrossoverMethod<int>
     { // Keep scenario setup and checks for AveragingCrossover together.
         public GeneticOffspringPair<int> Crossover(
-            int firstParent,
-            int secondParent,
+            int firstParent, // Receive the first parent through the int contract.
+            int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Crossover.
@@ -546,12 +546,12 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         IGeneticCrossoverMethod<int>
     { // Keep scenario setup and checks for ThrowingCrossover together.
         public GeneticOffspringPair<int> Crossover(
-            int firstParent,
-            int secondParent,
+            int firstParent, // Receive the first parent through the int contract.
+            int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Crossover must not be invoked.");
+                "Crossover must not be invoked."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // End the fixture scope for ThrowingCrossover.
 
     private sealed class NoOpMutation :
@@ -570,7 +570,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         private readonly Func<int,int> _mutation;
 
         public CountingMutation(
-            Func<int,int> mutation) =>
+            Func<int,int> mutation) => // Receive the mutation through the Func<int,int> contract.
             _mutation = mutation;
 
         public int Calls { get; private set; }
@@ -594,7 +594,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             solution + // Include the solution representation as an additive contribution.
-            random.NextInt32(-2, 3);
+            random.NextInt32(-2, 3); // Draw an integer from the current random source.
     } // End the fixture scope for RandomStepMutation.
 
     private sealed class ThrowingMutation :
@@ -605,7 +605,7 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Mutation must not be invoked.");
+                "Mutation must not be invoked."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // End the fixture scope for ThrowingMutation.
 
     private sealed class ReusingArrayInitializer :
@@ -650,8 +650,8 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         public int[]? FirstObservedParents { get; private set; }
 
         public GeneticOffspringPair<int[]> Crossover(
-            int[] firstParent,
-            int[] secondParent,
+            int[] firstParent, // Receive the first parent through the int[] contract.
+            int[] secondParent, // Receive the second parent through the int[] contract.
             IOptimizationProblem<int[]> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Crossover.
@@ -709,10 +709,10 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
             0.0;
 
         public int NextInt32(
-            int exclusiveMax)
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (exclusiveMax <= 0)
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+            if (exclusiveMax <= 0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
             int raw =
                 _values[_index % _values.Length];
@@ -723,18 +723,18 @@ public sealed class GeneticAlgorithmTests // Group the scenarios that exercise t
         } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax)
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (exclusiveMax <= inclusiveMin)
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+            if (exclusiveMax <= inclusiveMin) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
             return inclusiveMin +
-                NextInt32(exclusiveMax - inclusiveMin);
+                NextInt32(exclusiveMax - inclusiveMin); // Draw an integer from the current random source.
         } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(
             Span<byte> buffer) => // Use the search workspace supplied by the caller.
-            buffer.Clear();
+            buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for SequenceRandomSource.
 } // End the fixture scope for GeneticAlgorithmTests.

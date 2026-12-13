@@ -46,7 +46,7 @@ public sealed class MoeadDeOptimizer :
         IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
                 options, // Use the configured execution controls when building the requested state or component.
-                out ulong seed);
+                out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int n = parameters.PopulationSize;
@@ -62,7 +62,7 @@ public sealed class MoeadDeOptimizer :
         double[][] weights = // Compute the configured weight data once for the operations that follow.
             CreateWeights( // Compute the configured weight data using the operation and inputs below.
                 n, // Carry the computed n into CreateWeights.
-                problem.ObjectiveCount,
+                problem.ObjectiveCount, // Use problem's objective count as an input to CreateWeights.
                 random); // Continue sampling from the stream supplied by the caller.
 
         int[][] neighborhoods =
@@ -91,9 +91,9 @@ public sealed class MoeadDeOptimizer :
             { // Process the current item selected by the subproblem index.
                 int[] pool =
                     random.NextDouble() < // Resolve pool using the condition that selects the appropriate value.
-                    parameters.NeighborhoodMatingProbability
-                        ? neighborhoods[subproblem]
-                        : allIndices;
+                    parameters.NeighborhoodMatingProbability // Use this value on the right side of the range comparison.
+                        ? neighborhoods[subproblem] // Use this value when the preceding condition holds.
+                        : allIndices; // Use this alternative when the preceding condition fails.
 
                 int first =
                     pool[
@@ -105,8 +105,8 @@ public sealed class MoeadDeOptimizer :
                         random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                             pool.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
-                while (second == first)
-                    second =
+                while (second == first) // Recheck the continuation condition before performing another pass.
+                    second = // Refresh the second from the selected indexed value.
                         pool[
                             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                                 pool.Length)]; // Set the exclusive upper endpoint of the integer draw.
@@ -115,21 +115,21 @@ public sealed class MoeadDeOptimizer :
                     (double[])population[subproblem].Position.Clone();
 
                 int forced =
-                    random.NextInt32(d);
+                    random.NextInt32(d); // Draw an integer from the current random source.
 
                 for (int coordinate = 0; // Walk the decision coordinates in representation order.
                      coordinate < d; // Keep this pass within the range ending at d.
                      coordinate++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the coordinate index.
                     if (coordinate == forced ||
-                        random.NextDouble() <
-                        parameters.CrossoverProbability)
+                        random.NextDouble() < // Draw the stochastic input from the current random source.
+                        parameters.CrossoverProbability) // Use this value on the right side of the range comparison.
                         child[coordinate] = // Store this step's value in the selected entry of child.
-                            population[subproblem].Position[coordinate] +
-                            parameters.DifferentialWeight *
-                            (
-                                population[first].Position[coordinate] -
-                                population[second].Position[coordinate]);
+                            population[subproblem].Position[coordinate] + // Include this value in the accumulated sum.
+                            parameters.DifferentialWeight * // Use this value as a factor in the product.
+                            ( // Use this value as a factor in the product.
+                                population[first].Position[coordinate] - // Use this value as the starting value of the difference.
+                                population[second].Position[coordinate]); // Subtract this value from the first term.
                 } // Finish the current indexed update before advancing coordinate.
 
                 problem.SearchSpace.Clamp(child);
@@ -147,54 +147,54 @@ public sealed class MoeadDeOptimizer :
                         Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                             ideal[objective], // Use this as the first value in the min comparison.
                             MultiobjectiveToolkit.Normalize( // Compare against this second value before choosing the min.
-                                candidate.Objectives[objective],
-                                problem.ObjectiveSenses[objective]));
+                                candidate.Objectives[objective], // Pass the selected entry from candidate.Objectives to Normalize.
+                                problem.ObjectiveSenses[objective])); // Pass the selected entry from problem.ObjectiveSenses to Normalize.
 
                 int replacements = 0;
 
-                foreach (int neighbor in neighborhoods[subproblem])
+                foreach (int neighbor in neighborhoods[subproblem]) // Process each neighbor from the supplied sequence.
                 { // Handle the current neighbor from the input sequence.
-                    if (replacements >=
-                        parameters.MaximumReplacements)
+                    if (replacements >= // Enter this case when the value reaches the upper side of the comparison boundary.
+                        parameters.MaximumReplacements) // Use this value on the right side of the range comparison.
                         break; // End the current traversal once this branch establishes its outcome.
 
                     double candidateValue =
                         MultiobjectiveToolkit.Tchebycheff( // Compute candidate value from the inputs supplied in the following call.
-                            candidate.Objectives,
-                            weights[neighbor],
+                            candidate.Objectives, // Use candidate's objectives as an input to Tchebycheff.
+                            weights[neighbor], // Pass the selected entry from weights to Tchebycheff.
                             ideal,
                             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
                     double currentValue =
                         MultiobjectiveToolkit.Tchebycheff( // Compute current value from the inputs supplied in the following call.
                             population[neighbor].Objectives,
-                            weights[neighbor],
+                            weights[neighbor], // Pass the selected entry from weights to Tchebycheff.
                             ideal,
                             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-                    if (candidateValue <= currentValue)
-                    {
+                    if (candidateValue <= currentValue) // Enter this case when the value reaches the lower side of the comparison boundary.
+                    { // Keep the work that depends on this condition within the guarded path.
                         population[neighbor] = // Write the indexed entry from the parent population into its indexed slot.
-                            MultiobjectiveToolkit.Clone(
+                            MultiobjectiveToolkit.Clone( // Capture a copy for use independently of subsequent updates.
                                 candidate); // Pass the candidate solution to Clone.
 
                         replacements++;
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current neighbor before advancing the sequence.
             } // Finish the current indexed update before advancing subproblem.
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(
+            MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
                 population, // Pass the parent population to ResultFront.
-                problem.ObjectiveSenses),
+                problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateWeights(
-        int count,
+        int count, // Receive the count through the int contract.
         int objectives, // Use the objective coordinates supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateWeights.
@@ -203,11 +203,11 @@ public sealed class MoeadDeOptimizer :
 
         for (int i = 0; i < count; i++)
         { // Process the current item selected by the i index.
-            if (objectives == 2)
+            if (objectives == 2) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
                 double first =
-                    i /
-                    (double)Math.Max(
+                    i / // Use this value as the numerator.
+                    (double)Math.Max( // Use this denominator to scale the numerator.
                         count - 1, // Use this as the first value in the max comparison.
                         1); // Compare against this second value before choosing the max.
 
@@ -230,7 +230,7 @@ public sealed class MoeadDeOptimizer :
 
     private static int[][] CreateNeighborhoods(
         double[][] weights, // Use the configured weight data supplied by the caller.
-        int size)
+        int size) // Receive the size through the int contract.
     { // Prepare the inputs and configuration assembled by CreateNeighborhoods.
         int n = weights.Length;
         int[][] result = new int[n][];
@@ -242,7 +242,7 @@ public sealed class MoeadDeOptimizer :
             result[i] = // Store this step's value in the selected entry of result.
                 Enumerable.Range(0, n)
                     .OrderBy(
-                        other =>
+                        other => // Supply a callback that the enclosing operation invokes with its current input.
                             DistanceSquared(
                                 weights[index], // Use the indexed entry from the configured weight data as an input to the comparison.
                                 weights[other])) // Use the indexed entry from the configured weight data as an input to the comparison.
@@ -254,8 +254,8 @@ public sealed class MoeadDeOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static double DistanceSquared(
-        ReadOnlySpan<double> first,
-        ReadOnlySpan<double> second)
+        ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of DistanceSquared.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 

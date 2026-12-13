@@ -51,7 +51,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            result.Accepted);
+            result.Accepted); // Use result's accepted as an input to False.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
@@ -99,7 +99,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.Accepted);
+            result.Accepted); // Use result's accepted as an input to True.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             8, // Supply the expected value from the fixture's contract.
@@ -112,10 +112,10 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             .Create(456UL);
 
     private readonly record struct IntSolution(
-        int Value);
+        int Value); // Receive the value through the int contract.
 
     private readonly record struct AddMove(
-        int Delta);
+        int Delta); // Receive the delta through the int contract.
 
     private sealed class AddMoveOperator :
         IMoveOperator<
@@ -124,12 +124,12 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
     { // Keep scenario setup and checks for AddMoveOperator together.
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move)
+            in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    solution.Value +
-                    move.Delta);
+                    solution.Value + // Include this value in the accumulated sum.
+                    move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for AddMoveOperator.
 
@@ -141,12 +141,12 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in AddMove move,
+            in AddMove move, // Receive the move through the AddMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 currentObjective + // Include the incumbent objective as an additive contribution.
-                move.Delta;
+                move.Delta; // Include this value in the accumulated sum.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.

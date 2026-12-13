@@ -24,7 +24,7 @@ public static class DeDistinctIndexSampler
         out int r2, // Receives the second donor index.
         out int r3) // Receives the third donor index.
     { // Draw the values required by the sampling operation.
-        r1 =
+        r1 = // Replace the r1 with the value returned by NextDifferent.
             NextDifferent(
                 random, // Pass the caller's random stream to NextDifferent.
                 populationSize, // Pass the active population size to NextDifferent.
@@ -32,7 +32,7 @@ public static class DeDistinctIndexSampler
 
         do
         { // Attempt the work before checking whether another pass is needed.
-            r2 =
+            r2 = // Replace the r2 with the value returned by NextDifferent.
                 NextDifferent(
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
@@ -42,7 +42,7 @@ public static class DeDistinctIndexSampler
 
         do
         { // Attempt the work before checking whether another pass is needed.
-            r3 =
+            r3 = // Replace the r3 with the value returned by NextDifferent.
                 NextDifferent(
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
@@ -82,7 +82,7 @@ public static class DeDistinctIndexSampler
 
         do
         { // Attempt the work before checking whether another pass is needed.
-            r4 =
+            r4 = // Replace the r4 with the value returned by NextDifferent.
                 NextDifferent(
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
@@ -94,7 +94,7 @@ public static class DeDistinctIndexSampler
 
         do
         { // Attempt the work before checking whether another pass is needed.
-            r5 =
+            r5 = // Replace the r5 with the value returned by NextDifferent.
                 NextDifferent(
                     random, // Pass the caller's random stream to NextDifferent.
                     populationSize, // Pass the active population size to NextDifferent.
@@ -110,7 +110,7 @@ public static class DeDistinctIndexSampler
     private static int NextDifferent(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int populationSize, // Use the number of active candidates rather than the allocated population capacity.
-        int excluded)
+        int excluded) // Receive the excluded through the int contract.
     { // Prepare the local state needed to produce the result of NextDifferent.
         int candidate;
 

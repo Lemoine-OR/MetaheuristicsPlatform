@@ -30,19 +30,19 @@ public enum ParameterSettingFreeHarmonySearchStage
 /// Observable state of Parameter-Setting-Free Harmony Search.
 /// </summary>
 public readonly record struct ParameterSettingFreeHarmonySearchState(
-    int Iteration,
-    HarmonySearchPhase Phase,
-    ParameterSettingFreeHarmonySearchStage Stage,
+    int Iteration, // Receive the iteration through the int contract.
+    HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
+    ParameterSettingFreeHarmonySearchStage Stage, // Receive the stage through the ParameterSettingFreeHarmonySearchStage contract.
     int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.
-    int TotalImprovisations,
-    int RehearsalImprovisations,
+    int TotalImprovisations, // Receive the total improvisations through the int contract.
+    int RehearsalImprovisations, // Receive the rehearsal improvisations through the int contract.
     int RandomOperationCount, // Use the caller's random operation count to scope this operation.
     int MemoryOperationCount, // Use the caller's memory operation count to scope this operation.
     int PitchOperationCount, // Use the caller's pitch operation count to scope this operation.
-    double MinimumHarmonyMemoryConsiderationRate,
-    double MaximumHarmonyMemoryConsiderationRate,
-    double MinimumPitchAdjustmentRate,
-    double MaximumPitchAdjustmentRate,
-    bool ReplacedWorstHarmony,
-    double? MemoryBestFitness,
-    double? MemoryWorstFitness);
+    double MinimumHarmonyMemoryConsiderationRate, // Receive the minimum harmony memory consideration rate through the double contract.
+    double MaximumHarmonyMemoryConsiderationRate, // Receive the maximum harmony memory consideration rate through the double contract.
+    double MinimumPitchAdjustmentRate, // Receive the minimum pitch adjustment rate through the double contract.
+    double MaximumPitchAdjustmentRate, // Receive the maximum pitch adjustment rate through the double contract.
+    bool ReplacedWorstHarmony, // Receive the replaced worst harmony through the bool contract.
+    double? MemoryBestFitness, // Receive the memory best fitness through the double? contract.
+    double? MemoryWorstFitness); // Receive the memory worst fitness through the double? contract.

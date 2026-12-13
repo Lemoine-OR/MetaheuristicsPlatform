@@ -18,9 +18,9 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         { // Process the current item selected by the i index.
             int degree = StructuralDegree(graph, i);
             degrees[i] = degree; // Store this step's value in the selected entry of degrees.
-            minDegree = Math.Min(minDegree, degree);
-            maxDegree = Math.Max(maxDegree, degree);
-            degreeSum += degree;
+            minDegree = Math.Min(minDegree, degree); // Replace the min degree with the value returned by Min.
+            maxDegree = Math.Max(maxDegree, degree); // Replace the max degree with the value returned by Max.
+            degreeSum += degree; // Accumulate this contribution in the degree sum.
         } // Finish the current indexed update before advancing i.
 
         double averageDegree = degreeSum / (double)n;
@@ -29,7 +29,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             double delta = degrees[i] - averageDegree;
-            degreeVariance += delta * delta;
+            degreeVariance += delta * delta; // Accumulate this contribution in the degree variance.
         } // Finish the current indexed update before advancing i.
         degreeVariance /= n;
 
@@ -61,12 +61,12 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
     private static int StructuralDegree(NeighborhoodGraph graph, int node)
     { // Prepare the local state needed to produce the result of StructuralDegree.
         int degree = 0;
-        foreach (int neighbor in graph.GetNeighbors(node))
+        foreach (int neighbor in graph.GetNeighbors(node)) // Process each neighbor from the supplied sequence.
         { // Handle the current neighbor from the input sequence.
-            if (neighbor != node)
-            {
+            if (neighbor != node) // Handle the case where the compared values differ.
+            { // Keep the work that depends on this condition within the guarded path.
                 degree++;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current neighbor before advancing the sequence.
 
         return degree; // Pass the resulting degree back to the caller.
@@ -82,24 +82,24 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         for (int start = 0; start < n; start++)
         { // Process the current item selected by the start index.
             if (visited[start])
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             components++;
             visited[start] = true; // Store this step's value in the selected entry of visited.
             queue.Enqueue(start);
 
-            while (queue.Count > 0)
+            while (queue.Count > 0) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 int current = queue.Dequeue(); // Compute the incumbent solution once for the operations that follow.
 
-                foreach (int neighbor in graph.GetNeighbors(current))
+                foreach (int neighbor in graph.GetNeighbors(current)) // Process each neighbor from the supplied sequence.
                 { // Handle the current neighbor from the input sequence.
                     if (neighbor == current || visited[neighbor])
-                    {
+                    { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
-                    }
+                    } // Process only entries that survive this filter.
 
                     visited[neighbor] = true; // Store this step's value in the selected entry of visited.
                     queue.Enqueue(neighbor);
@@ -111,7 +111,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
     } // End CountConnectedComponents after resolving its result or failure path.
 
     private static (int Diameter, double AveragePathLength) ComputePathMetrics(
-        NeighborhoodGraph graph)
+        NeighborhoodGraph graph) // Receive the graph through the NeighborhoodGraph contract.
     { // Perform this calculation using local intermediate values.
         int n = graph.NodeCount;
         long reachablePairCount = 0; // Track the reachable pair count separately from the candidate data.
@@ -123,22 +123,22 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
         for (int source = 0; source < n; source++)
         { // Process the current item selected by the source index.
-            Array.Fill(distances, -1);
+            Array.Fill(distances, -1); // Initialize the selected region with a uniform value.
             distances[source] = 0; // Store this step's value in the selected entry of distances.
-            queue.Clear();
+            queue.Clear(); // Discard the previous contents before this storage is reused.
             queue.Enqueue(source);
 
-            while (queue.Count > 0)
+            while (queue.Count > 0) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 int current = queue.Dequeue(); // Compute the incumbent solution once for the operations that follow.
                 int nextDistance = distances[current] + 1; // Retain the next distance for the comparison or update below.
 
-                foreach (int neighbor in graph.GetNeighbors(current))
+                foreach (int neighbor in graph.GetNeighbors(current)) // Process each neighbor from the supplied sequence.
                 { // Handle the current neighbor from the input sequence.
                     if (neighbor == current || distances[neighbor] >= 0)
-                    {
+                    { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
-                    }
+                    } // Process only entries that survive this filter.
 
                     distances[neighbor] = nextDistance; // Store this step's value in the selected entry of distances.
                     queue.Enqueue(neighbor);
@@ -154,14 +154,14 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 } // Finish this branch before rejoining the enclosing control flow.
 
                 reachablePairCount++; // Advance the reachable pair count before processing the next candidate.
-                distanceSum += distance;
-                diameter = Math.Max(diameter, distance);
+                distanceSum += distance; // Accumulate this contribution in the distance sum.
+                diameter = Math.Max(diameter, distance); // Replace the diameter with the value returned by Max.
             } // Finish the current indexed update before advancing target.
         } // Finish the current indexed update before advancing source.
 
         double average = reachablePairCount > 0
-            ? distanceSum / (double)reachablePairCount
-            : 0.0;
+            ? distanceSum / (double)reachablePairCount // Use this value when the preceding condition holds.
+            : 0.0; // Use this alternative when the preceding condition fails.
 
         return (diameter, average);
     } // Complete the calculation before returning to the surrounding algorithm.
@@ -174,19 +174,19 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         for (int node = 0; node < n; node++)
         { // Process the current item selected by the node index.
             List<int> structuralNeighbors = [];
-            foreach (int neighbor in graph.GetNeighbors(node))
+            foreach (int neighbor in graph.GetNeighbors(node)) // Process each neighbor from the supplied sequence.
             { // Handle the current neighbor from the input sequence.
-                if (neighbor != node)
-                {
+                if (neighbor != node) // Handle the case where the compared values differ.
+                { // Keep the work that depends on this condition within the guarded path.
                     structuralNeighbors.Add(neighbor);
-                }
+                } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current neighbor before advancing the sequence.
 
             int degree = structuralNeighbors.Count;
-            if (degree < 2)
-            {
+            if (degree < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             int connectedPairs = 0;
             for (int i = 0; i < degree; i++)
@@ -194,11 +194,11 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 for (int j = i + 1; j < degree; j++)
                 { // Process the current item selected by the j index.
                     if (graph.ContainsEdge(
-                        structuralNeighbors[i],
-                        structuralNeighbors[j]))
-                    {
+                        structuralNeighbors[i], // Pass the selected entry from structuralNeighbors to ContainsEdge.
+                        structuralNeighbors[j])) // Pass the selected entry from structuralNeighbors to ContainsEdge.
+                    { // Keep the work that depends on this condition within the guarded path.
                         connectedPairs++;
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing j.
             } // Finish the current indexed update before advancing i.
 

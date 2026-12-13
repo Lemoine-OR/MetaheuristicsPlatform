@@ -10,9 +10,9 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
     /// <exception cref="ArgumentOutOfRangeException">The evaluation allowance is zero or negative.</exception>
     public MaxEvaluationsWithoutImprovementStoppingCriterion(long maxEvaluationsWithoutImprovement) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxEvaluationsWithoutImprovementStoppingCriterion.
-        if (maxEvaluationsWithoutImprovement <= 0)
+        if (maxEvaluationsWithoutImprovement <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maxEvaluationsWithoutImprovement));
+            throw new ArgumentOutOfRangeException(nameof(maxEvaluationsWithoutImprovement)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         MaxEvaluationsWithoutImprovement = maxEvaluationsWithoutImprovement;
@@ -31,15 +31,15 @@ public sealed class MaxEvaluationsWithoutImprovementStoppingCriterion : IStoppin
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when a best solution exists and the evaluation count since its last strict improvement reaches the limit.
     { // Keep the evaluation state and temporary results scoped to this call.
         if (!state.HasBestSolution)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return StoppingDecision.Continue(Name);
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         long stagnantEvaluations = state.Evaluations - state.LastImprovementEvaluation;
         return stagnantEvaluations >= MaxEvaluationsWithoutImprovement // Choose the caller-visible result according to the condition below.
-            ? StoppingDecision.Stop(
+            ? StoppingDecision.Stop( // Use this value when the preceding condition holds.
                 Name,
                 $"No strict improvement for {stagnantEvaluations} objective evaluations.")
-            : StoppingDecision.Continue(Name);
+            : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up MaxEvaluationsWithoutImprovementStoppingCriterion.

@@ -25,9 +25,9 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SubswarmCount <= 0) throw new ArgumentOutOfRangeException(nameof(SubswarmCount));
-        if (SubswarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SubswarmSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (SubswarmCount <= 0) throw new ArgumentOutOfRangeException(nameof(SubswarmCount)); // Reject the invalid input or state before the remaining operation can use it.
+        if (SubswarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SubswarmSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
         RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight));
         RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient));
         RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient));
@@ -36,7 +36,7 @@ public sealed class CooperativePsoParameters : IMetaheuristicParameters
 
     private static void RequireFiniteNonNegative(double value, string name)
     { // Limit intermediate state for RequireFiniteNonNegative to the current operation.
-        if (!double.IsFinite(value) || value < 0.0)
-            throw new ArgumentOutOfRangeException(name);
+        if (!double.IsFinite(value) || value < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFiniteNonNegative completes.
 } // End the scope of the members that make up CooperativePsoParameters.

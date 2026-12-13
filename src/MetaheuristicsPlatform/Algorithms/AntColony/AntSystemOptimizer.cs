@@ -51,11 +51,11 @@ public sealed class AntSystemOptimizer<
                 TPheromoneKey,
                 TEnumerator>(
                 constructionModel ??
-                throw new ArgumentNullException(nameof(constructionModel)));
+                throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
         _depositPolicy =
             depositPolicy ??
-            throw new ArgumentNullException(nameof(depositPolicy));
+            throw new ArgumentNullException(nameof(depositPolicy)); // Supply the fallback when the preferred value is unavailable.
 
         _pheromoneKeyComparer = pheromoneKeyComparer;
     } // Complete AntSystemOptimizer construction after its initialization steps.
@@ -69,11 +69,11 @@ public sealed class AntSystemOptimizer<
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.SwarmIntelligence |
-            MetaheuristicFamily.Constructive,
+            MetaheuristicFamily.Constructive, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
-            MetaheuristicMechanism.Constructive |
-            MetaheuristicMechanism.MemoryBased,
+            MetaheuristicMechanism.Constructive | // Include this flag alongside the other capabilities described by the mask.
+            MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
@@ -179,8 +179,8 @@ public sealed class AntSystemOptimizer<
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 antsConstructed++;
-                constructionSteps += construction.ConstructionSteps;
-                transitionEvaluations += construction.TransitionEvaluations;
+                constructionSteps += construction.ConstructionSteps; // Accumulate this contribution in the construction steps.
+                transitionEvaluations += construction.TransitionEvaluations; // Accumulate this contribution in the transition evaluations.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     new AntSystemState(
@@ -195,13 +195,13 @@ public sealed class AntSystemOptimizer<
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                        construction.Solution,
+                        construction.Solution, // Use construction's solution as an input to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 if (!iterationBest.HasValue ||
-                    problem.Sense.IsBetter(
+                    problem.Sense.IsBetter( // Allow this alternative condition to satisfy the check.
                         objective, // Pass the objective value to IsBetter.
-                        iterationBest.Value))
+                        iterationBest.Value)) // Use iterationBest's value as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     iterationBest = objective;
                 } // Keep the improvement update within the successful comparison branch.
@@ -243,20 +243,20 @@ public sealed class AntSystemOptimizer<
 
                 double deposit =
                     _depositPolicy.GetDeposit( // Compute deposit from the inputs supplied in the following call.
-                        completed.Solution,
-                        completed.Objective,
+                        completed.Solution, // Use completed's solution as an input to GetDeposit.
+                        completed.Objective, // Use completed's objective as an input to GetDeposit.
                         ant,
                         parameters.AntCount, // Use the configured ant count for this operation.
                         problem); // Pass the problem definition to GetDeposit.
 
-                if (!double.IsFinite(deposit) ||
+                if (!double.IsFinite(deposit) || // Reject the invalid input or state before the remaining operation can use it.
                     deposit < 0.0)
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         $"Ant System deposit policy '{_depositPolicy.Id}' returned an invalid deposit.");
                 } // Keep the validation failure inside the guard condition.
 
-                foreach (TPheromoneKey key in completed.PheromoneKeys)
+                foreach (TPheromoneKey key in completed.PheromoneKeys) // Process each key from the supplied sequence.
                 { // Handle the current key from the input sequence.
                     pheromones.Deposit(key, deposit);
                     depositApplications++;
@@ -288,14 +288,14 @@ public sealed class AntSystemOptimizer<
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumAntSystemIterations",
                 "The configured Ant System iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private sealed record CompletedAnt(
-        TSolution Solution,
-        IReadOnlyList<TPheromoneKey> PheromoneKeys,
-        double Objective);
+        TSolution Solution, // Receive the solution through the TSolution contract.
+        IReadOnlyList<TPheromoneKey> PheromoneKeys, // Receive the pheromone keys through the IReadOnlyList<TPheromoneKey> contract.
+        double Objective); // Receive the objective through the double contract.
 } // End the scope of the members that make up AntSystemOptimizer.

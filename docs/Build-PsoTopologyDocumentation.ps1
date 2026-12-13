@@ -18,7 +18,7 @@ function Write-Utf8(
     $directory = Split-Path -Parent $Path
 
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
-        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -28,7 +28,7 @@ function Write-Utf8(
 } # Finish writing the generated text before continuing with downstream checks.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\pso-topology-catalog.json"
+    Join-Path $Root "docs\pso-topology-catalog.json" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
     throw "PSO topology documentation: catalog is missing." # Report the missing path as a validation failure.
@@ -49,15 +49,15 @@ if ($entries.Count -eq 0) { # Check the number of matching entries before using 
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item `
+New-Item <# Prepare the requested file or directory before consumers access it. #> `
     -ItemType Directory `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $componentDirectory | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "pso-topology-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "pso-topology-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -73,23 +73,23 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         }
 
     $defaultBadge =
-        if ([bool]$entry.isPsoParameterDefault) {
+        if ([bool]$entry.isPsoParameterDefault) { # Apply this part of the workflow only when its input or state condition holds.
             "<span class='badge'>PSO default</span>"
-        }
-        elseif ([bool]$entry.inDefaultCatalog) {
+        } # Return to the common path after the condition-dependent work.
+        elseif ([bool]$entry.inDefaultCatalog) { # Apply this part of the workflow only when its input or state condition holds.
             "<span class='badge'>default catalog</span>"
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             ""
         }
 
     $dynamicBadge =
-        if ([string]$entry.dynamics -eq "FitnessDynamic") {
+        if ([string]$entry.dynamics -eq "FitnessDynamic") { # Apply this part of the workflow only when its input or state condition holds.
             "<span class='badge'>dynamic</span>"
-        }
-        elseif ([string]$entry.dynamics -eq "RandomStatic") {
+        } # Return to the common path after the condition-dependent work.
+        elseif ([string]$entry.dynamics -eq "RandomStatic") { # Apply this part of the workflow only when its input or state condition holds.
             "<span class='badge'>random-static</span>"
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             ""
         }
@@ -187,7 +187,7 @@ $($cards -join "`n")
 "@
 
 $componentPage =
-    Join-Path $componentDirectory "pso-communication-topologies.html"
+    Join-Path $componentDirectory "pso-communication-topologies.html" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 $componentPage $page
 
@@ -257,7 +257,7 @@ $homeCard
 Write-Utf8 $homePath $homeContent
 
 $psoPath =
-    Join-Path $Site "algorithms\particle-swarm.html"
+    Join-Path $Site "algorithms\particle-swarm.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $psoPath)) { # Check that the required path exists before accessing it.
     throw "PSO topology documentation: generated Particle Swarm page is missing." # Report the missing path as a validation failure.
@@ -291,6 +291,6 @@ if (-not $psoContent.Contains(
     Write-Utf8 $psoPath $psoContent
 } # Complete the actions selected by the expected content check.
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "PSO topology documentation generated: {0} implemented topology classes." -f
     $entries.Count) -ForegroundColor Green

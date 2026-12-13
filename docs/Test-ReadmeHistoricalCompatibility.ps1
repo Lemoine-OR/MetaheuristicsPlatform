@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $readmePath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path $Root "README.md"
+    Join-Path $Root "README.md" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path exists before accessing it.
     throw "README historical compatibility: README.md is missing." # Report the missing path as a validation failure.
@@ -131,9 +131,9 @@ foreach ($invalidGuardFixture in $invalidGuardFixtures) {
 
 $algorithmValidators =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
             -File # Consider only regular files in this enumeration.
     ) # Finish collecting the inputs for the next operation.
 
@@ -141,7 +141,7 @@ foreach ($validator in $algorithmValidators) {
     if ($validator.Name -eq "Test-ReadmeQuality.ps1" -or
         $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") {
         continue
-    }
+    } # Return to the common path after the condition-dependent work.
 
     $validatorText =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -173,7 +173,7 @@ function Get-FrozenPublicCatalogExactCounts(
         [regex]::Matches(
             $ValidatorText,
             $pattern) |
-        ForEach-Object {
+        ForEach-Object { # Apply the following mapping to each pipeline input.
             [string]$_.Value
         }
     ) # Finish collecting the inputs for the next operation.
@@ -199,7 +199,7 @@ foreach ($validator in $algorithmValidators) {
         $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") {
 
         continue
-    }
+    } # Return to the common path after the condition-dependent work.
 
     $validatorText =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
@@ -218,13 +218,13 @@ foreach ($validator in $algorithmValidators) {
     }
 }
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Historical-validator public-catalog forward compatibility passed: exact historical global counts are forbidden outside current-product parity/quality validators." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Historical-validator README aggregate-count isolation passed: catalog lower bounds are allowed; frozen README counts are forbidden." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "README historical compatibility passed: legacy validator markers preserved inside the redesigned public README." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

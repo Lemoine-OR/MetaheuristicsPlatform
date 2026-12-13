@@ -18,7 +18,7 @@ public readonly record struct JadeIterationState(
     /// <summary>Fraction of trials classified as successful.</summary>
     public double SuccessRatio =>
         PopulationSize == 0
-            ? 0.0
-            : (double)SuccessfulTrials /
-              PopulationSize;
+            ? 0.0 // Use this value when the preceding condition holds.
+            : (double)SuccessfulTrials / // Use this alternative when the preceding condition fails.
+              PopulationSize; // Use this denominator to scale the numerator.
 } // End the scope of the members that make up JadeIterationState.

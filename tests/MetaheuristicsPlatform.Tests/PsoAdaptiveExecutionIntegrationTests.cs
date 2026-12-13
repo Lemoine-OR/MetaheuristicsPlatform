@@ -18,13 +18,13 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run( // Compute sequential from the inputs supplied in the following call.
-                PsoExecutionMode.Sequential,
-                EvaluationParallelMode.Sequential);
+                PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
+                EvaluationParallelMode.Sequential); // Use EvaluationParallelMode's sequential as an input to Run.
 
         OptimizationResult<double[]> auto =
             Run( // Compute auto from the inputs supplied in the following call.
-                PsoExecutionMode.Auto,
-                EvaluationParallelMode.Auto);
+                PsoExecutionMode.Auto, // Use PsoExecutionMode's auto as an input to Run.
+                EvaluationParallelMode.Auto); // Use EvaluationParallelMode's auto as an input to Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             sequential.BestFitness, // Supply the expected value from the fixture's contract.
@@ -36,8 +36,8 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
-        PsoExecutionMode movementMode,
-        EvaluationParallelMode evaluationMode)
+        PsoExecutionMode movementMode, // Receive the movement mode through the PsoExecutionMode contract.
+        EvaluationParallelMode evaluationMode) // Receive the evaluation mode through the EvaluationParallelMode contract.
     { // Prepare the local state needed to produce the result of Run.
         var problem =
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
@@ -46,7 +46,7 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                static position =>
+                static position => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -58,12 +58,12 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
 
                         sum += // Accumulate this contribution in the running sum.
                             x * x +
-                            10.0 *
-                            (1.0 -
+                            10.0 * // Use this value as a factor in the product.
+                            (1.0 - // Use this value as a factor in the product.
                              Math.Cos( // Compute the problem definition using the operation and inputs below.
-                                 2.0 *
-                                 Math.PI *
-                                 x));
+                                 2.0 * // Use this value as a factor in the product.
+                                 Math.PI * // Use this value as a factor in the product.
+                                 x)); // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
@@ -83,11 +83,11 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
                     new FullyConnectedTopology(),
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new CanonicalBestInfluencePolicy(
-                        2.05,
-                        2.05),
+                        2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                        2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
-                        4.10),
+                        4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 MovementExecution = // Set the constructed object's movement execution before using it.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.

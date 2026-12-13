@@ -46,7 +46,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
             List<MoCandidate> children = new(parameters.PopulationSize);
-            while (children.Count < parameters.PopulationSize)
+            while (children.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate a = MultiobjectiveToolkit.Tournament(population, random);
                 MoCandidate b = MultiobjectiveToolkit.Tournament(population, random);
@@ -56,28 +56,28 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
                 children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations));
             } // Return to the condition before attempting another pass.
             List<MoCandidate> combined = new(population.Count + children.Count);
-            combined.AddRange(population);
-            combined.AddRange(children);
+            combined.AddRange(population); // Append the supplied group of entries in one operation.
+            combined.AddRange(children); // Append the supplied group of entries in one operation.
             population = Select(combined, parameters.PopulationSize, problem.ObjectiveSenses, references, random); // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static List<MoCandidate> Select(
-        IReadOnlyList<MoCandidate> candidates,
-        int size,
+        IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
+        int size, // Receive the size through the int contract.
         IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
-        double[][] references,
+        double[][] references, // Receive the references through the double[][] contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(candidates, senses);
         List<MoCandidate> selected = new(size);
         List<MoCandidate>? lastFront = null;
-        foreach (List<MoCandidate> front in fronts)
+        foreach (List<MoCandidate> front in fronts) // Process each front from the supplied sequence.
         { // Handle the current front from the input sequence.
-            if (selected.Count + front.Count <= size)
-                selected.AddRange(front);
+            if (selected.Count + front.Count <= size) // Enter this case when the value reaches the lower side of the comparison boundary.
+                selected.AddRange(front); // Append the supplied group of entries in one operation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 lastFront = front;
@@ -87,8 +87,8 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         if (lastFront is null || selected.Count == size)
             return selected.Take(size).ToList();
         List<MoCandidate> pool = new(selected.Count + lastFront.Count);
-        pool.AddRange(selected);
-        pool.AddRange(lastFront);
+        pool.AddRange(selected); // Append the supplied group of entries in one operation.
+        pool.AddRange(lastFront); // Append the supplied group of entries in one operation.
         double[][] normalized = ReferenceDirectionUtilities.NormalizeObjectives(pool, senses);
         Dictionary<MoCandidate, (int Reference, double Distance)> association = new();
         for (int i = 0; i < pool.Count; i++)
@@ -97,10 +97,10 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             association[pool[i]] = item; // Store this step's value in the selected entry of association.
         } // Finish the current indexed update before advancing i.
         int[] nicheCount = new int[references.Length]; // Track the niche count separately from the candidate data.
-        foreach (MoCandidate candidate in selected)
+        foreach (MoCandidate candidate in selected) // Process each candidate from the supplied sequence.
             nicheCount[association[candidate].Reference]++;
         List<MoCandidate> remaining = new(lastFront);
-        while (selected.Count < size && remaining.Count > 0)
+        while (selected.Count < size && remaining.Count > 0) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             int minimum = remaining.Min(candidate => nicheCount[association[candidate].Reference]);
             int[] eligibleReferences = remaining
@@ -113,8 +113,8 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
                 .Where(candidate => association[candidate].Reference == reference)
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
             MoCandidate chosen = nicheCount[reference] == 0
-                ? niche.OrderBy(candidate => association[candidate].Distance).First()
-                : niche[random.NextInt32(niche.Count)];
+                ? niche.OrderBy(candidate => association[candidate].Distance).First() // Use this value when the preceding condition holds.
+                : niche[random.NextInt32(niche.Count)]; // Use this alternative when the preceding condition fails.
             selected.Add(chosen);
             remaining.Remove(chosen);
             nicheCount[reference]++;

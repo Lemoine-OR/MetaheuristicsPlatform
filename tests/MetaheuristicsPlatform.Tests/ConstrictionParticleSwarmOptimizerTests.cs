@@ -13,9 +13,9 @@ public sealed class ConstrictionPsoScientificTests // Group the scenarios that e
     public void DescriptorFactoryAndDoiUseCanonicalIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new ConstrictionParticleSwarmOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.ConstrictionParticleSwarm, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/4235.985692");
-        Assert.NotNull(MetaheuristicFactory.Create<ConstrictionParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.ConstrictionParticleSwarm));
+        Assert.Equal(MetaheuristicAlgorithmIds.ConstrictionParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/4235.985692"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<ConstrictionParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.ConstrictionParticleSwarm)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -35,12 +35,12 @@ public sealed class ConstrictionPsoScientificTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var parameters = new ConstrictionPsoParameters();
         var dynamics = new MetaheuristicsPlatform.Algorithms.PSO.Dynamics.ClercKennedyConstrictionDynamics(parameters.Phi, parameters.Kappa);
-        Assert.InRange(dynamics.Chi, 0.729, 0.730);
+        Assert.InRange(dynamics.Chi, 0.729, 0.730); // Verify that the observed value lies within the specified interval.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new ConstrictionParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(6),
+            CreateSphere(6), // Use the value computed by CreateSphere as an input to Optimize.
             new ConstrictionPsoParameters { SwarmSize = 6, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

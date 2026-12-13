@@ -38,15 +38,15 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
         string streamName, // The name of the logical random stream.
         int ordinal = 0) // The occurrence or slot index within that stream.
     { // Prepare the local state needed to produce the result of DeriveSeed.
-        if (string.IsNullOrWhiteSpace(streamName))
+        if (string.IsNullOrWhiteSpace(streamName)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Random stream name must not be empty.",
-                nameof(streamName));
-        if (ordinal < 0)
-            throw new ArgumentOutOfRangeException(nameof(ordinal));
-        if (_entries.Any(x => x.StreamName == streamName && x.Ordinal == ordinal))
+                "Random stream name must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(streamName)); // Use the value computed by nameof as an input to ArgumentException.
+        if (ordinal < 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(ordinal)); // Stop this path and report the exception instead of returning a partial result.
+        if (_entries.Any(x => x.StreamName == streamName && x.Ordinal == ordinal)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "The same named random stream ordinal cannot be registered twice.");
+                "The same named random stream ordinal cannot be registered twice."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         byte[] nameBytes = Encoding.UTF8.GetBytes(streamName.Trim());
         byte[] payload = new byte[12 + nameBytes.Length];

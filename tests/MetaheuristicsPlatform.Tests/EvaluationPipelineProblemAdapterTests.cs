@@ -13,17 +13,17 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
                 new EvaluationCharacteristics(false),
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionImprover<MutableSolution>(
-                        static (solution, _) =>
+                        static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
-                            solution.Value = 1;
+                            solution.Value = 1; // Update the value on the existing instance.
                             return true;
                         }),
                 feedbackMode: // Set the feedback mode input explicitly for EvaluationPipeline<int, MutableSolution>.
@@ -45,10 +45,10 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
                 new EvaluationCharacteristics(false),
                 improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
@@ -67,7 +67,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                                 solution.Value;
                         }));
 
-        Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new EvaluationPipelineProblemAdapter<int, MutableSolution>(
                     OptimizationSense.Minimize, // Treat lower objective values as preferable.

@@ -15,7 +15,7 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
     $directory = Split-Path -Parent $path
 
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
-        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -38,34 +38,34 @@ function Get-OptionalPropertyString(
 } # Return control to the caller after Get-OptionalPropertyString completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\ts-memory-control-catalog.json"
+    Join-Path $Root "docs\ts-memory-control-catalog.json" # Resolve the child location relative to the selected base path.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 |
+    Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
 
-$implementedCount =
+$implementedCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $entries |
-        Where-Object availability -eq "implemented"
+        Where-Object availability -eq "implemented" # Keep only the entries matching the following predicate.
     ).Count
 
-$reviewedCount =
+$reviewedCount = # Keep the count for the later report or validation condition.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $entries |
-        Where-Object availability -eq "reviewed-composite"
+        Where-Object availability -eq "reviewed-composite" # Keep only the entries matching the following predicate.
     ).Count
 
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
+New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -73,9 +73,9 @@ $cards = # Accumulate rendered cards before composing the page.
 
 foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $status =
-        if ([string]$entry.availability -eq "implemented") {
+        if ([string]$entry.availability -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             "reviewed composite"
         }
@@ -171,7 +171,7 @@ $($cards -join "`n")
 "@
 
 $componentPage =
-    Join-Path $componentDirectory "tabu-search-memory-control-strategies.html"
+    Join-Path $componentDirectory "tabu-search-memory-control-strategies.html" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 $componentPage $page
 
@@ -239,7 +239,7 @@ foreach ($algorithmPageName in @(
     "reactive-tabu-search-battiti-tecchiolli-1994.html"
 )) { # Finish collecting the input list before processing its entries.
     $algorithmPath =
-        Join-Path $Site ("algorithms\" + $algorithmPageName)
+        Join-Path $Site ("algorithms\" + $algorithmPageName) # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
         throw "Tabu Search advanced documentation: generated algorithm page '$algorithmPageName' is missing." # Report the missing path as a validation failure.
@@ -268,7 +268,7 @@ foreach ($algorithmPageName in @(
     Write-Utf8 $algorithmPath $algorithmContent
 }
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "Tabu Search advanced documentation generated: {0} executable components, {1} reviewed strategies." -f
     $implementedCount,
     $reviewedCount

@@ -52,58 +52,58 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HarmonyMemorySize),
+                nameof(HarmonyMemorySize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
-                "Harmony memory size must be positive.");
+                "Harmony memory size must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumImprovisations),
+                nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MaximumImprovisations,
-                "Maximum improvisations must be positive.");
+                "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (LearningPeriod <= 0)
+        if (LearningPeriod <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(LearningPeriod),
+                nameof(LearningPeriod), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 LearningPeriod,
-                "Learning period must be positive.");
+                "Learning period must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateInRange(
             InitialMeanHarmonyMemoryConsiderationRate, // Use the current initial mean harmony memory consideration rate for ValidateInRange.
             HarmonyMemoryConsiderationRateMinimum,
             HarmonyMemoryConsiderationRateMaximum,
-            nameof(InitialMeanHarmonyMemoryConsiderationRate));
+            nameof(InitialMeanHarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateInRange.
 
         ValidateInRange(
             InitialMeanPitchAdjustmentRate, // Use the current initial mean pitch adjustment rate for ValidateInRange.
             PitchAdjustmentRateMinimum,
             PitchAdjustmentRateMaximum,
-            nameof(InitialMeanPitchAdjustmentRate));
+            nameof(InitialMeanPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateInRange.
 
-        if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) ||
+        if (!double.IsFinite(MinimumPitchAdjustmentBandwidth) || // Reject the invalid input or state before the remaining operation can use it.
             MinimumPitchAdjustmentBandwidth <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumPitchAdjustmentBandwidth),
+                nameof(MinimumPitchAdjustmentBandwidth), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MinimumPitchAdjustmentBandwidth,
-                "BWmin must be finite and strictly positive.");
+                "BWmin must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(MaximumPitchAdjustmentBandwidthFractionOfRange) ||
+        if (!double.IsFinite(MaximumPitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
             MaximumPitchAdjustmentBandwidthFractionOfRange <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumPitchAdjustmentBandwidthFractionOfRange),
+                nameof(MaximumPitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MaximumPitchAdjustmentBandwidthFractionOfRange,
-                "The BWmax range fraction must be finite and strictly positive.");
+                "The BWmax range fraction must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
@@ -116,60 +116,60 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     /// </remarks>
     public double GetPitchAdjustmentBandwidth( // Returns the SGHS bandwidth for one coordinate.
         int generation, // Use the current generation index supplied by the caller.
-        double coordinateSpan)
+        double coordinateSpan) // Receive the coordinate span through the double contract.
     { // Resolve the requested value from the available inputs and state.
         Validate();
 
-        if (generation < 1 ||
+        if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
             generation > MaximumImprovisations)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(generation),
+                nameof(generation), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 generation, // Pass the current generation index to ArgumentOutOfRangeException.
                 $"Generation must be in [1,{MaximumImprovisations}].");
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(coordinateSpan) ||
+        if (!double.IsFinite(coordinateSpan) || // Reject the invalid input or state before the remaining operation can use it.
             coordinateSpan <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(coordinateSpan),
+                nameof(coordinateSpan), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 coordinateSpan,
-                "Coordinate span must be finite and strictly positive.");
+                "Coordinate span must be finite and strictly positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         double maximumBandwidth =
-            MaximumPitchAdjustmentBandwidthFractionOfRange *
-            coordinateSpan;
+            MaximumPitchAdjustmentBandwidthFractionOfRange * // Use the maximum pitch adjustment bandwidth fraction of range as a factor in the product.
+            coordinateSpan; // Use the coordinate span as a factor in the product.
 
-        if (maximumBandwidth <
-            MinimumPitchAdjustmentBandwidth)
+        if (maximumBandwidth < // Reject the invalid input or state before the remaining operation can use it.
+            MinimumPitchAdjustmentBandwidth) // Use the minimum pitch adjustment bandwidth on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "The configured SGHS BWmin exceeds the coordinate-wise BWmax. " +
-                "Lower BWmin or increase the BWmax fraction.");
+                "The configured SGHS BWmin exceeds the coordinate-wise BWmax. " + // Include this value in the accumulated sum.
+                "Lower BWmin or increase the BWmax fraction."); // Include this value in the accumulated sum.
         } // Continue into the operation only when the guard permits it.
 
-        if ((2L * generation) >= MaximumImprovisations)
-        {
+        if ((2L * generation) >= MaximumImprovisations) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return MinimumPitchAdjustmentBandwidth; // Pass the resulting minimum pitch adjustment bandwidth back to the caller.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return
-            maximumBandwidth -
-            (((maximumBandwidth -
-               MinimumPitchAdjustmentBandwidth) /
-              MaximumImprovisations) *
-             (2.0 * generation));
+            maximumBandwidth - // Use the maximum bandwidth as the starting value of the difference.
+            (((maximumBandwidth - // Subtract this value from the first term.
+               MinimumPitchAdjustmentBandwidth) / // Subtract the minimum pitch adjustment bandwidth from the first term.
+              MaximumImprovisations) * // Use this denominator to scale the numerator.
+             (2.0 * generation)); // Use this value as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void ValidateInRange(
-        double value,
-        double minimum,
-        double maximum,
-        string parameterName)
+        double value, // Receive the value through the double contract.
+        double minimum, // Receive the minimum through the double contract.
+        double maximum, // Receive the maximum through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateInRange.
-        if (!double.IsFinite(value) ||
+        if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
             value < minimum ||
             value > maximum)
         { // Reject values that fail the numeric validity check before further arithmetic.

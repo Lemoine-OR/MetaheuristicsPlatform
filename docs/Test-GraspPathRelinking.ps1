@@ -28,7 +28,7 @@ if ([version]([string]$version.version) -lt [version]"0.32.0") { # Check the rep
     throw "GRASP Path Relinking validation: expected repository version 0.32.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\AdvancedPathRelinkingProcedure.cs" @( # Resolve this input relative to the repository before testing its content.
         "IAdvancedPathRelinkingProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
         "PathRelinkingDirectionStrategy.Backward", # Require this specific source or documentation marker in the checked file.
@@ -41,7 +41,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "PathRelinkingTruncatedFractionCompleted" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\EvolutionaryPathRelinkingProcedure.cs" @( # Resolve this input relative to the repository before testing its content.
         "EvolutionaryPathRelinkingResult<TSolution>", # Require this specific source or documentation marker in the checked file.
         "for (int firstIndex = 0;", # Require this specific source or documentation marker in the checked file.
@@ -53,7 +53,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "MaximumEvolutionaryPathRelinkingGenerations" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\EliteSolutionPool.cs" @( # Resolve this input relative to the repository before testing its content.
         "TryAddEvolutionary", # Require this specific source or documentation marker in the checked file.
         "improvesBest", # Require this specific source or documentation marker in the checked file.
@@ -65,7 +65,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "CreateEmptySibling" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspPathRelinkingParameters.cs" @( # Resolve this input relative to the repository before testing its content.
         "EvolutionaryPathRelinkingEnabled", # Require this specific source or documentation marker in the checked file.
         "MaximumEvolutionaryGenerations", # Require this specific source or documentation marker in the checked file.
@@ -78,7 +78,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "CreateEvolutionaryPathRelinkingExecutionOptions" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Constructive\GraspPathRelinkingOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         'Id = "grasp-path-relinking"', # Require this specific source or documentation marker in the checked file.
         "EvolutionaryPathRelinkingProcedure<TSolution>", # Require this specific source or documentation marker in the checked file.
@@ -89,7 +89,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "EvolutionaryGenerationsCompleted" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
         "optional EvPR adds O(E^2*C_PR)", # Require this specific source or documentation marker in the checked file.
         "Resende & Werneck (2004)", # Require this specific source or documentation marker in the checked file.
@@ -97,7 +97,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "EvolutionaryPathRelinkingProcedure<TSolution>" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\GraspPathRelinkingTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "EvolutionaryAdmissionReplacesClosestDominatedElite", # Require this specific source or documentation marker in the checked file.
         "EvolutionaryAllPairsFindsInteriorImprovement", # Require this specific source or documentation marker in the checked file.
@@ -118,7 +118,7 @@ if (@($catalog.reviewedDeferred).Count -ne 0) { # Check the number of matching e
 
 $evolutionary =
     @($catalog.implemented |
-      Where-Object id -eq "pr.evolutionary")
+      Where-Object id -eq "pr.evolutionary") # Keep only the entries matching the following predicate.
 
 if ($evolutionary.Count -ne 1 -or
     [string]$evolutionary[0].formulaMode -ne "math") {
@@ -132,7 +132,7 @@ foreach ($entry in @($catalog.implemented)) { # Process the current catalog entr
     } # Continue only if this validation guard passes.
 } # Complete the work for the current catalog entry before moving to the next item.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\path-relinking-strategies.md" @( # Resolve this input relative to the repository before testing its content.
         "@page path_relinking_strategies", # Require this specific source or documentation marker in the checked file.
         "## Evolutionary path relinking", # Require the named section in the checked documentation.
@@ -144,7 +144,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "\f[" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\grasp-path-relinking.md" @( # Resolve this input relative to the repository before testing its content.
         "EvolutionaryPathRelinkingProcedure", # Require this specific source or documentation marker in the checked file.
         "EvolutionaryPathRelinkingEnabled", # Require this specific source or documentation marker in the checked file.
@@ -156,7 +156,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1023/B:HEUR.0000019986.96257.50" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-PathRelinkingStrategyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Seven executable path-relinking strategies", # Require this specific source or documentation marker in the checked file.
         "generational evolutionary PR", # Require this specific source or documentation marker in the checked file.
@@ -164,12 +164,12 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "README.md" @( # Resolve this input relative to the repository before testing its content.
         "7 executable strategies", # Require this specific source or documentation marker in the checked file.
         "generational Evolutionary Path Relinking" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "GRASP Path Relinking validation passed: 6 pairwise/path policies + generational Evolutionary Path Relinking executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

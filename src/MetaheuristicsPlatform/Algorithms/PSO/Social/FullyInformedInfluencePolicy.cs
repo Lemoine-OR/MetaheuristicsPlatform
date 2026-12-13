@@ -25,11 +25,11 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
     public FullyInformedInfluencePolicy( // Creates the policy with the supplied configuration.
         double totalAccelerationCoefficient) // Total acceleration assigned across informers.
     { // Establish the initial state of FullyInformedInfluencePolicy.
-        if (!double.IsFinite(totalAccelerationCoefficient) ||
+        if (!double.IsFinite(totalAccelerationCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
             totalAccelerationCoefficient < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(totalAccelerationCoefficient));
+                nameof(totalAccelerationCoefficient)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         TotalAccelerationCoefficient =
@@ -69,24 +69,24 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (destination.Length != context.Dimension)
+        if (destination.Length != context.Dimension) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                $"Expected destination dimension {context.Dimension}, " +
-                $"received {destination.Length}.",
-                nameof(destination));
+                $"Expected destination dimension {context.Dimension}, " + // Include this value in the accumulated sum.
+                $"received {destination.Length}.", // Include this value in the accumulated sum.
+                nameof(destination)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         ReadOnlySpan<int> informers =
             context.Graph.GetNeighbors(particle);
 
-        if (informers.IsEmpty)
+        if (informers.IsEmpty) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 $"Particle {particle} has no informers.");
         } // Continue into the operation only when the guard permits it.
 
-        destination.Clear();
+        destination.Clear(); // Discard the previous contents before this storage is reused.
 
         double coefficientPerInformer =
             TotalAccelerationCoefficient / informers.Length;
@@ -94,7 +94,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
             context.GetPosition(particle); // Compute the incumbent solution using the operation and inputs below.
 
-        foreach (int informer in informers)
+        foreach (int informer in informers) // Process each informer from the supplied sequence.
         { // Handle the current informer from the input sequence.
             ReadOnlySpan<double> informerBest =
                 context.GetPersonalBestPosition(informer);
@@ -102,9 +102,9 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
             for (int d = 0; d < destination.Length; d++) // Visit each element of destination in index order.
             { // Process the current item selected by the d index.
                 destination[d] += // Accumulate the contribution in the selected entry of destination.
-                    coefficientPerInformer *
-                    random.NextDouble() *
-                    (informerBest[d] - current[d]);
+                    coefficientPerInformer * // Use the coefficient per informer as a factor in the product.
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (informerBest[d] - current[d]); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing d.
         } // Finish the current informer before advancing the sequence.
     } // Complete the calculation before returning to the surrounding algorithm.

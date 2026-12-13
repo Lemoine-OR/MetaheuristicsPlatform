@@ -26,11 +26,11 @@ public sealed class LShadeParameterAdaptationPolicy :
         double initialMemoryValue = 0.5, // Value assigned to the adaptation memory before any feedback.
         double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of LShadeParameterAdaptationPolicy.
-        if (!double.IsFinite(distributionScale) ||
+        if (!double.IsFinite(distributionScale) || // Reject the invalid input or state before the remaining operation can use it.
             distributionScale <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(distributionScale));
+                nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         _memory =
@@ -80,8 +80,8 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         var initial =
             new DeControlParameters( // Construct the value used for initial before invoking its consumers.
-                _memory.GetDifferentialWeight(0),
-                _memory.GetCrossoverProbability(0));
+                _memory.GetDifferentialWeight(0), // Use the value computed by GetDifferentialWeight as an input to DeControlParameters.
+                _memory.GetCrossoverProbability(0)); // Use the value computed by GetCrossoverProbability as an input to DeControlParameters.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
@@ -111,7 +111,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
@@ -133,11 +133,11 @@ public sealed class LShadeParameterAdaptationPolicy :
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                cr =
+                cr = // Replace the cr with the value returned by Clamp.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         DeRandomDistributions.SampleNormal( // Project this proposed value into the permitted interval.
                             random, // Continue sampling from the stream supplied by the caller.
-                            _memory.GetCrossoverProbability(
+                            _memory.GetCrossoverProbability( // Use the value computed by GetCrossoverProbability as an input to SampleNormal.
                                 memoryIndex), // Use the current memory index for GetCrossoverProbability.
                             DistributionScale),
                         0.0, // Supply the smallest value admitted by the projection.
@@ -148,21 +148,21 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             do
             { // Attempt the work before checking whether another pass is needed.
-                f =
+                f = // Replace the f with the value returned by SampleCauchy.
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
-                        _memory.GetDifferentialWeight(
+                        _memory.GetDifferentialWeight( // Use the value computed by GetDifferentialWeight as an input to SampleCauchy.
                             memoryIndex), // Use the current memory index for GetDifferentialWeight.
                         DistributionScale);
             } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
-                   double.IsNaN(f));
+                   double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
             if (f > 1.0 ||
-                double.IsPositiveInfinity(f))
-            {
+                double.IsPositiveInfinity(f)) // Allow this alternative condition to satisfy the check.
+            { // Keep the work that depends on this condition within the guarded path.
                 f = 1.0;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
@@ -188,14 +188,14 @@ public sealed class LShadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
-        if (feedback.Length <
-            context.ActivePopulationSize)
+        if (feedback.Length < // Reject the invalid input or state before the remaining operation can use it.
+            context.ActivePopulationSize) // Use this value on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Feedback must cover the active population.",
-                nameof(feedback));
+                "Feedback must cover the active population.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         int successCount = 0; // Track the success count separately from the candidate data.
@@ -209,34 +209,34 @@ public sealed class LShadeParameterAdaptationPolicy :
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
-            if (item.TargetIndex != target)
+            if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Selection feedback must be ordered by target index.",
-                    nameof(feedback));
+                    "Selection feedback must be ordered by target index.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             if (!item.Accepted)
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
-            if (!double.IsFinite(item.Improvement) ||
+            if (!double.IsFinite(item.Improvement) || // Reject the invalid input or state before the remaining operation can use it.
                 item.Improvement <= 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Strict successful trials require positive finite improvement.",
-                    nameof(feedback));
+                    "Strict successful trials require positive finite improvement.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Keep the validation failure inside the guard condition.
 
             DeControlParameters successful =
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
-            totalImprovement +=
+            totalImprovement += // Accumulate this contribution in the total improvement.
                 item.Improvement;
 
-            maximumSuccessfulCr =
+            maximumSuccessfulCr = // Replace the maximum successful cr with the value returned by Max.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     maximumSuccessfulCr, // Use this as the first value in the max comparison.
                     successful.CrossoverProbability); // Compare against this second value before choosing the max.
@@ -244,18 +244,18 @@ public sealed class LShadeParameterAdaptationPolicy :
             successCount++; // Advance the success count before processing the next candidate.
         } // Finish the current indexed update before advancing target.
 
-        if (successCount == 0)
+        if (successCount == 0) // Apply the case that requires these values to match.
         { // Apply the case selected by the size of the inputs or current state.
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
         if (_memory.IsCrossoverTerminal(
-                _memory.Position) ||
+                _memory.Position) || // Use _memory's position as an input to IsCrossoverTerminal.
             maximumSuccessfulCr == 0.0)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             _memory.UpdateTerminalCrossover();
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         double weightedCrSquared = 0.0;
         double weightedCr = 0.0;
@@ -270,13 +270,13 @@ public sealed class LShadeParameterAdaptationPolicy :
                 ref feedback[target];
 
             if (!item.Accepted)
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             double weight =
-                item.Improvement /
-                totalImprovement;
+                item.Improvement / // Use this value as the numerator.
+                totalImprovement; // Use this denominator to scale the numerator.
 
             DeControlParameters successful =
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
@@ -288,26 +288,26 @@ public sealed class LShadeParameterAdaptationPolicy :
             double f =
                 successful.DifferentialWeight;
 
-            weightedCrSquared +=
+            weightedCrSquared += // Accumulate this contribution in the weighted cr squared.
                 weight * cr * cr; // Use the configured weight data in the multiplicative term.
 
-            weightedCr +=
+            weightedCr += // Accumulate this contribution in the weighted cr.
                 weight * cr; // Use the configured weight data in the multiplicative term.
 
-            weightedFSquared +=
+            weightedFSquared += // Accumulate this contribution in the weighted fsquared.
                 weight * f * f; // Use the configured weight data in the multiplicative term.
 
-            weightedF +=
+            weightedF += // Accumulate this contribution in the weighted f.
                 weight * f; // Use the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing target.
 
         double weightedLehmerCr =
-            weightedCrSquared /
-            weightedCr;
+            weightedCrSquared / // Use the weighted cr squared as the numerator.
+            weightedCr; // Use this denominator to scale the numerator.
 
         double weightedLehmerF =
-            weightedFSquared /
-            weightedF;
+            weightedFSquared / // Use the weighted fsquared as the numerator.
+            weightedF; // Use this denominator to scale the numerator.
 
         _memory.Update(
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -324,11 +324,11 @@ public sealed class LShadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
-        if (activePopulationSize <= 0 ||
+        if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             activePopulationSize > buffers.Capacity)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(activePopulationSize));
+                nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LShadeParameterAdaptationPolicy.

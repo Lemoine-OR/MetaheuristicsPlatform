@@ -34,53 +34,53 @@ public sealed class EvaluationPipelineMetrics :
             ref _evaluationCount); // Allow Increment to update _evaluationCount in the caller's storage.
 
         if (measurement.WasRepaired)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             Interlocked.Increment(
                 ref _repairCount); // Allow Increment to update _repairCount in the caller's storage.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         if (measurement.WasImproved)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             Interlocked.Increment(
                 ref _improvementCount); // Allow Increment to update _improvementCount in the caller's storage.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         if (measurement.FeedbackApplied)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             Interlocked.Increment(
                 ref _feedbackCount); // Allow Increment to update _feedbackCount in the caller's storage.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         Interlocked.Add(
             ref _decodeTicks, // Allow Add to update _decodeTicks in the caller's storage.
-            measurement.DecodeTicks);
+            measurement.DecodeTicks); // Use measurement's decode ticks as an input to Add.
 
         Interlocked.Add(
             ref _repairTicks, // Allow Add to update _repairTicks in the caller's storage.
-            measurement.RepairTicks);
+            measurement.RepairTicks); // Use measurement's repair ticks as an input to Add.
 
         Interlocked.Add(
             ref _improveTicks, // Allow Add to update _improveTicks in the caller's storage.
-            measurement.ImproveTicks);
+            measurement.ImproveTicks); // Use measurement's improve ticks as an input to Add.
 
         Interlocked.Add(
             ref _evaluateTicks, // Allow Add to update _evaluateTicks in the caller's storage.
-            measurement.EvaluateTicks);
+            measurement.EvaluateTicks); // Use measurement's evaluate ticks as an input to Add.
 
         Interlocked.Add(
             ref _feedbackTicks, // Allow Add to update _feedbackTicks in the caller's storage.
-            measurement.FeedbackTicks);
+            measurement.FeedbackTicks); // Use measurement's feedback ticks as an input to Add.
 
         Interlocked.Add(
             ref _totalTicks, // Allow Add to update _totalTicks in the caller's storage.
-            measurement.TotalTicks);
+            measurement.TotalTicks); // Use measurement's total ticks as an input to Add.
 
         int bucket =
             GetHistogramBucket( // Compute bucket from the inputs supplied in the following call.
-                measurement.TotalTicks);
+                measurement.TotalTicks); // Use measurement's total ticks as an input to GetHistogramBucket.
 
         Interlocked.Increment(
-            ref _totalLatencyBuckets[bucket]);
+            ref _totalLatencyBuckets[bucket]); // Pass the selected entry from _totalLatencyBuckets to Increment.
     } // Return control to the caller after RecordEvaluation completes.
 
     /// <summary>Records a request that reused an evaluation cache entry.</summary>
@@ -136,7 +136,7 @@ public sealed class EvaluationPipelineMetrics :
         { // Process the current item selected by the i index.
             copy[i] = // Store this step's value in the selected entry of copy.
                 Interlocked.Read(
-                    ref _totalLatencyBuckets[i]);
+                    ref _totalLatencyBuckets[i]); // Pass the selected entry from _totalLatencyBuckets to Read.
         } // Finish the current indexed update before advancing i.
 
         return new EvaluationLatencyHistogramSnapshot( // Package this path's result using EvaluationLatencyHistogramSnapshot.
@@ -148,64 +148,64 @@ public sealed class EvaluationPipelineMetrics :
     { // Remove prior operation state before it can affect subsequent work.
         Interlocked.Exchange(
             ref _evaluationCount, // Allow Exchange to update _evaluationCount in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _repairCount, // Allow Exchange to update _repairCount in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _improvementCount, // Allow Exchange to update _improvementCount in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _feedbackCount, // Allow Exchange to update _feedbackCount in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _cacheHitCount, // Allow Exchange to update _cacheHitCount in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _cacheMissCount, // Allow Exchange to update _cacheMissCount in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _decodeTicks, // Allow Exchange to update _decodeTicks in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _repairTicks, // Allow Exchange to update _repairTicks in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _improveTicks, // Allow Exchange to update _improveTicks in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _evaluateTicks, // Allow Exchange to update _evaluateTicks in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _feedbackTicks, // Allow Exchange to update _feedbackTicks in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         Interlocked.Exchange(
             ref _totalTicks, // Allow Exchange to update _totalTicks in the caller's storage.
-            0);
+            0); // Use this fixed numeric input at argument 2 of Exchange.
 
         for (int i = 0;
              i < _totalLatencyBuckets.Length; // Keep this pass within the range ending at _totalLatencyBuckets.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             Interlocked.Exchange(
-                ref _totalLatencyBuckets[i],
-                0);
+                ref _totalLatencyBuckets[i], // Pass the selected entry from _totalLatencyBuckets to Exchange.
+                0); // Use this fixed numeric input at argument 2 of Exchange.
         } // Finish the current indexed update before advancing i.
     } // Complete the reset before another operation uses this state.
 
     private static int GetHistogramBucket(
-        long ticks)
+        long ticks) // Receive the ticks through the long contract.
     { // Resolve the requested value from the available inputs and state.
         ulong value =
             (ulong)Math.Max(

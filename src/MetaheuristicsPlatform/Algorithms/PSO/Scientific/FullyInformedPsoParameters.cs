@@ -21,13 +21,13 @@ public sealed class FullyInformedPsoParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (!double.IsFinite(TotalAccelerationCoefficient) || TotalAccelerationCoefficient <= 4.0)
-            throw new ArgumentOutOfRangeException(nameof(TotalAccelerationCoefficient));
-        if (!double.IsFinite(Kappa) || Kappa <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(Kappa));
-        if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction));
+        if (SwarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(TotalAccelerationCoefficient) || TotalAccelerationCoefficient <= 4.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(TotalAccelerationCoefficient)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(Kappa) || Kappa <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(Kappa)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up FullyInformedPsoParameters.

@@ -41,4 +41,4 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host "Reference-grade contract GREEN: reference-grade-random-stream-trace" -ForegroundColor Green
+Write-Host "Reference-grade contract GREEN: reference-grade-random-stream-trace" -ForegroundColor Green # Emit the operation status to the runner log.

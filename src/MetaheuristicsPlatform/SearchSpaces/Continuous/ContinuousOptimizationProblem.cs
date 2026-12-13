@@ -32,14 +32,14 @@ public sealed class ContinuousOptimizationProblem :
         SearchSpace =
             searchSpace ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(searchSpace));
+                nameof(searchSpace)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         Sense = sense;
 
         _objective = // Update the objective value for the current search step.
             objective ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(objective));
+                nameof(objective)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         EvaluationCharacteristics =
             new EvaluationCharacteristics(
@@ -82,13 +82,13 @@ public sealed class ContinuousOptimizationProblem :
     public double Evaluate( // Evaluates a coordinate span of the configured dimension.
         ReadOnlySpan<double> solution) // Candidate coordinates consumed by the objective callback.
     { // Keep the evaluation state and temporary results scoped to this call.
-        if (solution.Length !=
+        if (solution.Length != // Reject the invalid input or state before the remaining operation can use it.
             SearchSpace.Dimension)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                $"Expected solution dimension {SearchSpace.Dimension}, " +
-                $"received {solution.Length}.",
-                nameof(solution));
+                $"Expected solution dimension {SearchSpace.Dimension}, " + // Include this value in the accumulated sum.
+                $"received {solution.Length}.", // Include this value in the accumulated sum.
+                nameof(solution)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         // Forward the original span once its dimension matches the objective contract.

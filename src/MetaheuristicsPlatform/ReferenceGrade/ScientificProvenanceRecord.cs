@@ -25,10 +25,10 @@ public sealed record ScientificProvenanceRecord(
         Require(ReproductionMode, nameof(ReproductionMode));
         Require(AdaptationBoundary, nameof(AdaptationBoundary));
 
-        if (AdaptationBoundary.Trim().Length < 20)
+        if (AdaptationBoundary.Trim().Length < 20) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Adaptation boundary is underspecified.",
-                nameof(AdaptationBoundary));
+                "Adaptation boundary is underspecified.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(AdaptationBoundary)); // Use the value computed by nameof as an input to ArgumentException.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Derives a fingerprint from the scientific provenance fields.</summary>
@@ -40,25 +40,25 @@ public sealed record ScientificProvenanceRecord(
         string canonical =
             string.Join( // Compute canonical from the inputs supplied in the following call.
                 "\n",
-                StableId.Trim(),
-                LibraryVersion.Trim(),
-                PrimaryIdentifier.Trim(),
-                ReproductionMode.Trim(),
-                AdaptationBoundary.Trim());
+                StableId.Trim(), // Use the value computed by Trim as an input to Join.
+                LibraryVersion.Trim(), // Use the value computed by Trim as an input to Join.
+                PrimaryIdentifier.Trim(), // Use the value computed by Trim as an input to Join.
+                ReproductionMode.Trim(), // Use the value computed by Trim as an input to Join.
+                AdaptationBoundary.Trim()); // Use the value computed by Trim as an input to Join.
 
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
-                SHA256.HashData(
-                    Encoding.UTF8.GetBytes(canonical)))
+                SHA256.HashData( // Use the value computed by HashData as an input to ToHexString.
+                    Encoding.UTF8.GetBytes(canonical))) // Use the value computed by GetBytes as an input to HashData.
             .ToLowerInvariant();
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static void Require(
-        string value,
-        string parameterName)
+        string value, // Receive the value through the string contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Limit intermediate state for Require to the current operation.
-        if (string.IsNullOrWhiteSpace(value))
+        if (string.IsNullOrWhiteSpace(value)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Reference-grade provenance fields must not be empty.",
+                "Reference-grade provenance fields must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
                 parameterName);
     } // Return control to the caller after Require completes.
 } // End the scope of the members that make up ScientificProvenanceRecord.

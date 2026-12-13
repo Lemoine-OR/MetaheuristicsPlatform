@@ -13,12 +13,12 @@ public enum FireflyPhase // Lifecycle phase of the Firefly Algorithm.
 
 /// <summary>Observable state of the Firefly Algorithm.</summary>
 public readonly record struct FireflyState(
-    int Iteration,
-    FireflyPhase Phase,
+    int Iteration, // Receive the iteration through the int contract.
+    FireflyPhase Phase, // Receive the phase through the FireflyPhase contract.
     int PopulationSize, // Use the caller's population size to scope this operation.
-    int TotalMoves,
-    int IterationMoves,
-    double BaseAttractiveness,
-    double LightAbsorptionCoefficient,
-    double RandomizationAmplitude,
-    double? IterationBestFitness);
+    int TotalMoves, // Receive the total moves through the int contract.
+    int IterationMoves, // Receive the iteration moves through the int contract.
+    double BaseAttractiveness, // Receive the base attractiveness through the double contract.
+    double LightAbsorptionCoefficient, // Receive the light absorption coefficient through the double contract.
+    double RandomizationAmplitude, // Receive the randomization amplitude through the double contract.
+    double? IterationBestFitness); // Receive the iteration best fitness through the double? contract.

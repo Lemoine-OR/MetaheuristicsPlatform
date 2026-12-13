@@ -25,7 +25,7 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -82,16 +82,16 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
             cases.Add(new CaseRecord(domain.Describe(current.Solution), selected, reward));
-            if (cases.Count > parameters.MaximumCases) cases.RemoveAt(0);
-            if (reward > 0.0) current = candidate;
+            if (cases.Count > parameters.MaximumCases) cases.RemoveAt(0); // Enter this case when the value reaches the upper side of the comparison boundary.
+            if (reward > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
 
             if (HyperHeuristicToolkit.Better(
-                    current.Objective,
-                    best.Objective,
+                    current.Objective, // Use current's objective as an input to Better.
+                    best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
-                        current.Solution.Clone(),
+                        current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective);
 
             trace.Add(domain.Heuristics[selected].Id);
@@ -103,7 +103,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
     private static int RetrieveCase(IReadOnlyList<CaseRecord> cases, IReadOnlyList<double> features, int count, IRandomSource random)
     { // Prepare the local state needed to produce the result of RetrieveCase.
-        if (cases.Count == 0) return random.NextInt32(count);
+        if (cases.Count == 0) return random.NextInt32(count); // Apply the case that requires these values to match.
         return cases.OrderBy(x => HyperHeuristicToolkit.FeatureDistance(x.Features, features)).ThenByDescending(x => x.Reward).First().HeuristicIndex;
     } // End RetrieveCase after resolving its result or failure path.
 

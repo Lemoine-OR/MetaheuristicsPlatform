@@ -58,11 +58,11 @@ public sealed class JdeParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 4)
+        if (PopulationSize < 4) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PopulationSize),
-                "Canonical jDE uses DE/rand/1/bin and therefore requires at least four individuals.");
+                nameof(PopulationSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "Canonical jDE uses DE/rand/1/bin and therefore requires at least four individuals."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(
@@ -74,7 +74,7 @@ public sealed class JdeParameters :
         VariationExecution.Validate();
         EvaluationExecution.Validate();
 
-        _ =
+        _ = // Replace the  with the value returned by CreateAdaptationPolicy.
             CreateAdaptationPolicy();
     } // Return normally once the applicable validation checks have passed.
 

@@ -11,9 +11,9 @@ public sealed class LocalSearchParameters : IMetaheuristicParameters
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (MaximumAcceptedMoves <= 0)
+        if (MaximumAcceptedMoves <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumAcceptedMoves));
+            throw new ArgumentOutOfRangeException(nameof(MaximumAcceptedMoves)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LocalSearchParameters.
@@ -30,9 +30,9 @@ public sealed class MultiStartLocalSearchParameters : IMetaheuristicParameters
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (MaximumStarts <= 0)
+        if (MaximumStarts <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumStarts));
+            throw new ArgumentOutOfRangeException(nameof(MaximumStarts)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up MultiStartLocalSearchParameters.
@@ -57,9 +57,9 @@ public sealed class IteratedLocalSearchParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         } // Continue into the operation only when the guard permits it.
 
-        if (!Enum.IsDefined(Acceptance))
+        if (!Enum.IsDefined(Acceptance)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(Acceptance));
+            throw new ArgumentOutOfRangeException(nameof(Acceptance)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up IteratedLocalSearchParameters.

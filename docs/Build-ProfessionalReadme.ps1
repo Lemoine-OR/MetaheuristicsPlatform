@@ -13,7 +13,7 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
     } # Continue only if this validation guard passes.
 
     $Root =
-        Split-Path `
+        Split-Path <# Separate the requested part of the path for the next file operation. #> `
             -Parent `
             $PSScriptRoot
 } # Complete the actions selected by whether the required text is present.
@@ -72,9 +72,9 @@ function Shorten(
     $value =
         ([string]$Text).Trim()
 
-    if ($value.Length -le $Maximum) {
+    if ($value.Length -le $Maximum) { # Apply this part of the workflow only when its input or state condition holds.
         return $value
-    }
+    } # Return to the common path after the condition-dependent work.
 
     return (
         $value.Substring(
@@ -173,7 +173,7 @@ function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary v
 
         $displayName =
             "GRASP with Path Relinking"
-    }
+    } # Return to the common path after the condition-dependent work.
 
     $name =
         Html `
@@ -260,7 +260,7 @@ function Add-AlgorithmTable(
                     -Algorithm $Algorithms[$rightIndex]
 
             Add-Line $Builder $right
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             $familyId =
                 [string]$Algorithms[0].category
@@ -316,15 +316,15 @@ function Add-CompactLinks(
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
     $docsRoot =
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
             $RepositoryRoot `
             "docs"
 
     $testScripts =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem `
-                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
                 -File | # Consider only regular files in this enumeration.
             Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
@@ -397,7 +397,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
             $readmeNodes =
                 @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $stringNodes |
-                    Where-Object {
+                    Where-Object { # Keep only the entries matching the following predicate.
                         [string]::Equals(
                             [string]$_.Value,
                             "README.md",
@@ -405,9 +405,9 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     }
                 ) # Finish collecting the inputs for the next operation.
 
-            if (@($readmeNodes).Length -eq 0) {
+            if (@($readmeNodes).Length -eq 0) { # Apply this part of the workflow only when its input or state condition holds.
                 continue
-            }
+            } # Return to the common path after the condition-dependent work.
 
             $readmeNode =
                 $readmeNodes[0]
@@ -420,7 +420,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     $readmeOffset) {
 
                     continue
-                }
+                } # Return to the common path after the condition-dependent work.
 
                 $value =
                     [string]$stringNode.Value
@@ -464,13 +464,13 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
                     $keyValue =
                         [string]$keyAst.Value
-                }
+                } # Return to the common path after the condition-dependent work.
                 elseif ($keyAst -is
                     [System.Management.Automation.Language.ExpandableStringExpressionAst]) {
 
                     $keyValue =
                         [string]$keyAst.Value
-                }
+                } # Return to the common path after the condition-dependent work.
 
                 if (-not [string]::Equals(
                         $keyValue,
@@ -478,7 +478,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                         [System.StringComparison]::OrdinalIgnoreCase)) {
 
                     continue
-                }
+                } # Return to the common path after the condition-dependent work.
 
                 $stringNodes =
                     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -551,7 +551,7 @@ function New-ScientificComponentCard([object]$Component) { # Keep the work and t
 } # Return control to the caller after New-ScientificComponentCard completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -560,12 +560,12 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
         -Path $catalogPath | # Use this path as the location for the file operation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$algorithms =
+$algorithms = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms
     ) # Finish collecting the inputs for the next operation.
 
-$families =
+$families = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.families
     ) # Finish collecting the inputs for the next operation.
@@ -655,10 +655,10 @@ $totalByFamily =
     0
 
 foreach ($familyId in $familyOrder) {
-    $count =
+    $count = # Keep the count for the later report or validation condition.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $algorithms |
-            Where-Object {
+            Where-Object { # Keep only the entries matching the following predicate.
                 [string]$_.category -eq
                 $familyId
             }
@@ -683,7 +683,7 @@ if ($totalByFamily -ne
 $multiobjective =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             ([string]$_.sourcePath).IndexOf(
                 "/Multiobjective/",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
@@ -696,7 +696,7 @@ $multiobjective =
 $manyObjective =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $multiobjective |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             (
                 ([string]$_.name) +
                 " " +
@@ -712,7 +712,7 @@ $manyObjective =
 $constrained =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             ([string]$_.sourcePath).IndexOf(
                 "/Constraints/",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0
@@ -722,7 +722,7 @@ $constrained =
 $multimodal =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             ([string]$_.sourcePath).IndexOf(
                 "/Multimodal/",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
@@ -738,7 +738,7 @@ $multimodal =
 $hyperHeuristics =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "hyper-heuristics"
         }
@@ -747,7 +747,7 @@ $hyperHeuristics =
 $matheuristics =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "matheuristics-exact-repair"
         }
@@ -756,7 +756,7 @@ $matheuristics =
 $composed =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [bool]$_.requiresComposition
         }
     ) # Finish collecting the inputs for the next operation.
@@ -764,7 +764,7 @@ $composed =
 $direct =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             -not [bool]$_.requiresComposition
         }
     ) # Finish collecting the inputs for the next operation.
@@ -789,7 +789,7 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
     $knownThresholdMatches =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $historicalReadmeRequirements |
-            Where-Object {
+            Where-Object { # Keep only the entries matching the following predicate.
                 [string]::Equals(
                     [string]$_,
                     $knownThresholdRequirement,
@@ -1057,7 +1057,7 @@ Add-Line $builder '<table>'
 $moLeft =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $multiobjective |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "evolutionary-methods"
         }
@@ -1066,7 +1066,7 @@ $moLeft =
 $moRight =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $multiobjective |
-        Where-Object {
+        Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
             "swarm-intelligence"
         }
@@ -1262,7 +1262,7 @@ foreach ($familyId in $familyOrder) {
     $familyAlgorithms =
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $algorithms |
-            Where-Object {
+            Where-Object { # Keep only the entries matching the following predicate.
                 [string]$_.category -eq
                 $familyId
             }
@@ -1340,13 +1340,13 @@ foreach ($requirement in $historicalReadmeRequirements) {
 
         $missingHistoricalRequirements +=
             [string]$requirement
-    }
+    } # Return to the common path after the condition-dependent work.
 }
 
 $compatibilityBuilder =
     New-Object System.Text.StringBuilder
 
-if (@($missingHistoricalRequirements).Length -ne 0) {
+if (@($missingHistoricalRequirements).Length -ne 0) { # Apply this part of the workflow only when its input or state condition holds.
     Add-Line $compatibilityBuilder '<details>'
     Add-Line $compatibilityBuilder '<summary><strong>Machine-validated historical README compatibility</strong></summary>'
     Add-Line $compatibilityBuilder
@@ -1374,7 +1374,7 @@ if (@($missingHistoricalRequirements).Length -ne 0) {
 
     Add-Line $compatibilityBuilder
     Add-Line $compatibilityBuilder '</details>'
-}
+} # Return to the common path after the condition-dependent work.
 
 $compatibilityToken =
     "<!-- HISTORICAL-README-COMPATIBILITY-PLACEHOLDER -->"
@@ -1382,7 +1382,7 @@ $compatibilityToken =
 $compatibilityText =
     $compatibilityBuilder.ToString()
 
-$content =
+$content = # Keep the current input text available for the checks or transformations below.
     $preCompatibilityContent.Replace(
         $compatibilityToken,
         $compatibilityText.TrimEnd(
@@ -1530,18 +1530,18 @@ foreach ($qualityAlgorithm in $algorithms) {
     } # Continue only if this validation guard passes.
 }
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "README GENERATOR QUALITY PREFLIGHT GREEN: exact historical structure, 155 clickable algorithm identities, five mandatory clickable titles, dynamic counts, zero trailing whitespace and final Scientific components section are all satisfied.") -ForegroundColor Green
 
 $readmePath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         $Root `
         "README.md"
 
-if ($Check) {
+if ($Check) { # Apply this part of the workflow only when its input or state condition holds.
     if (-not (
-        Test-Path <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> `
-            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> `
+        Test-Path <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> `
+            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
             -PathType Leaf
     )) {
         throw "README generator check: README.md is missing." # Report the missing path as a validation failure.
@@ -1579,17 +1579,17 @@ if ($Check) {
         throw "README generator check failed: README.md is not the deterministic output of Build-ProfessionalReadme.ps1." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
-    Write-Host (
+    Write-Host ( # Emit the operation status to the runner log.
         "PROFESSIONAL README GENERATOR CHECK GREEN: deterministic README matches the canonical 155-algorithm / 8-family catalog and preserves all CommandAst/HashtableAst-extracted historical README contracts.") -ForegroundColor Green
 
     return
-}
+} # Return to the common path after the condition-dependent work.
 
 Write-Utf8NoBomLf `
-    -Path $readmePath <# Use this path as the location for the file operation. #> `
+    -Path $readmePath <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
     -Text $content
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "PROFESSIONAL README GENERATED: {0} algorithms, {1} families, {2} multi-objective entries, {3} many-objective entries, {4} constrained entries, {5} multimodal/niching entries; {6} historical README contract token(s) extracted from CommandAst/HashtableAst." -f
     @($algorithms).Length,
     @($families).Length,

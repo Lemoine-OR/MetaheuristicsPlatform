@@ -17,9 +17,9 @@ public enum ArtificialBeeColonyPhase // Canonical ABC lifecycle phase.
 
 /// <summary>Observable state of the Artificial Bee Colony optimizer.</summary>
 public sealed record ArtificialBeeColonyState(
-    int Cycle,
-    ArtificialBeeColonyPhase Phase,
+    int Cycle, // Receive the cycle through the int contract.
+    ArtificialBeeColonyPhase Phase, // Receive the phase through the ArtificialBeeColonyPhase contract.
     int FoodSourceCount, // Use the caller's food source count to scope this operation.
     int AbandonmentLimit, // Use the caller's abandonment limit to scope this operation.
-    int ScoutReinitializations,
-    double? CycleBestFitness);
+    int ScoutReinitializations, // Receive the scout reinitializations through the int contract.
+    double? CycleBestFitness); // Receive the cycle best fitness through the double? contract.

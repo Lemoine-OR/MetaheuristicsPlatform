@@ -16,7 +16,7 @@ function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer s
 
     if ($directory -and
         -not (Test-Path -LiteralPath $directory)) {
-        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -26,7 +26,7 @@ function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer s
 } # Finish writing the generated text before continuing with downstream checks.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\adaptive-large-neighborhood-search-component-catalog.json"
+    Join-Path $Root "docs\adaptive-large-neighborhood-search-component-catalog.json" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
     throw "Adaptive LNS documentation: component catalog is missing." # Report the missing path as a validation failure.
@@ -41,15 +41,15 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item `
+New-Item <# Prepare the requested file or directory before consumers access it. #> `
     -ItemType Directory `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $componentDirectory | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "adaptive-large-neighborhood-search-component-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "adaptive-large-neighborhood-search-component-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -57,11 +57,11 @@ $cards = # Accumulate rendered cards before composing the page.
 
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $model =
-        if ([string]$entry.formulaMode -eq "math") {
+        if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' +
             (Html ([string]$entry.formula)) +
             '\]</div>'
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             '<div class="formula-note">' +
             (Html ([string]$entry.formula)) +
@@ -119,7 +119,7 @@ $($cards -join "`n")
 "@
 
 $componentPage =
-    Join-Path $componentDirectory "adaptive-large-neighborhood-search-components.html"
+    Join-Path $componentDirectory "adaptive-large-neighborhood-search-components.html" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 $componentPage $page
 
@@ -171,7 +171,7 @@ if (-not $homeContent.Contains(
 Write-Utf8 $homePath $homeContent
 
 $algorithmPath =
-    Join-Path $Site "algorithms\adaptive-large-neighborhood-search-ropke-pisinger-2006.html"
+    Join-Path $Site "algorithms\adaptive-large-neighborhood-search-ropke-pisinger-2006.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
     throw "Adaptive LNS documentation: generated algorithm page is missing." # Report the missing path as a validation failure.

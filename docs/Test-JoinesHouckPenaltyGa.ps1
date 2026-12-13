@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "nonstationary-penalty-ga-joines-houck-1994" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for nonstationary-penalty-ga-joines-houck-1994." }
 if ([string]$entries[0].doi -ne "10.1109/ICEC.1994.349995") { throw "Scientific catalog DOI mismatch for nonstationary-penalty-ga-joines-houck-1994." }
-Write-Host "Scientific structured contract GREEN: nonstationary-penalty-ga-joines-houck-1994" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: nonstationary-penalty-ga-joines-houck-1994" -ForegroundColor Green # Emit the operation status to the runner log.

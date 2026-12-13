@@ -14,25 +14,25 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         PsoSocialContext context = CreateFullyConnectedContext(); // Compute the context carrying run state and services once for the operations that follow.
         var policy =
             new CanonicalBestInfluencePolicy( // Construct the value used for policy before invoking its consumers.
-                2.05,
-                2.05);
+                2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                2.05); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
         double[] first = new double[2];
         double[] second = new double[2];
 
         policy.ComputeAttraction(
-            0,
+            0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(123UL),
             first);
 
         policy.ComputeAttraction(
-            0,
+            0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(123UL),
             second);
 
-        Assert.Equal(first, second);
+        Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,8 +61,8 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
-                    3,
-                    0,
+                    3, // Supply this fixed value at argument 1 of PsoTopologyContext.
+                    0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
@@ -81,13 +81,13 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         double[] attraction = new double[1];
 
         fips.ComputeAttraction(
-            0,
+            0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new ConstantHalfRandomSource(),
             attraction);
 
         // 4.1 / 3 * 0.5 * (1 + 2 + 3) = 4.1
-        Assert.Equal(4.1, attraction[0], 12);
+        Assert.Equal(4.1, attraction[0], 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -121,8 +121,8 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         NeighborhoodGraph graph =
             ring.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
-                    5,
-                    0,
+                    5, // Supply this fixed value at argument 1 of PsoTopologyContext.
+                    0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
@@ -140,14 +140,14 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         double[] attraction = new double[1];
 
         fips.ComputeAttraction(
-            0,
+            0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new ConstantHalfRandomSource(),
             attraction);
 
         // Particle 0 informers are 0,1,4 only.
         // coefficient = 3/3 = 1; random=.5; deltas 1,2,5 => 4.
-        Assert.Equal(4.0, attraction[0], 12);
+        Assert.Equal(4.0, attraction[0], 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -161,25 +161,25 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         var weighted =
             new WeightedFullyInformedInfluencePolicy( // Construct the value used for weighted before invoking its consumers.
-                4.1,
+                4.1, // Supply this fixed value at argument 1 of WeightedFullyInformedInfluencePolicy.
                 EqualInformerWeightProvider.Instance);
 
         double[] first = new double[2];
         double[] second = new double[2];
 
         fips.ComputeAttraction(
-            1,
+            1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(99UL),
             first);
 
         weighted.ComputeAttraction(
-            1,
+            1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(99UL),
             second);
 
-        Assert.Equal(first, second);
+        Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static PsoSocialContext CreateFullyConnectedContext()
@@ -212,8 +212,8 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
-                    3,
-                    0,
+                    3, // Supply this fixed value at argument 1 of PsoTopologyContext.
+                    0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
@@ -236,23 +236,23 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         public int NextInt32(int exclusiveMax) =>
             exclusiveMax <= 0
-                ? throw new ArgumentOutOfRangeException(nameof(exclusiveMax))
-                : exclusiveMax / 2;
+                ? throw new ArgumentOutOfRangeException(nameof(exclusiveMax)) // Use this value when the preceding condition holds.
+                : exclusiveMax / 2; // Use this alternative when the preceding condition fails.
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax)
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (inclusiveMin >= exclusiveMax)
+            if (inclusiveMin >= exclusiveMax) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
             } // Continue into the operation only when the guard permits it.
 
             return inclusiveMin +
-                ((exclusiveMax - inclusiveMin) / 2);
+                ((exclusiveMax - inclusiveMin) / 2); // Include this value in the accumulated sum.
         } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(Span<byte> buffer) =>
-            buffer.Fill(128);
+            buffer.Fill(128); // Initialize the selected region with a uniform value.
     } // End the fixture scope for ConstantHalfRandomSource.
 } // End the fixture scope for PsoInfluencePolicyTests.

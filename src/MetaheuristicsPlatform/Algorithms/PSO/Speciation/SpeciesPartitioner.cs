@@ -20,20 +20,20 @@ public static class SpeciesPartitioner // Groups particles into species using a 
     { // Prepare the local state needed to produce the result of AssignSpeciesSeeds.
         ArgumentNullException.ThrowIfNull(personalBestPositions);
 
-        if (personalBestPositions.Count != personalBestFitness.Length ||
+        if (personalBestPositions.Count != personalBestFitness.Length || // Reject the invalid input or state before the remaining operation can use it.
             personalBestPositions.Count == 0)
-            throw new ArgumentException("Species state lengths must agree and be non-empty.");
+            throw new ArgumentException("Species state lengths must agree and be non-empty."); // Stop this path and report the exception instead of returning a partial result.
 
-        if (!double.IsFinite(speciesRadius) || speciesRadius <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(speciesRadius));
+        if (!double.IsFinite(speciesRadius) || speciesRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(speciesRadius)); // Stop this path and report the exception instead of returning a partial result.
 
         int count = personalBestPositions.Count;
         int[] order = Enumerable.Range(0, count).ToArray();
         double[] sortableFitness = personalBestFitness.ToArray();
 
-        Array.Sort(
+        Array.Sort( // Order the supplied entries before the next selection or lookup.
             order,
-            (left, right) =>
+            (left, right) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double a = sortableFitness[left];
                 double b = sortableFitness[right];
@@ -41,25 +41,25 @@ public static class SpeciesPartitioner // Groups particles into species using a 
                 if (sense.IsBetter(a, b)) return -1;
                 if (sense.IsBetter(b, a)) return 1;
                 return left.CompareTo(right);
-            });
+            }); // Finish supplying the callback before returning from the enclosing call.
 
         int[] seedForParticle = Enumerable.Repeat(-1, count).ToArray();
         double squaredRadius = speciesRadius * speciesRadius;
 
-        foreach (int candidateSeed in order)
+        foreach (int candidateSeed in order) // Process each candidate seed from the supplied sequence.
         { // Handle the current candidateSeed from the input sequence.
-            if (seedForParticle[candidateSeed] >= 0)
+            if (seedForParticle[candidateSeed] >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             seedForParticle[candidateSeed] = candidateSeed; // Store this step's value in the selected entry of seedForParticle.
             double[] seedPosition = personalBestPositions[candidateSeed];
 
-            foreach (int particle in order)
+            foreach (int particle in order) // Process each particle from the supplied sequence.
             { // Handle the current particle from the input sequence.
-                if (seedForParticle[particle] >= 0)
+                if (seedForParticle[particle] >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
                     continue; // Leave this entry out of the remaining work for the current pass.
 
-                if (SquaredDistance(seedPosition, personalBestPositions[particle]) <= squaredRadius)
+                if (SquaredDistance(seedPosition, personalBestPositions[particle]) <= squaredRadius) // Enter this case when the value reaches the lower side of the comparison boundary.
                     seedForParticle[particle] = candidateSeed; // Store this step's value in the selected entry of seedForParticle.
             } // Finish the current particle before advancing the sequence.
         } // Finish the current candidateSeed before advancing the sequence.
@@ -69,8 +69,8 @@ public static class SpeciesPartitioner // Groups particles into species using a 
 
     private static double SquaredDistance(double[] left, double[] right)
     { // Prepare the local state needed to produce the result of SquaredDistance.
-        if (left.Length != right.Length)
-            throw new ArgumentException("Species positions must have the same dimension.");
+        if (left.Length != right.Length) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentException("Species positions must have the same dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 

@@ -83,7 +83,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(5, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
-        Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
+        Assert.Equal("MaxEvaluations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
         Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -114,9 +114,9 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
             new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(a.BestSolution, b.BestSolution);
-        Assert.Equal(a.BestFitness, b.BestFitness);
-        Assert.Equal(a.Statistics.Evaluations, b.Statistics.Evaluations);
+        Assert.Equal(a.BestSolution, b.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(a.BestFitness, b.BestFitness); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(a.Statistics.Evaluations, b.Statistics.Evaluations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -126,22 +126,22 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         var mmas = CreateMmas();
 
         MetaheuristicFactory.Register(
-            MetaheuristicAlgorithmIds.AntColonySystem,
+            MetaheuristicAlgorithmIds.AntColonySystem, // Use MetaheuristicAlgorithmIds's ant colony system as an input to Register.
             () => acs,
             replace: true); // Set the replace input explicitly for Register.
 
         MetaheuristicFactory.Register(
-            MetaheuristicAlgorithmIds.MaxMinAntSystem,
+            MetaheuristicAlgorithmIds.MaxMinAntSystem, // Use MetaheuristicAlgorithmIds's max min ant system as an input to Register.
             () => mmas,
             replace: true); // Set the replace input explicitly for Register.
 
-        Assert.Same(
+        Assert.Same( // Verify that the operation preserves reference identity.
             acs,
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 AntColonySystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
                 MetaheuristicAlgorithmIds.AntColonySystem)); // Use the stable identifier associated with the concrete type expected by this test.
 
-        Assert.Same(
+        Assert.Same( // Verify that the operation preserves reference identity.
             mmas,
             MetaheuristicFactory.Create< // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MaxMinAntSystemOptimizer<int,int,int,ThreeCandidateEnumerator>>(
@@ -164,7 +164,7 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
     { // Keep scenario setup and checks for TargetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) =>
-            Math.Abs(10 - solution) + 1.0;
+            Math.Abs(10 - solution) + 1.0; // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for TargetProblem.
 
     private struct ThreeCandidateEnumerator :
@@ -176,11 +176,11 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
-            if (_index <= 3)
-            {
+            if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 component = _index;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             component = default;
             return false;
@@ -207,19 +207,19 @@ public sealed class AdvancedAntColonyTests // Group the scenarios that exercise 
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             (solution * 10) + component;
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             1.0 / (1.0 + Math.Abs(10 - (solution + component)));
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution += component; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for SumToTargetConstructionModel.

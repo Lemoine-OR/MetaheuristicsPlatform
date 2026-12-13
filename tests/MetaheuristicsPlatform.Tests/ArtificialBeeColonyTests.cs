@@ -31,7 +31,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new ArtificialBeeColonyParameters
                 { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4, // Set the constructed object's food source count before using it.
@@ -56,7 +56,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new ArtificialBeeColonyParameters
                 { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4, // Set the constructed object's food source count before using it.
@@ -81,7 +81,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateConstantProblem(2),
+                CreateConstantProblem(2), // Use the value computed by CreateConstantProblem as an input to Optimize.
                 new ArtificialBeeColonyParameters
                 { // Supply the configuration values before the constructed object is used.
                     FoodSourceCount = 4, // Set the constructed object's food source count before using it.
@@ -121,7 +121,7 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
     { // Set up the input and exercise the contract under test.
         ArtificialBeeColonyOptimizer optimizer =
             MetaheuristicFactory.Create<ArtificialBeeColonyOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ArtificialBeeColony);
+                MetaheuristicAlgorithmIds.ArtificialBeeColony); // Use MetaheuristicAlgorithmIds's artificial bee colony as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             optimizer);
@@ -170,8 +170,8 @@ public sealed class ArtificialBeeColonyTests // Group the scenarios that exercis
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

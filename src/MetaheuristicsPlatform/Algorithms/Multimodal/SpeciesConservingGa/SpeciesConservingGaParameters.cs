@@ -23,24 +23,24 @@ public sealed class SpeciesConservingGaParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 4)
-            throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        if (MaximumGenerations <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
-        if (!double.IsFinite(CrossoverProbability) ||
+        if (PopulationSize < 4) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumGenerations <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumGenerations)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
             CrossoverProbability < 0.0 ||
             CrossoverProbability > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(CrossoverProbability));
-        if (!double.IsFinite(MutationProbability) ||
+            throw new ArgumentOutOfRangeException(nameof(CrossoverProbability)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
             MutationProbability > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(MutationProbability));
-        if (!double.IsFinite(DistributionIndex) ||
+            throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(DistributionIndex) || // Reject the invalid input or state before the remaining operation can use it.
             DistributionIndex <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(DistributionIndex));
-        if (!double.IsFinite(NicheRadius) || NicheRadius <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(NicheRadius));
-        if (MaximumOptima <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
+            throw new ArgumentOutOfRangeException(nameof(DistributionIndex)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(NicheRadius) || NicheRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NicheRadius)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumOptima <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumOptima)); // Stop this path and report the exception instead of returning a partial result.
 
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up SpeciesConservingGaParameters.

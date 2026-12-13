@@ -10,9 +10,9 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     /// <exception cref="ArgumentOutOfRangeException">The threshold is NaN.</exception>
     public TargetFitnessStoppingCriterion(double targetFitness) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of TargetFitnessStoppingCriterion.
-        if (double.IsNaN(targetFitness))
+        if (double.IsNaN(targetFitness)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(targetFitness));
+            throw new ArgumentOutOfRangeException(nameof(targetFitness)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         TargetFitness = targetFitness;
@@ -31,10 +31,10 @@ public sealed class TargetFitnessStoppingCriterion : IStoppingCriterion
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) // Stops when the state has a best solution and its objective reaches the target.
     { // Keep the evaluation state and temporary results scoped to this call.
         bool reached = state.HasBestSolution &&
-                       sense.IsTargetReached(state.BestFitness, TargetFitness);
+                       sense.IsTargetReached(state.BestFitness, TargetFitness); // Require this additional condition before taking the guarded path.
 
         return reached // Choose the caller-visible result according to the condition below.
-            ? StoppingDecision.Stop(Name, $"Target fitness ({TargetFitness:G17}) reached.")
-            : StoppingDecision.Continue(Name);
+            ? StoppingDecision.Stop(Name, $"Target fitness ({TargetFitness:G17}) reached.") // Use this value when the preceding condition holds.
+            : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up TargetFitnessStoppingCriterion.

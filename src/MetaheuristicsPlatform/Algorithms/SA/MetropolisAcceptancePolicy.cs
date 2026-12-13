@@ -53,11 +53,11 @@ public sealed class MetropolisAcceptancePolicy :
     public void SetTemperature( // Sets the effective temperature for subsequent acceptance decisions.
         double temperature) // New finite, strictly positive temperature in objective units.
     { // Limit intermediate state for SetTemperature to the current operation.
-        if (!double.IsFinite(temperature) ||
+        if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
             temperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(temperature));
+                nameof(temperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Temperature =
@@ -78,18 +78,18 @@ public sealed class MetropolisAcceptancePolicy :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         // Skipping the draw here keeps the stream aligned with the worsening decisions.
-        if (context.Quality !=
+        if (context.Quality != // Handle the case where the compared values differ.
             TrajectoryTransitionQuality.Worsening)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return true;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         // Orient the objective change so that a worsening move has a positive loss.
         double degradation =
             ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
-                context.CurrentObjective,
-                context.CandidateObjective);
+                context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.
+                context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
         // Use the loss-to-temperature ratio as the dimensionless exponent.
         double probability =
@@ -98,8 +98,8 @@ public sealed class MetropolisAcceptancePolicy :
                 Temperature);
 
         return
-            random.NextDouble() <
-            probability;
+            random.NextDouble() < // Draw the stochastic input from the current random source.
+            probability; // Use the probability on the right side of the range comparison.
     } // End ShouldAccept after resolving its result or failure path.
 
     /// <summary>Computes the objective loss in the direction opposite to improvement.</summary>
@@ -131,29 +131,29 @@ public sealed class MetropolisAcceptancePolicy :
         double degradation, // Finite, nonnegative objective loss.
         double temperature) // Finite, positive effective temperature in the same units as the loss.
     { // Prepare the local state needed to produce the result of AcceptanceProbability.
-        if (!double.IsFinite(degradation) ||
+        if (!double.IsFinite(degradation) || // Reject the invalid input or state before the remaining operation can use it.
             degradation < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(degradation));
+                nameof(degradation)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(temperature) ||
+        if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
             temperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(temperature));
+                nameof(temperature)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         // The zero-loss endpoint is exactly one and needs no exponential evaluation.
-        if (degradation == 0.0)
-        {
+        if (degradation == 0.0) // Apply the case that requires these values to match.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return 1.0;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return
             Math.Exp(
-                -degradation /
+                -degradation / // Use this value as the numerator.
                 temperature); // Use the current temperature as the normalization divisor.
     } // End AcceptanceProbability after resolving its result or failure path.
 } // End the scope of the members that make up MetropolisAcceptancePolicy.

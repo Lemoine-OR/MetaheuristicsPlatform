@@ -25,30 +25,30 @@ public sealed class NovelGlobalHarmonySearchParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HarmonyMemorySize),
+                nameof(HarmonyMemorySize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
-                "Harmony memory size must be positive.");
+                "Harmony memory size must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumImprovisations),
+                nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MaximumImprovisations,
-                "Maximum improvisations must be positive.");
+                "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(MutationProbability) ||
+        if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
             MutationProbability < 0.0 ||
             MutationProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MutationProbability),
+                nameof(MutationProbability), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MutationProbability,
-                "Mutation probability must be finite and in [0,1].");
+                "Mutation probability must be finite and in [0,1]."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up NovelGlobalHarmonySearchParameters.

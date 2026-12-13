@@ -23,13 +23,13 @@ public sealed class EqualInformerWeightProvider : IInformerWeightProvider
     { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
-        if (weights.Length != informers.Length)
+        if (weights.Length != informers.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Weight buffer length must equal informer count.",
-                nameof(weights));
+                "Weight buffer length must equal informer count.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(weights)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        weights.Fill(1.0);
+        weights.Fill(1.0); // Initialize the selected region with a uniform value.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EqualInformerWeightProvider.

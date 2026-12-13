@@ -59,17 +59,17 @@ public sealed class ReversibleTrajectoryStepExecutor<
         _moveOperator =
             moveOperator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(moveOperator));
+                nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _objectiveEvaluator =
             objectiveEvaluator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(objectiveEvaluator));
+                nameof(objectiveEvaluator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _acceptancePolicy =
             acceptancePolicy ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(acceptancePolicy));
+                nameof(acceptancePolicy)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator =
             deltaEvaluator;
@@ -100,12 +100,12 @@ public sealed class ReversibleTrajectoryStepExecutor<
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         if (_deltaEvaluator is not null &&
-            _deltaEvaluator.TryEvaluateCandidateObjective(
+            _deltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
                 in move, // Pass the existing move by read-only reference without copying its representation.
-                out double deltaCandidateObjective))
-        {
+                out double deltaCandidateObjective)) // Receive the delta candidate objective produced by TryEvaluateCandidateObjective in this scope.
+        { // Keep the work that depends on this condition within the guarded path.
             var deltaContext =
                 new TrajectoryAcceptanceContext( // Construct the value used for delta context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
@@ -120,11 +120,11 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 _moveOperator.Apply(
                     ref solution, // Pass the solution representation to the update or repair operation.
                     in move); // Pass move by read-only reference to Apply.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
@@ -138,11 +138,11 @@ public sealed class ReversibleTrajectoryStepExecutor<
                         deltaCandidateObjective,
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
-                            ? deltaCandidateObjective
-                            : currentObjective,
+                            ? deltaCandidateObjective // Use this value when the preceding condition holds.
+                            : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         deltaContext.Quality);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         TUndo undo =
             _moveOperator.CaptureUndo( // Compute undo from the inputs supplied in the following call.
@@ -178,19 +178,19 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 keepAppliedMove = true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             if (!accepted)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 _moveOperator.Undo(
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
                     in undo); // Pass undo by read-only reference to Undo.
 
                 undoAttempted = true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
@@ -204,21 +204,21 @@ public sealed class ReversibleTrajectoryStepExecutor<
                         candidateObjective,
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
-                            ? candidateObjective
-                            : currentObjective,
+                            ? candidateObjective // Use this value when the preceding condition holds.
+                            : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         fullContext.Quality);
         } // Leave the protected operation through its cleanup path.
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             if (!keepAppliedMove &&
-                !undoAttempted)
-            {
+                !undoAttempted) // Require this additional condition before taking the guarded path.
+            { // Keep the work that depends on this condition within the guarded path.
                 _moveOperator.Undo(
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
                     in undo); // Pass undo by read-only reference to Undo.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Complete cleanup before control leaves the protected operation.
     } // End Execute after resolving its result or failure path.
 } // End the scope of the members that make up ReversibleTrajectoryStepExecutor.

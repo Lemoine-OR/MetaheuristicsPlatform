@@ -17,10 +17,10 @@ public sealed class LateAcceptanceParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HistoryLength <= 0)
-            throw new ArgumentOutOfRangeException(nameof(HistoryLength));
+        if (HistoryLength <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(HistoryLength)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (MaximumConsecutiveSamplingFailures <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumConsecutiveSamplingFailures));
+        if (MaximumConsecutiveSamplingFailures <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumConsecutiveSamplingFailures)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up LateAcceptanceParameters.

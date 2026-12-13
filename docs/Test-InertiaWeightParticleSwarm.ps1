@@ -62,7 +62,7 @@ foreach ($requiredText in @(
     } # Continue only after the expected content has been found.
 }
 
-$source =
+$source = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $sourcePath,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -72,4 +72,4 @@ if (-not $source.Contains("MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm"
     throw "Scientific source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host "Scientific structured contract GREEN: inertia-weight-particle-swarm-shi-eberhart-1998" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: inertia-weight-particle-swarm-shi-eberhart-1998" -ForegroundColor Green # Emit the operation status to the runner log.

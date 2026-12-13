@@ -4,8 +4,8 @@ namespace MetaheuristicsPlatform.Evaluation;
 /// Allocation-free summary of one pipeline evaluation.
 /// </summary>
 public readonly record struct EvaluationPipelineResult<TSolution>(
-    double Fitness,
-    TSolution Solution,
-    bool WasRepaired,
-    bool WasImproved,
-    bool FeedbackApplied);
+    double Fitness, // Receive the fitness through the double contract.
+    TSolution Solution, // Receive the solution through the TSolution contract.
+    bool WasRepaired, // Receive the was repaired through the bool contract.
+    bool WasImproved, // Receive the was improved through the bool contract.
+    bool FeedbackApplied); // Receive the feedback applied through the bool contract.

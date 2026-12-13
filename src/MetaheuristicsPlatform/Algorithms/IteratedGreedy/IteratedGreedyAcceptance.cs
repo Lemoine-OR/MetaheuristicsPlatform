@@ -8,10 +8,10 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 /// <summary>Acceptance data for one complete reconstructed Iterated Greedy candidate.</summary>
 public readonly record struct IteratedGreedyAcceptanceContext(
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
-    long Iteration,
-    double CurrentObjective,
-    double CandidateObjective,
-    double BestObjective)
+    long Iteration, // Receive the iteration through the long contract.
+    double CurrentObjective, // Receive the current objective through the double contract.
+    double CandidateObjective, // Receive the candidate objective through the double contract.
+    double BestObjective) // Receive the best objective through the double contract.
 { // Keep the implementation and owned state for IteratedGreedyAcceptanceContext within this type.
     /// <summary>The signed change in objective expressed as deterioration in the optimization direction.</summary>
     public double Degradation =>
@@ -57,10 +57,10 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
 
         return
             double.IsFinite(context.CandidateObjective) &&
-            TrajectoryObjectiveComparison.IsBetter(
+            TrajectoryObjectiveComparison.IsBetter( // Require this additional condition before taking the guarded path.
                 context.Sense, // Pass the configured optimization direction to IsBetter.
-                context.CandidateObjective,
-                context.CurrentObjective);
+                context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
+                context.CurrentObjective); // Use context's current objective as an input to IsBetter.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ImprovingOnlyIteratedGreedyAcceptancePolicy.
 
@@ -76,8 +76,8 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ConstantTemperatureIteratedGreedyAcceptancePolicy(double temperature) // Creates the policy with the supplied configuration.
     { // Establish the initial state of ConstantTemperatureIteratedGreedyAcceptancePolicy.
-        if (!double.IsFinite(temperature) || temperature <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(temperature));
+        if (!double.IsFinite(temperature) || temperature <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(temperature)); // Stop this path and report the exception instead of returning a partial result.
 
         Temperature = temperature;
     } // Complete ConstantTemperatureIteratedGreedyAcceptancePolicy construction after its initialization steps.
@@ -97,18 +97,18 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (!double.IsFinite(context.CandidateObjective) ||
-            !double.IsFinite(context.CurrentObjective))
+            !double.IsFinite(context.CurrentObjective)) // Allow this alternative condition to satisfy the check.
         { // Handle the relevant numerical validity case before proceeding.
             return false;
         } // Finish handling numerical validity before rejoining the common path.
 
         if (TrajectoryObjectiveComparison.IsBetter(
                 context.Sense, // Pass the configured optimization direction to IsBetter.
-                context.CandidateObjective,
-                context.CurrentObjective) ||
-            TrajectoryObjectiveComparison.IsEqual(
-                context.CandidateObjective,
-                context.CurrentObjective))
+                context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
+                context.CurrentObjective) || // Use context's current objective as an input to IsBetter.
+            TrajectoryObjectiveComparison.IsEqual( // Allow this alternative condition to satisfy the check.
+                context.CandidateObjective, // Use context's candidate objective as an input to IsEqual.
+                context.CurrentObjective)) // Use context's current objective as an input to IsEqual.
         { // Enter the replacement path only for a better objective under the configured sense.
             return true;
         } // Keep the improvement update within the successful comparison branch.

@@ -13,7 +13,7 @@ public sealed class ReferenceRandomStreamTraceTests // Group the scenarios that 
         ulong firstSeed = first.DeriveSeed("mutation", 0);
         ulong secondSeed = second.DeriveSeed("mutation", 0);
 
-        Assert.Equal(firstSeed, secondSeed);
-        Assert.Throws<InvalidOperationException>(() => first.DeriveSeed("mutation", 0));
+        Assert.Equal(firstSeed, secondSeed); // Compare the observed result with the fixture's expectation.
+        Assert.Throws<InvalidOperationException>(() => first.DeriveSeed("mutation", 0)); // Check how the operation rejects this invalid input or state.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ReferenceRandomStreamTraceTests.

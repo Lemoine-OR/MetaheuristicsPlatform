@@ -11,19 +11,19 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
     long FeedbackCount, // Use the caller's feedback count to scope this operation.
     long CacheHitCount, // Use the caller's cache hit count to scope this operation.
     long CacheMissCount, // Use the caller's cache miss count to scope this operation.
-    long DecodeTicks,
-    long RepairTicks,
-    long ImproveTicks,
-    long EvaluateTicks,
-    long FeedbackTicks,
-    long TotalTicks)
+    long DecodeTicks, // Receive the decode ticks through the long contract.
+    long RepairTicks, // Receive the repair ticks through the long contract.
+    long ImproveTicks, // Receive the improve ticks through the long contract.
+    long EvaluateTicks, // Receive the evaluate ticks through the long contract.
+    long FeedbackTicks, // Receive the feedback ticks through the long contract.
+    long TotalTicks) // Receive the total ticks through the long contract.
 { // Keep the implementation and owned state for EvaluationPipelineMetricsSnapshot within this type.
     /// <summary>The fraction of cache lookups that found a stored evaluation.</summary>
     public double CacheHitRatio =>
         CacheHitCount + CacheMissCount == 0
-            ? 0.0
-            : (double)CacheHitCount /
-              (CacheHitCount + CacheMissCount);
+            ? 0.0 // Use this value when the preceding condition holds.
+            : (double)CacheHitCount / // Use this alternative when the preceding condition fails.
+              (CacheHitCount + CacheMissCount); // Use this denominator to scale the numerator.
 
     /// <summary>Accumulated duration of the recorded operations.</summary>
     public TimeSpan TotalTime =>
@@ -51,6 +51,6 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
 
     private static TimeSpan FromStopwatchTicks(long ticks) =>
         TimeSpan.FromSeconds(
-            (double)ticks /
-            System.Diagnostics.Stopwatch.Frequency);
+            (double)ticks / // Use this value as the numerator.
+            System.Diagnostics.Stopwatch.Frequency); // Use this denominator to scale the numerator.
 } // End the scope of the members that make up EvaluationPipelineMetricsSnapshot.

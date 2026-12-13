@@ -53,7 +53,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
             List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
             List<MoCandidate> worstFront = fronts[^1];
             int removeIndex;
-            if (worstFront.Count == 1)
+            if (worstFront.Count == 1) // Apply the case that requires these values to match.
                 removeIndex = population.IndexOf(worstFront[0]); // Refresh the remove index before downstream comparisons or updates.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
@@ -65,7 +65,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
             population.RemoveAt(removeIndex);
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up SmsEmoaOptimizer.

@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.Callbacks;
 /// </summary>
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public readonly record struct OptimizationEvent<TSolution>(
-    OptimizationEventKind Kind,
-    OptimizationState State,
-    TSolution? BestSolution,
-    double? CurrentFitness = null,
-    object? AlgorithmData = null);
+    OptimizationEventKind Kind, // Receive the kind through the OptimizationEventKind contract.
+    OptimizationState State, // Receive the state through the OptimizationState contract.
+    TSolution? BestSolution, // Receive the best solution through the TSolution? contract.
+    double? CurrentFitness = null, // Receive the current fitness through the double? contract.
+    object? AlgorithmData = null); // Receive the algorithm data through the object? contract.

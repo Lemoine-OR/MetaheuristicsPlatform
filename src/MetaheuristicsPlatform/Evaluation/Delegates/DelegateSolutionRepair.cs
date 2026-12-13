@@ -12,16 +12,16 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// Compatibility constructor for mutable reference-type solutions.
     /// </summary>
     public DelegateSolutionRepair( // Compatibility constructor for mutable reference-type solutions.
-        SolutionMutationDelegate<TSolution> repair)
+        SolutionMutationDelegate<TSolution> repair) // Receive the repair through the SolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionRepair.
         ArgumentNullException.ThrowIfNull(repair);
 
-        if (typeof(TSolution).IsValueType)
+        if (typeof(TSolution).IsValueType) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Value-type solutions require RefSolutionMutationDelegate<TSolution> " +
-                "so repaired values propagate back to the pipeline.",
-                nameof(repair));
+                "Value-type solutions require RefSolutionMutationDelegate<TSolution> " + // Include this value in the accumulated sum.
+                "so repaired values propagate back to the pipeline.", // Include this value in the accumulated sum.
+                nameof(repair)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         _byValueRepair = repair;
@@ -31,12 +31,12 @@ public sealed class DelegateSolutionRepair<TSolution> :
     /// Preferred constructor. Correct for both reference and value types.
     /// </summary>
     public DelegateSolutionRepair( // Preferred constructor. Correct for both reference and value types.
-        RefSolutionMutationDelegate<TSolution> repair)
+        RefSolutionMutationDelegate<TSolution> repair) // Receive the repair through the RefSolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionRepair.
         _byRefRepair =
             repair ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(repair));
+                nameof(repair)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionRepair construction after its initialization steps.
 
     /// <summary>Invokes the supplied repair callback.</summary>

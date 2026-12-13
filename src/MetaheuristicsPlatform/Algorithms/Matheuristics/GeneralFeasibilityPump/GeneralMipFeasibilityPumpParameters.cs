@@ -18,9 +18,9 @@ public sealed class GeneralMipFeasibilityPumpParameters : IMetaheuristicParamete
     { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
-        if (!double.IsFinite(PerturbationFraction) || PerturbationFraction <= 0.0 || PerturbationFraction > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(PerturbationFraction));
-        if (NodeLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(NodeLimit));
+        if (!double.IsFinite(PerturbationFraction) || PerturbationFraction <= 0.0 || PerturbationFraction > 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(PerturbationFraction)); // Stop this path and report the exception instead of returning a partial result.
+        if (NodeLimit <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NodeLimit)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GeneralMipFeasibilityPumpParameters.

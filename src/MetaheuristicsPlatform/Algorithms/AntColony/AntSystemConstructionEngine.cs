@@ -35,19 +35,19 @@ internal sealed class AntSystemConstructionEngine<
     public AntColonyConstructionResult<TSolution, TPheromoneKey> Construct(
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        AntSystemPheromoneMemory<TPheromoneKey> pheromones,
-        double alpha,
-        double beta,
-        int maximumConstructionSteps,
+        AntSystemPheromoneMemory<TPheromoneKey> pheromones, // Receive the pheromones through the AntSystemPheromoneMemory<TPheromoneKey> contract.
+        double alpha, // Receive the alpha through the double contract.
+        double beta, // Receive the beta through the double contract.
+        int maximumConstructionSteps, // Receive the maximum construction steps through the int contract.
         CancellationToken cancellationToken, // Receive the cancellation signal owned by the caller.
-        double exploitationProbability = 0.0,
-        Action<TPheromoneKey>? selectedKeyUpdate = null)
+        double exploitationProbability = 0.0, // Receive the exploitation probability through the double contract.
+        Action<TPheromoneKey>? selectedKeyUpdate = null) // Receive the selected key update through the Action<TPheromoneKey>? contract.
     { // Prepare the local state needed to produce the result of Construct.
-        if (!double.IsFinite(exploitationProbability) ||
+        if (!double.IsFinite(exploitationProbability) || // Reject the invalid input or state before the remaining operation can use it.
             exploitationProbability < 0.0 ||
             exploitationProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(exploitationProbability));
+            throw new ArgumentOutOfRangeException(nameof(exploitationProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         TSolution solution = // Compute the solution representation once for the operations that follow.
@@ -59,14 +59,14 @@ internal sealed class AntSystemConstructionEngine<
         int steps = 0;
         long transitionEvaluations = 0;
 
-        while (!_model.IsComplete(in solution, problem))
+        while (!_model.IsComplete(in solution, problem)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            if (steps >= maximumConstructionSteps)
+            if (steps >= maximumConstructionSteps) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Ant construction exceeded MaximumConstructionSteps before producing a complete solution.");
+                    "Ant construction exceeded MaximumConstructionSteps before producing a complete solution."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             TEnumerator enumerator =
@@ -76,7 +76,7 @@ internal sealed class AntSystemConstructionEngine<
             var keys = new List<TPheromoneKey>();
             var logWeights = new List<double>();
 
-            while (enumerator.MoveNext(out TComponent component))
+            while (enumerator.MoveNext(out TComponent component)) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -89,34 +89,34 @@ internal sealed class AntSystemConstructionEngine<
                 double tau =
                     pheromones.Get(key);
 
-                if (!double.IsFinite(tau) || tau <= 0.0)
+                if (!double.IsFinite(tau) || tau <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "Ant Colony Optimization requires finite strictly-positive pheromone values.");
+                        "Ant Colony Optimization requires finite strictly-positive pheromone values."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Keep the validation failure inside the guard condition.
 
                 double logWeight =
                     alpha == 0.0 // Resolve log weight using the condition that selects the appropriate value.
-                        ? 0.0
-                        : alpha * Math.Log(tau);
+                        ? 0.0 // Use this value when the preceding condition holds.
+                        : alpha * Math.Log(tau); // Use this alternative when the preceding condition fails.
 
-                if (beta > 0.0)
-                {
+                if (beta > 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     double eta =
                         _model.EvaluateHeuristic( // Compute eta from the inputs supplied in the following call.
                             in solution, // Supply the solution representation to the evaluation operation.
                             in component, // Pass component by read-only reference to EvaluateHeuristic.
                             problem); // Supply the problem definition to the evaluation operation.
 
-                    if (!double.IsFinite(eta) || eta <= 0.0)
+                    if (!double.IsFinite(eta) || eta <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
                     { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                            "Ant Colony Optimization requires finite strictly-positive heuristic information when Beta is positive.");
+                            "Ant Colony Optimization requires finite strictly-positive heuristic information when Beta is positive."); // Supply this fixed value at argument 1 of InvalidOperationException.
                     } // Keep the validation failure inside the guard condition.
 
-                    logWeight +=
+                    logWeight += // Accumulate this contribution in the log weight.
                         beta * Math.Log(eta);
-                }
+                } // Rejoin the enclosing operation after handling this condition.
 
                 components.Add(component);
                 keys.Add(key);
@@ -124,25 +124,25 @@ internal sealed class AntSystemConstructionEngine<
                 transitionEvaluations++;
             } // Return to the condition before attempting another pass.
 
-            if (components.Count == 0)
+            if (components.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Ant construction reached an incomplete solution with no feasible candidate.");
+                    "Ant construction reached an incomplete solution with no feasible candidate."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             int selectedIndex;
 
             if (exploitationProbability > 0.0 &&
-                random.NextDouble() < exploitationProbability)
+                random.NextDouble() < exploitationProbability) // Draw the stochastic input from the current random source.
             { // Keep the work that requires this condition separate from its alternative.
                 selectedIndex = 0;
 
                 for (int i = 1; i < logWeights.Count; i++)
                 { // Process the current item selected by the i index.
-                    if (logWeights[i] > logWeights[selectedIndex])
-                    {
+                    if (logWeights[i] > logWeights[selectedIndex]) // Enter this case when the value reaches the upper side of the comparison boundary.
+                    { // Keep the work that depends on this condition within the guarded path.
                         selectedIndex = i;
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing i.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
@@ -156,13 +156,13 @@ internal sealed class AntSystemConstructionEngine<
                 { // Process the current item selected by the i index.
                     double u = random.NextDouble();
 
-                    if (!double.IsFinite(u) || u < 0.0 || u >= 1.0)
+                    if (!double.IsFinite(u) || u < 0.0 || u >= 1.0) // Reject the invalid input or state before the remaining operation can use it.
                     { // Reject values that fail the numeric validity check before further arithmetic.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                            "The random source returned a value outside [0,1).");
+                            "The random source returned a value outside [0,1)."); // Supply this fixed value at argument 1 of InvalidOperationException.
                     } // Keep the validation failure inside the guard condition.
 
-                    u = Math.Max(double.Epsilon, u);
+                    u = Math.Max(double.Epsilon, u); // Replace the u with the value returned by Max.
 
                     double gumbel =
                         -Math.Log(-Math.Log(u));
@@ -170,11 +170,11 @@ internal sealed class AntSystemConstructionEngine<
                     double score =
                         logWeights[i] + gumbel;
 
-                    if (score > selectedScore)
-                    {
+                    if (score > selectedScore) // Enter this case when the value reaches the upper side of the comparison boundary.
+                    { // Keep the work that depends on this condition within the guarded path.
                         selectedScore = score;
                         selectedIndex = i;
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing i.
             } // Finish the alternative path before continuing.
 

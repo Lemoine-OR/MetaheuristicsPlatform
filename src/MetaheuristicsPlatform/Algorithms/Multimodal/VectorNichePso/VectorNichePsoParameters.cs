@@ -23,20 +23,20 @@ public sealed class VectorNichePsoParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize < 4)
-            throw new ArgumentOutOfRangeException(nameof(SwarmSize));
+        if (SwarmSize < 4) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Stop this path and report the exception instead of returning a partial result.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
-        if (!double.IsFinite(Inertia) || Inertia < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(Inertia));
-        if (!double.IsFinite(Cognitive) || Cognitive < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(Cognitive));
-        if (!double.IsFinite(Social) || Social < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(Social));
-        if (!double.IsFinite(NicheRadius) || NicheRadius <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(NicheRadius));
-        if (MaximumOptima <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumOptima));
+        if (!double.IsFinite(Inertia) || Inertia < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(Inertia)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(Cognitive) || Cognitive < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(Cognitive)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(Social) || Social < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(Social)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(NicheRadius) || NicheRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NicheRadius)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumOptima <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumOptima)); // Stop this path and report the exception instead of returning a partial result.
 
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up VectorNichePsoParameters.

@@ -12,7 +12,7 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     { // Establish the initial state of MaxEvaluationsStoppingCriterion.
         if (maxEvaluations <= 0) // Handle the case where the evaluation limit has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maxEvaluations));
+            throw new ArgumentOutOfRangeException(nameof(maxEvaluations)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         MaxEvaluations = maxEvaluations;
@@ -33,6 +33,6 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
 
     internal StoppingDecision EvaluateEvaluations(long evaluations) =>
         evaluations >= MaxEvaluations
-            ? StoppingDecision.Stop(Name, $"Maximum number of evaluations ({MaxEvaluations}) reached.")
-            : StoppingDecision.Continue(Name);
+            ? StoppingDecision.Stop(Name, $"Maximum number of evaluations ({MaxEvaluations}) reached.") // Use this value when the preceding condition holds.
+            : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
 } // End the scope of the members that make up MaxEvaluationsStoppingCriterion.

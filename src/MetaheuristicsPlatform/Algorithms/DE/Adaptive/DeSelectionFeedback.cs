@@ -7,7 +7,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// </summary>
 public readonly record struct DeSelectionFeedback(
     int TargetIndex, // Use the caller's target index to scope this operation.
-    bool Accepted,
-    double ParentFitness,
-    double TrialFitness,
-    double Improvement);
+    bool Accepted, // Receive the accepted through the bool contract.
+    double ParentFitness, // Receive the parent fitness through the double contract.
+    double TrialFitness, // Receive the trial fitness through the double contract.
+    double Improvement); // Receive the improvement through the double contract.

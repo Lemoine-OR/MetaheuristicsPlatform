@@ -41,7 +41,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) =>
-            Math.Abs(100 - solution) + 1.0;
+            Math.Abs(100 - solution) + 1.0; // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for Problem.
 
     private struct CandidateEnumerator :
@@ -53,11 +53,11 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
 
-            if (_index <= 4)
-            {
+            if (_index <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 component = _index;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             component = default;
             return false;
@@ -83,19 +83,19 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
 
         public int GetPheromoneKey(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             ((solution % 32) * 10) + component;
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             component;
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int component,
+            in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution += component; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for ConstructionModel.

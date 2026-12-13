@@ -16,10 +16,10 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
 
         context.RegisterExternalEvaluation(
             new[] { 1.0 },
-            1.0);
+            1.0); // Use this fixed numeric input at argument 2 of RegisterExternalEvaluation.
 
         context.RegisterExternalEvaluation(
-            2.0);
+            2.0); // Use this fixed numeric input at argument 1 of RegisterExternalEvaluation.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             2, // Supply the expected value from the fixture's contract.
@@ -38,10 +38,10 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
 
         context.Start();
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 context.RegisterExternalEvaluation(
-                    1.0));
+                    1.0)); // Use this fixed numeric input at argument 1 of RegisterExternalEvaluation.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationContext<double[]>

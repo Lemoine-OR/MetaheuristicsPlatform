@@ -33,9 +33,9 @@ public sealed class DClusterTopology : IPsoTopology
         int clusterSize, // Configured cluster size for the topology.
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of DClusterTopology.
-        if (clusterSize <= 0)
+        if (clusterSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(clusterSize));
+            throw new ArgumentOutOfRangeException(nameof(clusterSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         ClusterSize = clusterSize;
@@ -68,27 +68,27 @@ public sealed class DClusterTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (!context.HasCurrentFitness)
+        if (!context.HasCurrentFitness) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "DCluster requires current fitness values.");
+                "DCluster requires current fitness values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         int expectedSwarmSize =
             checked(ClusterSize * (ClusterSize + 1));
 
-        if (context.SwarmSize != expectedSwarmSize)
+        if (context.SwarmSize != expectedSwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                $"Exact DCluster with cluster size {ClusterSize} requires swarm size " +
-                $"{expectedSwarmSize} = p(p+1), but received {context.SwarmSize}.");
+                $"Exact DCluster with cluster size {ClusterSize} requires swarm size " + // Include this value in the accumulated sum.
+                $"{expectedSwarmSize} = p(p+1), but received {context.SwarmSize}."); // Include this value in the accumulated sum.
         } // Continue into the operation only when the guard permits it.
 
         int[] ranked = Enumerable.Range(
-            0,
-            context.SwarmSize).ToArray();
+            0, // Use this fixed numeric input at argument 1 of Range.
+            context.SwarmSize).ToArray(); // Use context's swarm size as an input to Range.
 
-        Array.Sort(
+        Array.Sort( // Order the supplied entries before the next selection or lookup.
             ranked,
             (first, second) => CompareWorstFirst(
                 context, // Use the context carrying run state and services as an input to the comparison.
@@ -137,8 +137,8 @@ public sealed class DClusterTopology : IPsoTopology
 
     private static int CompareWorstFirst(
         PsoTopologyContext context, // Use the context carrying run state and services supplied by the caller.
-        int first,
-        int second)
+        int first, // Receive the first through the int contract.
+        int second) // Receive the second through the int contract.
     { // Prepare the local state needed to produce the result of CompareWorstFirst.
         double firstFitness =
             context.GetCurrentFitness(first);
@@ -150,14 +150,14 @@ public sealed class DClusterTopology : IPsoTopology
         bool secondNaN = double.IsNaN(secondFitness);
 
         if (firstNaN || secondNaN)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             if (firstNaN && secondNaN)
-            {
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return first.CompareTo(second);
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             return firstNaN ? -1 : 1; // Choose the caller-visible result according to the condition below.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int comparison =
             firstFitness.CompareTo(secondFitness);
@@ -165,13 +165,13 @@ public sealed class DClusterTopology : IPsoTopology
         // Worst first:
         // - minimization: largest objective first => reverse ascending compare
         // - maximization: smallest objective first => ordinary ascending compare
-        if (context.Sense == OptimizationSense.Minimize)
-        {
+        if (context.Sense == OptimizationSense.Minimize) // Apply the case that requires these values to match.
+        { // Keep the work that depends on this condition within the guarded path.
             comparison = -comparison;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return comparison != 0 // Choose the caller-visible result according to the condition below.
-            ? comparison
-            : first.CompareTo(second);
+            ? comparison // Use this value when the preceding condition holds.
+            : first.CompareTo(second); // Use this alternative when the preceding condition fails.
     } // End CompareWorstFirst after resolving its result or failure path.
 } // End the scope of the members that make up DClusterTopology.

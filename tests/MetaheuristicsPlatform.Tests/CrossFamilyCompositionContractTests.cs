@@ -18,7 +18,7 @@ public sealed class CrossFamilyCompositionContractTests // Group the scenarios t
             new[] { new ReferenceCompositionEdge("search", "repair") });
         valid.ValidateAcyclic();
 
-        Assert.Throws<ArgumentException>(() => new CrossFamilyCompositionContract(
+        Assert.Throws<ArgumentException>(() => new CrossFamilyCompositionContract( // Check how the operation rejects this invalid input or state.
             nodes,
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.

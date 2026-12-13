@@ -26,14 +26,14 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LateAcceptancePolicy(int historyLength, double initialObjective) // Creates the policy with the supplied configuration.
     { // Establish the initial state of LateAcceptancePolicy.
-        if (historyLength <= 0)
-            throw new ArgumentOutOfRangeException(nameof(historyLength));
+        if (historyLength <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(historyLength)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (!double.IsFinite(initialObjective))
-            throw new ArgumentOutOfRangeException(nameof(initialObjective));
+        if (!double.IsFinite(initialObjective)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(initialObjective)); // Stop this path and report the exception instead of returning a partial result.
 
         _history = new double[historyLength];
-        Array.Fill(_history, initialObjective);
+        Array.Fill(_history, initialObjective); // Initialize the selected region with a uniform value.
     } // Complete LateAcceptancePolicy construction after its initialization steps.
 
     /// <summary>The number of historical objectives retained in the circular buffer.</summary>
@@ -59,12 +59,12 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         return
             TrajectoryObjectiveComparison.IsBetter(
                 context.Sense, // Pass the configured optimization direction to IsBetter.
-                context.CandidateObjective,
+                context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
                 historyReference) ||
-            IsNoWorse(
+            IsNoWorse( // Allow this alternative condition to satisfy the check.
                 context.Sense, // Pass the configured optimization direction to IsNoWorse.
-                context.CandidateObjective,
-                context.CurrentObjective);
+                context.CandidateObjective, // Use context's candidate objective as an input to IsNoWorse.
+                context.CurrentObjective); // Use context's current objective as an input to IsNoWorse.
     } // End ShouldAccept after resolving its result or failure path.
 
     /// <summary>
@@ -74,18 +74,18 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void CompleteTransition(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double resultingObjective)
+        double resultingObjective) // Receive the resulting objective through the double contract.
     { // Resolve the final state and accounting for this operation.
         if (TrajectoryObjectiveComparison.IsBetter(
                 sense, // Pass the objective direction to IsBetter.
                 resultingObjective,
-                _history[_index]))
+                _history[_index])) // Pass the selected entry from _history to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             _history[_index] = resultingObjective; // Store this step's value in the selected entry of _history.
         } // Keep the improvement update within the successful comparison branch.
 
         _index++;
-        if (_index == _history.Length)
+        if (_index == _history.Length) // Apply the case that requires these values to match.
             _index = 0;
     } // Finish publication of this operation's outcome.
 
@@ -95,5 +95,5 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         double candidate, // Use the candidate solution supplied by the caller.
         double current) => // Use the incumbent solution supplied by the caller.
         TrajectoryObjectiveComparison.IsBetter(sense, candidate, current) ||
-        TrajectoryObjectiveComparison.IsEqual(candidate, current);
+        TrajectoryObjectiveComparison.IsEqual(candidate, current); // Allow this alternative condition to satisfy the check.
 } // End the scope of the members that make up LateAcceptancePolicy.

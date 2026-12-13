@@ -22,7 +22,7 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     { // Establish the initial state of TrajectoryAcceptanceLargeNeighborhoodAdapter.
         _policy =
             policy ??
-            throw new ArgumentNullException(nameof(policy));
+            throw new ArgumentNullException(nameof(policy)); // Supply the fallback when the preferred value is unavailable.
     } // Complete TrajectoryAcceptanceLargeNeighborhoodAdapter construction after its initialization steps.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>

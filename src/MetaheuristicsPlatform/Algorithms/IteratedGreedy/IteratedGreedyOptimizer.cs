@@ -50,33 +50,33 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     /// Advanced composition constructor. The original constructor remains source compatible.
     /// </summary>
     public IteratedGreedyOptimizer( // Advanced composition constructor. The original constructor remains source compatible.
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
-        IIteratedGreedyDestruction<TSolution,TRemoved> destruction,
-        IIteratedGreedyConstruction<TSolution,TRemoved> construction,
-        IIteratedGreedyAcceptancePolicy acceptance,
-        IIteratedGreedyDestructionSizePolicy destructionSizePolicy,
-        IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>? partialSolutionImprovement = null,
-        ILocalSearchProcedure<TSolution>? localSearch = null)
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator, // Receive the initial solution generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
+        IIteratedGreedyDestruction<TSolution,TRemoved> destruction, // Receive the destruction through the IIteratedGreedyDestruction<TSolution,TRemoved> contract.
+        IIteratedGreedyConstruction<TSolution,TRemoved> construction, // Receive the construction through the IIteratedGreedyConstruction<TSolution,TRemoved> contract.
+        IIteratedGreedyAcceptancePolicy acceptance, // Receive the acceptance through the IIteratedGreedyAcceptancePolicy contract.
+        IIteratedGreedyDestructionSizePolicy destructionSizePolicy, // Receive the destruction size policy through the IIteratedGreedyDestructionSizePolicy contract.
+        IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>? partialSolutionImprovement = null, // Receive the partial solution improvement through the IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>? contract.
+        ILocalSearchProcedure<TSolution>? localSearch = null) // Receive the local search through the ILocalSearchProcedure<TSolution>? contract.
     { // Establish the initial state of IteratedGreedyOptimizer.
         _initial =
             initialSolutionGenerator ??
-            throw new ArgumentNullException(nameof(initialSolutionGenerator));
+            throw new ArgumentNullException(nameof(initialSolutionGenerator)); // Supply the fallback when the preferred value is unavailable.
 
         _destruction =
             destruction ??
-            throw new ArgumentNullException(nameof(destruction));
+            throw new ArgumentNullException(nameof(destruction)); // Supply the fallback when the preferred value is unavailable.
 
         _construction =
             construction ??
-            throw new ArgumentNullException(nameof(construction));
+            throw new ArgumentNullException(nameof(construction)); // Supply the fallback when the preferred value is unavailable.
 
         _acceptance =
             acceptance ??
-            throw new ArgumentNullException(nameof(acceptance));
+            throw new ArgumentNullException(nameof(acceptance)); // Supply the fallback when the preferred value is unavailable.
 
         _destructionSizePolicy =
             destructionSizePolicy ??
-            throw new ArgumentNullException(nameof(destructionSizePolicy));
+            throw new ArgumentNullException(nameof(destructionSizePolicy)); // Supply the fallback when the preferred value is unavailable.
 
         _partialSolutionImprovement =
             partialSolutionImprovement;
@@ -96,7 +96,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         Mechanisms = MetaheuristicMechanism.Trajectory | MetaheuristicMechanism.Constructive, // Set the constructed object's mechanisms before using it.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | SearchSpaceKind.Integer | SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
-            SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+            SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
@@ -149,12 +149,12 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         int consecutiveNonImprovingIterations = 0;
 
         var initialState = new IteratedGreedyState(
-            0,
+            0, // Supply this fixed value at argument 1 of IteratedGreedyState.
             double.NaN,
-            problem.Sense.WorstValue(),
+            problem.Sense.WorstValue(), // Use the value computed by WorstValue as an input to IteratedGreedyState.
             double.NaN,
             parameters.DestructionSize, // Use the configured destruction size for this operation.
-            0,0,0,0);
+            0,0,0,0); // Supply this fixed value at argument 6 of IteratedGreedyState.
 
         context.Start(initialState);
 
@@ -179,7 +179,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             localSearchInvocations++;
-            acceptedLocalSearchMoves +=
+            acceptedLocalSearchMoves += // Accumulate this contribution in the accepted local search moves.
                 initialImprovement.AcceptedMoves;
 
             currentObjective = // Update the incumbent objective for the current search step.
@@ -188,9 +188,9 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             if (initialImprovement.StoppingDecision.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                    initialImprovement.StoppingDecision,
-                    CreateState(
-                        0,
+                    initialImprovement.StoppingDecision, // Use initialImprovement's stopping decision as an input to Complete.
+                    CreateState( // Use the value computed by CreateState as an input to Complete.
+                        0, // Use this fixed numeric input at argument 1 of CreateState.
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
                         context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                         currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -204,7 +204,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
 
         IteratedGreedyState state = // Compute the current algorithm state once for the operations that follow.
             CreateState( // Compute the current algorithm state using the operation and inputs below.
-                0,
+                0, // Use this fixed numeric input at argument 1 of CreateState.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 currentObjective, // Record the current incumbent objective in the progress snapshot.
@@ -240,10 +240,10 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 _destructionSizePolicy.SelectDestructionSize( // Compute destruction size from the inputs supplied in the following call.
                     in sizeContext); // Pass sizeContext by read-only reference to SelectDestructionSize.
 
-            if (destructionSize <= 0)
+            if (destructionSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "The Iterated Greedy destruction-size policy returned a non-positive size.");
+                    "The Iterated Greedy destruction-size policy returned a non-positive size."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             TSolution candidate = // Compute the candidate solution once for the operations that follow.
@@ -317,7 +317,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 localSearchInvocations++;
-                acceptedLocalSearchMoves +=
+                acceptedLocalSearchMoves += // Accumulate this contribution in the accepted local search moves.
                     localResult.AcceptedMoves;
 
                 candidateObjective = // Update the proposed candidate objective for the current search step.
@@ -326,8 +326,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 if (localResult.StoppingDecision.ShouldStop)
                 { // Honor the current stop decision before attempting more search work.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        localResult.StoppingDecision,
-                        CreateState(
+                        localResult.StoppingDecision, // Use localResult's stopping decision as an input to Complete.
+                        CreateState( // Use the value computed by CreateState as an input to Complete.
                             iteration - 1,
                             currentObjective, // Record the current incumbent objective in the progress snapshot.
                             context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
@@ -365,8 +365,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 rejectedCandidates++;
             } // Finish the alternative path before continuing.
 
-            if (context.State.ImprovementCount >
-                improvementCountBeforeIteration)
+            if (context.State.ImprovementCount > // Enter this case when the value reaches the upper side of the comparison boundary.
+                improvementCountBeforeIteration) // Use the improvement count before iteration on the right side of the range comparison.
             { // Apply the case selected by the size of the inputs or current state.
                 consecutiveNonImprovingIterations = 0;
             } // Finish processing the size-dependent case.
@@ -374,8 +374,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             { // Handle the complementary case after the preceding condition failed.
                 consecutiveNonImprovingIterations =
                     checked(
-                        consecutiveNonImprovingIterations +
-                        1);
+                        consecutiveNonImprovingIterations + // Include the consecutive non improving iterations in the accumulated sum.
+                        1); // Include this value in the accumulated sum.
             } // Finish the alternative path before continuing.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -414,22 +414,22 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 acceptedLocalSearchMoves); // Carry the computed accepted local search moves into CreateState.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumIteratedGreedyIterations",
                 "The configured Iterated Greedy cycle limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static IteratedGreedyState CreateState(
-        int iterationsCompleted,
+        int iterationsCompleted, // Receive the iterations completed through the int contract.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
-        double lastCandidateObjective,
+        double lastCandidateObjective, // Receive the last candidate objective through the double contract.
         int destructionSize, // Use the caller's destruction size to scope this operation.
-        long acceptedCandidates,
-        long rejectedCandidates,
-        long localSearchInvocations,
-        long acceptedLocalSearchMoves) =>
+        long acceptedCandidates, // Receive the accepted candidates through the long contract.
+        long rejectedCandidates, // Receive the rejected candidates through the long contract.
+        long localSearchInvocations, // Receive the local search invocations through the long contract.
+        long acceptedLocalSearchMoves) => // Receive the accepted local search moves through the long contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             iterationsCompleted,
             currentObjective, // Initialize the constructed value using the incumbent objective.

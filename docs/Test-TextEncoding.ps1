@@ -47,14 +47,14 @@ $files = New-Object System.Collections.Generic.List[System.IO.FileInfo]
 foreach ($candidate in $roots) {
     if (-not (Test-Path -LiteralPath $candidate)) { continue }
     $item = Get-Item -LiteralPath $candidate
-    if ($item.PSIsContainer) {
-        Get-ChildItem -LiteralPath $candidate -Recurse -File | ForEach-Object {
+    if ($item.PSIsContainer) { # Apply this part of the workflow only when its input or state condition holds.
+        Get-ChildItem -LiteralPath $candidate -Recurse -File | ForEach-Object { # Collect the matching file-system entries before applying downstream filters.
             if ($extensions -contains $_.Extension.ToLowerInvariant()) { $files.Add($_) }
         }
-    }
-    elseif ($extensions -contains $item.Extension.ToLowerInvariant()) {
+    } # Return to the common path after the condition-dependent work.
+    elseif ($extensions -contains $item.Extension.ToLowerInvariant()) { # Apply this part of the workflow only when its input or state condition holds.
         $files.Add($item)
-    }
+    } # Return to the common path after the condition-dependent work.
 }
 
 $failures = New-Object System.Collections.Generic.List[string]
@@ -73,4 +73,4 @@ if ($failures.Count -gt 0) { # Choose this path based on the number of matches.
     throw "Text encoding validation failed; common mojibake markers found in: $($unique -join '; ')"
 } # Complete the actions selected by the number of matches.
 
-Write-Host "Text encoding validation passed: no common UTF-8 mojibake markers found." -ForegroundColor Green
+Write-Host "Text encoding validation passed: no common UTF-8 mojibake markers found." -ForegroundColor Green # Emit the operation status to the runner log.

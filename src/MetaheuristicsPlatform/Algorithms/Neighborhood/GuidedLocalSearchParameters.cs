@@ -27,25 +27,25 @@ public sealed class GuidedLocalSearchParameters : IMetaheuristicParameters
     /// <inheritdoc />
     public void Validate()
     { // Check the preconditions handled by Validate.
-        if (!double.IsFinite(PenaltyWeight) || PenaltyWeight <= 0.0)
+        if (!double.IsFinite(PenaltyWeight) || PenaltyWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(PenaltyWeight));
+            throw new ArgumentOutOfRangeException(nameof(PenaltyWeight)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (MaximumPenaltyUpdates <= 0)
+        if (MaximumPenaltyUpdates <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumPenaltyUpdates));
+            throw new ArgumentOutOfRangeException(nameof(MaximumPenaltyUpdates)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumAcceptedMovesPerPenaltyPhase <= 0)
+        if (MaximumAcceptedMovesPerPenaltyPhase <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumAcceptedMovesPerPenaltyPhase));
+                nameof(MaximumAcceptedMovesPerPenaltyPhase)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!Enum.IsDefined(SelectionPolicy))
+        if (!Enum.IsDefined(SelectionPolicy)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(SelectionPolicy));
+            throw new ArgumentOutOfRangeException(nameof(SelectionPolicy)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GuidedLocalSearchParameters.

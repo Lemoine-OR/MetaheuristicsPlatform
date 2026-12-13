@@ -24,11 +24,11 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
     { // Prepare the inputs and configuration assembled by CreateSession.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
-        if (destroyOperatorCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount));
+        if (destroyOperatorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (repairOperatorCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(repairOperatorCount));
+        if (repairOperatorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(repairOperatorCount)); // Stop this path and report the exception instead of returning a partial result.
 
         return new Session( // Package this path's result using Session.
             destroyOperatorCount, // Use the current destroy operator count for Session.
@@ -58,13 +58,13 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 
             int pairCount = // Track the pair count separately from the candidate data.
                 checked(
-                    destroyOperatorCount *
-                    repairOperatorCount);
+                    destroyOperatorCount * // Use the destroy operator count as a factor in the product.
+                    repairOperatorCount); // Use the repair operator count as a factor in the product.
 
             _pairWeights =
                 new double[pairCount];
 
-            Array.Fill(
+            Array.Fill( // Initialize the selected region with a uniform value.
                 _pairWeights,
                 parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
 
@@ -87,7 +87,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
             int pairIndex = // Record the pair index for later lookup or update.
                 AdaptiveLargeNeighborhoodAdaptation.SelectIndex( // Compute pair index from the inputs supplied in the following call.
@@ -95,8 +95,8 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                     random); // Continue sampling from the stream supplied by the caller.
 
             int destroyIndex = // Record the destroy index for later lookup or update.
-                pairIndex /
-                _repairOperatorCount;
+                pairIndex / // Use the pair index as the numerator.
+                _repairOperatorCount; // Use this denominator to scale the numerator.
 
             int repairIndex = // Record the repair index for later lookup or update.
                 pairIndex %
@@ -113,16 +113,16 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         } // Return the selected item or outcome before the caller applies the next update.
 
         public void RecordOutcome(
-            in AdaptiveLargeNeighborhoodOperatorSelection selection,
-            double reward)
+            in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
+            double reward) // Receive the reward through the double contract.
         { // Limit intermediate state for RecordOutcome to the current operation.
-            if (!double.IsFinite(reward) || reward < 0.0)
-                throw new ArgumentOutOfRangeException(nameof(reward));
+            if (!double.IsFinite(reward) || reward < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(reward)); // Stop this path and report the exception instead of returning a partial result.
 
             int pairIndex = // Record the pair index for later lookup or update.
                 checked(
-                    (selection.DestroyIndex * _repairOperatorCount) +
-                    selection.RepairIndex);
+                    (selection.DestroyIndex * _repairOperatorCount) + // Include this value in the accumulated sum.
+                    selection.RepairIndex); // Include this value in the accumulated sum.
 
             _pairScores[pairIndex] += // Accumulate the contribution in the selected entry of _pairScores.
                 reward;
@@ -134,19 +134,19 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the final state and accounting for this operation.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
-            if ((iteration % _parameters.SegmentLength) != 0)
+            if ((iteration % _parameters.SegmentLength) != 0) // Handle the case where the compared values differ.
                 return;
 
             for (int i = 0; i < _pairWeights.Length; i++) // Visit each element of _pairWeights in index order.
             { // Process the current item selected by the i index.
                 _pairWeights[i] = // Store this step's value in the selected entry of _pairWeights.
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
-                        _pairWeights[i],
-                        _pairScores[i],
-                        _pairUsage[i],
-                        _parameters.ReactionFactor);
+                        _pairWeights[i], // Pass the selected entry from _pairWeights to UpdateWeight.
+                        _pairScores[i], // Pass the selected entry from _pairScores to UpdateWeight.
+                        _pairUsage[i], // Pass the selected entry from _pairUsage to UpdateWeight.
+                        _parameters.ReactionFactor); // Use _parameters's reaction factor as an input to UpdateWeight.
 
                 _pairScores[i] = // Store this step's value in the selected entry of _pairScores.
                     0.0;
@@ -159,16 +159,16 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
-            in AdaptiveLargeNeighborhoodOperatorSelection selection,
+            in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
             int pairIndex = // Record the pair index for later lookup or update.
                 checked(
-                    (selection.DestroyIndex * _repairOperatorCount) +
-                    selection.RepairIndex);
+                    (selection.DestroyIndex * _repairOperatorCount) + // Include this value in the accumulated sum.
+                    selection.RepairIndex); // Include this value in the accumulated sum.
 
             double pairWeight =
                 _pairWeights[pairIndex];
@@ -196,17 +196,17 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         double alpha = 0.05, // Coefficient supplied to the policy's update rule.
         double initialAverageReward = 1.0) // Initial estimate of an operator pair's mean reward.
     { // Establish the initial state of AlphaUcbOperatorPairSelectionStrategy.
-        if (!double.IsFinite(alpha) ||
+        if (!double.IsFinite(alpha) || // Reject the invalid input or state before the remaining operation can use it.
             alpha < 0.0 ||
             alpha > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(alpha));
+            throw new ArgumentOutOfRangeException(nameof(alpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(initialAverageReward) ||
+        if (!double.IsFinite(initialAverageReward) || // Reject the invalid input or state before the remaining operation can use it.
             initialAverageReward < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(initialAverageReward));
+            throw new ArgumentOutOfRangeException(nameof(initialAverageReward)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         Alpha =
@@ -238,11 +238,11 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
     { // Prepare the inputs and configuration assembled by CreateSession.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
 
-        if (destroyOperatorCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount));
+        if (destroyOperatorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(destroyOperatorCount)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (repairOperatorCount <= 0)
-            throw new ArgumentOutOfRangeException(nameof(repairOperatorCount));
+        if (repairOperatorCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(repairOperatorCount)); // Stop this path and report the exception instead of returning a partial result.
 
         return new Session( // Package this path's result using Session.
             destroyOperatorCount, // Use the current destroy operator count for Session.
@@ -262,8 +262,8 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         public Session(
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
             int repairOperatorCount, // Use the caller's repair operator count to scope this operation.
-            double alpha,
-            double initialAverageReward)
+            double alpha, // Receive the alpha through the double contract.
+            double initialAverageReward) // Receive the initial average reward through the double contract.
         { // Establish the initial state of Session.
             _repairOperatorCount =
                 repairOperatorCount;
@@ -273,13 +273,13 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             int pairCount = // Track the pair count separately from the candidate data.
                 checked(
-                    destroyOperatorCount *
-                    repairOperatorCount);
+                    destroyOperatorCount * // Use the destroy operator count as a factor in the product.
+                    repairOperatorCount); // Use the repair operator count as a factor in the product.
 
             _averageReward =
                 new double[pairCount];
 
-            Array.Fill(
+            Array.Fill( // Initialize the selected region with a uniform value.
                 _averageReward,
                 initialAverageReward);
 
@@ -300,7 +300,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
             int pairIndex = // Record the pair index for later lookup or update.
                 SelectPair( // Compute pair index from the inputs supplied in the following call.
@@ -308,8 +308,8 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                     iteration); // Use the current iteration index when determining the next selection.
 
             int destroyIndex = // Record the destroy index for later lookup or update.
-                pairIndex /
-                _repairOperatorCount;
+                pairIndex / // Use the pair index as the numerator.
+                _repairOperatorCount; // Use this denominator to scale the numerator.
 
             int repairIndex = // Record the repair index for later lookup or update.
                 pairIndex %
@@ -328,23 +328,23 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         } // Return the selected item or outcome before the caller applies the next update.
 
         public void RecordOutcome(
-            in AdaptiveLargeNeighborhoodOperatorSelection selection,
-            double reward)
+            in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
+            double reward) // Receive the reward through the double contract.
         { // Limit intermediate state for RecordOutcome to the current operation.
-            if (!double.IsFinite(reward) || reward < 0.0)
-                throw new ArgumentOutOfRangeException(nameof(reward));
+            if (!double.IsFinite(reward) || reward < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(reward)); // Stop this path and report the exception instead of returning a partial result.
 
             int pairIndex = // Record the pair index for later lookup or update.
                 checked(
-                    (selection.DestroyIndex * _repairOperatorCount) +
-                    selection.RepairIndex);
+                    (selection.DestroyIndex * _repairOperatorCount) + // Include this value in the accumulated sum.
+                    selection.RepairIndex); // Include this value in the accumulated sum.
 
             int previousPlays =
                 _plays[pairIndex];
 
             _averageReward[pairIndex] = // Store this step's value in the selected entry of _averageReward.
-                ((previousPlays * _averageReward[pairIndex]) + reward) /
-                (previousPlays + 1);
+                ((previousPlays * _averageReward[pairIndex]) + reward) / // Use this value as the numerator.
+                (previousPlays + 1); // Use this denominator to scale the numerator.
 
             _plays[pairIndex] = // Store this step's value in the selected entry of _plays.
                 previousPlays + 1;
@@ -354,20 +354,20 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the final state and accounting for this operation.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
         } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
-            in AdaptiveLargeNeighborhoodOperatorSelection selection,
+            in AdaptiveLargeNeighborhoodOperatorSelection selection, // Receive the selection through the AdaptiveLargeNeighborhoodOperatorSelection contract.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Resolve the requested value from the available inputs and state.
             if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
-                throw new ArgumentOutOfRangeException(nameof(iteration));
+                throw new ArgumentOutOfRangeException(nameof(iteration)); // Stop this path and report the exception instead of returning a partial result.
 
             int pairIndex = // Record the pair index for later lookup or update.
                 checked(
-                    (selection.DestroyIndex * _repairOperatorCount) +
-                    selection.RepairIndex);
+                    (selection.DestroyIndex * _repairOperatorCount) + // Include this value in the accumulated sum.
+                    selection.RepairIndex); // Include this value in the accumulated sum.
 
             double score =
                 ComputeScore( // Compute score from the inputs supplied in the following call.
@@ -390,11 +390,11 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             for (int i = 0; i < _plays.Length; i++) // Visit each element of _plays in index order.
             { // Process the current item selected by the i index.
-                if (_plays[i] == 0)
+                if (_plays[i] == 0) // Apply the case that requires these values to match.
                     unseen.Add(i);
             } // Finish the current indexed update before advancing i.
 
-            if (unseen.Count > 0)
+            if (unseen.Count > 0) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Apply the case selected by the size of the inputs or current state.
                 return unseen[
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
@@ -406,7 +406,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             double bestScore = // Keep the best score available while comparing subsequent candidates.
                 ComputeScore( // Compute best score from the inputs supplied in the following call.
-                    0,
+                    0, // Use this fixed numeric input at argument 1 of ComputeScore.
                     iteration); // Pass the current iteration index to ComputeScore.
 
             for (int i = 1; i < _plays.Length; i++)
@@ -416,14 +416,14 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                         i,
                         iteration); // Pass the current iteration index to ComputeScore.
 
-                if (score > bestScore)
-                {
+                if (score > bestScore) // Enter this case when the value reaches the upper side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     bestScore =
                         score;
 
                     bestIndex =
                         i;
-                }
+                } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current indexed update before advancing i.
 
             return bestIndex; // Pass the resulting best index back to the caller.
@@ -433,17 +433,17 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             int pairIndex, // Use the caller's pair index to scope this operation.
             int iteration) // Use the current iteration index supplied by the caller.
         { // Perform this calculation using local intermediate values.
-            if (_plays[pairIndex] == 0)
+            if (_plays[pairIndex] == 0) // Apply the case that requires these values to match.
                 return double.PositiveInfinity;
 
             double exploration =
                 Math.Sqrt( // Take the square root of the expression assembled below.
-                    (_alpha * Math.Log(1.0 + iteration)) /
-                    _plays[pairIndex]);
+                    (_alpha * Math.Log(1.0 + iteration)) / // Use this value as the numerator.
+                    _plays[pairIndex]); // Use this denominator to scale the numerator.
 
             return
-                _averageReward[pairIndex] +
-                exploration;
+                _averageReward[pairIndex] + // Include this value in the accumulated sum.
+                exploration; // Include the exploration in the accumulated sum.
         } // Complete the calculation before returning to the surrounding algorithm.
     } // End the scope of the members that make up Session.
 } // End the scope of the members that make up AlphaUcbOperatorPairSelectionStrategy.

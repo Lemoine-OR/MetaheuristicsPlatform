@@ -25,7 +25,7 @@ public sealed class FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -89,15 +89,15 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             double currentKey = HyperHeuristicToolkit.Key(current.Objective, domain.Sense);
             if (LateAcceptance(candidateKey, currentKey, history[slot])) current = candidate;
             history[slot] = HyperHeuristicToolkit.Key(current.Objective, domain.Sense); // Store this step's value in the selected entry of history.
-            activeHistoryLength = AdaptHistoryLength(activeHistoryLength, reward, parameters.MinimumHistoryLength, parameters.MaximumHistoryLength);
+            activeHistoryLength = AdaptHistoryLength(activeHistoryLength, reward, parameters.MinimumHistoryLength, parameters.MaximumHistoryLength); // Replace the active history length with the value returned by AdaptHistoryLength.
 
             if (HyperHeuristicToolkit.Better(
-                    current.Objective,
-                    best.Objective,
+                    current.Objective, // Use current's objective as an input to Better.
+                    best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
-                        current.Solution.Clone(),
+                        current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective);
 
             trace.Add(domain.Heuristics[selected].Id);
@@ -113,7 +113,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     } // End LateAcceptance after resolving its result or failure path.
     private static int AdaptHistoryLength(int current, double reward, int minimum, int maximum)
     { // Prepare the local state needed to produce the result of AdaptHistoryLength.
-        if (reward > 0.0) return Math.Max(minimum, current - 1);
+        if (reward > 0.0) return Math.Max(minimum, current - 1); // Enter this case when the value reaches the upper side of the comparison boundary.
         return Math.Min(maximum, current + 1);
     } // End AdaptHistoryLength after resolving its result or failure path.
 } // End the scope of the members that make up FuzzyAdaptiveLateAcceptanceHyperHeuristicOptimizer.

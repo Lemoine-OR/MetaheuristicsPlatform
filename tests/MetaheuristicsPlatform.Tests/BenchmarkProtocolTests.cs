@@ -8,19 +8,19 @@ public sealed class BenchmarkProtocolTests // Group the scenarios that exercise 
     public void Protocol_AndResultEnvelope_ValidateReferenceGradeFields()
     { // Set up the input and exercise the contract under test.
         var protocol = new BenchmarkProtocol(
-            "protocol-v1", "dataset-sha", new ulong[] { 1, 2, 3 }, 1, 5, TimeSpan.FromSeconds(30));
+            "protocol-v1", "dataset-sha", new ulong[] { 1, 2, 3 }, 1, 5, TimeSpan.FromSeconds(30)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
         protocol.Validate();
 
         var result = new BenchmarkResultEnvelope(
             protocol.ProtocolId,
-            "algorithm-id",
-            "0.169.0",
-            1UL,
+            "algorithm-id", // Supply this fixed value at argument 2 of BenchmarkResultEnvelope.
+            "0.169.0", // Supply this fixed value at argument 3 of BenchmarkResultEnvelope.
+            1UL, // Supply this fixed value at argument 4 of BenchmarkResultEnvelope.
             new[] { new BenchmarkMetric("objective", 12.5, "cost") },
-            "manifest-sha");
+            "manifest-sha"); // Supply this fixed value at argument 6 of BenchmarkResultEnvelope.
         result.Validate();
 
-        Assert.Equal(5, protocol.MeasuredRuns);
+        Assert.Equal(5, protocol.MeasuredRuns); // Compare the observed result with the fixture's expectation.
         Assert.Single(result.Metrics);
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for BenchmarkProtocolTests.

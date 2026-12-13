@@ -13,7 +13,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
     public void DescriptorUsesStableIdAndDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = new AdaptiveHarmonySearchDifferentialEvolutionOptimizer();
-        Assert.Equal("adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020", optimizer.Descriptor.Id);
+        Assert.Equal("adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.3390/app10082916");
@@ -25,13 +25,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdaptiveHarmonySearchDifferentialEvolutionOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                CreateShortParameters(),
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(result.Statistics.Evaluations >= 2);
+        Assert.True(result.Statistics.Evaluations >= 2); // Require the predicate for this scenario to hold.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -49,8 +49,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
     { // Set up the input and exercise the contract under test.
         var instance =
             MetaheuristicFactory.Create<AdaptiveHarmonySearchDifferentialEvolutionOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution);
-        Assert.Equal("adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020", instance.Descriptor.Id);
+                MetaheuristicAlgorithmIds.AdaptiveHarmonySearchDifferentialEvolution); // Use MetaheuristicAlgorithmIds's adaptive harmony search differential evolution as an input to Create.
+        Assert.Equal("adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020", instance.Descriptor.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -60,13 +60,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
         double[] clamped =
             raw.Select(value =>
                     value > 1.0
-                        ? 1.0
-                        : value <= 0.0
-                            ? 0.001
-                            : value)
+                        ? 1.0 // Use this value when the preceding condition holds.
+                        : value <= 0.0 // Use this alternative when the preceding condition fails.
+                            ? 0.001 // Use this value when the preceding condition holds.
+                            : value) // Use this alternative when the preceding condition fails.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        Assert.Equal([0.001, 0.001, 0.25, 1.0, 1.0], clamped);
+        Assert.Equal([0.001, 0.001, 0.25, 1.0, 1.0], clamped); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -79,21 +79,21 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
 
         int targetHms =
             (int)Math.Round(
-                maximumHms -
-                ((maximumHms - minimumHms) *
-                 ((double)nfe / maxNfe)),
-                MidpointRounding.AwayFromZero);
+                maximumHms - // Use the maximum hms as the starting value of the difference.
+                ((maximumHms - minimumHms) * // Subtract this value from the first term.
+                 ((double)nfe / maxNfe)), // Use this value as a factor in the product.
+                MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
-        Assert.Equal(48, targetHms);
+        Assert.Equal(48, targetHms); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsRejected()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<NotSupportedException>(() =>
+        Assert.Throws<NotSupportedException>(() => // Check how the operation rejects this invalid input or state.
             new AdaptiveHarmonySearchDifferentialEvolutionOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinear(OptimizationSense.Maximize),
-                CreateShortParameters(),
+                CreateLinear(OptimizationSense.Maximize), // Use the value computed by CreateLinear as an input to Optimize.
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 4UL }, // Control the input random stream so repeated runs can be compared.
@@ -104,7 +104,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new AdaptiveHarmonySearchDifferentialEvolutionOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            CreateShortParameters(),
+            CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.

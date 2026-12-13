@@ -45,7 +45,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     [InlineData(true)]
     [InlineData(false)]
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot(
-        bool active)
+        bool active) // Receive the active through the bool contract.
     { // Set up the input and exercise the contract under test.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new CmaEsParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -58,7 +58,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             active // Resolve result using the condition that selects the appropriate value.
-                ? new ActiveCmaEsOptimizer().Optimize(
+                ? new ActiveCmaEsOptimizer().Optimize( // Use this value when the preceding condition holds.
                     CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -66,7 +66,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
                     new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken)
-                : new SeparableCmaEsOptimizer().Optimize(
+                : new SeparableCmaEsOptimizer().Optimize( // Use this alternative when the preceding condition fails.
                     CreateSphere(4), // Use the sphere objective over four decision coordinates.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -87,7 +87,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
@@ -138,14 +138,14 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         ActiveCmaEsOptimizer active =
             MetaheuristicFactory.Create<ActiveCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ActiveCmaEs);
+                MetaheuristicAlgorithmIds.ActiveCmaEs); // Use MetaheuristicAlgorithmIds's active cma es as an input to Create.
 
         SeparableCmaEsOptimizer separable =
             MetaheuristicFactory.Create<SeparableCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.SeparableCmaEs);
+                MetaheuristicAlgorithmIds.SeparableCmaEs); // Use MetaheuristicAlgorithmIds's separable cma es as an input to Create.
 
-        Assert.NotNull(active);
-        Assert.NotNull(separable);
+        Assert.NotNull(active); // Require a result to be available for the test.
+        Assert.NotNull(separable); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -153,7 +153,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => new ActiveCmaEsOptimizer().Optimize( // Defer the invalid call until the assertion can observe its exception.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 4, // Fix the initial population size for this scenario.
@@ -170,7 +170,7 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
 
     private static OptimizationResult<double[]> RunActive() =>
         new ActiveCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateRotatedLikeQuadratic(5),
+            CreateRotatedLikeQuadratic(5), // Use the value computed by CreateRotatedLikeQuadratic as an input to Optimize.
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 10, // Fix the initial population size for this scenario.
@@ -241,15 +241,15 @@ public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             double coupled =
-                x[i] +
-                (i == 0
-                    ? 0.0
-                    : 0.35 * x[i - 1]);
+                x[i] + // Include this value in the accumulated sum.
+                (i == 0 // Include this value in the accumulated sum.
+                    ? 0.0 // Use this value when the preceding condition holds.
+                    : 0.35 * x[i - 1]); // Use this alternative when the preceding condition fails.
 
             sum += // Accumulate this contribution in the running sum.
-                (1.0 + i) *
-                coupled *
-                coupled;
+                (1.0 + i) * // Use this value as a factor in the product.
+                coupled * // Use the coupled as a factor in the product.
+                coupled; // Use the coupled as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the running sum to the caller.

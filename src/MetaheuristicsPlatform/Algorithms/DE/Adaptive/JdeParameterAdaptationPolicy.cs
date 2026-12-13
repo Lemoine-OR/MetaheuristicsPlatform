@@ -50,40 +50,40 @@ public sealed class JdeParameterAdaptationPolicy :
 
         _initialParameters.Validate();
 
-        if (!double.IsFinite(
+        if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 differentialWeightLowerBound) ||
             differentialWeightLowerBound <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(differentialWeightLowerBound));
+                nameof(differentialWeightLowerBound)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(
+        if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 differentialWeightRange) ||
             differentialWeightRange <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(differentialWeightRange));
+                nameof(differentialWeightRange)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         double maximumDifferentialWeight =
-            differentialWeightLowerBound +
-            differentialWeightRange;
+            differentialWeightLowerBound + // Include the differential weight lower bound in the accumulated sum.
+            differentialWeightRange; // Include the differential weight range in the accumulated sum.
 
-        if (maximumDifferentialWeight > 2.0)
+        if (maximumDifferentialWeight > 2.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(differentialWeightRange),
-                "The maximum generated differential weight must not exceed 2.");
+                nameof(differentialWeightRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "The maximum generated differential weight must not exceed 2."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateProbability(
             differentialWeightAdaptationProbability,
-            nameof(differentialWeightAdaptationProbability));
+            nameof(differentialWeightAdaptationProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         ValidateProbability(
             crossoverAdaptationProbability,
-            nameof(crossoverAdaptationProbability));
+            nameof(crossoverAdaptationProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         DifferentialWeightLowerBound =
             differentialWeightLowerBound;
@@ -163,7 +163,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
@@ -179,30 +179,30 @@ public sealed class JdeParameterAdaptationPolicy :
 
             // Consume the four paper variables in stable order.
             double rand1 =
-                random.NextDouble();
+                random.NextDouble(); // Draw the stochastic input from the current random source.
 
             double rand2 =
-                random.NextDouble();
+                random.NextDouble(); // Draw the stochastic input from the current random source.
 
             double rand3 =
-                random.NextDouble();
+                random.NextDouble(); // Draw the stochastic input from the current random source.
 
             double rand4 =
-                random.NextDouble();
+                random.NextDouble(); // Draw the stochastic input from the current random source.
 
             double trialF =
                 rand2 < // Resolve trial f using the condition that selects the appropriate value.
-                    DifferentialWeightAdaptationProbability
-                    ? DifferentialWeightLowerBound +
-                        rand1 *
-                        DifferentialWeightRange
-                    : parent.DifferentialWeight;
+                    DifferentialWeightAdaptationProbability // Use the differential weight adaptation probability on the right side of the range comparison.
+                    ? DifferentialWeightLowerBound + // Use this value when the preceding condition holds.
+                        rand1 * // Use the rand1 as a factor in the product.
+                        DifferentialWeightRange // Use the differential weight range as a factor in the product.
+                    : parent.DifferentialWeight; // Use this alternative when the preceding condition fails.
 
             double trialCr =
                 rand4 < // Resolve trial cr using the condition that selects the appropriate value.
-                    CrossoverAdaptationProbability
-                    ? rand3
-                    : parent.CrossoverProbability;
+                    CrossoverAdaptationProbability // Use the crossover adaptation probability on the right side of the range comparison.
+                    ? rand3 // Use this value when the preceding condition holds.
+                    : parent.CrossoverProbability; // Use this alternative when the preceding condition fails.
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
@@ -228,14 +228,14 @@ public sealed class JdeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
-        if (feedback.Length !=
+        if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
             context.ActivePopulationSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Feedback length must match the active population size.",
-                nameof(feedback));
+                "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
@@ -245,26 +245,26 @@ public sealed class JdeParameterAdaptationPolicy :
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
-            if (item.TargetIndex != target)
+            if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Selection feedback must be ordered by target index.",
-                    nameof(feedback));
+                    "Selection feedback must be ordered by target index.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             if (item.Accepted)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 buffers.AcceptTrial(
                     target); // Pass the target candidate index to AcceptTrial.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing target.
     } // Finish publication of this operation's outcome.
 
     private static void ValidateProbability(
-        double value,
-        string parameterName)
+        double value, // Receive the value through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
-        if (!double.IsFinite(value) ||
+        if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
             value < 0.0 ||
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -277,11 +277,11 @@ public sealed class JdeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
-        if (activePopulationSize <= 0 ||
+        if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             activePopulationSize > buffers.Capacity)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(activePopulationSize));
+                nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up JdeParameterAdaptationPolicy.

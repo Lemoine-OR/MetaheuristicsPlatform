@@ -57,31 +57,31 @@ public sealed class ShadeParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 4)
+        if (PopulationSize < 4) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PopulationSize));
+                nameof(PopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(PBestFraction) ||
+        if (!double.IsFinite(PBestFraction) || // Reject the invalid input or state before the remaining operation can use it.
             PBestFraction <= 0.0 ||
             PBestFraction > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PBestFraction));
+                nameof(PBestFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (PopulationSize * PBestFraction < 1.0)
+        if (PopulationSize * PBestFraction < 1.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PBestFraction),
-                "p must identify at least one p-best candidate.");
+                nameof(PBestFraction), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "p must identify at least one p-best candidate."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MemorySize <= 0)
+        if (MemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MemorySize));
+                nameof(MemorySize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(
@@ -93,7 +93,7 @@ public sealed class ShadeParameters :
         VariationExecution.Validate();
         EvaluationExecution.Validate();
 
-        _ =
+        _ = // Replace the  with the value returned by CreateAdaptationPolicy.
             CreateAdaptationPolicy();
     } // Return normally once the applicable validation checks have passed.
 

@@ -18,22 +18,22 @@ public sealed record BenchmarkProtocol(
     /// <summary>Checks that the benchmark protocol specifies a valid experimental design.</summary>
     public void Validate() // Checks that the benchmark protocol specifies a valid experimental design.
     { // Check the preconditions handled by Validate.
-        if (string.IsNullOrWhiteSpace(ProtocolId) ||
-            string.IsNullOrWhiteSpace(DatasetId))
+        if (string.IsNullOrWhiteSpace(ProtocolId) || // Reject the invalid input or state before the remaining operation can use it.
+            string.IsNullOrWhiteSpace(DatasetId)) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Benchmark protocol identifiers must not be empty.");
+                "Benchmark protocol identifiers must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        if (Seeds is null || Seeds.Count == 0 ||
+        if (Seeds is null || Seeds.Count == 0 || // Reject the invalid input or state before the remaining operation can use it.
             Seeds.Distinct().Count() != Seeds.Count)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Benchmark seeds must be non-empty and unique.",
-                nameof(Seeds));
+                "Benchmark seeds must be non-empty and unique.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(Seeds)); // Use the value computed by nameof as an input to ArgumentException.
 
-        if (WarmupRuns < 0 ||
+        if (WarmupRuns < 0 || // Reject the invalid input or state before the remaining operation can use it.
             MeasuredRuns <= 0 ||
             PerRunTimeout <= TimeSpan.Zero)
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MeasuredRuns));
+                nameof(MeasuredRuns)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BenchmarkProtocol.
 
@@ -49,11 +49,11 @@ public sealed record BenchmarkMetric(
     /// <summary>Checks the benchmark metric definition for consistency.</summary>
     public void Validate() // Checks the benchmark metric definition for consistency.
     { // Check the preconditions handled by Validate.
-        if (string.IsNullOrWhiteSpace(Name) ||
-            string.IsNullOrWhiteSpace(Unit) ||
-            !double.IsFinite(Value))
+        if (string.IsNullOrWhiteSpace(Name) || // Reject the invalid input or state before the remaining operation can use it.
+            string.IsNullOrWhiteSpace(Unit) || // Allow this alternative condition to satisfy the check.
+            !double.IsFinite(Value)) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Benchmark metrics require a name, unit and finite value.");
+                "Benchmark metrics require a name, unit and finite value."); // Supply this fixed value at argument 1 of ArgumentException.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BenchmarkMetric.
 
@@ -75,19 +75,19 @@ public sealed record BenchmarkResultEnvelope(
     /// <summary>Checks the result envelope and its benchmark metadata for consistency.</summary>
     public void Validate() // Checks the result envelope and its benchmark metadata for consistency.
     { // Check the preconditions handled by Validate.
-        if (string.IsNullOrWhiteSpace(ProtocolId) ||
-            string.IsNullOrWhiteSpace(AlgorithmId) ||
-            string.IsNullOrWhiteSpace(LibraryVersion) ||
-            string.IsNullOrWhiteSpace(ReproducibilityFingerprint))
+        if (string.IsNullOrWhiteSpace(ProtocolId) || // Reject the invalid input or state before the remaining operation can use it.
+            string.IsNullOrWhiteSpace(AlgorithmId) || // Allow this alternative condition to satisfy the check.
+            string.IsNullOrWhiteSpace(LibraryVersion) || // Allow this alternative condition to satisfy the check.
+            string.IsNullOrWhiteSpace(ReproducibilityFingerprint)) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Benchmark result identity fields must not be empty.");
+                "Benchmark result identity fields must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        if (Metrics is null || Metrics.Count == 0)
+        if (Metrics is null || Metrics.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Benchmark result must expose at least one metric.",
-                nameof(Metrics));
+                "Benchmark result must expose at least one metric.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(Metrics)); // Use the value computed by nameof as an input to ArgumentException.
 
-        foreach (BenchmarkMetric metric in Metrics)
+        foreach (BenchmarkMetric metric in Metrics) // Process each metric from the supplied sequence.
             metric.Validate();
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BenchmarkResultEnvelope.

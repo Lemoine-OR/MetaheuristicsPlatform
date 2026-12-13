@@ -10,13 +10,13 @@ public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exer
         const int processors = 16;
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            PsoAutoExecutionPolicy.ShouldParallelize(
+            PsoAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to False.
                 particleCount: 64, // Set the particle count input explicitly for ShouldParallelize.
                 dimension: 32, // Set the dimension input explicitly for ShouldParallelize.
                 processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            PsoAutoExecutionPolicy.ShouldParallelize(
+            PsoAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to True.
                 particleCount: 80, // Set the particle count input explicitly for ShouldParallelize.
                 dimension: 32, // Set the dimension input explicitly for ShouldParallelize.
                 processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
@@ -28,13 +28,13 @@ public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exer
         const int processors = 16;
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            PsoAutoExecutionPolicy.ShouldParallelize(
+            PsoAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to True.
                 particleCount: 32, // Set the particle count input explicitly for ShouldParallelize.
                 dimension: 128, // Set the dimension input explicitly for ShouldParallelize.
                 processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            PsoAutoExecutionPolicy.ShouldParallelize(
+            PsoAutoExecutionPolicy.ShouldParallelize( // Use the value computed by ShouldParallelize as an input to True.
                 particleCount: 256, // Set the particle count input explicitly for ShouldParallelize.
                 dimension: 16, // Set the dimension input explicitly for ShouldParallelize.
                 processorCount: processors)); // Set the processor count input explicitly for ShouldParallelize.

@@ -92,7 +92,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 if (MultimodalToolkit.Better(
-                        trial.Objective,
+                        trial.Objective, // Use trial's objective as an input to Better.
                         population[i].Objective,
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     next[i] = trial; // Store this step's value in the selected entry of next.
@@ -102,7 +102,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
-            MultimodalToolkit.ExtractDistinctOptima(
+            MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
                 population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.NicheRadius, // Use the configured niche radius for this operation.
@@ -115,7 +115,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     private static double[] NeighborhoodMutation(
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
         int targetIndex, // Use the target candidate index supplied by the caller.
-        IReadOnlyList<int> neighborhood,
+        IReadOnlyList<int> neighborhood, // Receive the neighborhood through the IReadOnlyList<int> contract.
         IContinuousMultimodalOptimizationProblem problem, // Use the problem definition supplied by the caller.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         NeighborhoodMutationDeParameters parameters) // Use the method-specific settings supplied by the caller.

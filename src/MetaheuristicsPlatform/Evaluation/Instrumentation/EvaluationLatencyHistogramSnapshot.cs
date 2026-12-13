@@ -35,19 +35,19 @@ public sealed class EvaluationLatencyHistogramSnapshot
     /// <returns>The approximate upper bound for the bucket.</returns>
     public TimeSpan GetApproximateUpperBound(int bucketIndex) // Resolves the time boundary associated with a histogram bucket.
     { // Resolve the requested value from the available inputs and state.
-        if ((uint)bucketIndex >= (uint)Buckets.Count)
+        if ((uint)bucketIndex >= (uint)Buckets.Count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(bucketIndex));
+                nameof(bucketIndex)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         double upperTicks =
             Math.Pow( // Apply the specified exponent to the supplied base.
-                2.0,
+                2.0, // Use this fixed numeric input at argument 1 of Pow.
                 bucketIndex + 1);
 
         return TimeSpan.FromSeconds( // Return the result of the operation configured by the following arguments.
-            upperTicks /
-            System.Diagnostics.Stopwatch.Frequency);
+            upperTicks / // Use the upper ticks as the numerator.
+            System.Diagnostics.Stopwatch.Frequency); // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EvaluationLatencyHistogramSnapshot.

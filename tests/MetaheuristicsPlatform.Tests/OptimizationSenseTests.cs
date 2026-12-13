@@ -7,21 +7,21 @@ public sealed class OptimizationSenseTests // Group the scenarios that exercise 
     [Fact] // Run this scenario once with its fixed fixture.
     public void Minimize_RecognizesStrictImprovement()
     { // Set up the input and exercise the contract under test.
-        Assert.True(OptimizationSense.Minimize.IsBetter(4.0, 5.0));
-        Assert.False(OptimizationSense.Minimize.IsBetter(5.0, 5.0));
+        Assert.True(OptimizationSense.Minimize.IsBetter(4.0, 5.0)); // Require the predicate for this scenario to hold.
+        Assert.False(OptimizationSense.Minimize.IsBetter(5.0, 5.0)); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void Maximize_RecognizesStrictImprovement()
     { // Set up the input and exercise the contract under test.
-        Assert.True(OptimizationSense.Maximize.IsBetter(6.0, 5.0));
-        Assert.False(OptimizationSense.Maximize.IsBetter(5.0, 5.0));
+        Assert.True(OptimizationSense.Maximize.IsBetter(6.0, 5.0)); // Require the predicate for this scenario to hold.
+        Assert.False(OptimizationSense.Maximize.IsBetter(5.0, 5.0)); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void NaNCandidate_IsNeverBetter()
     { // Set up the input and exercise the contract under test.
-        Assert.False(OptimizationSense.Minimize.IsBetter(double.NaN, 1.0));
-        Assert.False(OptimizationSense.Maximize.IsBetter(double.NaN, 1.0));
+        Assert.False(OptimizationSense.Minimize.IsBetter(double.NaN, 1.0)); // Require the predicate for this rejection case to be false.
+        Assert.False(OptimizationSense.Maximize.IsBetter(double.NaN, 1.0)); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for OptimizationSenseTests.

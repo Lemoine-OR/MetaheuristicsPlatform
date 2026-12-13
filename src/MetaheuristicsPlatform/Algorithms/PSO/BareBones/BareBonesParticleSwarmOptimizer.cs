@@ -56,7 +56,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("Bare Bones PSO requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("Bare Bones PSO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -103,13 +103,13 @@ public sealed class BareBonesParticleSwarmOptimizer :
                 { // Process the current item selected by the d index.
                     BareBonesPsoDistribution distribution =
                         BareBonesPsoDistribution.From( // Compute distribution from the inputs supplied in the following call.
-                            personalBest[particle][d],
-                            globalBest[d]);
+                            personalBest[particle][d], // Pass the selected entry from personalBest[particle] to From.
+                            globalBest[d]); // Pass the selected entry from globalBest to From.
 
                     candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
-                        distribution.Mean +
-                        distribution.StandardDeviation *
-                        NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble());
+                        distribution.Mean + // Include this value in the accumulated sum.
+                        distribution.StandardDeviation * // Use this value as a factor in the product.
+                        NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble()); // Use this value as a factor in the product.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(candidate);
@@ -138,7 +138,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop("MaximumBareBonesIterations", "The configured Bare Bones PSO iteration limit was reached."),
+            StoppingDecision.Stop("MaximumBareBonesIterations", "The configured Bare Bones PSO iteration limit was reached."), // Use the value computed by Stop as an input to Complete.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
@@ -166,6 +166,6 @@ public sealed class BareBonesParticleSwarmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("Bare Bones PSO requires finite objective values.");
+            throw new InvalidOperationException("Bare Bones PSO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up BareBonesParticleSwarmOptimizer.

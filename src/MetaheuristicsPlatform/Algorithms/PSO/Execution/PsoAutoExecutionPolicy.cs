@@ -24,7 +24,7 @@ public static class PsoAutoExecutionPolicy
         } // Finish processing the size-dependent case.
 
         long work =
-            (long)particleCount *
+            (long)particleCount * // Use this value as a factor in the product.
             dimension; // Use the number of decision coordinates in the multiplicative term.
 
         int minimumParticles =

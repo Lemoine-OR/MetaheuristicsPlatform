@@ -13,8 +13,8 @@ public sealed class StoppingCriterionTests // Group the scenarios that exercise 
 
         StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize); // Compute the checkpoint decision once for the operations that follow.
 
-        Assert.True(decision.ShouldStop);
-        Assert.Equal("MaxIterations", decision.Criterion);
+        Assert.True(decision.ShouldStop); // Require the predicate for this scenario to hold.
+        Assert.Equal("MaxIterations", decision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -25,7 +25,7 @@ public sealed class StoppingCriterionTests // Group the scenarios that exercise 
 
         StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize); // Compute the checkpoint decision once for the operations that follow.
 
-        Assert.True(decision.ShouldStop);
+        Assert.True(decision.ShouldStop); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -39,7 +39,7 @@ public sealed class StoppingCriterionTests // Group the scenarios that exercise 
 
         StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize); // Compute the checkpoint decision once for the operations that follow.
 
-        Assert.True(decision.ShouldStop);
-        Assert.Equal("MaxEvaluations", decision.Criterion);
+        Assert.True(decision.ShouldStop); // Require the predicate for this scenario to hold.
+        Assert.Equal("MaxEvaluations", decision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for StoppingCriterionTests.

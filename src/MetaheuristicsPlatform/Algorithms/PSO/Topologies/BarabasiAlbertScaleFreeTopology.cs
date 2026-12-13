@@ -23,15 +23,15 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         int edgesPerNewNode = 2, // Number of incident edges requested for each newly added node.
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of BarabasiAlbertScaleFreeTopology.
-        if (initialCliqueSize < 2)
+        if (initialCliqueSize < 2) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(initialCliqueSize));
+            throw new ArgumentOutOfRangeException(nameof(initialCliqueSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (edgesPerNewNode <= 0 ||
+        if (edgesPerNewNode <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             edgesPerNewNode > initialCliqueSize)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(edgesPerNewNode));
+            throw new ArgumentOutOfRangeException(nameof(edgesPerNewNode)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         InitialCliqueSize = initialCliqueSize;
@@ -67,10 +67,10 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
         int n = context.SwarmSize;
 
-        if (InitialCliqueSize > n)
+        if (InitialCliqueSize > n) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Initial clique size cannot exceed swarm size.");
+                "Initial clique size cannot exceed swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         var builder = new UndirectedGraphBuilder(n);
@@ -91,7 +91,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
             int targetCount = Math.Min(EdgesPerNewNode, node); // Track the target count separately from the candidate data.
             HashSet<int> selected = [];
 
-            while (selected.Count < targetCount)
+            while (selected.Count < targetCount) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 int target = SelectPreferentialTarget( // Compute the target candidate index once for the operations that follow.
                     degrees, // Carry the computed degrees into SelectPreferentialTarget.
@@ -102,7 +102,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                 selected.Add(target);
             } // Return to the condition before attempting another pass.
 
-            foreach (int target in selected)
+            foreach (int target in selected) // Process each target from the supplied sequence.
             { // Handle the current target from the input sequence.
                 builder.AddEdge(node, target);
                 degrees[node]++;
@@ -115,9 +115,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     } // Finish construction before returning the requested component or value.
 
     private static int SelectPreferentialTarget(
-        int[] degrees,
-        int exclusiveUpperBound,
-        HashSet<int> excluded,
+        int[] degrees, // Receive the degrees through the int[] contract.
+        int exclusiveUpperBound, // Receive the exclusive upper bound through the int contract.
+        HashSet<int> excluded, // Receive the excluded through the HashSet<int> contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         long totalWeight = 0;
@@ -125,9 +125,9 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         for (int i = 0; i < exclusiveUpperBound; i++)
         { // Process the current item selected by the i index.
             if (!excluded.Contains(i))
-            {
-                totalWeight += Math.Max(1, degrees[i]);
-            }
+            { // Keep the work that depends on this condition within the guarded path.
+                totalWeight += Math.Max(1, degrees[i]); // Accumulate this contribution in the total weight.
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
         double draw = random.NextDouble() * totalWeight;
@@ -140,22 +140,22 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
                 continue; // Leave this item out when it fails the membership criterion above.
             } // Keep the membership-dependent work within this branch.
 
-            cumulative += Math.Max(1, degrees[i]);
-            if (draw < cumulative)
-            {
+            cumulative += Math.Max(1, degrees[i]); // Accumulate this contribution in the cumulative.
+            if (draw < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return i;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
         for (int i = exclusiveUpperBound - 1; i >= 0; i--)
         { // Process the current item selected by the i index.
             if (!excluded.Contains(i))
-            {
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return i;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-            "No preferential-attachment target is available.");
+            "No preferential-attachment target is available."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up BarabasiAlbertScaleFreeTopology.

@@ -15,9 +15,9 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public HubAndSpokeTopology(int hubIndex = 0, bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of HubAndSpokeTopology.
-        if (hubIndex < 0)
+        if (hubIndex < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(hubIndex));
+            throw new ArgumentOutOfRangeException(nameof(hubIndex)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         HubIndex = hubIndex;
@@ -49,21 +49,21 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (HubIndex >= context.SwarmSize)
+        if (HubIndex >= context.SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HubIndex),
-                "Hub index must be smaller than swarm size.");
+                nameof(HubIndex), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "Hub index must be smaller than swarm size."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         var builder = new UndirectedGraphBuilder(context.SwarmSize);
 
         for (int i = 0; i < context.SwarmSize; i++)
         { // Process the current item selected by the i index.
-            if (i != HubIndex)
-            {
+            if (i != HubIndex) // Handle the case where the compared values differ.
+            { // Keep the work that depends on this condition within the guarded path.
                 builder.AddEdge(HubIndex, i);
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
         PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);

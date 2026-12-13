@@ -19,11 +19,11 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             new DeControlParameters(0.8, 0.9); // Construct the value used for the proposed trial representation before invoking its consumers.
 
         buffers.SetParent(
-            1,
+            1, // Use this fixed numeric input at argument 1 of SetParent.
             in parent); // Pass parent by read-only reference to SetParent.
 
         buffers.SetTrial(
-            1,
+            1, // Use this fixed numeric input at argument 1 of SetTrial.
             in trial); // Pass the proposed trial representation to SetTrial.
 
         buffers.AcceptTrial(1);
@@ -41,8 +41,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         var policy =
             new FixedDeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
-                0.7,
-                0.9);
+                0.7, // Supply this fixed value at argument 1 of FixedDeParameterAdaptationPolicy.
+                0.9); // Supply this fixed value at argument 2 of FixedDeParameterAdaptationPolicy.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
@@ -70,8 +70,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         var policy =
             new FixedDeParameterAdaptationPolicy( // Construct the value used for policy before invoking its consumers.
-                0.6,
-                0.4);
+                0.6, // Supply this fixed value at argument 1 of FixedDeParameterAdaptationPolicy.
+                0.4); // Supply this fixed value at argument 2 of FixedDeParameterAdaptationPolicy.
 
         policy.Initialize(
             buffers, // Use the search workspace when building the requested state or component.
@@ -81,13 +81,13 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             new DeControlParameters(1.5, 0.1); // Construct the value used for changed before invoking its consumers.
 
         buffers.SetTrial(
-            0,
+            0, // Use this fixed numeric input at argument 1 of SetTrial.
             in changed); // Pass changed by read-only reference to SetTrial.
 
         var streams =
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
-                4,
-                123UL,
+                4, // Supply this fixed value at argument 1 of DeTargetRandomStreams.
+                123UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -213,9 +213,9 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 random); // Pass the caller's random stream to Add.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                archive.Count,
-                1,
-                archive.Capacity);
+                archive.Count, // Use archive's count as an input to InRange.
+                1, // Use this fixed numeric input at argument 2 of InRange.
+                archive.Capacity); // Use archive's capacity as an input to InRange.
         } // Finish the current indexed update before advancing i.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

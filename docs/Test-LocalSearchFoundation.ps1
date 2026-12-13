@@ -136,7 +136,7 @@ $tests = Read-Utf8 "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTest
 $factCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\[Fact\]').Count
 if ($factCount -lt 13) { throw "Local Search core: expected at least 13 focused tests; found $factCount." }
 $optimizeCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\.Optimize\(').Count
-$tokenCount = [System.Text.RegularExpressions.Regex]::Matches(
+$tokenCount = [System.Text.RegularExpressions.Regex]::Matches( # Keep the count for the later report or validation condition.
     $tests,
     'cancellationToken:\s*TestContext\.Current\.CancellationToken').Count
 if ($optimizeCount -ne $tokenCount) { # Check the stated validation precondition.
@@ -146,4 +146,4 @@ if ($tests.Contains("MultiStartLocalSearchOptimizer") -or $tests.Contains("Itera
     throw "Local Search core: future restart/ILS tests must not be included in v0.23.0." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host "Local Search core validation passed: 2 algorithms, $factCount focused tests." -ForegroundColor Green
+Write-Host "Local Search core validation passed: 2 algorithms, $factCount focused tests." -ForegroundColor Green # Emit the operation status to the runner log.

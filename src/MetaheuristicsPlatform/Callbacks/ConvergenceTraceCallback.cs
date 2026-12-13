@@ -22,9 +22,9 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
             OptimizationCallbackEvents.Completed,
         int? maxPoints = null) // Optional hard cap on stored points.
     { // Establish the initial state of ConvergenceTraceCallback.
-        if (maxPoints.HasValue && maxPoints.Value <= 0)
+        if (maxPoints.HasValue && maxPoints.Value <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maxPoints));
+            throw new ArgumentOutOfRangeException(nameof(maxPoints)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         Events = events;
@@ -47,9 +47,9 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
     { // Limit intermediate state for OnEvent to the current operation.
         if (!optimizationEvent.State.HasBestSolution)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         lock (_gate)
         { // Keep the critical section under the acquired lock.

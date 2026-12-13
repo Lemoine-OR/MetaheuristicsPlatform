@@ -52,7 +52,7 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         var streams =
             new DeTargetRandomStreams( // Construct the value used for streams before invoking its consumers.
                 populationSize, // Pass the active population size to DeTargetRandomStreams.
-                20260814UL,
+                20260814UL, // Supply this fixed value at argument 2 of DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -76,14 +76,14 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
                     target); // Pass the target candidate index to GetTrial.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                value.DifferentialWeight,
+                value.DifferentialWeight, // Use value's differential weight as an input to InRange.
                 double.Epsilon,
-                1.0);
+                1.0); // Use this fixed numeric input at argument 3 of InRange.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                value.CrossoverProbability,
-                0.0,
-                1.0);
+                value.CrossoverProbability, // Use value's crossover probability as an input to InRange.
+                0.0, // Use this fixed numeric input at argument 2 of InRange.
+                1.0); // Use this fixed numeric input at argument 3 of InRange.
         } // Finish the current indexed update before advancing target.
     } // End the scenario after all assertions have been evaluated.
 
@@ -112,11 +112,11 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
                 CrossoverProbability: 0.9); // Set the crossover probability input explicitly for DeControlParameters.
 
         buffers.SetTrial(
-            0,
+            0, // Use this fixed numeric input at argument 1 of SetTrial.
             in first); // Pass first by read-only reference to SetTrial.
 
         buffers.SetTrial(
-            1,
+            1, // Use this fixed numeric input at argument 1 of SetTrial.
             in second); // Pass second by read-only reference to SetTrial.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -159,9 +159,9 @@ public sealed class ShadeParameterAdaptationPolicyTests // Group the scenarios t
         // (0.25*0.2^2 + 0.75*0.8^2) /
         // (0.25*0.2    + 0.75*0.8) = 0.753846153846...
         double expectedF =
-            (0.25 * 0.2 * 0.2 +
+            (0.25 * 0.2 * 0.2 + // Use this value as the numerator.
              0.75 * 0.8 * 0.8) /
-            (0.25 * 0.2 +
+            (0.25 * 0.2 + // Use this denominator to scale the numerator.
              0.75 * 0.8);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

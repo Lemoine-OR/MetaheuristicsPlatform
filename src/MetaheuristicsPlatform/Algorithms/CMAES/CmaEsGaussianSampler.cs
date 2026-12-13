@@ -16,10 +16,10 @@ internal sealed class CmaEsGaussianSampler
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_hasSpare)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             _hasSpare = false;
             return _spare; // Pass the resulting spare back to the caller.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         double u1 =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
@@ -27,17 +27,17 @@ internal sealed class CmaEsGaussianSampler
                 random.NextDouble()); // Compare against this second value before choosing the max.
 
         double u2 =
-            random.NextDouble();
+            random.NextDouble(); // Draw the stochastic input from the current random source.
 
-        if (!double.IsFinite(u1) ||
-            !double.IsFinite(u2) ||
+        if (!double.IsFinite(u1) || // Reject the invalid input or state before the remaining operation can use it.
+            !double.IsFinite(u2) || // Allow this alternative condition to satisfy the check.
             u1 <= 0.0 ||
             u1 > 1.0 ||
             u2 < 0.0 ||
             u2 >= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "The random source returned an invalid uniform variate.");
+                "The random source returned an invalid uniform variate."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
         double radius =
@@ -59,7 +59,7 @@ internal sealed class CmaEsGaussianSampler
 
     public void Fill(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        Span<double> destination)
+        Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Limit intermediate state for Fill to the current operation.
         for (int i = 0; i < destination.Length; i++) // Visit each element of destination in index order.
         { // Process the current item selected by the i index.

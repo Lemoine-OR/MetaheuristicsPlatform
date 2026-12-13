@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "homaifar-penalty-ga-1994" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for homaifar-penalty-ga-1994." }
 if ([string]$entries[0].doi -ne "10.1177/003754979406200405") { throw "Scientific catalog DOI mismatch for homaifar-penalty-ga-1994." }
-Write-Host "Scientific structured contract GREEN: homaifar-penalty-ga-1994" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: homaifar-penalty-ga-1994" -ForegroundColor Green # Emit the operation status to the runner log.

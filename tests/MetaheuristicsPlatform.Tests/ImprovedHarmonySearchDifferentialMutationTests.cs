@@ -13,7 +13,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
     public void DescriptorUsesStableIdAndDoi()
     { // Set up the input and exercise the contract under test.
         var optimizer = new ImprovedHarmonySearchDifferentialMutationOptimizer();
-        Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", optimizer.Descriptor.Id);
+        Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
             reference => reference.Doi == "10.1155/2012/147950");
@@ -25,13 +25,13 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ImprovedHarmonySearchDifferentialMutationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 CreateSphere(4), // Use the sphere objective over four decision coordinates.
-                CreateShortParameters(),
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(result.Statistics.Evaluations >= 2);
+        Assert.True(result.Statistics.Evaluations >= 2); // Require the predicate for this scenario to hold.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -49,8 +49,8 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
     { // Set up the input and exercise the contract under test.
         var instance =
             MetaheuristicFactory.Create<ImprovedHarmonySearchDifferentialMutationOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ImprovedHarmonySearchDifferentialMutation);
-        Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", instance.Descriptor.Id);
+                MetaheuristicAlgorithmIds.ImprovedHarmonySearchDifferentialMutation); // Use MetaheuristicAlgorithmIds's improved harmony search differential mutation as an input to Create.
+        Assert.Equal("improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", instance.Descriptor.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,17 +61,17 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
         for (int i = 0; i < 1000; i++)
         { // Process the current item selected by the i index.
             double scaleFactor = 0.6 + (0.4 * random.NextDouble());
-            Assert.InRange(scaleFactor, 0.6, 1.0);
+            Assert.InRange(scaleFactor, 0.6, 1.0); // Verify that the observed value lies within the specified interval.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsRejected()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<NotSupportedException>(() =>
+        Assert.Throws<NotSupportedException>(() => // Check how the operation rejects this invalid input or state.
             new ImprovedHarmonySearchDifferentialMutationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinear(OptimizationSense.Maximize),
-                CreateShortParameters(),
+                CreateLinear(OptimizationSense.Maximize), // Use the value computed by CreateLinear as an input to Optimize.
+                CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 2UL }, // Control the input random stream so repeated runs can be compared.
@@ -82,7 +82,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ImprovedHarmonySearchDifferentialMutationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5), // Use the sphere objective over five decision coordinates.
-            CreateShortParameters(),
+            CreateShortParameters(), // Use the value computed by CreateShortParameters as an input to Optimize.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 998877UL }, // Control the input random stream so repeated runs can be compared.

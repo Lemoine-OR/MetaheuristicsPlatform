@@ -25,7 +25,7 @@ public sealed class TabuSearchHyperHeuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -83,16 +83,16 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
 
             double signed = HyperHeuristicToolkit.SignedImprovement(current.Objective, candidate.Objective, domain.Sense);
             scores[selected] = (1.0 - parameters.LearningRate) * scores[selected] + parameters.LearningRate * Math.Max(0.0, signed); // Store this step's value in the selected entry of scores.
-            if (signed > 0.0) current = candidate;
+            if (signed > 0.0) current = candidate; // Enter this case when the value reaches the upper side of the comparison boundary.
             else tabuUntil[selected] = iteration + parameters.TabuTenure;
 
             if (HyperHeuristicToolkit.Better(
-                    current.Objective,
-                    best.Objective,
+                    current.Objective, // Use current's objective as an input to Better.
+                    best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
-                        current.Solution.Clone(),
+                        current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective);
 
             trace.Add(domain.Heuristics[selected].Id);
@@ -107,10 +107,10 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         int best = -1; double bestValue = double.NegativeInfinity; // Keep the best available while comparing subsequent candidates.
         for (int i = 0; i < scores.Count; i++)
         { // Process the current item selected by the i index.
-            if (tabuUntil[i] > iteration)
+            if (tabuUntil[i] > iteration) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
             double value = scores[i] + exploration * 1e-9 * random.NextDouble();
-            if (value > bestValue) { bestValue = value; best = i; }
+            if (value > bestValue) { bestValue = value; best = i; } // Enter this case when the value reaches the upper side of the comparison boundary.
         } // Finish the current indexed update before advancing i.
         return best >= 0 ? best : random.NextInt32(scores.Count); // Choose the caller-visible result according to the condition below.
     } // Return the selected item or outcome before the caller applies the next update.

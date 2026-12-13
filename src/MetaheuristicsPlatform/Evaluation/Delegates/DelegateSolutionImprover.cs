@@ -12,16 +12,16 @@ public sealed class DelegateSolutionImprover<TSolution> :
     /// Compatibility constructor for mutable reference-type solutions.
     /// </summary>
     public DelegateSolutionImprover( // Compatibility constructor for mutable reference-type solutions.
-        SolutionMutationDelegate<TSolution> improve)
+        SolutionMutationDelegate<TSolution> improve) // Receive the improve through the SolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionImprover.
         ArgumentNullException.ThrowIfNull(improve);
 
-        if (typeof(TSolution).IsValueType)
+        if (typeof(TSolution).IsValueType) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Value-type solutions require RefSolutionMutationDelegate<TSolution> " +
-                "so improved values propagate back to the pipeline.",
-                nameof(improve));
+                "Value-type solutions require RefSolutionMutationDelegate<TSolution> " + // Include this value in the accumulated sum.
+                "so improved values propagate back to the pipeline.", // Include this value in the accumulated sum.
+                nameof(improve)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         _byValueImprove = improve;
@@ -31,12 +31,12 @@ public sealed class DelegateSolutionImprover<TSolution> :
     /// Preferred constructor. Correct for both reference and value types.
     /// </summary>
     public DelegateSolutionImprover( // Preferred constructor. Correct for both reference and value types.
-        RefSolutionMutationDelegate<TSolution> improve)
+        RefSolutionMutationDelegate<TSolution> improve) // Receive the improve through the RefSolutionMutationDelegate<TSolution> contract.
     { // Establish the initial state of DelegateSolutionImprover.
         _byRefImprove =
             improve ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(improve));
+                nameof(improve)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionImprover construction after its initialization steps.
 
     /// <summary>Invokes the supplied improvement callback.</summary>

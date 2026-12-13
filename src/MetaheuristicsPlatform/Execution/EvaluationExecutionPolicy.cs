@@ -23,7 +23,7 @@ public static class EvaluationExecutionPolicy
     { // Prepare the local state needed to produce the result of ShouldParallelize.
         if (candidateCount <= 1 ||
             processorCount <= 1 ||
-            !characteristics.SupportsParallelEvaluation)
+            !characteristics.SupportsParallelEvaluation) // Allow this alternative condition to satisfy the check.
         { // Apply the case selected by the size of the inputs or current state.
             return false;
         } // Finish processing the size-dependent case.
@@ -32,9 +32,9 @@ public static class EvaluationExecutionPolicy
 
         return options.Mode switch
         { // Choose an outcome according to the incoming mode or category.
-            EvaluationExecutionMode.Sequential => false,
-            EvaluationExecutionMode.Parallel => true,
-            EvaluationExecutionMode.Auto =>
+            EvaluationExecutionMode.Sequential => false, // Supply the result associated with this explicit selector value.
+            EvaluationExecutionMode.Parallel => true, // Supply the result associated with this explicit selector value.
+            EvaluationExecutionMode.Auto => // Resolve the result for this explicit selection case.
                 ShouldAutoParallelize(
                     candidateCount, // Use the current candidate count for ShouldAutoParallelize.
                     representationDimension,
@@ -59,35 +59,35 @@ public static class EvaluationExecutionPolicy
     { // Prepare the local state needed to produce the result of ShouldAutoParallelize.
         if (candidateCount <= 1 ||
             processorCount <= 1 ||
-            !characteristics.SupportsParallelEvaluation)
+            !characteristics.SupportsParallelEvaluation) // Allow this alternative condition to satisfy the check.
         { // Apply the case selected by the size of the inputs or current state.
             return false;
         } // Finish processing the size-dependent case.
 
         // Widen before multiplication so the workload estimate survives large batches or dimensions.
         long work =
-            (long)candidateCount *
-            Math.Max(1, representationDimension);
+            (long)candidateCount * // Use this value as a factor in the product.
+            Math.Max(1, representationDimension); // Use this value as a factor in the product.
 
         return characteristics.CostHint switch
         { // Choose an outcome according to the incoming mode or category.
-            EvaluationCostHint.VeryHeavy =>
+            EvaluationCostHint.VeryHeavy => // Resolve the result for this explicit selection case.
                 candidateCount >= 2,
 
-            EvaluationCostHint.Heavy =>
+            EvaluationCostHint.Heavy => // Resolve the result for this explicit selection case.
                 candidateCount >= 2,
 
-            EvaluationCostHint.Medium =>
-                candidateCount >=
-                    Math.Max(8, processorCount) &&
-                work >=
+            EvaluationCostHint.Medium => // Resolve the result for this explicit selection case.
+                candidateCount >= // Use the candidate count on the left side of the range comparison.
+                    Math.Max(8, processorCount) && // Use this value on the right side of the range comparison.
+                work >= // Use the work on the left side of the range comparison.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         512L, // Use this as the first value in the max comparison.
                         64L * processorCount), // Compare against this second value before choosing the max.
 
             EvaluationCostHint.Trivial or
             EvaluationCostHint.Light or
-            EvaluationCostHint.Unknown =>
+            EvaluationCostHint.Unknown => // Resolve the result for this explicit selection case.
                 PsoLikeCheapWorkRule(
                     candidateCount, // Use the current candidate count for PsoLikeCheapWorkRule.
                     work,
@@ -100,7 +100,7 @@ public static class EvaluationExecutionPolicy
     // Require both enough candidates to distribute and enough estimated work to amortize scheduling.
     private static bool PsoLikeCheapWorkRule(
         int candidateCount, // Use the caller's candidate count to scope this operation.
-        long work,
+        long work, // Receive the work through the long contract.
         int processorCount) // Use the caller's processor count to scope this operation.
     { // Prepare the local state needed to produce the result of PsoLikeCheapWorkRule.
         int minimumCandidates =

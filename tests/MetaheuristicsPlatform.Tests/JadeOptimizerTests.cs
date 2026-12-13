@@ -17,14 +17,14 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             Run( // Compute first from the inputs supplied in the following call.
                 seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential,
+                EvaluationExecutionMode.Sequential, // Use EvaluationExecutionMode's sequential as an input to Run.
                 useArchive: true); // Set the use archive input explicitly for Run.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run( // Compute second from the inputs supplied in the following call.
                 seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential,
+                EvaluationExecutionMode.Sequential, // Use EvaluationExecutionMode's sequential as an input to Run.
                 useArchive: true); // Set the use archive input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -43,14 +43,14 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             Run( // Compute sequential from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential,
+                EvaluationExecutionMode.Sequential, // Use EvaluationExecutionMode's sequential as an input to Run.
                 useArchive: true); // Set the use archive input explicitly for Run.
 
         OptimizationResult<double[]> parallel =
             Run( // Compute parallel from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
-                DeExecutionMode.Parallel,
-                EvaluationExecutionMode.Parallel,
+                DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
+                EvaluationExecutionMode.Parallel, // Use EvaluationExecutionMode's parallel as an input to Run.
                 useArchive: true); // Set the use archive input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -66,7 +66,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     [InlineData(true)]
     [InlineData(false)]
     public void OptionalArchiveModesRunAndImproveInitialPopulation(
-        bool useArchive)
+        bool useArchive) // Receive the use archive through the bool contract.
     { // Set up the input and exercise the contract under test.
         const int populationSize = 64;
         const ulong seed = 123456UL;
@@ -114,8 +114,8 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             result.BestFitness < initialBest,
-            $"Expected JADE to improve its exact initial population. " +
-            $"Initial={initialBest:R}; Final={result.BestFitness:R}.");
+            $"Expected JADE to improve its exact initial population. " + // Include this value in the accumulated sum.
+            $"Initial={initialBest:R}; Final={result.BestFitness:R}."); // Include this value in the accumulated sum.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -130,11 +130,11 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
             descriptor.Acronym); // Read the observed result to compare against the expectation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Mechanisms.HasFlag(
+            descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Mechanisms.HasFlag(
+            descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased));
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
@@ -146,13 +146,13 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
 
     private static OptimizationResult<double[]> Run(
         ulong seed, // Use the seed controlling the stochastic sequence supplied by the caller.
-        DeExecutionMode variationMode,
-        EvaluationExecutionMode evaluationMode,
-        bool useArchive)
+        DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
+        EvaluationExecutionMode evaluationMode, // Receive the evaluation mode through the EvaluationExecutionMode contract.
+        bool useArchive) // Receive the use archive through the bool contract.
     { // Prepare the local state needed to produce the result of Run.
         return new JadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
-                CreateSphereProblem(),
+                CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
                 new JadeParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
@@ -203,7 +203,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
-                streams.Get(target),
+                streams.Get(target), // Use the value computed by Get as an input to Sample.
                 candidate); // Use the candidate solution when determining the next selection.
 
             double fitness = // Compute the fitness data once for the operations that follow.
@@ -227,7 +227,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -236,8 +236,8 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.
                     sum += // Accumulate this contribution in the running sum.
-                        position[i] *
-                        position[i];
+                        position[i] * // Use this value as a factor in the product.
+                        position[i]; // Use this value as a factor in the product.
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.

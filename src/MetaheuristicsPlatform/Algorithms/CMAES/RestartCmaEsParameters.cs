@@ -54,64 +54,64 @@ public sealed class RestartCmaEsParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (InitialPopulationSize < 0)
+        if (InitialPopulationSize < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(InitialPopulationSize));
+            throw new ArgumentOutOfRangeException(nameof(InitialPopulationSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (InitialPopulationSize == 1)
-        { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(InitialPopulationSize),
-                "Restart CMA-ES requires population size zero or at least two.");
-        } // Continue into the operation only when the guard permits it.
-
-        if (MaximumRestarts < 0 || MaximumRestarts > 20)
-        { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumRestarts));
-        } // Continue into the operation only when the guard permits it.
-
-        if (MaximumGenerationsPerRestart <= 0)
+        if (InitialPopulationSize == 1) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumGenerationsPerRestart));
+                nameof(InitialPopulationSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "Restart CMA-ES requires population size zero or at least two."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(PopulationMultiplier) ||
+        if (MaximumRestarts < 0 || MaximumRestarts > 20) // Reject the invalid input or state before the remaining operation can use it.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException(nameof(MaximumRestarts)); // Stop this path and report the exception instead of returning a partial result.
+        } // Continue into the operation only when the guard permits it.
+
+        if (MaximumGenerationsPerRestart <= 0) // Reject the invalid input or state before the remaining operation can use it.
+        { // Stop at the input or state boundary when the preceding guard fails.
+            throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
+                nameof(MaximumGenerationsPerRestart)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+        } // Continue into the operation only when the guard permits it.
+
+        if (!double.IsFinite(PopulationMultiplier) || // Reject the invalid input or state before the remaining operation can use it.
             PopulationMultiplier <= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(PopulationMultiplier));
+            throw new ArgumentOutOfRangeException(nameof(PopulationMultiplier)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (InitialStepSize.HasValue &&
-            (!double.IsFinite(InitialStepSize.Value) ||
+        if (InitialStepSize.HasValue && // Reject the invalid input or state before the remaining operation can use it.
+            (!double.IsFinite(InitialStepSize.Value) || // Require this additional condition before taking the guarded path.
              InitialStepSize.Value <= 0.0))
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(InitialStepSize));
+            throw new ArgumentOutOfRangeException(nameof(InitialStepSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(MinimumCovarianceEigenvalue) ||
+        if (!double.IsFinite(MinimumCovarianceEigenvalue) || // Reject the invalid input or state before the remaining operation can use it.
             MinimumCovarianceEigenvalue <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumCovarianceEigenvalue));
+                nameof(MinimumCovarianceEigenvalue)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(RestartConditionNumberThreshold) ||
+        if (!double.IsFinite(RestartConditionNumberThreshold) || // Reject the invalid input or state before the remaining operation can use it.
             RestartConditionNumberThreshold <= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(RestartConditionNumberThreshold));
+                nameof(RestartConditionNumberThreshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (InitialMean is not null)
         { // Use the optional input only after verifying that it was supplied.
             for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
             { // Process the current item selected by the i index.
-                if (!double.IsFinite(InitialMean[i]))
+                if (!double.IsFinite(InitialMean[i])) // Reject the invalid input or state before the remaining operation can use it.
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                        nameof(InitialMean),
+                        nameof(InitialMean), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                         $"InitialMean[{i}] must be finite.");
                 } // Keep the validation failure inside the guard condition.
             } // Finish the current indexed update before advancing i.

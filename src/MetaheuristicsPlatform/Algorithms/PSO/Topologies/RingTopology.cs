@@ -15,9 +15,9 @@ public sealed class RingTopology : IPsoTopology
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public RingTopology(int radius = 1, bool includeSelf = true) // Creates the communication topology with the supplied structure.
     { // Establish the initial state of RingTopology.
-        if (radius <= 0)
+        if (radius <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(radius));
+            throw new ArgumentOutOfRangeException(nameof(radius)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         Radius = radius;

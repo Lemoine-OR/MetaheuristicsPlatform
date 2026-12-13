@@ -33,11 +33,11 @@ public sealed class ShadeParameterAdaptationPolicy :
         double initialMemoryValue = 0.5, // Value assigned to the adaptation memory before any feedback.
         double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of ShadeParameterAdaptationPolicy.
-        if (!double.IsFinite(distributionScale) ||
+        if (!double.IsFinite(distributionScale) || // Reject the invalid input or state before the remaining operation can use it.
             distributionScale <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(distributionScale));
+                nameof(distributionScale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         _memory =
@@ -87,8 +87,8 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         var initial =
             new DeControlParameters( // Construct the value used for initial before invoking its consumers.
-                _memory.GetDifferentialWeight(0),
-                _memory.GetCrossoverProbability(0));
+                _memory.GetDifferentialWeight(0), // Use the value computed by GetDifferentialWeight as an input to DeControlParameters.
+                _memory.GetCrossoverProbability(0)); // Use the value computed by GetCrossoverProbability as an input to DeControlParameters.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
@@ -118,7 +118,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
         for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize; // Keep this pass within the range ending at context.ActivePopulationSize.
@@ -152,20 +152,20 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             do
             { // Attempt the work before checking whether another pass is needed.
-                f =
+                f = // Replace the f with the value returned by SampleCauchy.
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
                         memoryF,
                         DistributionScale);
             } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
-                   double.IsNaN(f));
+                   double.IsNaN(f)); // Allow this alternative condition to satisfy the check.
 
             if (f > 1.0 ||
-                double.IsPositiveInfinity(f))
-            {
+                double.IsPositiveInfinity(f)) // Allow this alternative condition to satisfy the check.
+            { // Keep the work that depends on this condition within the guarded path.
                 f = 1.0;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             var trial =
                 new DeControlParameters( // Construct the value used for the proposed trial representation before invoking its consumers.
@@ -191,14 +191,14 @@ public sealed class ShadeParameterAdaptationPolicy :
 
         ValidateActivePopulation(
             buffers, // Pass the search workspace to ValidateActivePopulation.
-            context.ActivePopulationSize);
+            context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
-        if (feedback.Length !=
+        if (feedback.Length != // Reject the invalid input or state before the remaining operation can use it.
             context.ActivePopulationSize)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Feedback length must match the active population size.",
-                nameof(feedback));
+                "Feedback length must match the active population size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         double totalImprovement = 0.0;
@@ -211,42 +211,42 @@ public sealed class ShadeParameterAdaptationPolicy :
             ref readonly DeSelectionFeedback item =
                 ref feedback[target];
 
-            if (item.TargetIndex != target)
+            if (item.TargetIndex != target) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Selection feedback must be ordered by target index.",
-                    nameof(feedback));
+                    "Selection feedback must be ordered by target index.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             if (!item.Accepted)
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
-            if (!double.IsFinite(item.Improvement) ||
+            if (!double.IsFinite(item.Improvement) || // Reject the invalid input or state before the remaining operation can use it.
                 item.Improvement <= 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "A strict successful SHADE trial must have a positive finite improvement.",
-                    nameof(feedback));
+                    "A strict successful SHADE trial must have a positive finite improvement.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(feedback)); // Use the value computed by nameof as an input to ArgumentException.
             } // Keep the validation failure inside the guard condition.
 
-            totalImprovement +=
+            totalImprovement += // Accumulate this contribution in the total improvement.
                 item.Improvement;
 
             successCount++; // Advance the success count before processing the next candidate.
         } // Finish the current indexed update before advancing target.
 
-        if (successCount == 0)
+        if (successCount == 0) // Apply the case that requires these values to match.
         { // Apply the case selected by the size of the inputs or current state.
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
-        if (!double.IsFinite(totalImprovement) ||
+        if (!double.IsFinite(totalImprovement) || // Reject the invalid input or state before the remaining operation can use it.
             totalImprovement <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "SHADE success weights require positive finite total improvement.");
+                "SHADE success weights require positive finite total improvement."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
         double weightedCr = 0.0;
@@ -261,13 +261,13 @@ public sealed class ShadeParameterAdaptationPolicy :
                 ref feedback[target];
 
             if (!item.Accepted)
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
             double weight =
-                item.Improvement /
-                totalImprovement;
+                item.Improvement / // Use this value as the numerator.
+                totalImprovement; // Use this denominator to scale the numerator.
 
             DeControlParameters successful =
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
@@ -279,19 +279,19 @@ public sealed class ShadeParameterAdaptationPolicy :
             double cr =
                 successful.CrossoverProbability;
 
-            weightedCr +=
+            weightedCr += // Accumulate this contribution in the weighted cr.
                 weight * cr; // Use the configured weight data in the multiplicative term.
 
-            weightedFSquared +=
+            weightedFSquared += // Accumulate this contribution in the weighted fsquared.
                 weight * f * f; // Use the configured weight data in the multiplicative term.
 
-            weightedF +=
+            weightedF += // Accumulate this contribution in the weighted f.
                 weight * f; // Use the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing target.
 
         double weightedLehmerF =
-            weightedFSquared /
-            weightedF;
+            weightedFSquared / // Use the weighted fsquared as the numerator.
+            weightedF; // Use this denominator to scale the numerator.
 
         _memory.Update(
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -308,11 +308,11 @@ public sealed class ShadeParameterAdaptationPolicy :
         DeParameterBuffers buffers, // Use the search workspace supplied by the caller.
         int activePopulationSize) // Use the caller's active population size to scope this operation.
     { // Check the preconditions handled by ValidateActivePopulation.
-        if (activePopulationSize <= 0 ||
+        if (activePopulationSize <= 0 || // Reject the invalid input or state before the remaining operation can use it.
             activePopulationSize > buffers.Capacity)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(activePopulationSize));
+                nameof(activePopulationSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ShadeParameterAdaptationPolicy.

@@ -21,8 +21,8 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Families.HasFlag(
-                MetaheuristicFamily.Other));
+            optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Other)); // Use MetaheuristicFamily's other as an input to HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -43,18 +43,18 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
             }; // Keep the completed fixture settings together as one input.
 
         double expectedAtOne =
-            0.01 +
-            ((0.99 - 0.01) / 100.0);
+            0.01 + // Include this value in the accumulated sum.
+            ((0.99 - 0.01) / 100.0); // Include this value in the accumulated sum.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedAtOne, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentRate(1), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.99, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentRate(100), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -66,12 +66,12 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
                 .Select(static property => property.Name)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        Assert.DoesNotContain(
+        Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
             names,
-            name =>
+            name => // Supply a callback that the enclosing operation invokes with its current input.
                 name.Contains(
                     "Bandwidth",
-                    StringComparison.OrdinalIgnoreCase));
+                    StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -79,7 +79,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new GlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
@@ -112,7 +112,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(2),
+                CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                 new GlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
@@ -142,8 +142,8 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new GlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Maximize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
                 new GlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
@@ -190,7 +190,7 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
     [Fact] // Run this scenario once with its fixed fixture.
     public void InvalidParBoundsAreRejected()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new GlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
@@ -211,25 +211,25 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
     { // Set up the input and exercise the contract under test.
         HarmonySearchOptimizer canonical =
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.HarmonySearch);
+                MetaheuristicAlgorithmIds.HarmonySearch); // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
 
         ImprovedHarmonySearchOptimizer improved =
             MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ImprovedHarmonySearch);
+                MetaheuristicAlgorithmIds.ImprovedHarmonySearch); // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
 
         GlobalBestHarmonySearchOptimizer globalBest = // Compute the global best solution once for the operations that follow.
             MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.GlobalBestHarmonySearch);
+                MetaheuristicAlgorithmIds.GlobalBestHarmonySearch); // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
 
-        Assert.NotEqual(
+        Assert.NotEqual( // Check that the result differs from the excluded value.
             canonical.Descriptor.Id,
             improved.Descriptor.Id);
 
-        Assert.NotEqual(
+        Assert.NotEqual( // Check that the result differs from the excluded value.
             canonical.Descriptor.Id,
             globalBest.Descriptor.Id);
 
-        Assert.NotEqual(
+        Assert.NotEqual( // Check that the result differs from the excluded value.
             improved.Descriptor.Id,
             globalBest.Descriptor.Id);
     } // End the scenario after all assertions have been evaluated.
@@ -279,8 +279,8 @@ public sealed class GlobalBestHarmonySearchTests // Group the scenarios that exe
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

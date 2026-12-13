@@ -72,4 +72,4 @@ foreach($demonId in @(
     } # Continue only with the expected number of matches.
 }
 
-Write-Host "Late Acceptance validation passed: final Burke-Bykov LAHC executable; distinct Demon identities remain separately cataloged." -ForegroundColor Green
+Write-Host "Late Acceptance validation passed: final Burke-Bykov LAHC executable; distinct Demon identities remain separately cataloged." -ForegroundColor Green # Emit the operation status to the runner log.

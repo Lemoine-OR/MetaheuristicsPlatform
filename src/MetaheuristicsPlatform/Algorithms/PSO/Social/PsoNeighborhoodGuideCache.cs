@@ -10,21 +10,21 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 internal static class PsoNeighborhoodGuideCache
 { // Keep the implementation and owned state for PsoNeighborhoodGuideCache within this type.
     internal static void Fill(
-        int[] guides,
+        int[] guides, // Receive the guides through the int[] contract.
         PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
-        IPsoTopology topology,
-        PsoExecutionOptions execution,
+        IPsoTopology topology, // Receive the topology through the IPsoTopology contract.
+        PsoExecutionOptions execution, // Receive the execution through the PsoExecutionOptions contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for Fill to the current operation.
-        if (guides.Length != context.SwarmSize)
+        if (guides.Length != context.SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Guide buffer length must equal swarm size.",
-                nameof(guides));
+                "Guide buffer length must equal swarm size.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(guides)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         if (topology is FullyConnectedTopology)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             int globalBest = 0; // Initialize the global best solution before accumulating contributions.
             double globalBestFitness =
                 context.GetPersonalBestFitness(0);
@@ -46,18 +46,18 @@ internal static class PsoNeighborhoodGuideCache
                 } // Keep the improvement update within the successful comparison branch.
             } // Finish the current indexed update before advancing particle.
 
-            Array.Fill(
+            Array.Fill( // Initialize the selected region with a uniform value.
                 guides,
                 globalBest); // Pass the global best solution to Fill.
 
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         PsoRangeExecutor.ForParticles(
-            context.SwarmSize,
+            context.SwarmSize, // Use context's swarm size as an input to ForParticles.
             context.Dimension, // Pass the number of decision coordinates to ForParticles.
             execution,
-            (start, end) =>
+            (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int particle = start; // Process the particle at the current swarm index.
                      particle < end; // Keep this pass within the range ending at end.

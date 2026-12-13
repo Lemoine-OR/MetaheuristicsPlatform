@@ -21,8 +21,8 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Families.HasFlag(
-                MetaheuristicFamily.Other));
+            optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Other)); // Use MetaheuristicFamily's other as an input to HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -36,7 +36,7 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new HarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
@@ -69,7 +69,7 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new HarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(2),
+                CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
@@ -99,8 +99,8 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new HarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Maximize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
@@ -144,12 +144,12 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.All( // Apply the property being tested to every returned element.
-            result.BestSolution,
-            coordinate =>
+            result.BestSolution, // Use result's best solution as an input to All.
+            coordinate => // Supply a callback that the enclosing operation invokes with its current input.
                 Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                     coordinate,
                     -5.0,
-                    5.0));
+                    5.0)); // Use this fixed numeric input at argument 3 of InRange.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -211,7 +211,7 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         HarmonySearchOptimizer optimizer =
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.HarmonySearch);
+                MetaheuristicAlgorithmIds.HarmonySearch); // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             optimizer);
@@ -262,8 +262,8 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

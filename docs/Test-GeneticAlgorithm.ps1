@@ -39,19 +39,19 @@ if([version]([string]$version.version) -lt [version]"0.41.0") { # Check the repo
     throw "Genetic Algorithm validation: expected version 0.41.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @( # Resolve this input relative to the repository before testing its content.
         "genetic-algorithm-generational" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @( # Resolve this input relative to the repository before testing its content.
         "genetic-algorithm-generational", # Require this specific source or documentation marker in the checked file.
         "GenerationalGeneticAlgorithmOptimizer<TSolution>", # Require this specific source or documentation marker in the checked file.
         "10.1007/978-3-662-05094-1_3" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmContracts.cs" @( # Resolve this input relative to the repository before testing its content.
         "IGeneticPopulationInitializer", # Require this specific source or documentation marker in the checked file.
         "IGeneticParentSelectionMethod", # Require this specific source or documentation marker in the checked file.
@@ -63,14 +63,14 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "DelegateGeneticMutationMethod" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\TournamentGeneticParentSelectionMethod.cs" @( # Resolve this input relative to the repository before testing its content.
         "TournamentSize", # Require this specific source or documentation marker in the checked file.
         "sampling with replacement", # Require this specific source or documentation marker in the checked file.
         "sense.IsBetter" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GenerationalGeneticAlgorithmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "MetaheuristicAlgorithmIds.GeneticAlgorithm", # Require this specific source or documentation marker in the checked file.
         "CopyElites", # Require this specific source or documentation marker in the checked file.
@@ -82,14 +82,14 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "context.CompleteIteration" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "10.1007/978-3-662-05094-1_3", # Require the recorded publication DOI to remain present.
         "10.1007/BF00175354", # Require the recorded publication DOI to remain present.
         "10.1162/EVCO.1996.4.4.361" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\GeneticAlgorithmTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "TournamentSelectionHonorsMinimization", # Require this specific source or documentation marker in the checked file.
         "TournamentSelectionHonorsMaximization", # Require this specific source or documentation marker in the checked file.
@@ -111,7 +111,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $ga =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
-        Where-Object id -eq "genetic-algorithm-generational"
+        Where-Object id -eq "genetic-algorithm-generational" # Keep only the entries matching the following predicate.
     ) # Finish collecting the inputs for the next operation.
 
 if($ga.Count -ne 1) { # Check the number of matching entries before using the result.
@@ -126,7 +126,7 @@ if([string]$ga[0].doi -ne "10.1007/978-3-662-05094-1_3") { # Check the stated va
     throw "Genetic Algorithm validation: principal DOI mismatch." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\genetic-algorithm-generational.md" @( # Resolve this input relative to the repository before testing its content.
         "@page genetic_algorithm_generational", # Require this specific source or documentation marker in the checked file.
         "## General description", # Require an overview of the algorithm.
@@ -149,6 +149,6 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1162/EVCO.1996.4.4.361" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Genetic Algorithm validation passed: generic fixed-size generational GA + tournament selection + representation-specific crossover/mutation + optional elitism + stable registration ID." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

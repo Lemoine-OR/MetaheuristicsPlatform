@@ -93,4 +93,4 @@ if([int]$catalog.implementedCount -ne 4 -or [int]$catalog.reviewedDeferredCount 
     throw "Demon-Based Acceptance validation: acceptance catalog counts must be 4 implemented / 4 deferred." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host "Demon-Based Acceptance validation passed: conserved Creutz/Talbi credit-energy controller executable; ILS credit-reset and Zimmermann-Salamon ensemble lineages remain distinct; Wood-Downs variants are documented without fabricated DOI metadata." -ForegroundColor Green
+Write-Host "Demon-Based Acceptance validation passed: conserved Creutz/Talbi credit-energy controller executable; ILS credit-reset and Zimmermann-Salamon ensemble lineages remain distinct; Wood-Downs variants are documented without fabricated DOI metadata." -ForegroundColor Green # Emit the operation status to the runner log.

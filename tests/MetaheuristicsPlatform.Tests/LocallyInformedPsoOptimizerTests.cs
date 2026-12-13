@@ -18,7 +18,7 @@ public sealed class LocallyInformedPsoOptimizerTests // Group the scenarios that
                     -1.0, // Apply the same lower endpoint to every decision coordinate.
                     1.0), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                static x =>
+                static x => // Supply a callback that the enclosing operation invokes with its current input.
                     Math.Sin(3.0 * Math.PI * x[0]) * // Compute the problem definition using the operation and inputs below.
                     Math.Sin(3.0 * Math.PI * x[0]) + // Compute the problem definition using the operation and inputs below.
                     Math.Sin(3.0 * Math.PI * x[1]) * // Compute the problem definition using the operation and inputs below.
@@ -47,14 +47,14 @@ public sealed class LocallyInformedPsoOptimizerTests // Group the scenarios that
         for (int i = 0; i < result.Optima.Count; i++) // Select the first optimum of each unordered pair.
         for (int j = i + 1; j < result.Optima.Count; j++) // Visit only later optima to avoid duplicate pairs and self-comparison.
             Assert.True( // Require the predicate below to hold for the resulting state.
-                MultimodalDistance(
+                MultimodalDistance( // Use this value on the left side of the range comparison.
                     result.Optima[i].Solution,
                     result.Optima[j].Solution) > 0.0); // Check the two reported solutions are at positive distance.
     } // End the scenario after all assertions have been evaluated.
 
     private static double MultimodalDistance(
-        IReadOnlyList<double> first,
-        IReadOnlyList<double> second)
+        IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of MultimodalDistance.
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 

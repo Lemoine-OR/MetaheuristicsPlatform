@@ -19,8 +19,8 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 8.0, 9.0, 7.0);
 
-        Assert.True(policy.ShouldAccept(in context, random));
-        Assert.Equal(0, random.NextDoubleCalls);
+        Assert.True(policy.ShouldAccept(in context, random)); // Require the predicate for this scenario to hold.
+        Assert.Equal(0, random.NextDoubleCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,7 +32,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 2, 10.0, 9.0, 5.0);
 
-        Assert.True(policy.ShouldAccept(in context, new FixedRandomSource()));
+        Assert.True(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -42,7 +42,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 9.0, 11.0, 8.0);
 
-        Assert.False(policy.ShouldAccept(in context, new FixedRandomSource()));
+        Assert.False(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -51,10 +51,10 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         var policy = new LateAcceptancePolicy(1, 10.0);
 
         policy.CompleteTransition(OptimizationSense.Minimize, 12.0);
-        Assert.Equal(10.0, policy.CurrentReference);
+        Assert.Equal(10.0, policy.CurrentReference); // Compare the observed result with the fixture's expectation.
 
         policy.CompleteTransition(OptimizationSense.Minimize, 8.0);
-        Assert.Equal(8.0, policy.CurrentReference);
+        Assert.Equal(8.0, policy.CurrentReference); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -64,12 +64,12 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         var context = new TrajectoryAcceptanceContext(
             OptimizationSense.Maximize, 1, 12.0, 11.0, 14.0);
 
-        Assert.True(policy.ShouldAccept(in context, new FixedRandomSource()));
+        Assert.True(policy.ShouldAccept(in context, new FixedRandomSource())); // Require the predicate for this scenario to hold.
 
         var rejected = new TrajectoryAcceptanceContext(
             OptimizationSense.Maximize, 2, 12.0, 9.0, 14.0);
 
-        Assert.False(policy.ShouldAccept(in rejected, new FixedRandomSource()));
+        Assert.False(policy.ShouldAccept(in rejected, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -82,8 +82,8 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         var worsening = new TrajectoryAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 10.1, 9.0);
 
-        Assert.True(policy.ShouldAccept(in improving, new FixedRandomSource()));
-        Assert.False(policy.ShouldAccept(in worsening, new FixedRandomSource()));
+        Assert.True(policy.ShouldAccept(in improving, new FixedRandomSource())); // Require the predicate for this scenario to hold.
+        Assert.False(policy.ShouldAccept(in worsening, new FixedRandomSource())); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -103,9 +103,9 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0, result.BestSolution);
-        Assert.Equal(0, op.ApplyCalls);
-        Assert.Equal(0, op.UndoCalls);
+        Assert.Equal(0, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, op.ApplyCalls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, op.UndoCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -116,10 +116,10 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
             MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing); // Read the observed result to compare against the expectation.
 
         var entry = MetaheuristicCatalog.GetRequired(
-            MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing);
+            MetaheuristicAlgorithmIds.LateAcceptanceHillClimbing); // Use MetaheuristicAlgorithmIds's late acceptance hill climbing as an input to GetRequired.
 
-        Assert.True(entry.RequiresComposition);
-        Assert.Equal("10.1016/j.ejor.2016.07.012", entry.Doi);
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
+        Assert.Equal("10.1016/j.ejor.2016.07.012", entry.Doi); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -182,7 +182,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         public bool TryEvaluateCandidateObjective(
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in int move,
+            in int move, // Receive the move through the int contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.

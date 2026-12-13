@@ -13,9 +13,9 @@ public sealed class ComprehensiveLearningPsoScientificTests // Group the scenari
     public void DescriptorFactoryAndDoiUseCanonicalIdentity()
     { // Set up the input and exercise the contract under test.
         var optimizer = new ComprehensiveLearningParticleSwarmOptimizer();
-        Assert.Equal(MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm, optimizer.Descriptor.Id);
-        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2005.857610");
-        Assert.NotNull(MetaheuristicFactory.Create<ComprehensiveLearningParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm));
+        Assert.Equal(MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm, optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.Contains(optimizer.Descriptor.References, reference => reference.Doi == "10.1109/TEVC.2005.857610"); // Require the expected evidence within the returned sequence or text.
+        Assert.NotNull(MetaheuristicFactory.Create<ComprehensiveLearningParticleSwarmOptimizer>(MetaheuristicAlgorithmIds.ComprehensiveLearningParticleSwarm)); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -33,15 +33,15 @@ public sealed class ComprehensiveLearningPsoScientificTests // Group the scenari
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublishedLearningProbabilityAndInertiaEndpointsArePreserved()
     { // Set up the input and exercise the contract under test.
-        Assert.Equal(0.05, ComprehensiveLearningPsoSchedule.LearningProbability(0, 40), 12);
-        Assert.Equal(0.50, ComprehensiveLearningPsoSchedule.LearningProbability(39, 40), 12);
-        Assert.Equal(0.90, ComprehensiveLearningPsoSchedule.InertiaWeight(0, 100, 0.9, 0.4), 12);
-        Assert.Equal(0.40, ComprehensiveLearningPsoSchedule.InertiaWeight(100, 100, 0.9, 0.4), 12);
+        Assert.Equal(0.05, ComprehensiveLearningPsoSchedule.LearningProbability(0, 40), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.50, ComprehensiveLearningPsoSchedule.LearningProbability(39, 40), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.90, ComprehensiveLearningPsoSchedule.InertiaWeight(0, 100, 0.9, 0.4), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.40, ComprehensiveLearningPsoSchedule.InertiaWeight(100, 100, 0.9, 0.4), 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new ComprehensiveLearningParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-            CreateSphere(6),
+            CreateSphere(6), // Use the value computed by CreateSphere as an input to Optimize.
             new ComprehensiveLearningPsoParameters { SwarmSize = 6, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.

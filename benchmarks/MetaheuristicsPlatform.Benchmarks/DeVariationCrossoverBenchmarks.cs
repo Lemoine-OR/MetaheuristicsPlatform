@@ -30,15 +30,15 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double SequentialVariation() =>
         Run(
-            DeExecutionMode.Sequential);
+            DeExecutionMode.Sequential); // Use DeExecutionMode's sequential as an input to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double ParallelVariation() =>
         Run(
-            DeExecutionMode.Parallel);
+            DeExecutionMode.Parallel); // Use DeExecutionMode's parallel as an input to Run.
 
     private double Run(
-        DeExecutionMode variationMode)
+        DeExecutionMode variationMode) // Receive the variation mode through the DeExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         OptimizationResult<double[]> result =
             _optimizer.Optimize( // Compute result from the inputs supplied in the following call.
@@ -73,7 +73,7 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
-                });
+                }); // Complete the initialized argument before invoking the surrounding operation.
 
         return result.BestFitness; // Return the best recorded fitness to the caller.
     } // End Run after resolving its result or failure path.
@@ -86,7 +86,7 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -95,8 +95,8 @@ public class DeVariationCrossoverBenchmarks // Keep the benchmark operation with
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.
                     sum += // Accumulate this contribution in the running sum.
-                        position[i] *
-                        position[i];
+                        position[i] * // Use this value as a factor in the product.
+                        position[i]; // Use this value as a factor in the product.
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.

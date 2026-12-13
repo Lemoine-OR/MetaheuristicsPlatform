@@ -26,23 +26,23 @@ public sealed class PsoExecutionOptions
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (MaxDegreeOfParallelism == 0 ||
+        if (MaxDegreeOfParallelism == 0 || // Reject the invalid input or state before the remaining operation can use it.
             MaxDegreeOfParallelism < -1)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaxDegreeOfParallelism));
+                nameof(MaxDegreeOfParallelism)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MinimumParallelWork < 0)
+        if (MinimumParallelWork < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MinimumParallelWork));
+                nameof(MinimumParallelWork)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (RangesPerWorker <= 0)
+        if (RangesPerWorker <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(RangesPerWorker));
+                nameof(RangesPerWorker)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -64,16 +64,16 @@ public sealed class PsoExecutionOptions
 
         return Mode switch
         { // Choose an outcome according to the incoming mode or category.
-            PsoExecutionMode.Sequential => false,
-            PsoExecutionMode.Parallel => true,
-            PsoExecutionMode.Auto =>
+            PsoExecutionMode.Sequential => false, // Supply the result associated with this explicit selector value.
+            PsoExecutionMode.Parallel => true, // Supply the result associated with this explicit selector value.
+            PsoExecutionMode.Auto => // Resolve the result for this explicit selection case.
                 MinimumParallelWork > 0
-                    ? (long)particleCount * dimension >=
-                        MinimumParallelWork
-                    : PsoAutoExecutionPolicy.ShouldParallelize(
+                    ? (long)particleCount * dimension >= // Use this value when the preceding condition holds.
+                        MinimumParallelWork // Use the minimum parallel work on the right side of the range comparison.
+                    : PsoAutoExecutionPolicy.ShouldParallelize( // Use this alternative when the preceding condition fails.
                         particleCount, // Pass the number of particles in the swarm to ShouldParallelize.
                         dimension, // Pass the number of decision coordinates to ShouldParallelize.
-                        Environment.ProcessorCount),
+                        Environment.ProcessorCount), // Use Environment's processor count as an input to ShouldParallelize.
             _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
     } // End ShouldParallelize after resolving its result or failure path.

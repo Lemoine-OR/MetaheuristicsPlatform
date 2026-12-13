@@ -18,15 +18,15 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         double reference) => // The reference objective in the comparison.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize =>
+            OptimizationSense.Minimize => // Resolve the result for this explicit selection case.
                 candidate < reference,
 
-            OptimizationSense.Maximize =>
+            OptimizationSense.Maximize => // Resolve the result for this explicit selection case.
                 candidate > reference,
 
             _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(sense))
+                    nameof(sense)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         };
 
     /// <summary>Tests whether the candidate has the same objective as the reference.</summary>
@@ -52,17 +52,17 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         double degradation =
             sense switch
             { // Choose an outcome according to the incoming mode or category.
-                OptimizationSense.Minimize =>
-                    candidateObjective -
+                OptimizationSense.Minimize => // Resolve the result for this explicit selection case.
+                    candidateObjective - // Use the proposed candidate objective as the starting value of the difference.
                     currentObjective, // Use the incumbent objective as the reference being subtracted.
 
-                OptimizationSense.Maximize =>
-                    currentObjective -
+                OptimizationSense.Maximize => // Resolve the result for this explicit selection case.
+                    currentObjective - // Use the incumbent objective as the starting value of the difference.
                     candidateObjective, // Use the proposed candidate objective as the reference being subtracted.
 
                 _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                        nameof(sense))
+                        nameof(sense)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
             };
 
         return Math.Max( // Return the result of the operation configured by the following arguments.
@@ -93,10 +93,10 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         if (IsEqual(
                 candidate, // Pass the candidate solution to IsEqual.
                 current)) // Pass the incumbent solution to IsEqual.
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return
                 TrajectoryTransitionQuality.Equal;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return
             TrajectoryTransitionQuality.Worsening;

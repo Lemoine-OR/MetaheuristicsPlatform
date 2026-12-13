@@ -46,7 +46,7 @@ public sealed class KneaOptimizer :
         IRandomSource random = // Resolve the random source used by the operations that follow.
             MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
                 options, // Use the configured execution controls when building the requested state or component.
-                out ulong seed);
+                out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
@@ -59,8 +59,8 @@ public sealed class KneaOptimizer :
 
         double mutationProbability =
             parameters.MutationProbability < 0 // Resolve mutation probability using the condition that selects the appropriate value.
-                ? 1.0 / problem.SearchSpace.Dimension
-                : parameters.MutationProbability;
+                ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+                : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -77,8 +77,8 @@ public sealed class KneaOptimizer :
             List<MoCandidate> offspring =
                 new(parameters.PopulationSize); // Construct the value used for offspring before invoking its consumers.
 
-            while (offspring.Count <
-                   parameters.PopulationSize)
+            while (offspring.Count < // Recheck the continuation condition before performing another pass.
+                   parameters.PopulationSize) // Use the configured population size on the right side of the range comparison.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     population[
@@ -94,8 +94,8 @@ public sealed class KneaOptimizer :
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                        first.Position,
-                        second.Position,
+                        first.Position, // Use first's position as an input to SbxChild.
+                        second.Position, // Use second's position as an input to SbxChild.
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -111,7 +111,7 @@ public sealed class KneaOptimizer :
                 problem.SearchSpace.Clamp(child);
 
                 offspring.Add(
-                    MultiobjectiveToolkit.Evaluate(
+                    MultiobjectiveToolkit.Evaluate( // Use the value computed by Evaluate as an input to Add.
                         problem, // Supply the problem definition to the evaluation operation.
                         child,
                         ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
@@ -120,8 +120,8 @@ public sealed class KneaOptimizer :
             List<MoCandidate> union =
                 new(population.Count + offspring.Count); // Construct the value used for union before invoking its consumers.
 
-            union.AddRange(population);
-            union.AddRange(offspring);
+            union.AddRange(population); // Append the supplied group of entries in one operation.
+            union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
             population = // Update the parent population for the current search step.
                 EnvironmentalSelection(
@@ -133,19 +133,19 @@ public sealed class KneaOptimizer :
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(
+            MultiobjectiveToolkit.ResultFront( // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
                 population, // Pass the parent population to ResultFront.
-                problem.ObjectiveSenses),
+                problem.ObjectiveSenses), // Use problem's objective senses as an input to ResultFront.
             evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
             parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
             seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> EnvironmentalSelection(
-        IReadOnlyList<MoCandidate> candidates,
-        int size,
-        int neighbors,
-        double preference,
+        IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
+        int size, // Receive the size through the int contract.
+        int neighbors, // Receive the neighbors through the int contract.
+        double preference, // Receive the preference through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of EnvironmentalSelection.
         List<List<MoCandidate>> fronts =
@@ -155,11 +155,11 @@ public sealed class KneaOptimizer :
 
         List<MoCandidate> selected = new(size);
 
-        foreach (List<MoCandidate> front in fronts)
+        foreach (List<MoCandidate> front in fronts) // Process each front from the supplied sequence.
         { // Handle the current front from the input sequence.
-            if (selected.Count + front.Count <= size)
+            if (selected.Count + front.Count <= size) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Apply the case selected by the size of the inputs or current state.
-                selected.AddRange(front);
+                selected.AddRange(front); // Append the supplied group of entries in one operation.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
@@ -169,8 +169,8 @@ public sealed class KneaOptimizer :
                 preference,
                 senses); // Supply the directions for the objective coordinates to the evaluation operation.
 
-            selected.AddRange(
-                front
+            selected.AddRange( // Append the supplied group of entries in one operation.
+                front // Use the value computed by Take as an input to AddRange.
                     .OrderBy(candidate => candidate.Fitness)
                     .ThenByDescending(candidate => candidate.Crowding)
                     .Take(size - selected.Count));
@@ -184,9 +184,9 @@ public sealed class KneaOptimizer :
     } // End EnvironmentalSelection after resolving its result or failure path.
 
     private static void AssignKneeFitness(
-        IReadOnlyList<MoCandidate> candidates,
-        int neighbors,
-        double preference,
+        IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
+        int neighbors, // Receive the neighbors through the int contract.
+        double preference, // Receive the preference through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignKneeFitness to the current operation.
         MultiobjectiveToolkit.SortFronts(
@@ -219,10 +219,10 @@ public sealed class KneaOptimizer :
                 Enumerable.Range(0, candidates.Count)
                     .Where(index => index != i)
                     .OrderBy(
-                        index =>
+                        index => // Supply a callback that the enclosing operation invokes with its current input.
                             Euclidean(
-                                normalized[i],
-                                normalized[index]))
+                                normalized[i], // Pass the selected entry from normalized to Euclidean.
+                                normalized[index])) // Pass the selected entry from normalized to Euclidean.
                     .Take(neighborCount)
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -231,20 +231,20 @@ public sealed class KneaOptimizer :
 
             double localGain = 0.0;
 
-            foreach (int neighbor in nearest)
+            foreach (int neighbor in nearest) // Process each neighbor from the supplied sequence.
             { // Handle the current neighbor from the input sequence.
                 double neighborConvergence =
                     normalized[neighbor].Sum();
 
-                if (convergence >
-                    neighborConvergence)
+                if (convergence > // Enter this case when the value reaches the upper side of the comparison boundary.
+                    neighborConvergence) // Use the neighbor convergence on the right side of the range comparison.
                     knee = false;
 
-                localGain +=
+                localGain += // Accumulate this contribution in the local gain.
                     Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         0.0, // Use this as the first value in the max comparison.
                         neighborConvergence - // Compare against this second value before choosing the max.
-                        convergence);
+                        convergence); // Subtract the convergence from the first term.
             } // Finish the current neighbor before advancing the sequence.
 
             localGain /=
@@ -254,21 +254,21 @@ public sealed class KneaOptimizer :
 
             double kneeBonus =
                 knee // Resolve knee bonus using the condition that selects the appropriate value.
-                    ? 1.0 + localGain
-                    : 0.0;
+                    ? 1.0 + localGain // Use this value when the preceding condition holds.
+                    : 0.0; // Use this alternative when the preceding condition fails.
 
-            candidates[i].Fitness =
-                candidates[i].Rank +
-                (1.0 - preference) *
-                convergence -
-                preference *
-                kneeBonus;
+            candidates[i].Fitness = // Update the fitness on the existing instance.
+                candidates[i].Rank + // Include this value in the accumulated sum.
+                (1.0 - preference) * // Use this value as a factor in the product.
+                convergence - // Use the convergence as a factor in the product.
+                preference * // Use the preference as a factor in the product.
+                kneeBonus; // Use the knee bonus as a factor in the product.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AssignKneeFitness completes.
 
     private static double Euclidean(
-        ReadOnlySpan<double> first,
-        ReadOnlySpan<double> second)
+        ReadOnlySpan<double> first, // Receive the first through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> second) // Receive the second through the ReadOnlySpan<double> contract.
     { // Prepare the local state needed to produce the result of Euclidean.
         double sum = 0.0; // Initialize the running sum before accumulating contributions.
 

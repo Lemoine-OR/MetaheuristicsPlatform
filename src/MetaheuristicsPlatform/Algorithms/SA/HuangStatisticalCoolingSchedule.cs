@@ -18,12 +18,12 @@ public sealed class HuangStatisticalCoolingSchedule :
     public HuangStatisticalCoolingSchedule( // Initializes the component with the supplied settings.
         double lambda = 0.6) // Configured scale parameter of the Huang cooling law.
     { // Establish the initial state of HuangStatisticalCoolingSchedule.
-        if (!double.IsFinite(lambda) ||
+        if (!double.IsFinite(lambda) || // Reject the invalid input or state before the remaining operation can use it.
             lambda <= 0.0 ||
             lambda > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(lambda));
+                nameof(lambda)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Lambda = lambda;
@@ -46,36 +46,36 @@ public sealed class HuangStatisticalCoolingSchedule :
             RequireStandardDeviation( // Compute sigma from the inputs supplied in the following call.
                 in context); // Pass the context carrying run state and services to RequireStandardDeviation.
 
-        if (sigma == 0.0)
-        {
+        if (sigma == 0.0) // Apply the case that requires these values to match.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return 0.0;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return
-            context.CurrentTemperature *
-            Math.Exp(
-                -Lambda *
-                context.CurrentTemperature /
-                sigma);
+            context.CurrentTemperature * // Use this value as a factor in the product.
+            Math.Exp( // Use this value as a factor in the product.
+                -Lambda * // Use this value as a factor in the product.
+                context.CurrentTemperature / // Use this value as a factor in the product.
+                sigma); // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static double RequireStandardDeviation(
         in SimulatedAnnealingCoolingContext context) // Use the context carrying run state and services supplied by the caller.
     { // Prepare the local state needed to produce the result of RequireStandardDeviation.
-        if (context.LevelObjectiveSamples < 2)
+        if (context.LevelObjectiveSamples < 2) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Huang cooling requires at least two objective samples in the completed temperature level.");
+                "Huang cooling requires at least two objective samples in the completed temperature level."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         double variance =
             context.LevelObjectiveVariance;
 
-        if (!double.IsFinite(variance) ||
+        if (!double.IsFinite(variance) || // Reject the invalid input or state before the remaining operation can use it.
             variance < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Huang cooling requires a finite non-negative level objective variance.");
+                "Huang cooling requires a finite non-negative level objective variance."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
         return

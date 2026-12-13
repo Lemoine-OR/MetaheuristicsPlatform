@@ -24,11 +24,11 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         T[] firstChild = (T[])firstParent.Clone();
         T[] secondChild = (T[])secondParent.Clone();
 
-        if (firstParent.Length < 2)
+        if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
 
         int cut =
-            random.NextInt32(1, firstParent.Length);
+            random.NextInt32(1, firstParent.Length); // Draw an integer from the current random source.
 
         for (int index = cut;
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
@@ -42,18 +42,18 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
     } // End Crossover after resolving its result or failure path.
 
     internal static void ValidateParents(
-        T[] firstParent,
-        T[] secondParent,
+        T[] firstParent, // Receive the first parent through the T[] contract.
+        T[] secondParent, // Receive the second parent through the T[] contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Check the preconditions handled by ValidateParents.
         ArgumentNullException.ThrowIfNull(firstParent);
         ArgumentNullException.ThrowIfNull(secondParent);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (firstParent.Length != secondParent.Length)
+        if (firstParent.Length != secondParent.Length) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Sequence crossover requires parents with equal lengths.");
+                "Sequence crossover requires parents with equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up OnePointGeneticCrossoverMethod.
@@ -82,11 +82,11 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         T[] firstChild = (T[])firstParent.Clone();
         T[] secondChild = (T[])secondParent.Clone();
 
-        if (firstParent.Length < 2)
+        if (firstParent.Length < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             return new(firstChild, secondChild); // Package the values below in the result type declared by this method.
 
         int left =
-            random.NextInt32(firstParent.Length - 1);
+            random.NextInt32(firstParent.Length - 1); // Draw an integer from the current random source.
 
         int right =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
@@ -115,11 +115,11 @@ public sealed class UniformGeneticCrossoverMethod<T> :
     public UniformGeneticCrossoverMethod( // Initializes the component with the supplied settings.
         double exchangeProbability = 0.5) // Probability of exchanging a coordinate between parents.
     { // Establish the initial state of UniformGeneticCrossoverMethod.
-        if (!double.IsFinite(exchangeProbability) ||
+        if (!double.IsFinite(exchangeProbability) || // Reject the invalid input or state before the remaining operation can use it.
             exchangeProbability < 0.0 ||
             exchangeProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(exchangeProbability));
+            throw new ArgumentOutOfRangeException(nameof(exchangeProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         ExchangeProbability = exchangeProbability;
@@ -152,11 +152,11 @@ public sealed class UniformGeneticCrossoverMethod<T> :
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (random.NextDouble() < ExchangeProbability)
-            {
+            if (random.NextDouble() < ExchangeProbability) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 firstChild[index] = secondParent[index]; // Store this step's value in the selected entry of firstChild.
                 secondChild[index] = firstParent[index]; // Store this step's value in the selected entry of secondChild.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing index.
 
         return new(firstChild, secondChild); // Package the values below in the result type declared by this method.

@@ -59,7 +59,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("Species-based PSO requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("Species-based PSO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -76,7 +76,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
             double width = upper[d] - lower[d];
-            diagonal += width * width;
+            diagonal += width * width; // Accumulate this contribution in the diagonal.
         } // Finish the current indexed update before advancing d.
         double speciesRadius = Math.Sqrt(diagonal) * parameters.SpeciesRadiusFraction;
 
@@ -94,8 +94,8 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double vmax =
-                    (upper[d] - lower[d]) *
-                    parameters.InitialVelocityRangeFraction;
+                    (upper[d] - lower[d]) * // Use this value as a factor in the product.
+                    parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
                 velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                     (2.0 * context.Random.NextDouble() - 1.0) * vmax;
@@ -135,12 +135,12 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
                 { // Process the current item selected by the d index.
                     velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                         parameters.InertiaWeight * velocities[particle][d] +
-                        parameters.CognitiveCoefficient *
-                            context.Random.NextDouble() *
-                            (personalBest[particle][d] - positions[particle][d]) +
-                        parameters.SocialCoefficient *
-                            context.Random.NextDouble() *
-                            (personalBest[seed][d] - positions[particle][d]);
+                        parameters.CognitiveCoefficient * // Use this value as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (personalBest[particle][d] - positions[particle][d]) + // Use this value as a factor in the product.
+                        parameters.SocialCoefficient * // Use this value as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (personalBest[seed][d] - positions[particle][d]); // Use this value as a factor in the product.
 
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
@@ -170,7 +170,7 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumSpeciesPsoIterations",
                 "The configured species-based PSO iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -196,6 +196,6 @@ public sealed class SpeciesBasedParticleSwarmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("Species-based PSO requires finite objective values.");
+            throw new InvalidOperationException("Species-based PSO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up SpeciesBasedParticleSwarmOptimizer.

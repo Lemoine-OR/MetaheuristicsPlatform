@@ -3,7 +3,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO;
 /// <summary>Lightweight PSO-specific state exposed to callbacks/stopping rules.</summary>
 public readonly record struct PsoIterationState(
     int SwarmSize, // Use the caller's swarm size to scope this operation.
-    int Dimension,
-    string TopologyId,
-    string InfluencePolicyId,
-    string VelocityDynamicsId);
+    int Dimension, // Receive the dimension through the int contract.
+    string TopologyId, // Receive the topology id through the string contract.
+    string InfluencePolicyId, // Receive the influence policy id through the string contract.
+    string VelocityDynamicsId); // Receive the velocity dynamics id through the string contract.

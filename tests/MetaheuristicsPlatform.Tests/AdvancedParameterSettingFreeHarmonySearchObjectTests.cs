@@ -40,15 +40,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         const int dimension = 32;
 
         double argument =
-            10.0 -
-            (10.0 * ((lossMean - 0.0) / (lossStart - 0.0))) -
-            (5.0 / Math.Log(dimension));
+            10.0 - // Use this value as the starting value of the difference.
+            (10.0 * ((lossMean - 0.0) / (lossStart - 0.0))) - // Subtract this value from the first term.
+            (5.0 / Math.Log(dimension)); // Subtract this value from the first term.
 
         double expected =
-            0.5 +
-            (0.5 /
-             (1.0 +
-              Math.Exp(-argument)));
+            0.5 + // Include this value in the accumulated sum.
+            (0.5 / // Include this value in the accumulated sum.
+             (1.0 + // Use this denominator to scale the numerator.
+              Math.Exp(-argument))); // Include this value in the accumulated sum.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
@@ -56,7 +56,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 lossMean,
                 lossStart,
                 dimension), // Pass the number of decision coordinates to GetObjectHarmonyMemoryConsiderationRate.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -65,9 +65,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         const double hmcr = 0.8;
 
         double expected =
-            hmcr /
-            (1.0 +
-             Math.Exp(
+            hmcr / // Use the hmcr as the numerator.
+            (1.0 + // Use this denominator to scale the numerator.
+             Math.Exp( // Include this value in the accumulated sum.
                  -((4.0 / 32.0) - 2.0)));
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -75,8 +75,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
             AdvancedParameterSettingFreeHarmonySearchObjectParameters // Read the observed result to compare against the expectation.
                 .GetPitchAdjustmentRate(
                     hmcr,
-                    32),
-            12);
+                    32), // Use this fixed numeric input at argument 2 of GetPitchAdjustmentRate.
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -94,7 +94,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 previousBlockMean: 8.0, // Set the previous block mean input explicitly for GetAdaptiveBandwidthFraction.
                 currentBlockMean: 7.9, // Set the current block mean input explicitly for GetAdaptiveBandwidthFraction.
                 lossStart: 10.0), // Set the loss start input explicitly for GetAdaptiveBandwidthFraction.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -107,10 +107,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
             }; // Keep the completed fixture settings together as one input.
 
         double expected =
-            (1.0 -
-             ((10.0 - 8.0) /
-              10.0)) *
-            0.1;
+            (1.0 - // Use this value as a factor in the product.
+             ((10.0 - 8.0) / // Subtract this value from the first term.
+              10.0)) * // Use this denominator to scale the numerator.
+            0.1; // Use this value as a factor in the product.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
@@ -118,7 +118,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 previousBlockMean: 8.00001, // Set the previous block mean input explicitly for GetAdaptiveBandwidthFraction.
                 currentBlockMean: 8.0, // Set the current block mean input explicitly for GetAdaptiveBandwidthFraction.
                 lossStart: 10.0), // Set the loss start input explicitly for GetAdaptiveBandwidthFraction.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -136,18 +136,18 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
                 lossMean: 5.0, // Set the loss mean input explicitly for GetObjectHarmonyMemoryConsiderationRate.
                 lossStart: 10.0, // Set the loss start input explicitly for GetObjectHarmonyMemoryConsiderationRate.
                 dimension: 1), // Set the dimension input explicitly for GetObjectHarmonyMemoryConsiderationRate.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaximizationIsRejectedBecausePublishedEquationIsForMinimum()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<NotSupportedException>(
+        Assert.Throws<NotSupportedException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
                     .Optimize( // Measure or verify the production search with the configured fixture.
-                        CreateLinearProblem(
-                            OptimizationSense.Maximize),
+                        CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                            OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
                         new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                         { // Supply the configuration values before the constructed object is used.
                             TargetObjective = 0.0, // Set the constructed object's target objective before using it.
@@ -167,7 +167,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
-                    CreateConstantProblem(
+                    CreateConstantProblem( // Use the value computed by CreateConstantProblem as an input to Optimize.
                         value: 0.0), // Set the value input explicitly for CreateConstantProblem.
                     new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                     { // Supply the configuration values before the constructed object is used.
@@ -218,33 +218,33 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         string[] ids =
         [ // Provide the following sequence in the order expected by its consumer.
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.HarmonySearch).Descriptor.Id,
+                MetaheuristicAlgorithmIds.HarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
             MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ImprovedHarmonySearch).Descriptor.Id,
+                MetaheuristicAlgorithmIds.ImprovedHarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
             MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.GlobalBestHarmonySearch).Descriptor.Id,
+                MetaheuristicAlgorithmIds.GlobalBestHarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
             MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch).Descriptor.Id,
+                MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's self adaptive global best harmony search as an input to Create.
             MetaheuristicFactory.Create<NovelGlobalHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch).Descriptor.Id,
+                MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's novel global harmony search as an input to Create.
             MetaheuristicFactory.Create<ParameterSettingFreeHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch).Descriptor.Id,
+                MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's parameter setting free harmony search as an input to Create.
             MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchIterationOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchIteration).Descriptor.Id,
+                MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchIteration).Descriptor.Id, // Use MetaheuristicAlgorithmIds's advanced parameter setting free harmony search iteration as an input to Create.
             MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchObjectOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchObject).Descriptor.Id
+                MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchObject).Descriptor.Id // Use MetaheuristicAlgorithmIds's advanced parameter setting free harmony search object as an input to Create.
         ];
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             8, // Supply the expected value from the fixture's contract.
             ids.Distinct( // Read the observed result to compare against the expectation.
-                StringComparer.Ordinal).Count());
+                StringComparer.Ordinal).Count()); // Use StringComparer's ordinal as an input to Distinct.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
             .Optimize( // Measure or verify the production search with the configured fixture.
-                CreateShiftedSphere(
+                CreateShiftedSphere( // Use the value computed by CreateShiftedSphere as an input to Optimize.
                     dimension: 5, // Set the dimension input explicitly for CreateShiftedSphere.
                     offset: 100.0), // Set the offset input explicitly for CreateShiftedSphere.
                 new AdvancedParameterSettingFreeHarmonySearchObjectParameters
@@ -262,19 +262,19 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
 
     private static ContinuousOptimizationProblem CreateShiftedSphere(
         int dimension, // Size the constructed representation for this many coordinates.
-        double offset) =>
+        double offset) => // Receive the offset through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 dimension, // Pass the number of decision coordinates to Uniform.
                 -5.0, // Apply the same lower endpoint to every decision coordinate.
                 5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            x =>
-                offset +
-                Sphere(x));
+            x => // Supply a callback that the enclosing operation invokes with its current input.
+                offset + // Include the offset in the accumulated sum.
+                Sphere(x)); // Include this value in the accumulated sum.
 
     private static ContinuousOptimizationProblem CreateConstantProblem(
-        double value) =>
+        double value) => // Receive the value through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                 2, // Size this bounded fixture to the required number of coordinates.
@@ -303,8 +303,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.

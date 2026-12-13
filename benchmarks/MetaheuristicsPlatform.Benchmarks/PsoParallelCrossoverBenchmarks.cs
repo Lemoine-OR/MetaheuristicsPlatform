@@ -38,7 +38,7 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                static position =>
+                static position => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -51,8 +51,8 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
                 },
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
-        _sequential = Create(PsoExecutionMode.Sequential);
-        _parallel = Create(PsoExecutionMode.Parallel);
+        _sequential = Create(PsoExecutionMode.Sequential); // Replace the sequential with the value returned by Create.
+        _parallel = Create(PsoExecutionMode.Parallel); // Replace the parallel with the value returned by Create.
 
         _runtime = new OptimizationOptions
         { // Supply the configuration values before the constructed object is used.

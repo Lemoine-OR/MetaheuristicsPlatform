@@ -59,14 +59,14 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Exploratory Harmony Search requires ISpanContinuousOptimizationProblem.");
+                "Exploratory Harmony Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new InvalidOperationException("Positive dimension required.");
+            throw new InvalidOperationException("Positive dimension required."); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         int harmonyMemorySize = parameters.HarmonyMemorySize;
@@ -157,10 +157,10 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                 problem.Sense.IsBetter(candidateObjective, replacedObjective);
 
             if (replacedWorst)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
                 objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = FindBestIndex(objectiveValues, problem.Sense); // Refresh the best index before downstream comparisons or updates.
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
@@ -188,7 +188,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumExploratoryHarmonySearchImprovisations",
                 "The configured scientific Harmony Search improvisation limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -196,13 +196,13 @@ public sealed class ExploratoryHarmonySearchOptimizer :
 
 
     private static void ImproviseHarmony(
-        double[][] harmonyMemory,
+        double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         double[] objectiveValues, // Use the objective coordinates supplied by the caller.
-        Span<double> destination,
+        Span<double> destination, // Receive the destination through the Span<double> contract.
         ExploratoryHarmonySearchParameters parameters, // Use the method-specific settings supplied by the caller.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        int improvisation)
+        int improvisation) // Receive the improvisation through the int contract.
     { // Limit intermediate state for ImproviseHarmony to the current operation.
         _ = objectiveValues;
         _ = improvisation;
@@ -212,13 +212,13 @@ public sealed class ExploratoryHarmonySearchOptimizer :
 
         for (int coordinate = 0; coordinate < destination.Length; coordinate++) // Visit each element of destination in index order.
         { // Process the current item selected by the coordinate index.
-            if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate)
+            if (random.NextDouble() < parameters.HarmonyMemoryConsiderationRate) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 int source = random.NextInt32(harmonyMemory.Length);
                 double value = harmonyMemory[source][coordinate];
 
-                if (random.NextDouble() < parameters.PitchAdjustmentRate)
-                {
+                if (random.NextDouble() < parameters.PitchAdjustmentRate) // Enter this case when the value reaches the lower side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     double mean = 0.0; // Initialize the current mean before accumulating contributions.
                     for (int h = 0; h < harmonyMemory.Length; h++) // Visit each element of harmonyMemory in index order.
                     { // Process the current item selected by the h index.
@@ -230,19 +230,19 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                     for (int h = 0; h < harmonyMemory.Length; h++) // Visit each element of harmonyMemory in index order.
                     { // Process the current item selected by the h index.
                         double delta = harmonyMemory[h][coordinate] - mean;
-                        variance += delta * delta;
+                        variance += delta * delta; // Accumulate this contribution in the variance.
                     } // Finish the current indexed update before advancing h.
                     variance /= harmonyMemory.Length;
 
                     double fw =
-                        parameters.StandardDeviationMultiplier *
-                        Math.Sqrt(variance);
+                        parameters.StandardDeviationMultiplier * // Use this value as a factor in the product.
+                        Math.Sqrt(variance); // Take the square root after computing the supplied expression.
 
-                    value +=
-                        (random.NextDouble() < 0.5 ? -1.0 : 1.0) *
-                        random.NextDouble() *
-                        fw;
-                }
+                    value += // Accumulate this contribution in the value.
+                        (random.NextDouble() < 0.5 ? -1.0 : 1.0) * // Use this value as a factor in the product.
+                        random.NextDouble() * // Draw the stochastic input from the current random source.
+                        fw; // Use this value as a factor in the product.
+                } // Rejoin the enclosing operation after handling this condition.
 
                 destination[coordinate] = value; // Store this step's value in the selected entry of destination.
             } // Finish the selected case before the common continuation.
@@ -250,8 +250,8 @@ public sealed class ExploratoryHarmonySearchOptimizer :
             { // Handle the complementary case after the preceding condition failed.
                 destination[coordinate] = // Store this step's value in the selected entry of destination.
                     lower[coordinate] + // Include the indexed entry from the lower bound as an additive contribution.
-                    random.NextDouble() *
-                    (upper[coordinate] - lower[coordinate]);
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (upper[coordinate] - lower[coordinate]); // Use this value as a factor in the product.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing coordinate.
 
@@ -294,7 +294,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Harmony Search variant requires finite objective values.");
+                "Harmony Search variant requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 

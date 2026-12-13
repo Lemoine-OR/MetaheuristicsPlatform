@@ -8,34 +8,34 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES;
 internal static class CmaEsSymmetricEigenSolver
 { // Keep the implementation and owned state for CmaEsSymmetricEigenSolver within this type.
     public static double Decompose(
-        ReadOnlySpan<double> matrix,
+        ReadOnlySpan<double> matrix, // Receive the matrix through the ReadOnlySpan<double> contract.
         int dimension, // Use the coordinate count of the representation processed by this operation.
-        double minimumEigenvalue,
-        Span<double> eigenvectors,
-        Span<double> axisScales)
+        double minimumEigenvalue, // Receive the minimum eigenvalue through the double contract.
+        Span<double> eigenvectors, // Receive the eigenvectors through the Span<double> contract.
+        Span<double> axisScales) // Receive the axis scales through the Span<double> contract.
     { // Prepare the local state needed to produce the result of Decompose.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(dimension));
+            throw new ArgumentOutOfRangeException(nameof(dimension)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (matrix.Length != dimension * dimension ||
+        if (matrix.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             eigenvectors.Length != dimension * dimension ||
             axisScales.Length != dimension)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "CMA-ES eigensolver buffer dimensions are inconsistent.");
+                "CMA-ES eigensolver buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         const int maximumStackDimension = 32;
         bool useStack = dimension <= maximumStackDimension;
         Span<double> a = useStack
-            ? stackalloc double[matrix.Length]
-            : matrix.ToArray();
+            ? stackalloc double[matrix.Length] // Use this value when the preceding condition holds.
+            : matrix.ToArray(); // Use this alternative when the preceding condition fails.
         if (useStack)
-            matrix.CopyTo(a);
+            matrix.CopyTo(a); // Transfer the values in source order into the selected destination.
 
-        eigenvectors.Clear();
+        eigenvectors.Clear(); // Discard the previous contents before this storage is reused.
 
         for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
@@ -65,7 +65,7 @@ internal static class CmaEsSymmetricEigenSolver
                     int pq = pOffset + q;
                     double apq = a[pq];
 
-                    offDiagonalMax =
+                    offDiagonalMax = // Replace the off diagonal max with the value returned by Max.
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             offDiagonalMax, // Use this as the first value in the max comparison.
                             Math.Abs(apq)); // Compare against this second value before choosing the max.
@@ -79,28 +79,28 @@ internal static class CmaEsSymmetricEigenSolver
                                 minimumEigenvalue, // Use this as the first value in the max comparison.
                                 Math.Abs(app * aqq))); // Compare against this second value before choosing the max.
 
-                    if (Math.Abs(apq) <=
+                    if (Math.Abs(apq) <= // Enter this case when the value reaches the lower side of the comparison boundary.
                         1e-14 * Math.Max(1.0, scale))
-                    {
+                    { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
-                    }
+                    } // Process only entries that survive this filter.
 
                     double tau =
-                        (aqq - app) /
-                        (2.0 * apq);
+                        (aqq - app) / // Use this value as the numerator.
+                        (2.0 * apq); // Use this denominator to scale the numerator.
 
                     double t =
                         tau >= 0.0
-                            ? 1.0 /
-                              (tau +
-                               Math.Sqrt(1.0 + (tau * tau)))
-                            : -1.0 /
-                              (-tau +
-                               Math.Sqrt(1.0 + (tau * tau)));
+                            ? 1.0 / // Use this value when the preceding condition holds.
+                              (tau + // Use this denominator to scale the numerator.
+                               Math.Sqrt(1.0 + (tau * tau))) // Take the square root after computing the supplied expression.
+                            : -1.0 / // Use this alternative when the preceding condition fails.
+                              (-tau + // Use this denominator to scale the numerator.
+                               Math.Sqrt(1.0 + (tau * tau))); // Take the square root after computing the supplied expression.
 
                     double c =
-                        1.0 /
-                        Math.Sqrt(1.0 + (t * t));
+                        1.0 / // Use this value as the numerator.
+                        Math.Sqrt(1.0 + (t * t)); // Take the square root after computing the supplied expression.
 
                     double s =
                         t * c;
@@ -122,9 +122,9 @@ internal static class CmaEsSymmetricEigenSolver
                          r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
                     {
                         if (r == p || r == q)
-                        {
+                        { // Exclude the current entry from the rest of this iteration.
                             continue; // Leave this entry out of the remaining work for the current pass.
-                        }
+                        } // Process only entries that survive this filter.
 
                         int rp = rowOffset + p;
                         int rq = rowOffset + q;
@@ -158,10 +158,10 @@ internal static class CmaEsSymmetricEigenSolver
                 } // Finish the current indexed update before advancing q.
             } // Finish the current indexed update before advancing p.
 
-            if (offDiagonalMax <= 1e-14)
-            {
+            if (offDiagonalMax <= 1e-14) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 break; // End the current traversal once this branch establishes its outcome.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing sweep.
 
         double minEigenvalue =
@@ -175,60 +175,60 @@ internal static class CmaEsSymmetricEigenSolver
             double eigenvalue =
                 a[(i * dimension) + i];
 
-            if (!double.IsFinite(eigenvalue))
+            if (!double.IsFinite(eigenvalue)) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "CMA-ES covariance eigendecomposition produced a non-finite eigenvalue.");
+                    "CMA-ES covariance eigendecomposition produced a non-finite eigenvalue."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
-            eigenvalue =
+            eigenvalue = // Replace the eigenvalue with the value returned by Max.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     minimumEigenvalue, // Use this as the first value in the max comparison.
                     eigenvalue); // Compare against this second value before choosing the max.
 
-            minEigenvalue =
+            minEigenvalue = // Replace the min eigenvalue with the value returned by Min.
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     minEigenvalue, // Use this as the first value in the min comparison.
                     eigenvalue); // Compare against this second value before choosing the min.
 
-            maxEigenvalue =
+            maxEigenvalue = // Replace the max eigenvalue with the value returned by Max.
                 Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     maxEigenvalue, // Use this as the first value in the max comparison.
                     eigenvalue); // Compare against this second value before choosing the max.
 
             axisScales[i] = // Store this step's value in the selected entry of axisScales.
-                Math.Sqrt(eigenvalue);
+                Math.Sqrt(eigenvalue); // Take the square root after computing the supplied expression.
         } // Finish the current indexed update before advancing i.
 
         return
-            maxEigenvalue /
-            minEigenvalue;
+            maxEigenvalue / // Use the max eigenvalue as the numerator.
+            minEigenvalue; // Use this denominator to scale the numerator.
     } // End Decompose after resolving its result or failure path.
 
     public static void ReconstructPositiveDefinite(
-        ReadOnlySpan<double> eigenvectors,
-        ReadOnlySpan<double> axisScales,
-        Span<double> matrix)
+        ReadOnlySpan<double> eigenvectors, // Receive the eigenvectors through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
+        Span<double> matrix) // Receive the matrix through the Span<double> contract.
     { // Limit intermediate state for ReconstructPositiveDefinite to the current operation.
         int dimension =
             axisScales.Length;
 
-        if (eigenvectors.Length != dimension * dimension ||
+        if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             matrix.Length != dimension * dimension)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "CMA-ES reconstruction buffer dimensions are inconsistent.");
+                "CMA-ES reconstruction buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        matrix.Clear();
+        matrix.Clear(); // Discard the previous contents before this storage is reused.
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension; // Keep this pass within the range ending at dimension.
              column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
             double eigenvalue =
-                axisScales[column] *
-                axisScales[column];
+                axisScales[column] * // Use this value as a factor in the product.
+                axisScales[column]; // Use this value as a factor in the product.
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension; // Keep this pass within the range ending at dimension.
@@ -236,31 +236,31 @@ internal static class CmaEsSymmetricEigenSolver
             { // Process the current item selected by the row index.
                 double vr =
                     eigenvectors[
-                        (row * dimension) +
-                        column];
+                        (row * dimension) + // Include this value in the accumulated sum.
+                        column]; // Include the column in the accumulated sum.
 
                 for (int other = 0;
                      other <= row; // Keep this pass within the range ending at row.
                      other++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the other index.
                     double value =
-                        matrix[
-                            (row * dimension) +
-                            other] +
-                        (eigenvalue *
-                         vr *
-                         eigenvectors[
-                             (other * dimension) +
-                             column]);
+                        matrix[ // Include this value in the accumulated sum.
+                            (row * dimension) + // Include this value in the accumulated sum.
+                            other] + // Include the other in the accumulated sum.
+                        (eigenvalue * // Include this value in the accumulated sum.
+                         vr * // Use this value as a factor in the product.
+                         eigenvectors[ // Use this value as a factor in the product.
+                             (other * dimension) + // Include this value in the accumulated sum.
+                             column]); // Include the column in the accumulated sum.
 
                     matrix[ // Store this step's value in the selected entry of matrix.
-                        (row * dimension) +
-                        other] =
+                        (row * dimension) + // Include this value in the accumulated sum.
+                        other] = // Include the other in the accumulated sum.
                         value;
 
                     matrix[ // Store this step's value in the selected entry of matrix.
-                        (other * dimension) +
-                        row] =
+                        (other * dimension) + // Include this value in the accumulated sum.
+                        row] = // Include the row in the accumulated sum.
                         value;
                 } // Finish the current indexed update before advancing other.
             } // Finish the current indexed update before advancing row.
@@ -268,60 +268,60 @@ internal static class CmaEsSymmetricEigenSolver
     } // Return control to the caller after ReconstructPositiveDefinite completes.
 
     public static void Transform(
-        ReadOnlySpan<double> eigenvectors,
-        ReadOnlySpan<double> axisScales,
-        ReadOnlySpan<double> standardNormal,
-        Span<double> destination)
+        ReadOnlySpan<double> eigenvectors, // Receive the eigenvectors through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> standardNormal, // Receive the standard normal through the ReadOnlySpan<double> contract.
+        Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Limit intermediate state for Transform to the current operation.
         int dimension =
             axisScales.Length;
 
-        if (eigenvectors.Length != dimension * dimension ||
+        if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             standardNormal.Length != dimension ||
             destination.Length != dimension)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "CMA-ES transform buffer dimensions are inconsistent.");
+                "CMA-ES transform buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        destination.Clear();
+        destination.Clear(); // Discard the previous contents before this storage is reused.
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension; // Keep this pass within the range ending at dimension.
              column++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the column index.
             double scaled =
-                axisScales[column] *
-                standardNormal[column];
+                axisScales[column] * // Use this value as a factor in the product.
+                standardNormal[column]; // Use this value as a factor in the product.
 
             for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension; // Keep this pass within the range ending at dimension.
                  row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
                 destination[row] += // Accumulate the contribution in the selected entry of destination.
-                    eigenvectors[
-                        (row * dimension) +
-                        column] *
-                    scaled;
+                    eigenvectors[ // Use this value as a factor in the product.
+                        (row * dimension) + // Include this value in the accumulated sum.
+                        column] * // Include the column in the accumulated sum.
+                    scaled; // Use the scaled as a factor in the product.
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
     } // Return control to the caller after Transform completes.
 
     public static void ApplyInverseSquareRoot(
-        ReadOnlySpan<double> eigenvectors,
-        ReadOnlySpan<double> axisScales,
-        ReadOnlySpan<double> vector,
-        Span<double> destination)
+        ReadOnlySpan<double> eigenvectors, // Receive the eigenvectors through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> axisScales, // Receive the axis scales through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> vector, // Receive the vector through the ReadOnlySpan<double> contract.
+        Span<double> destination) // Receive the destination through the Span<double> contract.
     { // Apply the proposed operation to the supplied candidate or state.
         int dimension =
             axisScales.Length;
 
-        if (eigenvectors.Length != dimension * dimension ||
+        if (eigenvectors.Length != dimension * dimension || // Reject the invalid input or state before the remaining operation can use it.
             vector.Length != dimension ||
             destination.Length != dimension)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "CMA-ES inverse-square-root buffer dimensions are inconsistent.");
+                "CMA-ES inverse-square-root buffer dimensions are inconsistent."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         double[] projected =
@@ -337,19 +337,19 @@ internal static class CmaEsSymmetricEigenSolver
                  row < dimension; // Keep this pass within the range ending at dimension.
                  row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
-                dot +=
-                    eigenvectors[
-                        (row * dimension) +
-                        column] *
-                    vector[row];
+                dot += // Accumulate this contribution in the dot.
+                    eigenvectors[ // Use this value as a factor in the product.
+                        (row * dimension) + // Include this value in the accumulated sum.
+                        column] * // Include the column in the accumulated sum.
+                    vector[row]; // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing row.
 
             projected[column] = // Store this step's value in the selected entry of projected.
-                dot /
-                axisScales[column];
+                dot / // Use the dot as the numerator.
+                axisScales[column]; // Use this denominator to scale the numerator.
         } // Finish the current indexed update before advancing column.
 
-        destination.Clear();
+        destination.Clear(); // Discard the previous contents before this storage is reused.
 
         for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension; // Keep this pass within the range ending at dimension.
@@ -363,10 +363,10 @@ internal static class CmaEsSymmetricEigenSolver
                  row++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the row index.
                 destination[row] += // Accumulate the contribution in the selected entry of destination.
-                    eigenvectors[
-                        (row * dimension) +
-                        column] *
-                    coefficient;
+                    eigenvectors[ // Use this value as a factor in the product.
+                        (row * dimension) + // Include this value in the accumulated sum.
+                        column] * // Include the column in the accumulated sum.
+                    coefficient; // Use the coefficient as a factor in the product.
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
     } // End the update before the surrounding search consumes the resulting state.

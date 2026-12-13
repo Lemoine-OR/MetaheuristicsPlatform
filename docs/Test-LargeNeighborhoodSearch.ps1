@@ -8,7 +8,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 function Read-Utf8([string]$Relative) { # Resolve an input relative to the configured root and read it as UTF-8.
     $path =
-        Join-Path $Root $Relative
+        Join-Path $Root $Relative # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "Large Neighborhood Search validation: missing '$Relative'." # Report the missing path as a validation failure.
@@ -45,7 +45,7 @@ foreach ($relative in @(
     } # Continue only after the required path has been found.
 }
 
-$source =
+$source = # Keep the current input text available for the checks or transformations below.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchOptimizer.cs"
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -154,7 +154,7 @@ if ([int]$components.implementedCount -ne 3 -or
 $ids =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $components.entries |
-        ForEach-Object {
+        ForEach-Object { # Apply the following mapping to each pipeline input.
             [string]$_.id
         }
     ) # Finish collecting the inputs for the next operation.
@@ -187,6 +187,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
     "Large Neighborhood Search validation passed: generic destroy/repair composition, strict acceptance, exact incomplete-cycle accounting and ALNS separation." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

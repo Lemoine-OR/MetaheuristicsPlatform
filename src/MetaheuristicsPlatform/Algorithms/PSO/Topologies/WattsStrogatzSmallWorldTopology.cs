@@ -23,16 +23,16 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         double rewiringProbability = 0.1, // Probability of rewiring an eligible edge.
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of WattsStrogatzSmallWorldTopology.
-        if (neighborhoodSize <= 0 || (neighborhoodSize & 1) != 0)
+        if (neighborhoodSize <= 0 || (neighborhoodSize & 1) != 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(neighborhoodSize),
-                "Neighborhood size must be a positive even integer.");
+                nameof(neighborhoodSize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "Neighborhood size must be a positive even integer."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (rewiringProbability is < 0.0 or > 1.0)
+        if (rewiringProbability is < 0.0 or > 1.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(rewiringProbability));
+            throw new ArgumentOutOfRangeException(nameof(rewiringProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         NeighborhoodSize = neighborhoodSize;
@@ -68,10 +68,10 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
 
         int n = context.SwarmSize;
 
-        if (NeighborhoodSize >= n)
+        if (NeighborhoodSize >= n) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Neighborhood size must be smaller than swarm size.");
+                "Neighborhood size must be smaller than swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         HashSet<ulong> edges = [];
@@ -94,27 +94,27 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                 ulong original = UndirectedGraphBuilder.Encode(i, originalTarget);
 
                 if (!edges.Contains(original) ||
-                    random.NextDouble() >= RewiringProbability)
-                {
+                    random.NextDouble() >= RewiringProbability) // Draw the stochastic input from the current random source.
+                { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this item out when it fails the membership criterion above.
-                }
+                } // Process only entries that survive this filter.
 
                 List<int> candidates = [];
                 for (int candidate = 0; candidate < n; candidate++)
                 { // Process the current item selected by the candidate index.
-                    if (candidate == i)
-                    {
+                    if (candidate == i) // Apply the case that requires these values to match.
+                    { // Exclude the current entry from the rest of this iteration.
                         continue; // Leave this entry out of the remaining work for the current pass.
-                    }
+                    } // Process only entries that survive this filter.
 
                     ulong key = UndirectedGraphBuilder.Encode(i, candidate);
                     if (!edges.Contains(key))
-                    {
+                    { // Keep the work that depends on this condition within the guarded path.
                         candidates.Add(candidate);
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing candidate.
 
-                if (candidates.Count == 0)
+                if (candidates.Count == 0) // Apply the case that requires these values to match.
                 { // Apply the case selected by the size of the inputs or current state.
                     continue; // Leave this entry out of the remaining work for the current pass.
                 } // Finish processing the size-dependent case.
@@ -128,12 +128,12 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         } // Finish the current indexed update before advancing i.
 
         var builder = new UndirectedGraphBuilder(n);
-        foreach (ulong encoded in edges)
+        foreach (ulong encoded in edges) // Process each encoded from the supplied sequence.
         { // Handle the current encoded from the input sequence.
             UndirectedGraphBuilder.Decode(
                 encoded,
-                out int first,
-                out int second);
+                out int first, // Receive the first produced by Decode in this scope.
+                out int second); // Receive the second produced by Decode in this scope.
 
             builder.AddEdge(first, second);
         } // Finish the current encoded before advancing the sequence.

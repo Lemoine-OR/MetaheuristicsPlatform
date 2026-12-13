@@ -114,14 +114,14 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
         public int Create(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            random.NextInt32(0, 10000);
+            random.NextInt32(0, 10000); // Draw an integer from the current random source.
     } // End the fixture scope for RandomInitializer.
 
     private sealed class IdentityCrossover : IGeneticCrossoverMethod<int>
     { // Keep scenario setup and checks for IdentityCrossover together.
         public GeneticOffspringPair<int> Crossover(
-            int firstParent,
-            int secondParent,
+            int firstParent, // Receive the first parent through the int contract.
+            int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             new(firstParent, secondParent);
@@ -154,7 +154,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
                 objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                context.EvaluateStopping());
+                context.EvaluateStopping()); // Use the value computed by EvaluateStopping as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for OneStepLocalSearch.
 } // End the fixture scope for MemeticAlgorithmBenchmarks.

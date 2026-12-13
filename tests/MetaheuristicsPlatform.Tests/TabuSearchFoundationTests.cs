@@ -17,12 +17,12 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         int attribute = 7;
         memory.Register(in attribute, tabuUntilIteration: 3);
 
-        Assert.True(memory.IsTabu(in attribute, iteration: 1));
-        Assert.True(memory.IsTabu(in attribute, iteration: 3));
+        Assert.True(memory.IsTabu(in attribute, iteration: 1)); // Require the predicate for this scenario to hold.
+        Assert.True(memory.IsTabu(in attribute, iteration: 3)); // Require the predicate for this scenario to hold.
 
         memory.Advance(iteration: 4);
-        Assert.False(memory.IsTabu(in attribute, iteration: 4));
-        Assert.Equal(0, memory.Count);
+        Assert.False(memory.IsTabu(in attribute, iteration: 4)); // Require the predicate for this rejection case to be false.
+        Assert.Equal(0, memory.Count); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -37,9 +37,9 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
 
         memory.Advance(iteration: 6);
 
-        Assert.True(memory.IsTabu(in longLived, iteration: 6));
-        Assert.False(memory.IsTabu(in shortLived, iteration: 6));
-        Assert.Equal(1, memory.Count);
+        Assert.True(memory.IsTabu(in longLived, iteration: 6)); // Require the predicate for this scenario to hold.
+        Assert.False(memory.IsTabu(in shortLived, iteration: 6)); // Require the predicate for this rejection case to be false.
+        Assert.Equal(1, memory.Count); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -52,8 +52,8 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
 
         memory.Advance(iteration: 3);
 
-        Assert.True(memory.IsTabu(in attribute, iteration: 3));
-        Assert.Equal(1, memory.Count);
+        Assert.True(memory.IsTabu(in attribute, iteration: 3)); // Require the predicate for this scenario to hold.
+        Assert.Equal(1, memory.Count); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -63,15 +63,15 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         var minimize = new TabuAspirationContext(1, 1, 10.0, 5.0, 4.0);
         var maximize = new TabuAspirationContext(1, 1, 10.0, 15.0, 16.0);
 
-        Assert.True(criterion.IsAspirational(in minimize, OptimizationSense.Minimize));
-        Assert.True(criterion.IsAspirational(in maximize, OptimizationSense.Maximize));
+        Assert.True(criterion.IsAspirational(in minimize, OptimizationSense.Minimize)); // Require the predicate for this scenario to hold.
+        Assert.True(criterion.IsAspirational(in maximize, OptimizationSense.Maximize)); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void NoAspirationEnablesPreEvaluationTabuRejection()
     { // Set up the input and exercise the contract under test.
         var criterion = new NoTabuAspirationCriterion();
-        Assert.False(criterion.RequiresCandidateObjective);
+        Assert.False(criterion.RequiresCandidateObjective); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -81,7 +81,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         var context = new TabuTenureContext(1, 3.0, 2.0, 2.0, 2, 0, 0);
         var random = new Xoshiro256StarStarRandomSource(123UL);
 
-        Assert.Equal(9, policy.GetTenure(in context, random));
+        Assert.Equal(9, policy.GetTenure(in context, random)); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -94,7 +94,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         for (int i = 0; i < 100; i++)
         { // Process the current item selected by the i index.
             int tenure = policy.GetTenure(in context, random);
-            Assert.InRange(tenure, 3, 6);
+            Assert.InRange(tenure, 3, 6); // Verify that the observed value lies within the specified interval.
         } // Finish the current indexed update before advancing i.
     } // End the scenario after all assertions have been evaluated.
 
@@ -128,8 +128,8 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxIterationsStoppingCriterion(1),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(1, moveOperator.ApplyCount);
-        Assert.Equal(0, moveOperator.UndoCount);
+        Assert.Equal(1, moveOperator.ApplyCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, moveOperator.UndoCount); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -149,10 +149,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxEvaluationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal("MaxEvaluations", result.StopDecision.Criterion);
+        Assert.Equal("MaxEvaluations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
         Assert.Equal(2, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
         Assert.Equal(0, result.Statistics.Iterations); // Check how many iterations the run actually completed.
-        Assert.Equal(0, moveOperator.ApplyCount);
+        Assert.Equal(0, moveOperator.ApplyCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -171,8 +171,8 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxIterationsStoppingCriterion(1),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(3, moveOperator.ApplyCount);
-        Assert.Equal(2, moveOperator.UndoCount);
+        Assert.Equal(3, moveOperator.ApplyCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, moveOperator.UndoCount); // Compare the observed result with the fixture's expectation.
         Assert.Equal(3, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
     } // End the scenario after all assertions have been evaluated.
 
@@ -192,8 +192,8 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxIterationsStoppingCriterion(2),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(-1.0, result.BestFitness, precision: 12);
-        Assert.Equal(3, result.BestSolution);
+        Assert.Equal(-1.0, result.BestFitness, precision: 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3, result.BestSolution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -215,7 +215,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxIterationsStoppingCriterion(1),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.True(result.BestFitness < 4.0);
+        Assert.True(result.BestFitness < 4.0); // Require the predicate for this scenario to hold.
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
@@ -238,7 +238,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxIterationsStoppingCriterion(10),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal("NoAdmissibleMove", result.StopDecision.Criterion);
+        Assert.Equal("NoAdmissibleMove", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
     } // End the scenario after all assertions have been evaluated.
 
@@ -257,8 +257,8 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             new MaxIterationsStoppingCriterion(3),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(0.0, result.BestFitness, precision: 12);
-        Assert.Equal(3, result.BestSolution);
+        Assert.Equal(0.0, result.BestFitness, precision: 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3, result.BestSolution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -269,8 +269,8 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             deltaEvaluator: new QuadraticDeltaEvaluator(), // Set the delta evaluator input explicitly for CreateOptimizer.
             memoryFactory: null); // Set the memory factory input explicitly for CreateOptimizer.
 
-        Assert.Equal("tabu-search-glover", optimizer.Descriptor.Id);
-        Assert.True((optimizer.Descriptor.Mechanisms &
+        Assert.Equal("tabu-search-glover", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
+        Assert.True((optimizer.Descriptor.Mechanisms & // Require the predicate for this scenario to hold.
                      MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0);
     } // End the scenario after all assertions have been evaluated.
 
@@ -278,16 +278,16 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     public void CatalogExposesStableTabuSearchId()
     { // Set up the input and exercise the contract under test.
         var entry = MetaheuristicCatalog.GetRequired(MetaheuristicAlgorithmIds.TabuSearch);
-        Assert.Equal("tabu-search-glover", entry.Id);
-        Assert.True(entry.RequiresComposition);
+        Assert.Equal("tabu-search-glover", entry.Id); // Compare the observed result with the fixture's expectation.
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     private static TabuSearchOptimizer<int, StepMove, int, int, LineEnumerator>
         CreateOptimizer(
-            CountingMoveOperator moveOperator,
-            IMoveObjectiveDeltaEvaluator<int, StepMove>? deltaEvaluator,
-            Func<int, ITabuMemory<int>>? memoryFactory,
-            int initialValue = 0) =>
+            CountingMoveOperator moveOperator, // Receive the move operator through the CountingMoveOperator contract.
+            IMoveObjectiveDeltaEvaluator<int, StepMove>? deltaEvaluator, // Receive the delta evaluator through the IMoveObjectiveDeltaEvaluator<int, StepMove>? contract.
+            Func<int, ITabuMemory<int>>? memoryFactory, // Receive the memory factory through the Func<int, ITabuMemory<int>>? contract.
+            int initialValue = 0) => // Receive the initial value through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateTabuSearchInitialSolutionGenerator<int>((_, _) => initialValue),
             new LineNeighborhood(),
@@ -309,17 +309,17 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
             _index++;
-            if (_index == 1)
-            {
+            if (_index == 1) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 move = new StepMove(-1);
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
-            if (_index == 2)
-            {
+            if (_index == 2) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 move = new StepMove(1);
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             move = default;
             return false;
@@ -382,7 +382,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         public bool TryEvaluateCandidateObjective(
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in StepMove move,
+            in StepMove move, // Receive the move through the StepMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate = solution + move.Delta;
@@ -397,11 +397,11 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         public double Evaluate(int solution) => Landscape(solution);
         public static double Landscape(int x) => x switch
         { // Choose an outcome according to the incoming mode or category.
-            -1 => 4.0,
-            0 => 3.0,
-            1 => 0.0,
-            2 => 2.0,
-            3 => -1.0,
+            -1 => 4.0, // Supply the result associated with this explicit selector value.
+            0 => 3.0, // Supply the result associated with this explicit selector value.
+            1 => 0.0, // Supply the result associated with this explicit selector value.
+            2 => 2.0, // Supply the result associated with this explicit selector value.
+            3 => -1.0, // Supply the result associated with this explicit selector value.
             _ => 10.0 + Math.Abs(x) // Use this fallback for modes that have no more specific branch.
         };
     } // End the fixture scope for LandscapeProblem.
@@ -412,7 +412,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         public bool TryEvaluateCandidateObjective(
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in StepMove move,
+            in StepMove move, // Receive the move through the StepMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = LandscapeProblem.Landscape(solution + move.Delta); // Update the proposed candidate objective for the current search step.

@@ -49,7 +49,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
-            SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+            SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = [ DueckAcceptanceReferences.Dueck1993 ] // Set the constructed object's references before using it.
     }; // Complete the initialized value before exposing it to subsequent work.
@@ -98,7 +98,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
         var initialState = new RecordToRecordTravelState(
             double.NaN,problem.Sense.WorstValue(),parameters.Deviation,
-            0,0,0,0,0,0,0,0);
+            0,0,0,0,0,0,0,0); // Supply this fixed value at argument 4 of RecordToRecordTravelState.
 
         context.Start(initialState);
         double current = context.Evaluate(solution,initialState); // Compute the incumbent solution once for the operations that follow.
@@ -111,26 +111,26 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
         long transition = 0;
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(in solution,context.Random,out TMove move))
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 failures++;
                 state = CreateState( // Update the current algorithm state for the current search step.
                     current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
-                if (failures >= parameters.MaximumConsecutiveSamplingFailures)
+                if (failures >= parameters.MaximumConsecutiveSamplingFailures) // Enter this case when the value reaches the upper side of the comparison boundary.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                        StoppingDecision.Stop("NeighborhoodExhausted",
+                        StoppingDecision.Stop("NeighborhoodExhausted", // Use the value computed by Stop as an input to Complete.
                             "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) return context.Complete(stop,state);
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             failures = 0;
             transition++;
@@ -162,10 +162,10 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
     private static RecordToRecordTravelState CreateState(
         double current, // Use the incumbent solution supplied by the caller.
-        double record,
-        double deviation,
-        in TrajectoryStatisticsAccumulator statistics,
-        int failures) =>
+        double record, // Receive the record through the double contract.
+        double deviation, // Receive the deviation through the double contract.
+        in TrajectoryStatisticsAccumulator statistics, // Receive the statistics through the TrajectoryStatisticsAccumulator contract.
+        int failures) => // Receive the failures through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             current,record,deviation, // Initialize the constructed value using the incumbent solution.
             statistics.Attempts,statistics.Accepted,statistics.Improving,statistics.Equal,

@@ -12,6 +12,6 @@ public interface IInformerWeightProvider
     void GetWeights(
         int particle, // Use the index of the particle being processed supplied by the caller.
         PsoSocialContext context, // Use the context carrying run state and services supplied by the caller.
-        ReadOnlySpan<int> informers,
+        ReadOnlySpan<int> informers, // Receive the informers through the ReadOnlySpan<int> contract.
         Span<double> weights); // Use the configured weight data supplied by the caller.
 } // End the scope of the members that make up IInformerWeightProvider.

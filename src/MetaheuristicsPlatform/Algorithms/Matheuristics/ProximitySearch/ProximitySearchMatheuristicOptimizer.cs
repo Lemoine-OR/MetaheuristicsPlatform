@@ -25,7 +25,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -92,7 +92,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
             MatheuristicPoint candidate =
                 exactResult.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Proximity Search exact solve returned no point.");
+                    "Proximity Search exact solve returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             if (!ExactRepairToolkit.Better(candidate, best, domain.Sense))
                 break; // End the current traversal once this branch establishes its outcome.
@@ -112,7 +112,7 @@ public sealed class ProximitySearchMatheuristicOptimizer :
     private static ExactRepairRequest BuildProximityRequest(
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double minimumImprovement,
+        double minimumImprovement, // Receive the minimum improvement through the double contract.
         int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.

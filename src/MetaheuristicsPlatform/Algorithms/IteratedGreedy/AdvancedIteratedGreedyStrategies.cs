@@ -10,11 +10,11 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 /// </summary>
 public readonly record struct IteratedGreedyDestructionSizeContext(
     OptimizationSense Sense, // Interpret objective comparisons using the caller's direction.
-    long Iteration,
+    long Iteration, // Receive the iteration through the long contract.
     int BaseDestructionSize, // Use the caller's base destruction size to scope this operation.
-    int ConsecutiveNonImprovingIterations,
-    double CurrentObjective,
-    double BestObjective);
+    int ConsecutiveNonImprovingIterations, // Receive the consecutive non improving iterations through the int contract.
+    double CurrentObjective, // Receive the current objective through the double contract.
+    double BestObjective); // Receive the best objective through the double contract.
 
 /// <summary>
 /// Selects the destruction size used by one Iterated Greedy cycle.
@@ -47,8 +47,8 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
     public int SelectDestructionSize( // Selects the number of components to remove at the current search step.
         in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        if (context.BaseDestructionSize <= 0)
-            throw new InvalidOperationException("The base destruction size must be positive.");
+        if (context.BaseDestructionSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new InvalidOperationException("The base destruction size must be positive."); // Stop this path and report the exception instead of returning a partial result.
 
         return context.BaseDestructionSize;
     } // Return the selected item or outcome before the caller applies the next update.
@@ -74,17 +74,17 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         int stagnationWindow, // Number of non-improving steps considered by the stagnation policy.
         int increment = 1) // Configured amount by which the destruction size increases.
     { // Establish the initial state of StagnationEscalatingIteratedGreedyDestructionSizePolicy.
-        if (minimumDestructionSize <= 0)
-            throw new ArgumentOutOfRangeException(nameof(minimumDestructionSize));
+        if (minimumDestructionSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(minimumDestructionSize)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (maximumDestructionSize < minimumDestructionSize)
-            throw new ArgumentOutOfRangeException(nameof(maximumDestructionSize));
+        if (maximumDestructionSize < minimumDestructionSize) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(maximumDestructionSize)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (stagnationWindow <= 0)
-            throw new ArgumentOutOfRangeException(nameof(stagnationWindow));
+        if (stagnationWindow <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(stagnationWindow)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (increment <= 0)
-            throw new ArgumentOutOfRangeException(nameof(increment));
+        if (increment <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(increment)); // Stop this path and report the exception instead of returning a partial result.
 
         MinimumDestructionSize = minimumDestructionSize;
         MaximumDestructionSize = maximumDestructionSize;
@@ -107,17 +107,17 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     public int SelectDestructionSize( // Selects the number of components to remove at the current search step.
         in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        if (context.ConsecutiveNonImprovingIterations < 0)
+        if (context.ConsecutiveNonImprovingIterations < 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(context),
-                "The stagnation counter cannot be negative.");
+                nameof(context), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "The stagnation counter cannot be negative."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
 
         long levels =
-            context.ConsecutiveNonImprovingIterations /
-            (long)StagnationWindow;
+            context.ConsecutiveNonImprovingIterations / // Use this value as the numerator.
+            (long)StagnationWindow; // Use this denominator to scale the numerator.
 
         long requested =
-            MinimumDestructionSize +
+            MinimumDestructionSize + // Include the minimum destruction size in the accumulated sum.
             levels * Increment;
 
         return (int)Math.Min(
@@ -178,7 +178,7 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
     { // Establish the initial state of DelegateIteratedGreedyPartialSolutionImprovement.
         _improvement =
             improvement ??
-            throw new ArgumentNullException(nameof(improvement));
+            throw new ArgumentNullException(nameof(improvement)); // Supply the fallback when the preferred value is unavailable.
     } // Complete DelegateIteratedGreedyPartialSolutionImprovement construction after its initialization steps.
 
     /// <summary>Improves a partial solution before reconstruction.</summary>

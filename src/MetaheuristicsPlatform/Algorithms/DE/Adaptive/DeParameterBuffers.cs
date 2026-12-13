@@ -19,27 +19,27 @@ public sealed class DeParameterBuffers
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DeParameterBuffers(int capacity) // Initializes the component with the supplied settings.
     { // Establish the initial state of DeParameterBuffers.
-        if (capacity <= 0)
+        if (capacity <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(capacity));
+                nameof(capacity)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         Capacity = capacity;
 
-        _parentF =
+        _parentF = // Replace the parent f with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
-        _parentCr =
+        _parentCr = // Replace the parent cr with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
-        _trialF =
+        _trialF = // Replace the trial f with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
 
-        _trialCr =
+        _trialCr = // Replace the trial cr with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 capacity);
     } // Complete DeParameterBuffers construction after its initialization steps.
@@ -139,11 +139,11 @@ public sealed class DeParameterBuffers
 
     private void ValidateTarget(int target)
     { // Check the preconditions handled by ValidateTarget.
-        if ((uint)target >=
-            (uint)Capacity)
+        if ((uint)target >= // Reject the invalid input or state before the remaining operation can use it.
+            (uint)Capacity) // Use this value on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(target));
+                nameof(target)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up DeParameterBuffers.

@@ -15,11 +15,11 @@ public sealed class NeighborhoodGraphTests // Group the scenarios that exercise 
 
         NeighborhoodGraph graph = builder.Build();
 
-        Assert.Equal(new[] { 1, 3 }, graph.GetNeighbors(0).ToArray());
-        Assert.Equal(new[] { 0 }, graph.GetNeighbors(1).ToArray());
-        Assert.Equal(new[] { 2 }, graph.GetNeighbors(2).ToArray());
-        Assert.Equal(new[] { 0 }, graph.GetNeighbors(3).ToArray());
-        Assert.Equal(3, graph.EdgeCount);
-        Assert.Equal(1, graph.SelfLoopCount);
+        Assert.Equal(new[] { 1, 3 }, graph.GetNeighbors(0).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] { 0 }, graph.GetNeighbors(1).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] { 2 }, graph.GetNeighbors(2).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] { 0 }, graph.GetNeighbors(3).ToArray()); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3, graph.EdgeCount); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, graph.SelfLoopCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for NeighborhoodGraphTests.

@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         "docs\pages\algorithms\neighborhood-mutation-de-qu-suganthan-liang-2012.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
@@ -50,7 +50,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
         [System.Text.Encoding]::UTF8) |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-$entries =
+$entries = # Collect the records to inspect or render in the next stage.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
@@ -66,4 +66,4 @@ if ([string]$entries[0].doi -ne "10.1109/TEVC.2011.2161873") { # Check the state
     throw "Scientific catalog DOI mismatch for neighborhood-mutation-de-qu-suganthan-liang-2012." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host "Scientific multimodal contract GREEN: neighborhood-mutation-de-qu-suganthan-liang-2012" -ForegroundColor Green
+Write-Host "Scientific multimodal contract GREEN: neighborhood-mutation-de-qu-suganthan-liang-2012" -ForegroundColor Green # Emit the operation status to the runner log.

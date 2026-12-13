@@ -81,17 +81,17 @@ public sealed class SimulatedAnnealingOptimizer<
         _initialSolutionGenerator =
             initialSolutionGenerator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(initialSolutionGenerator));
+                nameof(initialSolutionGenerator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _neighborhood =
             neighborhood ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(neighborhood));
+                nameof(neighborhood)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _moveOperator =
             moveOperator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(moveOperator));
+                nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator =
             deltaEvaluator;
@@ -108,10 +108,10 @@ public sealed class SimulatedAnnealingOptimizer<
                 MetaheuristicSolutionModel.SingleSolution,
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased |
-                MetaheuristicFamily.LocalSearch,
+                MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
-                MetaheuristicMechanism.Trajectory,
+                MetaheuristicMechanism.Trajectory, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -289,15 +289,15 @@ public sealed class SimulatedAnnealingOptimizer<
 
         long transitionIndex = 0; // Record the transition index for later lookup or update.
 
-        while (true)
+        while (true) // Use the exit checks inside the loop to determine when the work is finished.
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(
                     in solution, // Use the solution representation when determining the next selection.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    out TMove move))
-            {
+                    out TMove move)) // Receive the move produced by TrySampleMove in this scope.
+            { // Keep the work that depends on this condition within the guarded path.
                 // A failed sample consumes neither a transition index nor a cooling-level slot.
                 consecutiveSamplingFailures++;
 
@@ -311,16 +311,16 @@ public sealed class SimulatedAnnealingOptimizer<
                         in statistics, // Pass statistics by read-only reference to CreateState.
                         consecutiveSamplingFailures); // Carry the computed consecutive sampling failures into CreateState.
 
-                if (consecutiveSamplingFailures >=
-                    parameters.MaximumConsecutiveSamplingFailures)
-                {
+                if (consecutiveSamplingFailures >= // Enter this case when the value reaches the upper side of the comparison boundary.
+                    parameters.MaximumConsecutiveSamplingFailures) // Use this value on the right side of the range comparison.
+                { // Resolve this case immediately instead of running the rest of the operation.
                     return
                         context.Complete(
-                            StoppingDecision.Stop(
+                            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                                 "NeighborhoodExhausted",
                                 "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
-                }
+                } // Continue into the remaining work only when this early-return condition does not hold.
 
                 stop = // Update the checkpoint decision for the current search step.
                     context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -335,7 +335,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 } // Keep the early return scoped to a positive stop decision.
 
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             consecutiveSamplingFailures = 0;
             transitionIndex++; // Advance the transition index before processing the next candidate.
@@ -369,17 +369,17 @@ public sealed class SimulatedAnnealingOptimizer<
                 in step); // Pass the size of the proposed update to Record.
 
             if (collectCoolingLevelStatistics)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 // Sample the occupied state, so a rejection contributes the retained objective.
                 coolingLevelStatistics.Record(
                     currentObjective); // Pass the incumbent objective to Record.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             transitionsInLevel++;
 
-            if (transitionsInLevel >=
-                parameters.TransitionsPerTemperatureLevel)
-            {
+            if (transitionsInLevel >= // Enter this case when the value reaches the upper side of the comparison boundary.
+                parameters.TransitionsPerTemperatureLevel) // Use this value on the right side of the range comparison.
+            { // Keep the work that depends on this condition within the guarded path.
                 temperatureLevel++;
 
                 // Difference cumulative counters to give adaptive schedules statistics for this level.
@@ -397,34 +397,34 @@ public sealed class SimulatedAnnealingOptimizer<
                             temperature)
                     { // Supply the configuration values before the constructed object is used.
                         LevelAttemptedTransitions = // Set the constructed object's level attempted transitions before using it.
-                            statistics.Attempts -
-                            levelAttemptStart,
+                            statistics.Attempts - // Use this value as the starting value of the difference.
+                            levelAttemptStart, // Subtract the level attempt start from the first term.
                         LevelAcceptedTransitions = // Set the constructed object's level accepted transitions before using it.
-                            statistics.Accepted -
-                            levelAcceptedStart,
+                            statistics.Accepted - // Use this value as the starting value of the difference.
+                            levelAcceptedStart, // Subtract the level accepted start from the first term.
                         LevelObjectiveSamples = // Set the constructed object's level objective samples before using it.
                             collectCoolingLevelStatistics
-                                ? coolingLevelStatistics.Count
-                                : 0,
+                                ? coolingLevelStatistics.Count // Use this value when the preceding condition holds.
+                                : 0, // Use this alternative when the preceding condition fails.
                         LevelObjectiveMean = // Set the constructed object's level objective mean before using it.
                             collectCoolingLevelStatistics
-                                ? coolingLevelStatistics.Mean
-                                : 0.0,
+                                ? coolingLevelStatistics.Mean // Use this value when the preceding condition holds.
+                                : 0.0, // Use this alternative when the preceding condition fails.
                         LevelObjectiveVariance = // Set the constructed object's level objective variance before using it.
                             collectCoolingLevelStatistics
-                                ? coolingLevelStatistics.PopulationVariance
-                                : 0.0
+                                ? coolingLevelStatistics.PopulationVariance // Use this value when the preceding condition holds.
+                                : 0.0 // Use this alternative when the preceding condition fails.
                     }; // Complete the initialized value before exposing it to subsequent work.
 
                 double nextTemperature =
                     coolingSchedule.GetNextTemperature( // Compute next temperature from the inputs supplied in the following call.
                         in coolingContext); // Pass coolingContext by read-only reference to GetNextTemperature.
 
-                if (!double.IsFinite(nextTemperature) ||
+                if (!double.IsFinite(nextTemperature) || // Reject the invalid input or state before the remaining operation can use it.
                     nextTemperature < 0.0)
                 { // Reject values that fail the numeric validity check before further arithmetic.
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "The simulated-annealing cooling schedule returned a non-finite or negative temperature.");
+                        "The simulated-annealing cooling schedule returned a non-finite or negative temperature."); // Supply this fixed value at argument 1 of InvalidOperationException.
                 } // Keep the validation failure inside the guard condition.
 
                 // Clamp the validated schedule output to the configured minimum.
@@ -440,7 +440,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     statistics.Attempts;
                 levelAcceptedStart =
                     statistics.Accepted;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
@@ -458,16 +458,16 @@ public sealed class SimulatedAnnealingOptimizer<
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             if (parameters.StopAtMinimumTemperature &&
-                temperature <=
-                    parameters.MinimumTemperature)
-            {
+                temperature <= // Use the current temperature on the left side of the range comparison.
+                    parameters.MinimumTemperature) // Use this value on the right side of the range comparison.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return
                     context.Complete(
-                        StoppingDecision.Stop(
+                        StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                             "MinimumTemperature",
                             "The simulated-annealing temperature reached the configured minimum."),
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             stop = // Update the checkpoint decision for the current search step.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -488,10 +488,10 @@ public sealed class SimulatedAnnealingOptimizer<
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
         double temperature, // Use the current temperature supplied by the caller.
-        long temperatureLevel,
-        int transitionsInLevel,
-        in TrajectoryStatisticsAccumulator statistics,
-        int consecutiveSamplingFailures) =>
+        long temperatureLevel, // Receive the temperature level through the long contract.
+        int transitionsInLevel, // Receive the transitions in level through the int contract.
+        in TrajectoryStatisticsAccumulator statistics, // Receive the statistics through the TrajectoryStatisticsAccumulator contract.
+        int consecutiveSamplingFailures) => // Receive the consecutive sampling failures through the int contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             currentObjective, // Initialize the constructed value using the incumbent objective.
             bestObjective, // Initialize the constructed value using the best objective recorded so far.

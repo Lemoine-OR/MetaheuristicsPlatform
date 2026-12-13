@@ -66,7 +66,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Artificial Bee Colony requires ISpanContinuousOptimizationProblem.");
+                "Artificial Bee Colony requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         int dimension =
@@ -75,7 +75,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Artificial Bee Colony requires a positive search-space dimension.");
+                "Artificial Bee Colony requires a positive search-space dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         int sourceCount = // Track the source count separately from the candidate data.
@@ -133,15 +133,15 @@ public sealed class ArtificialBeeColonyOptimizer :
         { // Process the current item selected by the i index.
             continuousProblem.SearchSpace.Sample(
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                sources[i]);
+                sources[i]); // Pass the selected entry from sources to Sample.
 
             objectiveValues[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                    sources[i],
+                    sources[i], // Pass the selected entry from sources to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFinite(
-                objectiveValues[i]);
+                objectiveValues[i]); // Pass the selected entry from objectiveValues to RequireFinite.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -193,7 +193,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 RequireFinite(
                     candidateObjective); // Pass the proposed candidate objective to RequireFinite.
 
-                cycleBest =
+                cycleBest = // Replace the cycle best with the value returned by UpdateBest.
                     UpdateBest(
                         problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         cycleBest, // Carry the computed cycle best into UpdateBest.
@@ -201,7 +201,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
                 GreedySelection(
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-                    sources[source],
+                    sources[source], // Pass the selected entry from sources to GreedySelection.
                     ref objectiveValues[source], // Use the indexed entry from the objective coordinates when determining the next selection.
                     ref trials[source], // Use the indexed entry from the trial population when determining the next selection.
                     candidate, // Use the candidate solution when determining the next selection.
@@ -257,7 +257,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                 RequireFinite(
                     candidateObjective); // Pass the proposed candidate objective to RequireFinite.
 
-                cycleBest =
+                cycleBest = // Replace the cycle best with the value returned by UpdateBest.
                     UpdateBest(
                         problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         cycleBest, // Carry the computed cycle best into UpdateBest.
@@ -265,7 +265,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
                 GreedySelection(
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-                    sources[source],
+                    sources[source], // Pass the selected entry from sources to GreedySelection.
                     ref objectiveValues[source], // Use the indexed entry from the objective coordinates when determining the next selection.
                     ref trials[source], // Use the indexed entry from the trial population when determining the next selection.
                     candidate, // Use the candidate solution when determining the next selection.
@@ -288,8 +288,8 @@ public sealed class ArtificialBeeColonyOptimizer :
                     trials, // Pass the trial population to FindAbandonedSource.
                     abandonmentLimit);
 
-            if (scoutIndex >= 0)
-            {
+            if (scoutIndex >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
                     {
@@ -301,24 +301,24 @@ public sealed class ArtificialBeeColonyOptimizer :
 
                 continuousProblem.SearchSpace.Sample(
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                    sources[scoutIndex]);
+                    sources[scoutIndex]); // Pass the selected entry from sources to Sample.
 
                 objectiveValues[scoutIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                        sources[scoutIndex],
+                        sources[scoutIndex], // Pass the selected entry from sources to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
                 RequireFinite(
-                    objectiveValues[scoutIndex]);
+                    objectiveValues[scoutIndex]); // Pass the selected entry from objectiveValues to RequireFinite.
 
                 trials[scoutIndex] = 0; // Write the indexed entry from the trial population into its indexed slot.
                 scoutReinitializations++;
 
-                cycleBest =
+                cycleBest = // Replace the cycle best with the value returned by UpdateBest.
                     UpdateBest(
                         problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                         cycleBest, // Carry the computed cycle best into UpdateBest.
-                        objectiveValues[scoutIndex]);
+                        objectiveValues[scoutIndex]); // Pass the selected entry from objectiveValues to UpdateBest.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                     context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -330,7 +330,7 @@ public sealed class ArtificialBeeColonyOptimizer :
                         stop, // Attach the current termination decision when finalizing the run.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 } // Keep the early return scoped to a positive stop decision.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new ArtificialBeeColonyState(
@@ -358,7 +358,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         } // Finish the current indexed update before advancing cycle.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumArtificialBeeColonyCycles",
                 "The configured Artificial Bee Colony cycle limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -369,26 +369,26 @@ public sealed class ArtificialBeeColonyOptimizer :
         int sourceCount, // Use the caller's source count to scope this operation.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Resolve the requested value from the available inputs and state.
-        if (parameters.AbandonmentLimit > 0)
-        {
+        if (parameters.AbandonmentLimit > 0) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return parameters.AbandonmentLimit;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         long derived =
-            (long)sourceCount *
+            (long)sourceCount * // Use this value as a factor in the product.
             dimension; // Use the number of decision coordinates in the multiplicative term.
 
-        if (derived > int.MaxValue)
+        if (derived > int.MaxValue) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Derived ABC abandonment limit exceeds Int32 capacity.");
+                "Derived ABC abandonment limit exceeds Int32 capacity."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         return checked((int)derived);
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void BuildNeighborCandidate(
-        double[][] sources,
+        double[][] sources, // Receive the sources through the double[][] contract.
         int sourceIndex, // Use the caller's source index to scope this operation.
         double[] candidate, // Use the candidate solution supplied by the caller.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
@@ -401,7 +401,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             searchSpace.Dimension;
 
         Array.Copy(
-            sources[sourceIndex],
+            sources[sourceIndex], // Pass the selected entry from sources to Copy.
             candidate, // Pass the candidate solution to Copy.
             dimension); // Pass the number of decision coordinates to Copy.
 
@@ -409,25 +409,25 @@ public sealed class ArtificialBeeColonyOptimizer :
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 sourceCount - 1); // Set the exclusive upper endpoint of the integer draw.
 
-        if (partner >= sourceIndex)
-        {
+        if (partner >= sourceIndex) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Keep the work that depends on this condition within the guarded path.
             partner++;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int coordinate =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                 dimension); // Pass the number of decision coordinates to NextInt32.
 
         double phi =
-            (2.0 *
-             random.NextDouble()) -
-            1.0;
+            (2.0 * // Use this value as the starting value of the difference.
+             random.NextDouble()) - // Draw the stochastic input from the current random source.
+            1.0; // Subtract this value from the first term.
 
         candidate[coordinate] = // Write the indexed entry from the candidate solution into its indexed slot.
-            sources[sourceIndex][coordinate] +
-            (phi *
-             (sources[sourceIndex][coordinate] -
-              sources[partner][coordinate]));
+            sources[sourceIndex][coordinate] + // Include this value in the accumulated sum.
+            (phi * // Include this value in the accumulated sum.
+             (sources[sourceIndex][coordinate] - // Use this value as a factor in the product.
+              sources[partner][coordinate])); // Subtract this value from the first term.
 
         searchSpace.Clamp(
             candidate.AsSpan()); // Project this proposed value into the permitted interval.
@@ -435,8 +435,8 @@ public sealed class ArtificialBeeColonyOptimizer :
 
     private static void GreedySelection(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double[] source,
-        ref double sourceObjective,
+        double[] source, // Receive the source through the double[] contract.
+        ref double sourceObjective, // Receive the source objective through the double contract.
         ref int trialCount, // Use the caller's trial count to scope this operation.
         double[] candidate, // Use the candidate solution supplied by the caller.
         double candidateObjective) // Use the proposed candidate objective supplied by the caller.
@@ -448,7 +448,7 @@ public sealed class ArtificialBeeColonyOptimizer :
             Array.Copy(
                 candidate, // Pass the candidate solution to Copy.
                 source,
-                source.Length);
+                source.Length); // Use source's length as an input to Copy.
 
             sourceObjective =
                 candidateObjective;
@@ -457,7 +457,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         } // Keep the improvement update within the successful comparison branch.
         else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
-            if (trialCount < int.MaxValue)
+            if (trialCount < int.MaxValue) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Apply the case selected by the size of the inputs or current state.
                 trialCount++; // Advance the trial count before processing the next candidate.
             } // Finish processing the size-dependent case.
@@ -492,7 +492,7 @@ public sealed class ArtificialBeeColonyOptimizer :
         if (!double.IsFinite(maxFitness) ||
             maxFitness <= 0.0)
         { // Handle the relevant numerical validity case before proceeding.
-            weights.Fill(1.0);
+            weights.Fill(1.0); // Initialize the selected region with a uniform value.
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish handling numerical validity before rejoining the common path.
 
@@ -505,14 +505,14 @@ public sealed class ArtificialBeeColonyOptimizer :
             weights[i] /= // Normalize the indexed entry from the configured weight data by the supplied divisor.
                 maxFitness;
 
-            scaledSum +=
+            scaledSum += // Accumulate this contribution in the scaled sum.
                 weights[i];
         } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(scaledSum) ||
             scaledSum <= 0.0)
         { // Handle the relevant numerical validity case before proceeding.
-            weights.Fill(1.0);
+            weights.Fill(1.0); // Initialize the selected region with a uniform value.
         } // Finish handling numerical validity before rejoining the common path.
     } // Return control to the caller after BuildSelectionWeights completes.
 
@@ -522,19 +522,19 @@ public sealed class ArtificialBeeColonyOptimizer :
     { // Prepare the local state needed to produce the result of CanonicalFitness.
         double cost =
             sense == OptimizationSense.Minimize // Resolve cost using the condition that selects the appropriate value.
-                ? objective
-                : -objective;
+                ? objective // Use this value when the preceding condition holds.
+                : -objective; // Use this alternative when the preceding condition fails.
 
-        if (cost >= 0.0)
-        {
+        if (cost >= 0.0) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return
-                1.0 /
-                (1.0 + cost);
-        }
+                1.0 / // Use this value as the numerator.
+                (1.0 + cost); // Use this denominator to scale the numerator.
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return
-            1.0 +
-            Math.Abs(cost);
+            1.0 + // Include this value in the accumulated sum.
+            Math.Abs(cost); // Use the magnitude so the sign does not affect this quantity.
     } // End CanonicalFitness after resolving its result or failure path.
 
     private static int SelectSource(
@@ -568,13 +568,13 @@ public sealed class ArtificialBeeColonyOptimizer :
              i < weights.Length; // Keep this pass within the range ending at weights.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            cumulative +=
+            cumulative += // Accumulate this contribution in the cumulative.
                 weights[i];
 
-            if (threshold < cumulative)
-            {
+            if (threshold < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return i;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
         return weights.Length - 1;
@@ -582,7 +582,7 @@ public sealed class ArtificialBeeColonyOptimizer :
 
     private static int FindAbandonedSource(
         ReadOnlySpan<int> trials, // Use the trial population supplied by the caller.
-        int limit)
+        int limit) // Receive the limit through the int contract.
     { // Prepare the local state needed to produce the result of FindAbandonedSource.
         int bestIndex = -1; // Keep the best index available while comparing subsequent candidates.
         int bestTrials = limit - 1; // Keep the best trials available while comparing subsequent candidates.
@@ -591,13 +591,13 @@ public sealed class ArtificialBeeColonyOptimizer :
              i < trials.Length; // Keep this pass within the range ending at trials.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            if (trials[i] > bestTrials)
-            {
-                bestTrials =
+            if (trials[i] > bestTrials) // Enter this case when the value reaches the upper side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
+                bestTrials = // Refresh the best trials from the selected indexed value.
                     trials[i];
 
                 bestIndex = i;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
         return bestIndex; // Pass the resulting best index back to the caller.
@@ -609,9 +609,9 @@ public sealed class ArtificialBeeColonyOptimizer :
         double candidate) // Use the candidate solution supplied by the caller.
     { // Keep the intermediate state for UpdateBest local to this update.
         if (!current.HasValue ||
-            sense.IsBetter(
+            sense.IsBetter( // Allow this alternative condition to satisfy the check.
                 candidate, // Pass the candidate solution to IsBetter.
-                current.Value))
+                current.Value)) // Use current's value as an input to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
             return candidate; // Return the candidate solution to the caller.
         } // Keep the improvement update within the successful comparison branch.
@@ -622,10 +622,10 @@ public sealed class ArtificialBeeColonyOptimizer :
     private static void RequireFinite(
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFinite to the current operation.
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Artificial Bee Colony requires finite objective values.");
+                "Artificial Bee Colony requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up ArtificialBeeColonyOptimizer.

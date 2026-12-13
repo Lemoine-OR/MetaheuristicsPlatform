@@ -35,37 +35,37 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HarmonyMemorySize),
+                nameof(HarmonyMemorySize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
-                "Harmony memory size must be positive.");
+                "Harmony memory size must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumImprovisations),
+                nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MaximumImprovisations,
-                "Maximum improvisations must be positive.");
+                "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (RehearsalMemoryCycles <= 0)
+        if (RehearsalMemoryCycles <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(RehearsalMemoryCycles),
+                nameof(RehearsalMemoryCycles), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 RehearsalMemoryCycles,
-                "Rehearsal memory cycles must be positive.");
+                "Rehearsal memory cycles must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) ||
+        if (!double.IsFinite(PitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
             PitchAdjustmentBandwidthFractionOfRange < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(PitchAdjustmentBandwidthFractionOfRange),
+                nameof(PitchAdjustmentBandwidthFractionOfRange), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 PitchAdjustmentBandwidthFractionOfRange,
-                "Pitch-adjustment bandwidth fraction must be finite and nonnegative.");
+                "Pitch-adjustment bandwidth fraction must be finite and nonnegative."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
@@ -76,8 +76,8 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         Validate();
 
         long requested =
-            (long)HarmonyMemorySize *
-            RehearsalMemoryCycles;
+            (long)HarmonyMemorySize * // Use this value as a factor in the product.
+            RehearsalMemoryCycles; // Use the rehearsal memory cycles as a factor in the product.
 
         return (int)Math.Min(
             requested, // Use this as the first value in the min comparison.

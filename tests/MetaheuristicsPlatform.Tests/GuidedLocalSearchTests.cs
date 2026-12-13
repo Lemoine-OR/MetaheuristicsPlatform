@@ -29,8 +29,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(2, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
+        Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "MaximumGuidedPenaltyUpdates", // Supply the expected value from the fixture's contract.
             result.StopDecision.Criterion); // Read the observed result to compare against the expectation.
@@ -58,8 +58,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         // At x=0, two active features have equal maximal utility.
         // Penalizing both raises h(0) from 5 to 7, enabling x=1 (h=6)
         // and subsequently the global optimum x=2.
-        Assert.Equal(2, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
+        Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -81,8 +81,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(2, result.BestSolution);
-        Assert.Equal(10.0, result.BestFitness, 12);
+        Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(10.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -105,9 +105,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(2, result.BestSolution);
-        Assert.Equal(1, problem.FullEvaluations);
-        Assert.True(result.Statistics.Evaluations > problem.FullEvaluations);
+        Assert.Equal(2, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, problem.FullEvaluations); // Compare the observed result with the fixture's expectation.
+        Assert.True(result.Statistics.Evaluations > problem.FullEvaluations); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -148,7 +148,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "guided-local-search-voudouris-tsang-1999", // Supply the expected value from the fixture's contract.
             entry.Id); // Read the observed result to compare against the expectation.
-        Assert.True(entry.RequiresComposition);
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -193,7 +193,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
                 int,
                 int,
                 int>? penaltyDeltaEvaluator,
-            IMoveObjectiveDeltaEvaluator<int, int>? objectiveDeltaEvaluator) =>
+            IMoveObjectiveDeltaEvaluator<int, int>? objectiveDeltaEvaluator) => // Receive the objective delta evaluator through the IMoveObjectiveDeltaEvaluator<int, int>? contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(
                 static (_, _) => 0),
@@ -216,19 +216,19 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
         public bool MoveNext(out int move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            if (_index == 0)
-            {
+            if (_index == 0) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 _index++;
                 move = -1;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
-            if (_index == 1)
-            {
+            if (_index == 1) // Apply the case that requires these values to match.
+            { // Keep the work that depends on this condition within the guarded path.
                 _index++;
                 move = 1;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             move = default;
             return false;
@@ -240,7 +240,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Keep scenario setup and checks for BoundsApplicability together.
         public bool IsApplicable(
             in int solution, // Read the integer fixture state without replacing it.
-            in int move)
+            in int move) // Receive the move through the int contract.
         { // Prepare the local state needed to produce the result of IsApplicable.
             int candidate = solution + move;
             return candidate >= 0 && candidate <= 2;
@@ -252,18 +252,18 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Keep scenario setup and checks for IntMoveOperator together.
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
-            in int move) =>
+            in int move) => // Receive the move through the int contract.
             solution;
 
         public void Apply(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int move) =>
+            in int move) => // Receive the move through the int contract.
             solution += move; // Accumulate this contribution in the solution representation.
 
         public void Undo(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
-            in int move,
-            in int undo) =>
+            in int move, // Receive the move through the int contract.
+            in int undo) => // Receive the undo through the int contract.
             solution = undo; // Update the solution representation for the current search step.
     } // End the fixture scope for IntMoveOperator.
 
@@ -279,7 +279,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
         public double GetFeatureCost(
             in int solution, // Read the integer fixture state without replacing it.
-            in int feature) =>
+            in int feature) => // Receive the feature through the int contract.
             feature == 0 ? 10.0 : 1.0;
     } // End the fixture scope for SingleFeatureModel.
 
@@ -292,12 +292,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public SingleFeatureEnumerator GetEnumerator(
             in int solution) => // Use the solution representation supplied by the caller.
             solution == 0
-                ? new SingleFeatureEnumerator(0, 1)
-                : new SingleFeatureEnumerator(2);
+                ? new SingleFeatureEnumerator(0, 1) // Use this value when the preceding condition holds.
+                : new SingleFeatureEnumerator(2); // Use this alternative when the preceding condition fails.
 
         public double GetFeatureCost(
             in int solution, // Read the integer fixture state without replacing it.
-            in int feature) =>
+            in int feature) => // Receive the feature through the int contract.
             feature is 0 or 1 ? 10.0 : 1.0;
     } // End the fixture scope for TiedFeatureModel.
 
@@ -318,8 +318,8 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         } // Complete SingleFeatureEnumerator construction after its initialization steps.
 
         public SingleFeatureEnumerator(
-            int first,
-            int second)
+            int first, // Receive the first through the int contract.
+            int second) // Receive the second through the int contract.
         { // Establish the initial state of SingleFeatureEnumerator.
             _first = first;
             _second = second;
@@ -329,11 +329,11 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
 
         public bool MoveNext(out int feature)
         { // Prepare the local state needed to produce the result of MoveNext.
-            if (_index >= _count)
-            {
+            if (_index >= _count) // Enter this case when the value reaches the upper side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 feature = default;
                 return false;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             feature = _index == 0 ? _first : _second;
             _index++;
@@ -347,7 +347,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public bool TryEvaluateCandidateObjective(
             in int solution, // Read the integer fixture state without replacing it.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in int move,
+            in int move, // Receive the move through the int contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
@@ -364,14 +364,14 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Keep scenario setup and checks for SingleFeaturePenaltyDeltaEvaluator together.
         public bool TryEvaluateCandidatePenaltySum(
             in int solution, // Read the integer fixture state without replacing it.
-            long currentPenaltySum,
-            in int move,
+            long currentPenaltySum, // Receive the current penalty sum through the long contract.
+            in int move, // Receive the move through the int contract.
             IReadOnlyDictionary<int, int> penalties, // Use the penalties tracked by the search supplied by the caller.
             out long candidatePenaltySum) // Return the candidate penalty sum through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate = solution + move;
             int feature = FeatureFor(candidate);
-            penalties.TryGetValue(feature, out int penalty);
+            penalties.TryGetValue(feature, out int penalty); // Look up the requested key and use the success flag before reading its value.
             candidatePenaltySum = penalty;
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -389,9 +389,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public static double Value(int solution) =>
             solution switch
             { // Choose an outcome according to the incoming mode or category.
-                0 => 5.0,
-                1 => 6.0,
-                2 => 0.0,
+                0 => 5.0, // Supply the result associated with this explicit selector value.
+                1 => 6.0, // Supply the result associated with this explicit selector value.
+                2 => 0.0, // Supply the result associated with this explicit selector value.
                 _ => 1000.0 // Use this fallback for modes that have no more specific branch.
             };
     } // End the fixture scope for PiecewiseMinProblem.
@@ -420,9 +420,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public double Evaluate(int solution) =>
             solution switch
             { // Choose an outcome according to the incoming mode or category.
-                0 => 5.0,
-                1 => 4.0,
-                2 => 10.0,
+                0 => 5.0, // Supply the result associated with this explicit selector value.
+                1 => 4.0, // Supply the result associated with this explicit selector value.
+                2 => 10.0, // Supply the result associated with this explicit selector value.
                 _ => -1000.0 // Use this fallback for modes that have no more specific branch.
             };
     } // End the fixture scope for PiecewiseMaxProblem.

@@ -15,8 +15,8 @@ public sealed class ParameterSchemaRegistryTests // Group the scenarios that exe
 
         registry.Register("algorithm-id", schema);
         Assert.Single(registry.Get("algorithm-id"));
-        Assert.Throws<InvalidOperationException>(() => registry.Register("algorithm-id", schema));
-        Assert.Throws<ArgumentException>(() => registry.Register(
+        Assert.Throws<InvalidOperationException>(() => registry.Register("algorithm-id", schema)); // Check how the operation rejects this invalid input or state.
+        Assert.Throws<ArgumentException>(() => registry.Register( // Check how the operation rejects this invalid input or state.
             "other-id",
             new[] { schema[0], schema[0] }));
     } // End the scenario after all assertions have been evaluated.

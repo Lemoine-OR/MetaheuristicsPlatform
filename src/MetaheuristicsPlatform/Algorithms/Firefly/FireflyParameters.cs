@@ -26,9 +26,9 @@ public sealed class FireflyParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 2)
+        if (PopulationSize < 2) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(PopulationSize));
+            throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
@@ -36,22 +36,22 @@ public sealed class FireflyParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(BaseAttractiveness) ||
+        if (!double.IsFinite(BaseAttractiveness) || // Reject the invalid input or state before the remaining operation can use it.
             BaseAttractiveness < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(BaseAttractiveness));
+            throw new ArgumentOutOfRangeException(nameof(BaseAttractiveness)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(LightAbsorptionCoefficient) ||
+        if (!double.IsFinite(LightAbsorptionCoefficient) || // Reject the invalid input or state before the remaining operation can use it.
             LightAbsorptionCoefficient < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(LightAbsorptionCoefficient));
+            throw new ArgumentOutOfRangeException(nameof(LightAbsorptionCoefficient)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(RandomizationAmplitude) ||
+        if (!double.IsFinite(RandomizationAmplitude) || // Reject the invalid input or state before the remaining operation can use it.
             RandomizationAmplitude < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(RandomizationAmplitude));
+            throw new ArgumentOutOfRangeException(nameof(RandomizationAmplitude)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up FireflyParameters.

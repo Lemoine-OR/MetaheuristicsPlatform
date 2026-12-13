@@ -22,7 +22,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         _entries =
             new ConcurrentDictionary<TKey, Lazy<TValue>>(
                 comparer ??
-                EqualityComparer<TKey>.Default);
+                EqualityComparer<TKey>.Default); // Supply the fallback when the preferred value is unavailable.
     } // Complete ConcurrentEvaluationCache construction after its initialization steps.
 
     /// <summary>Gets the dictionary entry count, including pending evaluations.</summary>
@@ -41,7 +41,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     { // Attempt the operation while keeping an explicit outcome for the caller.
         if (_entries.TryGetValue(
                 key,
-                out Lazy<TValue>? lazy))
+                out Lazy<TValue>? lazy)) // Receive the lazy produced by TryGetValue in this scope.
         { // Use the lookup result only on the path that found a stored value.
             try
             { // Enter the operation covered by the following error handling.
@@ -77,10 +77,10 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
         if (_entries.TryGetValue(
                 key,
-                out Lazy<TValue>? existing))
+                out Lazy<TValue>? existing)) // Receive the existing produced by TryGetValue in this scope.
         { // Use the lookup result only on the path that found a stored value.
             return new EvaluationCacheLookup<TValue>( // Package this path's result using EvaluationCacheLookup<TValue>.
-                GetValueOrRemove(
+                GetValueOrRemove( // Use the value computed by GetValueOrRemove as an input to EvaluationCacheLookup<TValue>.
                     key,
                     existing),
                 IsHit: true); // Set the is hit input explicitly for EvaluationCacheLookup<TValue>.
@@ -89,7 +89,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         // Competing callers can create wrappers, but each wrapper defers evaluation until its value is requested.
         var created =
             new Lazy<TValue>( // Construct the value used for created before invoking its consumers.
-                () =>
+                () => // Supply a callback that the enclosing operation invokes with its current input.
                     valueFactory(key),
                 LazyThreadSafetyMode.ExecutionAndPublication);
 
@@ -105,7 +105,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 created);
 
         return new EvaluationCacheLookup<TValue>( // Package this path's result using EvaluationCacheLookup<TValue>.
-            GetValueOrRemove(
+            GetValueOrRemove( // Use the value computed by GetValueOrRemove as an input to EvaluationCacheLookup<TValue>.
                 key,
                 selected),
             isHit);
@@ -114,12 +114,12 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     /// <summary>Removes the dictionary entries.</summary>
     /// <remarks>This operation does not cancel factories already running in callers that obtained an entry.</remarks>
     public void Clear() => // Removes the dictionary entries.
-        _entries.Clear();
+        _entries.Clear(); // Discard the previous contents before this storage is reused.
 
     // Propagate the original exception after attempting to remove the failed entry.
     private TValue GetValueOrRemove(
-        TKey key,
-        Lazy<TValue> lazy)
+        TKey key, // Receive the key through the TKey contract.
+        Lazy<TValue> lazy) // Receive the lazy through the Lazy<TValue> contract.
     { // Resolve the requested value from the available inputs and state.
         try
         { // Enter the operation covered by the following error handling.
@@ -137,19 +137,19 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
     // Compare the stored wrapper before attempting key-based removal.
     private void RemoveIfCurrent(
-        TKey key,
-        Lazy<TValue> lazy)
+        TKey key, // Receive the key through the TKey contract.
+        Lazy<TValue> lazy) // Receive the lazy through the Lazy<TValue> contract.
     { // Limit intermediate state for RemoveIfCurrent to the current operation.
         if (_entries.TryGetValue(
                 key,
-                out Lazy<TValue>? current) &&
-            ReferenceEquals(
+                out Lazy<TValue>? current) && // Receive the current produced by TryGetValue in this scope.
+            ReferenceEquals( // Require this additional condition before taking the guarded path.
                 current, // Pass the incumbent solution to ReferenceEquals.
                 lazy))
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             _entries.TryRemove(
                 key,
                 out _);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after RemoveIfCurrent completes.
 } // End the scope of the members that make up ConcurrentEvaluationCache.

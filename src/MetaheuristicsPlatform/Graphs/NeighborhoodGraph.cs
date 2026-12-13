@@ -11,8 +11,8 @@ public sealed class NeighborhoodGraph
 
     internal NeighborhoodGraph(
         int nodeCount, // Use the caller's node count to scope this operation.
-        int[] offsets,
-        int[] neighbors,
+        int[] offsets, // Receive the offsets through the int[] contract.
+        int[] neighbors, // Receive the neighbors through the int[] contract.
         int edgeCount, // Use the caller's edge count to scope this operation.
         int selfLoopCount) // Use the caller's self loop count to scope this operation.
     { // Establish the initial state of NeighborhoodGraph.
@@ -63,17 +63,17 @@ public sealed class NeighborhoodGraph
         int low = 0;
         int high = neighbors.Length - 1;
 
-        while (low <= high)
+        while (low <= high) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             int mid = low + ((high - low) >> 1);
             int value = neighbors[mid];
 
-            if (value == to)
-            {
+            if (value == to) // Apply the case that requires these values to match.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return true;
-            }
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
-            if (value < to)
+            if (value < to) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 low = mid + 1;
             } // Finish the selected case before the common continuation.
@@ -88,9 +88,9 @@ public sealed class NeighborhoodGraph
 
     private void ValidateNode(int node)
     { // Check the preconditions handled by ValidateNode.
-        if ((uint)node >= (uint)NodeCount)
+        if ((uint)node >= (uint)NodeCount) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(node));
+            throw new ArgumentOutOfRangeException(nameof(node)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up NeighborhoodGraph.

@@ -56,7 +56,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("SSA requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("SSA requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         ReadOnlySpan<double> lowerBounds = searchSpace.LowerBounds;
@@ -65,7 +65,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         int n = parameters.PopulationSize;
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
-            throw new InvalidOperationException("SSA requires a positive dimension.");
+            throw new InvalidOperationException("SSA requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         double[][] salps = CreatePopulation(n, dimension);
         double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
@@ -80,11 +80,11 @@ public sealed class SalpSwarmAlgorithmOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new SalpSwarmAlgorithmState(
-            0,
+            0, // Supply this fixed value at argument 1 of SalpSwarmAlgorithmState.
             SalpSwarmAlgorithmPhase.Initialization,
             n, // Carry the computed n into SalpSwarmAlgorithmState.
-            2.0,
-            null);
+            2.0, // Supply this fixed value at argument 4 of SalpSwarmAlgorithmState.
+            null); // Supply this fixed value at argument 5 of SalpSwarmAlgorithmState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -114,12 +114,12 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                 parameters.MaximumIterations + 1.0; // Include the configured iteration limit as an additive contribution.
 
             double c1 =
-                2.0 *
-                Math.Exp(
+                2.0 * // Use this value as a factor in the product.
+                Math.Exp( // Use this value as a factor in the product.
                     -Math.Pow(
                         4.0 * sourceIteration /
-                        sourceMaximumIterations,
-                        2.0));
+                        sourceMaximumIterations, // Use this denominator to scale the numerator.
+                        2.0)); // Use this fixed numeric input at argument 2 of Pow.
 
             state = new SalpSwarmAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration - 1,
@@ -134,23 +134,23 @@ public sealed class SalpSwarmAlgorithmOptimizer :
             // Food is therefore frozen throughout this position-update loop.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                if (i < leaderCount)
+                if (i < leaderCount) // Enter this case when the value reaches the lower side of the comparison boundary.
                 { // Apply the case selected by the size of the inputs or current state.
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         double c2 = context.Random.NextDouble();
                         double c3 = context.Random.NextDouble();
                         double displacement =
-                            c1 *
-                            (
+                            c1 * // Use this value as a factor in the product.
+                            ( // Use this value as a factor in the product.
                                 (upperBounds[d] - lowerBounds[d]) * c2 +
-                                lowerBounds[d]
+                                lowerBounds[d] // Include this value in the accumulated sum.
                             );
 
                         salps[i][d] = // Store this step's value in the selected entry of salps[i].
                             c3 < 0.5
-                                ? food[d] + displacement
-                                : food[d] - displacement;
+                                ? food[d] + displacement // Use this value when the preceding condition holds.
+                                : food[d] - displacement; // Use this alternative when the preceding condition fails.
                     } // Finish the current indexed update before advancing d.
                 } // Finish processing the size-dependent case.
                 else // Select the alternative path when the preceding guard does not hold.
@@ -158,10 +158,10 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         salps[i][d] = // Store this step's value in the selected entry of salps[i].
-                            0.5 *
-                            (
-                                salps[i][d] +
-                                salps[i - 1][d]
+                            0.5 * // Use this value as a factor in the product.
+                            ( // Use this value as a factor in the product.
+                                salps[i][d] + // Include this value in the accumulated sum.
+                                salps[i - 1][d] // Include this value in the accumulated sum.
                             );
                     } // Finish the current indexed update before advancing d.
                 } // Finish the alternative path before continuing.
@@ -177,7 +177,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 
                 if (problem.Sense.IsBetter(objectives[i], foodFitness))
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    foodFitness = objectives[i];
+                    foodFitness = objectives[i]; // Refresh the food fitness from the selected indexed value.
                     Array.Copy(salps[i], food, dimension);
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -201,7 +201,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumSalpSwarmIterations",
                 "The configured SSA iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -229,6 +229,6 @@ public sealed class SalpSwarmAlgorithmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("SSA requires finite objective values.");
+            throw new InvalidOperationException("SSA requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up SalpSwarmAlgorithmOptimizer.

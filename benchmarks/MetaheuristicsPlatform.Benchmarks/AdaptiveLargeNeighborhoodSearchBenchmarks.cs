@@ -17,19 +17,19 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
-                    "destroy-a",
+                    "destroy-a", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     new SyntheticDestroy(0)),
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
-                    "destroy-b",
+                    "destroy-b", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     new SyntheticDestroy(2))
             }, // Complete the ordered fixture data before the next operation.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
-                    "repair-a",
+                    "repair-a", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     new SyntheticRepair(0)),
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
-                    "repair-b",
+                    "repair-b", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     new SyntheticRepair(1))
             }, // Complete the ordered fixture data before the next operation.
             EqualityComparer<int>.Default);
@@ -59,7 +59,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             OptimizationSense.Minimize;
 
         public double Evaluate(int solution) =>
-            Math.Abs(solution);
+            Math.Abs(solution); // Use the magnitude so the sign does not affect this quantity.
     } // End the fixture scope for SyntheticProblem.
 
     private sealed class ConstantInitial :
@@ -88,11 +88,11 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             int removed =
-                destructionSize +
-                _bias +
-                random.NextInt32(0, 5);
+                destructionSize + // Include the destruction size in the accumulated sum.
+                _bias + // Include the bias in the accumulated sum.
+                random.NextInt32(0, 5); // Draw an integer from the current random source.
 
-            partialSolution -= removed;
+            partialSolution -= removed; // Remove this contribution from the partial solution.
             return removed; // Pass the resulting removed back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for SyntheticDestroy.
@@ -109,15 +109,15 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
 
         public void Repair(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Apply the proposed operation to the supplied candidate or state.
-            partialSolution +=
-                removedComponents -
-                1 -
-                _bias -
-                random.NextInt32(0, 2);
+            partialSolution += // Accumulate this contribution in the partial solution.
+                removedComponents - // Use the removed components as the starting value of the difference.
+                1 - // Subtract this value from the first term.
+                _bias - // Subtract the bias from the first term.
+                random.NextInt32(0, 2); // Draw an integer from the current random source.
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for SyntheticRepair.
 } // End the fixture scope for AdaptiveLargeNeighborhoodSearchBenchmarks.

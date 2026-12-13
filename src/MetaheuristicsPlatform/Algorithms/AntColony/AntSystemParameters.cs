@@ -29,9 +29,9 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (AntCount <= 0)
+        if (AntCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(AntCount));
+            throw new ArgumentOutOfRangeException(nameof(AntCount)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
@@ -39,34 +39,34 @@ public sealed class AntSystemParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(Alpha) || Alpha < 0.0)
+        if (!double.IsFinite(Alpha) || Alpha < 0.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(Alpha));
+            throw new ArgumentOutOfRangeException(nameof(Alpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(Beta) || Beta < 0.0)
+        if (!double.IsFinite(Beta) || Beta < 0.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(Beta));
+            throw new ArgumentOutOfRangeException(nameof(Beta)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(EvaporationRate) ||
+        if (!double.IsFinite(EvaporationRate) || // Reject the invalid input or state before the remaining operation can use it.
             EvaporationRate <= 0.0 ||
             EvaporationRate >= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(EvaporationRate),
-                "EvaporationRate must belong to the open interval (0,1).");
+                nameof(EvaporationRate), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "EvaporationRate must belong to the open interval (0,1)."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(InitialPheromone) ||
+        if (!double.IsFinite(InitialPheromone) || // Reject the invalid input or state before the remaining operation can use it.
             InitialPheromone <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(InitialPheromone));
+            throw new ArgumentOutOfRangeException(nameof(InitialPheromone)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (MaximumConstructionSteps <= 0)
+        if (MaximumConstructionSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
+            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up AntSystemParameters.

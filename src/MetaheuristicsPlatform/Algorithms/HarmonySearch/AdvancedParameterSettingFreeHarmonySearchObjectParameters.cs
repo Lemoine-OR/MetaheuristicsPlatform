@@ -42,38 +42,38 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HarmonyMemorySize));
+                nameof(HarmonyMemorySize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumImprovisations));
+                nameof(MaximumImprovisations)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(TargetObjective))
+        if (!double.IsFinite(TargetObjective)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(TargetObjective));
+                nameof(TargetObjective)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         ValidateProbability(
             RehearsalHarmonyMemoryConsiderationRate, // Use the current rehearsal harmony memory consideration rate for ValidateProbability.
-            nameof(RehearsalHarmonyMemoryConsiderationRate));
+            nameof(RehearsalHarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
         ValidateProbability(
             RehearsalPitchAdjustmentRate, // Use the current rehearsal pitch adjustment rate for ValidateProbability.
-            nameof(RehearsalPitchAdjustmentRate));
+            nameof(RehearsalPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        if (!double.IsFinite(InitialPitchAdjustmentBandwidthFractionOfRange) ||
+        if (!double.IsFinite(InitialPitchAdjustmentBandwidthFractionOfRange) || // Reject the invalid input or state before the remaining operation can use it.
             InitialPitchAdjustmentBandwidthFractionOfRange < 0.0 ||
             InitialPitchAdjustmentBandwidthFractionOfRange > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(InitialPitchAdjustmentBandwidthFractionOfRange));
+                nameof(InitialPitchAdjustmentBandwidthFractionOfRange)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 
@@ -87,44 +87,44 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         double lossStart, // The reference loss at the start of rehearsal.
         int dimension) // The number of coordinates in each candidate.
     { // Resolve the requested value from the available inputs and state.
-        if (!double.IsFinite(lossMean) ||
-            !double.IsFinite(lossStart))
+        if (!double.IsFinite(lossMean) || // Reject the invalid input or state before the remaining operation can use it.
+            !double.IsFinite(lossStart)) // Allow this alternative condition to satisfy the check.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException();
+            throw new ArgumentOutOfRangeException(); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(dimension));
+                nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         double denominator =
-            lossStart -
-            TargetObjective;
+            lossStart - // Use the loss start as the starting value of the difference.
+            TargetObjective; // Subtract the target objective from the first term.
 
-        if (!(denominator > 0.0) ||
-            !double.IsFinite(denominator))
+        if (!(denominator > 0.0) || // Reject the invalid input or state before the remaining operation can use it.
+            !double.IsFinite(denominator)) // Allow this alternative condition to satisfy the check.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Object PSF-HS requires Loss_start > Loss_obj while search continues.");
+                "Object PSF-HS requires Loss_start > Loss_obj while search continues."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
-        if (dimension == 1)
-        {
+        if (dimension == 1) // Apply the case that requires these values to match.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return 0.5;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double argument =
-            10.0 -
-            (10.0 *
-             ((lossMean - TargetObjective) /
-              denominator)) -
-            (5.0 / Math.Log(dimension));
+            10.0 - // Use this value as the starting value of the difference.
+            (10.0 * // Subtract this value from the first term.
+             ((lossMean - TargetObjective) / // Use this value as a factor in the product.
+              denominator)) - // Use this denominator to scale the numerator.
+            (5.0 / Math.Log(dimension)); // Subtract this value from the first term.
 
         return
-            0.5 +
-            (0.5 * Sigmoid(argument));
+            0.5 + // Include this value in the accumulated sum.
+            (0.5 * Sigmoid(argument)); // Include this value in the accumulated sum.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Resolves the pitch adjustment rate from the memory consideration rate and dimension.</summary>
@@ -135,25 +135,25 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         double harmonyMemoryConsiderationRate, // The current probability of using harmony memory.
         int dimension) // The number of coordinates in each candidate.
     { // Resolve the requested value from the available inputs and state.
-        if (!double.IsFinite(harmonyMemoryConsiderationRate) ||
+        if (!double.IsFinite(harmonyMemoryConsiderationRate) || // Reject the invalid input or state before the remaining operation can use it.
             harmonyMemoryConsiderationRate < 0.0 ||
             harmonyMemoryConsiderationRate > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(harmonyMemoryConsiderationRate));
+                nameof(harmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(dimension));
+                nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         return
-            harmonyMemoryConsiderationRate *
-            Sigmoid(
-                (4.0 / dimension) -
-                2.0);
+            harmonyMemoryConsiderationRate * // Use the harmony memory consideration rate as a factor in the product.
+            Sigmoid( // Use this value as a factor in the product.
+                (4.0 / dimension) - // Use this value as the starting value of the difference.
+                2.0); // Subtract this value from the first term.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>
@@ -161,51 +161,51 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     /// scalar equation to be lifted coordinate-wise to heterogeneous boxes.
     /// </summary>
     public double GetAdaptiveBandwidthFraction(
-        double previousBlockMean,
-        double currentBlockMean,
-        double lossStart)
+        double previousBlockMean, // Receive the previous block mean through the double contract.
+        double currentBlockMean, // Receive the current block mean through the double contract.
+        double lossStart) // Receive the loss start through the double contract.
     { // Resolve the requested value from the available inputs and state.
-        if (!double.IsFinite(previousBlockMean) ||
-            !double.IsFinite(currentBlockMean) ||
-            !double.IsFinite(lossStart))
+        if (!double.IsFinite(previousBlockMean) || // Reject the invalid input or state before the remaining operation can use it.
+            !double.IsFinite(currentBlockMean) || // Allow this alternative condition to satisfy the check.
+            !double.IsFinite(lossStart)) // Allow this alternative condition to satisfy the check.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException();
+            throw new ArgumentOutOfRangeException(); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
         double denominator =
-            lossStart -
-            TargetObjective;
+            lossStart - // Use the loss start as the starting value of the difference.
+            TargetObjective; // Subtract the target objective from the first term.
 
-        if (!(denominator > 0.0) ||
-            !double.IsFinite(denominator))
+        if (!(denominator > 0.0) || // Reject the invalid input or state before the remaining operation can use it.
+            !double.IsFinite(denominator)) // Allow this alternative condition to satisfy the check.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Equation (9) requires Loss_start > Loss_obj.");
+                "Equation (9) requires Loss_start > Loss_obj."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
 
         double candidate =
-            (previousBlockMean -
-             currentBlockMean) /
-            denominator;
+            (previousBlockMean - // Use this value as the numerator.
+             currentBlockMean) / // Subtract the current block mean from the first term.
+            denominator; // Use this denominator to scale the numerator.
 
-        if (candidate >= 0.0001)
-        {
+        if (candidate >= 0.0001) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return candidate; // Return the candidate solution to the caller.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return
-            (1.0 -
-             ((lossStart -
-               currentBlockMean) /
-              denominator)) *
-            0.1;
+            (1.0 - // Use this value as a factor in the product.
+             ((lossStart - // Subtract this value from the first term.
+               currentBlockMean) / // Subtract the current block mean from the first term.
+              denominator)) * // Use this denominator to scale the numerator.
+            0.1; // Use this value as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void ValidateProbability(
-        double value,
-        string parameterName)
+        double value, // Receive the value through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
-        if (!double.IsFinite(value) ||
+        if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
             value < 0.0 ||
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -215,8 +215,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     } // Return normally once the applicable validation checks have passed.
 
     private static double Sigmoid(
-        double value) =>
-        1.0 /
-        (1.0 +
-         Math.Exp(-value));
+        double value) => // Receive the value through the double contract.
+        1.0 / // Use this value as the numerator.
+        (1.0 + // Use this denominator to scale the numerator.
+         Math.Exp(-value)); // Include this value in the accumulated sum.
 } // End the scope of the members that make up AdvancedParameterSettingFreeHarmonySearchObjectParameters.

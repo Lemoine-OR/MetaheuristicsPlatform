@@ -25,7 +25,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -81,7 +81,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         MatheuristicPoint relaxation =
             relaxationResult.Point ??
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Feasibility Pump relaxation returned no point.");
+                "Feasibility Pump relaxation returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         double[]? previousTarget = null;
 
@@ -94,7 +94,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     relaxation);
 
             if (rounded.IsIntegerFeasible)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 if (ExactRepairToolkit.Better(
                         rounded,
                         best, // Pass the best solution retained so far to Better.
@@ -104,13 +104,13 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                 trace.Add("feasibility-pump-feasible");
                 iteration++; // Advance the current iteration index after accounting for the current item.
                 break; // End the current traversal once this branch establishes its outcome.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             double[] target = // Compute the target candidate index once for the operations that follow.
                 rounded.Values.ToArray(); // Compute the target candidate index using the operation and inputs below.
 
             if (previousTarget is not null &&
-                SameVector(previousTarget, target))
+                SameVector(previousTarget, target)) // Require this additional condition before taking the guarded path.
                 PerturbBinaryTarget(
                     domain,
                     target, // Pass the target candidate index to PerturbBinaryTarget.
@@ -121,7 +121,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     target, // Pass the target candidate index to PumpStep.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
-            relaxationResult =
+            relaxationResult = // Replace the relaxation result with the value returned by SolveRelaxation.
                 ExactRepairToolkit.SolveRelaxation(
                     domain,
                     request,
@@ -136,7 +136,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             relaxation =
                 relaxationResult.Point ??
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Feasibility Pump projection returned no point.");
+                    "Feasibility Pump projection returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             previousTarget = target;
         }
@@ -161,28 +161,28 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         }; // Complete the initialized value before exposing it to subsequent work.
 
     private static bool SameVector(
-        IReadOnlyList<double> left,
-        IReadOnlyList<double> right)
+        IReadOnlyList<double> left, // Receive the left through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> right) // Receive the right through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of SameVector.
-        if (left.Count != right.Count)
+        if (left.Count != right.Count) // Handle the case where the compared values differ.
             return false;
 
         for (int index = 0; index < left.Count; index++)
-            if (left[index] != right[index])
+            if (left[index] != right[index]) // Handle the case where the compared values differ.
                 return false;
 
         return true;
     } // End SameVector after resolving its result or failure path.
 
     private static void PerturbBinaryTarget(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         double[] target, // Use the target candidate index supplied by the caller.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for PerturbBinaryTarget to the current operation.
         int[] binary =
             ExactRepairToolkit.BinaryIndices(domain);
 
-        if (binary.Length == 0)
+        if (binary.Length == 0) // Apply the case that requires these values to match.
             return;
 
         int index =
@@ -190,7 +190,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
         target[index] = // Write the indexed entry from the target candidate index into its indexed slot.
             target[index] >= 0.5
-                ? 0.0
-                : 1.0;
+                ? 0.0 // Use this value when the preceding condition holds.
+                : 1.0; // Use this alternative when the preceding condition fails.
     } // Return control to the caller after PerturbBinaryTarget completes.
 } // End the scope of the members that make up FeasibilityPumpMatheuristicOptimizer.

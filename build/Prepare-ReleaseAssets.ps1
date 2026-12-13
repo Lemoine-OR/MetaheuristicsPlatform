@@ -44,9 +44,9 @@ function Resolve-NativeExecutable(
             continue
         } # Complete the actions selected by the path existence check.
 
-        if ($resolvedPaths -notcontains $fullPath) {
+        if ($resolvedPaths -notcontains $fullPath) { # Apply this part of the workflow only when its input or state condition holds.
             [void]$resolvedPaths.Add($fullPath)
-        }
+        } # Return to the common path after the condition-dependent work.
     }
 
     if ($resolvedPaths.Count -eq 0) { # Check the number of matching entries before using the result.
@@ -143,7 +143,7 @@ $rootFull =
     [System.IO.Path]::GetFullPath($Root)
 
 $versionJson =
-    Get-Content (Join-Path $rootFull "version.json") -Raw |
+    Get-Content (Join-Path $rootFull "version.json") -Raw | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $releaseVersion =
@@ -153,40 +153,40 @@ $tag =
     "v$releaseVersion"
 
 $release =
-    Join-Path $rootFull "Documentation\release"
+    Join-Path $rootFull "Documentation\release" # Resolve the child location relative to the selected base path.
 
 if (Test-Path $release) { # Choose this path based on the path existence check.
     Remove-Item $release -Recurse -Force
 } # Complete the actions selected by the path existence check.
 
-New-Item -ItemType Directory -Force -Path $release | Out-Null
+New-Item -ItemType Directory -Force -Path $release | Out-Null # Prepare the requested file or directory before consumers access it.
 
 $binaryRoot =
-    Join-Path $rootFull "src\MetaheuristicsPlatform\bin\Release\net10.0"
+    Join-Path $rootFull "src\MetaheuristicsPlatform\bin\Release\net10.0" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path $binaryRoot)) { # Check that the required path exists before accessing it.
     throw "Release binary directory does not exist. Run build/Build-All.ps1 first." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
 $binaryZip =
-    Join-Path $release "MetaheuristicsPlatform-$releaseVersion-binaries.zip"
+    Join-Path $release "MetaheuristicsPlatform-$releaseVersion-binaries.zip" # Resolve the child location relative to the selected base path.
 
 $documentationZip =
-    Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip"
+    Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip" # Resolve the child location relative to the selected base path.
 
 Compress-Archive `
-    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
     -DestinationPath $binaryZip `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 Compress-Archive `
-    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
     -DestinationPath $documentationZip `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $files =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem $release -File
+        Get-ChildItem $release -File # Collect the matching file-system entries before applying downstream filters.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($file in $files) { # Process the current file before advancing the input collection.
@@ -195,7 +195,7 @@ foreach ($file in $files) { # Process the current file before advancing the inpu
 
     "$hash  $($file.Name)" |
         Set-Content `
-            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> `
+            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
             -Encoding utf8 # Use the selected text encoding for this transfer.
 } # Complete the work for the current file before moving to the next item.
 

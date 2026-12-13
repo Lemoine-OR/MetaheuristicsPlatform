@@ -19,10 +19,10 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 probabilityUpdatePeriod: 10, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize);
 
-        Assert.Equal(1.0 / 3.0, controller.GetProbability(0), 12);
-        Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12);
-        Assert.Equal(1.0 / 3.0, controller.GetProbability(2), 12);
-        Assert.Equal(0, controller.ProbabilityUpdates);
+        Assert.Equal(1.0 / 3.0, controller.GetProbability(0), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0 / 3.0, controller.GetProbability(2), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -37,9 +37,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         controller.Observe(0, 10.0);
         controller.Observe(1, 20.0);
 
-        Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12);
-        Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12);
-        Assert.Equal(1, controller.ProbabilityUpdates);
+        Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -54,9 +54,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         controller.Observe(0, 20.0);
         controller.Observe(1, 10.0);
 
-        Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12);
-        Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12);
-        Assert.Equal(1, controller.ProbabilityUpdates);
+        Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -70,13 +70,13 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
 
         controller.Observe(0, 10.0);
 
-        Assert.Equal(0, controller.ProbabilityUpdates);
-        Assert.Equal(1, controller.DistinctObserved);
+        Assert.Equal(0, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, controller.DistinctObserved); // Compare the observed result with the fixture's expectation.
 
         controller.Observe(1, 20.0);
 
-        Assert.Equal(1, controller.ProbabilityUpdates);
-        Assert.Equal(2, controller.DistinctObserved);
+        Assert.Equal(1, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, controller.DistinctObserved); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -95,9 +95,9 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 () => controller.Observe(1, 0.0)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            exception.Message.Contains(
+            exception.Message.Contains( // Use the value computed by Contains as an input to True.
                 "strictly positive",
-                StringComparison.OrdinalIgnoreCase));
+                StringComparison.OrdinalIgnoreCase)); // Use StringComparison's ordinal ignore case as an input to Contains.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -116,20 +116,20 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
             controller.SelectAlphaIndex( // Compute selected from the inputs supplied in the following call.
                 new FixedDoubleRandomSource(0.80));
 
-        Assert.Equal(1, selected);
-        Assert.Equal(0.9, controller.GetAlpha(selected), 12);
+        Assert.Equal(1, selected); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.9, controller.GetAlpha(selected), 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveParametersRejectInvalidAlphaSets()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = Array.Empty<double>() // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { 0.2, 0.2 } // Set the constructed object's alpha values before using it.
@@ -169,8 +169,8 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 new MaxIterationsStoppingCriterion(3),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal("MaxIterations", result.StopDecision.Criterion);
-        Assert.Equal("reactive-grasp-prais-ribeiro-2000", result.Algorithm.Id);
+        Assert.Equal("MaxIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("reactive-grasp-prais-ribeiro-2000", result.Algorithm.Id); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -193,7 +193,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 new MaxIterationsStoppingCriterion(2),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal("MaxIterations", result.StopDecision.Criterion);
+        Assert.Equal("MaxIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -205,10 +205,10 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
 
         MetaheuristicCatalogEntry entry =
             MetaheuristicCatalog.GetRequired( // Compute entry from the inputs supplied in the following call.
-                MetaheuristicAlgorithmIds.ReactiveGrasp);
+                MetaheuristicAlgorithmIds.ReactiveGrasp); // Use MetaheuristicAlgorithmIds's reactive grasp as an input to GetRequired.
 
-        Assert.Equal("constructive-methods", entry.Category);
-        Assert.True(entry.RequiresComposition);
+        Assert.Equal("constructive-methods", entry.Category); // Compare the observed result with the fixture's expectation.
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -241,8 +241,8 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         public GraspConstructionResult<int> Construct(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            double alpha,
-            int maximumConstructionSteps,
+            double alpha, // Receive the alpha through the double contract.
+            int maximumConstructionSteps, // Receive the maximum construction steps through the int contract.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Construct.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -270,7 +270,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
                 currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                 acceptedMoves: 0, // Set the accepted moves input explicitly for LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("NoOpLocalSearch"));
+                StoppingDecision.Continue("NoOpLocalSearch")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for NoOpLocalSearchProcedure.
 
@@ -293,11 +293,11 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         public int NextInt32(int exclusiveMax) => 0;
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax) =>
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) => // Receive the exclusive max through the int contract.
             inclusiveMin;
 
         public void Fill(Span<byte> buffer) =>
-            buffer.Clear();
+            buffer.Clear(); // Discard the previous contents before this storage is reused.
     } // End the fixture scope for FixedDoubleRandomSource.
 } // End the fixture scope for ReactiveGraspTests.

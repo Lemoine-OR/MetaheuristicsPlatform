@@ -7,14 +7,14 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\sa-cooling-catalog.json"
+    Join-Path $Root "docs\sa-cooling-catalog.json" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
     throw "SA cooling catalog validation: missing docs/sa-cooling-catalog.json." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 |
+    Get-Content -LiteralPath $catalogPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries)
@@ -42,14 +42,14 @@ $implemented = 0
 $reviewedComposite = 0
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root "docs\pages\components\simulated-annealing-cooling-schedules.md"
+    Join-Path $Root "docs\pages\components\simulated-annealing-cooling-schedules.md" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $pagePath)) { # Check that the required path exists before accessing it.
     throw "SA cooling catalog validation: missing scientific cooling-catalog page." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8
+    Get-Content -LiteralPath $pagePath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
 if ($page.Contains("\(") -or
     $page.Contains("\)")) {
@@ -57,14 +57,14 @@ if ($page.Contains("\(") -or
 } # Continue only after the expected content has been found.
 
 $coolingDocumentationBuilderPath =
-    Join-Path $Root "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1"
+    Join-Path $Root "docs\Build-SimulatedAnnealingCoolingDocumentation.ps1" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $coolingDocumentationBuilderPath)) { # Check that the required path exists before accessing it.
     throw "SA cooling catalog validation: missing SA cooling documentation builder." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 
 $coolingDocumentationBuilderSource =
-    Get-Content -LiteralPath $coolingDocumentationBuilderPath -Raw -Encoding UTF8
+    Get-Content -LiteralPath $coolingDocumentationBuilderPath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
         $coolingDocumentationBuilderSource,
@@ -73,15 +73,15 @@ if ([System.Text.RegularExpressions.Regex]::IsMatch(
 } # Continue only if this validation guard passes.
 
 $enumPath =
-    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleKind.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleKind.cs" # Resolve the child location relative to the selected base path.
 $idsPath =
-    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleIds.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleIds.cs" # Resolve the child location relative to the selected base path.
 $runtimeCatalogPath =
-    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleCatalog.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingCoolingScheduleCatalog.cs" # Resolve the child location relative to the selected base path.
 $parametersPath =
-    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingParameters.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingParameters.cs" # Resolve the child location relative to the selected base path.
 $optimizerPath =
-    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs"
+    Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs" # Resolve the child location relative to the selected base path.
 
 foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$optimizerPath)) { # Process the current source or artifact path before advancing the input collection.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
@@ -134,14 +134,14 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             }
 
             $sourcePath = # Resolve the input path used for the subsequent read or validation.
-                Join-Path $Root ([string]$entry.sourcePath)
+                Join-Path $Root ([string]$entry.sourcePath) # Resolve the child location relative to the selected base path.
 
             if (-not (Test-Path -LiteralPath $sourcePath)) { # Check that the required path exists before accessing it.
                 throw "SA cooling catalog validation: source path does not exist for '$id': '$($entry.sourcePath)'." # Report the missing path as a validation failure.
             } # Continue only after the required path has been found.
 
             $implementationSource =
-                Get-Content -LiteralPath $sourcePath -Raw -Encoding UTF8
+                Get-Content -LiteralPath $sourcePath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
             if (-not $implementationSource.Contains("public string Id")) { # Check that this source or generated artifact contains the required marker.
                 throw "SA cooling catalog validation: implementation '$($entry.implementationClass)' does not expose the required cooling-schedule Id contract." # Report the missing marker so the affected input can be identified.
@@ -208,10 +208,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $versionPath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path $Root "version.json"
+    Join-Path $Root "version.json" # Resolve the child location relative to the selected base path.
 
 $version = # Read the repository version associated with the documentation.
-    Get-Content -LiteralPath $versionPath -Raw -Encoding UTF8 |
+    Get-Content -LiteralPath $versionPath -Raw -Encoding UTF8 | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version
@@ -233,7 +233,7 @@ if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated valida
     throw "SA cooling catalog validation: the scientific cooling catalog requires repository version 0.20.0 or later." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "SA cooling catalog validation passed: {0} implemented, {1} reviewed-composite, {2} total reviewed entries." -f
     $implemented,
     $reviewedComposite,

@@ -24,19 +24,19 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
+        if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
         RequirePositive(CognitiveCoefficient, nameof(CognitiveCoefficient));
         RequirePositive(SocialCoefficient, nameof(SocialCoefficient));
         RequirePositive(Kappa, nameof(Kappa));
-        if (!(Phi > 4.0)) throw new ArgumentOutOfRangeException(nameof(Phi));
-        if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction));
+        if (!(Phi > 4.0)) throw new ArgumentOutOfRangeException(nameof(Phi)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)
     { // Limit intermediate state for RequirePositive to the current operation.
-        if (!double.IsFinite(value) || value <= 0.0)
-            throw new ArgumentOutOfRangeException(name);
+        if (!double.IsFinite(value) || value <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(name); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequirePositive completes.
 } // End the scope of the members that make up ConstrictionPsoParameters.

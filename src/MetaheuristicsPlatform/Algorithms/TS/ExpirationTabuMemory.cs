@@ -25,9 +25,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         int initialCapacity = 128, // Initial storage capacity requested for the component.
         IEqualityComparer<TAttribute>? comparer = null) // Equality comparer used by the component.
     { // Establish the initial state of ExpirationTabuMemory.
-        if (initialCapacity < 0)
+        if (initialCapacity < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(initialCapacity));
+            throw new ArgumentOutOfRangeException(nameof(initialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _tabuUntil = new Dictionary<TAttribute, long>(initialCapacity, comparer);
@@ -41,18 +41,18 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     /// <param name="iteration">Current iteration used to expire obsolete restrictions.</param>
     public void Advance(long iteration) // Advances memory to the supplied search iteration.
     { // Limit intermediate state for Advance to the current operation.
-        while (_expirations.TryPeek(
-                   out ExpirationEntry entry,
-                   out long expiration) &&
+        while (_expirations.TryPeek( // Recheck the continuation condition before performing another pass.
+                   out ExpirationEntry entry, // Receive the entry produced by TryPeek in this scope.
+                   out long expiration) && // Receive the expiration produced by TryPeek in this scope.
                expiration < iteration)
         { // Perform one pass while the loop condition still permits progress.
             _expirations.Dequeue();
 
             if (_tabuUntil.TryGetValue(entry.Attribute, out long current) &&
                 current == entry.TabuUntilIteration)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 _tabuUntil.Remove(entry.Attribute);
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Return to the condition before attempting another pass.
     } // Return control to the caller after Advance completes.
 
@@ -65,14 +65,14 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         long iteration) // Search iteration at which to test the restriction.
     { // Prepare the local state needed to produce the result of IsTabu.
         if (!_tabuUntil.TryGetValue(attribute, out long tabuUntilIteration))
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that the tested condition fails on this path.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
-        if (tabuUntilIteration >= iteration)
-        {
+        if (tabuUntilIteration >= iteration) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return true; // Report that the tested condition holds on this path.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         _tabuUntil.Remove(attribute);
         return false; // Report that the tested condition fails on this path.
@@ -85,9 +85,9 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         in TAttribute attribute, // Domain attribute to forbid.
         long tabuUntilIteration) // Iteration boundary stored for the restriction.
     { // Limit intermediate state for Register to the current operation.
-        if (tabuUntilIteration < 0)
+        if (tabuUntilIteration < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(tabuUntilIteration));
+            throw new ArgumentOutOfRangeException(nameof(tabuUntilIteration)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         _tabuUntil[attribute] = tabuUntilIteration; // Store this step's value in the selected entry of _tabuUntil.
@@ -99,8 +99,8 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     private readonly struct ExpirationEntry
     { // Keep the implementation and owned state for ExpirationEntry within this type.
         public ExpirationEntry(
-            TAttribute attribute,
-            long tabuUntilIteration)
+            TAttribute attribute, // Receive the attribute through the TAttribute contract.
+            long tabuUntilIteration) // Receive the tabu until iteration through the long contract.
         { // Establish the initial state of ExpirationEntry.
             Attribute = attribute;
             TabuUntilIteration = tabuUntilIteration;

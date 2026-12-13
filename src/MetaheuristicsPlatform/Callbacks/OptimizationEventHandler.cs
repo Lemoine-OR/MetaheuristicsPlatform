@@ -4,4 +4,4 @@ namespace MetaheuristicsPlatform.Callbacks;
 /// Strongly typed zero-boxing callback delegate for optimization events.
 /// </summary>
 public delegate void OptimizationEventHandler<TSolution>(
-    in OptimizationEvent<TSolution> optimizationEvent);
+    in OptimizationEvent<TSolution> optimizationEvent); // Receive the optimization event through the OptimizationEvent<TSolution> contract.

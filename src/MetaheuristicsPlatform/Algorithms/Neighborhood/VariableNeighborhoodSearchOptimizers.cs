@@ -17,19 +17,19 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
 
     /// <summary>Creates a standalone Variable Neighborhood Descent optimizer.</summary>
     public VariableNeighborhoodDescentOptimizer( // Creates a standalone Variable Neighborhood Descent optimizer.
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods)
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Receive the initial generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
+        IReadOnlyList<ILocalSearchProcedure<TSolution>> neighborhoods) // Receive the neighborhoods through the IReadOnlyList<ILocalSearchProcedure<TSolution>> contract.
     { // Establish the initial state of VariableNeighborhoodDescentOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
 
         ArgumentNullException.ThrowIfNull(neighborhoods);
 
-        if (neighborhoods.Count == 0)
+        if (neighborhoods.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "At least one local-search neighborhood is required.",
-                nameof(neighborhoods));
+                "At least one local-search neighborhood is required.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(neighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         _neighborhoods = new ILocalSearchProcedure<TSolution>[neighborhoods.Count];
@@ -37,8 +37,8 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         { // Process the current item selected by the i index.
             _neighborhoods[i] = neighborhoods[i] ?? // Store this step's value in the selected entry of _neighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Local-search neighborhoods must not contain null entries.",
-                    nameof(neighborhoods));
+                    "Local-search neighborhoods must not contain null entries.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(neighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current indexed update before advancing i.
     } // Complete VariableNeighborhoodDescentOptimizer construction after its initialization steps.
 
@@ -52,7 +52,7 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
-                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = false, // Set the constructed object's is stochastic before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
@@ -117,15 +117,15 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         } // Keep the termination handling within the positive stop branch.
 
         if (result.IsLocalOptimum)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return context.Complete( // Finalize the run using the stop decision and state supplied below.
-                StoppingDecision.Stop(
+                StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                     "VariableNeighborhoodLocalOptimum",
                     "No strict improvement remains in any configured VND neighborhood."));
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumNeighborhoodRestarts",
                 "The configured VND neighborhood-restart safety cap was reached."));
     } // End the run after its result or stopping path has been resolved.
@@ -145,9 +145,9 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
     /// <summary>Creates a canonical basic Variable Neighborhood Search composition.</summary>
     public VariableNeighborhoodSearchOptimizer( // Creates a canonical basic Variable Neighborhood Search composition.
-        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator,
-        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods,
-        ILocalSearchProcedure<TSolution> localSearch)
+        INeighborhoodSearchInitialSolutionGenerator<TSolution> initialGenerator, // Receive the initial generator through the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract.
+        IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods, // Receive the shaking neighborhoods through the IReadOnlyList<ISolutionPerturbation<TSolution>> contract.
+        ILocalSearchProcedure<TSolution> localSearch) // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
     { // Establish the initial state of VariableNeighborhoodSearchOptimizer.
         _initialGenerator =
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
@@ -156,11 +156,11 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
-        if (shakingNeighborhoods.Count == 0)
+        if (shakingNeighborhoods.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "At least one shaking neighborhood is required.",
-                nameof(shakingNeighborhoods));
+                "At least one shaking neighborhood is required.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(shakingNeighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         _shakingNeighborhoods =
@@ -170,8 +170,8 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         { // Process the current item selected by the i index.
             _shakingNeighborhoods[i] = shakingNeighborhoods[i] ?? // Store this step's value in the selected entry of _shakingNeighborhoods.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Shaking neighborhoods must not contain null entries.",
-                    nameof(shakingNeighborhoods));
+                    "Shaking neighborhoods must not contain null entries.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(shakingNeighborhoods)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current indexed update before advancing i.
     } // Complete VariableNeighborhoodSearchOptimizer construction after its initialization steps.
 
@@ -185,7 +185,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         Families = MetaheuristicFamily.TrajectoryBased | MetaheuristicFamily.LocalSearch, // Set the constructed object's families before using it.
         Mechanisms = MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory, // Set the constructed object's mechanisms before using it.
         SearchSpaces = SearchSpaceKind.Continuous | SearchSpaceKind.Binary | SearchSpaceKind.Integer | // Set the constructed object's search spaces before using it.
-                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed,
+                       SearchSpaceKind.Permutation | SearchSpaceKind.Combinatorial | SearchSpaceKind.Mixed, // Include this flag alongside the other capabilities described by the mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
@@ -240,7 +240,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         { // Process the current item selected by the cycle index.
             int neighborhoodIndex = 0; // Record the neighborhood index for later lookup or update.
 
-            while (neighborhoodIndex < _shakingNeighborhoods.Length)
+            while (neighborhoodIndex < _shakingNeighborhoods.Length) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -274,7 +274,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                 candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
-                acceptedLocalMoves += localResult.AcceptedMoves;
+                acceptedLocalMoves += localResult.AcceptedMoves; // Accumulate this contribution in the accepted local moves.
 
                 if (localResult.StoppingDecision.ShouldStop)
                 { // Honor the current stop decision before attempting more search work.
@@ -310,7 +310,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         } // Finish the current indexed update before advancing cycle.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumVnsCycles",
                 "The configured Variable Neighborhood Search cycle limit was reached."),
             new VariableNeighborhoodSearchState(
@@ -324,8 +324,8 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
 /// <summary>Observable state supplied to stopping criteria during Variable Neighborhood Search.</summary>
 public readonly record struct VariableNeighborhoodSearchState(
-    int CyclesCompleted,
+    int CyclesCompleted, // Receive the cycles completed through the int contract.
     int NeighborhoodIndex, // Use the caller's neighborhood index to scope this operation.
     int NeighborhoodCount, // Use the caller's neighborhood count to scope this operation.
-    int AcceptedCandidates,
-    long AcceptedLocalMoves);
+    int AcceptedCandidates, // Receive the accepted candidates through the int contract.
+    long AcceptedLocalMoves); // Receive the accepted local moves through the long contract.

@@ -14,20 +14,20 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         ArgumentNullException.ThrowIfNull(weights);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (weights.Count == 0)
-            throw new ArgumentException("Adaptive LNS operator pool must be non-empty.", nameof(weights));
+        if (weights.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentException("Adaptive LNS operator pool must be non-empty.", nameof(weights)); // Stop this path and report the exception instead of returning a partial result.
 
         double total = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < weights.Count; i++)
         { // Process the current item selected by the i index.
             double weight = weights[i]; // Read the configured weight data from the relevant indexed position.
-            if (!double.IsFinite(weight) || weight < 0.0)
-                throw new ArgumentOutOfRangeException(nameof(weights));
+            if (!double.IsFinite(weight) || weight < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(weights)); // Stop this path and report the exception instead of returning a partial result.
             total += weight; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
-        if (!double.IsFinite(total))
-            throw new InvalidOperationException("Adaptive LNS operator-weight sum is non-finite.");
+        if (!double.IsFinite(total)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new InvalidOperationException("Adaptive LNS operator-weight sum is non-finite."); // Stop this path and report the exception instead of returning a partial result.
 
         if (total <= 0.0) // Handle the case where the running sum has no positive value.
             return random.NextInt32(weights.Count);
@@ -37,8 +37,8 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
 
         for (int i = 0; i < weights.Count; i++)
         { // Process the current item selected by the i index.
-            cumulative += weights[i];
-            if (target < cumulative)
+            cumulative += weights[i]; // Accumulate this contribution in the cumulative.
+            if (target < cumulative) // Enter this case when the value reaches the lower side of the comparison boundary.
                 return i;
         } // Finish the current indexed update before advancing i.
 
@@ -57,22 +57,22 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         int usageCount, // The number of operator uses during the adaptation window.
         double reactionFactor) // The weight assigned to the observed average reward.
     { // Keep the intermediate state for UpdateWeight local to this update.
-        if (!double.IsFinite(currentWeight) || currentWeight < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(currentWeight));
-        if (!double.IsFinite(accumulatedScore) || accumulatedScore < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(accumulatedScore));
-        if (usageCount < 0)
-            throw new ArgumentOutOfRangeException(nameof(usageCount));
-        if (!double.IsFinite(reactionFactor) || reactionFactor < 0.0 || reactionFactor > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(reactionFactor));
+        if (!double.IsFinite(currentWeight) || currentWeight < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(currentWeight)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(accumulatedScore) || accumulatedScore < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(accumulatedScore)); // Stop this path and report the exception instead of returning a partial result.
+        if (usageCount < 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(usageCount)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(reactionFactor) || reactionFactor < 0.0 || reactionFactor > 1.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(reactionFactor)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (usageCount == 0)
+        if (usageCount == 0) // Apply the case that requires these values to match.
             return currentWeight; // Pass the resulting current weight back to the caller.
 
         double averageScore = accumulatedScore / usageCount;
 
         return ((1.0 - reactionFactor) * currentWeight) +
-               (reactionFactor * averageScore);
+               (reactionFactor * averageScore); // Include this value in the accumulated sum.
     } // Finish the update before the next search step observes the resulting state.
 
     /// <summary>Chooses a reward from the candidate outcome and novelty flags.</summary>

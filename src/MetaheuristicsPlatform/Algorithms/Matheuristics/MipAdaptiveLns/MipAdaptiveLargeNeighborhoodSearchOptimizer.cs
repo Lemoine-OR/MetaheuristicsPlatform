@@ -25,7 +25,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -97,24 +97,24 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
             trace.Add("mip-alns-exact-repair");
 
             if (exactResult.HasSolution)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate =
                     exactResult.Point ??
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "MIP-ALNS exact repair returned no point.");
+                        "MIP-ALNS exact repair returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                {
+                { // Keep the work that depends on this condition within the guarded path.
                     best = candidate; // Update the best solution retained so far for the current search step.
-                    destroyFraction =
+                    destroyFraction = // Replace the destroy fraction with the value returned by Max.
                         Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             0.1, // Use this as the first value in the max comparison.
                             destroyFraction * 0.9); // Compare against this second value before choosing the max.
                     continue; // Leave this entry out of the remaining work for the current pass.
-                }
-            }
+                } // Rejoin the enclosing operation after handling this condition.
+            } // Rejoin the enclosing operation after handling this condition.
 
-            destroyFraction =
+            destroyFraction = // Replace the destroy fraction with the value returned by Min.
                 Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     1.0, // Use this as the first value in the min comparison.
                     destroyFraction * 1.1); // Compare against this second value before choosing the min.
@@ -131,19 +131,19 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
 
     private static HashSet<int> SelectDestroySet(
         int variableCount, // Use the caller's variable count to scope this operation.
-        double fraction,
+        double fraction, // Receive the fraction through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int target = // Compute the target candidate index once for the operations that follow.
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
-                    fraction *
-                    variableCount));
+                    fraction * // Use the fraction as a factor in the product.
+                    variableCount)); // Use the variable count as a factor in the product.
 
         HashSet<int> selected = new();
 
-        while (selected.Count < target)
+        while (selected.Count < target) // Recheck the continuation condition before performing another pass.
             selected.Add(
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     variableCount)); // Set the exclusive upper endpoint of the integer draw.

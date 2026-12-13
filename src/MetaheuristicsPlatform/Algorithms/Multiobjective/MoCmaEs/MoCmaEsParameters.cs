@@ -22,11 +22,11 @@ public sealed class MoCmaEsParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 4) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations));
-        if (!double.IsFinite(InitialStepSizeFraction) || InitialStepSizeFraction <= 0) throw new ArgumentOutOfRangeException(nameof(InitialStepSizeFraction));
-        if (!double.IsFinite(CovarianceLearningRate) || CovarianceLearningRate <= 0 || CovarianceLearningRate >= 1) throw new ArgumentOutOfRangeException(nameof(CovarianceLearningRate));
-        if (!double.IsFinite(SuccessTarget) || SuccessTarget <= 0 || SuccessTarget >= 1) throw new ArgumentOutOfRangeException(nameof(SuccessTarget));
-        if (!double.IsFinite(StepSizeDamping) || StepSizeDamping <= 0) throw new ArgumentOutOfRangeException(nameof(StepSizeDamping));
+        if (PopulationSize < 4) throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumGenerations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumGenerations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(InitialStepSizeFraction) || InitialStepSizeFraction <= 0) throw new ArgumentOutOfRangeException(nameof(InitialStepSizeFraction)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(CovarianceLearningRate) || CovarianceLearningRate <= 0 || CovarianceLearningRate >= 1) throw new ArgumentOutOfRangeException(nameof(CovarianceLearningRate)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(SuccessTarget) || SuccessTarget <= 0 || SuccessTarget >= 1) throw new ArgumentOutOfRangeException(nameof(SuccessTarget)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(StepSizeDamping) || StepSizeDamping <= 0) throw new ArgumentOutOfRangeException(nameof(StepSizeDamping)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up MoCmaEsParameters.

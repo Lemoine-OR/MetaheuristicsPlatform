@@ -1,7 +1,7 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.Cooperative;
 
 internal sealed record CooperativePsoState(
-    int CompletedIterations,
+    int CompletedIterations, // Receive the completed iterations through the int contract.
     int SubswarmCount, // Use the caller's subswarm count to scope this operation.
     int SubswarmSize, // Use the caller's subswarm size to scope this operation.
-    double? ContextFitness);
+    double? ContextFitness); // Receive the context fitness through the double? contract.

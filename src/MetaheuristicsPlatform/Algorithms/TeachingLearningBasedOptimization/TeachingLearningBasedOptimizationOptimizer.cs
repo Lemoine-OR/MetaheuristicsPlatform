@@ -56,12 +56,12 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("TLBO requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("TLBO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
-            throw new InvalidOperationException("TLBO requires a positive dimension.");
+            throw new InvalidOperationException("TLBO requires a positive dimension."); // Stop this path and report the exception instead of returning a partial result.
 
         int n = parameters.PopulationSize;
         double[][] learners = CreatePopulation(n, dimension);
@@ -75,7 +75,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new TeachingLearningBasedOptimizationState(
-            0, TeachingLearningBasedOptimizationPhase.Initialization, n, null);
+            0, TeachingLearningBasedOptimizationPhase.Initialization, n, null); // Supply this fixed value at argument 1 of TeachingLearningBasedOptimizationState.
         context.Start(state); // Publish the initial state before advancing the search.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -136,8 +136,8 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     double direction = iIsBetter
-                        ? learners[i][d] - learners[partner][d]
-                        : learners[partner][d] - learners[i][d];
+                        ? learners[i][d] - learners[partner][d] // Use this value when the preceding condition holds.
+                        : learners[partner][d] - learners[i][d]; // Use this alternative when the preceding condition fails.
                     candidate[d] = learners[i][d] + r * direction; // Write the indexed entry from the candidate solution into its indexed slot.
                 } // Finish the current indexed update before advancing d.
 
@@ -170,7 +170,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumTeachingLearningBasedOptimizationIterations",
                 "The configured TLBO iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -185,7 +185,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 
     private static void ComputeMean(double[][] population, Span<double> mean)
     { // Perform this calculation using local intermediate values.
-        mean.Clear();
+        mean.Clear(); // Discard the previous contents before this storage is reused.
         for (int i = 0; i < population.Length; i++) // Visit each element of population in index order.
             for (int d = 0; d < mean.Length; d++) // Visit each element of mean in index order.
                 mean[d] += population[i][d]; // Accumulate this contribution in the indexed entry from the current mean.
@@ -208,6 +208,6 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("TLBO requires finite objective values.");
+            throw new InvalidOperationException("TLBO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up TeachingLearningBasedOptimizationOptimizer.

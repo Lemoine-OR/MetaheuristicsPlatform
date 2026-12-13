@@ -16,7 +16,7 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
         _clone =
             clone ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(clone));
+                nameof(clone)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateEvaluationSnapshotCloner construction after its initialization steps.
 
     /// <summary>Captures a snapshot through the configured function.</summary>

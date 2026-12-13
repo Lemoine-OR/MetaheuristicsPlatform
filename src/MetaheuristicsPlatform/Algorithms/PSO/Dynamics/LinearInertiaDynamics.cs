@@ -16,24 +16,24 @@ public sealed class LinearInertiaDynamics :
         double finalWeight, // Inertia weight used at the end of the transition.
         long transitionIterations) // Number of iterations over which the inertia weight transitions.
     { // Establish the initial state of LinearInertiaDynamics.
-        if (!double.IsFinite(initialWeight) ||
+        if (!double.IsFinite(initialWeight) || // Reject the invalid input or state before the remaining operation can use it.
             initialWeight < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(initialWeight));
+                nameof(initialWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(finalWeight) ||
+        if (!double.IsFinite(finalWeight) || // Reject the invalid input or state before the remaining operation can use it.
             finalWeight < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(finalWeight));
+                nameof(finalWeight)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (transitionIterations <= 0)
+        if (transitionIterations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(transitionIterations));
+                nameof(transitionIterations)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         InitialWeight = initialWeight;
@@ -61,17 +61,17 @@ public sealed class LinearInertiaDynamics :
         double progress =
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 iteration / // Project this proposed value into the permitted interval.
-                    (double)TransitionIterations,
+                    (double)TransitionIterations, // Use this denominator to scale the numerator.
                 0.0, // Supply the smallest value admitted by the projection.
                 1.0); // Supply the largest value admitted by the projection.
 
         double weight =
-            InitialWeight +
-            ((FinalWeight - InitialWeight) *
-                progress);
+            InitialWeight + // Include the initial weight in the accumulated sum.
+            ((FinalWeight - InitialWeight) * // Include this value in the accumulated sum.
+                progress); // Use the progress as a factor in the product.
 
         return new( // Package the values below in the result type declared by this method.
             weight, // Initialize the constructed value using the configured weight data.
-            1.0);
+            1.0); // Use this fixed value in constructor argument 2.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up LinearInertiaDynamics.

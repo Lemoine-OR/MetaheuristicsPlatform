@@ -25,7 +25,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -76,12 +76,12 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
         MatheuristicPoint? relaxation =
             relaxationResult.HasSolution // Resolve relaxation using the condition that selects the appropriate value.
-                ? relaxationResult.Point
-                : null;
+                ? relaxationResult.Point // Use this value when the preceding condition holds.
+                : null; // Use this alternative when the preceding condition fails.
 
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
-        while (relaxation is not null &&
+        while (relaxation is not null && // Recheck the continuation condition before performing another pass.
                iteration < parameters.MaximumIterations)
         { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded =
@@ -90,7 +90,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                     relaxation);
 
             if (rounded.IsIntegerFeasible)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 if (ExactRepairToolkit.Better(
                         rounded,
                         best, // Pass the best solution retained so far to Better.
@@ -100,15 +100,15 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                 trace.Add("improved-feasibility-pump-feasible");
                 iteration++; // Advance the current iteration index after accounting for the current item.
                 break; // End the current traversal once this branch establishes its outcome.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             ExactRepairRequest request =
                 WeightedPumpStep( // Compute request from the inputs supplied in the following call.
-                    rounded.Values,
+                    rounded.Values, // Use rounded's values as an input to WeightedPumpStep.
                     parameters.ObjectiveWeight, // Use the configured objective weight for this operation.
                     parameters.NodeLimit); // Use the configured node limit for this operation.
 
-            relaxationResult =
+            relaxationResult = // Replace the relaxation result with the value returned by SolveRelaxation.
                 ExactRepairToolkit.SolveRelaxation(
                     domain,
                     request,
@@ -119,8 +119,8 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
             relaxation =
                 relaxationResult.HasSolution
-                    ? relaxationResult.Point
-                    : null;
+                    ? relaxationResult.Point // Use this value when the preceding condition holds.
+                    : null; // Use this alternative when the preceding condition fails.
 
             iteration++; // Advance the current iteration index after accounting for the current item.
         } // Return to the condition before attempting another pass.
@@ -136,7 +136,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
 
     private static ExactRepairRequest WeightedPumpStep(
         IReadOnlyList<double> target, // Use the target candidate index supplied by the caller.
-        double objectiveWeight,
+        double objectiveWeight, // Receive the objective weight through the double contract.
         int nodeLimit) => // Use the caller's node limit to scope this operation.
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.

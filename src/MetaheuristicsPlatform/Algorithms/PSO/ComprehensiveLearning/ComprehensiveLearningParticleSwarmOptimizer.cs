@@ -56,7 +56,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("CLPSO requires ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("CLPSO requires ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -85,12 +85,12 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double maxVelocity =
-                    (upper[d] - lower[d]) *
-                    parameters.InitialVelocityRangeFraction;
+                    (upper[d] - lower[d]) * // Use this value as a factor in the product.
+                    parameters.InitialVelocityRangeFraction; // Use this value as a factor in the product.
 
                 velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                    (2.0 * context.Random.NextDouble() - 1.0) *
-                    maxVelocity;
+                    (2.0 * context.Random.NextDouble() - 1.0) * // Use this value as a factor in the product.
+                    maxVelocity; // Use the max velocity as a factor in the product.
             } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
@@ -124,22 +124,22 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
             for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
             { // Process the current item selected by the particle index.
-                if (stagnation[particle] >= parameters.RefreshingGap)
-                {
+                if (stagnation[particle] >= parameters.RefreshingGap) // Enter this case when the value reaches the upper side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     RefreshExemplars(
                         particle, exemplar[particle], personalBestFitness, // Pass the index of the particle being processed to RefreshExemplars.
                         problem.Sense, context, n, dimension); // Carry the problem's minimize or maximize direction into this operation.
                     stagnation[particle] = 0; // Store this step's value in the selected entry of stagnation.
-                }
+                } // Rejoin the enclosing operation after handling this condition.
 
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     int guide = exemplar[particle][d];
                     velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                         inertia * velocities[particle][d] +
-                        parameters.AccelerationCoefficient *
-                        context.Random.NextDouble() *
-                        (personalBest[guide][d] - positions[particle][d]);
+                        parameters.AccelerationCoefficient * // Use this value as a factor in the product.
+                        context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                        (personalBest[guide][d] - positions[particle][d]); // Use this value as a factor in the product.
 
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
@@ -172,14 +172,14 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop("MaximumClpsoIterations", "The configured CLPSO iteration limit was reached."),
+            StoppingDecision.Stop("MaximumClpsoIterations", "The configured CLPSO iteration limit was reached."), // Use the value computed by Stop as an input to Complete.
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static void RefreshExemplars(
         int particle, // Use the index of the particle being processed supplied by the caller.
-        int[] destination,
-        ReadOnlySpan<double> personalBestFitness,
+        int[] destination, // Receive the destination through the int[] contract.
+        ReadOnlySpan<double> personalBestFitness, // Receive the personal best fitness through the ReadOnlySpan<double> contract.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         OptimizationContext<double[]> context, // Use the context carrying run state and services supplied by the caller.
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
@@ -193,19 +193,19 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
 
         for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
         { // Process the current item selected by the d index.
-            if (context.Random.NextDouble() < pc)
+            if (context.Random.NextDouble() < pc) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 int first = RandomOtherParticle(particle, swarmSize, context);
                 int second = RandomOtherParticle(particle, swarmSize, context);
-                while (second == first)
-                    second = RandomOtherParticle(particle, swarmSize, context);
+                while (second == first) // Recheck the continuation condition before performing another pass.
+                    second = RandomOtherParticle(particle, swarmSize, context); // Replace the second with the value returned by RandomOtherParticle.
 
                 destination[d] = // Store this step's value in the selected entry of destination.
                     sense.IsBetter(
-                        personalBestFitness[first],
-                        personalBestFitness[second])
-                        ? first
-                        : second;
+                        personalBestFitness[first], // Pass the selected entry from personalBestFitness to IsBetter.
+                        personalBestFitness[second]) // Pass the selected entry from personalBestFitness to IsBetter.
+                        ? first // Use this value when the preceding condition holds.
+                        : second; // Use this alternative when the preceding condition fails.
 
                 learnsFromOther = true;
             } // Finish the selected case before the common continuation.
@@ -216,22 +216,22 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         } // Finish the current indexed update before advancing d.
 
         if (!learnsFromOther)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             int d = (int)(context.Random.NextDouble() * dimension);
-            if (d >= dimension) d = dimension - 1;
+            if (d >= dimension) d = dimension - 1; // Enter this case when the value reaches the upper side of the comparison boundary.
 
             int first = RandomOtherParticle(particle, swarmSize, context);
             int second = RandomOtherParticle(particle, swarmSize, context);
-            while (second == first)
-                second = RandomOtherParticle(particle, swarmSize, context);
+            while (second == first) // Recheck the continuation condition before performing another pass.
+                second = RandomOtherParticle(particle, swarmSize, context); // Replace the second with the value returned by RandomOtherParticle.
 
             destination[d] = // Store this step's value in the selected entry of destination.
                 sense.IsBetter(
-                    personalBestFitness[first],
-                    personalBestFitness[second])
-                    ? first
-                    : second;
-        }
+                    personalBestFitness[first], // Pass the selected entry from personalBestFitness to IsBetter.
+                    personalBestFitness[second]) // Pass the selected entry from personalBestFitness to IsBetter.
+                    ? first // Use this value when the preceding condition holds.
+                    : second; // Use this alternative when the preceding condition fails.
+        } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after RefreshExemplars completes.
 
     private static int RandomOtherParticle(
@@ -243,7 +243,7 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
         do
         { // Attempt the work before checking whether another pass is needed.
             candidate = (int)(context.Random.NextDouble() * swarmSize); // Update the candidate solution for the current search step.
-            if (candidate >= swarmSize) candidate = swarmSize - 1;
+            if (candidate >= swarmSize) candidate = swarmSize - 1; // Enter this case when the value reaches the upper side of the comparison boundary.
         } // Evaluate the continuation rule after completing this attempt.
         while (candidate == particle);
 
@@ -275,6 +275,6 @@ public sealed class ComprehensiveLearningParticleSwarmOptimizer :
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("CLPSO requires finite objective values.");
+            throw new InvalidOperationException("CLPSO requires finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up ComprehensiveLearningParticleSwarmOptimizer.

@@ -30,4 +30,4 @@ if (-not $pageText.Contains("## API example") -or
     throw "Scientific contract: page contract incomplete for nsga-ii-deb-pratap-agarwal-meyarivan-2002." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host "Scientific structured contract GREEN: nsga-ii-deb-pratap-agarwal-meyarivan-2002"
+Write-Host "Scientific structured contract GREEN: nsga-ii-deb-pratap-agarwal-meyarivan-2002" # Emit the operation status to the runner log.

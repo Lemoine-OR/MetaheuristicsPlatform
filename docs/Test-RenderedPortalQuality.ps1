@@ -49,20 +49,20 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
             $text,
             '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
 
-    if ($explicit.Success) {
+    if ($explicit.Success) { # Apply this part of the workflow only when its input or state condition holds.
         return $explicit.Groups["id"].Value + ".html"
-    }
+    } # Return to the common path after the condition-dependent work.
 
     $relative =
         $RelativePage.Replace('\','/')
 
-    if ($relative.StartsWith('docs/', [System.StringComparison]::OrdinalIgnoreCase)) {
+    if ($relative.StartsWith('docs/', [System.StringComparison]::OrdinalIgnoreCase)) { # Apply this part of the workflow only when its input or state condition holds.
         $relative = $relative.Substring(5)
-    }
+    } # Return to the common path after the condition-dependent work.
 
-    if ($relative.EndsWith('.md', [System.StringComparison]::OrdinalIgnoreCase)) {
+    if ($relative.EndsWith('.md', [System.StringComparison]::OrdinalIgnoreCase)) { # Apply this part of the workflow only when its input or state condition holds.
         $relative = $relative.Substring(0, $relative.Length - 3)
-    }
+    } # Return to the common path after the condition-dependent work.
 
     return 'md_' + $relative.Replace('/', '_2') + '.html'
 } # Return control to the caller after Get-DoxygenPageFile completes.
@@ -78,7 +78,7 @@ $checkedScienceLinks = 0
 
 foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
     $pagePath = # Resolve the documentation page in the configured checkout.
-        Join-Path $Site ("algorithms\" + [string]$algorithm.id + ".html")
+        Join-Path $Site ("algorithms\" + [string]$algorithm.id + ".html") # Resolve the child location relative to the selected base path.
 
     $html = Read-Utf8Path $pagePath
 
@@ -154,7 +154,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     } # Continue only after the expected content has been found.
 
     $target =
-        Join-Path $Site ("api\" + $doxygenFile)
+        Join-Path $Site ("api\" + $doxygenFile) # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $target)) { # Check that the required path exists before accessing it.
         throw "Rendered portal quality: canonical Doxygen target is missing for '$($algorithm.id)': '$doxygenFile'." # Report the missing path as a validation failure.
@@ -271,7 +271,7 @@ if (-not $thresholdAcceptingPortal.Contains(
 } # Continue only after the expected content has been found.
 
 $thresholdAcceptingDoxygen =
-    Join-Path $Site "api\threshold_accepting_schedules.html"
+    Join-Path $Site "api\threshold_accepting_schedules.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $thresholdAcceptingDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Threshold Accepting schedule Doxygen page is missing." # Report the missing path as a validation failure.
@@ -292,7 +292,7 @@ foreach ($dueckAlgorithm in @(
 }
 
 $acceptanceDoxygen =
-    Join-Path $Site "api\acceptance_based_trajectory_methods.html"
+    Join-Path $Site "api\acceptance_based_trajectory_methods.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $acceptanceDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical acceptance-based trajectory Doxygen page is missing." # Report the missing path as a validation failure.
@@ -362,7 +362,7 @@ if (-not $geneticAlgorithmPortal.Contains(
 } # Continue only after the expected content has been found.
 
 $advancedGeneticDoxygen =
-    Join-Path $Site "api\advanced_genetic_algorithm_operators.html"
+    Join-Path $Site "api\advanced_genetic_algorithm_operators.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $advancedGeneticDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Advanced Genetic Algorithm Doxygen page is missing." # Report the missing path as a validation failure.
@@ -377,23 +377,23 @@ if (-not $memeticAlgorithmPortal.Contains(
 } # Continue only after the expected content has been found.
 
 $memeticDoxygen =
-    Join-Path $Site "api\memetic_algorithm_components.html"
+    Join-Path $Site "api\memetic_algorithm_components.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $memeticDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Memetic Algorithm component Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 $pathRelinkingDoxygen =
-    Join-Path $Site "api\path_relinking_strategies.html"
+    Join-Path $Site "api\path_relinking_strategies.html" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the required path exists before accessing it.
     throw "Rendered portal quality: canonical Path Relinking Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 $apiHtmlFiles =
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem `
-            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
             -Filter "*.html" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
@@ -432,10 +432,10 @@ foreach ($apiPage in $apiHtmlFiles) {
                     $src)
             } # Continue only if this validation guard passes.
 
-            if ($src -match '(?i)https://cdn\.jsdelivr\.net/npm/mathjax@3\.2\.2/es5/tex(?:-mml)?-chtml(?:-full)?\.js(?:[?#].*)?$') {
+            if ($src -match '(?i)https://cdn\.jsdelivr\.net/npm/mathjax@3\.2\.2/es5/tex(?:-mml)?-chtml(?:-full)?\.js(?:[?#].*)?$') { # Apply this part of the workflow only when its input or state condition holds.
                 $validPinnedScript = $true
                 break
-            }
+            } # Return to the common path after the condition-dependent work.
         }
 
         if (-not $validPinnedScript) { # Check the stated validation precondition.
@@ -451,7 +451,7 @@ if ($mathJaxApiPages -eq 0) { # Check the stated validation precondition.
     throw "Rendered portal quality: no MathJax-enabled Doxygen pages were found." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host (
+Write-Host ( # Emit the operation status to the runner log.
     "Rendered portal quality validation passed: {0} algorithm pages, {1} algorithm formula blocks, {2} canonical API examples, {3} scientific links, {4} component math models, {5} prose composite models, {6} pinned-MathJax Doxygen pages." -f
     @($catalog.algorithms).Count,
     $checkedFormulaBlocks,

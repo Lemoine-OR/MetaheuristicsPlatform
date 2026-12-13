@@ -18,11 +18,11 @@ public sealed class LundyMeesCoolingSchedule :
     public LundyMeesCoolingSchedule( // Initializes the component with the supplied settings.
         double beta) // Coefficient controlling the temperature decrement in Lundy–Mees cooling.
     { // Establish the initial state of LundyMeesCoolingSchedule.
-        if (!double.IsFinite(beta) ||
+        if (!double.IsFinite(beta) || // Reject the invalid input or state before the remaining operation can use it.
             beta <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(beta));
+                nameof(beta)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Beta = beta;
@@ -44,17 +44,17 @@ public sealed class LundyMeesCoolingSchedule :
         double temperature =
             context.CurrentTemperature;
 
-        if (!double.IsFinite(temperature) ||
+        if (!double.IsFinite(temperature) || // Reject the invalid input or state before the remaining operation can use it.
             temperature <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(context));
+                nameof(context)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         return
-            temperature /
-            (1.0 +
-             Beta *
+            temperature / // Use the current temperature as the numerator.
+            (1.0 + // Use this denominator to scale the numerator.
+             Beta * // Use the beta as a factor in the product.
              temperature); // Use the current temperature in the multiplicative term.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up LundyMeesCoolingSchedule.

@@ -17,9 +17,9 @@ public sealed class RandomConnectedTopology : IPsoTopology
         double extraEdgeProbability = 0.15, // Probability of adding an edge beyond the required connected structure.
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of RandomConnectedTopology.
-        if (extraEdgeProbability is < 0.0 or > 1.0)
+        if (extraEdgeProbability is < 0.0 or > 1.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(extraEdgeProbability));
+            throw new ArgumentOutOfRangeException(nameof(extraEdgeProbability)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         ExtraEdgeProbability = extraEdgeProbability;
@@ -66,10 +66,10 @@ public sealed class RandomConnectedTopology : IPsoTopology
         { // Process the current item selected by the i index.
             for (int j = i + 1; j < n; j++)
             { // Process the current item selected by the j index.
-                if (random.NextDouble() < ExtraEdgeProbability)
-                {
+                if (random.NextDouble() < ExtraEdgeProbability) // Enter this case when the value reaches the lower side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     builder.AddEdge(i, j);
-                }
+                } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 

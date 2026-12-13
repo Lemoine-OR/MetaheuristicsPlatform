@@ -27,4 +27,4 @@ $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.
 $entries=@($catalog.algorithms|Where-Object { [string]$_.id -eq "infeasibility-driven-ea-ray-singh-isaacs-smith-2009" })
 if ($entries.Count -ne 1) { throw "Scientific catalog identity count mismatch for infeasibility-driven-ea-ray-singh-isaacs-smith-2009." }
 if ([string]$entries[0].doi -ne "10.1007/978-3-642-00619-7_7") { throw "Scientific catalog DOI mismatch for infeasibility-driven-ea-ray-singh-isaacs-smith-2009." }
-Write-Host "Scientific structured contract GREEN: infeasibility-driven-ea-ray-singh-isaacs-smith-2009" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: infeasibility-driven-ea-ray-singh-isaacs-smith-2009" -ForegroundColor Green # Emit the operation status to the runner log.

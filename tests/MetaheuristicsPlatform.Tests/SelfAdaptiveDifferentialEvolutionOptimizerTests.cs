@@ -16,13 +16,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
             Run( // Compute first from the inputs supplied in the following call.
                 123456789UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential);
+                EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run( // Compute second from the inputs supplied in the following call.
                 123456789UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential);
+                EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -40,13 +40,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
             Run( // Compute sequential from the inputs supplied in the following call.
                 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential);
+                EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
         OptimizationResult<double[]> parallel =
             Run( // Compute parallel from the inputs supplied in the following call.
                 987654321UL, // Seed this independent run with the chosen repeatable starting state.
-                DeExecutionMode.Parallel,
-                EvaluationExecutionMode.Parallel);
+                DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
+                EvaluationExecutionMode.Parallel); // Use EvaluationExecutionMode's parallel as an input to Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             sequential.BestFitness, // Supply the expected value from the fixture's contract.
@@ -63,7 +63,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveDifferentialEvolutionOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
-                    CreateSphereProblem(),
+                    CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
                     new JdeParameters
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = 100, // Fix the initial population size for this scenario.
@@ -106,7 +106,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
             descriptor.Acronym); // Read the observed result to compare against the expectation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Mechanisms.HasFlag(
+            descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive));
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
@@ -118,12 +118,12 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
 
     private static OptimizationResult<double[]> Run(
         ulong seed, // Use the seed controlling the stochastic sequence supplied by the caller.
-        DeExecutionMode variationMode,
-        EvaluationExecutionMode evaluationMode)
+        DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
+        EvaluationExecutionMode evaluationMode) // Receive the evaluation mode through the EvaluationExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         return new SelfAdaptiveDifferentialEvolutionOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
-                CreateSphereProblem(),
+                CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
                 new JdeParameters
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 64, // Fix the initial population size for this scenario.
@@ -158,7 +158,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -167,8 +167,8 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.
                     sum += // Accumulate this contribution in the running sum.
-                        position[i] *
-                        position[i];
+                        position[i] * // Use this value as a factor in the product.
+                        position[i]; // Use this value as a factor in the product.
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.

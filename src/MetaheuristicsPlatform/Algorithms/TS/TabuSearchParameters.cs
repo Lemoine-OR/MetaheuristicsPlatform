@@ -58,35 +58,35 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (FixedTabuTenure <= 0)
+        if (FixedTabuTenure <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(FixedTabuTenure));
+            throw new ArgumentOutOfRangeException(nameof(FixedTabuTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (RandomTenureMinimum <= 0)
+        if (RandomTenureMinimum <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(RandomTenureMinimum));
+            throw new ArgumentOutOfRangeException(nameof(RandomTenureMinimum)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (RandomTenureMaximum < RandomTenureMinimum ||
+        if (RandomTenureMaximum < RandomTenureMinimum || // Reject the invalid input or state before the remaining operation can use it.
             RandomTenureMaximum == int.MaxValue)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(RandomTenureMaximum));
+            throw new ArgumentOutOfRangeException(nameof(RandomTenureMaximum)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MemoryInitialCapacity < 0)
+        if (MemoryInitialCapacity < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MemoryInitialCapacity));
+            throw new ArgumentOutOfRangeException(nameof(MemoryInitialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!Enum.IsDefined(TenurePolicyKind))
+        if (!Enum.IsDefined(TenurePolicyKind)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind));
+            throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!Enum.IsDefined(AspirationCriterionKind))
+        if (!Enum.IsDefined(AspirationCriterionKind)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind));
+            throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -94,11 +94,11 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     /// <returns>The tenure policy for the search.</returns>
     public ITabuTenurePolicy CreateTenurePolicy() => // Resolves the policy used to determine how long a tabu registration lasts.
         CustomTenurePolicy ??
-        (TenurePolicyKind switch
+        (TenurePolicyKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
-            TabuTenurePolicyKind.Fixed =>
+            TabuTenurePolicyKind.Fixed => // Resolve the result for this explicit selection case.
                 new FixedTabuTenurePolicy(FixedTabuTenure),
-            TabuTenurePolicyKind.UniformRandom =>
+            TabuTenurePolicyKind.UniformRandom => // Resolve the result for this explicit selection case.
                 new UniformRandomTabuTenurePolicy(
                     RandomTenureMinimum,
                     RandomTenureMaximum),
@@ -109,11 +109,11 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     /// <returns>The aspiration criterion for the search.</returns>
     public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
         CustomAspirationCriterion ??
-        (AspirationCriterionKind switch
+        (AspirationCriterionKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
-            TabuAspirationCriterionKind.BestSoFar =>
+            TabuAspirationCriterionKind.BestSoFar => // Resolve the result for this explicit selection case.
                 new BestSoFarAspirationCriterion(),
-            TabuAspirationCriterionKind.None =>
+            TabuAspirationCriterionKind.None => // Resolve the result for this explicit selection case.
                 new NoTabuAspirationCriterion(),
             _ => throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind)) // Use this fallback for modes that have no more specific branch.
         });

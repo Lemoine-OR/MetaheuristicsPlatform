@@ -16,10 +16,10 @@ public sealed class PaesParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize));
-        if (GridDivisions < 2) throw new ArgumentOutOfRangeException(nameof(GridDivisions));
-        if (!double.IsFinite(MutationProbability) || MutationProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(MutationProbability));
-        if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex));
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (ArchiveSize < 2) throw new ArgumentOutOfRangeException(nameof(ArchiveSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (GridDivisions < 2) throw new ArgumentOutOfRangeException(nameof(GridDivisions)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(MutationProbability) || MutationProbability > 1.0) throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(MutationDistributionIndex) || MutationDistributionIndex <= 0.0) throw new ArgumentOutOfRangeException(nameof(MutationDistributionIndex)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PaesParameters.

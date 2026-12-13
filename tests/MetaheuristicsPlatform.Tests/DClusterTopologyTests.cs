@@ -22,7 +22,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             includeSelf: false); // Set the include self input explicitly for DClusterTopology.
 
         var context = new PsoTopologyContext(
-            20,
+            20, // Supply this fixed value at argument 1 of PsoTopologyContext.
             iteration: 7, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
@@ -32,21 +32,21 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             new Xoshiro256StarStarRandomSource(1UL));
 
         // Central worst cluster: 19,18,17,16 is a clique.
-        Assert.True(graph.ContainsEdge(19, 18));
-        Assert.True(graph.ContainsEdge(19, 16));
-        Assert.True(graph.ContainsEdge(17, 16));
+        Assert.True(graph.ContainsEdge(19, 18)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(19, 16)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(17, 16)); // Require the predicate for this scenario to hold.
 
         // Outer-cluster gateway edges:
         // central[0]->worst of outer 1 = 19->15
         // central[1]->worst of outer 2 = 18->11
         // central[2]->worst of outer 3 = 17->7
         // central[3]->worst of outer 4 = 16->3
-        Assert.True(graph.ContainsEdge(19, 15));
-        Assert.True(graph.ContainsEdge(18, 11));
-        Assert.True(graph.ContainsEdge(17, 7));
-        Assert.True(graph.ContainsEdge(16, 3));
+        Assert.True(graph.ContainsEdge(19, 15)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(18, 11)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(17, 7)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(16, 3)); // Require the predicate for this scenario to hold.
 
-        Assert.False(graph.ContainsEdge(19, 11));
+        Assert.False(graph.ContainsEdge(19, 11)); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -61,7 +61,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             includeSelf: false); // Set the include self input explicitly for DClusterTopology.
 
         var context = new PsoTopologyContext(
-            20,
+            20, // Supply this fixed value at argument 1 of PsoTopologyContext.
             iteration: 1, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
@@ -71,11 +71,11 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
             new Xoshiro256StarStarRandomSource(1UL));
 
         // Worst central cluster for maximization is 0,1,2,3.
-        Assert.True(graph.ContainsEdge(0, 1));
-        Assert.True(graph.ContainsEdge(0, 4));
-        Assert.True(graph.ContainsEdge(1, 8));
-        Assert.True(graph.ContainsEdge(2, 12));
-        Assert.True(graph.ContainsEdge(3, 16));
+        Assert.True(graph.ContainsEdge(0, 1)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(0, 4)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(1, 8)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(2, 12)); // Require the predicate for this scenario to hold.
+        Assert.True(graph.ContainsEdge(3, 16)); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -86,12 +86,12 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
         var topology = new DClusterTopology(clusterSize: 4);
 
         var context = new PsoTopologyContext(
-            21,
+            21, // Supply this fixed value at argument 1 of PsoTopologyContext.
             iteration: 0, // Supply the iteration value explicitly at this interface boundary.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             topology.CreateGraph(
                 context, // Use the context carrying run state and services when building the requested state or component.
                 new Xoshiro256StarStarRandomSource(1UL)));
@@ -102,7 +102,7 @@ public sealed class DClusterTopologyTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         var topology = new DClusterTopology(clusterSize: 4);
 
-        Assert.True(topology.Descriptor.IsPublishedExactVariant);
+        Assert.True(topology.Descriptor.IsPublishedExactVariant); // Require the predicate for this scenario to hold.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             topology.Descriptor.References, // Supply the value or collection used by this containment assertion.

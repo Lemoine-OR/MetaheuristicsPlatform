@@ -19,14 +19,14 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         int? columns = null, // Number of columns in the toroidal grid.
         bool includeSelf = true) // Whether particles can appear in their own neighborhoods.
     { // Establish the initial state of ToroidalVonNeumannTopology.
-        if (rows <= 0)
+        if (rows <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(rows));
+            throw new ArgumentOutOfRangeException(nameof(rows)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (columns <= 0)
+        if (columns <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(columns));
+            throw new ArgumentOutOfRangeException(nameof(columns)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         Rows = rows;
@@ -76,19 +76,19 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
 
                 builder.AddEdge(
                     node,
-                    Index(Mod(row - 1, rows), column, columns));
+                    Index(Mod(row - 1, rows), column, columns)); // Use the value computed by Index as an input to AddEdge.
 
                 builder.AddEdge(
                     node,
-                    Index(Mod(row + 1, rows), column, columns));
+                    Index(Mod(row + 1, rows), column, columns)); // Use the value computed by Index as an input to AddEdge.
 
                 builder.AddEdge(
                     node,
-                    Index(row, Mod(column - 1, columns), columns));
+                    Index(row, Mod(column - 1, columns), columns)); // Use the value computed by Index as an input to AddEdge.
 
                 builder.AddEdge(
                     node,
-                    Index(row, Mod(column + 1, columns), columns));
+                    Index(row, Mod(column + 1, columns), columns)); // Use the value computed by Index as an input to AddEdge.
             } // Finish the current indexed update before advancing column.
         } // Finish the current indexed update before advancing row.
 
@@ -99,41 +99,41 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     private (int Rows, int Columns) ResolveDimensions(int swarmSize)
     { // Resolve the requested value from the available inputs and state.
         if (Rows.HasValue && Columns.HasValue)
-        {
-            if (Rows.Value * Columns.Value != swarmSize)
+        { // Keep the work that depends on this condition within the guarded path.
+            if (Rows.Value * Columns.Value != swarmSize) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "rows * columns must equal swarm size.");
+                    "rows * columns must equal swarm size."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             return (Rows.Value, Columns.Value);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         if (Rows.HasValue)
-        {
-            if (swarmSize % Rows.Value != 0)
+        { // Keep the work that depends on this condition within the guarded path.
+            if (swarmSize % Rows.Value != 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Swarm size must be divisible by rows.");
+                    "Swarm size must be divisible by rows."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             return (Rows.Value, swarmSize / Rows.Value);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         if (Columns.HasValue)
-        {
-            if (swarmSize % Columns.Value != 0)
+        { // Keep the work that depends on this condition within the guarded path.
+            if (swarmSize % Columns.Value != 0) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Swarm size must be divisible by columns.");
+                    "Swarm size must be divisible by columns."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Continue into the operation only when the guard permits it.
 
             return (swarmSize / Columns.Value, Columns.Value);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         int rows = (int)Math.Floor(Math.Sqrt(swarmSize));
 
-        while (rows > 1 && swarmSize % rows != 0)
+        while (rows > 1 && swarmSize % rows != 0) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
             rows--;
         } // Return to the condition before attempting another pass.

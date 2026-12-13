@@ -8,12 +8,12 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods 
 /// scientific parameter as a numerical zero in the public runtime state.
 /// </remarks>
 public readonly record struct GlobalBestHarmonySearchState(
-    int Iteration,
-    HarmonySearchPhase Phase,
+    int Iteration, // Receive the iteration through the int contract.
+    HarmonySearchPhase Phase, // Receive the phase through the HarmonySearchPhase contract.
     int HarmonyMemorySize, // Use the caller's harmony memory size to scope this operation.
-    int TotalImprovisations,
-    bool ReplacedWorstHarmony,
-    double HarmonyMemoryConsiderationRate,
-    double PitchAdjustmentRate,
-    double? MemoryBestFitness,
-    double? MemoryWorstFitness);
+    int TotalImprovisations, // Receive the total improvisations through the int contract.
+    bool ReplacedWorstHarmony, // Receive the replaced worst harmony through the bool contract.
+    double HarmonyMemoryConsiderationRate, // Receive the harmony memory consideration rate through the double contract.
+    double PitchAdjustmentRate, // Receive the pitch adjustment rate through the double contract.
+    double? MemoryBestFitness, // Receive the memory best fitness through the double? contract.
+    double? MemoryWorstFitness); // Receive the memory worst fitness through the double? contract.

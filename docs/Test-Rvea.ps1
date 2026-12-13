@@ -30,4 +30,4 @@ if (-not $pageText.Contains("## API example") -or
     throw "Scientific contract: page contract incomplete for rvea-cheng-jin-olhofer-sendhoff-2016." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host "Scientific structured contract GREEN: rvea-cheng-jin-olhofer-sendhoff-2016"
+Write-Host "Scientific structured contract GREEN: rvea-cheng-jin-olhofer-sendhoff-2016" # Emit the operation status to the runner log.

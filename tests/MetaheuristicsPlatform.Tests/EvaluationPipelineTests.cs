@@ -12,25 +12,25 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>(
-                    static (candidate, _) =>
+                    static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(candidate)),
                 new DelegateSolutionEvaluator<MutableSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
                 new EvaluationCharacteristics(
-                    false,
+                    false, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                     EvaluationCostHint.Light,
                     EvaluationVariabilityHint.Uniform),
                 repair: // Set the repair input explicitly for EvaluationPipeline<int, MutableSolution>.
                     new DelegateSolutionRepair<MutableSolution>(
-                        static (solution, _) =>
+                        static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         { // Keep the callback's work scoped to the current invocation.
-                            if (solution.Value >= 0)
-                            {
+                            if (solution.Value >= 0) // Enter this case when the value reaches the upper side of the comparison boundary.
+                            { // Resolve this case immediately instead of running the rest of the operation.
                                 return false;
-                            }
+                            } // Continue into the remaining work only when this early-return condition does not hold.
 
-                            solution.Value = 0;
+                            solution.Value = 0; // Update the value on the existing instance.
                             return true;
                         }));
 
@@ -41,11 +41,11 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(0.0, result.Fitness);
-        Assert.True(result.WasRepaired);
-        Assert.False(result.WasImproved);
-        Assert.False(result.FeedbackApplied);
-        Assert.Equal(-5, candidate);
+        Assert.Equal(0.0, result.Fitness); // Compare the observed result with the fixture's expectation.
+        Assert.True(result.WasRepaired); // Require the predicate for this scenario to hold.
+        Assert.False(result.WasImproved); // Require the predicate for this rejection case to be false.
+        Assert.False(result.FeedbackApplied); // Require the predicate for this rejection case to be false.
+        Assert.Equal(-5, candidate); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -53,7 +53,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         var pipeline =
             CreateImprovingPipeline( // Compute pipeline from the inputs supplied in the following call.
-                ImprovementFeedbackMode.Baldwinian);
+                ImprovementFeedbackMode.Baldwinian); // Use ImprovementFeedbackMode's baldwinian as an input to CreateImprovingPipeline.
 
         int candidate = 10;
 
@@ -62,10 +62,10 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(5.0, result.Fitness);
-        Assert.True(result.WasImproved);
-        Assert.False(result.FeedbackApplied);
-        Assert.Equal(10, candidate);
+        Assert.Equal(5.0, result.Fitness); // Compare the observed result with the fixture's expectation.
+        Assert.True(result.WasImproved); // Require the predicate for this scenario to hold.
+        Assert.False(result.FeedbackApplied); // Require the predicate for this rejection case to be false.
+        Assert.Equal(10, candidate); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -73,7 +73,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         var pipeline =
             CreateImprovingPipeline( // Compute pipeline from the inputs supplied in the following call.
-                ImprovementFeedbackMode.Lamarckian);
+                ImprovementFeedbackMode.Lamarckian); // Use ImprovementFeedbackMode's lamarckian as an input to CreateImprovingPipeline.
 
         int candidate = 10;
 
@@ -82,23 +82,23 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                 ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.Equal(5.0, result.Fitness);
-        Assert.True(result.WasImproved);
-        Assert.True(result.FeedbackApplied);
-        Assert.Equal(5, candidate);
+        Assert.Equal(5.0, result.Fitness); // Compare the observed result with the fixture's expectation.
+        Assert.True(result.WasImproved); // Require the predicate for this scenario to hold.
+        Assert.True(result.FeedbackApplied); // Require the predicate for this scenario to hold.
+        Assert.Equal(5, candidate); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void LamarckianMode_RequiresFeedback()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(
+        Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 new EvaluationPipeline<int, MutableSolution>(
                     new DelegateSolutionDecoder<int, MutableSolution>(
-                        static (candidate, _) =>
+                        static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                             new MutableSolution(candidate)),
                     new DelegateSolutionEvaluator<MutableSolution>(
-                        static (solution, _) =>
+                        static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                             solution.Value),
                     new EvaluationCharacteristics(false),
                     improver: // Set the improver input explicitly for EvaluationPipeline<int, MutableSolution>.
@@ -110,21 +110,21 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
 
     private static EvaluationPipeline<int, MutableSolution>
         CreateImprovingPipeline(
-            ImprovementFeedbackMode mode) =>
+            ImprovementFeedbackMode mode) => // Receive the mode through the ImprovementFeedbackMode contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSolutionDecoder<int, MutableSolution>(
-                static (candidate, _) =>
+                static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     new MutableSolution(candidate)),
             new DelegateSolutionEvaluator<MutableSolution>(
-                static (solution, _) =>
+                static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution.Value),
             new EvaluationCharacteristics(
-                true,
+                true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Medium,
                 EvaluationVariabilityHint.Uniform),
             improver: // Set the improver input explicitly for the target-typed constructor.
                 new DelegateSolutionImprover<MutableSolution>(
-                    static (solution, _) =>
+                    static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     { // Keep the callback's work scoped to the current invocation.
                         solution.Value /= 2;
                         return true;
@@ -134,7 +134,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
             feedback: // Set the feedback input explicitly for the target-typed constructor.
                 mode ==
                     ImprovementFeedbackMode.Lamarckian
-                    ? new DelegateLamarckianFeedback<int, MutableSolution>(
+                    ? new DelegateLamarckianFeedback<int, MutableSolution>( // Use this value when the preceding condition holds.
                         static (
                             MutableSolution solution, // Use the solution representation supplied by the caller.
                             ref int candidate, // Allow this operation to update the candidate solution in the caller.
@@ -143,7 +143,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                             candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         })
-                    : null);
+                    : null); // Use this alternative when the preceding condition fails.
 
     private sealed class MutableSolution
     { // Keep scenario setup and checks for MutableSolution together.

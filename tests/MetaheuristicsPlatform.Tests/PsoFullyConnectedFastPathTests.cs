@@ -30,7 +30,7 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
                     -5.0, // Apply the same lower endpoint to every decision coordinate.
                     5.0), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                static position =>
+                static position => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -39,8 +39,8 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
-                            position[i] *
-                            position[i];
+                            position[i] * // Use this value as a factor in the product.
+                            position[i]; // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
@@ -59,11 +59,11 @@ public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that e
                     new FullyConnectedTopology(),
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new CanonicalBestInfluencePolicy(
-                        2.05,
-                        2.05),
+                        2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                        2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
-                        4.10),
+                        4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.

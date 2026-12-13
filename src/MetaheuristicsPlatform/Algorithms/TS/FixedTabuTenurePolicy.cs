@@ -10,9 +10,9 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public FixedTabuTenurePolicy(int tenure) // Creates the policy with the supplied configuration.
     { // Establish the initial state of FixedTabuTenurePolicy.
-        if (tenure <= 0)
+        if (tenure <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(tenure));
+            throw new ArgumentOutOfRangeException(nameof(tenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         Tenure = tenure;

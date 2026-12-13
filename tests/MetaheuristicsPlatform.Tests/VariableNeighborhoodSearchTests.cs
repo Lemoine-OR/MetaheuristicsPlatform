@@ -14,7 +14,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         var second = new ConditionalLocalSearch(from: 0, to: 5);
 
         var optimizer = new VariableNeighborhoodDescentOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodDescentOptimizer<int>.
             new ILocalSearchProcedure<int>[] { first, second });
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -27,11 +27,11 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal("VariableNeighborhoodLocalOptimum", result.StopDecision.Criterion);
-        Assert.Equal(3, first.Calls);
-        Assert.Equal(2, second.Calls);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("VariableNeighborhoodLocalOptimum", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(3, first.Calls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, second.Calls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -42,10 +42,10 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             { // List the values in the order expected by the receiving operation.
                 new ConditionalLocalSearch(from: 6, to: 10),
                 new IdentityLocalSearch()
-            });
+            }); // Complete the initialized argument before invoking the surrounding operation.
 
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 6)
@@ -59,8 +59,8 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -70,7 +70,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         var second = new CountingPerturbation(static (ref int x) => x = 6);
 
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] { first, second },
             new TwoBasinLocalSearch());
 
@@ -81,18 +81,18 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
-        Assert.Equal("MaximumVnsCycles", result.StopDecision.Criterion);
-        Assert.Equal(2, first.Calls);
-        Assert.Equal(2, second.Calls);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumVnsCycles", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, first.Calls); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, second.Calls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void VnsNeverLosesBestSoFarWhenLaterShakesAreWorse()
     { // Set up the input and exercise the contract under test.
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
-            Initial(10),
+            Initial(10), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int x) => x = 0)
@@ -106,8 +106,8 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(0.0, result.BestFitness, 12);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0, result.BestFitness, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -129,30 +129,30 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
     [Fact] // Run this scenario once with its fixed fixture.
     public void VndAndVnsRequireAtLeastOneNeighborhood()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new VariableNeighborhoodDescentOptimizer<int>(
-                Initial(0),
-                Array.Empty<ILocalSearchProcedure<int>>()));
+                Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodDescentOptimizer<int>.
+                Array.Empty<ILocalSearchProcedure<int>>())); // Use the value computed by Empty as an input to VariableNeighborhoodDescentOptimizer<int>.
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new VariableNeighborhoodSearchOptimizer<int>(
-                Initial(0),
-                Array.Empty<ISolutionPerturbation<int>>(),
+                Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
+                Array.Empty<ISolutionPerturbation<int>>(), // Use the value computed by Empty as an input to VariableNeighborhoodSearchOptimizer<int>.
                 new IdentityLocalSearch()));
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void CatalogContainsVariableNeighborhoodStableIds()
     { // Set up the input and exercise the contract under test.
-        foreach (string id in new[]
+        foreach (string id in new[] // Process each id from the supplied sequence.
                  { // List the values in the order expected by the receiving operation.
                      "variable-neighborhood-descent",
                      "variable-neighborhood-search-mladenovic-hansen"
                  }) // Complete the ordered fixture data before the next operation.
         { // Handle the current id from the input sequence.
             MetaheuristicCatalogEntry entry = MetaheuristicCatalog.GetRequired(id);
-            Assert.Equal(id, entry.Id);
-            Assert.True(entry.RequiresComposition);
+            Assert.Equal(id, entry.Id); // Compare the observed result with the fixture's expectation.
+            Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
         } // Finish the current id before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
@@ -172,7 +172,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
     public void VnsDescriptorCarriesOriginalScientificReference()
     { // Set up the input and exercise the contract under test.
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>(
-            Initial(0),
+            Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[]
             { // List the values in the order expected by the receiving operation.
                 Perturb(static (ref int _) => { })
@@ -195,7 +195,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
 
     private static ISolutionPerturbation<int> Perturb(RefIntAction action) =>
         new DelegateSolutionPerturbation<int>(
-            (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
+            (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                 action(ref solution));
 
     private sealed class CountingPerturbation : ISolutionPerturbation<int>
@@ -238,32 +238,32 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         { // Prepare the local state needed to produce the result of Improve.
             Calls++;
 
-            if (solution != _from)
-            {
+            if (solution != _from) // Handle the case where the compared values differ.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                    0,
+                    0, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                    StoppingDecision.Continue("LocalOptimum"));
-            }
+                    StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             double candidateFitness = context.Evaluate(_to); // Compute the proposed fitness once for the operations that follow.
             if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
             { // Enter the replacement path only for a better objective under the configured sense.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                    0,
+                    0, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                    StoppingDecision.Continue("LocalOptimum"));
+                    StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
             } // Keep the improvement update within the successful comparison branch.
 
             solution = _to; // Update the solution representation for the current search step.
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 candidateFitness, // Pass the proposed fitness to LocalSearchProcedureResult.
-                1,
+                1, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("LocalOptimum"));
+                StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for ConditionalLocalSearch.
 
@@ -292,23 +292,23 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             int localOptimum = solution >= 6 ? 10 : 0;
-            if (solution == localOptimum)
-            {
+            if (solution == localOptimum) // Apply the case that requires these values to match.
+            { // Resolve this case immediately instead of running the rest of the operation.
                 return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                     currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
-                    0,
+                    0, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                     localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                    StoppingDecision.Continue("LocalOptimum"));
-            }
+                    StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
+            } // Continue into the remaining work only when this early-return condition does not hold.
 
             solution = localOptimum; // Update the solution representation for the current search step.
             double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
-                1,
+                1, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
                 localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
-                StoppingDecision.Continue("LocalOptimum"));
+                StoppingDecision.Continue("LocalOptimum")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for TwoBasinLocalSearch.
 

@@ -21,7 +21,7 @@ function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shar
     $directory = Split-Path -Parent $Path
 
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
-        New-Item -ItemType Directory -Path $directory -Force | Out-Null
+        New-Item -ItemType Directory -Path $directory -Force | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -35,7 +35,7 @@ function Html([string]$Value) { # Encode data before inserting it into HTML.
 } # Keep the HTML encoding local to this helper.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\cma-es-component-catalog.json"
+    Join-Path $Root "docs\cma-es-component-catalog.json" # Resolve the child location relative to the selected base path.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     (Read-Utf8 $catalogPath) |
@@ -46,9 +46,9 @@ $cards = # Accumulate rendered cards before composing the page.
 
 foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $badge =
-        if ([string]$entry.status -eq "implemented") {
+        if ([string]$entry.status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             "reviewed / deferred"
         }
@@ -57,11 +57,11 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
         Html ([string]$entry.formula)
 
     $formulaHtml =
-        if ([string]$entry.formulaMode -eq "math") {
+        if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' +
             $formulaEncoded +
             '\]</div>'
-        }
+        } # Return to the common path after the condition-dependent work.
         else {
             '<div class="formula-note">' +
             $formulaEncoded +
@@ -116,11 +116,11 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "cma-es-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $componentDirectory "cma-es-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     $page
 
 Write-Utf8 `
-    (Join-Path $Site "cma-es-component-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+    (Join-Path $Site "cma-es-component-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
     (Read-Utf8 $catalogPath)
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
@@ -132,7 +132,7 @@ $homeHtml =
 if (-not $homeHtml.Contains(
         "components/cma-es-components.html")) {
 
-    $marker =
+    $marker = # Specify the text landmark used to find the required section.
         '<h2 id="components">Scientific components</h2>'
 
     $markerIndex =
@@ -167,7 +167,7 @@ if (-not $homeHtml.Contains(
 } # Complete the actions selected by the expected content check.
 
 $algorithmPath =
-    Join-Path $Site "algorithms\cma-es-hansen-ostermeier-2001.html"
+    Join-Path $Site "algorithms\cma-es-hansen-ostermeier-2001.html" # Resolve the child location relative to the selected base path.
 
 $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
     Read-Utf8 $algorithmPath

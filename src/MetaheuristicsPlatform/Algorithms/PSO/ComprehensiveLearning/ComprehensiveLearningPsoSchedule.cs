@@ -9,17 +9,17 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
     /// <returns>The probability used during exemplar selection.</returns>
     public static double LearningProbability(int particleIndex, int swarmSize) // Computes an index-dependent probability of learning from another particle.
     { // Prepare the local state needed to produce the result of LearningProbability.
-        if (swarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(swarmSize));
-        if ((uint)particleIndex >= (uint)swarmSize) throw new ArgumentOutOfRangeException(nameof(particleIndex));
+        if (swarmSize <= 1) throw new ArgumentOutOfRangeException(nameof(swarmSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if ((uint)particleIndex >= (uint)swarmSize) throw new ArgumentOutOfRangeException(nameof(particleIndex)); // Reject the invalid input or state before the remaining operation can use it.
 
         double exponent =
             10.0 * particleIndex / (swarmSize - 1.0);
 
         return
-            0.05 +
-            0.45 *
-            (Math.Exp(exponent) - 1.0) /
-            (Math.Exp(10.0) - 1.0);
+            0.05 + // Include this value in the accumulated sum.
+            0.45 * // Use this value as a factor in the product.
+            (Math.Exp(exponent) - 1.0) / // Use this value as a factor in the product.
+            (Math.Exp(10.0) - 1.0); // Use this denominator to scale the numerator.
     } // End LearningProbability after resolving its result or failure path.
 
     /// <summary>Computes the scheduled inertia at the current progress.</summary>

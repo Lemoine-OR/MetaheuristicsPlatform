@@ -16,7 +16,7 @@ public readonly record struct DeIterationState(
     /// <summary>Fraction of trials accepted in the recorded population, or zero when it is empty.</summary>
     public double AcceptanceRatio =>
         PopulationSize == 0
-            ? 0.0
-            : (double)AcceptedTrials /
-              PopulationSize;
+            ? 0.0 // Use this value when the preceding condition holds.
+            : (double)AcceptedTrials / // Use this alternative when the preceding condition fails.
+              PopulationSize; // Use this denominator to scale the numerator.
 } // End the scope of the members that make up DeIterationState.

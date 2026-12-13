@@ -27,16 +27,16 @@ public static class EvaluationExecutor
         CandidateRangeAction action, // Callback for a range of candidate indices. It must support simultaneous calls when evaluated in parallel.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Limit intermediate state for ForCandidates to the current operation.
-        if (candidateCount <= 0)
+        if (candidateCount <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(candidateCount));
+                nameof(candidateCount)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (representationDimension <= 0)
+        if (representationDimension <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(representationDimension));
+                nameof(representationDimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(options); // Require explicit execution settings for this operation.
@@ -54,11 +54,11 @@ public static class EvaluationExecutor
                 processors);
 
         if (!parallel)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, candidateCount);
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         var parallelOptions =
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
@@ -72,16 +72,16 @@ public static class EvaluationExecutor
         bool fineGrained =
             characteristics.VariabilityHint ==
                 EvaluationVariabilityHint.High ||
-            characteristics.CostHint is
+            characteristics.CostHint is // Allow this alternative condition to satisfy the check.
                 EvaluationCostHint.Heavy or
                 EvaluationCostHint.VeryHeavy;
 
         if (fineGrained)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             // Heavy/heterogeneous work: scheduling overhead is dominated by
             // evaluation cost; one-candidate work items improve load balance.
             Parallel.For(
-                0,
+                0, // Use this fixed numeric input at argument 1 of For.
                 candidateCount, // Use the current candidate count for For.
                 parallelOptions,
                 candidate => // Use the candidate solution supplied by the caller.
@@ -90,15 +90,15 @@ public static class EvaluationExecutor
                         candidate + 1)); // Include the candidate solution as an additive contribution.
 
             return; // Exit this path before performing the remaining work of the operation.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         // Bound the coarse partitioning budget by the number of candidates that can be active.
         int maxWorkers =
             options.MaxDegreeOfParallelism > 0 // Resolve max workers using the condition that selects the appropriate value.
-                ? Math.Min(
+                ? Math.Min( // Use this value when the preceding condition holds.
                     options.MaxDegreeOfParallelism, // Use this as the first value in the min comparison.
                     candidateCount) // Compare against this second value before choosing the min.
-                : Math.Min(
+                : Math.Min( // Use this alternative when the preceding condition fails.
                     processors, // Use this as the first value in the min comparison.
                     candidateCount); // Compare against this second value before choosing the min.
 
@@ -106,31 +106,31 @@ public static class EvaluationExecutor
             Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 candidateCount, // Use this as the first value in the min comparison.
                 checked( // Compare against this second value before choosing the min.
-                    maxWorkers *
-                    options.RangesPerWorker));
+                    maxWorkers * // Use the max workers as a factor in the product.
+                    options.RangesPerWorker)); // Use this value as a factor in the product.
 
         // Use ceiling division for contiguous ranges and clip the last range at the batch boundary.
         int rangeSize =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (candidateCount + // Compare against this second value before choosing the max.
-                    requestedRangeCount - 1) /
-                requestedRangeCount);
+                    requestedRangeCount - 1) / // Include the requested range count in the accumulated sum.
+                requestedRangeCount); // Use this denominator to scale the numerator.
 
         int actualRangeCount = // Track the actual range count separately from the candidate data.
-            (candidateCount +
-                rangeSize - 1) /
-            rangeSize;
+            (candidateCount + // Use this value as the numerator.
+                rangeSize - 1) / // Include the range size in the accumulated sum.
+            rangeSize; // Use this denominator to scale the numerator.
 
         Parallel.For(
-            0,
+            0, // Use this fixed numeric input at argument 1 of For.
             actualRangeCount, // Use the current actual range count for For.
             parallelOptions,
             rangeIndex => // Use the caller's range index to scope this operation.
             { // Keep the callback's work scoped to the current invocation.
                 int start =
-                    rangeIndex *
-                    rangeSize;
+                    rangeIndex * // Use the range index as a factor in the product.
+                    rangeSize; // Use the range size as a factor in the product.
 
                 int end =
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
@@ -138,6 +138,6 @@ public static class EvaluationExecutor
                         start + rangeSize); // Compare against this second value before choosing the min.
 
                 action(start, end);
-            });
+            }); // Finish supplying the callback before returning from the enclosing call.
     } // Return control to the caller after ForCandidates completes.
 } // End the scope of the members that make up EvaluationExecutor.

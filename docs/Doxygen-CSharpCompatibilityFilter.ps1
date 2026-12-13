@@ -7,7 +7,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-$text =
+$text = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $InputFile,
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -15,19 +15,19 @@ $text =
 # Doxygen 1.17 currently mis-scopes a small set of modern C# record/property
 # constructs in this repository. This filter changes only Doxygen's input.
 # The compiled C# source remains untouched.
-$text =
+$text = # Keep the current input text available for the checks or transformations below.
     [regex]::Replace(
         $text,
         '\brecord(?!\s+struct\b)\b',
         'class')
 
-$text =
+$text = # Keep the current input text available for the checks or transformations below.
     [regex]::Replace(
         $text,
         '\brequired\s+',
         '')
 
-$text =
+$text = # Keep the current input text available for the checks or transformations below.
     [regex]::Replace(
         $text,
         '\binit\s*;',
@@ -56,7 +56,7 @@ if ($InputFile.EndsWith(
     } # Continue only if this validation guard passes.
 
     $text = $filtered
-}
+} # Return to the common path after the condition-dependent work.
 
 [Console]::OutputEncoding =
     [System.Text.UTF8Encoding]::new($false)

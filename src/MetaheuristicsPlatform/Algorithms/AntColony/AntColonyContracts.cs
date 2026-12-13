@@ -44,7 +44,7 @@ public interface IAntColonyConstructionModel<
     /// </summary>
     TPheromoneKey GetPheromoneKey(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        in TComponent component,
+        in TComponent component, // Receive the component through the TComponent contract.
         IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>
@@ -53,22 +53,22 @@ public interface IAntColonyConstructionModel<
     /// </summary>
     double EvaluateHeuristic(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        in TComponent component,
+        in TComponent component, // Receive the component through the TComponent contract.
         IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 
     /// <summary>Applies the selected construction component to the owned partial solution.</summary>
     void ApplyComponent( // Applies the selected construction component to the owned partial solution.
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
-        in TComponent component,
+        in TComponent component, // Receive the component through the TComponent contract.
         IOptimizationProblem<TSolution> problem); // Use the problem definition supplied by the caller.
 } // End the scope of the members that make up IAntColonyConstructionModel.
 
 /// <summary>Result of one ant construction.</summary>
 public readonly record struct AntColonyConstructionResult<TSolution, TPheromoneKey>(
-    TSolution Solution,
-    IReadOnlyList<TPheromoneKey> PheromoneKeys,
-    int ConstructionSteps,
-    long TransitionEvaluations)
+    TSolution Solution, // Receive the solution through the TSolution contract.
+    IReadOnlyList<TPheromoneKey> PheromoneKeys, // Receive the pheromone keys through the IReadOnlyList<TPheromoneKey> contract.
+    int ConstructionSteps, // Receive the construction steps through the int contract.
+    long TransitionEvaluations) // Receive the transition evaluations through the long contract.
     where TPheromoneKey : notnull;
 
 /// <summary>Computes the non-negative pheromone deposit assigned to one completed ant.</summary>

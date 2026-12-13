@@ -53,19 +53,19 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
             problem.SearchSpace.Clamp(y);
             MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, y, ref evaluations); // Compute the candidate solution once for the operations that follow.
             int cmp = ParetoDominance.Compare(candidate.Objectives, current.Objectives, problem.ObjectiveSenses);
-            if (cmp < 0)
+            if (cmp < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
                 current = candidate; // Update the incumbent solution for the current search step.
             else if (cmp == 0)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
                 int currentDensity = MultiobjectiveToolkit.GridDensity(archive, current, parameters.GridDivisions, problem.ObjectiveSenses);
                 int candidateDensity = MultiobjectiveToolkit.GridDensity(archive, candidate, parameters.GridDivisions, problem.ObjectiveSenses);
-                if (candidateDensity <= currentDensity) current = candidate;
-            }
+                if (candidateDensity <= currentDensity) current = candidate; // Enter this case when the value reaches the lower side of the comparison boundary.
+            } // Rejoin the enclosing operation after handling this condition.
             MultiobjectiveToolkit.InsertGridArchive(archive, current, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up PaesOptimizer.

@@ -40,11 +40,11 @@ try { # Keep this operation under the cleanup that follows.
                 if ($line -le 0 -or $line -gt $lines.Count -or
                     [string]::IsNullOrWhiteSpace($lines[$line - 1])) { continue }
 
-                if ($token.Kind -eq 'Comment') {
-                    if ($token.Text.Trim('#', '<', '>', ' ', "`t", "`r", "`n").Length -ne 0) {
+                if ($token.Kind -eq 'Comment') { # Apply this part of the workflow only when its input or state condition holds.
+                    if ($token.Text.Trim('#', '<', '>', ' ', "`t", "`r", "`n").Length -ne 0) { # Apply this part of the workflow only when its input or state condition holds.
                         [void]$comments.Add($line)
-                    }
-                }
+                    } # Return to the common path after the condition-dependent work.
+                } # Return to the common path after the condition-dependent work.
                 else {
                     [void]$code.Add($line)
                 }

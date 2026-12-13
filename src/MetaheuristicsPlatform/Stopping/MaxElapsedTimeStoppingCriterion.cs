@@ -10,9 +10,9 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
     /// <exception cref="ArgumentOutOfRangeException">The duration is zero or negative.</exception>
     public MaxElapsedTimeStoppingCriterion(TimeSpan maxElapsed) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxElapsedTimeStoppingCriterion.
-        if (maxElapsed <= TimeSpan.Zero)
+        if (maxElapsed <= TimeSpan.Zero) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maxElapsed));
+            throw new ArgumentOutOfRangeException(nameof(maxElapsed)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         MaxElapsed = maxElapsed;
@@ -30,6 +30,6 @@ public sealed class MaxElapsedTimeStoppingCriterion : IStoppingCriterion
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the recorded elapsed time reaches the configured duration.
         state.Elapsed >= MaxElapsed
-            ? StoppingDecision.Stop(Name, $"Maximum elapsed time ({MaxElapsed}) reached.")
-            : StoppingDecision.Continue(Name);
+            ? StoppingDecision.Stop(Name, $"Maximum elapsed time ({MaxElapsed}) reached.") // Use this value when the preceding condition holds.
+            : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
 } // End the scope of the members that make up MaxElapsedTimeStoppingCriterion.

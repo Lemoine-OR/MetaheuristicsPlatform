@@ -66,88 +66,88 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (MinimumTabuTenure <= 0)
+        if (MinimumTabuTenure <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MinimumTabuTenure));
+            throw new ArgumentOutOfRangeException(nameof(MinimumTabuTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumTabuTenure < MinimumTabuTenure)
+        if (MaximumTabuTenure < MinimumTabuTenure) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MaximumTabuTenure));
+            throw new ArgumentOutOfRangeException(nameof(MaximumTabuTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (InitialTabuTenure < MinimumTabuTenure ||
+        if (InitialTabuTenure < MinimumTabuTenure || // Reject the invalid input or state before the remaining operation can use it.
             InitialTabuTenure > MaximumTabuTenure)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(InitialTabuTenure));
+            throw new ArgumentOutOfRangeException(nameof(InitialTabuTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(TenureIncreaseFactor) ||
+        if (!double.IsFinite(TenureIncreaseFactor) || // Reject the invalid input or state before the remaining operation can use it.
             TenureIncreaseFactor <= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(TenureIncreaseFactor));
+            throw new ArgumentOutOfRangeException(nameof(TenureIncreaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(TenureDecreaseFactor) ||
+        if (!double.IsFinite(TenureDecreaseFactor) || // Reject the invalid input or state before the remaining operation can use it.
             TenureDecreaseFactor <= 0.0 ||
             TenureDecreaseFactor >= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(TenureDecreaseFactor));
+            throw new ArgumentOutOfRangeException(nameof(TenureDecreaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (TenureDecreaseAfterIterationsWithoutRepetition <= 0)
+        if (TenureDecreaseAfterIterationsWithoutRepetition <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(TenureDecreaseAfterIterationsWithoutRepetition));
+                nameof(TenureDecreaseAfterIterationsWithoutRepetition)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(CycleLengthMovingAverageAlpha) ||
+        if (!double.IsFinite(CycleLengthMovingAverageAlpha) || // Reject the invalid input or state before the remaining operation can use it.
             CycleLengthMovingAverageAlpha <= 0.0 ||
             CycleLengthMovingAverageAlpha > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(CycleLengthMovingAverageAlpha));
+                nameof(CycleLengthMovingAverageAlpha)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (DiversificationRepetitionThreshold <= 0)
+        if (DiversificationRepetitionThreshold <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(DiversificationRepetitionThreshold));
+                nameof(DiversificationRepetitionThreshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(DiversificationCycleMultiplier) ||
+        if (!double.IsFinite(DiversificationCycleMultiplier) || // Reject the invalid input or state before the remaining operation can use it.
             DiversificationCycleMultiplier <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(DiversificationCycleMultiplier));
+                nameof(DiversificationCycleMultiplier)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (MaximumDiversificationMoves <= 0)
+        if (MaximumDiversificationMoves <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumDiversificationMoves));
+                nameof(MaximumDiversificationMoves)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(FrequencyPenaltyWeight) ||
+        if (!double.IsFinite(FrequencyPenaltyWeight) || // Reject the invalid input or state before the remaining operation can use it.
             FrequencyPenaltyWeight < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(FrequencyPenaltyWeight));
+            throw new ArgumentOutOfRangeException(nameof(FrequencyPenaltyWeight)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (IntensificationAfterIterationsWithoutImprovement < 0)
+        if (IntensificationAfterIterationsWithoutImprovement < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(IntensificationAfterIterationsWithoutImprovement));
+                nameof(IntensificationAfterIterationsWithoutImprovement)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MemoryInitialCapacity < 0)
+        if (MemoryInitialCapacity < 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(MemoryInitialCapacity));
+            throw new ArgumentOutOfRangeException(nameof(MemoryInitialCapacity)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!Enum.IsDefined(AspirationCriterionKind))
+        if (!Enum.IsDefined(AspirationCriterionKind)) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind));
+            throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -155,7 +155,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// <returns>The selected reactive tenure policy.</returns>
     public IReactiveTabuTenurePolicy CreateReactiveTenurePolicy() => // Resolves the tenure policy used to react to repeated configurations.
         CustomReactiveTenurePolicy ??
-        new ReactiveTabuTenurePolicy(
+        new ReactiveTabuTenurePolicy( // Supply the fallback when the preferred value is unavailable.
             InitialTabuTenure,
             MinimumTabuTenure,
             MaximumTabuTenure,
@@ -171,13 +171,13 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// <returns>The aspiration criterion for the search.</returns>
     public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
         CustomAspirationCriterion ??
-        (AspirationCriterionKind switch
+        (AspirationCriterionKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
-            TabuAspirationCriterionKind.BestSoFar =>
+            TabuAspirationCriterionKind.BestSoFar => // Resolve the result for this explicit selection case.
                 new BestSoFarAspirationCriterion(),
-            TabuAspirationCriterionKind.None =>
+            TabuAspirationCriterionKind.None => // Resolve the result for this explicit selection case.
                 new NoTabuAspirationCriterion(),
             _ => throw new ArgumentOutOfRangeException( // Use this fallback for modes that have no more specific branch.
-                nameof(AspirationCriterionKind))
+                nameof(AspirationCriterionKind)) // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         });
 } // End the scope of the members that make up ReactiveTabuSearchParameters.

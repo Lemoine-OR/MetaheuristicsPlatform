@@ -14,11 +14,11 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
                 EvaluationVariabilityHint.High);
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            EvaluationExecutionPolicy.ShouldAutoParallelize(
-                256,
-                128,
+            EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to False.
+                256, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
+                128, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
                 characteristics,
-                16));
+                16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -26,29 +26,29 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var cheap =
             new EvaluationCharacteristics( // Construct the value used for cheap before invoking its consumers.
-                true,
+                true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Trivial,
                 EvaluationVariabilityHint.Uniform);
 
         var medium =
             new EvaluationCharacteristics( // Construct the value used for medium before invoking its consumers.
-                true,
+                true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Medium,
                 EvaluationVariabilityHint.Uniform);
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            EvaluationExecutionPolicy.ShouldAutoParallelize(
-                64,
-                32,
+            EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to False.
+                64, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
+                32, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
                 cheap,
-                16));
+                16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            EvaluationExecutionPolicy.ShouldAutoParallelize(
-                64,
-                32,
+            EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to True.
+                64, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
+                32, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
                 medium,
-                16));
+                16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -56,15 +56,15 @@ public sealed class EvaluationExecutionPolicyTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         var heavy =
             new EvaluationCharacteristics( // Construct the value used for heavy before invoking its consumers.
-                true,
+                true, // Supply this fixed value at argument 1 of EvaluationCharacteristics.
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High);
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            EvaluationExecutionPolicy.ShouldAutoParallelize(
-                4,
-                1,
+            EvaluationExecutionPolicy.ShouldAutoParallelize( // Use the value computed by ShouldAutoParallelize as an input to True.
+                4, // Use this fixed numeric input at argument 1 of ShouldAutoParallelize.
+                1, // Use this fixed numeric input at argument 2 of ShouldAutoParallelize.
                 heavy,
-                16));
+                16)); // Use this fixed numeric input at argument 4 of ShouldAutoParallelize.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for EvaluationExecutionPolicyTests.

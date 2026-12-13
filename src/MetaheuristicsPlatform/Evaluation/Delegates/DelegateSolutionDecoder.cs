@@ -17,7 +17,7 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
         _decode =
             decode ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(decode));
+                nameof(decode)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateSolutionDecoder construction after its initialization steps.
 
     /// <summary>Converts a candidate into a solution accepted by later evaluation stages.</summary>

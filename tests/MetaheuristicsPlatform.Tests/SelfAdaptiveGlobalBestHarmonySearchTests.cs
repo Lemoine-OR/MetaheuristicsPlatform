@@ -22,8 +22,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Families.HasFlag(
-                MetaheuristicFamily.Other));
+            optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Other)); // Use MetaheuristicFamily's other as an input to HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -38,22 +38,22 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new SelfAdaptiveGlobalBestHarmonySearchParameters(); // Construct the value used for the method-specific settings before invoking its consumers.
 
-        Assert.Equal(5, parameters.HarmonyMemorySize);
-        Assert.Equal(0.98, parameters.InitialMeanHarmonyMemoryConsiderationRate, 12);
-        Assert.Equal(0.9, parameters.InitialMeanPitchAdjustmentRate, 12);
-        Assert.Equal(100, parameters.LearningPeriod);
-        Assert.Equal(0.0005, parameters.MinimumPitchAdjustmentBandwidth, 12);
-        Assert.Equal(0.1, parameters.MaximumPitchAdjustmentBandwidthFractionOfRange, 12);
+        Assert.Equal(5, parameters.HarmonyMemorySize); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.98, parameters.InitialMeanHarmonyMemoryConsiderationRate, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.9, parameters.InitialMeanPitchAdjustmentRate, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(100, parameters.LearningPeriod); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.0005, parameters.MinimumPitchAdjustmentBandwidth, 12); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0.1, parameters.MaximumPitchAdjustmentBandwidthFractionOfRange, 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.01, // Supply the expected value from the fixture's contract.
             SelfAdaptiveGlobalBestHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .HarmonyMemoryConsiderationRateStandardDeviation,
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.05, // Supply the expected value from the fixture's contract.
             SelfAdaptiveGlobalBestHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .PitchAdjustmentRateStandardDeviation,
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -71,23 +71,23 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             1.0;
 
         double expectedAtOne =
-            maximum -
-            (((maximum - 0.0005) / 100.0) * 2.0);
+            maximum - // Use the maximum as the starting value of the difference.
+            (((maximum - 0.0005) / 100.0) * 2.0); // Subtract this value from the first term.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedAtOne, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentBandwidth(1, 10.0), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0005, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentBandwidth(50, 10.0), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0005, // Supply the expected value from the fixture's contract.
             parameters.GetPitchAdjustmentBandwidth(100, 10.0), // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -96,9 +96,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         var callback =
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
-        _ =
+        _ = // Replace the  with the value returned by Optimize.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
@@ -111,23 +111,23 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
                 callback, // Forward the observer for the optimization lifecycle.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
-        Assert.NotEmpty(
-            callback.CompletedStates);
+        Assert.NotEmpty( // Require the returned sequence to contain at least one entry.
+            callback.CompletedStates); // Use callback's completed states as an input to NotEmpty.
 
         Assert.All( // Apply the property being tested to every returned element.
-            callback.CompletedStates,
+            callback.CompletedStates, // Use callback's completed states as an input to All.
             state => // Use the current algorithm state supplied by the caller.
             { // Keep the callback's work scoped to the current invocation.
                 Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                    state.HarmonyMemoryConsiderationRate,
-                    0.9,
-                    1.0);
+                    state.HarmonyMemoryConsiderationRate, // Use state's harmony memory consideration rate as an input to InRange.
+                    0.9, // Use this fixed numeric input at argument 2 of InRange.
+                    1.0); // Use this fixed numeric input at argument 3 of InRange.
 
                 Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
-                    state.PitchAdjustmentRate,
-                    0.0,
-                    1.0);
-            });
+                    state.PitchAdjustmentRate, // Use state's pitch adjustment rate as an input to InRange.
+                    0.0, // Use this fixed numeric input at argument 2 of InRange.
+                    1.0); // Use this fixed numeric input at argument 3 of InRange.
+            }); // Finish supplying the callback before returning from the enclosing call.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -136,9 +136,9 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         var callback =
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
-        _ =
+        _ = // Replace the  with the value returned by Optimize.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateConstantProblem(2),
+                CreateConstantProblem(2), // Use the value computed by CreateConstantProblem as an input to Optimize.
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
@@ -173,12 +173,12 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.98, // Supply the expected value from the fixture's contract.
             finalState.MeanHarmonyMemoryConsiderationRate, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.9, // Supply the expected value from the fixture's contract.
             finalState.MeanPitchAdjustmentRate, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -186,7 +186,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
@@ -217,7 +217,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new SelfAdaptiveGlobalBestHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(2),
+                CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                 new SelfAdaptiveGlobalBestHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
@@ -269,19 +269,19 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
     { // Set up the input and exercise the contract under test.
         HarmonySearchOptimizer canonical =
             MetaheuristicFactory.Create<HarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.HarmonySearch);
+                MetaheuristicAlgorithmIds.HarmonySearch); // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
 
         ImprovedHarmonySearchOptimizer improved =
             MetaheuristicFactory.Create<ImprovedHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ImprovedHarmonySearch);
+                MetaheuristicAlgorithmIds.ImprovedHarmonySearch); // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
 
         GlobalBestHarmonySearchOptimizer globalBest = // Compute the global best solution once for the operations that follow.
             MetaheuristicFactory.Create<GlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.GlobalBestHarmonySearch);
+                MetaheuristicAlgorithmIds.GlobalBestHarmonySearch); // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
 
         SelfAdaptiveGlobalBestHarmonySearchOptimizer selfAdaptive =
             MetaheuristicFactory.Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch);
+                MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch); // Use MetaheuristicAlgorithmIds's self adaptive global best harmony search as an input to Create.
 
         string[] ids =
         [ // Provide the following sequence in the order expected by its consumer.
@@ -339,8 +339,8 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
@@ -370,16 +370,16 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
             [];
 
         public void OnEvent(
-            in OptimizationEvent<double[]> optimizationEvent)
+            in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is
                 SelfAdaptiveGlobalBestHarmonySearchState state &&
                 state.Phase ==
                     HarmonySearchPhase.CompletedImprovisation)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add(
                     state); // Pass the current algorithm state to Add.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Return control to the caller after OnEvent completes.
     } // End the fixture scope for StateCaptureCallback.
 } // End the fixture scope for SelfAdaptiveGlobalBestHarmonySearchTests.

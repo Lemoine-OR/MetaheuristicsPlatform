@@ -17,19 +17,19 @@ public static class OptimizationSenseExtensions
     public static bool IsBetter(this OptimizationSense sense, double candidate, double incumbent)
     { // Prepare the local state needed to produce the result of IsBetter.
         if (double.IsNaN(candidate))
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that the tested condition fails on this path.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         if (double.IsNaN(incumbent))
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return true; // Report that the tested condition holds on this path.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize => candidate < incumbent,
-            OptimizationSense.Maximize => candidate > incumbent,
+            OptimizationSense.Minimize => candidate < incumbent, // Supply the result associated with this explicit selector value.
+            OptimizationSense.Maximize => candidate > incumbent, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
     } // End IsBetter after resolving its result or failure path.
@@ -45,14 +45,14 @@ public static class OptimizationSenseExtensions
     public static bool IsTargetReached(this OptimizationSense sense, double bestFitness, double targetFitness) // Returns whether a target objective value has been reached.
     { // Prepare the local state needed to produce the result of IsTargetReached.
         if (double.IsNaN(bestFitness) || double.IsNaN(targetFitness))
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return false; // Report that the tested condition fails on this path.
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         return sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize => bestFitness <= targetFitness,
-            OptimizationSense.Maximize => bestFitness >= targetFitness,
+            OptimizationSense.Minimize => bestFitness <= targetFitness, // Supply the result associated with this explicit selector value.
+            OptimizationSense.Maximize => bestFitness >= targetFitness, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
     } // End IsTargetReached after resolving its result or failure path.
@@ -66,8 +66,8 @@ public static class OptimizationSenseExtensions
     public static double WorstValue(this OptimizationSense sense) => // Gets the worst possible initial best value for the specified sense.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize => double.PositiveInfinity,
-            OptimizationSense.Maximize => double.NegativeInfinity,
+            OptimizationSense.Minimize => double.PositiveInfinity, // Supply the result associated with this explicit selector value.
+            OptimizationSense.Maximize => double.NegativeInfinity, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
 } // End the scope of the members that make up OptimizationSenseExtensions.

@@ -67,10 +67,10 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         ArgumentNullException.ThrowIfNull(searchSpace);
         ArgumentNullException.ThrowIfNull(objective); // Require the delegate that evaluates candidate quality.
         ArgumentNullException.ThrowIfNull(constraints);
-        if (inequalityCount < 0) throw new ArgumentOutOfRangeException(nameof(inequalityCount));
-        if (equalityCount < 0) throw new ArgumentOutOfRangeException(nameof(equalityCount));
-        if (inequalityCount + equalityCount == 0) throw new ArgumentException("At least one constraint is required.");
-        if (!double.IsFinite(equalityTolerance) || equalityTolerance < 0.0) throw new ArgumentOutOfRangeException(nameof(equalityTolerance));
+        if (inequalityCount < 0) throw new ArgumentOutOfRangeException(nameof(inequalityCount)); // Reject the invalid input or state before the remaining operation can use it.
+        if (equalityCount < 0) throw new ArgumentOutOfRangeException(nameof(equalityCount)); // Reject the invalid input or state before the remaining operation can use it.
+        if (inequalityCount + equalityCount == 0) throw new ArgumentException("At least one constraint is required."); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(equalityTolerance) || equalityTolerance < 0.0) throw new ArgumentOutOfRangeException(nameof(equalityTolerance)); // Reject the invalid input or state before the remaining operation can use it.
         SearchSpace = searchSpace;
         Sense = sense;
         InequalityCount = inequalityCount;
@@ -98,7 +98,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     { // Keep the evaluation state and temporary results scoped to this call.
         RequireDimension(solution);
         double value = _objective(solution);
-        if (!double.IsFinite(value)) throw new InvalidOperationException("Objective evaluation must be finite.");
+        if (!double.IsFinite(value)) throw new InvalidOperationException("Objective evaluation must be finite."); // Reject the invalid input or state before the remaining operation can use it.
         return value; // Pass the resulting value back to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
@@ -109,8 +109,8 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     public void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities) // Evaluates constraint values for a candidate into caller-supplied buffers.
     { // Keep the evaluation state and temporary results scoped to this call.
         RequireDimension(solution);
-        if (inequalities.Length != InequalityCount || equalities.Length != EqualityCount)
-            throw new ArgumentException("Constraint vector dimensions do not match the problem.");
+        if (inequalities.Length != InequalityCount || equalities.Length != EqualityCount) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentException("Constraint vector dimensions do not match the problem."); // Stop this path and report the exception instead of returning a partial result.
         _constraints(solution, inequalities, equalities);
         for (int i = 0; i < inequalities.Length; i++) if (!double.IsFinite(inequalities[i])) throw new InvalidOperationException("Inequality evaluation must be finite.");
         for (int i = 0; i < equalities.Length; i++) if (!double.IsFinite(equalities[i])) throw new InvalidOperationException("Equality evaluation must be finite.");
@@ -118,7 +118,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
 
     private void RequireDimension(ReadOnlySpan<double> solution)
     { // Limit intermediate state for RequireDimension to the current operation.
-        if (solution.Length != SearchSpace.Dimension) throw new ArgumentException("Solution dimension does not match the search space.", nameof(solution));
+        if (solution.Length != SearchSpace.Dimension) throw new ArgumentException("Solution dimension does not match the search space.", nameof(solution)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return control to the caller after RequireDimension completes.
 } // End the scope of the members that make up ContinuousConstrainedOptimizationProblem.
 

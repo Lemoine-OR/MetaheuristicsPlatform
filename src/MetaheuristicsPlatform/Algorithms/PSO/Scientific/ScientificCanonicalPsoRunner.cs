@@ -11,14 +11,14 @@ internal static class ScientificCanonicalPsoRunner
 { // Keep the implementation and owned state for ScientificCanonicalPsoRunner within this type.
     internal static OptimizationResult<double[]> Optimize(
         MetaheuristicDescriptor descriptor, // Use the implementation descriptor supplied by the caller.
-        string variant,
+        string variant, // Receive the variant through the string contract.
         IOptimizationProblem<double[]> problem, // Use the problem definition supplied by the caller.
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
         int maximumIterations, // Use the iteration limit supplied by the caller.
-        double cognitiveCoefficient,
-        double socialCoefficient,
-        double initialVelocityRangeFraction,
-        IPsoVelocityDynamics dynamics,
+        double cognitiveCoefficient, // Receive the cognitive coefficient through the double contract.
+        double socialCoefficient, // Receive the social coefficient through the double contract.
+        double initialVelocityRangeFraction, // Receive the initial velocity range fraction through the double contract.
+        IPsoVelocityDynamics dynamics, // Receive the dynamics through the IPsoVelocityDynamics contract.
         ISolutionCloner<double[]> solutionCloner, // Use the solution snapshot policy supplied by the caller.
         IStoppingCriterion stoppingCriterion, // Receive the policy that decides when to stop at a checkpoint.
         OptimizationOptions? options, // Use the configured execution controls supplied by the caller.
@@ -32,7 +32,7 @@ internal static class ScientificCanonicalPsoRunner
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException("Scientific PSO variants require ISpanContinuousOptimizationProblem.");
+            throw new NotSupportedException("Scientific PSO variants require ISpanContinuousOptimizationProblem."); // Stop this path and report the exception instead of returning a partial result.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
@@ -63,12 +63,12 @@ internal static class ScientificCanonicalPsoRunner
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double maxVelocity =
-                    (upper[d] - lower[d]) *
-                    initialVelocityRangeFraction;
+                    (upper[d] - lower[d]) * // Use this value as a factor in the product.
+                    initialVelocityRangeFraction; // Use the initial velocity range fraction as a factor in the product.
 
                 velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                    (2.0 * context.Random.NextDouble() - 1.0) *
-                    maxVelocity;
+                    (2.0 * context.Random.NextDouble() - 1.0) * // Use this value as a factor in the product.
+                    maxVelocity; // Use the max velocity as a factor in the product.
             } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
@@ -104,18 +104,18 @@ internal static class ScientificCanonicalPsoRunner
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     double attraction =
-                        cognitiveCoefficient *
-                            context.Random.NextDouble() *
-                            (personalBest[particle][d] - positions[particle][d]) +
-                        socialCoefficient *
-                            context.Random.NextDouble() *
-                            (globalBest[d] - positions[particle][d]);
+                        cognitiveCoefficient * // Use the cognitive coefficient as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (personalBest[particle][d] - positions[particle][d]) + // Use this value as a factor in the product.
+                        socialCoefficient * // Use the social coefficient as a factor in the product.
+                            context.Random.NextDouble() * // Draw the stochastic input from the current random source.
+                            (globalBest[d] - positions[particle][d]); // Use this value as a factor in the product.
 
                     velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
-                        coefficients.PreviousVelocityMultiplier *
+                        coefficients.PreviousVelocityMultiplier * // Use this value as a factor in the product.
                             velocities[particle][d] + // Use the indexed entry from the indexed entry from the particle velocity data in the multiplicative term.
-                        coefficients.AttractionMultiplier *
-                            attraction;
+                        coefficients.AttractionMultiplier * // Use this value as a factor in the product.
+                            attraction; // Use the attraction as a factor in the product.
 
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
@@ -151,7 +151,7 @@ internal static class ScientificCanonicalPsoRunner
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumScientificPsoIterations",
                 "The configured scientific PSO iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -177,6 +177,6 @@ internal static class ScientificCanonicalPsoRunner
     private static void RequireFinite(double value)
     { // Limit intermediate state for RequireFinite to the current operation.
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
-            throw new InvalidOperationException("Scientific PSO variants require finite objective values.");
+            throw new InvalidOperationException("Scientific PSO variants require finite objective values."); // Stop this path and report the exception instead of returning a partial result.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up ScientificCanonicalPsoRunner.

@@ -16,13 +16,13 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
             Run( // Compute first from the inputs supplied in the following call.
                 seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential);
+                EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run( // Compute second from the inputs supplied in the following call.
                 seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential);
+                EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -40,13 +40,13 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
             Run( // Compute sequential from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
-                EvaluationExecutionMode.Sequential);
+                EvaluationExecutionMode.Sequential); // Use EvaluationExecutionMode's sequential as an input to Run.
 
         OptimizationResult<double[]> parallel =
             Run( // Compute parallel from the inputs supplied in the following call.
                 seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
-                DeExecutionMode.Parallel,
-                EvaluationExecutionMode.Parallel);
+                DeExecutionMode.Parallel, // Use DeExecutionMode's parallel as an input to Run.
+                EvaluationExecutionMode.Parallel); // Use EvaluationExecutionMode's parallel as an input to Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             sequential.BestFitness, // Supply the expected value from the fixture's contract.
@@ -63,7 +63,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new LShadeOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
-                    CreateSphereProblem(),
+                    CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
                     new LShadeParameters
                     { // Supply the configuration values before the constructed object is used.
                         InitialPopulationSize = 64, // Set the constructed object's initial population size before using it.
@@ -92,8 +92,8 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             result.BestFitness < 1.0,
-            $"Expected L-SHADE to make substantial progress on Sphere; " +
-            $"final={result.BestFitness:R}.");
+            $"Expected L-SHADE to make substantial progress on Sphere; " + // Include this value in the accumulated sum.
+            $"final={result.BestFitness:R}."); // Include this value in the accumulated sum.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -120,12 +120,12 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
 
     private static OptimizationResult<double[]> Run(
         ulong seed, // Use the seed controlling the stochastic sequence supplied by the caller.
-        DeExecutionMode variationMode,
-        EvaluationExecutionMode evaluationMode)
+        DeExecutionMode variationMode, // Receive the variation mode through the DeExecutionMode contract.
+        EvaluationExecutionMode evaluationMode) // Receive the evaluation mode through the EvaluationExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         return new LShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
-                CreateSphereProblem(),
+                CreateSphereProblem(), // Use the value computed by CreateSphereProblem as an input to Optimize.
                 new LShadeParameters
                 { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 64, // Set the constructed object's initial population size before using it.
@@ -161,7 +161,7 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -170,8 +170,8 @@ public sealed class LShadeOptimizerTests // Group the scenarios that exercise th
                      i++) // Advance the traversal index only after processing the current entry.
                 { // Process the current item selected by the i index.
                     sum += // Accumulate this contribution in the running sum.
-                        position[i] *
-                        position[i];
+                        position[i] * // Use this value as a factor in the product.
+                        position[i]; // Use this value as a factor in the product.
                 } // Finish the current indexed update before advancing i.
 
                 return sum; // Return the running sum to the caller.

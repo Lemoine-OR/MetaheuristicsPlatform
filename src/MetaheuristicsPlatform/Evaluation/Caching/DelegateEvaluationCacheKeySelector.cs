@@ -18,7 +18,7 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
         _selector =
             selector ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(selector));
+                nameof(selector)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Complete DelegateEvaluationCacheKeySelector construction after its initialization steps.
 
     /// <summary>Invokes the configured key function.</summary>

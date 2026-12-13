@@ -21,8 +21,8 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy()
                 .CreateSession(
-                    2,
-                    2,
+                    2, // Use this fixed numeric input at argument 1 of CreateSession.
+                    2, // Use this fixed numeric input at argument 2 of CreateSession.
                     parameters); // Use the method-specific settings when building the requested state or component.
 
         var firstRandom =
@@ -32,14 +32,14 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         AdaptiveLargeNeighborhoodOperatorSelection first =
             session.Select( // Compute first from the inputs supplied in the following call.
                 firstRandom, // Carry the computed first random into Select.
-                1);
+                1); // Use this fixed numeric input at argument 2 of Select.
 
-        Assert.Equal(0, first.DestroyIndex);
-        Assert.Equal(0, first.RepairIndex);
+        Assert.Equal(0, first.DestroyIndex); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, first.RepairIndex); // Compare the observed result with the fixture's expectation.
 
         session.RecordOutcome(
             in first, // Pass first by read-only reference to RecordOutcome.
-            20.0);
+            20.0); // Use this fixed numeric input at argument 2 of RecordOutcome.
 
         session.CompleteIteration(1);
 
@@ -50,11 +50,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         AdaptiveLargeNeighborhoodOperatorSelection second =
             session.Select( // Compute second from the inputs supplied in the following call.
                 secondRandom, // Carry the computed second random into Select.
-                2);
+                2); // Use this fixed numeric input at argument 2 of Select.
 
-        Assert.Equal(0, second.DestroyIndex);
-        Assert.Equal(0, second.RepairIndex);
-        Assert.Equal(1, session.SegmentUpdateCount);
+        Assert.Equal(0, second.DestroyIndex); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, second.RepairIndex); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(1, session.SegmentUpdateCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -67,8 +67,8 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
 
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
             strategy.CreateSession( // Compute session from the inputs supplied in the following call.
-                2,
-                2,
+                2, // Use this fixed numeric input at argument 1 of CreateSession.
+                2, // Use this fixed numeric input at argument 2 of CreateSession.
                 new AdaptiveLargeNeighborhoodSearchParameters());
 
         var random =
@@ -91,8 +91,8 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             double reward =
                 selection.DestroyIndex == 0 && // Resolve reward using the condition that selects the appropriate value.
                 selection.RepairIndex == 0
-                    ? 20.0
-                    : 0.0;
+                    ? 20.0 // Use this value when the preceding condition holds.
+                    : 0.0; // Use this alternative when the preceding condition fails.
 
             session.RecordOutcome(
                 in selection, // Pass selection by read-only reference to RecordOutcome.
@@ -102,16 +102,16 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                 iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
-        Assert.Equal(4, seen.Count);
+        Assert.Equal(4, seen.Count); // Compare the observed result with the fixture's expectation.
 
         AdaptiveLargeNeighborhoodOperatorSelection exploit =
             session.Select( // Compute exploit from the inputs supplied in the following call.
                 random, // Continue sampling from the stream supplied by the caller.
-                5);
+                5); // Use this fixed numeric input at argument 2 of Select.
 
-        Assert.Equal(0, exploit.DestroyIndex);
-        Assert.Equal(0, exploit.RepairIndex);
-        Assert.Equal(0, session.SegmentUpdateCount);
+        Assert.Equal(0, exploit.DestroyIndex); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, exploit.RepairIndex); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(0, session.SegmentUpdateCount); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -119,7 +119,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
     { // Set up the input and exercise the contract under test.
         ILargeNeighborhoodAcceptancePolicy acceptance =
             AdvancedAdaptiveLargeNeighborhoodAcceptance.Threshold( // Compute acceptance from the inputs supplied in the following call.
-                2.0);
+                2.0); // Use this fixed numeric input at argument 1 of Threshold.
 
         var random =
             new SequenceRandomSource(); // Construct the value used for the caller's random stream before invoking its consumers.
@@ -127,30 +127,30 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         var accepted =
             new LargeNeighborhoodAcceptanceContext( // Construct the value used for accepted before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                1,
-                10.0,
-                11.5,
-                9.0);
+                1, // Supply this fixed value at argument 2 of LargeNeighborhoodAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of LargeNeighborhoodAcceptanceContext.
+                11.5, // Supply this fixed value at argument 4 of LargeNeighborhoodAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of LargeNeighborhoodAcceptanceContext.
 
         var rejected =
             new LargeNeighborhoodAcceptanceContext( // Construct the value used for rejected before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                2,
-                10.0,
-                13.0,
-                9.0);
+                2, // Supply this fixed value at argument 2 of LargeNeighborhoodAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of LargeNeighborhoodAcceptanceContext.
+                13.0, // Supply this fixed value at argument 4 of LargeNeighborhoodAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of LargeNeighborhoodAcceptanceContext.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            acceptance.ShouldAccept(
+            acceptance.ShouldAccept( // Use the value computed by ShouldAccept as an input to True.
                 in accepted, // Pass accepted by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            acceptance.ShouldAccept(
+            acceptance.ShouldAccept( // Use the value computed by ShouldAccept as an input to False.
                 in rejected, // Pass rejected by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
-        Assert.Equal(0, random.NextDoubleCalls);
+        Assert.Equal(0, random.NextDoubleCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -158,7 +158,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
     { // Set up the input and exercise the contract under test.
         ILargeNeighborhoodAcceptancePolicy acceptance =
             AdvancedAdaptiveLargeNeighborhoodAcceptance.RecordToRecordTravel( // Compute acceptance from the inputs supplied in the following call.
-                2.0);
+                2.0); // Use this fixed numeric input at argument 1 of RecordToRecordTravel.
 
         var random =
             new SequenceRandomSource(); // Construct the value used for the caller's random stream before invoking its consumers.
@@ -166,26 +166,26 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         var accepted =
             new LargeNeighborhoodAcceptanceContext( // Construct the value used for accepted before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                1,
-                10.0,
-                11.0,
-                9.0);
+                1, // Supply this fixed value at argument 2 of LargeNeighborhoodAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of LargeNeighborhoodAcceptanceContext.
+                11.0, // Supply this fixed value at argument 4 of LargeNeighborhoodAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of LargeNeighborhoodAcceptanceContext.
 
         var rejected =
             new LargeNeighborhoodAcceptanceContext( // Construct the value used for rejected before invoking its consumers.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                2,
-                10.0,
-                12.0,
-                9.0);
+                2, // Supply this fixed value at argument 2 of LargeNeighborhoodAcceptanceContext.
+                10.0, // Supply this fixed value at argument 3 of LargeNeighborhoodAcceptanceContext.
+                12.0, // Supply this fixed value at argument 4 of LargeNeighborhoodAcceptanceContext.
+                9.0); // Supply this fixed value at argument 5 of LargeNeighborhoodAcceptanceContext.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            acceptance.ShouldAccept(
+            acceptance.ShouldAccept( // Use the value computed by ShouldAccept as an input to True.
                 in accepted, // Pass accepted by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            acceptance.ShouldAccept(
+            acceptance.ShouldAccept( // Use the value computed by ShouldAccept as an input to False.
                 in rejected, // Pass rejected by read-only reference to ShouldAccept.
                 random)); // Pass the caller's random stream to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
@@ -212,8 +212,8 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         private readonly Queue<int> _ints;
 
         public SequenceRandomSource(
-            IEnumerable<double>? doubles = null,
-            IEnumerable<int>? ints = null)
+            IEnumerable<double>? doubles = null, // Receive the doubles through the IEnumerable<double>? contract.
+            IEnumerable<int>? ints = null) // Receive the ints through the IEnumerable<int>? contract.
         { // Establish the initial state of SequenceRandomSource.
             _doubles =
                 new Queue<double>(
@@ -238,43 +238,43 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
 
             return // Choose the caller-visible result according to the condition below.
                 _doubles.Count > 0
-                    ? _doubles.Dequeue()
-                    : 0.0;
+                    ? _doubles.Dequeue() // Use this value when the preceding condition holds.
+                    : 0.0; // Use this alternative when the preceding condition fails.
         } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32(
-            int exclusiveMax)
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (exclusiveMax <= 0)
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+            if (exclusiveMax <= 0) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
             int value =
                 _ints.Count > 0 // Resolve value using the condition that selects the appropriate value.
-                    ? _ints.Dequeue()
-                    : 0;
+                    ? _ints.Dequeue() // Use this value when the preceding condition holds.
+                    : 0; // Use this alternative when the preceding condition fails.
 
             return
-                Math.Abs(value) %
+                Math.Abs(value) % // Use the magnitude so the sign does not affect this quantity.
                 exclusiveMax;
         } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32(
-            int inclusiveMin,
-            int exclusiveMax)
+            int inclusiveMin, // Receive the inclusive min through the int contract.
+            int exclusiveMax) // Receive the exclusive max through the int contract.
         { // Prepare the local state needed to produce the result of NextInt32.
-            if (inclusiveMin >= exclusiveMax)
-                throw new ArgumentOutOfRangeException(nameof(exclusiveMax));
+            if (inclusiveMin >= exclusiveMax) // Reject the invalid input or state before the remaining operation can use it.
+                throw new ArgumentOutOfRangeException(nameof(exclusiveMax)); // Stop this path and report the exception instead of returning a partial result.
 
             return
-                inclusiveMin +
-                NextInt32(
+                inclusiveMin + // Include the inclusive min in the accumulated sum.
+                NextInt32( // Draw an integer from the current random source.
                     exclusiveMax - inclusiveMin); // Set the exclusive upper endpoint of the integer draw.
         } // End NextInt32 after resolving its result or failure path.
 
         public void Fill(
             Span<byte> buffer) // Use the search workspace supplied by the caller.
         { // Limit intermediate state for Fill to the current operation.
-            buffer.Clear();
+            buffer.Clear(); // Discard the previous contents before this storage is reused.
         } // Return control to the caller after Fill completes.
     } // End the fixture scope for SequenceRandomSource.
 } // End the fixture scope for AdvancedAdaptiveLargeNeighborhoodSearchTests.

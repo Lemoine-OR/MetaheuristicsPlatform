@@ -10,8 +10,8 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
     [InlineData(DeMutationStrategy.CurrentToBest1, 4)]
     [InlineData(DeMutationStrategy.Rand2, 6)]
     public void MutationStrategy_HasExpectedMinimumPopulation(
-        DeMutationStrategy strategy,
-        int expected)
+        DeMutationStrategy strategy, // Receive the strategy through the DeMutationStrategy contract.
+        int expected) // Receive the expected through the int contract.
     { // Set up the input and exercise the contract under test.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.

@@ -32,7 +32,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                static position =>
+                static position => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -41,8 +41,8 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
-                            position[i] *
-                            position[i];
+                            position[i] * // Use this value as a factor in the product.
+                            position[i]; // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
@@ -62,7 +62,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
         Run(PsoExecutionMode.Parallel);
 
     private OptimizationResult<double[]> Run(
-        PsoExecutionMode mode)
+        PsoExecutionMode mode) // Receive the mode through the PsoExecutionMode contract.
     { // Prepare the local state needed to produce the result of Run.
         var parameters = // Collect the settings used to define this fixture's search behavior.
             new PsoParameters // Construct the value used for the method-specific settings before invoking its consumers.
@@ -72,11 +72,11 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                     new RingTopology(),
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new CanonicalBestInfluencePolicy(
-                        2.05,
-                        2.05),
+                        2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                        2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
-                        4.10),
+                        4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
@@ -96,6 +96,6 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                 CallbackEvents = // Set the constructed object's callback events before using it.
                     MetaheuristicsPlatform.Callbacks
                         .OptimizationCallbackEvents.None
-            });
+            }); // Complete the initialized argument before invoking the surrounding operation.
     } // End Run after resolving its result or failure path.
 } // End the fixture scope for PsoOptimizerBenchmarks.

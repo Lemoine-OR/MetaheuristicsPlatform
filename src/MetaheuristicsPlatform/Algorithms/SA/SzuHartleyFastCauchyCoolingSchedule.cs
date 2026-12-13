@@ -22,7 +22,7 @@ public sealed class SzuHartleyFastCauchyCoolingSchedule :
     /// <returns>The temperature proposed for the next annealing level.</returns>
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) => // Temperature and transition statistics available when the cooling level ends.
-        context.InitialTemperature /
-        (context.CompletedTemperatureLevels +
-         1.0);
+        context.InitialTemperature / // Use this value as the numerator.
+        (context.CompletedTemperatureLevels + // Use this denominator to scale the numerator.
+         1.0); // Include this value in the accumulated sum.
 } // End the scope of the members that make up SzuHartleyFastCauchyCoolingSchedule.

@@ -13,12 +13,12 @@ public enum CrossEntropyPhase // Lifecycle phase of the continuous Cross-Entropy
 
 /// <summary>Observable state of the continuous Cross-Entropy Method.</summary>
 public readonly record struct ContinuousCrossEntropyState(
-    int Iteration,
-    CrossEntropyPhase Phase,
+    int Iteration, // Receive the iteration through the int contract.
+    CrossEntropyPhase Phase, // Receive the phase through the CrossEntropyPhase contract.
     int SampleCount, // Use the caller's sample count to scope this operation.
     int EliteCount, // Use the caller's elite count to scope this operation.
-    double MeanSmoothing,
-    double DynamicStandardDeviationSmoothing,
-    double MinimumCoordinateStandardDeviation,
-    double MaximumCoordinateStandardDeviation,
-    double? IterationBestFitness);
+    double MeanSmoothing, // Receive the mean smoothing through the double contract.
+    double DynamicStandardDeviationSmoothing, // Receive the dynamic standard deviation smoothing through the double contract.
+    double MinimumCoordinateStandardDeviation, // Receive the minimum coordinate standard deviation through the double contract.
+    double MaximumCoordinateStandardDeviation, // Receive the maximum coordinate standard deviation through the double contract.
+    double? IterationBestFitness); // Receive the iteration best fitness through the double? contract.

@@ -25,7 +25,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = [ HarmonySearchReferences.ZhaoLiHaoLiuYuan2020 ] // Set the constructed object's references before using it.
@@ -59,16 +59,16 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         ArgumentNullException.ThrowIfNull(stoppingCriterion); // Require the policy that controls termination at search checkpoints.
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
-        if (problem.Sense != OptimizationSense.Minimize)
+        if (problem.Sense != OptimizationSense.Minimize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Published aHSDE learning/improvement equations are implemented for minimization.");
+                "Published aHSDE learning/improvement equations are implemented for minimization."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "aHSDE requires ISpanContinuousOptimizationProblem.");
+                "aHSDE requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
@@ -144,9 +144,9 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             double par = ClampAdaptiveSample(
-                NextGaussian(context.Random, parMean, 0.1));
+                NextGaussian(context.Random, parMean, 0.1)); // Use the value computed by NextGaussian as an input to ClampAdaptiveSample.
             double scale = ClampAdaptiveSample(
-                NextGaussian(context.Random, fMean, 0.1));
+                NextGaussian(context.Random, fMean, 0.1)); // Use the value computed by NextGaussian as an input to ClampAdaptiveSample.
 
             int best = FindBestIndex(fitness, activeHms); // Compute the best solution retained so far once for the operations that follow.
             int worst = FindWorstIndex(fitness, activeHms);
@@ -180,55 +180,55 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             RequireFiniteObjective(candidateFitness);
             nfe++;
 
-            worst = FindWorstIndex(fitness, activeHms);
+            worst = FindWorstIndex(fitness, activeHms); // Replace the worst with the value returned by FindWorstIndex.
             double oldWorst = fitness[worst];
             bool replaced = candidateFitness < oldWorst;
             if (replaced)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 candidate.AsSpan().CopyTo(memory[worst]);
                 fitness[worst] = candidateFitness; // Write the indexed entry from the fitness data into its indexed slot.
                 successfulPar.Add(par);
                 successfulF.Add(scale);
                 successfulDelta.Add(oldWorst - candidateFitness);
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             if (improvisation % parameters.LearningPeriod == 0 &&
                 successfulDelta.Count > 0)
             { // Apply the case selected by the size of the inputs or current state.
-                parMean = WeightedLehmerMean(successfulPar, successfulDelta);
-                fMean = WeightedLehmerMean(successfulF, successfulDelta);
-                successfulPar.Clear();
-                successfulF.Clear();
-                successfulDelta.Clear();
+                parMean = WeightedLehmerMean(successfulPar, successfulDelta); // Replace the par mean with the value returned by WeightedLehmerMean.
+                fMean = WeightedLehmerMean(successfulF, successfulDelta); // Replace the f mean with the value returned by WeightedLehmerMean.
+                successfulPar.Clear(); // Discard the previous contents before this storage is reused.
+                successfulF.Clear(); // Discard the previous contents before this storage is reused.
+                successfulDelta.Clear(); // Discard the previous contents before this storage is reused.
             } // Finish processing the size-dependent case.
 
             int targetHms =
                 (int)Math.Round(
-                    maximumHms -
-                    ((maximumHms - parameters.MinimumHarmonyMemorySize) *
-                     ((double)nfe / maxNfe)),
-                    MidpointRounding.AwayFromZero);
+                    maximumHms - // Use the maximum hms as the starting value of the difference.
+                    ((maximumHms - parameters.MinimumHarmonyMemorySize) * // Subtract this value from the first term.
+                     ((double)nfe / maxNfe)), // Use this value as a factor in the product.
+                    MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
 
-            targetHms =
+            targetHms = // Replace the target hms with the value returned by Clamp.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     targetHms, // Project this proposed value into the permitted interval.
                     parameters.MinimumHarmonyMemorySize, // Use the configured minimum harmony memory size for this operation.
                     maximumHms); // Supply the largest value admitted by the projection.
 
-            while (activeHms > targetHms)
+            while (activeHms > targetHms) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 int remove = FindWorstIndex(fitness, activeHms);
                 int last = activeHms - 1;
-                if (remove != last)
-                {
+                if (remove != last) // Handle the case where the compared values differ.
+                { // Keep the work that depends on this condition within the guarded path.
                     memory[remove] = memory[last]; // Store this step's value in the selected entry of memory.
                     fitness[remove] = fitness[last]; // Load the indexed entry from the fitness data from the selected buffer position.
-                }
+                } // Rejoin the enclosing operation after handling this condition.
                 activeHms--;
             } // Return to the condition before attempting another pass.
 
             best = FindBestIndex(fitness, activeHms); // Update the best solution retained so far for the current search step.
-            worst = FindWorstIndex(fitness, activeHms);
+            worst = FindWorstIndex(fitness, activeHms); // Replace the worst with the value returned by FindWorstIndex.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new HarmonySearchState(
@@ -252,21 +252,21 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumAdaptiveHarmonySearchDifferentialEvolutionBudget",
                 "The configured aHSDE scientific NFE/improvisation budget was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static void Improvise(
-        double[][] memory,
-        int activeHms,
+        double[][] memory, // Receive the memory through the double[][] contract.
+        int activeHms, // Receive the active hms through the int contract.
         Span<double> candidate, // Use the candidate solution supplied by the caller.
         int bestIndex, // Use the caller's best index to scope this operation.
-        double hmcr,
-        double par,
-        double scale,
-        double bandwidth,
+        double hmcr, // Receive the hmcr through the double contract.
+        double par, // Receive the par through the double contract.
+        double scale, // Receive the scale through the double contract.
+        double bandwidth, // Receive the bandwidth through the double contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for Improvise to the current operation.
@@ -277,27 +277,27 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
         for (int i = 0; i < candidate.Length; i++) // Visit each element of candidate in index order.
         { // Process the current item selected by the i index.
-            if (random.NextDouble() < hmcr)
+            if (random.NextDouble() < hmcr) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 candidate[i] = // Load the indexed entry from the candidate solution from the selected buffer position.
                     memory[random.NextInt32(activeHms)][i];
 
-                if (random.NextDouble() < par)
-                {
+                if (random.NextDouble() < par) // Enter this case when the value reaches the lower side of the comparison boundary.
+                { // Keep the work that depends on this condition within the guarded path.
                     // Zhao et al. (2020), DE/best/2-based pitch adjustment.
                     candidate[i] = // Write the indexed entry from the candidate solution into its indexed slot.
-                        memory[bestIndex][i] +
-                        scale *
-                        ((memory[r[0]][i] - memory[r[1]][i]) +
-                         (memory[r[2]][i] - memory[r[3]][i])) +
-                        (((2.0 * random.NextDouble()) - 1.0) * bandwidth);
-                }
+                        memory[bestIndex][i] + // Include this value in the accumulated sum.
+                        scale * // Use the scale as a factor in the product.
+                        ((memory[r[0]][i] - memory[r[1]][i]) + // Use this value as a factor in the product.
+                         (memory[r[2]][i] - memory[r[3]][i])) + // Include this value in the accumulated sum.
+                        (((2.0 * random.NextDouble()) - 1.0) * bandwidth); // Include this value in the accumulated sum.
+                } // Rejoin the enclosing operation after handling this condition.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 candidate[i] = // Write the indexed entry from the candidate solution into its indexed slot.
                     lower[i] + // Include the indexed entry from the lower bound as an additive contribution.
-                    random.NextDouble() * (upper[i] - lower[i]);
+                    random.NextDouble() * (upper[i] - lower[i]); // Draw the stochastic input from the current random source.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
 
@@ -305,13 +305,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     } // Return control to the caller after Improvise completes.
 
     private static int[] SelectFourDistinct(
-        int count,
+        int count, // Receive the count through the int contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        if (count < 5)
+        if (count < 5) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "aHSDE requires at least five active harmonies.");
+                "aHSDE requires at least five active harmonies."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         int[] result = new int[4];
@@ -321,15 +321,15 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             bool duplicate;
             do
             { // Attempt the work before checking whether another pass is needed.
-                value = random.NextInt32(count);
+                value = random.NextInt32(count); // Replace the value with the value returned by NextInt32.
                 duplicate = false;
                 for (int j = 0; j < i; j++)
                 { // Process the current item selected by the j index.
-                    if (result[j] == value)
-                    {
+                    if (result[j] == value) // Apply the case that requires these values to match.
+                    { // Keep the work that depends on this condition within the guarded path.
                         duplicate = true;
                         break; // End the current traversal once this branch establishes its outcome.
-                    }
+                    } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing j.
             } // Evaluate the continuation rule after completing this attempt.
             while (duplicate);
@@ -341,51 +341,51 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     private static double NextGaussian(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         double mean, // Use the current mean supplied by the caller.
-        double standardDeviation)
+        double standardDeviation) // Receive the standard deviation through the double contract.
     { // Prepare the local state needed to produce the result of NextGaussian.
         double u1 = Math.Max(random.NextDouble(), double.Epsilon);
         double u2 = random.NextDouble();
         double z =
-            Math.Sqrt(-2.0 * Math.Log(u1)) *
-            Math.Cos(2.0 * Math.PI * u2);
+            Math.Sqrt(-2.0 * Math.Log(u1)) * // Take the square root after computing the supplied expression.
+            Math.Cos(2.0 * Math.PI * u2); // Use this value as a factor in the product.
         return mean + (standardDeviation * z);
     } // End NextGaussian after resolving its result or failure path.
 
     private static double ClampAdaptiveSample(double value)
     { // Prepare the local state needed to produce the result of ClampAdaptiveSample.
-        if (value > 1.0)
-        {
+        if (value > 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return 1.0;
-        }
-        if (value <= 0.0)
-        {
+        } // Continue into the remaining work only when this early-return condition does not hold.
+        if (value <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return 0.001;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
         return value; // Pass the resulting value back to the caller.
     } // End ClampAdaptiveSample after resolving its result or failure path.
 
     private static double WeightedLehmerMean(
-        IReadOnlyList<double> samples,
-        IReadOnlyList<double> improvements)
+        IReadOnlyList<double> samples, // Receive the samples through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> improvements) // Receive the improvements through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of WeightedLehmerMean.
         double improvementTotal = improvements.Sum();
         if (!(improvementTotal > 0.0))
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return samples.Average();
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double numerator = 0.0;
         double denominator = 0.0;
         for (int i = 0; i < samples.Count; i++)
         { // Process the current item selected by the i index.
             double weight = improvements[i] / improvementTotal;
-            numerator += weight * samples[i] * samples[i];
-            denominator += weight * samples[i];
+            numerator += weight * samples[i] * samples[i]; // Accumulate this contribution in the numerator.
+            denominator += weight * samples[i]; // Accumulate this contribution in the denominator.
         } // Finish the current indexed update before advancing i.
 
         return denominator > 0.0 // Choose the caller-visible result according to the condition below.
-            ? numerator / denominator
-            : samples.Average();
+            ? numerator / denominator // Use this value when the preceding condition holds.
+            : samples.Average(); // Use this alternative when the preceding condition fails.
     } // End WeightedLehmerMean after resolving its result or failure path.
 
     private static int FindBestIndex(double[] values, int count)
@@ -419,7 +419,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "aHSDE requires finite objective values.");
+                "aHSDE requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up AdaptiveHarmonySearchDifferentialEvolutionOptimizer.

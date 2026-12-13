@@ -15,8 +15,8 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
     public TournamentGeneticParentSelectionMethod( // Initializes the component with the supplied settings.
         int tournamentSize = 2) // Number of candidates compared in a selection tournament.
     { // Establish the initial state of TournamentGeneticParentSelectionMethod.
-        if (tournamentSize < 2)
-            throw new ArgumentOutOfRangeException(nameof(tournamentSize));
+        if (tournamentSize < 2) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(tournamentSize)); // Stop this path and report the exception instead of returning a partial result.
 
         TournamentSize = tournamentSize;
     } // Complete TournamentGeneticParentSelectionMethod construction after its initialization steps.
@@ -37,22 +37,22 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (population.Count == 0)
+        if (population.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Tournament selection requires a non-empty population.",
-                nameof(population));
+                "Tournament selection requires a non-empty population.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(population)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         int bestIndex = // Keep the best index available while comparing subsequent candidates.
-            random.NextInt32(population.Count);
+            random.NextInt32(population.Count); // Draw an integer from the current random source.
 
         for (int draw = 1;
              draw < TournamentSize; // Keep this pass within the range ending at TournamentSize.
              draw++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the draw index.
             int challengerIndex = // Record the challenger index for later lookup or update.
-                random.NextInt32(population.Count);
+                random.NextInt32(population.Count); // Draw an integer from the current random source.
 
             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                     population[challengerIndex].Objective,

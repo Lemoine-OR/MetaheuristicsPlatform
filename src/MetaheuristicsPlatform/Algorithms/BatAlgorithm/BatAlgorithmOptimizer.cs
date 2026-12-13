@@ -23,7 +23,7 @@ public sealed class BatAlgorithmOptimizer :
             Families = MetaheuristicFamily.SwarmIntelligence, // Classify the implementation as a swarm intelligence method.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Swarm |
-                MetaheuristicMechanism.Adaptive,
+                MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = [BatAlgorithmReferences.Yang2010] // Set the constructed object's references before using it.
@@ -59,7 +59,7 @@ public sealed class BatAlgorithmOptimizer :
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Bat Algorithm requires ISpanContinuousOptimizationProblem.");
+                "Bat Algorithm requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
 
         IBoundedContinuousSearchSpace searchSpace =
             continuousProblem.SearchSpace;
@@ -69,7 +69,7 @@ public sealed class BatAlgorithmOptimizer :
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Bat Algorithm requires a positive dimension.");
+                "Bat Algorithm requires a positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         int n =
             parameters.PopulationSize;
@@ -114,12 +114,12 @@ public sealed class BatAlgorithmOptimizer :
 
         var state =
             new BatAlgorithmState( // Construct the value used for the current algorithm state before invoking its consumers.
-                0,
+                0, // Supply this fixed value at argument 1 of BatAlgorithmState.
                 BatAlgorithmPhase.Initialization,
                 n, // Carry the computed n into BatAlgorithmState.
-                0,
+                0, // Supply this fixed value at argument 4 of BatAlgorithmState.
                 parameters.InitialLoudness, // Use the configured initial loudness for this operation.
-                null);
+                null); // Supply this fixed value at argument 6 of BatAlgorithmState.
 
         context.Start(state); // Publish the initial state before advancing the search.
 
@@ -180,45 +180,45 @@ public sealed class BatAlgorithmOptimizer :
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
                 double frequency =
-                    parameters.MinimumFrequency +
-                    (
-                        parameters.MaximumFrequency -
-                        parameters.MinimumFrequency
+                    parameters.MinimumFrequency + // Include this value in the accumulated sum.
+                    ( // Use this value as a factor in the product.
+                        parameters.MaximumFrequency - // Use this value as the starting value of the difference.
+                        parameters.MinimumFrequency // Subtract this value from the first term.
                     ) *
-                    context.Random.NextDouble();
+                    context.Random.NextDouble(); // Draw the stochastic input from the current random source.
 
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
                     velocities[i][d] += // Accumulate this contribution in the indexed entry from the indexed entry from the particle velocity data.
-                        (
-                            positions[i][d] -
+                        ( // Use this value as a factor in the product.
+                            positions[i][d] - // Use the indexed entry from the indexed entry from the particle coordinates as the starting value of the difference.
                             best[d] // Use the indexed entry from the best solution retained so far as the reference being subtracted.
                         ) *
-                        frequency;
+                        frequency; // Use the frequency as a factor in the product.
 
                     candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                         positions[i][d] + // Include the indexed entry from the indexed entry from the particle coordinates as an additive contribution.
                         velocities[i][d]; // Include the indexed entry from the indexed entry from the particle velocity data as an additive contribution.
                 } // Finish the current indexed update before advancing d.
 
-                if (context.Random.NextDouble() >
-                    pulseRates[i])
-                {
+                if (context.Random.NextDouble() > // Enter this case when the value reaches the upper side of the comparison boundary.
+                    pulseRates[i]) // Use this value on the right side of the range comparison.
+                { // Keep the work that depends on this condition within the guarded path.
                     double epsilon =
-                        (
-                            2.0 *
-                            context.Random.NextDouble()
+                        ( // Use this value as the starting value of the difference.
+                            2.0 * // Use this value as a factor in the product.
+                            context.Random.NextDouble() // Draw the stochastic input from the current random source.
                         ) -
-                        1.0;
+                        1.0; // Subtract this value from the first term.
 
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
                         candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                             best[d] + // Include the indexed entry from the best solution retained so far as an additive contribution.
-                            epsilon *
-                            meanLoudness;
+                            epsilon * // Use the epsilon as a factor in the product.
+                            meanLoudness; // Use the mean loudness as a factor in the product.
                     } // Finish the current indexed update before advancing d.
-                }
+                } // Rejoin the enclosing operation after handling this condition.
 
                 searchSpace.Clamp(
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
@@ -236,12 +236,12 @@ public sealed class BatAlgorithmOptimizer :
                         bestObjective); // Pass the best objective recorded so far to IsBetter.
 
                 if (context.Random.NextDouble() <
-                        loudness[i] &&
-                    improvesGlobalBest)
-                {
+                        loudness[i] && // Use this value on the right side of the range comparison.
+                    improvesGlobalBest) // Require this additional condition before taking the guarded path.
+                { // Keep the work that depends on this condition within the guarded path.
                     Array.Copy(
                         candidate, // Pass the candidate solution to Copy.
-                        positions[i],
+                        positions[i], // Pass the selected entry from positions to Copy.
                         dimension); // Pass the number of decision coordinates to Copy.
 
                     objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
@@ -254,16 +254,16 @@ public sealed class BatAlgorithmOptimizer :
                         parameters.LoudnessDecay;
 
                     pulseRates[i] = // Store this step's value in the selected entry of pulseRates.
-                        parameters.InitialPulseRate *
-                        (
-                            1.0 -
-                            Math.Exp(
-                                -parameters.PulseGrowth *
+                        parameters.InitialPulseRate * // Use this value as a factor in the product.
+                        ( // Use this value as a factor in the product.
+                            1.0 - // Use this value as the starting value of the difference.
+                            Math.Exp( // Subtract this value from the first term.
+                                -parameters.PulseGrowth * // Use this value as a factor in the product.
                                 iteration) // Use the current iteration index in the multiplicative term.
                         );
 
                     acceptedMoves++; // Advance the accepted-move count after accounting for the current item.
-                }
+                } // Rejoin the enclosing operation after handling this condition.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
@@ -290,11 +290,11 @@ public sealed class BatAlgorithmOptimizer :
                     BatAlgorithmPhase.CompletedIteration,
                     n, // Carry the computed n into BatAlgorithmState.
                     acceptedMoves, // Capture the accepted-move count in the state snapshot.
-                    loudness.Average(),
+                    loudness.Average(), // Use the value computed by Average as an input to BatAlgorithmState.
                     objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                state.IterationBestFitness,
+                state.IterationBestFitness, // Use state's iteration best fitness as an input to CompleteIteration.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision iterationStop =
@@ -305,7 +305,7 @@ public sealed class BatAlgorithmOptimizer :
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumBatAlgorithmIterations",
                 "The configured Bat Algorithm iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -335,7 +335,7 @@ public sealed class BatAlgorithmOptimizer :
         if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Bat Algorithm requires finite objective values.");
+                "Bat Algorithm requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFinite completes.
 } // End the scope of the members that make up BatAlgorithmOptimizer.

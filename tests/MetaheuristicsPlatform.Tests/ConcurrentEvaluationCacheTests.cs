@@ -15,12 +15,12 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
         Task<int>[] tasks =
             Enumerable.Range(0, 32)
                 .Select(
-                    _ =>
+                    _ => // Supply a callback that the enclosing operation invokes with its current input.
                         Task.Run(
-                            () =>
+                            () => // Supply a callback that the enclosing operation invokes with its current input.
                                 cache.GetOrAdd(
-                                    7,
-                                    _ =>
+                                    7, // Use this fixed numeric input at argument 1 of GetOrAdd.
+                                    _ => // Supply a callback that the enclosing operation invokes with its current input.
                                     { // Keep the callback's work scoped to the current invocation.
                                         Interlocked.Increment(
                                             ref factoryCalls); // Allow Increment to update factoryCalls in the caller's storage.
@@ -36,8 +36,8 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
 
         Assert.All( // Apply the property being tested to every returned element.
             values, // Pass the coordinate values to All.
-            static value =>
-                Assert.Equal(49, value));
+            static value => // Supply a callback that the enclosing operation invokes with its current input.
+                Assert.Equal(49, value)); // Compare the observed result with the fixture's expectation.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             1, // Supply the expected value from the fixture's contract.
@@ -54,13 +54,13 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
         var cache =
             new ConcurrentEvaluationCache<int, int>(); // Construct the value used for cache before invoking its consumers.
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 cache.GetOrAdd(
-                    1,
-                    static _ =>
+                    1, // Use this fixed numeric input at argument 1 of GetOrAdd.
+                    static _ => // Supply a callback that the enclosing operation invokes with its current input.
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                            "Transient failure")));
+                            "Transient failure"))); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
@@ -68,11 +68,11 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
 
         EvaluationCacheLookup<int> retry =
             cache.GetOrAdd( // Compute retry from the inputs supplied in the following call.
-                1,
+                1, // Use this fixed numeric input at argument 1 of GetOrAdd.
                 static _ => 10);
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            retry.IsHit);
+            retry.IsHit); // Use retry's is hit as an input to False.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
@@ -85,19 +85,19 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
         var cache = new ConcurrentEvaluationCache<int, int>();
         var cancellationToken = new CancellationToken(canceled: true);
 
-        Assert.Throws<OperationCanceledException>(
+        Assert.Throws<OperationCanceledException>( // Check how the operation rejects this invalid input or state.
             () => cache.GetOrAdd( // Defer the invalid call until the assertion can observe its exception.
-                1,
-                _ =>
+                1, // Use this fixed numeric input at argument 1 of GetOrAdd.
+                _ => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
                     return 0;
                 }));
-        Assert.Equal(0, cache.Count);
+        Assert.Equal(0, cache.Count); // Compare the observed result with the fixture's expectation.
 
         EvaluationCacheLookup<int> retry = cache.GetOrAdd(1, static _ => 10);
 
-        Assert.False(retry.IsHit);
-        Assert.Equal(10, retry.Value);
+        Assert.False(retry.IsHit); // Require the predicate for this rejection case to be false.
+        Assert.Equal(10, retry.Value); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ConcurrentEvaluationCacheTests.

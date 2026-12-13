@@ -16,11 +16,11 @@ public class ClearingGaOptimizerBenchmarks // Keep the benchmark operation with 
                 -1.0, // Apply the same lower endpoint to every decision coordinate.
                 1.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static x =>
-                Math.Sin(3.0 * Math.PI * x[0]) *
-                Math.Sin(3.0 * Math.PI * x[0]) +
-                Math.Sin(3.0 * Math.PI * x[1]) *
-                Math.Sin(3.0 * Math.PI * x[1]) +
+            static x => // Supply a callback that the enclosing operation invokes with its current input.
+                Math.Sin(3.0 * Math.PI * x[0]) * // Use this value as a factor in the product.
+                Math.Sin(3.0 * Math.PI * x[0]) + // Use this value as a factor in the product.
+                Math.Sin(3.0 * Math.PI * x[1]) * // Use this value as a factor in the product.
+                Math.Sin(3.0 * Math.PI * x[1]) + // Use this value as a factor in the product.
                 x[2] * x[2] +
                 x[3] * x[3]);
 

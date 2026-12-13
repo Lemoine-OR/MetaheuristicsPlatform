@@ -35,7 +35,7 @@ if (-not ([string]$entry[0].problem).Contains("ParetoMin") -or
 } # Continue only after the expected content has been found.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root "docs\\pages\\algorithms\\moeadd-li-deb-zhang-kwong-2015.md"
+    Join-Path $Root "docs\\pages\\algorithms\\moeadd-li-deb-zhang-kwong-2015.md" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
     throw "Scientific contract: page missing for moeadd-li-deb-zhang-kwong-2015." # Report the missing path as a validation failure.
@@ -68,4 +68,4 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host "Scientific structured contract GREEN: moeadd-li-deb-zhang-kwong-2015"
+Write-Host "Scientific structured contract GREEN: moeadd-li-deb-zhang-kwong-2015" # Emit the operation status to the runner log.

@@ -49,8 +49,8 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         ArgumentNullException.ThrowIfNull(nodes);
         ArgumentNullException.ThrowIfNull(edges);
 
-        Nodes = nodes.ToArray();
-        Edges = edges.ToArray();
+        Nodes = nodes.ToArray(); // Replace the nodes with the value returned by ToArray.
+        Edges = edges.ToArray(); // Replace the edges with the value returned by ToArray.
         ValidateAcyclic();
     } // Complete CrossFamilyCompositionContract construction after its initialization steps.
 
@@ -62,50 +62,50 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
     /// <summary>Checks composition dependencies for cycles.</summary>
     public void ValidateAcyclic() // Checks composition dependencies for cycles.
     { // Check the preconditions handled by ValidateAcyclic.
-        if (Nodes.Count == 0)
+        if (Nodes.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "A reference composition requires at least one node.");
+                "A reference composition requires at least one node."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        if (Nodes.Any(x =>
+        if (Nodes.Any(x => // Reject the invalid input or state before the remaining operation can use it.
                 string.IsNullOrWhiteSpace(x.NodeId) ||
-                string.IsNullOrWhiteSpace(x.StableAlgorithmId)))
+                string.IsNullOrWhiteSpace(x.StableAlgorithmId))) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Composition node identities must not be empty.");
+                "Composition node identities must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        if (Nodes.Select(x => x.NodeId).Distinct(StringComparer.Ordinal).Count() != Nodes.Count)
+        if (Nodes.Select(x => x.NodeId).Distinct(StringComparer.Ordinal).Count() != Nodes.Count) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Composition node IDs must be unique.");
+                "Composition node IDs must be unique."); // Supply this fixed value at argument 1 of ArgumentException.
 
         HashSet<string> ids = Nodes.Select(x => x.NodeId).ToHashSet(StringComparer.Ordinal);
-        if (Edges.Any(x => !ids.Contains(x.FromNodeId) || !ids.Contains(x.ToNodeId)))
+        if (Edges.Any(x => !ids.Contains(x.FromNodeId) || !ids.Contains(x.ToNodeId))) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Composition edges must reference declared nodes.");
+                "Composition edges must reference declared nodes."); // Supply this fixed value at argument 1 of ArgumentException.
 
         Dictionary<string, List<string>> graph =
             ids.ToDictionary(x => x, _ => new List<string>(), StringComparer.Ordinal);
-        foreach (ReferenceCompositionEdge edge in Edges)
+        foreach (ReferenceCompositionEdge edge in Edges) // Process each edge from the supplied sequence.
             graph[edge.FromNodeId].Add(edge.ToNodeId);
 
         HashSet<string> visiting = new(StringComparer.Ordinal);
         HashSet<string> visited = new(StringComparer.Ordinal);
 
-        foreach (string id in ids)
+        foreach (string id in ids) // Process each id from the supplied sequence.
             Visit(id, graph, visiting, visited);
     } // Return normally once the applicable validation checks have passed.
 
     private static void Visit(
         string id,
-        IReadOnlyDictionary<string, List<string>> graph,
-        HashSet<string> visiting,
-        HashSet<string> visited)
+        IReadOnlyDictionary<string, List<string>> graph, // Receive the graph through the IReadOnlyDictionary<string, List<string>> contract.
+        HashSet<string> visiting, // Receive the visiting through the HashSet<string> contract.
+        HashSet<string> visited) // Receive the visited through the HashSet<string> contract.
     { // Limit intermediate state for Visit to the current operation.
         if (visited.Contains(id))
             return;
-        if (!visiting.Add(id))
+        if (!visiting.Add(id)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Cross-family composition must be acyclic.");
+                "Cross-family composition must be acyclic."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        foreach (string next in graph[id])
+        foreach (string next in graph[id]) // Process each next from the supplied sequence.
             Visit(next, graph, visiting, visited);
 
         visiting.Remove(id);

@@ -49,7 +49,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     IRandomSource random = // Resolve the random source used by the operations that follow.
         MultimodalToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
             options, // Use the configured execution controls when building the requested state or component.
-            out ulong seed);
+            out ulong seed); // Receive the seed produced by CreateRandom in this scope.
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
     List<MultimodalCandidate> swarm =
@@ -83,26 +83,26 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                  d++) // Advance the traversal index only after processing the current entry.
             { // Process the current item selected by the d index.
                 swarm[i].Velocity[d] = // Store this step's value in the selected entry of swarm[i].Velocity.
-                    parameters.Inertia *
-                    swarm[i].Velocity[d] +
-                    parameters.Cognitive *
-                    random.NextDouble() *
-                    (swarm[i].PersonalBest[d] -
-                     swarm[i].Position[d]) +
-                    parameters.Social *
-                    random.NextDouble() *
-                    (leaderPosition[d] -
-                     swarm[i].Position[d]);
+                    parameters.Inertia * // Use this value as a factor in the product.
+                    swarm[i].Velocity[d] + // Use this value as a factor in the product.
+                    parameters.Cognitive * // Use this value as a factor in the product.
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (swarm[i].PersonalBest[d] - // Use this value as a factor in the product.
+                     swarm[i].Position[d]) + // Subtract this value from the first term.
+                    parameters.Social * // Use this value as a factor in the product.
+                    random.NextDouble() * // Draw the stochastic input from the current random source.
+                    (leaderPosition[d] - // Use this value as a factor in the product.
+                     swarm[i].Position[d]); // Subtract this value from the first term.
 
                 swarm[i].Position[d] = // Store this step's value in the selected entry of swarm[i].Position.
                     Math.Clamp( // Project the value into the lower and upper limits supplied below.
                         swarm[i].Position[d] + // Project this proposed value into the permitted interval.
-                        swarm[i].Velocity[d],
+                        swarm[i].Velocity[d], // Include this value in the accumulated sum.
                         lower[d], // Supply the smallest value admitted by the projection.
                         upper[d]); // Supply the largest value admitted by the projection.
             } // Finish the current indexed update before advancing d.
 
-            swarm[i].Objective =
+            swarm[i].Objective = // Update the objective on the existing instance.
                 problem.Evaluate(
                     swarm[i].Position);
 
@@ -112,15 +112,15 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     swarm[i].Objective,
                     swarm[i].PersonalBestObjective,
                     problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
-            {
-                swarm[i].PersonalBestObjective =
+            { // Keep the work that depends on this condition within the guarded path.
+                swarm[i].PersonalBestObjective = // Update the personal best objective on the existing instance.
                     swarm[i].Objective;
 
                 Array.Copy(
                     swarm[i].Position,
                     swarm[i].PersonalBest,
                     swarm[i].Position.Length);
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
     } // Finish the current indexed update before advancing iteration.
 
@@ -136,7 +136,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         parameters.NicheRadius;
 
     return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
-        MultimodalToolkit.ExtractDistinctOptima(
+        MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
             archive, // Pass the donor or solution archive to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             resultRadius,
@@ -147,8 +147,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 } // End the run after its result or stopping path has been resolved.
 
     private static double[] LocallyInformedBest(
-        IReadOnlyList<MultimodalCandidate> swarm,
-        int index,
+        IReadOnlyList<MultimodalCandidate> swarm, // Receive the swarm through the IReadOnlyList<MultimodalCandidate> contract.
+        int index, // Receive the index through the int contract.
         int neighborhoodSize, // Use the caller's neighborhood size to scope this operation.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -165,29 +165,29 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         double weightSum = 0.0;
 
-        foreach (int neighbor in nearest)
+        foreach (int neighbor in nearest) // Process each neighbor from the supplied sequence.
         { // Handle the current neighbor from the input sequence.
             double quality =
-                1.0 /
-                (1.0 +
-                 Math.Abs(
-                     MultimodalToolkit.Key(
+                1.0 / // Use this value as the numerator.
+                (1.0 + // Use this denominator to scale the numerator.
+                 Math.Abs( // Use the magnitude so the sign does not affect this quantity.
+                     MultimodalToolkit.Key( // Use the value computed by Key as an input to Abs.
                          swarm[neighbor].PersonalBestObjective,
                          sense))); // Pass the objective direction to Key.
 
             double weight =
-                quality *
-                (0.5 + random.NextDouble());
+                quality * // Use the quality as a factor in the product.
+                (0.5 + random.NextDouble()); // Use this value as a factor in the product.
 
-            weightSum += weight;
+            weightSum += weight; // Accumulate this contribution in the weight sum.
 
             for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.
                 informed[d] += // Accumulate the contribution in the selected entry of informed.
                     weight * // Use the configured weight data in the multiplicative term.
-                    swarm[neighbor].PersonalBest[d];
+                    swarm[neighbor].PersonalBest[d]; // Use this value as a factor in the product.
         } // Finish the current neighbor before advancing the sequence.
 
-        if (weightSum <= 0.0)
+        if (weightSum <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
             return
                 (double[])swarm[index].PersonalBest.Clone();
 

@@ -23,10 +23,10 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
             for (int j = i + 1; j < referenceSet.Count; j++)
             { // Process the current item selected by the j index.
                 if (!referenceSet[i].IsNew &&
-                    !referenceSet[j].IsNew)
-                {
+                    !referenceSet[j].IsNew) // Require this additional condition before taking the guarded path.
+                { // Exclude the current entry from the rest of this iteration.
                     continue; // Leave this entry out of the remaining work for the current pass.
-                }
+                } // Process only entries that survive this filter.
 
                 subsets.Add(
                     new ScatterSearchSubset<TSolution>(

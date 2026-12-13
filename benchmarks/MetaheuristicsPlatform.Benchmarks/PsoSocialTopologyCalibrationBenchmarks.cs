@@ -35,7 +35,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
                 -5.12, // Apply the same lower endpoint to every decision coordinate.
                 5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            static position =>
+            static position => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -63,8 +63,8 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
             128, // Seed this independent run with the chosen repeatable starting state.
             new FullyConnectedTopology(),
             new CanonicalBestInfluencePolicy(
-                2.05,
-                2.05));
+                2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                2.05)); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> CanonicalRing() =>
@@ -72,8 +72,8 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
             128, // Seed this independent run with the chosen repeatable starting state.
             new RingTopology(),
             new CanonicalBestInfluencePolicy(
-                2.05,
-                2.05));
+                2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                2.05)); // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> FipsFullyConnected() =>
@@ -98,8 +98,8 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
 
     private OptimizationResult<double[]> Run(
         int swarmSize, // Use the number of particles in the swarm supplied by the caller.
-        IPsoTopology topology,
-        IPsoInfluencePolicy influence)
+        IPsoTopology topology, // Receive the topology through the IPsoTopology contract.
+        IPsoInfluencePolicy influence) // Receive the influence through the IPsoInfluencePolicy contract.
     { // Prepare the local state needed to produce the result of Run.
         var parameters = new PsoParameters
         { // Supply the configuration values before the constructed object is used.

@@ -59,22 +59,22 @@ public sealed class ClonedTrajectoryStepExecutor<
         _moveOperator =
             moveOperator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(moveOperator));
+                nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _solutionCloner = // Update the solution snapshot policy for the current search step.
             solutionCloner ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(solutionCloner));
+                nameof(solutionCloner)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _objectiveEvaluator =
             objectiveEvaluator ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(objectiveEvaluator));
+                nameof(objectiveEvaluator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _acceptancePolicy =
             acceptancePolicy ??
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                nameof(acceptancePolicy));
+                nameof(acceptancePolicy)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator =
             deltaEvaluator;
@@ -105,12 +105,12 @@ public sealed class ClonedTrajectoryStepExecutor<
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
         if (_deltaEvaluator is not null &&
-            _deltaEvaluator.TryEvaluateCandidateObjective(
+            _deltaEvaluator.TryEvaluateCandidateObjective( // Require this additional condition before taking the guarded path.
                 in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
                 currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
                 in move, // Pass the existing move by read-only reference without copying its representation.
-                out double deltaCandidateObjective))
-        {
+                out double deltaCandidateObjective)) // Receive the delta candidate objective produced by TryEvaluateCandidateObjective in this scope.
+        { // Keep the work that depends on this condition within the guarded path.
             var deltaContext =
                 new TrajectoryAcceptanceContext( // Construct the value used for delta context before invoking its consumers.
                     sense, // Pass the objective direction to TrajectoryAcceptanceContext.
@@ -125,7 +125,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                     random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 TSolution acceptedCandidate =
                     _solutionCloner( // Compute accepted candidate from the inputs supplied in the following call.
                         in solution); // Pass the solution representation to _solutionCloner.
@@ -136,7 +136,7 @@ public sealed class ClonedTrajectoryStepExecutor<
 
                 solution = // Update the solution representation for the current search step.
                     acceptedCandidate;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             return // Package this path's result using TrajectoryStepResult.
                 new TrajectoryStepResult(
@@ -150,11 +150,11 @@ public sealed class ClonedTrajectoryStepExecutor<
                         deltaCandidateObjective,
                     ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                         accepted
-                            ? deltaCandidateObjective
-                            : currentObjective,
+                            ? deltaCandidateObjective // Use this value when the preceding condition holds.
+                            : currentObjective, // Use this alternative when the preceding condition fails.
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         deltaContext.Quality);
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         TSolution candidate = // Compute the candidate solution once for the operations that follow.
             _solutionCloner( // Compute the candidate solution using the operation and inputs below.
@@ -184,10 +184,10 @@ public sealed class ClonedTrajectoryStepExecutor<
                 random); // Pass the caller's random stream to ShouldAccept.
 
         if (fullAccepted)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             solution = // Update the solution representation for the current search step.
                 candidate;
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return // Package this path's result using TrajectoryStepResult.
             new TrajectoryStepResult(
@@ -201,8 +201,8 @@ public sealed class ClonedTrajectoryStepExecutor<
                     candidateObjective,
                 ResultingObjective: // Set the resulting objective input explicitly for TrajectoryStepResult.
                     fullAccepted
-                        ? candidateObjective
-                        : currentObjective,
+                        ? candidateObjective // Use this value when the preceding condition holds.
+                        : currentObjective, // Use this alternative when the preceding condition fails.
                 Quality: // Set the quality input explicitly for TrajectoryStepResult.
                     fullContext.Quality);
     } // End Execute after resolving its result or failure path.

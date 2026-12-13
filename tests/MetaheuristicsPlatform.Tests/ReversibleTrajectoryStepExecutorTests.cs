@@ -47,16 +47,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            result.Accepted);
+            result.Accepted); // Use result's accepted as an input to False.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.UsedDeltaEvaluation);
+            result.UsedDeltaEvaluation); // Use result's used delta evaluation as an input to True.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            result.MoveApplied);
+            result.MoveApplied); // Use result's move applied as an input to False.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            result.MoveUndone);
+            result.MoveUndone); // Use result's move undone as an input to False.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
@@ -110,7 +110,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.Accepted);
+            result.Accepted); // Use result's accepted as an input to True.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             7, // Supply the expected value from the fixture's contract.
@@ -163,16 +163,16 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            result.Accepted);
+            result.Accepted); // Use result's accepted as an input to False.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
-            result.UsedDeltaEvaluation);
+            result.UsedDeltaEvaluation); // Use result's used delta evaluation as an input to False.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.MoveApplied);
+            result.MoveApplied); // Use result's move applied as an input to True.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            result.MoveUndone);
+            result.MoveUndone); // Use result's move undone as an input to True.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
@@ -202,7 +202,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 static (
                     in IntSolution _) =>
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "test"),
+                        "test"), // Supply this fixed value at argument 1 of InvalidOperationException.
                 new GreedyAcceptancePolicy());
 
         IntSolution solution =
@@ -214,7 +214,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
         AddMove move =
             new(+4); // Construct the value used for move before invoking its consumers.
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
                 executor.Execute(
                     ref solution, // Pass the solution representation to Execute.
@@ -241,10 +241,10 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             .Create(123UL);
 
     private readonly record struct IntSolution(
-        int Value);
+        int Value); // Receive the value through the int contract.
 
     private readonly record struct AddMove(
-        int Delta);
+        int Delta); // Receive the delta through the int contract.
 
     private sealed class CountingAddMoveOperator :
         IReversibleMoveOperator<
@@ -258,25 +258,25 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
 
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
-            in AddMove move) =>
+            in AddMove move) => // Receive the move through the AddMove contract.
             solution.Value;
 
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move)
+            in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++; // Advance the apply count before processing the next candidate.
 
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    solution.Value +
-                    move.Delta);
+                    solution.Value + // Include this value in the accumulated sum.
+                    move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move,
-            in int undo)
+            in AddMove move, // Receive the move through the AddMove contract.
+            in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
             UndoCount++; // Advance the undo count before processing the next candidate.
 
@@ -294,12 +294,12 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in AddMove move,
+            in AddMove move, // Receive the move through the AddMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             candidateObjective = // Update the proposed candidate objective for the current search step.
                 currentObjective + // Include the incumbent objective as an additive contribution.
-                move.Delta;
+                move.Delta; // Include this value in the accumulated sum.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.

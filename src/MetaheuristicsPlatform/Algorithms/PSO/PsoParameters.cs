@@ -57,7 +57,7 @@ public sealed class PsoParameters :
             _movementExecution =
                 value ??
                 throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                    nameof(value));
+                    nameof(value)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Close the access contract before the next type member.
 
     /// <summary>
@@ -70,7 +70,7 @@ public sealed class PsoParameters :
             _movementExecution =
                 value ??
                 throw new ArgumentNullException( // Report the missing input before using it in this operation.
-                    nameof(value));
+                    nameof(value)); // Use the value computed by nameof as an input to ArgumentNullException.
     } // Close the access contract before the next type member.
 
     /// <summary>
@@ -88,10 +88,10 @@ public sealed class PsoParameters :
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (SwarmSize <= 0)
+        if (SwarmSize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(SwarmSize));
+                nameof(SwarmSize)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ArgumentNullException.ThrowIfNull(Topology);
@@ -100,21 +100,21 @@ public sealed class PsoParameters :
         ArgumentNullException.ThrowIfNull(MovementExecution);
         ArgumentNullException.ThrowIfNull(EvaluationExecution);
 
-        if (!double.IsFinite(
+        if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 InitialVelocityRangeFraction) ||
             InitialVelocityRangeFraction < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(InitialVelocityRangeFraction));
+                nameof(InitialVelocityRangeFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (VelocityLimitRangeFraction.HasValue &&
-            (!double.IsFinite(
-                 VelocityLimitRangeFraction.Value) ||
+        if (VelocityLimitRangeFraction.HasValue && // Reject the invalid input or state before the remaining operation can use it.
+            (!double.IsFinite( // Require this additional condition before taking the guarded path.
+                 VelocityLimitRangeFraction.Value) || // Use VelocityLimitRangeFraction's value as an input to IsFinite.
              VelocityLimitRangeFraction.Value <= 0.0))
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(VelocityLimitRangeFraction));
+                nameof(VelocityLimitRangeFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         MovementExecution.Validate();

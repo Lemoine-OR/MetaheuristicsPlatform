@@ -16,4 +16,4 @@ $page=[System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8)
 if(-not $page.Contains("10.1109/CEC.2007.4425083") -or -not $page.Contains("imperialist-competitive-algorithm-atashpaz-gargari-lucas-2007") -or -not $page.Contains("### Update equations / iterations")){throw "Scientific contract page lacks structured identity/equation sections."}
 $source=[System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)
 if(-not $source.Contains("MetaheuristicAlgorithmIds.ImperialistCompetitiveAlgorithm") -or -not $source.Contains("ImperialistCompetitiveAlgorithmReferences")){throw "Scientific contract source is not bound to the canonical ID/reference object."}
-Write-Host "Scientific structured contract GREEN: imperialist-competitive-algorithm-atashpaz-gargari-lucas-2007" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: imperialist-competitive-algorithm-atashpaz-gargari-lucas-2007" -ForegroundColor Green # Emit the operation status to the runner log.

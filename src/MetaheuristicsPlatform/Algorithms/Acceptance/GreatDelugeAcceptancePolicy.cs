@@ -16,8 +16,8 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public GreatDelugeAcceptancePolicy(double initialWaterLevel) // Creates the policy with the supplied configuration.
     { // Establish the initial state of GreatDelugeAcceptancePolicy.
-        if (!double.IsFinite(initialWaterLevel))
-            throw new ArgumentOutOfRangeException(nameof(initialWaterLevel));
+        if (!double.IsFinite(initialWaterLevel)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(initialWaterLevel)); // Stop this path and report the exception instead of returning a partial result.
 
         WaterLevel = initialWaterLevel;
     } // Complete GreatDelugeAcceptancePolicy construction after its initialization steps.
@@ -30,18 +30,18 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <param name="rainSpeed">The water-level adjustment per step.</param>
     public void AdvanceLevel(OptimizationSense sense, double rainSpeed) // Advances the water level by the rain speed in the improving direction.
     { // Limit intermediate state for AdvanceLevel to the current operation.
-        if (!double.IsFinite(rainSpeed) || rainSpeed <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(rainSpeed));
+        if (!double.IsFinite(rainSpeed) || rainSpeed <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(rainSpeed)); // Stop this path and report the exception instead of returning a partial result.
 
         double next = sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize => WaterLevel - rainSpeed,
-            OptimizationSense.Maximize => WaterLevel + rainSpeed,
+            OptimizationSense.Minimize => WaterLevel - rainSpeed, // Supply the result associated with this explicit selector value.
+            OptimizationSense.Maximize => WaterLevel + rainSpeed, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 
-        if (!double.IsFinite(next))
-            throw new InvalidOperationException("The Great Deluge water level became non-finite.");
+        if (!double.IsFinite(next)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new InvalidOperationException("The Great Deluge water level became non-finite."); // Stop this path and report the exception instead of returning a partial result.
 
         WaterLevel = next;
     } // Return control to the caller after AdvanceLevel completes.
@@ -59,8 +59,8 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
 
         return context.Sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize => context.CandidateObjective <= WaterLevel,
-            OptimizationSense.Maximize => context.CandidateObjective >= WaterLevel,
+            OptimizationSense.Minimize => context.CandidateObjective <= WaterLevel, // Supply the result associated with this explicit selector value.
+            OptimizationSense.Maximize => context.CandidateObjective >= WaterLevel, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(context)) // Use this fallback for modes that have no more specific branch.
         };
     } // End ShouldAccept after resolving its result or failure path.

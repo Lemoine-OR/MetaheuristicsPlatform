@@ -51,9 +51,9 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 currentTemperature: 10.0); // Set the current temperature input explicitly for CreateContext.
 
         double expected =
-            10.0 *
-            Math.Log(2.0) /
-            Math.Log(3.0);
+            10.0 * // Use this value as a factor in the product.
+            Math.Log(2.0) / // Use this value as a factor in the product.
+            Math.Log(3.0); // Use this denominator to scale the numerator.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
@@ -95,7 +95,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10.0 * // Supply the expected value from the fixture's contract.
-            Math.Exp(-1.0),
+            Math.Exp(-1.0), // Use this value as a factor in the product.
             schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context), // Pass the context carrying run state and services to GetNextTemperature.
             precision: 12); // Use this decimal precision when comparing the expected floating-point values.
@@ -160,11 +160,11 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 variance: 4.0); // Set the variance input explicitly for CreateStatisticalContext.
 
         double expected =
-            10.0 /
-            (1.0 +
-             10.0 *
-             Math.Log(1.1) /
-             6.0);
+            10.0 / // Use this value as the numerator.
+            (1.0 + // Use this denominator to scale the numerator.
+             10.0 * // Use this value as a factor in the product.
+             Math.Log(1.1) / // Use this value as a factor in the product.
+             6.0); // Use this denominator to scale the numerator.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
@@ -187,7 +187,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10.0 * // Supply the expected value from the fixture's contract.
-            Math.Exp(-3.0),
+            Math.Exp(-3.0), // Use this value as a factor in the product.
             schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
                 in context), // Pass the context carrying run state and services to GetNextTemperature.
             precision: 12); // Use this decimal precision when comparing the expected floating-point values.
@@ -255,7 +255,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             catalog.Select( // Read the observed result to compare against the expectation.
                     entry => entry.Id)
                 .Distinct(
-                    StringComparer.Ordinal)
+                    StringComparer.Ordinal) // Use StringComparer's ordinal as an input to Distinct.
                 .Count());
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -338,13 +338,13 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 AddMove,
                 int>(
                 new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>(
-                    static (_, _) =>
+                    static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new IntSolution(4)),
                 new TowardZeroNeighborhood(),
                 new AddMoveOperator(),
                 new QuadraticDeltaEvaluator());
 
-        _ =
+        _ = // Replace the  with the value returned by Optimize.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new QuadraticProblem(),
                 new SimulatedAnnealingParameters
@@ -381,7 +381,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             schedule.LastContext.LevelObjectiveSamples); // Read the observed result to compare against the expectation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            double.IsFinite(
+            double.IsFinite( // Use the value computed by IsFinite as an input to True.
                 schedule.LastContext.LevelObjectiveVariance));
     } // End the scenario after all assertions have been evaluated.
 
@@ -407,13 +407,13 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     { // Set up the input and exercise the contract under test.
         SimulatedAnnealingCoolingScheduleDescriptor byId =
             SimulatedAnnealingCoolingScheduleCatalog.Get( // Compute by id from the inputs supplied in the following call.
-                SimulatedAnnealingCoolingScheduleIds.Hajek1988);
+                SimulatedAnnealingCoolingScheduleIds.Hajek1988); // Use SimulatedAnnealingCoolingScheduleIds's hajek1988 as an input to Get.
 
         SimulatedAnnealingCoolingScheduleDescriptor byKind =
             SimulatedAnnealingCoolingScheduleCatalog.Get( // Compute by kind from the inputs supplied in the following call.
-                SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic);
+                SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic); // Use SimulatedAnnealingCoolingScheduleKind's hajek logarithmic as an input to Get.
 
-        Assert.Same(
+        Assert.Same( // Verify that the operation preserves reference identity.
             byId,
             byKind);
     } // End the scenario after all assertions have been evaluated.
@@ -444,10 +444,10 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     } // End the scenario after all assertions have been evaluated.
 
     private readonly record struct IntSolution(
-        int Value);
+        int Value); // Receive the value through the int contract.
 
     private readonly record struct AddMove(
-        int Delta);
+        int Delta); // Receive the delta through the int contract.
 
     private sealed class QuadraticProblem :
         IOptimizationProblem<IntSolution>
@@ -457,8 +457,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
         public double Evaluate(
             IntSolution solution) => // Use the solution representation supplied by the caller.
-            (double)solution.Value *
-            solution.Value;
+            (double)solution.Value * // Use this value as a factor in the product.
+            solution.Value; // Use this value as a factor in the product.
     } // End the fixture scope for QuadraticProblem.
 
     private sealed class TowardZeroNeighborhood :
@@ -476,8 +476,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
             move =
                 solution.Value > 0
-                    ? new AddMove(-1)
-                    : new AddMove(+1);
+                    ? new AddMove(-1) // Use this value when the preceding condition holds.
+                    : new AddMove(+1); // Use this alternative when the preceding condition fails.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -491,23 +491,23 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
     { // Keep scenario setup and checks for AddMoveOperator together.
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
-            in AddMove move) =>
+            in AddMove move) => // Receive the move through the AddMove contract.
             solution.Value;
 
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move)
+            in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    solution.Value +
-                    move.Delta);
+                    solution.Value + // Include this value in the accumulated sum.
+                    move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move,
-            in int undo)
+            in AddMove move, // Receive the move through the AddMove contract.
+            in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
@@ -523,16 +523,16 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in AddMove move,
+            in AddMove move, // Receive the move through the AddMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int value =
-                solution.Value +
-                move.Delta;
+                solution.Value + // Include this value in the accumulated sum.
+                move.Delta; // Include this value in the accumulated sum.
 
             candidateObjective = // Update the proposed candidate objective for the current search step.
-                (double)value *
-                value;
+                (double)value * // Use this value as a factor in the product.
+                value; // Use the value as a factor in the product.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -555,15 +555,15 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             LastContext = context;
 
             return
-                context.CurrentTemperature *
-                0.5;
+                context.CurrentTemperature * // Use this value as a factor in the product.
+                0.5; // Use this value as a factor in the product.
         } // End the lookup after resolving the requested value or its failure path.
     } // End the fixture scope for CapturingStatisticalSchedule.
 
     private static SimulatedAnnealingCoolingContext
         CreateContext(
-            long completedLevels,
-            double currentTemperature) =>
+            long completedLevels, // Receive the completed levels through the long contract.
+            double currentTemperature) => // Receive the current temperature through the double contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for the target-typed constructor.
                 completedLevels,
@@ -578,8 +578,8 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
 
     private static SimulatedAnnealingCoolingContext
         CreateStatisticalContext(
-            double currentTemperature,
-            double variance) =>
+            double currentTemperature, // Receive the current temperature through the double contract.
+            double variance) => // Receive the variance through the double contract.
         new SimulatedAnnealingCoolingContext(
             CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
                 1,

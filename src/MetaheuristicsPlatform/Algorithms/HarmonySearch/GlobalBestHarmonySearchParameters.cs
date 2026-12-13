@@ -25,39 +25,39 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (HarmonyMemorySize <= 0)
+        if (HarmonyMemorySize <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(HarmonyMemorySize),
+                nameof(HarmonyMemorySize), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 HarmonyMemorySize, // Use the current harmony memory size for ArgumentOutOfRangeException.
-                "Harmony memory size must be positive.");
+                "Harmony memory size must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (MaximumImprovisations <= 0)
+        if (MaximumImprovisations <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(MaximumImprovisations),
+                nameof(MaximumImprovisations), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 MaximumImprovisations,
-                "Maximum improvisations must be positive.");
+                "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateProbability(
             HarmonyMemoryConsiderationRate, // Use the current harmony memory consideration rate for ValidateProbability.
-            nameof(HarmonyMemoryConsiderationRate));
+            nameof(HarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
         ValidateProbability(
             MinimumPitchAdjustmentRate, // Use the current minimum pitch adjustment rate for ValidateProbability.
-            nameof(MinimumPitchAdjustmentRate));
+            nameof(MinimumPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
         ValidateProbability(
             MaximumPitchAdjustmentRate, // Use the current maximum pitch adjustment rate for ValidateProbability.
-            nameof(MaximumPitchAdjustmentRate));
+            nameof(MaximumPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        if (MinimumPitchAdjustmentRate >
-            MaximumPitchAdjustmentRate)
+        if (MinimumPitchAdjustmentRate > // Reject the invalid input or state before the remaining operation can use it.
+            MaximumPitchAdjustmentRate) // Use the maximum pitch adjustment rate on the right side of the range comparison.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "PAR_min must not exceed PAR_max.");
+                "PAR_min must not exceed PAR_max."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.
 
@@ -70,38 +70,38 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     { // Resolve the requested value from the available inputs and state.
         Validate();
 
-        if (generation < 1 ||
+        if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
             generation > MaximumImprovisations)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(generation),
+                nameof(generation), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
                 generation, // Pass the current generation index to ArgumentOutOfRangeException.
                 $"Generation must be in [1,{MaximumImprovisations}].");
         } // Continue into the operation only when the guard permits it.
 
         double fraction =
-            (double)generation /
-            MaximumImprovisations;
+            (double)generation / // Use this value as the numerator.
+            MaximumImprovisations; // Use this denominator to scale the numerator.
 
         return
-            MinimumPitchAdjustmentRate +
-            ((MaximumPitchAdjustmentRate -
-              MinimumPitchAdjustmentRate) *
-             fraction);
+            MinimumPitchAdjustmentRate + // Include the minimum pitch adjustment rate in the accumulated sum.
+            ((MaximumPitchAdjustmentRate - // Include this value in the accumulated sum.
+              MinimumPitchAdjustmentRate) * // Subtract the minimum pitch adjustment rate from the first term.
+             fraction); // Use the fraction as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 
     private static void ValidateProbability(
-        double value,
-        string parameterName)
+        double value, // Receive the value through the double contract.
+        string parameterName) // Receive the parameter name through the string contract.
     { // Check the preconditions handled by ValidateProbability.
-        if (!double.IsFinite(value) ||
+        if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
             value < 0.0 ||
             value > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 parameterName,
                 value,
-                "Probability parameters must be finite and in [0,1].");
+                "Probability parameters must be finite and in [0,1]."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GlobalBestHarmonySearchParameters.

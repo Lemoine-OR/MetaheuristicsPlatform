@@ -32,7 +32,7 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
         double[][] eq=CreatePopulation(4,d);double[] eqF=Enumerable.Repeat(problem.Sense==OptimizationSense.Minimize?double.PositiveInfinity:double.NegativeInfinity,4).ToArray();UpdatePool(x,f,eq,eqF,problem.Sense);double[] avg=new double[d],candidate=new double[d],old=new double[d];
         for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
-            cancellationToken.ThrowIfCancellationRequested();UpdatePool(x,f,eq,eqF,problem.Sense);for(int k=0;k<d;k++)avg[k]=0.25*(eq[0][k]+eq[1][k]+eq[2][k]+eq[3][k]);double tau=iteration-1.0;double time=Math.Pow(1.0-tau/parameters.MaximumIterations,parameters.ExploitationConstant*tau/parameters.MaximumIterations);state=new EquilibriumOptimizerState(iteration-1,EquilibriumOptimizerPhase.Search,Best(eqF,problem.Sense));
+            cancellationToken.ThrowIfCancellationRequested();UpdatePool(x,f,eq,eqF,problem.Sense);for(int k=0;k<d;k++)avg[k]=0.25*(eq[0][k]+eq[1][k]+eq[2][k]+eq[3][k]);double tau=iteration-1.0;double time=Math.Pow(1.0-tau/parameters.MaximumIterations,parameters.ExploitationConstant*tau/parameters.MaximumIterations);state=new EquilibriumOptimizerState(iteration-1,EquilibriumOptimizerPhase.Search,Best(eqF,problem.Sense)); // Observe cancellation before doing more work at this point.
             for(int i=0;i<n;i++)
             { // Process the current item selected by the i index.
                 Array.Copy(x[i],old,d);double oldF=f[i];int pool=context.Random.NextInt32(5);double[] ceq=pool<4?eq[pool]:avg;double r1=context.Random.NextDouble(),r2=context.Random.NextDouble();double gcp=r2>=parameters.GenerationProbability?0.5*r1:0.0;
@@ -51,7 +51,7 @@ public sealed class EquilibriumOptimizer : IMetaheuristic<double[], EquilibriumO
             else if(IsWorse(f[i],eqF[0],sense)&&sense.IsBetter(f[i],eqF[1])) slot=1;
             else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&sense.IsBetter(f[i],eqF[2])) slot=2;
             else if(IsWorse(f[i],eqF[0],sense)&&IsWorse(f[i],eqF[1],sense)&&IsWorse(f[i],eqF[2],sense)&&sense.IsBetter(f[i],eqF[3])) slot=3;
-            if(slot<0) continue;
+            if(slot<0) continue; // Enter this case when the value reaches the lower side of the comparison boundary.
             for(int q=3;q>slot;q--){eqF[q]=eqF[q-1];Array.Copy(eq[q-1],eq[q],eq[q].Length);}
             eqF[slot]=f[i];Array.Copy(x[i],eq[slot],eq[slot].Length); // Store this step's value in the selected entry of eqF.
         } // Finish the current indexed update before advancing i.

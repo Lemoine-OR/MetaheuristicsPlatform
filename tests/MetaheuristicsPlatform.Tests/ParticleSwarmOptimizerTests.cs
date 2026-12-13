@@ -16,12 +16,12 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run( // Compute first from the inputs supplied in the following call.
-                PsoExecutionMode.Sequential,
+                PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run( // Compute second from the inputs supplied in the following call.
-                PsoExecutionMode.Sequential,
+                PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -38,12 +38,12 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run( // Compute sequential from the inputs supplied in the following call.
-                PsoExecutionMode.Sequential,
+                PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         OptimizationResult<double[]> parallel =
             Run( // Compute parallel from the inputs supplied in the following call.
-                PsoExecutionMode.Parallel,
+                PsoExecutionMode.Parallel, // Use PsoExecutionMode's parallel as an input to Run.
                 parallelObjective: true); // Set the parallel objective input explicitly for Run.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -60,11 +60,11 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             Run( // Compute result from the inputs supplied in the following call.
-                PsoExecutionMode.Sequential,
+                PsoExecutionMode.Sequential, // Use PsoExecutionMode's sequential as an input to Run.
                 parallelObjective: false); // Set the parallel objective input explicitly for Run.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            double.IsFinite(
+            double.IsFinite( // Use the value computed by IsFinite as an input to True.
                 result.BestFitness)); // Pass the best recorded fitness to IsFinite.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -76,8 +76,8 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> Run(
-        PsoExecutionMode executionMode,
-        bool parallelObjective)
+        PsoExecutionMode executionMode, // Receive the execution mode through the PsoExecutionMode contract.
+        bool parallelObjective) // Receive the parallel objective through the bool contract.
     { // Prepare the local state needed to produce the result of Run.
         var problem =
             new ContinuousOptimizationProblem( // Construct the value used for the problem definition before invoking its consumers.
@@ -86,7 +86,7 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
                     5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                static position =>
+                static position => // Supply a callback that the enclosing operation invokes with its current input.
                 { // Keep the callback's work scoped to the current invocation.
                     double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
@@ -95,8 +95,8 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
                          i++) // Advance the traversal index only after processing the current entry.
                     { // Process the current item selected by the i index.
                         sum += // Accumulate this contribution in the running sum.
-                            position[i] *
-                            position[i];
+                            position[i] * // Use this value as a factor in the product.
+                            position[i]; // Use this value as a factor in the product.
                     } // Finish the current indexed update before advancing i.
 
                     return sum; // Return the running sum to the caller.
@@ -113,11 +113,11 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
                         includeSelf: true), // Set the include self input explicitly for RingTopology.
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
                     new CanonicalBestInfluencePolicy(
-                        2.05,
-                        2.05),
+                        2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
+                        2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
                     new ClercKennedyConstrictionDynamics(
-                        4.10),
+                        4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
                 BoundaryHandling = // Set the constructed object's boundary handling before using it.
                     PsoBoundaryHandling.Clamp,

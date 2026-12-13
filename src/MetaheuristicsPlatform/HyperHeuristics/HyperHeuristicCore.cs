@@ -76,9 +76,9 @@ public sealed class HyperHeuristicOptimizationResult // Stores the selected solu
         ArgumentNullException.ThrowIfNull(bestSolution);
         ArgumentNullException.ThrowIfNull(heuristicTrace);
 
-        BestSolution = bestSolution.Clone();
+        BestSolution = bestSolution.Clone(); // Replace the best solution with the value returned by Clone.
         BestObjective = bestObjective;
-        HeuristicTrace = heuristicTrace.ToArray();
+        HeuristicTrace = heuristicTrace.ToArray(); // Replace the heuristic trace with the value returned by ToArray.
         Evaluations = evaluations;
         Iterations = iterations;
         Seed = seed;
@@ -143,37 +143,37 @@ internal static class HyperHeuristicToolkit
     } // Finish construction before returning the requested component or value.
 
     public static void ValidateDomain(
-        IHyperHeuristicDomain domain)
+        IHyperHeuristicDomain domain) // Receive the domain through the IHyperHeuristicDomain contract.
     { // Check the preconditions handled by ValidateDomain.
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(domain.Heuristics);
 
-        if (domain.Heuristics.Count == 0)
+        if (domain.Heuristics.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "A hyper-heuristic domain requires at least one low-level heuristic.",
-                nameof(domain));
+                "A hyper-heuristic domain requires at least one low-level heuristic.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(domain)); // Use the value computed by nameof as an input to ArgumentException.
 
         HashSet<string> ids =
             new(StringComparer.Ordinal); // Construct the value used for ids before invoking its consumers.
 
-        foreach (ILowLevelHeuristic heuristic in domain.Heuristics)
+        foreach (ILowLevelHeuristic heuristic in domain.Heuristics) // Process each heuristic from the supplied sequence.
         { // Handle the current heuristic from the input sequence.
             ArgumentNullException.ThrowIfNull(heuristic);
 
-            if (string.IsNullOrWhiteSpace(heuristic.Id))
+            if (string.IsNullOrWhiteSpace(heuristic.Id)) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Low-level heuristic IDs must be non-empty.",
-                    nameof(domain));
+                    "Low-level heuristic IDs must be non-empty.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(domain)); // Use the value computed by nameof as an input to ArgumentException.
 
-            if (!ids.Add(heuristic.Id))
+            if (!ids.Add(heuristic.Id)) // Reject the invalid input or state before the remaining operation can use it.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Low-level heuristic IDs must be unique.",
-                    nameof(domain));
+                    "Low-level heuristic IDs must be unique.", // Supply this fixed value at argument 1 of ArgumentException.
+                    nameof(domain)); // Use the value computed by nameof as an input to ArgumentException.
         } // Finish the current heuristic before advancing the sequence.
     } // Return normally once the applicable validation checks have passed.
 
     public static HyperHeuristicCandidate Initialize(
-        IHyperHeuristicDomain domain,
+        IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Prepare the state consumed by the first search update.
@@ -187,7 +187,7 @@ internal static class HyperHeuristicToolkit
     } // End initialization after setting up the initial search state.
 
     public static HyperHeuristicCandidate CloneAndApply(
-        IHyperHeuristicDomain domain,
+        IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         HyperHeuristicCandidate current, // Use the incumbent solution supplied by the caller.
         int heuristicIndex, // Use the caller's heuristic index to scope this operation.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -207,16 +207,16 @@ internal static class HyperHeuristicToolkit
     } // End CloneAndApply after resolving its result or failure path.
 
     public static HyperHeuristicCandidate Evaluate(
-        IHyperHeuristicDomain domain,
+        IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IHyperHeuristicSolution solution, // Use the solution representation supplied by the caller.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         double objective = // Keep the candidate's scalar objective for the comparison or update below.
             domain.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Hyper-heuristic domain evaluation must return a finite value.");
+                "Hyper-heuristic domain evaluation must return a finite value."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
         evaluations++; // Advance the objective-evaluation count after accounting for the current item.
 
@@ -230,32 +230,32 @@ internal static class HyperHeuristicToolkit
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Key.
         return sense == OptimizationSense.Minimize // Choose the caller-visible result according to the condition below.
-            ? objective
-            : -objective;
+            ? objective // Use this value when the preceding condition holds.
+            : -objective; // Use this alternative when the preceding condition fails.
     } // End Key after resolving its result or failure path.
 
     public static bool Better(
-        double left,
-        double right,
+        double left, // Receive the left through the double contract.
+        double right, // Receive the right through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Better.
         return Key(left, sense) <
-               Key(right, sense);
+               Key(right, sense); // Use this value on the right side of the range comparison.
     } // End Better after resolving its result or failure path.
 
     public static double SignedImprovement(
-        double before,
-        double after,
+        double before, // Receive the before through the double contract.
+        double after, // Receive the after through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of SignedImprovement.
         return
-            Key(before, sense) -
-            Key(after, sense);
+            Key(before, sense) - // Use this value as the starting value of the difference.
+            Key(after, sense); // Subtract this value from the first term.
     } // End SignedImprovement after resolving its result or failure path.
 
     public static double Improvement(
-        double before,
-        double after,
+        double before, // Receive the before through the double contract.
+        double after, // Receive the after through the double contract.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of Improvement.
         return Math.Max( // Return the result of the operation configured by the following arguments.
@@ -267,7 +267,7 @@ internal static class HyperHeuristicToolkit
     } // End Improvement after resolving its result or failure path.
 
     public static int RandomHeuristic(
-        IHyperHeuristicDomain domain,
+        IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of RandomHeuristic.
         return random.NextInt32( // Return the result of the operation configured by the following arguments.
@@ -275,7 +275,7 @@ internal static class HyperHeuristicToolkit
     } // End RandomHeuristic after resolving its result or failure path.
 
     public static int BestScoreIndex(
-        IReadOnlyList<double> scores,
+        IReadOnlyList<double> scores, // Receive the scores through the IReadOnlyList<double> contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of BestScoreIndex.
         double best = // Compute the best solution retained so far once for the operations that follow.
@@ -292,10 +292,10 @@ internal static class HyperHeuristicToolkit
     } // End BestScoreIndex after resolving its result or failure path.
 
     public static double FeatureDistance(
-        IReadOnlyList<double> first,
-        IReadOnlyList<double> second)
+        IReadOnlyList<double> first, // Receive the first through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> second) // Receive the second through the IReadOnlyList<double> contract.
     { // Prepare the local state needed to produce the result of FeatureDistance.
-        if (first.Count != second.Count)
+        if (first.Count != second.Count) // Handle the case where the compared values differ.
             return double.PositiveInfinity;
 
         double total = 0.0; // Initialize the running sum before accumulating contributions.
@@ -314,7 +314,7 @@ internal static class HyperHeuristicToolkit
 
     public static HyperHeuristicOptimizationResult Result(
         HyperHeuristicCandidate best, // Use the best solution retained so far supplied by the caller.
-        IReadOnlyList<string> trace,
+        IReadOnlyList<string> trace, // Receive the trace through the IReadOnlyList<string> contract.
         int evaluations, // Use the objective-evaluation count supplied by the caller.
         int iterations, // Use the iteration count supplied by the caller.
         ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.

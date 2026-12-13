@@ -19,8 +19,8 @@ public sealed class ClassificationTests // Group the scenarios that exercise thi
             IsStochastic = true // Set the constructed object's is stochastic before using it.
         }; // Keep the completed fixture settings together as one input.
 
-        Assert.True(descriptor.Mechanisms.HasFlag(MetaheuristicMechanism.Swarm));
-        Assert.True(descriptor.SearchSpaces.HasFlag(SearchSpaceKind.Continuous));
-        Assert.Equal(MetaheuristicSolutionModel.Population, descriptor.SolutionModel);
+        Assert.True(descriptor.Mechanisms.HasFlag(MetaheuristicMechanism.Swarm)); // Require the predicate for this scenario to hold.
+        Assert.True(descriptor.SearchSpaces.HasFlag(SearchSpaceKind.Continuous)); // Require the predicate for this scenario to hold.
+        Assert.Equal(MetaheuristicSolutionModel.Population, descriptor.SolutionModel); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ClassificationTests.

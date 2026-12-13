@@ -85,11 +85,11 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             descriptor.SolutionModel); // Read the observed result to compare against the expectation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Families.HasFlag(
+            descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
                 MetaheuristicsPlatform.Classification.MetaheuristicFamily.TrajectoryBased));
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            descriptor.Mechanisms.HasFlag(
+            descriptor.Mechanisms.HasFlag( // Use the value computed by HasFlag as an input to True.
                 MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Neighborhood));
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
@@ -126,17 +126,17 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         int> CreateOptimizer() =>
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>(
-                static (_, _) =>
+                static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     new IntSolution(10)),
             new TowardZeroNeighborhood(),
             new AddMoveOperator(),
             new QuadraticDeltaEvaluator());
 
     private readonly record struct IntSolution(
-        int Value);
+        int Value); // Receive the value through the int contract.
 
     private readonly record struct AddMove(
-        int Delta);
+        int Delta); // Receive the delta through the int contract.
 
     private sealed class QuadraticProblem :
         IOptimizationProblem<IntSolution>
@@ -146,8 +146,8 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
         public double Evaluate(
             IntSolution solution) => // Use the solution representation supplied by the caller.
-            (double)solution.Value *
-            solution.Value;
+            (double)solution.Value * // Use this value as a factor in the product.
+            solution.Value; // Use this value as a factor in the product.
     } // End the fixture scope for QuadraticProblem.
 
     private sealed class TowardZeroNeighborhood :
@@ -164,8 +164,8 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
             move =
                 solution.Value > 0
-                    ? new AddMove(-1)
-                    : new AddMove(+1);
+                    ? new AddMove(-1) // Use this value when the preceding condition holds.
+                    : new AddMove(+1); // Use this alternative when the preceding condition fails.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -179,23 +179,23 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
     { // Keep scenario setup and checks for AddMoveOperator together.
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
-            in AddMove move) =>
+            in AddMove move) => // Receive the move through the AddMove contract.
             solution.Value;
 
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move)
+            in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
-                    solution.Value +
-                    move.Delta);
+                    solution.Value + // Include this value in the accumulated sum.
+                    move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
-            in AddMove move,
-            in int undo)
+            in AddMove move, // Receive the move through the AddMove contract.
+            in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
                 new IntSolution(
@@ -211,16 +211,16 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             double currentObjective, // Receive the objective already associated with the incumbent solution.
-            in AddMove move,
+            in AddMove move, // Receive the move through the AddMove contract.
             out double candidateObjective) // Use the proposed candidate objective supplied by the caller.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             int value =
-                solution.Value +
-                move.Delta;
+                solution.Value + // Include this value in the accumulated sum.
+                move.Delta; // Include this value in the accumulated sum.
 
             candidateObjective = // Update the proposed candidate objective for the current search step.
-                (double)value *
-                value;
+                (double)value * // Use this value as a factor in the product.
+                value; // Use the value as a factor in the product.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.

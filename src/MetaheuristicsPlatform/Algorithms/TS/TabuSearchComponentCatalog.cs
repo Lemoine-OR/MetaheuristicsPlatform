@@ -113,7 +113,7 @@ public static class TabuSearchComponentCatalog
         ById =
         Entries.ToDictionary( // Compute by id from the inputs supplied in the following call.
             static entry => entry.Id,
-            StringComparer.Ordinal);
+            StringComparer.Ordinal); // Use StringComparer's ordinal as an input to ToDictionary.
 
     /// <summary>The registered component descriptors for tabu search.</summary>
     public static IReadOnlyList<TabuSearchComponentDescriptor> All =>
@@ -140,11 +140,11 @@ public static class TabuSearchComponentCatalog
     public static TabuSearchComponentDescriptor GetRequired( // Looks up a required registration by its identifier.
         string id) // Stable identifier to look up.
     { // Resolve the requested value from the available inputs and state.
-        if (!TryGet(
+        if (!TryGet( // Reject the invalid input or state before the remaining operation can use it.
                 id,
-                out TabuSearchComponentDescriptor? descriptor))
+                out TabuSearchComponentDescriptor? descriptor)) // Receive the descriptor produced by TryGet in this scope.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new KeyNotFoundException(
+            throw new KeyNotFoundException( // Stop this path and report the exception instead of returning a partial result.
                 $"Unknown Tabu Search component id '{id}'.");
         } // Continue into the operation only when the guard permits it.
 

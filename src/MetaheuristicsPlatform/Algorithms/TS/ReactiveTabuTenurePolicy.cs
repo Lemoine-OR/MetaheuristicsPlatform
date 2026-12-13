@@ -50,63 +50,63 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         double diversificationCycleMultiplier = 1.0, // Multiplier that converts cycle length into a diversification budget.
         int maximumDiversificationMoves = 10_000) // Upper bound on the number of moves in one diversification phase.
     { // Establish the initial state of ReactiveTabuTenurePolicy.
-        if (minimumTenure <= 0)
+        if (minimumTenure <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(minimumTenure));
+            throw new ArgumentOutOfRangeException(nameof(minimumTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (maximumTenure < minimumTenure)
+        if (maximumTenure < minimumTenure) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(maximumTenure));
+            throw new ArgumentOutOfRangeException(nameof(maximumTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (initialTenure < minimumTenure || initialTenure > maximumTenure)
+        if (initialTenure < minimumTenure || initialTenure > maximumTenure) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(initialTenure));
+            throw new ArgumentOutOfRangeException(nameof(initialTenure)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(increaseFactor) || increaseFactor <= 1.0)
+        if (!double.IsFinite(increaseFactor) || increaseFactor <= 1.0) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(increaseFactor));
+            throw new ArgumentOutOfRangeException(nameof(increaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(decreaseFactor) ||
+        if (!double.IsFinite(decreaseFactor) || // Reject the invalid input or state before the remaining operation can use it.
             decreaseFactor <= 0.0 ||
             decreaseFactor >= 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(decreaseFactor));
+            throw new ArgumentOutOfRangeException(nameof(decreaseFactor)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (decreaseAfterIterationsWithoutRepetition <= 0)
+        if (decreaseAfterIterationsWithoutRepetition <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(decreaseAfterIterationsWithoutRepetition));
+                nameof(decreaseAfterIterationsWithoutRepetition)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(cycleMovingAverageAlpha) ||
+        if (!double.IsFinite(cycleMovingAverageAlpha) || // Reject the invalid input or state before the remaining operation can use it.
             cycleMovingAverageAlpha <= 0.0 ||
             cycleMovingAverageAlpha > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
-            throw new ArgumentOutOfRangeException(nameof(cycleMovingAverageAlpha));
+            throw new ArgumentOutOfRangeException(nameof(cycleMovingAverageAlpha)); // Stop this path and report the exception instead of returning a partial result.
         } // Keep the validation failure inside the guard condition.
 
-        if (diversificationRepetitionThreshold <= 0)
+        if (diversificationRepetitionThreshold <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(diversificationRepetitionThreshold));
+                nameof(diversificationRepetitionThreshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(diversificationCycleMultiplier) ||
+        if (!double.IsFinite(diversificationCycleMultiplier) || // Reject the invalid input or state before the remaining operation can use it.
             diversificationCycleMultiplier <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(diversificationCycleMultiplier));
+                nameof(diversificationCycleMultiplier)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (maximumDiversificationMoves <= 0)
+        if (maximumDiversificationMoves <= 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(maximumDiversificationMoves));
+                nameof(maximumDiversificationMoves)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         CurrentTenure = initialTenure;
@@ -151,64 +151,64 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             double cycleLength = context.Repetition.CycleLength;
             MovingAverageCycleLength =
                 MovingAverageCycleLength <= 0.0
-                    ? cycleLength
-                    : (_cycleMovingAverageAlpha * cycleLength) +
-                      ((1.0 - _cycleMovingAverageAlpha) *
-                       MovingAverageCycleLength);
+                    ? cycleLength // Use this value when the preceding condition holds.
+                    : (_cycleMovingAverageAlpha * cycleLength) + // Use this alternative when the preceding condition fails.
+                      ((1.0 - _cycleMovingAverageAlpha) * // Include this value in the accumulated sum.
+                       MovingAverageCycleLength); // Use the moving average cycle length as a factor in the product.
 
             double proposedIncrease =
                 CurrentTenure * _increaseFactor;
 
             int increased =
                 proposedIncrease >= _maximumTenure // Resolve increased using the condition that selects the appropriate value.
-                    ? _maximumTenure
-                    : (int)Math.Ceiling(proposedIncrease);
+                    ? _maximumTenure // Use this value when the preceding condition holds.
+                    : (int)Math.Ceiling(proposedIncrease); // Use this alternative when the preceding condition fails.
 
             if (increased <= CurrentTenure &&
                 CurrentTenure < _maximumTenure)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 increased = CurrentTenure + 1;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
-            if (increased != CurrentTenure)
-            {
+            if (increased != CurrentTenure) // Handle the case where the compared values differ.
+            { // Keep the work that depends on this condition within the guarded path.
                 CurrentTenure = increased;
                 tenureChanged = true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the selected case before the common continuation.
         else if (_lastRepetitionIteration >= 0 &&
                  context.Iteration - _lastRepetitionIteration >=
-                     _decreaseAfterIterationsWithoutRepetition &&
+                     _decreaseAfterIterationsWithoutRepetition && // Use the decrease after iterations without repetition on the right side of the range comparison.
                  context.Iteration - _lastDecreaseIteration >=
-                     _decreaseAfterIterationsWithoutRepetition)
-        {
+                     _decreaseAfterIterationsWithoutRepetition) // Use the decrease after iterations without repetition on the right side of the range comparison.
+        { // Keep the work that depends on this condition within the guarded path.
             int decreased = (int)Math.Floor(
                 CurrentTenure * _decreaseFactor);
 
             if (decreased >= CurrentTenure &&
                 CurrentTenure > _minimumTenure)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 decreased = CurrentTenure - 1;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
-            decreased = Math.Max(_minimumTenure, decreased);
+            decreased = Math.Max(_minimumTenure, decreased); // Replace the decreased with the value returned by Max.
             _lastDecreaseIteration = context.Iteration;
 
-            if (decreased != CurrentTenure)
-            {
+            if (decreased != CurrentTenure) // Handle the case where the compared values differ.
+            { // Keep the work that depends on this condition within the guarded path.
                 CurrentTenure = decreased;
                 tenureChanged = true;
-            }
-        }
+            } // Rejoin the enclosing operation after handling this condition.
+        } // Rejoin the enclosing operation after handling this condition.
 
         bool diversificationRequested =
-            _repetitionsSinceDiversification >=
-            _diversificationRepetitionThreshold;
+            _repetitionsSinceDiversification >= // Use the repetitions since diversification on the left side of the range comparison.
+            _diversificationRepetitionThreshold; // Use the diversification repetition threshold on the right side of the range comparison.
 
         int diversificationMoves = 0;
 
         if (diversificationRequested)
-        {
+        { // Keep the work that depends on this condition within the guarded path.
             double basis = Math.Max(
                 1.0, // Use this as the first value in the max comparison.
                 MovingAverageCycleLength); // Compare against this second value before choosing the max.
@@ -218,11 +218,11 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
 
             diversificationMoves =
                 proposedMoves >= _maximumDiversificationMoves
-                    ? _maximumDiversificationMoves
-                    : Math.Max(
+                    ? _maximumDiversificationMoves // Use this value when the preceding condition holds.
+                    : Math.Max( // Use this alternative when the preceding condition fails.
                         1, // Use this as the first value in the max comparison.
                         (int)Math.Ceiling(proposedMoves)); // Compare against this second value before choosing the max.
-        }
+        } // Rejoin the enclosing operation after handling this condition.
 
         return new ReactiveTabuReaction( // Package this path's result using ReactiveTabuReaction.
             CurrentTenure,

@@ -22,8 +22,8 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public DemonAcceptancePolicy(double initialCredit) // Creates the policy with the supplied configuration.
     { // Establish the initial state of DemonAcceptancePolicy.
-        if (!double.IsFinite(initialCredit) || initialCredit < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(initialCredit));
+        if (!double.IsFinite(initialCredit) || initialCredit < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(initialCredit)); // Stop this path and report the exception instead of returning a partial result.
 
         InitialCredit = initialCredit;
         Credit = initialCredit;
@@ -47,8 +47,8 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         double energyChange = ComputeEnergyChange(
             context.Sense, // Pass the configured optimization direction to ComputeEnergyChange.
-            context.CurrentObjective,
-            context.CandidateObjective);
+            context.CurrentObjective, // Use context's current objective as an input to ComputeEnergyChange.
+            context.CandidateObjective); // Use context's candidate objective as an input to ComputeEnergyChange.
 
         return energyChange <= Credit;
     } // End ShouldAccept after resolving its result or failure path.
@@ -67,16 +67,16 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
 
         double energyChange = ComputeEnergyChange(
             sense, // Pass the objective direction to ComputeEnergyChange.
-            step.PreviousObjective,
-            step.CandidateObjective);
+            step.PreviousObjective, // Use step's previous objective as an input to ComputeEnergyChange.
+            step.CandidateObjective); // Use step's candidate objective as an input to ComputeEnergyChange.
 
         double next = Credit - energyChange;
-        if (!double.IsFinite(next))
-            throw new InvalidOperationException("The Demon credit became non-finite.");
+        if (!double.IsFinite(next)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new InvalidOperationException("The Demon credit became non-finite."); // Stop this path and report the exception instead of returning a partial result.
 
         // ShouldAccept guarantees non-negativity in exact arithmetic. Clamp only the
         // possible negative zero / last-bit round-off residue.
-        Credit = Math.Max(0.0, next);
+        Credit = Math.Max(0.0, next); // Replace the credit with the value returned by Max.
     } // Finish publication of this operation's outcome.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -86,8 +86,8 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         double candidateObjective) => // Use the proposed candidate objective supplied by the caller.
         sense switch
         { // Choose an outcome according to the incoming mode or category.
-            OptimizationSense.Minimize => candidateObjective - currentObjective,
-            OptimizationSense.Maximize => currentObjective - candidateObjective,
+            OptimizationSense.Minimize => candidateObjective - currentObjective, // Supply the result associated with this explicit selector value.
+            OptimizationSense.Maximize => currentObjective - candidateObjective, // Supply the result associated with this explicit selector value.
             _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 } // End the scope of the members that make up DemonAcceptancePolicy.

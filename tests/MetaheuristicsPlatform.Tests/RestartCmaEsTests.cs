@@ -46,7 +46,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new IpopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new RestartCmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
@@ -74,7 +74,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new BipopCmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new RestartCmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
                     InitialPopulationSize = 4, // Set the constructed object's initial population size before using it.
@@ -103,7 +103,7 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     [InlineData(true)]
     [InlineData(false)]
     public void GlobalEvaluationBudgetNeverOvershootsAcrossRestarts(
-        bool bipop)
+        bool bipop) // Receive the bipop through the bool contract.
     { // Set up the input and exercise the contract under test.
         RestartCmaEsParameters parameters =
             new() // Construct the value that holds the method-specific settings.
@@ -116,16 +116,16 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             bipop // Resolve result using the condition that selects the appropriate value.
-                ? new BipopCmaEsOptimizer().Optimize(
-                    CreateSphere(3),
+                ? new BipopCmaEsOptimizer().Optimize( // Use this value when the preceding condition holds.
+                    CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
                     new OptimizationOptions { Seed = 3UL }, // Control the input random stream so repeated runs can be compared.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken)
-                : new IpopCmaEsOptimizer().Optimize(
-                    CreateSphere(3),
+                : new IpopCmaEsOptimizer().Optimize( // Use this alternative when the preceding condition fails.
+                    CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                     parameters, // Apply the method-specific configuration selected by the caller.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxEvaluationsStoppingCriterion(7),
@@ -158,14 +158,14 @@ public sealed class RestartCmaEsTests // Group the scenarios that exercise this 
     { // Set up the input and exercise the contract under test.
         IpopCmaEsOptimizer ipop =
             MetaheuristicFactory.Create<IpopCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.IpopCmaEs);
+                MetaheuristicAlgorithmIds.IpopCmaEs); // Use MetaheuristicAlgorithmIds's ipop cma es as an input to Create.
 
         BipopCmaEsOptimizer bipop =
             MetaheuristicFactory.Create<BipopCmaEsOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.BipopCmaEs);
+                MetaheuristicAlgorithmIds.BipopCmaEs); // Use MetaheuristicAlgorithmIds's bipop cma es as an input to Create.
 
-        Assert.NotNull(ipop);
-        Assert.NotNull(bipop);
+        Assert.NotNull(ipop); // Require a result to be available for the test.
+        Assert.NotNull(bipop); // Require a result to be available for the test.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunBipop() =>

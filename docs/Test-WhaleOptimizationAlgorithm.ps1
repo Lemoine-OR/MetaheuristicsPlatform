@@ -34,4 +34,4 @@ if (-not $source.Contains("MetaheuristicAlgorithmIds.WhaleOptimizationAlgorithm"
     throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host "Scientific structured contract GREEN: whale-optimization-algorithm-mirjalili-lewis-2016" -ForegroundColor Green
+Write-Host "Scientific structured contract GREEN: whale-optimization-algorithm-mirjalili-lewis-2016" -ForegroundColor Green # Emit the operation status to the runner log.

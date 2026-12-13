@@ -43,9 +43,9 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations);
         List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList(); // Compute the particle's historical best state once for the operations that follow.
         List<MoCandidate> archive = new();
-        foreach (MoCandidate candidate in swarm)
+        foreach (MoCandidate candidate in swarm) // Process each candidate from the supplied sequence.
             MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
-        foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension];
+        foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension]; // Process each candidate from the supplied sequence.
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
@@ -58,18 +58,18 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 { // Process the current item selected by the coordinate index.
                     velocity[coordinate] = // Write the indexed entry from the particle velocity data into its indexed slot.
                         parameters.InertiaWeight * velocity[coordinate] +
-                        random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) +
-                        random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]);
+                        random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) + // Draw the stochastic input from the current random source.
+                        random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]); // Draw the stochastic input from the current random source.
                     swarm[i].Position[coordinate] += velocity[coordinate]; // Accumulate the contribution in the selected entry of swarm[i].Position.
                 } // Finish the current indexed update before advancing coordinate.
                 Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate);
                 ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace);
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
-                evaluated.Velocity = velocity;
+                evaluated.Velocity = velocity; // Update the velocity on the existing instance.
                 swarm[i] = evaluated; // Store this step's value in the selected entry of swarm.
                 int comparison = ParetoDominance.Compare(
-                    evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses);
+                    evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses); // Use evaluated's objectives as an input to Compare.
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
                 MultiobjectiveToolkit.InsertGridArchive(
@@ -77,20 +77,20 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult( // Package this path's result using MultiobjectiveOptimizationResult.
-            MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
+            MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses), // Use the value computed by ResultFront as an input to MultiobjectiveOptimizationResult.
             evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static void Mutate(
-        double[] position,
-        IBoundedContinuousSearchSpace space,
+        double[] position, // Receive the position through the double[] contract.
+        IBoundedContinuousSearchSpace space, // Receive the space through the IBoundedContinuousSearchSpace contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int iteration, // Use the current iteration index supplied by the caller.
         int maximumIterations, // Use the iteration limit supplied by the caller.
-        double mutationRate)
+        double mutationRate) // Receive the mutation rate through the double contract.
     { // Limit intermediate state for Mutate to the current operation.
         double progress = iteration / (double)maximumIterations;
         double probability = Math.Pow(Math.Max(0.0, 1.0 - progress), 5.0 / mutationRate);
-        if (random.NextDouble() > probability) return;
+        if (random.NextDouble() > probability) return; // Enter this case when the value reaches the upper side of the comparison boundary.
         int coordinate = random.NextInt32(position.Length);
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
@@ -100,24 +100,24 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         position[coordinate] = left + (right - left) * random.NextDouble(); // Store this step's value in the selected entry of position.
     } // Return control to the caller after Mutate completes.
     private static void ReflectBounds(
-        double[] position,
+        double[] position, // Receive the position through the double[] contract.
         double[] velocity, // Use the particle velocity data supplied by the caller.
-        IBoundedContinuousSearchSpace space)
+        IBoundedContinuousSearchSpace space) // Receive the space through the IBoundedContinuousSearchSpace contract.
     { // Limit intermediate state for ReflectBounds to the current operation.
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
         for (int coordinate = 0; coordinate < position.Length; coordinate++) // Visit each element of position in index order.
         { // Process the current item selected by the coordinate index.
-            if (position[coordinate] < lower[coordinate])
+            if (position[coordinate] < lower[coordinate]) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 position[coordinate] = lower[coordinate]; // Store this step's value in the selected entry of position.
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             } // Finish the selected case before the common continuation.
             else if (position[coordinate] > upper[coordinate])
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 position[coordinate] = upper[coordinate]; // Store this step's value in the selected entry of position.
                 velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing coordinate.
     } // Return control to the caller after ReflectBounds completes.
 } // End the scope of the members that make up MopsoOptimizer.

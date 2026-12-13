@@ -25,7 +25,7 @@ foreach ($relative in $required) {
 }
 
 $version = # Read the repository version associated with the documentation.
-    Get-Content (Join-Path $Root "version.json") -Raw |
+    Get-Content (Join-Path $Root "version.json") -Raw | # Load the specified input for the parsing or validation that follows.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $versionText = [string]$version.version
@@ -52,8 +52,8 @@ if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated valida
 } # Continue only if this validation guard passes.
 
 $optimizer =
-    Get-Content (
-        Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchOptimizer.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 $optimizerMarkers = @(
@@ -80,8 +80,8 @@ if ([System.Text.RegularExpressions.Regex]::IsMatch(
 } # Continue only if this validation guard passes.
 
 $context =
-    Get-Content (
-        Join-Path $Root "src\MetaheuristicsPlatform\Core\OptimizationContext.cs"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "src\MetaheuristicsPlatform\Core\OptimizationContext.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -94,8 +94,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $ids =
-    Get-Content (
-        Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 if (-not $ids.Contains('"tabu-search-glover"')) { # Check that this source or generated artifact contains the required marker.
@@ -103,8 +103,8 @@ if (-not $ids.Contains('"tabu-search-glover"')) { # Check that this source or ge
 } # Continue only after the expected content has been found.
 
 $runtimeCatalog =
-    Get-Content (
-        Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) { # Check that this source or generated artifact contains the required marker.
@@ -112,7 +112,7 @@ if (-not $runtimeCatalog.Contains('"tabu-search-glover"')) { # Check that this s
 } # Continue only after the expected content has been found.
 
 $docsCatalog =
-    Get-Content (
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
         Join-Path $Root "docs\algorithm-catalog.json" # Resolve the catalog relative to this checkout.
     ) -Raw |
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
@@ -120,7 +120,7 @@ $docsCatalog =
 $entry = # Select the catalog entry associated with this documentation target.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $docsCatalog.algorithms |
-        Where-Object id -eq "tabu-search-glover"
+        Where-Object id -eq "tabu-search-glover" # Keep only the entries matching the following predicate.
     ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
@@ -132,8 +132,8 @@ if ([string]$entry[0].doi -ne "10.1287/ijoc.1.3.190") { # Check the stated valid
 } # Continue only if this validation guard passes.
 
 $memory =
-    Get-Content (
-        Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ExpirationTabuMemory.cs" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -151,8 +151,8 @@ if ($memory.Contains("Queue<ExpirationEntry>")) { # Check that this source or ge
 } # Continue only after the expected content has been found.
 
 $familyPage =
-    Get-Content (
-        Join-Path $Root "docs\pages\families\trajectory-based-methods.md"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "docs\pages\families\trajectory-based-methods.md" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 if (-not $familyPage.Contains("tabu-search-glover")) { # Check that this source or generated artifact contains the required marker.
@@ -160,8 +160,8 @@ if (-not $familyPage.Contains("tabu-search-glover")) { # Check that this source 
 } # Continue only after the expected content has been found.
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Get-Content (
-        Join-Path $Root "docs\pages\algorithms\tabu-search-glover.md"
+    Get-Content ( # Load the specified input for the parsing or validation that follows.
+        Join-Path $Root "docs\pages\algorithms\tabu-search-glover.md" # Resolve the child location relative to the selected base path.
     ) -Raw
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -199,17 +199,17 @@ if ($page.Contains('\\f$')) { # Check that this source or generated artifact con
 } # Continue only after the expected content has been found.
 
 $foundationTestsPath =
-    Join-Path $Root "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs"
+    Join-Path $Root "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs" # Resolve the child location relative to the selected base path.
 
 $foundationTests =
-    Get-Content -LiteralPath $foundationTestsPath -Raw -Encoding UTF8
+    Get-Content -LiteralPath $foundationTestsPath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
-$optimizeCallCount =
+$optimizeCallCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches(
         $foundationTests,
         'optimizer\.Optimize\(').Count
 
-$testCancellationTokenCount =
+$testCancellationTokenCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches(
         $foundationTests,
         'TestContext\.Current\.CancellationToken').Count
@@ -224,4 +224,4 @@ if ($optimizeCallCount -ne $testCancellationTokenCount) { # Check the stated val
         "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).")
 } # Continue only if this validation guard passes.
 
-Write-Host "Tabu Search foundation validation passed." -ForegroundColor Green
+Write-Host "Tabu Search foundation validation passed." -ForegroundColor Green # Emit the operation status to the runner log.

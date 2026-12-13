@@ -29,36 +29,36 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         ArgumentNullException.ThrowIfNull(lowerBounds);
         ArgumentNullException.ThrowIfNull(upperBounds);
 
-        if (lowerBounds.Count != upperBounds.Count)
+        if (lowerBounds.Count != upperBounds.Count) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Lower and upper bound vectors must have equal lengths.");
+                "Lower and upper bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(distributionIndex) || distributionIndex < 0.0)
-            throw new ArgumentOutOfRangeException(nameof(distributionIndex));
+        if (!double.IsFinite(distributionIndex) || distributionIndex < 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(distributionIndex)); // Stop this path and report the exception instead of returning a partial result.
 
-        if (!double.IsFinite(perVariableCrossoverProbability) ||
+        if (!double.IsFinite(perVariableCrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
             perVariableCrossoverProbability < 0.0 ||
             perVariableCrossoverProbability > 1.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(perVariableCrossoverProbability));
+                nameof(perVariableCrossoverProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        _lowerBounds = lowerBounds.ToArray();
-        _upperBounds = upperBounds.ToArray();
+        _lowerBounds = lowerBounds.ToArray(); // Replace the lower bounds with the value returned by ToArray.
+        _upperBounds = upperBounds.ToArray(); // Replace the upper bounds with the value returned by ToArray.
 
         for (int index = 0;
              index < _lowerBounds.Length; // Keep this pass within the range ending at _lowerBounds.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (!double.IsFinite(_lowerBounds[index]) ||
-                !double.IsFinite(_upperBounds[index]) ||
+            if (!double.IsFinite(_lowerBounds[index]) || // Reject the invalid input or state before the remaining operation can use it.
+                !double.IsFinite(_upperBounds[index]) || // Allow this alternative condition to satisfy the check.
                 _lowerBounds[index] > _upperBounds[index])
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                    "Bounds must be finite and lower <= upper.");
+                    "Bounds must be finite and lower <= upper."); // Supply this fixed value at argument 1 of ArgumentException.
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
 
@@ -88,11 +88,11 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         ArgumentNullException.ThrowIfNull(secondParent);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (firstParent.Length != secondParent.Length ||
+        if (firstParent.Length != secondParent.Length || // Reject the invalid input or state before the remaining operation can use it.
             firstParent.Length != _lowerBounds.Length)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "SBX parents and bound vectors must have equal lengths.");
+                "SBX parents and bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
         ValidateInsideBounds(firstParent);
@@ -108,7 +108,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
              index < firstParent.Length; // Keep this pass within the range ending at firstParent.Length.
              index++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the index index.
-            if (random.NextDouble() >= PerVariableCrossoverProbability)
+            if (random.NextDouble() >= PerVariableCrossoverProbability) // Enter this case when the value reaches the upper side of the comparison boundary.
                 continue; // Leave this entry out of the remaining work for the current pass.
 
             double parentA = firstParent[index];
@@ -117,55 +117,55 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
             double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
 
             if (lower == upper ||
-                Math.Abs(parentA - parentB) <= 1e-14)
-            {
+                Math.Abs(parentA - parentB) <= 1e-14) // Use the magnitude so the sign does not affect this quantity.
+            { // Keep the work that depends on this condition within the guarded path.
                 firstChild[index] = lower == upper ? lower : parentA; // Store this step's value in the selected entry of firstChild.
                 secondChild[index] = lower == upper ? lower : parentB; // Store this step's value in the selected entry of secondChild.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             double y1 = Math.Min(parentA, parentB);
             double y2 = Math.Max(parentA, parentB);
             double randomValue = random.NextDouble();
 
             double beta =
-                1.0 +
+                1.0 + // Include this value in the accumulated sum.
                 2.0 * (y1 - lower) / (y2 - y1);
 
             double alpha =
-                2.0 -
-                Math.Pow(beta, -(DistributionIndex + 1.0));
+                2.0 - // Use this value as the starting value of the difference.
+                Math.Pow(beta, -(DistributionIndex + 1.0)); // Subtract this value from the first term.
 
             double betaQ =
                 randomValue <= 1.0 / alpha // Resolve beta q using the condition that selects the appropriate value.
-                    ? Math.Pow(randomValue * alpha, exponent)
-                    : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent);
+                    ? Math.Pow(randomValue * alpha, exponent) // Use this value when the preceding condition holds.
+                    : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent); // Use this alternative when the preceding condition fails.
 
             double childLow =
-                0.5 *
-                ((y1 + y2) - betaQ * (y2 - y1));
+                0.5 * // Use this value as a factor in the product.
+                ((y1 + y2) - betaQ * (y2 - y1)); // Use this value as a factor in the product.
 
             beta =
-                1.0 +
+                1.0 + // Include this value in the accumulated sum.
                 2.0 * (upper - y2) / (y2 - y1);
 
             alpha =
-                2.0 -
-                Math.Pow(beta, -(DistributionIndex + 1.0));
+                2.0 - // Use this value as the starting value of the difference.
+                Math.Pow(beta, -(DistributionIndex + 1.0)); // Subtract this value from the first term.
 
             betaQ =
                 randomValue <= 1.0 / alpha
-                    ? Math.Pow(randomValue * alpha, exponent)
-                    : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent);
+                    ? Math.Pow(randomValue * alpha, exponent) // Use this value when the preceding condition holds.
+                    : Math.Pow(1.0 / (2.0 - randomValue * alpha), exponent); // Use this alternative when the preceding condition fails.
 
             double childHigh =
-                0.5 *
-                ((y1 + y2) + betaQ * (y2 - y1));
+                0.5 * // Use this value as a factor in the product.
+                ((y1 + y2) + betaQ * (y2 - y1)); // Use this value as a factor in the product.
 
-            childLow = Math.Clamp(childLow, lower, upper);
-            childHigh = Math.Clamp(childHigh, lower, upper);
+            childLow = Math.Clamp(childLow, lower, upper); // Replace the child low with the value returned by Clamp.
+            childHigh = Math.Clamp(childHigh, lower, upper); // Replace the child high with the value returned by Clamp.
 
-            if (random.NextDouble() < 0.5)
+            if (random.NextDouble() < 0.5) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 firstChild[index] = childHigh; // Store this step's value in the selected entry of firstChild.
                 secondChild[index] = childLow; // Store this step's value in the selected entry of secondChild.
@@ -189,13 +189,13 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
         { // Process the current item selected by the index index.
             double value = values[index];
 
-            if (!double.IsFinite(value) ||
+            if (!double.IsFinite(value) || // Reject the invalid input or state before the remaining operation can use it.
                 value < _lowerBounds[index] ||
                 value > _upperBounds[index])
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                    nameof(values),
-                    "SBX requires finite parents inside the configured bounds.");
+                    nameof(values), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                    "SBX requires finite parents inside the configured bounds."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
             } // Keep the validation failure inside the guard condition.
         } // Finish the current indexed update before advancing index.
     } // Return normally once the applicable validation checks have passed.

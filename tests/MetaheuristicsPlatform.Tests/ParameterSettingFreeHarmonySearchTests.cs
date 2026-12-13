@@ -22,8 +22,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             optimizer.Descriptor.Id); // Read the stable identifier advertised by the implementation.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
-            optimizer.Descriptor.Families.HasFlag(
-                MetaheuristicFamily.Other));
+            optimizer.Descriptor.Families.HasFlag( // Use the value computed by HasFlag as an input to True.
+                MetaheuristicFamily.Other)); // Use MetaheuristicFamily's other as an input to HasFlag.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
@@ -50,13 +50,13 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             0.5, // Supply the expected value from the fixture's contract.
             ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .RehearsalHarmonyMemoryConsiderationRate,
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.5, // Supply the expected value from the fixture's contract.
             ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
                 .RehearsalPitchAdjustmentRate,
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -87,9 +87,9 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
         var callback =
             new StateCaptureCallback(); // Construct the value used for the progress observer before invoking its consumers.
 
-        _ =
+        _ = // Replace the  with the value returned by Optimize.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateConstantProblem(2),
+                CreateConstantProblem(2), // Use the value computed by CreateConstantProblem as an input to Optimize.
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
@@ -129,22 +129,22 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             performanceState.MinimumHarmonyMemoryConsiderationRate, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             performanceState.MaximumHarmonyMemoryConsiderationRate, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             performanceState.MinimumPitchAdjustmentRate, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             performanceState.MaximumPitchAdjustmentRate, // Read the observed result to compare against the expectation.
-            12);
+            12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -152,7 +152,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(3),
+                CreateSphere(3), // Use the value computed by CreateSphere as an input to Optimize.
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
@@ -183,7 +183,7 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateSphere(2),
+                CreateSphere(2), // Use the value computed by CreateSphere as an input to Optimize.
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
@@ -209,8 +209,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ParameterSettingFreeHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
-                CreateLinearProblem(
-                    OptimizationSense.Maximize),
+                CreateLinearProblem( // Use the value computed by CreateLinearProblem as an input to Optimize.
+                    OptimizationSense.Maximize), // Use OptimizationSense's maximize as an input to CreateLinearProblem.
                 new ParameterSettingFreeHarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
@@ -276,34 +276,34 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
         [ // Provide the following sequence in the order expected by its consumer.
             MetaheuristicFactory
                 .Create<HarmonySearchOptimizer>(
-                    MetaheuristicAlgorithmIds.HarmonySearch)
+                    MetaheuristicAlgorithmIds.HarmonySearch) // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
                 .Descriptor.Id,
             MetaheuristicFactory
                 .Create<ImprovedHarmonySearchOptimizer>(
-                    MetaheuristicAlgorithmIds.ImprovedHarmonySearch)
+                    MetaheuristicAlgorithmIds.ImprovedHarmonySearch) // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
                 .Descriptor.Id,
             MetaheuristicFactory
                 .Create<GlobalBestHarmonySearchOptimizer>(
-                    MetaheuristicAlgorithmIds.GlobalBestHarmonySearch)
+                    MetaheuristicAlgorithmIds.GlobalBestHarmonySearch) // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
                 .Descriptor.Id,
             MetaheuristicFactory
                 .Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>(
-                    MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch)
+                    MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch) // Use MetaheuristicAlgorithmIds's self adaptive global best harmony search as an input to Create.
                 .Descriptor.Id,
             MetaheuristicFactory
                 .Create<NovelGlobalHarmonySearchOptimizer>(
-                    MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch)
+                    MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch) // Use MetaheuristicAlgorithmIds's novel global harmony search as an input to Create.
                 .Descriptor.Id,
             MetaheuristicFactory
                 .Create<ParameterSettingFreeHarmonySearchOptimizer>(
-                    MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch)
+                    MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch) // Use MetaheuristicAlgorithmIds's parameter setting free harmony search as an input to Create.
                 .Descriptor.Id
         ];
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             6, // Supply the expected value from the fixture's contract.
             ids.Distinct( // Read the observed result to compare against the expectation.
-                StringComparer.Ordinal).Count());
+                StringComparer.Ordinal).Count()); // Use StringComparer's ordinal as an input to Distinct.
     } // End the scenario after all assertions have been evaluated.
 
     private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
@@ -362,8 +362,8 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
             sum += // Accumulate this contribution in the running sum.
-                x[i] *
-                x[i];
+                x[i] * // Use this value as a factor in the product.
+                x[i]; // Use this value as a factor in the product.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
@@ -393,16 +393,16 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
             [];
 
         public void OnEvent(
-            in OptimizationEvent<double[]> optimizationEvent)
+            in OptimizationEvent<double[]> optimizationEvent) // Receive the optimization event through the OptimizationEvent<double[]> contract.
         { // Limit intermediate state for OnEvent to the current operation.
             if (optimizationEvent.AlgorithmData is
                 ParameterSettingFreeHarmonySearchState state &&
                 state.Phase ==
                     HarmonySearchPhase.CompletedImprovisation)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 CompletedStates.Add(
                     state); // Pass the current algorithm state to Add.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Return control to the caller after OnEvent completes.
     } // End the fixture scope for StateCaptureCallback.
 } // End the fixture scope for ParameterSettingFreeHarmonySearchTests.

@@ -18,7 +18,7 @@ function Write-Utf8(
     $directory = Split-Path -Parent $Path
 
     if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
-        New-Item -ItemType Directory -Force -Path $directory | Out-Null
+        New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
@@ -28,7 +28,7 @@ function Write-Utf8(
 } # Finish writing the generated text before continuing with downstream checks.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path $Root "docs\advanced-variable-neighborhood-search-catalog.json"
+    Join-Path $Root "docs\advanced-variable-neighborhood-search-catalog.json" # Resolve the child location relative to the selected base path.
 
 if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path exists before accessing it.
     throw "Advanced VNS documentation: catalog is missing." # Report the missing path as a validation failure.
@@ -43,15 +43,15 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item `
+New-Item <# Prepare the requested file or directory before consumers access it. #> `
     -ItemType Directory `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $componentDirectory | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "advanced-variable-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "advanced-variable-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -128,7 +128,7 @@ $($cards -join "`n")
 "@
 
 $componentPage =
-    Join-Path $componentDirectory "advanced-variable-neighborhood-search-variants.html"
+    Join-Path $componentDirectory "advanced-variable-neighborhood-search-variants.html" # Resolve the child location relative to the selected base path.
 
 Write-Utf8 $componentPage $page
 
@@ -204,13 +204,13 @@ foreach ($algorithmPageName in @(
     "skewed-variable-neighborhood-search-hansen-mladenovic-2001.html"
 )) { # Finish collecting the input list before processing its entries.
     $algorithmPath =
-        Join-Path $Site ("algorithms\" + $algorithmPageName)
+        Join-Path $Site ("algorithms\" + $algorithmPageName) # Resolve the child location relative to the selected base path.
 
     if (-not (Test-Path -LiteralPath $algorithmPath)) { # Check that the required path exists before accessing it.
         throw "Advanced VNS documentation: generated algorithm page '$algorithmPageName' is missing." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
-    $content =
+    $content = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $algorithmPath,
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
@@ -229,7 +229,7 @@ foreach ($algorithmPageName in @(
             throw "Advanced VNS documentation: unable to inject component link into '$algorithmPageName'." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
 
-        $content =
+        $content = # Keep the current input text available for the checks or transformations below.
             $content.Replace(
                 "</main>",
                 $section + "`n</main>")
@@ -238,4 +238,4 @@ foreach ($algorithmPageName in @(
     } # Complete the actions selected by the expected content check.
 }
 
-Write-Host "Advanced VNS component documentation generated." -ForegroundColor Green
+Write-Host "Advanced VNS component documentation generated." -ForegroundColor Green # Emit the operation status to the runner log.

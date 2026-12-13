@@ -29,25 +29,25 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta));
-        if (!double.IsFinite(ExploitationProbability) ||
+        if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(ExploitationProbability) || // Reject the invalid input or state before the remaining operation can use it.
             ExploitationProbability < 0.0 ||
             ExploitationProbability > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(ExploitationProbability));
-        if (!double.IsFinite(GlobalEvaporationRate) ||
+            throw new ArgumentOutOfRangeException(nameof(ExploitationProbability)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(GlobalEvaporationRate) || // Reject the invalid input or state before the remaining operation can use it.
             GlobalEvaporationRate <= 0.0 ||
             GlobalEvaporationRate >= 1.0)
-            throw new ArgumentOutOfRangeException(nameof(GlobalEvaporationRate));
-        if (!double.IsFinite(LocalUpdateRate) ||
+            throw new ArgumentOutOfRangeException(nameof(GlobalEvaporationRate)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(LocalUpdateRate) || // Reject the invalid input or state before the remaining operation can use it.
             LocalUpdateRate <= 0.0 ||
             LocalUpdateRate > 1.0)
-            throw new ArgumentOutOfRangeException(nameof(LocalUpdateRate));
-        if (!double.IsFinite(InitialPheromone) || InitialPheromone <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(InitialPheromone));
-        if (MaximumConstructionSteps <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
+            throw new ArgumentOutOfRangeException(nameof(LocalUpdateRate)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(InitialPheromone) || InitialPheromone <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(InitialPheromone)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumConstructionSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up AntColonySystemParameters.
 
@@ -97,28 +97,28 @@ public sealed class MaxMinAntSystemParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (!double.IsFinite(Alpha) || Alpha < 0.0) throw new ArgumentOutOfRangeException(nameof(Alpha));
-        if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta));
-        if (!double.IsFinite(EvaporationRate) ||
+        if (AntCount <= 0) throw new ArgumentOutOfRangeException(nameof(AntCount)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(Alpha) || Alpha < 0.0) throw new ArgumentOutOfRangeException(nameof(Alpha)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(Beta) || Beta < 0.0) throw new ArgumentOutOfRangeException(nameof(Beta)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(EvaporationRate) || // Reject the invalid input or state before the remaining operation can use it.
             EvaporationRate <= 0.0 ||
             EvaporationRate >= 1.0)
-            throw new ArgumentOutOfRangeException(nameof(EvaporationRate));
-        if (!double.IsFinite(MinimumPheromone) || MinimumPheromone <= 0.0)
-            throw new ArgumentOutOfRangeException(nameof(MinimumPheromone));
-        if (!double.IsFinite(MaximumPheromone) ||
+            throw new ArgumentOutOfRangeException(nameof(EvaporationRate)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(MinimumPheromone) || MinimumPheromone <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MinimumPheromone)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(MaximumPheromone) || // Reject the invalid input or state before the remaining operation can use it.
             MaximumPheromone < MinimumPheromone)
-            throw new ArgumentOutOfRangeException(nameof(MaximumPheromone));
-        if (!double.IsFinite(InitialPheromone) ||
+            throw new ArgumentOutOfRangeException(nameof(MaximumPheromone)); // Stop this path and report the exception instead of returning a partial result.
+        if (!double.IsFinite(InitialPheromone) || // Reject the invalid input or state before the remaining operation can use it.
             InitialPheromone < MinimumPheromone ||
             InitialPheromone > MaximumPheromone)
-            throw new ArgumentOutOfRangeException(nameof(InitialPheromone));
-        if (!Enum.IsDefined(BestSource))
-            throw new ArgumentOutOfRangeException(nameof(BestSource));
-        if (RestartAfterNonImprovingIterations < 0)
-            throw new ArgumentOutOfRangeException(nameof(RestartAfterNonImprovingIterations));
-        if (MaximumConstructionSteps <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps));
+            throw new ArgumentOutOfRangeException(nameof(InitialPheromone)); // Stop this path and report the exception instead of returning a partial result.
+        if (!Enum.IsDefined(BestSource)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(BestSource)); // Stop this path and report the exception instead of returning a partial result.
+        if (RestartAfterNonImprovingIterations < 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(RestartAfterNonImprovingIterations)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumConstructionSteps <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumConstructionSteps)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up MaxMinAntSystemParameters.

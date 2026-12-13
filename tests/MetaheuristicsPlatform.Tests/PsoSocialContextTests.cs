@@ -29,12 +29,12 @@ public sealed class PsoSocialContextTests // Group the scenarios that exercise t
         NeighborhoodGraph graph =
             topology.CreateGraph( // Compute graph from the inputs supplied in the following call.
                 new PsoTopologyContext(
-                    2,
-                    0,
+                    2, // Supply this fixed value at argument 1 of PsoTopologyContext.
+                    0, // Supply this fixed value at argument 2 of PsoTopologyContext.
                     OptimizationSense.Minimize),
                 new Xoshiro256StarStarRandomSource(1UL));
 
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new PsoSocialContext(
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.

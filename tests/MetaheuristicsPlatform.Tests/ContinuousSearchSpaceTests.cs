@@ -21,8 +21,8 @@ public sealed class ContinuousSearchSpaceTests // Group the scenarios that exerc
         space.Sample(firstRandom, first);
         space.Sample(secondRandom, second);
 
-        Assert.Equal(first, second);
-        Assert.True(space.Contains(first));
+        Assert.Equal(first, second); // Compare the observed result with the fixture's expectation.
+        Assert.True(space.Contains(first)); // Require the predicate for this scenario to hold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -33,7 +33,7 @@ public sealed class ContinuousSearchSpaceTests // Group the scenarios that exerc
 
         space.Clamp(point);
 
-        Assert.Equal(new[] { -5.0, 2.0, 5.0 }, point);
+        Assert.Equal(new[] { -5.0, 2.0, 5.0 }, point); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -41,13 +41,13 @@ public sealed class ContinuousSearchSpaceTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         var space = BoundedContinuousSearchSpace.Uniform(3, -5.0, 5.0);
 
-        Assert.False(space.Contains(new double[] { 0.0, 1.0 }));
+        Assert.False(space.Contains(new double[] { 0.0, 1.0 })); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void Constructor_RejectsInvalidBounds()
     { // Set up the input and exercise the contract under test.
-        Assert.Throws<ArgumentException>(() =>
+        Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new BoundedContinuousSearchSpace(
                 new[] { 0.0 },
                 new[] { 0.0 }));

@@ -4,5 +4,5 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// Processes a contiguous half-open particle range [startInclusive, endExclusive).
 /// </summary>
 public delegate void PsoParticleRangeAction(
-    int startInclusive,
-    int endExclusive);
+    int startInclusive, // Receive the start inclusive through the int contract.
+    int endExclusive); // Receive the end exclusive through the int contract.

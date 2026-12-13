@@ -81,31 +81,31 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     { // Establish the initial state of AdaptiveLargeNeighborhoodSearchOptimizer.
         _initial =
             initialSolutionGenerator ??
-            throw new ArgumentNullException(nameof(initialSolutionGenerator));
+            throw new ArgumentNullException(nameof(initialSolutionGenerator)); // Supply the fallback when the preferred value is unavailable.
 
         ArgumentNullException.ThrowIfNull(destroyOperators);
         ArgumentNullException.ThrowIfNull(repairOperators);
 
-        _destroyOperators = destroyOperators.ToArray();
-        _repairOperators = repairOperators.ToArray();
+        _destroyOperators = destroyOperators.ToArray(); // Replace the destroy operators with the value returned by ToArray.
+        _repairOperators = repairOperators.ToArray(); // Replace the repair operators with the value returned by ToArray.
 
         _solutionComparer =
             solutionComparer ??
-            throw new ArgumentNullException(nameof(solutionComparer));
+            throw new ArgumentNullException(nameof(solutionComparer)); // Supply the fallback when the preferred value is unavailable.
 
         _acceptanceOverride =
             acceptanceOverride;
 
         _selectionStrategy =
             selectionStrategy ??
-            IndependentSegmentedRouletteOperatorSelectionStrategy.Instance;
+            IndependentSegmentedRouletteOperatorSelectionStrategy.Instance; // Supply the fallback when the preferred value is unavailable.
 
         ValidateOperatorPool(
-            _destroyOperators.Select(item => item.Id),
+            _destroyOperators.Select(item => item.Id), // Use the value computed by Select as an input to ValidateOperatorPool.
             "destroy");
 
         ValidateOperatorPool(
-            _repairOperators.Select(item => item.Id),
+            _repairOperators.Select(item => item.Id), // Use the value computed by Select as an input to ValidateOperatorPool.
             "repair");
     } // Complete AdaptiveLargeNeighborhoodSearchOptimizer construction after its initialization steps.
 
@@ -120,10 +120,10 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             Families = MetaheuristicFamily.TrajectoryBased, // Set the constructed object's families before using it.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Neighborhood |
-                MetaheuristicMechanism.Trajectory |
-                MetaheuristicMechanism.Constructive |
+                MetaheuristicMechanism.Trajectory | // Include this flag alongside the other capabilities described by the mask.
+                MetaheuristicMechanism.Constructive | // Include this flag alongside the other capabilities described by the mask.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
-                MetaheuristicMechanism.Adaptive,
+                MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
@@ -180,14 +180,14 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
         ILargeNeighborhoodAcceptancePolicy acceptance =
             _acceptanceOverride ??
-            new GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy(
+            new GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy( // Supply the fallback when the preferred value is unavailable.
                 parameters.InitialTemperature, // Use the configured initial temperature for this operation.
                 parameters.CoolingRate); // Use the configured cooling rate for this operation.
 
         IAdaptiveLargeNeighborhoodOperatorSelectionSession selectionSession =
             _selectionStrategy.CreateSession( // Compute selection session from the inputs supplied in the following call.
-                _destroyOperators.Length,
-                _repairOperators.Length,
+                _destroyOperators.Length, // Use _destroyOperators's length as an input to CreateSession.
+                _repairOperators.Length, // Use _repairOperators's length as an input to CreateSession.
                 parameters); // Use the method-specific settings when building the requested state or component.
 
         var visited =
@@ -236,7 +236,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         RequireFiniteObjective(currentObjective);
 
         visited.Add(
-            solutionCloner.Clone(
+            solutionCloner.Clone( // Capture a copy for use independently of subsequent updates.
                 current)); // Pass the incumbent solution to Clone.
 
         AdaptiveLargeNeighborhoodSearchState state = // Compute the current algorithm state once for the operations that follow.
@@ -319,14 +319,14 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             repairInvocations++;
 
             int segment =
-                ((iteration - 1) /
-                 parameters.SegmentLength) +
-                1;
+                ((iteration - 1) / // Include this value in the accumulated sum.
+                 parameters.SegmentLength) + // Use this denominator to scale the numerator.
+                1; // Include this value in the accumulated sum.
 
             int iterationInSegment =
-                ((iteration - 1) %
+                ((iteration - 1) % // Include this value in the accumulated sum.
                  parameters.SegmentLength) +
-                1;
+                1; // Include this value in the accumulated sum.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
@@ -358,7 +358,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
 
             bool isNovel =
                 visited.Add( // Compute is novel from the inputs supplied in the following call.
-                    solutionCloner.Clone(
+                    solutionCloner.Clone( // Capture a copy for use independently of subsequent updates.
                         candidate)); // Pass the candidate solution to Clone.
 
             bool isNewGlobalBest =
@@ -475,20 +475,20 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumAdaptiveLargeNeighborhoodSearchIterations",
                 "The configured Adaptive Large Neighborhood Search iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static void ValidateOperatorPool(
-        IEnumerable<string> ids,
-        string poolName)
+        IEnumerable<string> ids, // Receive the ids through the IEnumerable<string> contract.
+        string poolName) // Receive the pool name through the string contract.
     { // Check the preconditions handled by ValidateOperatorPool.
         string[] materialized =
-            ids.ToArray();
+            ids.ToArray(); // Materialize the current sequence as an array for subsequent use.
 
-        if (materialized.Length == 0)
+        if (materialized.Length == 0) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 $"Adaptive LNS {poolName} operator pool must be non-empty.");
@@ -498,15 +498,15 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
             new HashSet<string>( // Construct the value used for seen before invoking its consumers.
                 StringComparer.Ordinal);
 
-        foreach (string id in materialized)
+        foreach (string id in materialized) // Process each id from the supplied sequence.
         { // Handle the current id from the input sequence.
-            if (string.IsNullOrWhiteSpace(id))
+            if (string.IsNullOrWhiteSpace(id)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Adaptive LNS {poolName} operator IDs must be non-empty.");
             } // Continue into the operation only when the guard permits it.
 
-            if (!seen.Add(id))
+            if (!seen.Add(id)) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     $"Adaptive LNS {poolName} operator ID '{id}' is duplicated.");
@@ -515,24 +515,24 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     } // Return normally once the applicable validation checks have passed.
 
     private static AdaptiveLargeNeighborhoodSearchState CreateState(
-        int iterationsCompleted,
-        int segment,
-        int iterationInSegment,
+        int iterationsCompleted, // Receive the iterations completed through the int contract.
+        int segment, // Receive the segment through the int contract.
+        int iterationInSegment, // Receive the iteration in segment through the int contract.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective, // Use the best objective recorded so far supplied by the caller.
-        double lastCandidateObjective,
-        string? destroyOperatorId,
-        string? repairOperatorId,
-        double destroyOperatorWeight,
-        double repairOperatorWeight,
-        double lastReward,
-        bool lastCandidateAccepted,
-        bool lastCandidateNovel,
-        long destroyInvocations,
-        long repairInvocations,
-        long acceptedCandidates,
-        long rejectedCandidates,
-        long segmentWeightUpdates) =>
+        double lastCandidateObjective, // Receive the last candidate objective through the double contract.
+        string? destroyOperatorId, // Receive the destroy operator id through the string? contract.
+        string? repairOperatorId, // Receive the repair operator id through the string? contract.
+        double destroyOperatorWeight, // Receive the destroy operator weight through the double contract.
+        double repairOperatorWeight, // Receive the repair operator weight through the double contract.
+        double lastReward, // Receive the last reward through the double contract.
+        bool lastCandidateAccepted, // Receive the last candidate accepted through the bool contract.
+        bool lastCandidateNovel, // Receive the last candidate novel through the bool contract.
+        long destroyInvocations, // Receive the destroy invocations through the long contract.
+        long repairInvocations, // Receive the repair invocations through the long contract.
+        long acceptedCandidates, // Receive the accepted candidates through the long contract.
+        long rejectedCandidates, // Receive the rejected candidates through the long contract.
+        long segmentWeightUpdates) => // Receive the segment weight updates through the long contract.
         new( // Assemble the target-typed result using the ordered inputs below.
             iterationsCompleted,
             segment,
@@ -556,10 +556,10 @@ public sealed class AdaptiveLargeNeighborhoodSearchOptimizer<TSolution,TRemoved>
     private static void RequireFiniteObjective(
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Adaptive Large Neighborhood Search requires finite objective values.");
+                "Adaptive Large Neighborhood Search requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodSearchOptimizer.

@@ -19,13 +19,13 @@ public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exer
         { // Process the current item selected by the repeat index.
             DeDistinctIndexSampler.Sample5(
                 random, // Continue sampling from the stream supplied by the caller.
-                20,
+                20, // Use this fixed numeric input at argument 2 of Sample5.
                 excluded: 7, // Set the excluded input explicitly for Sample5.
-                out int r1,
-                out int r2,
-                out int r3,
-                out int r4,
-                out int r5);
+                out int r1, // Receive the r1 produced by Sample5 in this scope.
+                out int r2, // Receive the r2 produced by Sample5 in this scope.
+                out int r3, // Receive the r3 produced by Sample5 in this scope.
+                out int r4, // Receive the r4 produced by Sample5 in this scope.
+                out int r5); // Receive the r5 produced by Sample5 in this scope.
 
             int[] values = // Allocate storage for the coordinate values before filling its entries.
                 new[] // Construct the value that holds the coordinate values.
@@ -37,8 +37,8 @@ public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exer
                     r5
                 }; // Complete the ordered fixture data before the next operation.
 
-            Assert.DoesNotContain(
-                7,
+            Assert.DoesNotContain( // Check that the excluded evidence is absent from the returned sequence or text.
+                7, // Use this fixed numeric input at argument 1 of DoesNotContain.
                 values); // Pass the coordinate values to DoesNotContain.
 
             Assert.Equal( // Compare the observed result with the value required by this scenario.

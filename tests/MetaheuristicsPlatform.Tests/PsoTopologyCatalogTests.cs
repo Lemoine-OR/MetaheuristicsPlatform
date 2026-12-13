@@ -14,21 +14,21 @@ public sealed class PsoTopologyCatalogTests // Group the scenarios that exercise
             .Select(static topology => topology.Descriptor.Id)
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        Assert.Equal(ids.Length, ids.Distinct().Count());
+        Assert.Equal(ids.Length, ids.Distinct().Count()); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void EveryLiteratureBackedDefault_HasReference()
     { // Set up the input and exercise the contract under test.
-        foreach (IPsoTopology topology in
+        foreach (IPsoTopology topology in // Process each topology from the supplied sequence.
                  PsoTopologyCatalog.CreateDefaults())
         { // Handle the current topology from the input sequence.
             if (topology is CustomGraphTopology)
-            {
+            { // Exclude the current entry from the rest of this iteration.
                 continue; // Leave this entry out of the remaining work for the current pass.
-            }
+            } // Process only entries that survive this filter.
 
-            Assert.NotEmpty(topology.Descriptor.References);
+            Assert.NotEmpty(topology.Descriptor.References); // Require the returned sequence to contain at least one entry.
         } // Finish the current topology before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoTopologyCatalogTests.

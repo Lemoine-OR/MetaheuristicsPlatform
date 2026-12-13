@@ -10,14 +10,14 @@ public sealed class PsoParticleRandomStreamsTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var first =
             new PsoParticleRandomStreams( // Construct the value used for first before invoking its consumers.
-                10,
-                123456UL,
+                10, // Supply this fixed value at argument 1 of PsoParticleRandomStreams.
+                123456UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var second =
             new PsoParticleRandomStreams( // Construct the value used for second before invoking its consumers.
-                10,
-                123456UL,
+                10, // Supply this fixed value at argument 1 of PsoParticleRandomStreams.
+                123456UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         for (int particle = 0; // Process the particle at the current swarm index.
@@ -40,12 +40,12 @@ public sealed class PsoParticleRandomStreamsTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var streams =
             new PsoParticleRandomStreams( // Construct the value used for streams before invoking its consumers.
-                2,
-                42UL,
+                2, // Supply this fixed value at argument 1 of PsoParticleRandomStreams.
+                42UL, // Supply this fixed value at argument 2 of PsoParticleRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        Assert.NotEqual(
-            streams.Get(0).NextUInt64(),
-            streams.Get(1).NextUInt64());
+        Assert.NotEqual( // Check that the result differs from the excluded value.
+            streams.Get(0).NextUInt64(), // Use the value computed by NextUInt64 as an input to NotEqual.
+            streams.Get(1).NextUInt64()); // Use the value computed by NextUInt64 as an input to NotEqual.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoParticleRandomStreamsTests.

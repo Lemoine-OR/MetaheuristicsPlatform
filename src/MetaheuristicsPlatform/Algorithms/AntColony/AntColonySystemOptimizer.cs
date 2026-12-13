@@ -38,11 +38,11 @@ public sealed class AntColonySystemOptimizer<
             new AntSystemConstructionEngine<
                 TSolution,TComponent,TPheromoneKey,TEnumerator>(
                 constructionModel ??
-                throw new ArgumentNullException(nameof(constructionModel)));
+                throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
 
         _depositPolicy =
             depositPolicy ??
-            throw new ArgumentNullException(nameof(depositPolicy));
+            throw new ArgumentNullException(nameof(depositPolicy)); // Supply the fallback when the preferred value is unavailable.
 
         _pheromoneKeyComparer = pheromoneKeyComparer;
     } // Complete AntColonySystemOptimizer construction after its initialization steps.
@@ -56,12 +56,12 @@ public sealed class AntColonySystemOptimizer<
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
         Families = // Group the implementation under the scientific families listed below.
             MetaheuristicFamily.SwarmIntelligence |
-            MetaheuristicFamily.Constructive,
+            MetaheuristicFamily.Constructive, // Include this flag alongside the other capabilities described by the mask.
         Mechanisms = // Record the operational mechanisms exposed in the descriptor.
             MetaheuristicMechanism.Swarm |
-            MetaheuristicMechanism.Constructive |
+            MetaheuristicMechanism.Constructive | // Include this flag alongside the other capabilities described by the mask.
             MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
-            MetaheuristicMechanism.Adaptive,
+            MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
         SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
             SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
@@ -157,7 +157,7 @@ public sealed class AntColonySystemOptimizer<
                         cancellationToken, // Pass the caller's cancellation signal to Construct.
                         exploitationProbability: parameters.ExploitationProbability, // Use the configured exploitation probability for this operation.
                         selectedKeyUpdate: // Set the selected key update input explicitly for Construct.
-                            key =>
+                            key => // Supply a callback that the enclosing operation invokes with its current input.
                             { // Keep the callback's work scoped to the current invocation.
                                 double current = pheromones.Get(key); // Compute the incumbent solution once for the operations that follow.
                                 double updated =
@@ -165,11 +165,11 @@ public sealed class AntColonySystemOptimizer<
                                     parameters.LocalUpdateRate * parameters.InitialPheromone;
                                 pheromones.Set(key, updated);
                                 localUpdates++;
-                            });
+                            }); // Finish supplying the callback before returning from the enclosing call.
 
                 antsConstructed++;
-                constructionSteps += construction.ConstructionSteps;
-                transitionEvaluations += construction.TransitionEvaluations;
+                constructionSteps += construction.ConstructionSteps; // Accumulate this contribution in the construction steps.
+                transitionEvaluations += construction.TransitionEvaluations; // Accumulate this contribution in the transition evaluations.
 
                 state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
                     iteration - 1,
@@ -179,7 +179,7 @@ public sealed class AntColonySystemOptimizer<
                     pheromones.Count,
                     globalUpdates, // Carry the computed global updates into AdvancedAntColonyState.
                     localUpdates, // Carry the computed local updates into AdvancedAntColonyState.
-                    0,
+                    0, // Supply this fixed value at argument 8 of AdvancedAntColonyState.
                     nonImproving, // Carry the computed non improving into AdvancedAntColonyState.
                     iterationBest); // Carry the computed iteration best into AdvancedAntColonyState.
 
@@ -187,17 +187,17 @@ public sealed class AntColonySystemOptimizer<
                     context.Evaluate(construction.Solution, state); // Compute the objective value using the operation and inputs below.
 
                 if (!iterationBest.HasValue ||
-                    problem.Sense.IsBetter(objective, iterationBest.Value))
+                    problem.Sense.IsBetter(objective, iterationBest.Value)) // Allow this alternative condition to satisfy the check.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     iterationBest = objective;
                 } // Keep the improvement update within the successful comparison branch.
 
                 if (!hasBest ||
-                    problem.Sense.IsBetter(objective, bestObjective))
+                    problem.Sense.IsBetter(objective, bestObjective)) // Allow this alternative condition to satisfy the check.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     bestObjective = objective; // Update the best objective recorded so far for the current search step.
                     bestSolution = solutionCloner.Clone(construction.Solution); // Update the best solution retained so far for the current search step.
-                    bestPath = construction.PheromoneKeys.ToArray();
+                    bestPath = construction.PheromoneKeys.ToArray(); // Replace the best path with the value returned by ToArray.
                     hasBest = true;
                     improvedThisIteration = true;
                 } // Keep the improvement update within the successful comparison branch.
@@ -211,27 +211,27 @@ public sealed class AntColonySystemOptimizer<
                 } // Keep the early return scoped to a positive stop decision.
             } // Finish the current indexed update before advancing ant.
 
-            if (!hasBest || bestSolution is null || bestPath is null)
+            if (!hasBest || bestSolution is null || bestPath is null) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "ACS completed a colony without a valid best solution.");
+                    "ACS completed a colony without a valid best solution."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
             double delta =
                 _depositPolicy.GetDeposit( // Compute delta from the inputs supplied in the following call.
                     in bestSolution, // Pass the best solution retained so far to GetDeposit.
                     bestObjective, // Pass the best objective recorded so far to GetDeposit.
-                    0,
-                    1,
+                    0, // Use this fixed numeric input at argument 3 of GetDeposit.
+                    1, // Use this fixed numeric input at argument 4 of GetDeposit.
                     problem); // Pass the problem definition to GetDeposit.
 
-            if (!double.IsFinite(delta) || delta < 0.0)
+            if (!double.IsFinite(delta) || delta < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "ACS deposit policy returned an invalid global deposit.");
+                    "ACS deposit policy returned an invalid global deposit."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
-            foreach (TPheromoneKey key in bestPath)
+            foreach (TPheromoneKey key in bestPath) // Process each key from the supplied sequence.
             { // Handle the current key from the input sequence.
                 double current = pheromones.Get(key); // Compute the incumbent solution once for the operations that follow.
                 double updated =
@@ -243,8 +243,8 @@ public sealed class AntColonySystemOptimizer<
 
             nonImproving =
                 improvedThisIteration
-                    ? 0
-                    : nonImproving + 1;
+                    ? 0 // Use this value when the preceding condition holds.
+                    : nonImproving + 1; // Use this alternative when the preceding condition fails.
 
             state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
                 iteration, // Capture the current iteration index in the state snapshot.
@@ -254,7 +254,7 @@ public sealed class AntColonySystemOptimizer<
                 pheromones.Count,
                 globalUpdates, // Carry the computed global updates into AdvancedAntColonyState.
                 localUpdates, // Carry the computed local updates into AdvancedAntColonyState.
-                0,
+                0, // Supply this fixed value at argument 8 of AdvancedAntColonyState.
                 nonImproving, // Carry the computed non improving into AdvancedAntColonyState.
                 iterationBest); // Carry the computed iteration best into AdvancedAntColonyState.
 
@@ -270,7 +270,7 @@ public sealed class AntColonySystemOptimizer<
         } // Finish the current indexed update before advancing iteration.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumAntColonySystemIterations",
                 "The configured Ant Colony System iteration limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.

@@ -25,7 +25,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Hybrid |
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Decomposition,
+                MetaheuristicMechanism.Decomposition, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -76,13 +76,13 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 
         MatheuristicPoint? relaxation =
             relaxationResult.HasSolution // Resolve relaxation using the condition that selects the appropriate value.
-                ? relaxationResult.Point
-                : null;
+                ? relaxationResult.Point // Use this value when the preceding condition holds.
+                : null; // Use this alternative when the preceding condition fails.
 
         double[]? lastTarget = null;
         int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
-        while (relaxation is not null &&
+        while (relaxation is not null && // Recheck the continuation condition before performing another pass.
                iteration < parameters.MaximumIterations)
         { // Perform one pass while the loop condition still permits progress.
             MatheuristicPoint rounded =
@@ -91,7 +91,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     relaxation);
 
             if (rounded.IsIntegerFeasible)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 if (ExactRepairToolkit.Better(
                         rounded,
                         best, // Pass the best solution retained so far to Better.
@@ -101,20 +101,20 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 trace.Add("general-feasibility-pump-feasible");
                 iteration++; // Advance the current iteration index after accounting for the current item.
                 break; // End the current traversal once this branch establishes its outcome.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             double[] target = // Compute the target candidate index once for the operations that follow.
                 rounded.Values.ToArray(); // Compute the target candidate index using the operation and inputs below.
 
             if (lastTarget is not null &&
-                EqualTargets(lastTarget, target))
+                EqualTargets(lastTarget, target)) // Require this additional condition before taking the guarded path.
                 PerturbTarget(
                     domain,
                     target, // Pass the target candidate index to PerturbTarget.
                     parameters.PerturbationFraction, // Use the configured perturbation fraction for this operation.
                     random); // Pass the caller's random stream to PerturbTarget.
 
-            relaxationResult =
+            relaxationResult = // Replace the relaxation result with the value returned by SolveRelaxation.
                 ExactRepairToolkit.SolveRelaxation(
                     domain,
                     new ExactRepairRequest
@@ -130,16 +130,16 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             lastTarget = target;
             relaxation =
                 relaxationResult.HasSolution
-                    ? relaxationResult.Point
-                    : null;
+                    ? relaxationResult.Point // Use this value when the preceding condition holds.
+                    : null; // Use this alternative when the preceding condition fails.
             iteration++; // Advance the current iteration index after accounting for the current item.
         } // Return to the condition before attempting another pass.
 
         if ((relaxation is null ||
-             !ExactRepairToolkit.RoundRelaxation(
+             !ExactRepairToolkit.RoundRelaxation( // Allow this alternative condition to satisfy the check.
                  domain,
                  relaxation).IsIntegerFeasible) &&
-            lastTarget is not null)
+            lastTarget is not null) // Require this additional condition before taking the guarded path.
         { // Use the optional input only after verifying that it was supplied.
             MatheuristicSolveResult exactResult =
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
@@ -156,15 +156,15 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             trace.Add("general-feasibility-pump-exact-finish");
 
             if (exactResult.HasSolution)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 MatheuristicPoint candidate =
                     exactResult.Point ??
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                        "General Feasibility Pump exact finish returned no point.");
+                        "General Feasibility Pump exact finish returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
                     best = candidate; // Update the best solution retained so far for the current search step.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Rejoin the common path after processing the available optional input.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
@@ -177,28 +177,28 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static void PerturbTarget(
-        IExactRepairMatheuristicDomain domain,
+        IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         double[] target, // Use the target candidate index supplied by the caller.
-        double fraction,
+        double fraction, // Receive the fraction through the double contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Limit intermediate state for PerturbTarget to the current operation.
         int[] integerIndices =
             Enumerable.Range(0, domain.VariableKinds.Count)
                 .Where(
-                    index =>
+                    index => // Supply a callback that the enclosing operation invokes with its current input.
                         domain.VariableKinds[index] !=
                         MatheuristicVariableKind.Continuous)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        if (integerIndices.Length == 0)
+        if (integerIndices.Length == 0) // Apply the case that requires these values to match.
             return;
 
         int changes =
             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1, // Use this as the first value in the max comparison.
                 (int)Math.Ceiling( // Compare against this second value before choosing the max.
-                    fraction *
-                    integerIndices.Length));
+                    fraction * // Use the fraction as a factor in the product.
+                    integerIndices.Length)); // Use this value as a factor in the product.
 
         for (int change = 0; change < changes; change++)
         { // Process the current item selected by the change index.
@@ -207,25 +207,25 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         integerIndices.Length)]; // Set the exclusive upper endpoint of the integer draw.
 
-            if (domain.VariableKinds[index] ==
+            if (domain.VariableKinds[index] == // Apply the case that requires these values to match.
                 MatheuristicVariableKind.Binary)
                 target[index] = // Write the indexed entry from the target candidate index into its indexed slot.
                     target[index] >= 0.5
-                        ? 0.0
-                        : 1.0;
+                        ? 0.0 // Use this value when the preceding condition holds.
+                        : 1.0; // Use this alternative when the preceding condition fails.
             else // Select the alternative path when the preceding guard does not hold.
                 target[index] += // Accumulate this contribution in the indexed entry from the target candidate index.
-                    random.NextDouble() < 0.5
-                        ? -1.0
-                        : 1.0;
+                    random.NextDouble() < 0.5 // Draw the stochastic input from the current random source.
+                        ? -1.0 // Use this value when the preceding condition holds.
+                        : 1.0; // Use this alternative when the preceding condition fails.
         } // Finish the current indexed update before advancing change.
     } // Return control to the caller after PerturbTarget completes.
 
     private static bool EqualTargets(
-        IReadOnlyList<double> left,
-        IReadOnlyList<double> right) =>
+        IReadOnlyList<double> left, // Receive the left through the IReadOnlyList<double> contract.
+        IReadOnlyList<double> right) => // Receive the right through the IReadOnlyList<double> contract.
         left.Count == right.Count &&
-        !left.Where(
-            (value, index) =>
+        !left.Where( // Require this additional condition before taking the guarded path.
+            (value, index) => // Supply a callback that the enclosing operation invokes with its current input.
                 value != right[index]).Any();
 } // End the scope of the members that make up GeneralMipFeasibilityPumpOptimizer.

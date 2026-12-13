@@ -8,16 +8,16 @@ public sealed class ScientificProvenanceRecordTests // Group the scenarios that 
     public void Fingerprint_IsDeterministic_AndSensitiveToBoundary()
     { // Set up the input and exercise the contract under test.
         var first = new ScientificProvenanceRecord(
-            "algorithm-id",
-            "0.166.0",
-            "10.1000/example",
-            "exact-literature-reproduction",
-            "The platform only adapts generic lifecycle and cancellation integration.");
+            "algorithm-id", // Supply this fixed value at argument 1 of ScientificProvenanceRecord.
+            "0.166.0", // Supply this fixed value at argument 2 of ScientificProvenanceRecord.
+            "10.1000/example", // Supply this fixed value at argument 3 of ScientificProvenanceRecord.
+            "exact-literature-reproduction", // Supply this fixed value at argument 4 of ScientificProvenanceRecord.
+            "The platform only adapts generic lifecycle and cancellation integration."); // Supply this fixed value at argument 5 of ScientificProvenanceRecord.
         var second = first with { };
         var changed = first with { AdaptationBoundary = "A materially different platform adaptation boundary is declared here." };
 
-        Assert.Equal(first.ComputeFingerprint(), second.ComputeFingerprint());
-        Assert.NotEqual(first.ComputeFingerprint(), changed.ComputeFingerprint());
-        Assert.Equal(64, first.ComputeFingerprint().Length);
+        Assert.Equal(first.ComputeFingerprint(), second.ComputeFingerprint()); // Compare the observed result with the fixture's expectation.
+        Assert.NotEqual(first.ComputeFingerprint(), changed.ComputeFingerprint()); // Check that the result differs from the excluded value.
+        Assert.Equal(64, first.ComputeFingerprint().Length); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ScientificProvenanceRecordTests.

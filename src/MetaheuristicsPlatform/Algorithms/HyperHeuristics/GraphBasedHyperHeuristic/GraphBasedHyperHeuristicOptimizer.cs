@@ -25,7 +25,7 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
-                MetaheuristicMechanism.Hybrid,
+                MetaheuristicMechanism.Hybrid, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
                 SearchSpaceKind.Continuous | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
@@ -98,7 +98,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             permutation=(int[])chosen.Permutation.Clone();
             tabuUntil[chosenMove]=iteration+parameters.TabuTenure; // Store this step's value in the selected entry of tabuUntil.
             if(HyperHeuristicToolkit.Better(current.Objective,best.Objective,domain.Sense)) best=current;
-            foreach(int index in permutation) trace.Add(domain.Heuristics[index].Id);
+            foreach(int index in permutation) trace.Add(domain.Heuristics[index].Id); // Process each index from the supplied sequence.
         } // Finish the current indexed update before advancing iteration.
 
         return new HyperHeuristicOptimizationResult( // Package this path's result using HyperHeuristicOptimizationResult.
@@ -106,15 +106,15 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     } // End the run after its result or stopping path has been resolved.
 
     private static SequenceEvaluation EvaluateHeuristicPermutation(
-        IHyperHeuristicDomain domain,
-        IReadOnlyList<int> permutation,
+        IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
+        IReadOnlyList<int> permutation, // Receive the permutation through the IReadOnlyList<int> contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         IHyperHeuristicSolution solution=domain.CreateInitial(random); // Compute the solution representation once for the operations that follow.
-        foreach(int index in permutation) domain.Heuristics[index].Apply(solution,random);
+        foreach(int index in permutation) domain.Heuristics[index].Apply(solution,random); // Process each index from the supplied sequence.
         double objective=domain.Evaluate(solution); // Compute the objective value once for the operations that follow.
-        if(!double.IsFinite(objective)) throw new InvalidOperationException("Graph-based hyper-heuristic evaluation must be finite.");
+        if(!double.IsFinite(objective)) throw new InvalidOperationException("Graph-based hyper-heuristic evaluation must be finite."); // Reject the invalid input or state before the remaining operation can use it.
         evaluations++; // Advance the objective-evaluation count after accounting for the current item.
         return new SequenceEvaluation(permutation.ToArray(),solution,objective); // Package this path's result using SequenceEvaluation.
     } // Finish this evaluation path before returning control to the caller.

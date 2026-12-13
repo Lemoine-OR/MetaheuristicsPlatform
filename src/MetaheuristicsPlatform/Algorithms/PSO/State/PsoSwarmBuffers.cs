@@ -24,12 +24,12 @@ public sealed class PsoSwarmBuffers
     { // Establish the initial state of PsoSwarmBuffers.
         if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(swarmSize));
+            throw new ArgumentOutOfRangeException(nameof(swarmSize)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new ArgumentOutOfRangeException(nameof(dimension));
+            throw new ArgumentOutOfRangeException(nameof(dimension)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
         int vectorElementCount = // Track the vector element count separately from the candidate data.
@@ -46,7 +46,7 @@ public sealed class PsoSwarmBuffers
             GC.AllocateUninitializedArray<double>(
                 vectorElementCount); // Use the current vector element count for AllocateUninitializedArray.
 
-        _personalBestPositions =
+        _personalBestPositions = // Replace the personal best positions with the value returned by AllocateUninitializedArray.
             GC.AllocateUninitializedArray<double>(
                 vectorElementCount); // Use the current vector element count for AllocateUninitializedArray.
 
@@ -58,11 +58,11 @@ public sealed class PsoSwarmBuffers
             GC.AllocateUninitializedArray<double>(
                 swarmSize); // Pass the number of particles in the swarm to AllocateUninitializedArray.
 
-        Array.Fill(
+        Array.Fill( // Initialize the selected region with a uniform value.
             _currentFitness, // Pass the current fitness to Fill.
             double.NaN);
 
-        Array.Fill(
+        Array.Fill( // Initialize the selected region with a uniform value.
             _personalBestFitness,
             double.NaN);
     } // Complete PsoSwarmBuffers construction after its initialization steps.
@@ -98,7 +98,7 @@ public sealed class PsoSwarmBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the current position of a particle.
     public Span<double> GetPosition(int particle) =>
         _positions.AsSpan(
-            Offset(particle),
+            Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension);
 
     /// <summary>Exposes the velocity coordinates of a particle.</summary>
@@ -107,7 +107,7 @@ public sealed class PsoSwarmBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the velocity coordinates of a particle.
     public Span<double> GetVelocity(int particle) =>
         _velocities.AsSpan(
-            Offset(particle),
+            Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension);
 
     /// <summary>Obtains the personal-best position recorded for a particle.</summary>
@@ -117,7 +117,7 @@ public sealed class PsoSwarmBuffers
     public Span<double> GetPersonalBestPosition(
         int particle) => // Index of the particle being processed.
         _personalBestPositions.AsSpan(
-            Offset(particle),
+            Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension);
 
     /// <summary>Exposes the current coordinates of a particle.</summary>
@@ -127,7 +127,7 @@ public sealed class PsoSwarmBuffers
     public ReadOnlySpan<double> GetPositionReadOnly(
         int particle) => // The zero-based index of the particle.
         _positions.AsSpan(
-            Offset(particle),
+            Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension);
 
     /// <summary>Exposes the velocity coordinates of a particle without granting writes.</summary>
@@ -137,7 +137,7 @@ public sealed class PsoSwarmBuffers
     public ReadOnlySpan<double> GetVelocityReadOnly(
         int particle) => // The zero-based index of the particle.
         _velocities.AsSpan(
-            Offset(particle),
+            Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension);
 
     /// <summary>Exposes the best historical coordinates of a particle.</summary>
@@ -148,16 +148,16 @@ public sealed class PsoSwarmBuffers
         GetPersonalBestPositionReadOnly(
             int particle) => // The zero-based index of the particle.
         _personalBestPositions.AsSpan(
-            Offset(particle),
+            Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private int Offset(int particle)
     { // Prepare the local state needed to produce the result of Offset.
-        if ((uint)particle >= (uint)SwarmSize)
+        if ((uint)particle >= (uint)SwarmSize) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(particle));
+                nameof(particle)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
         return particle * Dimension;

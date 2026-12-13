@@ -31,7 +31,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.MemoryBased | // Advertise the algorithm's use of retained search history.
-                MetaheuristicMechanism.Adaptive,
+                MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
@@ -73,7 +73,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
-                "Novel Global Harmony Search requires ISpanContinuousOptimizationProblem.");
+                "Novel Global Harmony Search requires ISpanContinuousOptimizationProblem."); // Supply this fixed value at argument 1 of NotSupportedException.
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace =
@@ -85,7 +85,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Novel Global Harmony Search requires a positive search-space dimension.");
+                "Novel Global Harmony Search requires a positive search-space dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
         int harmonyMemorySize =
@@ -135,15 +135,15 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         { // Process the current item selected by the i index.
             searchSpace.Sample(
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
-                harmonyMemory[i]);
+                harmonyMemory[i]); // Pass the selected entry from harmonyMemory to Sample.
 
             objectiveValues[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                    harmonyMemory[i],
+                    harmonyMemory[i], // Pass the selected entry from harmonyMemory to Evaluate.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
-                objectiveValues[i]);
+                objectiveValues[i]); // Pass the selected entry from objectiveValues to RequireFiniteObjective.
 
             StoppingDecision initializationStop =
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
@@ -197,8 +197,8 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
             int mutatedCoordinates =
                 ImproviseHarmony( // Compute mutated coordinates from the inputs supplied in the following call.
-                    harmonyMemory[bestIndex],
-                    harmonyMemory[worstIndex],
+                    harmonyMemory[bestIndex], // Pass the selected entry from harmonyMemory to ImproviseHarmony.
+                    harmonyMemory[worstIndex], // Pass the selected entry from harmonyMemory to ImproviseHarmony.
                     improvisedHarmony,
                     parameters.MutationProbability, // Use the configured mutation probability for this operation.
                     searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
@@ -277,17 +277,17 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         } // Finish the current indexed update before advancing improvisation.
 
         return context.Complete( // Finalize the run using the stop decision and state supplied below.
-            StoppingDecision.Stop(
+            StoppingDecision.Stop( // Use the value computed by Stop as an input to Complete.
                 "MaximumNovelGlobalHarmonySearchImprovisations",
                 "The configured Novel Global Harmony Search improvisation limit was reached."),
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
     private static int ImproviseHarmony(
-        ReadOnlySpan<double> bestHarmony,
-        ReadOnlySpan<double> worstHarmony,
-        Span<double> destination,
-        double mutationProbability,
+        ReadOnlySpan<double> bestHarmony, // Receive the best harmony through the ReadOnlySpan<double> contract.
+        ReadOnlySpan<double> worstHarmony, // Receive the worst harmony through the ReadOnlySpan<double> contract.
+        Span<double> destination, // Receive the destination through the Span<double> contract.
+        double mutationProbability, // Receive the mutation probability through the double contract.
         IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of ImproviseHarmony.
@@ -310,41 +310,41 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 upperBounds[coordinate];
 
             double reflectedBest =
-                (2.0 * bestHarmony[coordinate]) -
-                worstHarmony[coordinate];
+                (2.0 * bestHarmony[coordinate]) - // Use this value as the starting value of the difference.
+                worstHarmony[coordinate]; // Subtract this value from the first term.
 
-            if (reflectedBest > upper)
+            if (reflectedBest > upper) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 reflectedBest =
                     upper;
             } // Finish the selected case before the common continuation.
             else if (reflectedBest < lower)
-            {
+            { // Keep the work that depends on this condition within the guarded path.
                 reflectedBest =
                     lower;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             double value =
-                worstHarmony[coordinate] +
-                (random.NextDouble() *
-                 (reflectedBest -
-                  worstHarmony[coordinate]));
+                worstHarmony[coordinate] + // Include this value in the accumulated sum.
+                (random.NextDouble() * // Include this value in the accumulated sum.
+                 (reflectedBest - // Use this value as a factor in the product.
+                  worstHarmony[coordinate])); // Subtract this value from the first term.
 
-            if (random.NextDouble() <=
-                mutationProbability)
-            {
+            if (random.NextDouble() <= // Enter this case when the value reaches the lower side of the comparison boundary.
+                mutationProbability) // Use the mutation probability on the right side of the range comparison.
+            { // Keep the work that depends on this condition within the guarded path.
                 value =
                     lower + // Include the lower bound as an additive contribution.
-                    (random.NextDouble() *
-                     (upper - lower));
+                    (random.NextDouble() * // Include this value in the accumulated sum.
+                     (upper - lower)); // Use this value as a factor in the product.
 
                 mutatedCoordinates++;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
 
             if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                    "Novel Global Harmony Search produced a non-finite coordinate.");
+                    "Novel Global Harmony Search produced a non-finite coordinate."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Keep the validation failure inside the guard condition.
 
             destination[coordinate] = // Store this step's value in the selected entry of destination.
@@ -395,10 +395,10 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
     private static void RequireFiniteObjective(
         double objective) // Use the objective value supplied by the caller.
     { // Limit intermediate state for RequireFiniteObjective to the current operation.
-        if (!double.IsFinite(objective))
+        if (!double.IsFinite(objective)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "Novel Global Harmony Search requires finite objective values.");
+                "Novel Global Harmony Search requires finite objective values."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Keep the validation failure inside the guard condition.
     } // Return control to the caller after RequireFiniteObjective completes.
 } // End the scope of the members that make up NovelGlobalHarmonySearchOptimizer.

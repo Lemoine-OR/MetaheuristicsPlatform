@@ -24,14 +24,14 @@ public sealed class IngberVeryFastCoolingSchedule :
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(dimension));
+                nameof(dimension)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        if (!double.IsFinite(c) ||
+        if (!double.IsFinite(c) || // Reject the invalid input or state before the remaining operation can use it.
             c <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(c));
+                nameof(c)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Dimension = dimension;
@@ -63,9 +63,9 @@ public sealed class IngberVeryFastCoolingSchedule :
                 1.0 / Dimension);
 
         return
-            context.InitialTemperature *
-            Math.Exp(
-                -C *
-                exponent);
+            context.InitialTemperature * // Use this value as a factor in the product.
+            Math.Exp( // Use this value as a factor in the product.
+                -C * // Use this value as a factor in the product.
+                exponent); // Use the exponent as a factor in the product.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up IngberVeryFastCoolingSchedule.

@@ -25,13 +25,13 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     public TsallisStarioloGeneralizedCoolingSchedule( // Initializes the component with the supplied settings.
         double visitingQ) // Generalized visiting coefficient used to compute temperature.
     { // Establish the initial state of TsallisStarioloGeneralizedCoolingSchedule.
-        if (!double.IsFinite(visitingQ) ||
+        if (!double.IsFinite(visitingQ) || // Reject the invalid input or state before the remaining operation can use it.
             visitingQ < 1.0 ||
             visitingQ >= 3.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(visitingQ),
-                "The implemented Tsallis-Stariolo visiting-q range is 1 <= q < 3.");
+                nameof(visitingQ), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
+                "The implemented Tsallis-Stariolo visiting-q range is 1 <= q < 3."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         VisitingQ =
@@ -52,40 +52,40 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
     { // Resolve the requested value from the available inputs and state.
         double artificialTime =
-            context.CompletedTemperatureLevels +
-            1.0;
+            context.CompletedTemperatureLevels + // Include this value in the accumulated sum.
+            1.0; // Include this value in the accumulated sum.
 
         double qMinusOne =
-            VisitingQ -
-            1.0;
+            VisitingQ - // Use the visiting q as the starting value of the difference.
+            1.0; // Subtract this value from the first term.
 
-        if (Math.Abs(qMinusOne) <=
-            LogarithmicLimitTolerance)
-        {
+        if (Math.Abs(qMinusOne) <= // Enter this case when the value reaches the lower side of the comparison boundary.
+            LogarithmicLimitTolerance) // Use the logarithmic limit tolerance on the right side of the range comparison.
+        { // Resolve this case immediately instead of running the rest of the operation.
             return
-                context.InitialTemperature *
-                Math.Log(2.0) /
-                Math.Log(
-                    1.0 +
-                    artificialTime);
-        }
+                context.InitialTemperature * // Use this value as a factor in the product.
+                Math.Log(2.0) / // Use this value as a factor in the product.
+                Math.Log( // Use this denominator to scale the numerator.
+                    1.0 + // Include this value in the accumulated sum.
+                    artificialTime); // Include the artificial time in the accumulated sum.
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double numerator =
             Math.Pow( // Apply the specified exponent to the supplied base.
-                2.0,
+                2.0, // Use this fixed numeric input at argument 1 of Pow.
                 qMinusOne) -
-            1.0;
+            1.0; // Subtract this value from the first term.
 
         double denominator =
             Math.Pow( // Apply the specified exponent to the supplied base.
-                1.0 +
-                artificialTime,
+                1.0 + // Include this value in the accumulated sum.
+                artificialTime, // Include the artificial time in the accumulated sum.
                 qMinusOne) -
-            1.0;
+            1.0; // Subtract this value from the first term.
 
         return
-            context.InitialTemperature *
-            numerator /
-            denominator;
+            context.InitialTemperature * // Use this value as a factor in the product.
+            numerator / // Use the numerator as a factor in the product.
+            denominator; // Use this denominator to scale the numerator.
     } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up TsallisStarioloGeneralizedCoolingSchedule.

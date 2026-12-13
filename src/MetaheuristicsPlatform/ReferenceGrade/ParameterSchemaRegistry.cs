@@ -18,17 +18,17 @@ public sealed record ReferenceParameterDescriptor(
     /// <summary>Checks the declared parameter metadata for consistency.</summary>
     public void Validate() // Checks the declared parameter metadata for consistency.
     { // Check the preconditions handled by Validate.
-        if (string.IsNullOrWhiteSpace(Name) ||
-            string.IsNullOrWhiteSpace(TypeName) ||
-            string.IsNullOrWhiteSpace(Description))
+        if (string.IsNullOrWhiteSpace(Name) || // Reject the invalid input or state before the remaining operation can use it.
+            string.IsNullOrWhiteSpace(TypeName) || // Allow this alternative condition to satisfy the check.
+            string.IsNullOrWhiteSpace(Description)) // Allow this alternative condition to satisfy the check.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Parameter schema fields must not be empty.");
+                "Parameter schema fields must not be empty."); // Supply this fixed value at argument 1 of ArgumentException.
 
-        if (Minimum is not null &&
-            Maximum is not null &&
+        if (Minimum is not null && // Reject the invalid input or state before the remaining operation can use it.
+            Maximum is not null && // Require this additional condition before taking the guarded path.
             Minimum > Maximum)
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Parameter minimum must not exceed maximum.");
+                "Parameter minimum must not exceed maximum."); // Supply this fixed value at argument 1 of ArgumentException.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ReferenceParameterDescriptor.
 
@@ -48,25 +48,25 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
         string algorithmId, // The identifier associated with the algorithm.
         IEnumerable<ReferenceParameterDescriptor> descriptors) // The parameter descriptors registered for the algorithm.
     { // Limit intermediate state for Register to the current operation.
-        if (string.IsNullOrWhiteSpace(algorithmId))
+        if (string.IsNullOrWhiteSpace(algorithmId)) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Algorithm ID must not be empty.",
-                nameof(algorithmId));
+                "Algorithm ID must not be empty.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(algorithmId)); // Use the value computed by nameof as an input to ArgumentException.
 
         ArgumentNullException.ThrowIfNull(descriptors);
 
         ReferenceParameterDescriptor[] items = descriptors.ToArray();
-        foreach (ReferenceParameterDescriptor item in items)
+        foreach (ReferenceParameterDescriptor item in items) // Process each item from the supplied sequence.
             item.Validate();
 
-        if (items.Select(x => x.Name).Distinct(StringComparer.Ordinal).Count() != items.Length)
+        if (items.Select(x => x.Name).Distinct(StringComparer.Ordinal).Count() != items.Length) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
-                "Parameter names must be unique within one algorithm schema.",
-                nameof(descriptors));
+                "Parameter names must be unique within one algorithm schema.", // Supply this fixed value at argument 1 of ArgumentException.
+                nameof(descriptors)); // Use the value computed by nameof as an input to ArgumentException.
 
-        if (!_schemas.TryAdd(algorithmId.Trim(), items))
+        if (!_schemas.TryAdd(algorithmId.Trim(), items)) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
-                "A parameter schema is already registered for this stable algorithm ID.");
+                "A parameter schema is already registered for this stable algorithm ID."); // Supply this fixed value at argument 1 of InvalidOperationException.
     } // Return control to the caller after Register completes.
 
     /// <summary>Looks up the parameter schema associated with an algorithm identifier.</summary>
@@ -74,9 +74,9 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
     /// <returns>The descriptors for the requested algorithm.</returns>
     public IReadOnlyList<ReferenceParameterDescriptor> Get(string algorithmId) // Looks up the parameter schema associated with an algorithm identifier.
     { // Resolve the requested value from the available inputs and state.
-        if (!_schemas.TryGetValue(algorithmId, out IReadOnlyList<ReferenceParameterDescriptor>? schema))
-            throw new KeyNotFoundException(
-                "No parameter schema is registered for this stable algorithm ID.");
+        if (!_schemas.TryGetValue(algorithmId, out IReadOnlyList<ReferenceParameterDescriptor>? schema)) // Reject the invalid input or state before the remaining operation can use it.
+            throw new KeyNotFoundException( // Stop this path and report the exception instead of returning a partial result.
+                "No parameter schema is registered for this stable algorithm ID."); // Supply this fixed value at argument 1 of KeyNotFoundException.
 
         return schema; // Pass the resulting schema back to the caller.
     } // End the lookup after resolving the requested value or its failure path.

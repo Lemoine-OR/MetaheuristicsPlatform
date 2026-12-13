@@ -20,9 +20,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         var equal = new IteratedGreedyAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 10.0, 10.0);
 
-        Assert.True(policy.ShouldAccept(in improving, random));
-        Assert.False(policy.ShouldAccept(in equal, random));
-        Assert.Equal(0, random.NextDoubleCalls);
+        Assert.True(policy.ShouldAccept(in improving, random)); // Require the predicate for this scenario to hold.
+        Assert.False(policy.ShouldAccept(in equal, random)); // Require the predicate for this rejection case to be false.
+        Assert.Equal(0, random.NextDoubleCalls); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -32,8 +32,8 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         var candidate = new IteratedGreedyAcceptanceContext(
             OptimizationSense.Minimize, 1, 10.0, 12.0, 10.0);
 
-        Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10)));
-        Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20)));
+        Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10))); // Require the predicate for this scenario to hold.
+        Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20))); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -43,9 +43,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         var candidate = new IteratedGreedyAcceptanceContext(
             OptimizationSense.Maximize, 1, 10.0, 8.0, 10.0);
 
-        Assert.Equal(2.0, candidate.Degradation);
-        Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10)));
-        Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20)));
+        Assert.Equal(2.0, candidate.Degradation); // Compare the observed result with the fixture's expectation.
+        Assert.True(policy.ShouldAccept(in candidate, new FixedRandomSource(0.10))); // Require the predicate for this scenario to hold.
+        Assert.False(policy.ShouldAccept(in candidate, new FixedRandomSource(0.20))); // Require the predicate for this rejection case to be false.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -69,9 +69,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(9, result.BestSolution);
-        Assert.Equal(new[] { "destroy:2", "construct:2" }, trace);
-        Assert.Equal("MaximumIteratedGreedyIterations", result.StopDecision.Criterion);
+        Assert.Equal(9, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(new[] { "destroy:2", "construct:2" }, trace); // Compare the observed result with the fixture's expectation.
+        Assert.Equal("MaximumIteratedGreedyIterations", result.StopDecision.Criterion); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -94,8 +94,8 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(10, result.BestSolution);
-        Assert.Equal(10.0, result.BestFitness);
+        Assert.Equal(10, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(10.0, result.BestFitness); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -114,7 +114,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(9, result.BestSolution);
+        Assert.Equal(9, result.BestSolution); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -139,8 +139,8 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-        Assert.Equal(7, result.BestSolution);
-        Assert.Equal(2, localSearch.Invocations);
+        Assert.Equal(7, result.BestSolution); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(2, localSearch.Invocations); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -151,10 +151,10 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             MetaheuristicAlgorithmIds.IteratedGreedy); // Read the observed result to compare against the expectation.
 
         var entry = MetaheuristicCatalog.GetRequired(
-            MetaheuristicAlgorithmIds.IteratedGreedy);
+            MetaheuristicAlgorithmIds.IteratedGreedy); // Use MetaheuristicAlgorithmIds's iterated greedy as an input to GetRequired.
 
-        Assert.True(entry.RequiresComposition);
-        Assert.Equal("10.1016/j.ejor.2005.12.009", entry.Doi);
+        Assert.True(entry.RequiresComposition); // Require the predicate for this scenario to hold.
+        Assert.Equal("10.1016/j.ejor.2005.12.009", entry.Doi); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -186,7 +186,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
         public double Evaluate(int solution)
         { // Prepare the local state needed to produce the result of Evaluate.
             if (solution < 0) // Handle a negative value for the solution representation.
-                throw new InvalidOperationException("A partial solution was evaluated.");
+                throw new InvalidOperationException("A partial solution was evaluated."); // Stop this path and report the exception instead of returning a partial result.
 
             return solution; // Return the solution representation to the caller.
         } // End Evaluate after resolving its result or failure path.
@@ -216,7 +216,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
             _trace.Add($"destroy:{destructionSize}");
-            partialSolution -= destructionSize;
+            partialSolution -= destructionSize; // Remove this contribution from the partial solution.
             return destructionSize; // Pass the resulting destruction size back to the caller.
         } // End Destroy after resolving its result or failure path.
     } // End the fixture scope for RecordingDestruction.
@@ -229,12 +229,12 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
 
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
             _trace.Add($"construct:{removedComponents}");
-            partialSolution += removedComponents - 1;
+            partialSolution += removedComponents - 1; // Accumulate this contribution in the partial solution.
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for ImprovingConstruction.
 
@@ -242,11 +242,11 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Keep scenario setup and checks for WorseningConstruction together.
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
-            partialSolution += removedComponents + 2;
+            partialSolution += removedComponents + 2; // Accumulate this contribution in the partial solution.
         } // Return control to the caller after Reconstruct completes.
     } // End the fixture scope for WorseningConstruction.
 
@@ -267,7 +267,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     { // Keep scenario setup and checks for SentinelConstruction together.
         public void Reconstruct(
             ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
-            in int removedComponents,
+            in int removedComponents, // Receive the removed components through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Limit intermediate state for Reconstruct to the current operation.
@@ -293,9 +293,9 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
                 fitness, // Pass the fitness data to LocalSearchProcedureResult.
-                1,
-                false,
-                StoppingDecision.Continue("TestLocalSearch"));
+                1, // Supply this fixed value at argument 2 of LocalSearchProcedureResult.
+                false, // Supply this fixed value at argument 3 of LocalSearchProcedureResult.
+                StoppingDecision.Continue("TestLocalSearch")); // Use the value computed by Continue as an input to LocalSearchProcedureResult.
         } // End Improve after resolving its result or failure path.
     } // End the fixture scope for DecrementLocalSearch.
 

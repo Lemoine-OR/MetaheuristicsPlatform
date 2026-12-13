@@ -32,11 +32,11 @@ public sealed class ThresholdAcceptancePolicy :
     public void SetThreshold( // Updates the active non-negative threshold.
         double threshold) // Use the decision threshold supplied by the caller.
     { // Limit intermediate state for SetThreshold to the current operation.
-        if (!double.IsFinite(threshold) ||
+        if (!double.IsFinite(threshold) || // Reject the invalid input or state before the remaining operation can use it.
             threshold < 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(threshold));
+                nameof(threshold)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         Threshold =
@@ -51,20 +51,20 @@ public sealed class ThresholdAcceptancePolicy :
     { // Prepare the local state needed to produce the result of ShouldAccept.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (context.Quality !=
+        if (context.Quality != // Handle the case where the compared values differ.
             TrajectoryTransitionQuality.Worsening)
-        {
+        { // Resolve this case immediately instead of running the rest of the operation.
             return true;
-        }
+        } // Continue into the remaining work only when this early-return condition does not hold.
 
         double degradation =
             TrajectoryObjectiveComparison.ComputeDegradation( // Compute degradation from the inputs supplied in the following call.
                 context.Sense, // Pass the configured optimization direction to ComputeDegradation.
-                context.CurrentObjective,
-                context.CandidateObjective);
+                context.CurrentObjective, // Use context's current objective as an input to ComputeDegradation.
+                context.CandidateObjective); // Use context's candidate objective as an input to ComputeDegradation.
 
         return
-            degradation <=
-            Threshold;
+            degradation <= // Use the degradation on the left side of the range comparison.
+            Threshold; // Use the threshold on the right side of the range comparison.
     } // End ShouldAccept after resolving its result or failure path.
 } // End the scope of the members that make up ThresholdAcceptancePolicy.

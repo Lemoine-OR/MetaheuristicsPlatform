@@ -21,37 +21,37 @@ public static class DeRandomDistributions
     { // Draw the values required by the sampling operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (!double.IsFinite(mean))
+        if (!double.IsFinite(mean)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(mean));
+                nameof(mean)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(standardDeviation) ||
+        if (!double.IsFinite(standardDeviation) || // Reject the invalid input or state before the remaining operation can use it.
             standardDeviation <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(standardDeviation));
+                nameof(standardDeviation)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         double u1;
 
         do
         { // Attempt the work before checking whether another pass is needed.
-            u1 = random.NextDouble();
+            u1 = random.NextDouble(); // Replace the u1 with the value returned by NextDouble.
         } // Evaluate the continuation rule after completing this attempt.
         while (u1 <= double.Epsilon);
 
         double u2 =
-            random.NextDouble();
+            random.NextDouble(); // Draw the stochastic input from the current random source.
 
         double radius =
             Math.Sqrt( // Take the square root of the expression assembled below.
                 -2.0 * Math.Log(u1));
 
         double z =
-            radius *
-            Math.Cos(
+            radius * // Use the radius as a factor in the product.
+            Math.Cos( // Use this value as a factor in the product.
                 2.0 * Math.PI * u2);
 
         return
@@ -72,26 +72,26 @@ public static class DeRandomDistributions
     { // Draw the values required by the sampling operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-        if (!double.IsFinite(location))
+        if (!double.IsFinite(location)) // Reject the invalid input or state before the remaining operation can use it.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(location));
+                nameof(location)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        if (!double.IsFinite(scale) ||
+        if (!double.IsFinite(scale) || // Reject the invalid input or state before the remaining operation can use it.
             scale <= 0.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
-                nameof(scale));
+                nameof(scale)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
         double u =
-            random.NextDouble();
+            random.NextDouble(); // Draw the stochastic input from the current random source.
 
         return
-            location +
-            scale *
-            Math.Tan(
+            location + // Include the location in the accumulated sum.
+            scale * // Use the scale as a factor in the product.
+            Math.Tan( // Use this value as a factor in the product.
                 Math.PI * (u - 0.5));
     } // End the sampling operation with the resulting value or output slots.
 } // End the scope of the members that make up DeRandomDistributions.

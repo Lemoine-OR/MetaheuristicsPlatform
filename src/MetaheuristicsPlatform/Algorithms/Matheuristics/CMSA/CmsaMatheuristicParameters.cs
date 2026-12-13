@@ -21,11 +21,11 @@ public sealed class CmsaMatheuristicParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
-        if (ConstructionsPerIteration <= 0)
-            throw new ArgumentOutOfRangeException(nameof(ConstructionsPerIteration));
-        if (MaximumAge <= 0)
-            throw new ArgumentOutOfRangeException(nameof(MaximumAge));
-        if (NodeLimit <= 0)
-            throw new ArgumentOutOfRangeException(nameof(NodeLimit));
+        if (ConstructionsPerIteration <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(ConstructionsPerIteration)); // Stop this path and report the exception instead of returning a partial result.
+        if (MaximumAge <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(MaximumAge)); // Stop this path and report the exception instead of returning a partial result.
+        if (NodeLimit <= 0) // Reject the invalid input or state before the remaining operation can use it.
+            throw new ArgumentOutOfRangeException(nameof(NodeLimit)); // Stop this path and report the exception instead of returning a partial result.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up CmsaMatheuristicParameters.

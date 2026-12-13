@@ -8,21 +8,21 @@ public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that
     public void Evaluate_ReturnsGreen_WhenAllReferenceContractsAreSatisfied()
     { // Set up the input and exercise the contract under test.
         var provenance = new ScientificProvenanceRecord(
-            "algorithm-id", "0.173.0", "10.1000/example",
-            "mechanism-preserving-platform-adaptation",
-            "The literature mechanism is preserved while lifecycle integration is adapted explicitly.");
+            "algorithm-id", "0.173.0", "10.1000/example", // Supply this fixed value at argument 1 of ScientificProvenanceRecord.
+            "mechanism-preserving-platform-adaptation", // Supply this fixed value at argument 4 of ScientificProvenanceRecord.
+            "The literature mechanism is preserved while lifecycle integration is adapted explicitly."); // Supply this fixed value at argument 5 of ScientificProvenanceRecord.
         var reproducibility = new ReproducibilityManifest(
-            "algorithm-id", "0.173.0", 7UL,
-            "params", "dataset", provenance.ComputeFingerprint(), "net10.0");
+            "algorithm-id", "0.173.0", 7UL, // Supply this fixed value at argument 1 of ReproducibilityManifest.
+            "params", "dataset", provenance.ComputeFingerprint(), "net10.0"); // Supply this fixed value at argument 4 of ReproducibilityManifest.
         ParameterSchemaRegistry registry = new();
         registry.Register(
             "algorithm-id",
             new[] { new ReferenceParameterDescriptor("iterations", "System.Int32", "10", "Maximum iterations.", 1, 100) });
         var protocol = new BenchmarkProtocol(
-            "protocol", "dataset", new ulong[] { 7 }, 0, 1, TimeSpan.FromSeconds(10));
+            "protocol", "dataset", new ulong[] { 7 }, 0, 1, TimeSpan.FromSeconds(10)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
         var composition = new CrossFamilyCompositionContract(
             new[] { new ReferenceCompositionNode("search", "algorithm-id", ReferenceCompositionRole.PrimarySearch) },
-            Array.Empty<ReferenceCompositionEdge>());
+            Array.Empty<ReferenceCompositionEdge>()); // Use the value computed by Empty as an input to CrossFamilyCompositionContract.
         ReferenceRandomStreamTrace trace = new(7UL);
         trace.DeriveSeed("main");
         var references = new[]
@@ -35,10 +35,10 @@ public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that
                 provenance, reproducibility, registry, protocol,
                 composition, trace, references));
 
-        Assert.True(report.IsGreen);
-        Assert.Equal(7, report.Checks.Count);
-        Assert.Equal(64, report.ProvenanceFingerprint.Length);
-        Assert.Equal(64, report.ReproducibilityFingerprint.Length);
-        Assert.Equal(64, report.ReferenceFingerprint.Length);
+        Assert.True(report.IsGreen); // Require the predicate for this scenario to hold.
+        Assert.Equal(7, report.Checks.Count); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(64, report.ProvenanceFingerprint.Length); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(64, report.ReproducibilityFingerprint.Length); // Compare the observed result with the fixture's expectation.
+        Assert.Equal(64, report.ReferenceFingerprint.Length); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ReferenceGradeStabilityGateTests.

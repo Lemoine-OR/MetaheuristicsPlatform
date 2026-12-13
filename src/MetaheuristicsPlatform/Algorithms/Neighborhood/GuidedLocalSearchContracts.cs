@@ -46,17 +46,17 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
     /// </summary>
     bool TryEvaluateCandidatePenaltySum(
         in TSolution solution, // Inspect the current solution without replacing the caller's value.
-        long currentPenaltySum,
-        in TMove move,
+        long currentPenaltySum, // Receive the current penalty sum through the long contract.
+        in TMove move, // Receive the move through the TMove contract.
         IReadOnlyDictionary<TFeature, int> penalties, // Use the penalties tracked by the search supplied by the caller.
         out long candidatePenaltySum); // Return the candidate penalty sum through this output parameter.
 } // End the scope of the members that make up IGuidedLocalSearchPenaltyDeltaEvaluator.
 
 /// <summary>Observable state exposed to common stopping criteria during Guided Local Search.</summary>
 public readonly record struct GuidedLocalSearchState(
-    int PenaltyUpdates,
-    long AcceptedMoves,
-    int DistinctPenalizedFeatures,
-    long TotalPenaltyIncrements,
-    double CurrentObjective,
-    double CurrentAugmentedObjective);
+    int PenaltyUpdates, // Receive the penalty updates through the int contract.
+    long AcceptedMoves, // Receive the accepted moves through the long contract.
+    int DistinctPenalizedFeatures, // Receive the distinct penalized features through the int contract.
+    long TotalPenaltyIncrements, // Receive the total penalty increments through the long contract.
+    double CurrentObjective, // Receive the current objective through the double contract.
+    double CurrentAugmentedObjective); // Receive the current augmented objective through the double contract.

@@ -19,7 +19,7 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
 
     /// <summary>Creates a delegate-backed generator.</summary>
     public DelegateNeighborhoodSearchInitialSolutionGenerator( // Creates a delegate-backed generator.
-        Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory)
+        Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> factory) // Receive the factory through the Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> contract.
     { // Establish the initial state of DelegateNeighborhoodSearchInitialSolutionGenerator.
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
     } // Complete DelegateNeighborhoodSearchInitialSolutionGenerator construction after its initialization steps.
@@ -100,8 +100,8 @@ public readonly struct LocalSearchProcedureResult // Result returned by a reusab
     public LocalSearchProcedureResult( // Creates a local-search procedure result.
         double fitness, // Use the fitness data supplied by the caller.
         long acceptedMoves, // Use the accepted-move count supplied by the caller.
-        bool localOptimum,
-        StoppingDecision stoppingDecision)
+        bool localOptimum, // Receive the local optimum through the bool contract.
+        StoppingDecision stoppingDecision) // Receive the stopping decision through the StoppingDecision contract.
     { // Establish the initial state of LocalSearchProcedureResult.
         Fitness = fitness;
         AcceptedMoves = acceptedMoves;

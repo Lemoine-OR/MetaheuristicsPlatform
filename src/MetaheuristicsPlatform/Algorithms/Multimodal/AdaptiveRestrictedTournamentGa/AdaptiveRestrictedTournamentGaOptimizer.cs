@@ -59,8 +59,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         double mutationProbability =
             parameters.MutationProbability < 0.0 // Resolve mutation probability using the condition that selects the appropriate value.
-                ? 1.0 / problem.SearchSpace.Dimension
-                : parameters.MutationProbability;
+                ? 1.0 / problem.SearchSpace.Dimension // Use this value when the preceding condition holds.
+                : parameters.MutationProbability; // Use this alternative when the preceding condition fails.
 
         for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations; // Keep this pass within the range ending at parameters.MaximumGenerations.
@@ -74,7 +74,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         population.Count, // Use this as the first value in the min comparison.
                         (int)Math.Ceiling( // Compare against this second value before choosing the min.
-                            population.Count *
+                            population.Count * // Use this value as a factor in the product.
                             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 0.1, // Use this as the first value in the max comparison.
                                 MultimodalToolkit.MedianNearestNeighborDistance( // Compare against this second value before choosing the max.
@@ -92,8 +92,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
                 double[] child =
                     MultimodalToolkit.SbxChild( // Compute child from the inputs supplied in the following call.
-                        first.Position,
-                        second.Position,
+                        first.Position, // Use first's position as an input to SbxChild.
+                        second.Position, // Use second's position as an input to SbxChild.
                         problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                         random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
@@ -115,12 +115,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 int competitor =
                     AdaptiveRestrictedCompetitor( // Compute competitor from the inputs supplied in the following call.
                         population, // Pass the parent population to AdaptiveRestrictedCompetitor.
-                        offspring.Position,
+                        offspring.Position, // Use offspring's position as an input to AdaptiveRestrictedCompetitor.
                         window,
                         random); // Pass the caller's random stream to AdaptiveRestrictedCompetitor.
 
                 if (MultimodalToolkit.Better(
-                        offspring.Objective,
+                        offspring.Objective, // Use offspring's objective as an input to Better.
                         population[competitor].Objective,
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
                     population[competitor] = offspring; // Write the indexed entry from the parent population into its indexed slot.
@@ -128,7 +128,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult( // Package this path's result using MultimodalOptimizationResult.
-            MultimodalToolkit.ExtractDistinctOptima(
+            MultimodalToolkit.ExtractDistinctOptima( // Use the value computed by ExtractDistinctOptima as an input to MultimodalOptimizationResult.
                 population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.NicheRadius, // Use the configured niche radius for this operation.
@@ -140,8 +140,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
     private static int AdaptiveRestrictedCompetitor(
         IReadOnlyList<MultimodalCandidate> population, // Use the parent population supplied by the caller.
-        ReadOnlySpan<double> offspring,
-        int window,
+        ReadOnlySpan<double> offspring, // Receive the offspring through the ReadOnlySpan<double> contract.
+        int window, // Receive the window through the int contract.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the local state needed to produce the result of AdaptiveRestrictedCompetitor.
         int best = // Compute the best solution retained so far once for the operations that follow.
@@ -155,18 +155,18 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         for (int i = 1; i < window; i++)
         { // Process the current item selected by the i index.
             int index =
-                random.NextInt32(population.Count);
+                random.NextInt32(population.Count); // Draw an integer from the current random source.
 
             double distance = // Compute the computed distance once for the operations that follow.
                 MultimodalToolkit.Distance( // Compute the computed distance using the operation and inputs below.
                     population[index].Position,
                     offspring);
 
-            if (distance < bestDistance)
-            {
+            if (distance < bestDistance) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 bestDistance = distance;
                 best = index; // Update the best solution retained so far for the current search step.
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
         return best; // Return the best solution retained so far to the caller.

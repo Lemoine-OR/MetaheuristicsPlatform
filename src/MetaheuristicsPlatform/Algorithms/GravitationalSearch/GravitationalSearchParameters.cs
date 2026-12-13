@@ -21,10 +21,10 @@ public sealed class GravitationalSearchParameters : IMetaheuristicParameters
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
-        if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize));
-        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations));
-        if (!double.IsFinite(InitialGravitationalConstant) || InitialGravitationalConstant <= 0.0) throw new ArgumentOutOfRangeException(nameof(InitialGravitationalConstant));
-        if (!double.IsFinite(GravityDecay) || GravityDecay <= 0.0) throw new ArgumentOutOfRangeException(nameof(GravityDecay));
-        if (!double.IsFinite(DistanceEpsilon) || DistanceEpsilon <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistanceEpsilon));
+        if (PopulationSize < 2) throw new ArgumentOutOfRangeException(nameof(PopulationSize)); // Reject the invalid input or state before the remaining operation can use it.
+        if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(InitialGravitationalConstant) || InitialGravitationalConstant <= 0.0) throw new ArgumentOutOfRangeException(nameof(InitialGravitationalConstant)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(GravityDecay) || GravityDecay <= 0.0) throw new ArgumentOutOfRangeException(nameof(GravityDecay)); // Reject the invalid input or state before the remaining operation can use it.
+        if (!double.IsFinite(DistanceEpsilon) || DistanceEpsilon <= 0.0) throw new ArgumentOutOfRangeException(nameof(DistanceEpsilon)); // Reject the invalid input or state before the remaining operation can use it.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up GravitationalSearchParameters.

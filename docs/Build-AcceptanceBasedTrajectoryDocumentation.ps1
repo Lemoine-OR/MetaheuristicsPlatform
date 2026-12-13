@@ -17,7 +17,7 @@ function Write-Utf8File([string]$p,[string]$c) { # Define how the script writes 
 $catalogPath=Join-Path $Root "docs\acceptance-based-trajectory-catalog.json" # Resolve the input path used for the subsequent read or validation.
 $catalog=[System.IO.File]::ReadAllText($catalogPath,[System.Text.Encoding]::UTF8)|ConvertFrom-Json
 $componentDirectory=Join-Path $Site "components" # Resolve the destination for generated component documentation.
-New-Item -ItemType Directory -Force -Path $componentDirectory|Out-Null
+New-Item -ItemType Directory -Force -Path $componentDirectory|Out-Null # Prepare the requested file or directory before consumers access it.
 Copy-Item $catalogPath (Join-Path $Site "acceptance-based-trajectory-catalog.json") -Force # Stage a copy of the input artifact for the next build or validation step.
 
 $implementedCount=@($catalog.entries|Where-Object { [string]$_.status -eq "implemented" }).Count
@@ -80,4 +80,4 @@ foreach($id in @(
     } # Complete the actions selected by the expected content check.
 } # Complete the work for the current stable identifier before moving to the next item.
 
-Write-Host "Acceptance-based trajectory component documentation generated: $implementedCount implemented, $deferredCount reviewed/deferred." -ForegroundColor Green
+Write-Host "Acceptance-based trajectory component documentation generated: $implementedCount implemented, $deferredCount reviewed/deferred." -ForegroundColor Green # Emit the operation status to the runner log.

@@ -66,11 +66,11 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
         public bool MoveNext(out int component)
         { // Prepare the local state needed to produce the result of MoveNext.
             _i++;
-            if (_i <= 4)
-            {
+            if (_i <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 component = _i;
                 return true;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
             component = 0;
             return false;
         } // End MoveNext after resolving its result or failure path.

@@ -5,15 +5,15 @@ internal static class ReferenceDirectionUtilities
 { // Keep the implementation and owned state for ReferenceDirectionUtilities within this type.
     public static double[][] DasDennis(int objectives, int divisions)
     { // Prepare the local state needed to produce the result of DasDennis.
-        if (objectives < 2) throw new ArgumentOutOfRangeException(nameof(objectives));
-        if (divisions < 1) throw new ArgumentOutOfRangeException(nameof(divisions));
+        if (objectives < 2) throw new ArgumentOutOfRangeException(nameof(objectives)); // Reject the invalid input or state before the remaining operation can use it.
+        if (divisions < 1) throw new ArgumentOutOfRangeException(nameof(divisions)); // Reject the invalid input or state before the remaining operation can use it.
         List<double[]> result = new();
         int[] current = new int[objectives]; // Allocate storage for the incumbent solution before filling its entries.
         Generate(result, current, 0, divisions, divisions);
         return result.ToArray();
     } // End DasDennis after resolving its result or failure path.
     public static double[][] NormalizeObjectives(
-        IReadOnlyList<MoCandidate> candidates,
+        IReadOnlyList<MoCandidate> candidates, // Receive the candidates through the IReadOnlyList<MoCandidate> contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Prepare the local state needed to produce the result of NormalizeObjectives.
         int n = candidates.Count;
@@ -35,8 +35,8 @@ internal static class ReferenceDirectionUtilities
             for (int objective = 0; objective < m; objective++)
             { // Process the current item selected by the objective index.
                 translated[i][objective] = // Store this step's value in the selected entry of translated[i].
-                    MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective]) -
-                    ideal[objective];
+                    MultiobjectiveToolkit.Normalize(candidates[i].Objectives[objective], senses[objective]) - // Use this value as the starting value of the difference.
+                    ideal[objective]; // Subtract this value from the first term.
                 maxima[objective] = Math.Max(maxima[objective], translated[i][objective]); // Store this step's value in the selected entry of maxima.
             } // Finish the current indexed update before advancing objective.
         } // Finish the current indexed update before advancing i.
@@ -46,8 +46,8 @@ internal static class ReferenceDirectionUtilities
         return translated; // Pass the resulting translated back to the caller.
     } // End NormalizeObjectives after resolving its result or failure path.
     public static (int Reference, double Distance) Associate(
-        ReadOnlySpan<double> point,
-        IReadOnlyList<double[]> directions)
+        ReadOnlySpan<double> point, // Receive the point through the ReadOnlySpan<double> contract.
+        IReadOnlyList<double[]> directions) // Receive the directions through the IReadOnlyList<double[]> contract.
     { // Prepare the local state needed to produce the result of Associate.
         int bestReference = 0; // Keep the best reference available while comparing subsequent candidates.
         double bestDistance = double.PositiveInfinity; // Keep the best distance available while comparing subsequent candidates.
@@ -57,8 +57,8 @@ internal static class ReferenceDirectionUtilities
             double norm = 0.0;
             for (int objective = 0; objective < point.Length; objective++) // Visit each element of point in index order.
             { // Process the current item selected by the objective index.
-                dot += point[objective] * directions[reference][objective];
-                norm += directions[reference][objective] * directions[reference][objective];
+                dot += point[objective] * directions[reference][objective]; // Accumulate this contribution in the dot.
+                norm += directions[reference][objective] * directions[reference][objective]; // Accumulate this contribution in the norm.
             } // Finish the current indexed update before advancing objective.
             double scale = norm <= 0.0 ? 0.0 : dot / norm;
             double distance = 0.0; // Initialize the computed distance before accumulating contributions.
@@ -68,22 +68,22 @@ internal static class ReferenceDirectionUtilities
                 distance += delta * delta; // Accumulate this contribution in the computed distance.
             } // Finish the current indexed update before advancing objective.
             distance = Math.Sqrt(distance); // Update the computed distance for the current search step.
-            if (distance < bestDistance)
-            {
+            if (distance < bestDistance) // Enter this case when the value reaches the lower side of the comparison boundary.
+            { // Keep the work that depends on this condition within the guarded path.
                 bestDistance = distance;
                 bestReference = reference;
-            }
+            } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing reference.
         return (bestReference, bestDistance);
     } // End Associate after resolving its result or failure path.
     private static void Generate(
-        List<double[]> output,
+        List<double[]> output, // Receive the output through the List<double[]> contract.
         int[] current, // Use the incumbent solution supplied by the caller.
-        int index,
-        int remaining,
-        int divisions)
+        int index, // Receive the index through the int contract.
+        int remaining, // Receive the remaining through the int contract.
+        int divisions) // Receive the divisions through the int contract.
     { // Limit intermediate state for Generate to the current operation.
-        if (index == current.Length - 1)
+        if (index == current.Length - 1) // Apply the case that requires these values to match.
         { // Apply the case selected by the size of the inputs or current state.
             current[index] = remaining; // Write the indexed entry from the incumbent solution into its indexed slot.
             double[] vector = new double[current.Length];
