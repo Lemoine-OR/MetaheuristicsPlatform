@@ -23,6 +23,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     public int HubIndex { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "hub-and-spoke",
@@ -34,6 +35,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         References = new[] { PsoTopologyReferences.KennedyMendes2002 }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

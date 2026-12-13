@@ -33,6 +33,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     public int? Columns { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "toroidal-von-neumann",
@@ -47,6 +48,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

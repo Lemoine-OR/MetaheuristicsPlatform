@@ -34,6 +34,10 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
     public int MinimumTenure { get; }
     public int MaximumTenure { get; }
 
+    /// <summary>Selects the tenure for a tabu registration.</summary>
+    /// <param name="context">Move and trajectory information available to the policy.</param>
+    /// <param name="random">Run-owned source available for randomized tenure.</param>
+    /// <returns>The tenure expressed in search iterations.</returns>
     public int GetTenure(
         in TabuTenureContext context,
         IRandomSource random)

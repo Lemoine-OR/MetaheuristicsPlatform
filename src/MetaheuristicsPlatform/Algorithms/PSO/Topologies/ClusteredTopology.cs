@@ -37,6 +37,7 @@ public sealed class ClusteredTopology : IPsoTopology
     public int GatewaysPerAdjacentPair { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "clustered-general",
@@ -48,6 +49,7 @@ public sealed class ClusteredTopology : IPsoTopology
         References = new[] { PsoTopologyReferences.MendesKennedyNeves2004 }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

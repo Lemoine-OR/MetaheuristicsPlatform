@@ -25,6 +25,7 @@ public sealed class LundyMeesCoolingSchedule :
         Beta = beta;
     }
 
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         "lundy-mees-1986";
 

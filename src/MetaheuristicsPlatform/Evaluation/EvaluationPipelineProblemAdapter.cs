@@ -34,8 +34,11 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         Sense = sense;
     }
 
+    /// <summary>Gets the optimization sense.</summary>
     public OptimizationSense Sense { get; }
 
+    /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
+    /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
     public EvaluationCharacteristics
         EvaluationCharacteristics =>
         _pipeline.EvaluationCharacteristics;

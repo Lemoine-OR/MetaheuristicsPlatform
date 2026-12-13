@@ -15,6 +15,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class HajekLogarithmicCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
 {
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.Hajek1988;
 

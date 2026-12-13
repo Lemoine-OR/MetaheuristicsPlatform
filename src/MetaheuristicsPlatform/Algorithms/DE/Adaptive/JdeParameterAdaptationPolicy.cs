@@ -90,9 +90,11 @@ public sealed class JdeParameterAdaptationPolicy :
             crossoverAdaptationProbability;
     }
 
+    /// <summary>Gets the stable identifier of the adaptation policy.</summary>
     public string Id =>
         "jde-brest-2006";
 
+    /// <summary>Gets the adaptation strategy category.</summary>
     public DeParameterAdaptationKind Kind =>
         DeParameterAdaptationKind.SelfAdaptive;
 
@@ -107,6 +109,9 @@ public sealed class JdeParameterAdaptationPolicy :
     public DeControlParameters InitialParameters =>
         _initialParameters;
 
+    /// <summary>Initializes adaptation for a new run.</summary>
+    /// <param name="buffers">Workspace for target-specific control parameters.</param>
+    /// <param name="activePopulationSize">Number of active targets when the run starts.</param>
     public void Initialize(
         DeParameterBuffers buffers,
         int activePopulationSize)
@@ -131,6 +136,10 @@ public sealed class JdeParameterAdaptationPolicy :
         }
     }
 
+    /// <summary>Prepares control parameters for the active targets of the upcoming generation.</summary>
+    /// <param name="context">Generation state used by the adaptation policy.</param>
+    /// <param name="buffers">Workspace receiving the control parameters.</param>
+    /// <param name="randomStreams">Target-owned random streams available to the policy.</param>
     public void PrepareGeneration(
         in DeGenerationAdaptationContext context,
         DeParameterBuffers buffers,
@@ -193,6 +202,10 @@ public sealed class JdeParameterAdaptationPolicy :
         }
     }
 
+    /// <summary>Consumes selection feedback after a generation finishes.</summary>
+    /// <param name="context">State of the completed generation.</param>
+    /// <param name="buffers">Control-parameter workspace associated with this run.</param>
+    /// <param name="feedback">Selection feedback for the processed targets.</param>
     public void CompleteGeneration(
         in DeGenerationAdaptationContext context,
         DeParameterBuffers buffers,

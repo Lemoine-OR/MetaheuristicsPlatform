@@ -9,9 +9,13 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 public sealed class LinearDePopulationSizeReductionPolicy :
     IDePopulationSizePolicy
 {
+    /// <summary>Gets the stable identifier of the population-size policy.</summary>
     public string Id =>
         "linear-evaluation-budget";
 
+    /// <summary>Selects the target population size for the supplied run state.</summary>
+    /// <param name="context">Run state available to the population-size schedule.</param>
+    /// <returns>The target number of active candidates.</returns>
     public int GetTargetPopulationSize(
         in DePopulationSizeContext context)
     {

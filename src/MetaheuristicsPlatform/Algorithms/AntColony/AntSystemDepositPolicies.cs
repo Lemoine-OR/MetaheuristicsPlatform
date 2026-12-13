@@ -21,8 +21,10 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
         _deposit = deposit;
     }
 
+    /// <summary>Stable component identifier.</summary>
     public string Id => AntColonyComponentIds.ConstantDeposit;
 
+    /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
     public double GetDeposit(
         in TSolution solution,
         double objective,
@@ -51,8 +53,10 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
         _q = q;
     }
 
+    /// <summary>Stable component identifier.</summary>
     public string Id => AntColonyComponentIds.PositiveInverseObjectiveDeposit;
 
+    /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
     public double GetDeposit(
         in TSolution solution,
         double objective,

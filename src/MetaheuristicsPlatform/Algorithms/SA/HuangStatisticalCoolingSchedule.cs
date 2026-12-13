@@ -28,6 +28,7 @@ public sealed class HuangStatisticalCoolingSchedule :
 
     public double Lambda { get; }
 
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.HuangEtAl1986;
 

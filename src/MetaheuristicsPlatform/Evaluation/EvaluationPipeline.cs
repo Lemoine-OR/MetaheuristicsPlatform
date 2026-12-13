@@ -62,14 +62,21 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
         EvaluationCharacteristics = evaluationCharacteristics;
     }
 
+    /// <summary>Gets whether and how the pipeline propagates improvements back to the search representation.</summary>
     public ImprovementFeedbackMode FeedbackMode { get; }
 
+    /// <summary>Gets the concurrency capability, expected cost, and timing variability of candidate evaluation.</summary>
+    /// <remarks>Declare parallel support only when concurrent evaluations against this problem instance are safe.</remarks>
     public EvaluationCharacteristics
         EvaluationCharacteristics { get; }
 
     public bool InstrumentationEnabled =>
         _metricsSink is not null;
 
+    /// <summary>Evaluates one candidate using the configured stages and feedback.</summary>
+    /// <param name="candidate">Search representation. The pipeline may update it when its feedback policy writes back an improvement.</param>
+    /// <param name="cancellationToken">Token supplied to the evaluation stages.</param>
+    /// <returns>The evaluated solution and objective together with the pipeline outcome.</returns>
     public EvaluationPipelineResult<TSolution> Evaluate(
         ref TCandidate candidate,
         CancellationToken cancellationToken = default)

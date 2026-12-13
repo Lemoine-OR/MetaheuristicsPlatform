@@ -27,8 +27,10 @@ public sealed class CustomGraphTopology : IPsoTopology
         };
     }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; }
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

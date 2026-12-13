@@ -11,6 +11,9 @@ public interface IEnumeratedNeighborhood<
         struct,
         INeighborhoodEnumerator<TMove>
 {
+    /// <summary>Creates a cursor over the moves available for this solution.</summary>
+    /// <param name="solution">Solution whose neighborhood the cursor enumerates.</param>
+    /// <returns>A value-type cursor positioned before its first move.</returns>
     TEnumerator GetEnumerator(
         in TSolution solution);
 }

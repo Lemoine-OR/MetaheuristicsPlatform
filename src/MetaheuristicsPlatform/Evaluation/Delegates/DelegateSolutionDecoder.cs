@@ -14,6 +14,10 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
                 nameof(decode));
     }
 
+    /// <summary>Converts a candidate into a solution accepted by later evaluation stages.</summary>
+    /// <param name="candidate">Search representation to decode.</param>
+    /// <param name="cancellationToken">Token the decoding operation can observe.</param>
+    /// <returns>The decoded solution.</returns>
     public TSolution Decode(
         TCandidate candidate,
         CancellationToken cancellationToken = default) =>

@@ -11,10 +11,18 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 public interface ITabuAttributeProvider<TSolution, TMove, TAttribute>
     where TAttribute : notnull
 {
+    /// <summary>Obtains the attribute to test against tabu memory.</summary>
+    /// <param name="solution">Solution before applying the move.</param>
+    /// <param name="move">Proposed move whose tabu attributes are queried.</param>
+    /// <returns>The attribute used for the candidate's tabu check.</returns>
     TAttribute GetCandidateAttribute(
         in TSolution solution,
         in TMove move);
 
+    /// <summary>Obtains the attribute to register after selecting the move.</summary>
+    /// <param name="solution">Solution before applying the move.</param>
+    /// <param name="move">Selected move whose associated attribute is registered.</param>
+    /// <returns>The attribute to forbid in subsequent iterations.</returns>
     TAttribute GetAttributeToForbid(
         in TSolution solution,
         in TMove move);

@@ -38,6 +38,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
     public int EdgesPerNewNode { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "scale-free-barabasi-albert",
@@ -48,6 +49,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         References = new[] { PsoTopologyReferences.ZhangYi2011 }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

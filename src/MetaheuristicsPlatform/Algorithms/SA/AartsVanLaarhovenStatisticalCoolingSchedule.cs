@@ -26,6 +26,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
 
     public double Delta { get; }
 
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.AartsVanLaarhoven1985;
 

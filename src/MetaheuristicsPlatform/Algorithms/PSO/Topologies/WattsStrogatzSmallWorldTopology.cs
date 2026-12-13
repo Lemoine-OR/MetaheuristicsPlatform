@@ -39,6 +39,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
     public double RewiringProbability { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "small-world-watts-strogatz",
@@ -49,6 +50,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         References = new[] { PsoTopologyReferences.GongZhang2013 }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

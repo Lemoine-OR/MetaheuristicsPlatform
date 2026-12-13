@@ -7,8 +7,13 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public sealed class NoTabuAspirationCriterion : ITabuAspirationCriterion
 {
+    /// <summary>Gets whether a tabu candidate objective must be evaluated before the criterion can reject it. False enables a zero-evaluation fast rejection path.</summary>
     public bool RequiresCandidateObjective => false;
 
+    /// <summary>Determines whether this candidate may override its tabu status.</summary>
+    /// <param name="context">Candidate and trajectory state available to the aspiration rule.</param>
+    /// <param name="sense">Optimization direction used for objective comparisons.</param>
+    /// <returns>True when the candidate meets the aspiration rule.</returns>
     public bool IsAspirational(
         in TabuAspirationContext context,
         OptimizationSense sense) =>

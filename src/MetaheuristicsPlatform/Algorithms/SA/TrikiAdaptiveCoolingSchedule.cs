@@ -32,6 +32,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
 
     public double TargetMeanObjectiveDecrease { get; }
 
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.TrikiEtAl2005;
 

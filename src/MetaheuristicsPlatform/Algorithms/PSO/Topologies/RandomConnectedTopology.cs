@@ -25,6 +25,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
     public double ExtraEdgeProbability { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "random-connected",
@@ -35,6 +36,7 @@ public sealed class RandomConnectedTopology : IPsoTopology
         References = new[] { PsoTopologyReferences.KennedyMendes2002 }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

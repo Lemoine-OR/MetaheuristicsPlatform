@@ -13,6 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class SzuHartleyFastCauchyCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
 {
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.SzuHartley1987;
 

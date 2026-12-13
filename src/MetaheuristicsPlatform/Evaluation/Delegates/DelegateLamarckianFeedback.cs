@@ -14,6 +14,10 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
                 nameof(apply));
     }
 
+    /// <summary>Writes an improvement back into the candidate representation.</summary>
+    /// <param name="improvedSolution">Improved decoded solution to project.</param>
+    /// <param name="candidate">Candidate that receives the projected state.</param>
+    /// <param name="cancellationToken">Token the feedback operator can observe.</param>
     public void Apply(
         TSolution improvedSolution,
         ref TCandidate candidate,

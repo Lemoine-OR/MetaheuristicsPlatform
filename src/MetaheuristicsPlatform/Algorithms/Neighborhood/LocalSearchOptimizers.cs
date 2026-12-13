@@ -37,6 +37,7 @@ public abstract class LocalSearchOptimizerBase<
         _moveApplicability = moveApplicability;
     }
 
+    /// <summary>Gets metadata and scientific classification for this algorithm implementation.</summary>
     public abstract MetaheuristicDescriptor Descriptor { get; }
     /// <summary>Creates the default configuration for this optimizer.</summary>
     /// <returns>Algorithm-specific parameters initialized with this implementation's defaults.</returns>

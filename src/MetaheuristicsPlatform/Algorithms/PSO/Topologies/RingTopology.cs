@@ -23,6 +23,7 @@ public sealed class RingTopology : IPsoTopology
     public int Radius { get; }
     public bool IncludeSelf { get; }
 
+    /// <summary>Gets scientific and structural topology metadata.</summary>
     public PsoTopologyDescriptor Descriptor { get; } = new()
     {
         Id = "ring",
@@ -37,6 +38,7 @@ public sealed class RingTopology : IPsoTopology
         }
     };
 
+    /// <summary>Constructs or rebuilds the topology for the supplied swarm state.</summary>
     public NeighborhoodGraph CreateGraph(
         PsoTopologyContext context,
         IRandomSource random)

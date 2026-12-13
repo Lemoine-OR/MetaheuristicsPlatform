@@ -38,6 +38,10 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
 
     public double CurrentReference => _history[_index];
 
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Current, candidate, and best objectives together with the trajectory decision context.</param>
+    /// <param name="random">Run-owned random source available for stochastic acceptance.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ShouldAccept(
         in TrajectoryAcceptanceContext context,

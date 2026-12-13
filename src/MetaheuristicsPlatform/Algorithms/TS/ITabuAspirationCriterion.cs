@@ -13,6 +13,10 @@ public interface ITabuAspirationCriterion
     /// </summary>
     bool RequiresCandidateObjective { get; }
 
+    /// <summary>Determines whether this candidate may override its tabu status.</summary>
+    /// <param name="context">Candidate and trajectory state available to the aspiration rule.</param>
+    /// <param name="sense">Optimization direction used for objective comparisons.</param>
+    /// <returns>True when the candidate meets the aspiration rule.</returns>
     bool IsAspirational(
         in TabuAspirationContext context,
         OptimizationSense sense);

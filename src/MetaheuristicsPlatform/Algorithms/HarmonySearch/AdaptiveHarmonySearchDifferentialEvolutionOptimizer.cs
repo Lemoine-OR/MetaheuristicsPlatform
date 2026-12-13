@@ -31,6 +31,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             References = [ HarmonySearchReferences.ZhaoLiHaoLiuYuan2020 ]
         };
 
+    /// <summary>Creates the recommended default algorithm-specific parameters.</summary>
     public AdaptiveHarmonySearchDifferentialEvolutionParameters
         CreateDefaultParameters() => new();
 

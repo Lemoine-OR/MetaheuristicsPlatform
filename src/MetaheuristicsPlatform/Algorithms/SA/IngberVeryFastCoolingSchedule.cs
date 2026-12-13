@@ -38,6 +38,7 @@ public sealed class IngberVeryFastCoolingSchedule :
 
     public double C { get; }
 
+    /// <summary>Gets the stable identifier of the cooling schedule.</summary>
     public string Id =>
         SimulatedAnnealingCoolingScheduleIds.Ingber1989;
 

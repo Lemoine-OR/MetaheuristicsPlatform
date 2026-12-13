@@ -43,6 +43,7 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
     public string Id =>
         MemeticAlgorithmComponentIds.EveryOffspring;
 
+    /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false;
 
     public MemeticLocalSearchDecision Decide(
@@ -72,6 +73,7 @@ public sealed class PeriodicMemeticLocalSearchPolicy :
     public string Id =>
         MemeticAlgorithmComponentIds.Periodic;
 
+    /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false;
 
     public MemeticLocalSearchDecision Decide(
@@ -110,6 +112,7 @@ public sealed class ProbabilisticMemeticLocalSearchPolicy :
     public string Id =>
         MemeticAlgorithmComponentIds.Probabilistic;
 
+    /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false;
 
     public MemeticLocalSearchDecision Decide(
@@ -154,6 +157,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
     public string Id =>
         MemeticAlgorithmComponentIds.TopFraction;
 
+    /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => true;
 
     public MemeticLocalSearchDecision Decide(
@@ -224,6 +228,7 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
     public string Id =>
         MemeticAlgorithmComponentIds.AdaptiveStagnation;
 
+    /// <summary>Whether the policy requires objective ranking of the offspring block.</summary>
     public bool RequiresRanking => false;
 
     public MemeticLocalSearchDecision Decide(

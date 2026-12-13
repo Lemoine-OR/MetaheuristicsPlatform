@@ -3,9 +3,13 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 public sealed class ConstantDePopulationSizePolicy :
     IDePopulationSizePolicy
 {
+    /// <summary>Gets the stable identifier of the population-size policy.</summary>
     public string Id =>
         "constant";
 
+    /// <summary>Selects the target population size for the supplied run state.</summary>
+    /// <param name="context">Run state available to the population-size schedule.</param>
+    /// <returns>The target number of active candidates.</returns>
     public int GetTargetPopulationSize(
         in DePopulationSizeContext context)
     {

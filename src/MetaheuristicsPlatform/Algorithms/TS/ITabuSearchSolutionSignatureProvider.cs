@@ -11,5 +11,8 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </remarks>
 public interface ITabuSearchSolutionSignatureProvider<TSolution>
 {
+    /// <summary>Computes the domain-owned repetition key for a solution.</summary>
+    /// <param name="solution">Visited solution whose configuration is represented.</param>
+    /// <returns>The stable 64-bit configuration signature.</returns>
     ulong GetSignature(in TSolution solution);
 }
