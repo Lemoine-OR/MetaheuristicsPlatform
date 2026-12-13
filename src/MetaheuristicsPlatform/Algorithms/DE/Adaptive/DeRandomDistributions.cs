@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Allocation-free random-distribution helpers for adaptive DE.
@@ -37,9 +37,9 @@ public static class DeRandomDistributions
         double u1;
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             u1 = random.NextDouble();
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (u1 <= double.Epsilon);
 
         double u2 =
@@ -55,7 +55,7 @@ public static class DeRandomDistributions
                 2.0 * Math.PI * u2);
 
         return
-            mean +
+            mean + // Include the current mean as an additive contribution.
             standardDeviation * z;
     } // End the sampling operation with the resulting value or output slots.
 

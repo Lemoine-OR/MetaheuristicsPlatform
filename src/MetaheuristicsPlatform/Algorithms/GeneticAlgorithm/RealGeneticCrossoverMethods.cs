@@ -113,8 +113,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
             double parentA = firstParent[index];
             double parentB = secondParent[index];
-            double lower = _lowerBounds[index];
-            double upper = _upperBounds[index];
+            double lower = _lowerBounds[index]; // Read the lower bound from the relevant indexed position.
+            double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
 
             if (lower == upper ||
                 Math.Abs(parentA - parentB) <= 1e-14)

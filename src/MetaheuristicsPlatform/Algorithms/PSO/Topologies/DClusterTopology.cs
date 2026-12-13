@@ -91,7 +91,7 @@ public sealed class DClusterTopology : IPsoTopology
         Array.Sort(
             ranked,
             (first, second) => CompareWorstFirst(
-                context,
+                context, // Use the context carrying run state and services as an input to the comparison.
                 first,
                 second));
 

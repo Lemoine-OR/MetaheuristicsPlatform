@@ -41,7 +41,7 @@ public sealed class MetropolisAcceptancePolicy :
         double temperature) // Finite, positive temperature in objective units.
     { // Establish the initial state of MetropolisAcceptancePolicy.
         SetTemperature(
-            temperature);
+            temperature); // Pass the current temperature to SetTemperature.
     } // Complete MetropolisAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Gets the effective temperature used for the next acceptance decision.</summary>
@@ -87,7 +87,7 @@ public sealed class MetropolisAcceptancePolicy :
         // Orient the objective change so that a worsening move has a positive loss.
         double degradation =
             ComputeDegradation(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective,
                 context.CandidateObjective);
 
@@ -113,13 +113,13 @@ public sealed class MetropolisAcceptancePolicy :
         OptimizationSense sense, // Whether smaller or larger objective values are preferred.
         double currentObjective, // Objective before the move.
         double candidateObjective) // Objective at the proposed point.
-    {
+    { // Perform this calculation using local intermediate values.
         return
             TrajectoryObjectiveComparison.ComputeDegradation(
-                sense,
-                currentObjective,
-                candidateObjective);
-    }
+                sense, // Pass the objective direction to ComputeDegradation.
+                currentObjective, // Pass the incumbent objective to ComputeDegradation.
+                candidateObjective); // Pass the proposed candidate objective to ComputeDegradation.
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     /// <summary>Computes the Metropolis retention probability for a given objective loss.</summary>
     /// <param name="degradation">Finite, nonnegative objective loss.</param>
@@ -154,6 +154,6 @@ public sealed class MetropolisAcceptancePolicy :
         return
             Math.Exp(
                 -degradation /
-                temperature);
+                temperature); // Use the current temperature as the normalization divisor.
     }
 } // End the scope of the members that make up MetropolisAcceptancePolicy.

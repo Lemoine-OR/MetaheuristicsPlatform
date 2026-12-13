@@ -9,16 +9,16 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoImplicitFullyConnectedTests
+public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoImplicitFullyConnectedTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void GraphlessSocialContext_RejectsExplicitGraphAccess()
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext(
-                new double[8],
-                new double[8],
-                new double[2],
+                new double[8], // Allocate the array that will hold the context carrying run state and services.
+                new double[8], // Allocate the array that will hold the context carrying run state and services.
+                new double[2], // Allocate the array that will hold the context carrying run state and services.
                 swarmSize: 2,
                 dimension: 4,
                 OptimizationSense.Minimize);
@@ -26,7 +26,7 @@ public sealed class PsoImplicitFullyConnectedTests
         Assert.False(context.HasGraph);
 
         Assert.Throws<InvalidOperationException>(
-            () => _ = context.Graph);
+            () => _ = context.Graph); // Defer the invalid call until the assertion can observe its exception.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -53,24 +53,24 @@ public sealed class PsoImplicitFullyConnectedTests
         var problem =
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    16,
-                    -5.12,
-                    5.12),
+                    16, // Size this bounded fixture to the required number of coordinates.
+                    -5.12, // Apply the same lower endpoint to every decision coordinate.
+                    5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
                          i < position.Length;
                          i++)
                     { // Process the current item selected by the i index.
-                        sum +=
+                        sum += // Accumulate this contribution in the running sum.
                             position[i] *
                             position[i];
                     } // Finish the current indexed update before advancing i.
 
-                    return sum;
+                    return sum; // Return the running sum to the caller.
                 },
                 supportsParallelEvaluation: true);
 
@@ -88,20 +88,20 @@ public sealed class PsoImplicitFullyConnectedTests
                 VelocityDynamics =
                     new ClercKennedyConstrictionDynamics(
                         4.10),
-                Execution =
+                Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
-                        Mode = mode,
+                        Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                         MaxDegreeOfParallelism = 4,
                         MinimumParallelWork = 0
                     } // Finish setting the selected fields before passing the constructed object onward.
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(15),
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
-            },
+            }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }

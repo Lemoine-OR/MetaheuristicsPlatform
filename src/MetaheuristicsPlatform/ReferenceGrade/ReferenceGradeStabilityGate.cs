@@ -68,7 +68,7 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
         string references = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(input.References);
 
         string[] checks =
-        {
+        { // Initialize array storage in representation order.
             "scientific-provenance",
             "reproducibility-manifest",
             "parameter-schema-registry",

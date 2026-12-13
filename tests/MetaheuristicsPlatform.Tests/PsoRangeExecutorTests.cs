@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm fa
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoRangeExecutorTests
+public sealed class PsoRangeExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoRangeExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Sequential_VisitsEveryParticleExactlyOnce()
@@ -14,8 +14,8 @@ public sealed class PsoRangeExecutorTests
             10,
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
-                Mode = PsoExecutionMode.Sequential
-            },
+                Mode = PsoExecutionMode.Sequential // Select the behavior branch that this fixture is intended to exercise.
+            }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             {
                 for (int i = start; i < end; i++)
@@ -40,9 +40,9 @@ public sealed class PsoRangeExecutorTests
             100,
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
-                Mode = PsoExecutionMode.Parallel,
+                Mode = PsoExecutionMode.Parallel, // Select the behavior branch that this fixture is intended to exercise.
                 MaxDegreeOfParallelism = 4
-            },
+            }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             {
                 for (int i = start; i < end; i++)

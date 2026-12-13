@@ -97,7 +97,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
     } // Finish construction before returning the requested component or value.
 
     private (int Rows, int Columns) ResolveDimensions(int swarmSize)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (Rows.HasValue && Columns.HasValue)
         {
             if (Rows.Value * Columns.Value != swarmSize)
@@ -139,7 +139,7 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         } // Return to the condition before attempting another pass.
 
         return (rows, swarmSize / rows);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static int Index(int row, int column, int columns) =>
         (row * columns) + column;

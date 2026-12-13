@@ -41,7 +41,7 @@ public static class TrajectoryStepEvaluationAccounting
                 snapshot,
                 step.CandidateObjective,
                 evaluationIndex,
-                step);
+                step); // Pass the size of the proposed update to PromoteOwnedExternalProbeSnapshot.
         }
 
         return evaluationIndex;

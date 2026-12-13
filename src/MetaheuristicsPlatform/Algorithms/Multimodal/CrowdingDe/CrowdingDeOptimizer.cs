@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Multimodal;
+using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.CrowdingDe;
@@ -19,7 +19,7 @@ public sealed class CrowdingDeOptimizer :
             Name = "Crowding Differential Evolution",
             Acronym = "CrowdingDE",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -47,21 +47,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultimodalToolkit.CreateRandom(options, out ulong seed);
+            MultimodalToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MultimodalCandidate> population =
-            MultimodalToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MultimodalCandidate> population = // Compute the parent population once for the operations that follow.
+            MultimodalToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         int[] fullPool =
             Enumerable.Range(0, population.Count)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -71,42 +71,42 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             { // Process the current item selected by the i index.
                 double[] trialPosition =
                     MultimodalToolkit.DifferentialTrial(
-                        population,
+                        population, // Provide the population from which this generation reads or selects candidates.
                         i,
                         fullPool,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to DifferentialTrial.
                         parameters.DifferentialWeight,
                         parameters.CrossoverProbability);
 
-                MultimodalCandidate trial =
-                    MultimodalToolkit.Evaluate(
-                        problem,
+                MultimodalCandidate trial = // Compute the proposed trial representation once for the operations that follow.
+                    MultimodalToolkit.Evaluate( // Compute the proposed trial representation using the operation and inputs below.
+                        problem, // Supply the problem definition to the evaluation operation.
                         trialPosition,
-                        ref evaluations);
+                        ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 int competitor =
                     ClosestCompetitorIndex(
-                        population,
+                        population, // Pass the parent population to ClosestCompetitorIndex.
                         trial.Position);
 
                 if (MultimodalToolkit.Better(
                         trial.Objective,
                         population[competitor].Objective,
                         problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
-                    population[competitor] = trial;
+                    population[competitor] = trial; // Write the indexed entry from the parent population into its indexed slot.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult(
             MultimodalToolkit.ExtractDistinctOptima(
-                population,
+                population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.NicheRadius,
                 parameters.MaximumOptima),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static int ClosestCompetitorIndex(
@@ -114,7 +114,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         ReadOnlySpan<double> position)
     {
         return MultimodalToolkit.ClosestIndex(
-            population,
+            population, // Pass the parent population to ClosestIndex.
             position);
     }
 } // End the scope of the members that make up CrowdingDeOptimizer.

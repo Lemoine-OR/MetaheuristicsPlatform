@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class MetropolisAcceptancePolicyTests
+public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for MetropolisAcceptancePolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     // Equal loss and temperature make the expected exponent exactly -1.
@@ -17,7 +17,7 @@ public sealed class MetropolisAcceptancePolicyTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             Math.Exp(-1.0), // Supply the expected value from the fixture's contract.
             probability, // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 
     // Mirrored comparisons verify sign reversal and zero loss for improving moves.
@@ -51,17 +51,17 @@ public sealed class MetropolisAcceptancePolicyTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             MetropolisAcceptancePolicy.ComputeDegradation( // Read the observed result to compare against the expectation.
-                sense,
-                current,
-                candidate));
+                sense, // Pass the objective direction to ComputeDegradation.
+                current, // Pass the incumbent solution to ComputeDegradation.
+                candidate)); // Pass the candidate solution to ComputeDegradation.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     // Check temperature calibration by recovering the target probability at the same loss.
     public void TargetProbabilityTemperatureIsExactInverse()
     { // Set up the input and exercise the contract under test.
-        double temperature =
-            SimulatedAnnealingTemperature
+        double temperature = // Compute the current temperature once for the operations that follow.
+            SimulatedAnnealingTemperature // Compute the current temperature using the operation and inputs below.
                 .FromWorseningAcceptanceProbability(
                     degradation: 5.0,
                     targetAcceptanceProbability: 0.8);
@@ -70,11 +70,11 @@ public sealed class MetropolisAcceptancePolicyTests
             MetropolisAcceptancePolicy
                 .AcceptanceProbability(
                     degradation: 5.0,
-                    temperature);
+                    temperature); // Pass the current temperature to AcceptanceProbability.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.8, // Supply the expected value from the fixture's contract.
             recovered, // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for MetropolisAcceptancePolicyTests.

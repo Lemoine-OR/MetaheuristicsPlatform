@@ -15,7 +15,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
         Name = "SMS-EMOA",
         Acronym = "SMS-EMOA",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Evolutionary,
+        Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
         Mechanisms = MetaheuristicMechanism.Adaptive,
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -36,11 +36,11 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
+        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
-        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
@@ -66,6 +66,6 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumIterations, seed);
+            evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up SmsEmoaOptimizer.

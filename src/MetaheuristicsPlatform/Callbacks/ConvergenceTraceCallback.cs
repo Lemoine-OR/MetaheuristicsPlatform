@@ -36,12 +36,12 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
 
     /// <summary>Gets a snapshot of recorded convergence points.</summary>
     public IReadOnlyList<ConvergencePoint> GetSnapshot() // Gets a snapshot of recorded convergence points.
-    {
+    { // Resolve the requested value from the available inputs and state.
         lock (_gate)
         { // Keep the critical section under the acquired lock.
             return _points.ToArray();
         } // Release exclusive access after the protected work.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <inheritdoc />
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent)
@@ -63,7 +63,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
                 optimizationEvent.State.Iteration,
                 optimizationEvent.State.Evaluations,
                 optimizationEvent.State.Elapsed,
-                optimizationEvent.State.BestFitness,
+                optimizationEvent.State.BestFitness, // Pass the best recorded fitness to ConvergencePoint.
                 optimizationEvent.CurrentFitness));
         } // Release exclusive access after the protected work.
     }

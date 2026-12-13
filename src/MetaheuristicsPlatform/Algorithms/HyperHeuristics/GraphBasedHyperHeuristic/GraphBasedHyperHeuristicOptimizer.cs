@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.HyperHeuristics;
+using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.GraphBasedHyperHeuristic;
@@ -32,7 +32,7 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -59,19 +59,19 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         HyperHeuristicToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            HyperHeuristicToolkit.CreateRandom(options, out ulong seed);
+            HyperHeuristicToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int count = domain.Heuristics.Count;
         int[] permutation = Enumerable.Range(0, count).ToArray();
         Shuffle(permutation, random);
-        SequenceEvaluation best =
-            EvaluateHeuristicPermutation(domain, permutation, random, ref evaluations);
+        SequenceEvaluation best = // Compute the best solution retained so far once for the operations that follow.
+            EvaluateHeuristicPermutation(domain, permutation, random, ref evaluations); // Compute the best solution retained so far using the operation and inputs below.
         SequenceEvaluation current = best;
         Dictionary<string,int> tabuUntil = new(StringComparer.Ordinal);
         List<string> trace = new();
 
-        for (int iteration=0; iteration<parameters.MaximumIterations; iteration++)
+        for (int iteration=0; iteration<parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             SequenceEvaluation? chosen = null;
@@ -85,7 +85,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                 int[] candidatePermutation=(int[])permutation.Clone();
                 (candidatePermutation[i],candidatePermutation[j])=(candidatePermutation[j],candidatePermutation[i]);
                 string move=MoveKey(candidatePermutation[i],candidatePermutation[j]);
-                SequenceEvaluation candidate=EvaluateHeuristicPermutation(domain,candidatePermutation,random,ref evaluations);
+                SequenceEvaluation candidate=EvaluateHeuristicPermutation(domain,candidatePermutation,random,ref evaluations); // Compute the candidate solution once for the operations that follow.
                 bool tabu=tabuUntil.TryGetValue(move,out int until) && until>iteration;
                 bool aspiration=HyperHeuristicToolkit.Better(candidate.Objective,best.Objective,domain.Sense);
                 if(tabu && !aspiration) continue;
@@ -94,7 +94,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             } // Finish the current indexed update before advancing trial.
 
             if(chosen is null || chosenMove is null) continue;
-            current=chosen;
+            current=chosen; // Update the incumbent solution for the current search step.
             permutation=(int[])chosen.Permutation.Clone();
             tabuUntil[chosenMove]=iteration+parameters.TabuTenure;
             if(HyperHeuristicToolkit.Better(current.Objective,best.Objective,domain.Sense)) best=current;
@@ -111,9 +111,9 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
-        IHyperHeuristicSolution solution=domain.CreateInitial(random);
+        IHyperHeuristicSolution solution=domain.CreateInitial(random); // Compute the solution representation once for the operations that follow.
         foreach(int index in permutation) domain.Heuristics[index].Apply(solution,random);
-        double objective=domain.Evaluate(solution);
+        double objective=domain.Evaluate(solution); // Compute the objective value once for the operations that follow.
         if(!double.IsFinite(objective)) throw new InvalidOperationException("Graph-based hyper-heuristic evaluation must be finite.");
         evaluations++;
         return new SequenceEvaluation(permutation.ToArray(),solution,objective);

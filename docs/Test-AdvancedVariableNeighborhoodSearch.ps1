@@ -38,13 +38,13 @@ if ($versionText -lt [version]"0.27.0") { # Check the repository version against
     throw "v0.27 advanced VNS validation: expected repository version 0.27.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
         "ISolutionDistance", # Require this specific source or documentation marker in the checked file.
         "AdvancedVariableNeighborhoodSearchState" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchParameters.cs" @( # Resolve this input relative to the repository before testing its content.
         "ReducedVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
         "GeneralVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
@@ -53,13 +53,13 @@ Require-Contains `
         "MaximumNeighborhoodRestarts" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "HansenMladenovicTodosijevicHanafi2017", # Require this specific source or documentation marker in the checked file.
         "10.1007/s13675-016-0075-x" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchOptimizers.cs" @( # Resolve this input relative to the repository before testing its content.
         "ReducedVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
         "GeneralVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
@@ -71,7 +71,7 @@ Require-Contains `
         "ISolutionDistance" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\AdvancedVariableNeighborhoodSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "RvnsFindsImprovementWithoutLocalSearch", # Require this specific source or documentation marker in the checked file.
         "GvnsUsesVariableNeighborhoodDescentAsImprovementPhase", # Require this specific source or documentation marker in the checked file.
@@ -84,7 +84,7 @@ foreach ($page in @(
     "docs\pages\algorithms\reduced-variable-neighborhood-search.md",
     "docs\pages\algorithms\general-variable-neighborhood-search.md",
     "docs\pages\algorithms\skewed-variable-neighborhood-search-hansen-mladenovic-2001.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     Require-Contains $page @(
         "## Mathematical details", # Require a section for the method's mathematical formulation.
         "10.1016/S0377-2217(00)00100-4", # Require the recorded publication DOI to remain present.
@@ -92,7 +92,7 @@ foreach ($page in @(
     ) # Finish the markers required for this file before moving to the next check.
 }
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-variable-neighborhood-search-variants.md" @( # Resolve this input relative to the repository before testing its content.
         "RVNS", # Require this specific source or documentation marker in the checked file.
         "GVNS", # Require this specific source or documentation marker in the checked file.
@@ -130,11 +130,11 @@ foreach ($id in @(
     "reduced-variable-neighborhood-search",
     "general-variable-neighborhood-search",
     "skewed-variable-neighborhood-search-hansen-mladenovic-2001"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "v0.27 advanced VNS validation: documentation catalog is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 if (@($catalog.algorithms).Count -lt 19) { # Check the number of matching entries before using the result.
     throw "v0.27 advanced VNS validation: expected at least nineteen public algorithms." # Fail when the result count does not meet the contract.
@@ -152,6 +152,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Advanced VNS validation passed: 3 executable variants (RVNS/GVNS/SVNS) + VNDS reviewed/deferred." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

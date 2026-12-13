@@ -5,7 +5,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 { // Keep the implementation and owned state for GraphMetricsCalculator within this type.
     /// <summary>Computes graph metrics.</summary>
     public static GraphMetrics Compute(NeighborhoodGraph graph) // Computes graph metrics.
-    {
+    { // Perform this calculation using local intermediate values.
         ArgumentNullException.ThrowIfNull(graph);
 
         int n = graph.NodeCount;
@@ -56,7 +56,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             diameter,
             averagePathLength,
             clustering);
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int StructuralDegree(NeighborhoodGraph graph, int node)
     {
@@ -92,7 +92,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
             while (queue.Count > 0)
             { // Perform one pass while the loop condition still permits progress.
-                int current = queue.Dequeue();
+                int current = queue.Dequeue(); // Compute the incumbent solution once for the operations that follow.
 
                 foreach (int neighbor in graph.GetNeighbors(current))
                 { // Handle the current neighbor from the input sequence.
@@ -112,7 +112,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
     private static (int Diameter, double AveragePathLength) ComputePathMetrics(
         NeighborhoodGraph graph)
-    {
+    { // Perform this calculation using local intermediate values.
         int n = graph.NodeCount;
         long reachablePairCount = 0;
         long distanceSum = 0;
@@ -130,7 +130,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
 
             while (queue.Count > 0)
             { // Perform one pass while the loop condition still permits progress.
-                int current = queue.Dequeue();
+                int current = queue.Dequeue(); // Compute the incumbent solution once for the operations that follow.
                 int nextDistance = distances[current] + 1;
 
                 foreach (int neighbor in graph.GetNeighbors(current))
@@ -145,13 +145,13 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 } // Finish the current neighbor before advancing the sequence.
             } // Return to the condition before attempting another pass.
 
-            for (int target = source + 1; target < n; target++)
+            for (int target = source + 1; target < n; target++) // Process one target candidate per pass of this generation loop.
             { // Process the current item selected by the target index.
-                int distance = distances[target];
-                if (distance < 0)
-                {
+                int distance = distances[target]; // Read the computed distance from the relevant indexed position.
+                if (distance < 0) // Handle a negative value for the computed distance.
+                { // Handle a negative value for the computed distance.
                     continue;
-                }
+                } // Finish this branch before rejoining the enclosing control flow.
 
                 reachablePairCount++;
                 distanceSum += distance;
@@ -164,12 +164,12 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             : 0.0;
 
         return (diameter, average);
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     private static double ComputeAverageClustering(NeighborhoodGraph graph)
-    {
+    { // Perform this calculation using local intermediate values.
         int n = graph.NodeCount;
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int node = 0; node < n; node++)
         { // Process the current item selected by the node index.
@@ -203,9 +203,9 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             } // Finish the current indexed update before advancing i.
 
             double possiblePairs = degree * (degree - 1) / 2.0;
-            sum += connectedPairs / possiblePairs;
+            sum += connectedPairs / possiblePairs; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing node.
 
         return sum / n;
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up GraphMetricsCalculator.

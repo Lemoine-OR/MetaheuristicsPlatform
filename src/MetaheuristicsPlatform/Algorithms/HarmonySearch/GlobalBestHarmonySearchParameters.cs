@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Parameters of Global-best Harmony Search (GHS) following Omran and Mahdavi (2008).
@@ -67,7 +67,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     /// The platform maps configured improvisations to t = 1,...,NI.
     /// </summary>
     public double GetPitchAdjustmentRate(int generation)
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate();
 
         if (generation < 1 ||
@@ -75,7 +75,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
-                generation,
+                generation, // Pass the current generation index to ArgumentOutOfRangeException.
                 $"Generation must be in [1,{MaximumImprovisations}].");
         } // Continue into the operation only when the guard permits it.
 
@@ -88,7 +88,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
             ((MaximumPitchAdjustmentRate -
               MinimumPitchAdjustmentRate) *
              fraction);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static void ValidateProbability(
         double value,

@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class GraphMetricsTests
+public sealed class GraphMetricsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GraphMetricsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnectedGraph_HasExpectedMetrics()
@@ -17,7 +17,7 @@ public sealed class GraphMetricsTests
             OptimizationSense.Minimize);
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            context,
+            context, // Use the context carrying run state and services when building the requested state or component.
             new Xoshiro256StarStarRandomSource(1UL));
 
         GraphMetrics metrics = GraphMetricsCalculator.Compute(graph);

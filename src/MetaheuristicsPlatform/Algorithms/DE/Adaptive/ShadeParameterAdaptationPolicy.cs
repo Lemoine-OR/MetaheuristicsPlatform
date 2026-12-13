@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Random;
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Success-history based F/CR adaptation of Tanabe and Fukunaga (2013).
@@ -82,7 +82,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize);
 
         var initial =
@@ -90,16 +90,16 @@ public sealed class ShadeParameterAdaptationPolicy :
                 _memory.GetDifferentialWeight(0),
                 _memory.GetCrossoverProbability(0));
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             buffers.SetParent(
-                target,
+                target, // Pass the target candidate index to SetParent.
                 in initial);
 
             buffers.SetTrial(
-                target,
+                target, // Pass the target candidate index to SetTrial.
                 in initial);
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
@@ -117,15 +117,15 @@ public sealed class ShadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(randomStreams);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
-            var random =
-                randomStreams.Get(target);
+            var random = // Compute the caller's random stream once for the operations that follow.
+                randomStreams.Get(target); // Compute the caller's random stream using the operation and inputs below.
 
             int memoryIndex =
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
@@ -151,13 +151,13 @@ public sealed class ShadeParameterAdaptationPolicy :
             double f;
 
             do
-            {
+            { // Attempt the work before checking whether another pass is needed.
                 f =
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
                         memoryF,
                         DistributionScale);
-            }
+            } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
                    double.IsNaN(f));
 
@@ -173,8 +173,8 @@ public sealed class ShadeParameterAdaptationPolicy :
                     cr);
 
             buffers.SetTrial(
-                target,
-                in trial);
+                target, // Pass the target candidate index to SetTrial.
+                in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
     }
 
@@ -186,11 +186,11 @@ public sealed class ShadeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // State of the completed generation.
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
-    {
+    { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
         if (feedback.Length !=
@@ -204,7 +204,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         double totalImprovement = 0.0;
         int successCount = 0;
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length;
              target++)
         { // Process the current item selected by the target index.
@@ -253,7 +253,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         double weightedFSquared = 0.0;
         double weightedF = 0.0;
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length;
              target++)
         { // Process the current item selected by the target index.
@@ -271,7 +271,7 @@ public sealed class ShadeParameterAdaptationPolicy :
 
             DeControlParameters successful =
                 buffers.GetTrial(
-                    target);
+                    target); // Pass the target candidate index to GetTrial.
 
             double f =
                 successful.DifferentialWeight;
@@ -280,13 +280,13 @@ public sealed class ShadeParameterAdaptationPolicy :
                 successful.CrossoverProbability;
 
             weightedCr +=
-                weight * cr;
+                weight * cr; // Use the configured weight data in the multiplicative term.
 
             weightedFSquared +=
-                weight * f * f;
+                weight * f * f; // Use the configured weight data in the multiplicative term.
 
             weightedF +=
-                weight * f;
+                weight * f; // Use the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing target.
 
         double weightedLehmerF =
@@ -302,7 +302,7 @@ public sealed class ShadeParameterAdaptationPolicy :
                 weightedLehmerF,
                 double.Epsilon,
                 1.0));
-    }
+    } // Finish publication of this operation's outcome.
 
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,

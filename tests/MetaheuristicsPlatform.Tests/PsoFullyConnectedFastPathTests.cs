@@ -9,7 +9,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoFullyConnectedFastPathTests
+public sealed class PsoFullyConnectedFastPathTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoFullyConnectedFastPathTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void FullyConnectedCanonicalFastPath_IsDeterministic()
@@ -26,28 +26,28 @@ public sealed class PsoFullyConnectedFastPathTests
         var problem =
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    4,
-                    -5.0,
-                    5.0),
+                    4, // Size this bounded fixture to the required number of coordinates.
+                    -5.0, // Apply the same lower endpoint to every decision coordinate.
+                    5.0), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
                          i < position.Length;
                          i++)
                     { // Process the current item selected by the i index.
-                        sum +=
+                        sum += // Accumulate this contribution in the running sum.
                             position[i] *
                             position[i];
                     } // Finish the current indexed update before advancing i.
 
-                    return sum;
+                    return sum; // Return the running sum to the caller.
                 },
                 supportsParallelEvaluation: true);
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ParticleSwarmOptimizer();
 
         return optimizer.Optimize(
@@ -64,21 +64,21 @@ public sealed class PsoFullyConnectedFastPathTests
                 VelocityDynamics =
                     new ClercKennedyConstrictionDynamics(
                         4.10),
-                Execution =
+                Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
-                        Mode =
+                        Mode = // Select the behavior branch that this fixture is intended to exercise.
                             PsoExecutionMode.Parallel,
                         MaxDegreeOfParallelism = 4,
                         MinimumParallelWork = 0
                     } // Finish setting the selected fields before passing the constructed object onward.
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(10),
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 987654321UL // Fix the random stream for repeatable execution of this fixture.
-            },
+            }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }

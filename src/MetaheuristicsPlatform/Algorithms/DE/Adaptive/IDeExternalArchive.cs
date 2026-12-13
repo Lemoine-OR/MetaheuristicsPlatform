@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// External vector archive contract for JADE/SHADE-family mutation.

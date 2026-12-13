@@ -17,7 +17,7 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     { // Establish the initial state of DelegateEvaluationCacheKeySelector.
         _selector =
             selector ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(selector));
     } // Complete DelegateEvaluationCacheKeySelector construction after its initialization steps.
 

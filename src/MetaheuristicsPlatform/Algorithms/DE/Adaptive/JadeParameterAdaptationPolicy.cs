@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Random;
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// JADE parameter adaptation of Zhang and Sanderson (2009).
@@ -103,7 +103,7 @@ public sealed class JadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize);
 
         var initial =
@@ -111,16 +111,16 @@ public sealed class JadeParameterAdaptationPolicy :
                 MeanDifferentialWeight,
                 MeanCrossoverProbability);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             buffers.SetParent(
-                target,
+                target, // Pass the target candidate index to SetParent.
                 in initial);
 
             buffers.SetTrial(
-                target,
+                target, // Pass the target candidate index to SetTrial.
                 in initial);
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
@@ -138,15 +138,15 @@ public sealed class JadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(randomStreams);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
-            var random =
-                randomStreams.Get(target);
+            var random = // Compute the caller's random stream once for the operations that follow.
+                randomStreams.Get(target); // Compute the caller's random stream using the operation and inputs below.
 
             double cr =
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -160,13 +160,13 @@ public sealed class JadeParameterAdaptationPolicy :
             double f;
 
             do
-            {
+            { // Attempt the work before checking whether another pass is needed.
                 f =
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
                         MeanDifferentialWeight,
                         DistributionScale);
-            }
+            } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
                    double.IsNaN(f));
 
@@ -182,8 +182,8 @@ public sealed class JadeParameterAdaptationPolicy :
                     cr);
 
             buffers.SetTrial(
-                target,
-                in trial);
+                target, // Pass the target candidate index to SetTrial.
+                in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
     }
 
@@ -195,11 +195,11 @@ public sealed class JadeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // State of the completed generation.
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
-    {
+    { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
         if (feedback.Length !=
@@ -215,7 +215,7 @@ public sealed class JadeParameterAdaptationPolicy :
         double sumF = 0.0;
         double sumFSquared = 0.0;
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length;
              target++)
         { // Process the current item selected by the target index.
@@ -236,7 +236,7 @@ public sealed class JadeParameterAdaptationPolicy :
 
             DeControlParameters successful =
                 buffers.GetTrial(
-                    target);
+                    target); // Pass the target candidate index to GetTrial.
 
             successes++;
 
@@ -273,7 +273,7 @@ public sealed class JadeParameterAdaptationPolicy :
                 MeanDifferentialWeight +
             AdaptationRate *
                 lehmerMeanF;
-    }
+    } // Finish publication of this operation's outcome.
 
     private static void ValidateUnitInterval(
         double value,

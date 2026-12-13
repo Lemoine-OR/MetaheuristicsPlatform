@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 23,241 |
-| Test C# | 224 | 30,341 | 14,164 |
-| Benchmark C# | 145 | 10,418 | 6,151 |
-| Tool C# | 2 | 149 | 0 |
-| PowerShell | 196 | 19,470 | 8,524 |
-| **Total** | **1,376** | **127,050** | **52,080**** |
+| Library C# | 809 | 66,672 | 29,618 |
+| Test C# | 224 | 30,341 | 18,008 |
+| Benchmark C# | 145 | 10,418 | 8,186 |
+| Tool C# | 2 | 149 | 149 |
+| PowerShell | 196 | 19,470 | 9,580 |
+| **Total** | **1,376** | **127,050** | **65,541**** |
 
 ### Cross-cutting contracts
 
@@ -88,7 +88,11 @@ This batch adds 11,816 English inline comments in 1,002 files. All 2,192 code li
 
 ### Exact-repair fixtures and search stages
 
-This batch adds 15,233 English inline comments in 851 C# and PowerShell files. It documents the repeated exact-repair fixture methods, including assignment enumeration, objective and distance calculations, feasibility restrictions, and how ranking uses the repair mode. Nine exact-repair test files and nine benchmark files now have comments on every code line. The production comments cover differential-evolution generation boundaries, donor and trial handling, evaluation and adaptation accounting, and shared search contracts. PowerShell comments cover validation checks and artifact, catalog, and page inputs. The audit reports 52,080 of 127,050 lines with inline comments and 74,970 remaining. The Doxygen compatibility filter now accepts same-line comments on the closing braces around GuidedDescentResult while continuing to keep that private helper out of Doxygen input.
+This batch adds 15,233 English inline comments in 851 C# and PowerShell files. It documents the repeated exact-repair fixture methods, including assignment enumeration, objective and distance calculations, feasibility restrictions, and how ranking uses the repair mode. Nine exact-repair test files and nine benchmark files now have comments on every code line. The production comments cover differential-evolution generation boundaries, donor and trial handling, evaluation and adaptation accounting, and shared search contracts. PowerShell comments cover validation checks and artifact, catalog, and page inputs. That batch brought coverage to 52,080 of 127,050 lines. The Doxygen compatibility filter now accepts same-line comments on the closing braces around GuidedDescentResult while continuing to keep that private helper out of Doxygen input.
+
+### Shared search state, hyper-heuristics, and audit tools
+
+This batch adds 13,461 English same-line comments across 835 tracked C# and PowerShell files. It explains search-state transfers, evaluation and progress bookkeeping, optional-data branches, and fixture setup and assertions. All 24 matched hyper-heuristic test and benchmark fixtures and both C# audit tools now have same-line comments on every code line. The PowerShell pass documents continued commands, output paths, and iteration over validation data. No changes were made to the simulated annealing transition benchmark in the batch where an insertion failed Roslyn's equivalence check. The audit reports 65,541 of 127,050 lines with a same-line comment and 61,509 remaining.
 
 ## Source equivalence
 
@@ -100,7 +104,7 @@ The Release solution build succeeded with zero errors and zero warnings. All 887
 
 ## Remaining work
 
-This draft adds English documentation to 773 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
+This draft adds English documentation to 782 library C# files and selected test, benchmark, and PowerShell files. It records the Metropolis probability and its effective-temperature notation against the primary publications (Metropolis et al., DOI 10.1063/1.1699114, and Kirkpatrick et al., DOI 10.1126/science.220.4598.671). Every code line in the geometric and linear cooling schedules, the delegate initializer adapter, the cooling and initialization interfaces, the temperature calibration helper, and the cooling metadata descriptor has an English comment. The same line-by-line pass now covers the annealing state, cooling context and kind, statistical cooling marker and accumulator, and shared trajectory step result, quality, and counters. The two sets account for 398 source lines across 15 files. Repository-wide line coverage, detailed API contract review, test and script intent, and the literature and implementation review for the catalog remain open.
 
 ### Public options, callbacks, and algorithm state
 

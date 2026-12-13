@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>Implements Differential Harmony Search for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization or maximization.</remarks>
@@ -58,7 +58,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "Differential Harmony Search requires ISpanContinuousOptimizationProblem.");
         } // Continue into the operation only when the guard permits it.
 
@@ -71,7 +71,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
 
         int harmonyMemorySize = parameters.HarmonyMemorySize;
         double[][] harmonyMemory = new double[harmonyMemorySize][];
-        double[] objectiveValues = new double[harmonyMemorySize];
+        double[] objectiveValues = new double[harmonyMemorySize]; // Allocate storage for the objective coordinates before filling its entries.
         for (int i = 0; i < harmonyMemorySize; i++)
         { // Process the current item selected by the i index.
             harmonyMemory[i] = new double[dimension];
@@ -80,11 +80,11 @@ public sealed class DifferentialHarmonySearchOptimizer :
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         HarmonySearchState state =
@@ -105,7 +105,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
         for (int i = 0; i < harmonyMemorySize; i++)
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, harmonyMemory[i]);
-            objectiveValues[i] = context.Evaluate(harmonyMemory[i], state);
+            objectiveValues[i] = context.Evaluate(harmonyMemory[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFiniteObjective(objectiveValues[i]);
 
             StoppingDecision initializationStop = context.EvaluateStopping(state);
@@ -115,7 +115,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
             }
         } // Finish the current indexed update before advancing i.
 
-        double[] candidate = new double[dimension];
+        double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         for (int improvisation = 1;
              improvisation <= parameters.MaximumImprovisations;
@@ -136,19 +136,19 @@ public sealed class DifferentialHarmonySearchOptimizer :
                     HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
                     PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate,
                     PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth,
-                    MemoryBestFitness: objectiveValues[bestIndex],
-                    MemoryWorstFitness: objectiveValues[worstIndex]);
+                    MemoryBestFitness: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             ImproviseHarmony(
                 harmonyMemory,
-                objectiveValues,
-                candidate,
-                parameters,
-                searchSpace,
+                objectiveValues, // Pass the objective coordinates to ImproviseHarmony.
+                candidate, // Pass the candidate solution to ImproviseHarmony.
+                parameters, // Pass the method-specific settings to ImproviseHarmony.
+                searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 improvisation);
 
-            double candidateObjective = context.Evaluate(candidate, state);
+            double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
             RequireFiniteObjective(candidateObjective);
 
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense);
@@ -159,7 +159,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
             if (replacedWorst)
             {
                 candidate.AsSpan().CopyTo(harmonyMemory[worstIndex]);
-                objectiveValues[worstIndex] = candidateObjective;
+                objectiveValues[worstIndex] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
             }
 
             bestIndex = FindBestIndex(objectiveValues, problem.Sense);
@@ -175,8 +175,8 @@ public sealed class DifferentialHarmonySearchOptimizer :
                     HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
                     PitchAdjustmentRate: parameters.ReportedPitchAdjustmentRate,
                     PitchAdjustmentBandwidth: parameters.ReportedPitchAdjustmentBandwidth,
-                    MemoryBestFitness: objectiveValues[bestIndex],
-                    MemoryWorstFitness: objectiveValues[worstIndex]);
+                    MemoryBestFitness: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(objectiveValues[bestIndex], state);
 
@@ -200,7 +200,7 @@ public sealed class DifferentialHarmonySearchOptimizer :
         double[] objectiveValues,
         Span<double> destination,
         DifferentialHarmonySearchParameters parameters,
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         int improvisation)
     {
@@ -228,16 +228,16 @@ public sealed class DifferentialHarmonySearchOptimizer :
             else
             { // Handle the complementary case after the preceding condition failed.
                 destination[i] =
-                    lower[i] + random.NextDouble() * (upper[i] - lower[i]);
+                    lower[i] + random.NextDouble() * (upper[i] - lower[i]); // Include the indexed entry from the lower bound as an additive contribution.
             }
         } // Finish the current indexed update before advancing i.
 
         int r1 = random.NextInt32(harmonyMemory.Length);
         int r2;
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             r2 = random.NextInt32(harmonyMemory.Length);
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (r2 == r1);
 
         double scaleFactor = random.NextDouble();
@@ -261,9 +261,9 @@ public sealed class DifferentialHarmonySearchOptimizer :
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter(values[i], values[index]))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 index = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
         return index;
     }
@@ -276,16 +276,16 @@ public sealed class DifferentialHarmonySearchOptimizer :
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter(values[index], values[i]))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 index = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
         return index;
     }
 
     private static void RequireFiniteObjective(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Harmony Search variant requires finite objective values.");

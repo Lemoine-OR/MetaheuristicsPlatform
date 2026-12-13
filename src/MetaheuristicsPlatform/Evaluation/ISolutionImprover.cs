@@ -12,6 +12,6 @@ public interface ISolutionImprover<TSolution>
 { // Keep the implementation and owned state for ISolutionImprover within this type.
     /// <returns>True when the improvement stage changed or replaced the solution.</returns>
     bool Improve(
-        ref TSolution solution,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         CancellationToken cancellationToken = default); // Receive the cancellation signal owned by the caller.
 } // End the scope of the members that make up ISolutionImprover.

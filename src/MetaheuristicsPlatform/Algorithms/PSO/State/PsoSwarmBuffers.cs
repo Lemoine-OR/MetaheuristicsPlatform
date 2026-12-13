@@ -22,7 +22,7 @@ public sealed class PsoSwarmBuffers
         int swarmSize, // Number of particles for which the component is configured.
         int dimension) // Number of coordinates per solution or archived vector.
     { // Establish the initial state of PsoSwarmBuffers.
-        if (swarmSize <= 0)
+        if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(swarmSize));
         } // Continue into the operation only when the guard permits it.
@@ -38,11 +38,11 @@ public sealed class PsoSwarmBuffers
         SwarmSize = swarmSize;
         Dimension = dimension;
 
-        _positions =
+        _positions = // Update the particle coordinates for the current search step.
             GC.AllocateUninitializedArray<double>(
                 vectorElementCount);
 
-        _velocities =
+        _velocities = // Update the particle velocity data for the current search step.
             GC.AllocateUninitializedArray<double>(
                 vectorElementCount);
 
@@ -50,16 +50,16 @@ public sealed class PsoSwarmBuffers
             GC.AllocateUninitializedArray<double>(
                 vectorElementCount);
 
-        _currentFitness =
+        _currentFitness = // Update the current fitness for the current search step.
             GC.AllocateUninitializedArray<double>(
-                swarmSize);
+                swarmSize); // Pass the number of particles in the swarm to AllocateUninitializedArray.
 
         _personalBestFitness =
             GC.AllocateUninitializedArray<double>(
-                swarmSize);
+                swarmSize); // Pass the number of particles in the swarm to AllocateUninitializedArray.
 
         Array.Fill(
-            _currentFitness,
+            _currentFitness, // Pass the current fitness to Fill.
             double.NaN);
 
         Array.Fill(

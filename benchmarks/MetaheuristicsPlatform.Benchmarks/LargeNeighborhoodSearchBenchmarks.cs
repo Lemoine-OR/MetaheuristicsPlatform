@@ -8,7 +8,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class LargeNeighborhoodSearchBenchmarks
+public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for LargeNeighborhoodSearchBenchmarks together.
     private readonly LargeNeighborhoodSearchOptimizer<int,int> _optimizer =
         new(
@@ -20,14 +20,14 @@ public class LargeNeighborhoodSearchBenchmarks
         new()
         { // Supply the configuration values before the constructed object is used.
             DestructionSize = 16,
-            MaximumIterations = 500
-        };
+            MaximumIterations = 500 // Bound the number of search updates this fixture can run.
+        }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double LargeNeighborhoodSearch() =>
         _optimizer.Optimize(
             new SyntheticProblem(),
-            _parameters,
+            _parameters, // Pass the method-specific settings to Optimize.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(501),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
@@ -40,7 +40,7 @@ public class LargeNeighborhoodSearchBenchmarks
         public double Evaluate(
             int solution) =>
             Math.Abs(
-                solution);
+                solution); // Pass the solution representation to Abs.
     } // End the fixture scope for SyntheticProblem.
 
     private sealed class ConstantInitial :
@@ -56,7 +56,7 @@ public class LargeNeighborhoodSearchBenchmarks
         ILargeNeighborhoodDestroyOperator<int,int>
     { // Keep scenario setup and checks for SyntheticDestroy together.
         public int Destroy(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -76,15 +76,15 @@ public class LargeNeighborhoodSearchBenchmarks
         ILargeNeighborhoodRepairOperator<int,int>
     { // Keep scenario setup and checks for SyntheticRepair together.
         public void Repair(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             partialSolution +=
                 removedComponents -
                 1 -
                 random.NextInt32(0, 2);
-        }
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for SyntheticRepair.
 } // End the fixture scope for LargeNeighborhoodSearchBenchmarks.

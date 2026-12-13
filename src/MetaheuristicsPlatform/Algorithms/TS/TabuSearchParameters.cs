@@ -95,14 +95,14 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     public ITabuTenurePolicy CreateTenurePolicy() => // Resolves the policy used to determine how long a tabu registration lasts.
         CustomTenurePolicy ??
         (TenurePolicyKind switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             TabuTenurePolicyKind.Fixed =>
                 new FixedTabuTenurePolicy(FixedTabuTenure),
             TabuTenurePolicyKind.UniformRandom =>
                 new UniformRandomTabuTenurePolicy(
                     RandomTenureMinimum,
                     RandomTenureMaximum),
-            _ => throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind))
+            _ => throw new ArgumentOutOfRangeException(nameof(TenurePolicyKind)) // Use this fallback for modes that have no more specific branch.
         });
 
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
@@ -110,11 +110,11 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
         CustomAspirationCriterion ??
         (AspirationCriterionKind switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             TabuAspirationCriterionKind.BestSoFar =>
                 new BestSoFarAspirationCriterion(),
             TabuAspirationCriterionKind.None =>
                 new NoTabuAspirationCriterion(),
-            _ => throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind))
+            _ => throw new ArgumentOutOfRangeException(nameof(AspirationCriterionKind)) // Use this fallback for modes that have no more specific branch.
         });
 } // End the scope of the members that make up TabuSearchParameters.

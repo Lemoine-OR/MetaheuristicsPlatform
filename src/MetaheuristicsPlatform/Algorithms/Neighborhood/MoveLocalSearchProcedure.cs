@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -76,7 +76,7 @@ public sealed class MoveLocalSearchProcedure<
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
-        long acceptedMoves = 0;
+        long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
         while (acceptedMoves < _maximumAcceptedMoves)
         { // Perform one pass while the loop condition still permits progress.
@@ -98,10 +98,10 @@ public sealed class MoveLocalSearchProcedure<
                     continue;
                 }
 
-                double candidateFitness = EvaluateCandidate(
+                double candidateFitness = EvaluateCandidate( // Compute the proposed fitness once for the operations that follow.
                     context.Problem,
-                    ref solution,
-                    currentFitness,
+                    ref solution, // Supply the solution representation to the evaluation operation.
+                    currentFitness, // Supply the current fitness to the evaluation operation.
                     in move);
 
                 long evaluationIndex =
@@ -111,16 +111,16 @@ public sealed class MoveLocalSearchProcedure<
                 if (probeStop.ShouldStop)
                 {
                     return new LocalSearchProcedureResult(
-                        currentFitness,
-                        acceptedMoves,
+                        currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+                        acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                         localOptimum: false,
                         probeStop);
                 }
 
                 if (!context.Problem.Sense.IsBetter(candidateFitness, currentFitness))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     continue;
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 if (_selectionPolicy == LocalSearchSelectionPolicy.FirstImprovement)
                 {
@@ -133,25 +133,25 @@ public sealed class MoveLocalSearchProcedure<
 
                 if (!selected ||
                     context.Problem.Sense.IsBetter(candidateFitness, selectedFitness))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     selected = true;
                     selectedMove = move;
                     selectedFitness = candidateFitness;
                     selectedEvaluationIndex = evaluationIndex;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
             if (!selected)
             {
                 return new LocalSearchProcedureResult(
-                    currentFitness,
-                    acceptedMoves,
+                    currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+                    acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: true,
                     StoppingDecision.Continue("LocalOptimum"));
             }
 
             _moveOperator.Apply(ref solution, in selectedMove);
-            currentFitness = selectedFitness;
+            currentFitness = selectedFitness; // Update the current fitness for the current search step.
             acceptedMoves++;
 
             if (context.WouldImprove(currentFitness))
@@ -159,7 +159,7 @@ public sealed class MoveLocalSearchProcedure<
                 TSolution snapshot = solutionCloner.Clone(solution);
                 context.PromoteOwnedExternalProbeSnapshot(
                     snapshot,
-                    currentFitness,
+                    currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex);
             }
 
@@ -169,34 +169,34 @@ public sealed class MoveLocalSearchProcedure<
             if (stepStop.ShouldStop)
             {
                 return new LocalSearchProcedureResult(
-                    currentFitness,
-                    acceptedMoves,
+                    currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+                    acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false,
                     stepStop);
             }
         } // Return to the condition before attempting another pass.
 
         return new LocalSearchProcedureResult(
-            currentFitness,
-            acceptedMoves,
+            currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+            acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
             localOptimum: false,
             StoppingDecision.Continue("MaximumAcceptedMoves"));
     }
 
     private double EvaluateCandidate(
         IOptimizationProblem<TSolution> problem,
-        ref TSolution solution,
-        double currentFitness,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TMove move)
     { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
-                in solution,
-                currentFitness,
+                in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
+                currentFitness, // Pass the current fitness to TryEvaluateCandidateObjective.
                 in move,
                 out double candidateFitness))
         {
-            return candidateFitness;
+            return candidateFitness; // Return the proposed fitness to the caller.
         }
 
         TUndo undo = _moveOperator.CaptureUndo(in solution, in move);

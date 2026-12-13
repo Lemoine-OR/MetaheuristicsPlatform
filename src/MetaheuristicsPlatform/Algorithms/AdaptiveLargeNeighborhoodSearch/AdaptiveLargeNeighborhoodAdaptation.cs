@@ -10,26 +10,26 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
     /// <param name="random">Run-owned random source available to the operation.</param>
     /// <returns>The index selected by weighted sampling.</returns>
     public static int SelectIndex(IReadOnlyList<double> weights, IRandomSource random) // Samples an index using the supplied weights.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(weights);
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (weights.Count == 0)
             throw new ArgumentException("Adaptive LNS operator pool must be non-empty.", nameof(weights));
 
-        double total = 0.0;
+        double total = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < weights.Count; i++)
         { // Process the current item selected by the i index.
-            double weight = weights[i];
+            double weight = weights[i]; // Read the configured weight data from the relevant indexed position.
             if (!double.IsFinite(weight) || weight < 0.0)
                 throw new ArgumentOutOfRangeException(nameof(weights));
-            total += weight;
+            total += weight; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         if (!double.IsFinite(total))
             throw new InvalidOperationException("Adaptive LNS operator-weight sum is non-finite.");
 
-        if (total <= 0.0)
+        if (total <= 0.0) // Handle the case where the running sum has no positive value.
             return random.NextInt32(weights.Count);
 
         double target = random.NextDouble() * total;
@@ -43,7 +43,7 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         } // Finish the current indexed update before advancing i.
 
         return weights.Count - 1;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 
     /// <summary>Combines the old operator weight with the mean reward over its uses.</summary>
     /// <param name="currentWeight">The operator weight at the beginning of adaptation.</param>

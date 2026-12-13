@@ -8,7 +8,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ReactiveGraspTests
+public sealed class ReactiveGraspTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReactiveGraspTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void InitialReactiveProbabilitiesAreUniform()
@@ -92,7 +92,7 @@ public sealed class ReactiveGraspTests
 
         InvalidOperationException exception =
             Assert.Throws<InvalidOperationException>(
-                () => controller.Observe(1, 0.0));
+                () => controller.Observe(1, 0.0)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             exception.Message.Contains(
@@ -127,44 +127,44 @@ public sealed class ReactiveGraspTests
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = Array.Empty<double>()
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentException>(() =>
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { 0.2, 0.2 }
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { -0.1, 0.5 }
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ReactiveGraspParameters
             { // Supply the configuration values before the constructed object is used.
                 ProbabilityUpdatePeriod = 0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveOptimizerUsesCommonIterationStoppingLifecycle()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ReactiveGraspOptimizer<int>(
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new PositiveMinimizationProblem(),
                 new ReactiveGraspParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MaximumIterations = 20,
+                    MaximumIterations = 20, // Bound the number of search updates this fixture can run.
                     AlphaValues = new[] { 0.2 },
                     ProbabilityUpdatePeriod = 1
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(3),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -176,19 +176,19 @@ public sealed class ReactiveGraspTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalGraspNowUsesCommonIterationStoppingLifecycle()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspOptimizer<int>(
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new PositiveMinimizationProblem(),
                 new GraspParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MaximumIterations = 20,
+                    MaximumIterations = 20, // Bound the number of search updates this fixture can run.
                     Alpha = 0.2
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(2),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -214,14 +214,14 @@ public sealed class ReactiveGraspTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveDescriptorCarriesPraisRibeiroReference()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ReactiveGraspOptimizer<int>(
                 new PositiveFixedConstructionProcedure(),
                 new NoOpLocalSearchProcedure());
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
+            reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == "10.1287/ijoc.12.3.164.12639");
     } // End the scenario after all assertions have been evaluated.
 
@@ -258,8 +258,8 @@ public sealed class ReactiveGraspTests
         ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for NoOpLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -267,9 +267,9 @@ public sealed class ReactiveGraspTests
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             return new LocalSearchProcedureResult(
-                currentFitness,
+                currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                 acceptedMoves: 0,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("NoOpLocalSearch"));
         }
     } // End the fixture scope for NoOpLocalSearchProcedure.

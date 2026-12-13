@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.DE.Execution; // Bring the algorithm fam
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DeAutoExecutionPolicyTests
+public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DeAutoExecutionPolicyTests together.
     [Theory] // Run the scenario for each supplied input case.
     [InlineData(16, 128, false)]
@@ -15,14 +15,14 @@ public sealed class DeAutoExecutionPolicyTests
     [InlineData(32, 64, true)]
     [InlineData(128, 16, true)]
     public void ReferenceSixteenThreadPolicy_MatchesCalibration(
-        int populationSize,
-        int dimension,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
+        int dimension, // Use the coordinate count of the representation processed by this operation.
         bool expected)
     { // Set up the input and exercise the contract under test.
         bool actual =
             DeAutoExecutionPolicy.ShouldParallelize(
-                populationSize,
-                dimension,
+                populationSize, // Pass the active population size to ShouldParallelize.
+                dimension, // Pass the number of decision coordinates to ShouldParallelize.
                 processorCount: 16);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -64,10 +64,10 @@ public sealed class DeAutoExecutionPolicyTests
         var options =
             new DeExecutionOptions
             { // Supply the configuration values before the constructed object is used.
-                Mode =
+                Mode = // Select the behavior branch that this fixture is intended to exercise.
                     DeExecutionMode.Auto,
                 MinimumParallelWork = 1
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         if (Environment.ProcessorCount > 1)
         {

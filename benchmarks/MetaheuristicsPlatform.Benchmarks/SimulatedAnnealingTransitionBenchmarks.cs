@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under 
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
@@ -170,7 +170,7 @@ public class SimulatedAnnealingTransitionBenchmarks
     { // Keep scenario setup and checks for SphereSetDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in double[] solution,
-            double currentObjective,
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in SetComponentMove move,
             out double candidateObjective)
         {

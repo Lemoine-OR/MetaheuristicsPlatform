@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Random;
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Fixed F/CR policy representing classical Differential Evolution.
@@ -17,7 +17,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         double differentialWeight, // Scale applied to the difference vector during mutation.
         double crossoverProbability) // Probability used by the crossover decision.
     { // Establish the initial state of FixedDeParameterAdaptationPolicy.
-        _parameters =
+        _parameters = // Update the method-specific settings for the current search step.
             new DeControlParameters(
                 differentialWeight,
                 crossoverProbability);
@@ -43,20 +43,20 @@ public sealed class FixedDeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             buffers.SetParent(
-                target,
-                in _parameters);
+                target, // Pass the target candidate index to SetParent.
+                in _parameters); // Pass the method-specific settings to SetParent.
 
             buffers.SetTrial(
-                target,
-                in _parameters);
+                target, // Pass the target candidate index to SetTrial.
+                in _parameters); // Pass the method-specific settings to SetTrial.
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
 
@@ -73,16 +73,16 @@ public sealed class FixedDeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(randomStreams);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             buffers.SetTrial(
-                target,
-                in _parameters);
+                target, // Pass the target candidate index to SetTrial.
+                in _parameters); // Pass the method-specific settings to SetTrial.
         } // Finish the current indexed update before advancing target.
     }
 
@@ -94,11 +94,11 @@ public sealed class FixedDeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // State of the completed generation.
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
-    {
+    { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
         if (feedback.Length !=
@@ -110,7 +110,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         } // Continue into the operation only when the guard permits it.
 
         // Classical fixed DE has no adaptive state to update.
-    }
+    } // Finish publication of this operation's outcome.
 
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,

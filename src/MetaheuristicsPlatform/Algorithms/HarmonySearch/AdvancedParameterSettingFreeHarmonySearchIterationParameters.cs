@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Parameters of the iteration-dependent Advanced Parameter-Setting-Free
@@ -56,11 +56,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
     /// </summary>
     public double GetHarmonyMemoryConsiderationRate( // Gets the published iteration-dependent HMCR for one-based improvisation t.
         int improvisation,
-        int dimension)
-    {
+        int dimension) // Use the coordinate count of the representation processed by this operation.
+    { // Resolve the requested value from the available inputs and state.
         ValidateScheduleArguments(
             improvisation,
-            dimension);
+            dimension); // Pass the number of decision coordinates to ValidateScheduleArguments.
 
         if (dimension == 1)
         {
@@ -77,13 +77,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         return
             0.5 +
             (0.5 * Sigmoid(argument));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Gets the published PAR from current HMCR and dimension.</summary>
     public static double GetPitchAdjustmentRate( // Gets the published PAR from current HMCR and dimension.
         double harmonyMemoryConsiderationRate,
-        int dimension)
-    {
+        int dimension) // Use the coordinate count of the representation processed by this operation.
+    { // Resolve the requested value from the available inputs and state.
         if (!double.IsFinite(harmonyMemoryConsiderationRate) ||
             harmonyMemoryConsiderationRate < 0.0 ||
             harmonyMemoryConsiderationRate > 1.0)
@@ -103,11 +103,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
             Sigmoid(
                 (4.0 / dimension) -
                 2.0);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private void ValidateScheduleArguments(
         int improvisation,
-        int dimension)
+        int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Check the preconditions handled by ValidateScheduleArguments.
         if (improvisation <= 0 ||
             improvisation > MaximumImprovisations)

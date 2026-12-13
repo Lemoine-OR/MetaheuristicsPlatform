@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.ReferenceGrade;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ReferenceGradeStabilityGateTests
+public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReferenceGradeStabilityGateTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Evaluate_ReturnsGreen_WhenAllReferenceContractsAreSatisfied()
@@ -28,7 +28,7 @@ public sealed class ReferenceGradeStabilityGateTests
         var references = new[]
         { // List the values in the order expected by the receiving operation.
             new LockedScientificReference("algorithm-id", "10.1000/example", "Example reference.")
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         ReferenceGradeGateReport report = ReferenceGradeStabilityGate.Evaluate(
             new ReferenceGradeGateInput(

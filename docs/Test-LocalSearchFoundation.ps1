@@ -24,7 +24,7 @@ $requiredFiles = @(
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\LocalSearchOptimizers.cs",
     "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTests.cs",
     "docs\local-search-foundation-catalog.json"
-)
+) # Finish collecting the inputs for the next operation.
 foreach ($relative in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Local Search core: missing '$relative'." # Report the missing path as a validation failure.
@@ -69,15 +69,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $localSource = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\LocalSearchOptimizers.cs"
 $ids = @("local-search-best-improvement", "local-search-first-improvement")
-foreach ($id in $ids) {
+foreach ($id in $ids) { # Process the current stable identifier before advancing the input collection.
     if (-not $localSource.Contains($id)) { throw "Local Search core: runtime source missing '$id'." }
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $catalog = Get-Content (Join-Path $Root "docs\local-search-foundation-catalog.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $catalogEntries = @($catalog.algorithms)
 if ($catalogEntries.Count -ne 2) { throw "Local Search core: catalog must contain exactly 2 algorithms." }
 $catalogIds = @{}
-foreach ($entry in $catalogEntries) {
+foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
     $id = [string](Get-PropertyValue $entry "id")
     if ([string]::IsNullOrWhiteSpace($id)) { throw "Local Search core: catalog entry has no id." }
     if ($catalogIds.ContainsKey($id)) { throw "Local Search core: duplicate id '$id'." }
@@ -94,23 +94,23 @@ foreach ($entry in $catalogEntries) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root ([string]$entry.page)))) { # Check that the required path exists before accessing it.
         throw "Local Search core: documentation page missing for '$id'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
-foreach ($id in $ids) {
+} # Complete the work for the current catalog entry before moving to the next item.
+foreach ($id in $ids) { # Process the current stable identifier before advancing the input collection.
     if (-not $catalogIds.ContainsKey($id)) { throw "Local Search core: catalog missing '$id'." }
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $globalCatalog = Get-Content (Join-Path $Root "docs\algorithm-catalog.json") -Raw -Encoding UTF8 | ConvertFrom-Json
 $runtimeCatalog = Read-Utf8 "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs"
 $idsSource = Read-Utf8 "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
 $readme = Read-Utf8 "README.md"
-foreach ($id in $ids) {
+foreach ($id in $ids) { # Process the current stable identifier before advancing the input collection.
     if (@($globalCatalog.algorithms | Where-Object id -eq $id).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Local Search core: global catalog must contain exactly one '$id'." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
     if (-not $runtimeCatalog.Contains('"' + $id + '"')) { throw "Local Search core: runtime catalog missing '$id'." }
     if (-not $idsSource.Contains('"' + $id + '"')) { throw "Local Search core: public IDs missing '$id'." }
     if (-not $readme.Contains($id)) { throw "Local Search core: README missing '$id'." }
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 
 $pageMarkers = @(
@@ -118,8 +118,8 @@ $pageMarkers = @(
     "## Detailed operation", "## Parameters", "## API example", "## Stable factory ID",
     "## Mathematical details", "### Problem formulation", "### Update equations / iterations",
     "### Assumptions", "### Convergence conditions", "### Scientific references"
-)
-foreach ($entry in $catalogEntries) {
+) # Finish collecting the inputs for the next operation.
+foreach ($entry in $catalogEntries) { # Process the current catalog entry before advancing the input collection.
     $page = Read-Utf8 ([string]$entry.page)
     foreach ($marker in $pageMarkers) { # Visit each required marker and report it precisely if absent.
         if (-not $page.Contains($marker)) { throw "Local Search core: '$($entry.id)' page missing '$marker'." }
@@ -130,7 +130,7 @@ foreach ($entry in $catalogEntries) {
     if ($page.Contains("\(") -or $page.Contains("\)")) { # Check that this source or generated artifact contains the required marker.
         throw "Local Search core: raw parenthesized LaTeX delimiters are forbidden in Doxygen pages." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $tests = Read-Utf8 "tests\MetaheuristicsPlatform.Tests\LocalSearchFoundationTests.cs"
 $factCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\[Fact\]').Count

@@ -22,7 +22,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         PsoSocialContext context, // Search state used by this operation.
         ReadOnlySpan<int> informers, // Indices of the particles informing this update.
         Span<double> weights) // Weights used or written by the operation.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
@@ -59,7 +59,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
                        key,
                        order[j],
                        informers,
-                       context))
+                       context)) // Pass the context carrying run state and services to ComesBefore.
             { // Perform one pass while the loop condition still permits progress.
                 order[j + 1] = order[j];
                 j--;
@@ -72,10 +72,10 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
 
         for (int rank = 0; rank < order.Length; rank++) // Visit each element of order in index order.
         { // Process the current item selected by the rank index.
-            weights[order[rank]] =
+            weights[order[rank]] = // Write the indexed entry from the configured weight data into its indexed slot.
                 order.Length - rank;
         } // Finish the current indexed update before advancing rank.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static bool ComesBefore(
         int leftOrderIndex,
@@ -95,16 +95,16 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
         if (context.Sense.IsBetter(
             leftFitness,
             rightFitness))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return true;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         if (context.Sense.IsBetter(
             rightFitness,
             leftFitness))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return false;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         return leftInformer < rightInformer;
     }

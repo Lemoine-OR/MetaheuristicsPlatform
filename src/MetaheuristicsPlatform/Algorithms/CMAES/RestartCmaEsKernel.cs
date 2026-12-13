@@ -50,7 +50,7 @@ internal static class RestartCmaEsKernel
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "Restart CMA-ES requires ISpanContinuousOptimizationProblem.");
         } // Continue into the operation only when the guard permits it.
 
@@ -78,22 +78,22 @@ internal static class RestartCmaEsKernel
 
         double sigma0 =
             ResolveInitialStepSize(
-                searchSpace,
+                searchSpace, // Pass the search-space representation and bounds to ResolveInitialStepSize.
                 parameters.InitialStepSize);
 
         double[] firstMean =
             ResolveFirstMean(
-                searchSpace,
+                searchSpace, // Pass the search-space representation and bounds to ResolveFirstMean.
                 parameters.InitialMean);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
-                descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                descriptor, // Pass the implementation descriptor to OptimizationContext<double[]>.
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         long largeBudget = 0;
@@ -168,7 +168,7 @@ internal static class RestartCmaEsKernel
                         InitialStepSize: sigma0,
                         InitialMean:
                             SampleUniformMean(
-                                searchSpace,
+                                searchSpace, // Use the search-space representation and bounds when determining the next selection.
                                 context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
             }
             else
@@ -192,7 +192,7 @@ internal static class RestartCmaEsKernel
                             InitialStepSize: sigma0,
                             InitialMean:
                                 SampleUniformMean(
-                                    searchSpace,
+                                    searchSpace, // Use the search-space representation and bounds when determining the next selection.
                                     context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
                 }
                 else
@@ -220,7 +220,7 @@ internal static class RestartCmaEsKernel
                                     context.Random.NextDouble()),
                             InitialMean:
                                 SampleUniformMean(
-                                    searchSpace,
+                                    searchSpace, // Use the search-space representation and bounds when determining the next selection.
                                     context.Random)); // Use the run-owned random stream instead of drawing from unrelated state.
                 }
             }
@@ -230,9 +230,9 @@ internal static class RestartCmaEsKernel
 
             RunOutcome outcome =
                 RunOne(
-                    context,
-                    continuousProblem,
-                    parameters,
+                    context, // Pass the context carrying run state and services to RunOne.
+                    continuousProblem, // Pass the problem definition to RunOne.
+                    parameters, // Pass the method-specific settings to RunOne.
                     plan,
                     largeBudget,
                     smallBudget,
@@ -270,7 +270,7 @@ internal static class RestartCmaEsKernel
                         GenerationInRestart: outcome.CompleteGenerations,
                         PopulationSize: plan.PopulationSize,
                         ParentCount:
-                            Math.Max(
+                            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 1,
                                 plan.PopulationSize / 2),
                         StepSize: outcome.LastSigma,
@@ -303,7 +303,7 @@ internal static class RestartCmaEsKernel
                 GenerationInRestart: lastOutcome.CompleteGenerations,
                 PopulationSize: lastPlan.PopulationSize,
                 ParentCount:
-                    Math.Max(
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         1,
                         lastPlan.PopulationSize / 2),
                 StepSize: lastOutcome.LastSigma,
@@ -336,20 +336,20 @@ internal static class RestartCmaEsKernel
             plan.PopulationSize;
 
         int mu =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 lambda / 2);
 
-        double[] weights =
-            BuildPositiveWeights(mu);
+        double[] weights = // Compute the configured weight data once for the operations that follow.
+            BuildPositiveWeights(mu); // Compute the configured weight data using the operation and inputs below.
 
         double squaredWeightSum = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         { // Process the current item selected by the i index.
             squaredWeightSum +=
-                weights[i] *
-                weights[i];
+                weights[i] * // Use the indexed entry from the configured weight data in the multiplicative term.
+                weights[i]; // Use the indexed entry from the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing i.
 
         double muEffective =
@@ -366,7 +366,7 @@ internal static class RestartCmaEsKernel
         double dSigma =
             1.0 +
             (2.0 *
-             Math.Max(
+             Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                  0.0,
                  Math.Sqrt(
                      (muEffective - 1.0) /
@@ -385,7 +385,7 @@ internal static class RestartCmaEsKernel
              muEffective);
 
         double cMu =
-            Math.Min(
+            Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 1.0 - c1,
                 (2.0 *
                  (muEffective -
@@ -421,7 +421,7 @@ internal static class RestartCmaEsKernel
         double[] pC =
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        for (int i = 0; i < dimension; i++)
+        for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
             covariance[(i * dimension) + i] = 1.0;
             eigenvectors[(i * dimension) + i] = 1.0;
@@ -430,21 +430,21 @@ internal static class RestartCmaEsKernel
 
         double conditionNumber = 1.0;
 
-        double[][] population =
-            new double[lambda][];
+        double[][] population = // Allocate storage for the parent population before filling its entries.
+            new double[lambda][]; // Allocate the array that will hold the parent population.
 
         double[][] normalizedSteps =
             new double[lambda][];
 
-        double[] fitness =
-            new double[lambda];
+        double[] fitness = // Allocate storage for the fitness data before filling its entries.
+            new double[lambda]; // Allocate the array that will hold the fitness data.
 
         int[] order =
             new int[lambda];
 
         for (int k = 0; k < lambda; k++)
         { // Process the current item selected by the k index.
-            population[k] =
+            population[k] = // Write the indexed entry from the parent population into its indexed slot.
                 new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
             normalizedSteps[k] =
@@ -495,12 +495,12 @@ internal static class RestartCmaEsKernel
                     z,
                     transformed);
 
-                double[] candidate =
+                double[] candidate = // Read the candidate solution from the relevant indexed position.
                     population[k];
 
-                for (int i = 0; i < dimension; i++)
+                for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
-                    candidate[i] =
+                    candidate[i] = // Write the indexed entry from the candidate solution into its indexed slot.
                         oldMean[i] +
                         (sigma * transformed[i]);
                 } // Finish the current indexed update before advancing i.
@@ -508,12 +508,12 @@ internal static class RestartCmaEsKernel
                 continuousProblem.SearchSpace.Clamp(
                     candidate.AsSpan());
 
-                double[] step =
+                double[] step = // Read the size of the proposed update from the relevant indexed position.
                     normalizedSteps[k];
 
-                for (int i = 0; i < dimension; i++)
+                for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
-                    step[i] =
+                    step[i] = // Write the indexed entry from the size of the proposed update into its indexed slot.
                         (candidate[i] -
                          oldMean[i]) /
                         sigma;
@@ -543,17 +543,17 @@ internal static class RestartCmaEsKernel
                         "Restart CMA-ES requires finite objective values.");
                 } // Keep the validation failure inside the guard condition.
 
-                fitness[k] =
+                fitness[k] = // Write the indexed entry from the fitness data into its indexed slot.
                     objective;
 
                 if (!generationBest.HasValue ||
                     continuousProblem.Sense.IsBetter(
-                        objective,
+                        objective, // Pass the objective value to IsBetter.
                         generationBest.Value))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     generationBest =
                         objective;
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision partialStop =
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -578,12 +578,12 @@ internal static class RestartCmaEsKernel
                 order,
                 (left, right) =>
                     CompareFitness(
-                        continuousProblem.Sense,
-                        fitness[left],
-                        fitness[right]));
+                        continuousProblem.Sense, // Use the configured optimization direction as an input to the comparison.
+                        fitness[left], // Use the indexed entry from the fitness data as an input to the comparison.
+                        fitness[right])); // Use the indexed entry from the fitness data as an input to the comparison.
 
             Array.Clear(
-                mean,
+                mean, // Pass the current mean to Clear.
                 0,
                 mean.Length);
 
@@ -592,21 +592,21 @@ internal static class RestartCmaEsKernel
                 int index =
                     order[rank];
 
-                double weight =
+                double weight = // Read the configured weight data from the relevant indexed position.
                     weights[rank];
 
-                double[] candidate =
+                double[] candidate = // Read the candidate solution from the relevant indexed position.
                     population[index];
 
-                for (int i = 0; i < dimension; i++)
+                for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the i index.
-                    mean[i] +=
-                        weight *
-                        candidate[i];
+                    mean[i] += // Accumulate this contribution in the indexed entry from the current mean.
+                        weight * // Use the configured weight data in the multiplicative term.
+                        candidate[i]; // Use the indexed entry from the candidate solution in the multiplicative term.
                 } // Finish the current indexed update before advancing i.
             } // Finish the current indexed update before advancing rank.
 
-            for (int i = 0; i < dimension; i++)
+            for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
                 deltaMean[i] =
                     (mean[i] -
@@ -626,7 +626,7 @@ internal static class RestartCmaEsKernel
                     (2.0 - cSigma) *
                     muEffective);
 
-            for (int i = 0; i < dimension; i++)
+            for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
                 pSigma[i] =
                     ((1.0 - cSigma) *
@@ -662,7 +662,7 @@ internal static class RestartCmaEsKernel
                           muEffective)
                     : 0.0;
 
-            for (int i = 0; i < dimension; i++)
+            for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the i index.
                 pC[i] =
                     ((1.0 - cC) *
@@ -681,7 +681,7 @@ internal static class RestartCmaEsKernel
                       cC *
                       (2.0 - cC));
 
-            for (int row = 0;
+            for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension;
                  row++)
             { // Process the current item selected by the row index.
@@ -711,13 +711,13 @@ internal static class RestartCmaEsKernel
                         int index =
                             order[rank];
 
-                        double[] step =
+                        double[] step = // Read the size of the proposed update from the relevant indexed position.
                             normalizedSteps[index];
 
                         rankMu +=
-                            weights[rank] *
-                            step[row] *
-                            step[column];
+                            weights[rank] * // Use the indexed entry from the configured weight data in the multiplicative term.
+                            step[row] * // Use the indexed entry from the size of the proposed update in the multiplicative term.
+                            step[column]; // Use the indexed entry from the size of the proposed update in the multiplicative term.
                     } // Finish the current indexed update before advancing rank.
 
                     updated +=
@@ -756,7 +756,7 @@ internal static class RestartCmaEsKernel
             conditionNumber =
                 CmaEsSymmetricEigenSolver.Decompose(
                     covariance,
-                    dimension,
+                    dimension, // Pass the number of decision coordinates to Decompose.
                     parameters.MinimumCovarianceEigenvalue,
                     eigenvectors,
                     axisScales);
@@ -802,7 +802,7 @@ internal static class RestartCmaEsKernel
                         EvaluationCount:
                             context.State.Evaluations -
                             evaluationsBefore,
-                        CompleteGenerations: generation,
+                        CompleteGenerations: generation, // Pass the current generation index to RunOutcome.
                         LastSigma: sigma,
                         LastConditionNumber: conditionNumber);
             }
@@ -819,7 +819,7 @@ internal static class RestartCmaEsKernel
                         EvaluationCount:
                             context.State.Evaluations -
                             evaluationsBefore,
-                        CompleteGenerations: generation,
+                        CompleteGenerations: generation, // Pass the current generation index to RunOutcome.
                         LastSigma: sigma,
                         LastConditionNumber: conditionNumber);
             }
@@ -844,7 +844,7 @@ internal static class RestartCmaEsKernel
         int initialPopulation,
         int largeRestartIndex,
         double multiplier)
-    {
+    { // Resolve the requested value from the available inputs and state.
         double resolved =
             initialPopulation *
             Math.Pow(
@@ -859,18 +859,18 @@ internal static class RestartCmaEsKernel
         } // Keep the validation failure inside the guard condition.
 
         return
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 2,
                 checked((int)Math.Round(
                     resolved,
                     MidpointRounding.AwayFromZero)));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static int ResolveBipopSmallPopulation(
         int lambda0,
         int lambdaLarge,
         double uniform)
-    {
+    { // Resolve the requested value from the available inputs and state.
         double exponent =
             uniform *
             uniform;
@@ -889,27 +889,27 @@ internal static class RestartCmaEsKernel
         int population =
             checked((int)Math.Floor(resolved));
 
-        int upper =
-            Math.Max(
+        int upper = // Compute the upper bound once for the operations that follow.
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 lambda0,
                 lambdaLarge / 2);
 
         return
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                population,
+                population, // Pass the parent population to Clamp.
                 lambda0,
-                upper);
-    }
+                upper); // Pass the upper bound to Clamp.
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static double[] ResolveFirstMean(
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         double[]? configured)
-    {
+    { // Resolve the requested value from the available inputs and state.
         int dimension =
             searchSpace.Dimension;
 
         if (configured is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             if (configured.Length != dimension)
             { // Stop at the input or state boundary when the preceding guard fails.
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -927,8 +927,8 @@ internal static class RestartCmaEsKernel
                     "InitialMean must belong to the bounded search space.");
             } // Continue into the operation only when the guard permits it.
 
-            return mean;
-        }
+            return mean; // Return the current mean to the caller.
+        } // Rejoin the common path after processing the available optional input.
 
         double[] center =
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
@@ -939,7 +939,7 @@ internal static class RestartCmaEsKernel
         ReadOnlySpan<double> upper =
             searchSpace.UpperBounds;
 
-        for (int i = 0; i < dimension; i++)
+        for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
             center[i] =
                 0.5 *
@@ -947,14 +947,14 @@ internal static class RestartCmaEsKernel
         } // Finish the current indexed update before advancing i.
 
         return center;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static double[] SampleUniformMean(
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         MetaheuristicsPlatform.Random.IRandomSource random)
     { // Draw the values required by the sampling operation.
-        double[] mean =
-            new double[searchSpace.Dimension];
+        double[] mean = // Allocate storage for the current mean before filling its entries.
+            new double[searchSpace.Dimension]; // Allocate the array that will hold the current mean.
 
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -964,19 +964,19 @@ internal static class RestartCmaEsKernel
 
         for (int i = 0; i < mean.Length; i++) // Visit each element of mean in index order.
         { // Process the current item selected by the i index.
-            mean[i] =
-                lower[i] +
+            mean[i] = // Write the indexed entry from the current mean into its indexed slot.
+                lower[i] + // Include the indexed entry from the lower bound as an additive contribution.
                 (random.NextDouble() *
                  (upper[i] - lower[i]));
         } // Finish the current indexed update before advancing i.
 
-        return mean;
+        return mean; // Return the current mean to the caller.
     } // End the sampling operation with the resulting value or output slots.
 
     private static double ResolveInitialStepSize(
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         double? configured)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (configured.HasValue)
         {
             return configured.Value;
@@ -990,11 +990,11 @@ internal static class RestartCmaEsKernel
 
         double squaredWidthSum = 0.0;
 
-        for (int i = 0; i < searchSpace.Dimension; i++)
+        for (int i = 0; i < searchSpace.Dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
             double width =
                 upper[i] -
-                lower[i];
+                lower[i]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
             squaredWidthSum +=
                 width *
@@ -1004,7 +1004,7 @@ internal static class RestartCmaEsKernel
         double rmsWidth =
             Math.Sqrt(
                 squaredWidthSum /
-                searchSpace.Dimension);
+                searchSpace.Dimension); // Use the number of decision coordinates as the normalization divisor.
 
         double sigma =
             0.3 *
@@ -1018,29 +1018,29 @@ internal static class RestartCmaEsKernel
         } // Keep the validation failure inside the guard condition.
 
         return sigma;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static double[] BuildPositiveWeights(
         int parentCount)
     {
-        double[] weights =
-            new double[parentCount];
+        double[] weights = // Allocate storage for the configured weight data before filling its entries.
+            new double[parentCount]; // Allocate the array that will hold the configured weight data.
 
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int rank = 0;
              rank < parentCount;
              rank++)
         { // Process the current item selected by the rank index.
             double weight =
-                Math.Log(
+                Math.Log( // Compute the configured weight data using the operation and inputs below.
                     parentCount + 0.5) -
-                Math.Log(rank + 1.0);
+                Math.Log(rank + 1.0); // Compute the configured weight data using the operation and inputs below.
 
-            weights[rank] =
+            weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
                 weight;
 
-            sum +=
+            sum += // Accumulate this contribution in the running sum.
                 weight;
         } // Finish the current indexed update before advancing rank.
 
@@ -1048,11 +1048,11 @@ internal static class RestartCmaEsKernel
              rank < parentCount;
              rank++)
         { // Process the current item selected by the rank index.
-            weights[rank] /=
+            weights[rank] /= // Normalize the indexed entry from the configured weight data by the supplied divisor.
                 sum;
         } // Finish the current indexed update before advancing rank.
 
-        return weights;
+        return weights; // Return the configured weight data to the caller.
     }
 
     private static double EuclideanNorm(
@@ -1076,14 +1076,14 @@ internal static class RestartCmaEsKernel
         double right)
     {
         if (sense.IsBetter(left, right))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return -1;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         if (sense.IsBetter(right, left))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return 1;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         return 0;
     }

@@ -15,7 +15,7 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     { // Establish the initial state of DelegateEvaluationSnapshotCloner.
         _clone =
             clone ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(clone));
     } // Complete DelegateEvaluationSnapshotCloner construction after its initialization steps.
 

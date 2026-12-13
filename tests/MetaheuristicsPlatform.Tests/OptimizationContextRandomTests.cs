@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class OptimizationContextRandomTests
+public sealed class OptimizationContextRandomTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for OptimizationContextRandomTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ContextsWithSameSeed_ExposeSameRandomSequence()
@@ -27,10 +27,10 @@ public sealed class OptimizationContextRandomTests
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other,
             SearchSpaces = SearchSpaceKind.Continuous
-        };
+        }; // Keep the completed fixture settings together as one input.
 
         return new OptimizationContext<double>(
-            descriptor,
+            descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             new ScalarProblem(),
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(1),

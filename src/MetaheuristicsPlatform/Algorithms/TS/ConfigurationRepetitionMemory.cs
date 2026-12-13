@@ -36,7 +36,7 @@ public sealed class ConfigurationRepetitionMemory
         ulong signature, // The identity of the observed configuration.
         long iteration) // Search iteration at which this operation is invoked.
     {
-        if (iteration < 0)
+        if (iteration < 0) // Handle a negative value for the current iteration index.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(iteration));
         } // Continue into the operation only when the guard permits it.

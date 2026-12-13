@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>Defines how an adaptive DE run selects its target population size.</summary>
 public interface IDePopulationSizePolicy // Defines how an adaptive DE run selects its target population size.

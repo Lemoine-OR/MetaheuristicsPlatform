@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class JadeParameterAdaptationPolicyTests
+public sealed class JadeParameterAdaptationPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for JadeParameterAdaptationPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultsMatchCanonicalJadeValues()
@@ -36,40 +36,40 @@ public sealed class JadeParameterAdaptationPolicyTests
 
         var buffers =
             new DeParameterBuffers(
-                populationSize);
+                populationSize); // Pass the active population size to DeParameterBuffers.
 
         var policy =
             new JadeParameterAdaptationPolicy();
 
         policy.Initialize(
-            buffers,
-            populationSize);
+            buffers, // Use the search workspace when building the requested state or component.
+            populationSize); // Use the active population size when building the requested state or component.
 
         var streams =
             new DeTargetRandomStreams(
-                populationSize,
+                populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
-                ActivePopulationSize: populationSize,
-                FunctionEvaluations: populationSize,
+                ActivePopulationSize: populationSize, // Carry the active population size across the search step boundary.
+                FunctionEvaluations: populationSize, // Carry the active population size across the search step boundary.
                 MaximumFunctionEvaluations: null);
 
         policy.PrepareGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             streams);
 
-        for (int target = 0;
+        for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
              target++)
         { // Process the current item selected by the target index.
             DeControlParameters sampled =
                 buffers.GetTrial(
-                    target);
+                    target); // Pass the target candidate index to GetTrial.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 sampled.DifferentialWeight,
@@ -97,7 +97,7 @@ public sealed class JadeParameterAdaptationPolicyTests
                 distributionScale: 0.1);
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2);
 
         var first =
@@ -140,11 +140,11 @@ public sealed class JadeParameterAdaptationPolicyTests
                     ParentFitness: 12.0,
                     TrialFitness: 11.0,
                     Improvement: 1.0)
-            };
+            }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             feedback);
 
         // Arithmetic mean CR = (0.3 + 0.9)/2 = 0.6
@@ -152,14 +152,14 @@ public sealed class JadeParameterAdaptationPolicyTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.51, // Supply the expected value from the fixture's contract.
             policy.MeanCrossoverProbability, // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
 
         // Lehmer F = (0.2^2 + 0.8^2)/(0.2+0.8) = 0.68
         // mu_F' = 0.9*0.5 + 0.1*0.68 = 0.518
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.518, // Supply the expected value from the fixture's contract.
             policy.MeanDifferentialWeight, // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -172,7 +172,7 @@ public sealed class JadeParameterAdaptationPolicyTests
             new JadeParameterAdaptationPolicy();
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 1);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
@@ -191,11 +191,11 @@ public sealed class JadeParameterAdaptationPolicyTests
                     ParentFitness: 1.0,
                     TrialFitness: 2.0,
                     Improvement: 0.0)
-            };
+            }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             feedback);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

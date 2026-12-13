@@ -102,7 +102,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-            SearchSpaceKind.Mixed,
+            SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [
@@ -145,6 +145,6 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
             stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
             options, // Forward the run-wide controls without rechoosing the seed.
             callback, // Forward the observer for the optimization lifecycle.
-            cancellationToken);
+            cancellationToken); // Pass the caller's cancellation signal to Optimize.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up MemeticAlgorithmOptimizer.

@@ -93,7 +93,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
             while (selected.Count < targetCount)
             { // Perform one pass while the loop condition still permits progress.
-                int target = SelectPreferentialTarget(
+                int target = SelectPreferentialTarget( // Compute the target candidate index once for the operations that follow.
                     degrees,
                     node,
                     selected,
@@ -119,7 +119,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         int exclusiveUpperBound,
         HashSet<int> excluded,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         long totalWeight = 0;
 
         for (int i = 0; i < exclusiveUpperBound; i++)
@@ -137,7 +137,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         { // Process the current item selected by the i index.
             if (excluded.Contains(i))
             {
-                continue;
+                continue; // Leave this item out when it fails the membership criterion above.
             }
 
             cumulative += Math.Max(1, degrees[i]);
@@ -157,5 +157,5 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
             "No preferential-attachment target is available.");
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up BarabasiAlbertScaleFreeTopology.

@@ -16,7 +16,7 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     { // Establish the initial state of DelegateSolutionDecoder.
         _decode =
             decode ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(decode));
     } // Complete DelegateSolutionDecoder construction after its initialization steps.
 
@@ -28,6 +28,6 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
         TCandidate candidate, // Search representation to decode.
         CancellationToken cancellationToken = default) => // Token the decoding operation can observe.
         _decode(
-            candidate,
+            candidate, // Pass the candidate solution to _decode.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 } // End the scope of the members that make up DelegateSolutionDecoder.

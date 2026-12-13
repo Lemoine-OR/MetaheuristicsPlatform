@@ -54,7 +54,7 @@ $requiredMarkers = @(
     "components/memetic-algorithm-components.html",
     "components/advanced-ant-colony-optimization.html",
     "components/cma-es-components.html"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($marker in $requiredMarkers) { # Visit each required marker and report it precisely if absent.
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
@@ -104,7 +104,7 @@ function Get-FrozenReadmeAggregateCounts(
 # Self-test: a historical lower bound in catalog logic is legitimate and must not be
 # confused with a literal count required from README.md.
 $validGuardFixture =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         'if ($algorithms.Count -lt 20) { throw "expected at least 20 public algorithms." }',
         'Require-Contains "README.md" @("grasp-feo-resende-1995")'
     ) -join [Environment]::NewLine
@@ -114,10 +114,10 @@ if (@(Get-FrozenReadmeAggregateCounts $validGuardFixture).Count -ne 0) { # Check
 } # Continue only with the expected number of matches.
 
 $invalidGuardFixtures =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         'Require-Contains "README.md" @("19 trajectory methods","iterated-greedy-ruiz-stutzle-2007")',
         'C "README.md" @("19 trajectory methods","great-deluge-dueck-1993")'
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($invalidGuardFixture in $invalidGuardFixtures) {
     $fixtureMatches =
@@ -130,12 +130,12 @@ foreach ($invalidGuardFixture in $invalidGuardFixtures) {
 }
 
 $algorithmValidators =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs") `
+            -LiteralPath (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> `
             -Filter "Test-*.ps1" `
             -File
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($validator in $algorithmValidators) {
     if ($validator.Name -eq "Test-ReadmeQuality.ps1" -or
@@ -176,7 +176,7 @@ function Get-FrozenPublicCatalogExactCounts(
         ForEach-Object {
             [string]$_.Value
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 }
 
 $validPublicCatalogGuardFixture =
@@ -218,13 +218,13 @@ foreach ($validator in $algorithmValidators) {
     }
 }
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Historical-validator public-catalog forward compatibility passed: exact historical global counts are forbidden outside current-product parity/quality validators." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Historical-validator README aggregate-count isolation passed: catalog lower bounds are allowed; frozen README counts are forbidden." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "README historical compatibility passed: legacy validator markers preserved inside the redesigned public README." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

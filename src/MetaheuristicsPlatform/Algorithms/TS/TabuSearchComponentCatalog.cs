@@ -126,20 +126,20 @@ public static class TabuSearchComponentCatalog
     public static bool TryGet( // Attempts to retrieve a descriptor by its registered identifier.
         string id, // Stable identifier to look up.
         out TabuSearchComponentDescriptor? descriptor) // Descriptor returned on a successful lookup.
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
         return ById.TryGetValue(
             id,
-            out descriptor);
-    }
+            out descriptor); // Pass the implementation descriptor to TryGetValue.
+    } // Return the outcome after resolving the method's success and failure paths.
 
     /// <summary>Looks up a required registration by its identifier.</summary>
     /// <param name="id">Stable identifier to look up.</param>
     /// <returns>The entry registered under the supplied identifier.</returns>
     public static TabuSearchComponentDescriptor GetRequired( // Looks up a required registration by its identifier.
         string id) // Stable identifier to look up.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (!TryGet(
                 id,
                 out TabuSearchComponentDescriptor? descriptor))
@@ -149,5 +149,5 @@ public static class TabuSearchComponentCatalog
         } // Continue into the operation only when the guard permits it.
 
         return descriptor!;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up TabuSearchComponentCatalog.

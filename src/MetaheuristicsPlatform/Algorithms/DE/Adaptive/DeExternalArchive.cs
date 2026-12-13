@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Flat deterministic external archive.
@@ -43,7 +43,7 @@ public sealed class DeExternalArchive :
             GC.AllocateUninitializedArray<double>(
                 checked(
                     capacity *
-                    dimension));
+                    dimension)); // Use the number of decision coordinates in the multiplicative term.
     } // Complete DeExternalArchive construction after its initialization steps.
 
     /// <summary>Gets the current number of vectors in the archive.</summary>
@@ -104,7 +104,7 @@ public sealed class DeExternalArchive :
     /// </summary>
     public ReadOnlySpan<double> GetVectorReadOnly( // Zero-allocation indexed read access used by archive-aware DE mutation.
         int index)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if ((uint)index >= (uint)_count)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -112,7 +112,7 @@ public sealed class DeExternalArchive :
         } // Continue into the operation only when the guard permits it.
 
         return GetSlotReadOnly(index);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>
     /// Randomly removes owned archive vectors until Count is at most maxCount.
@@ -157,7 +157,7 @@ public sealed class DeExternalArchive :
     public void CopyRandomTo( // Copies a sampled archive vector into caller-owned storage.
         IRandomSource random, // Run-owned source used to choose an archive entry.
         Span<double> destination) // Storage receiving the sampled coordinates.
-    {
+    { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (_count == 0)
@@ -179,7 +179,7 @@ public sealed class DeExternalArchive :
 
         GetSlotReadOnly(index)
             .CopyTo(destination);
-    }
+    } // Finish the transfer before its destination is used by subsequent operations.
 
     private Span<double> GetSlot(int index) =>
         _storage.AsSpan(

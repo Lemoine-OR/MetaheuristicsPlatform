@@ -20,7 +20,7 @@ public sealed class MoeadDeOptimizer :
             Name = "MOEA/D-DE",
             Acronym = "MOEA/D-DE",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -44,42 +44,42 @@ public sealed class MoeadDeOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int n = parameters.PopulationSize;
         int d = problem.SearchSpace.Dimension;
 
-        List<MoCandidate> population =
-            MultiobjectiveToolkit.Initialize(
-                problem,
+        List<MoCandidate> population = // Compute the parent population once for the operations that follow.
+            MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
                 n,
-                random,
-                ref evaluations);
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        double[][] weights =
-            CreateWeights(
+        double[][] weights = // Compute the configured weight data once for the operations that follow.
+            CreateWeights( // Compute the configured weight data using the operation and inputs below.
                 n,
                 problem.ObjectiveCount,
                 random); // Continue sampling from the stream supplied by the caller.
 
         int[][] neighborhoods =
             CreateNeighborhoods(
-                weights,
+                weights, // Use the configured weight data when building the requested state or component.
                 parameters.NeighborhoodSize);
 
         double[] ideal =
             MultiobjectiveAdvancedToolkit.IdealPoint(
-                population,
+                population, // Pass the parent population to IdealPoint.
                 problem.ObjectiveSenses);
 
         int[] allIndices =
             Enumerable.Range(0, n)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -117,7 +117,7 @@ public sealed class MoeadDeOptimizer :
                 int forced =
                     random.NextInt32(d);
 
-                for (int coordinate = 0;
+                for (int coordinate = 0; // Walk the decision coordinates in representation order.
                      coordinate < d;
                      coordinate++)
                 { // Process the current item selected by the coordinate index.
@@ -134,17 +134,17 @@ public sealed class MoeadDeOptimizer :
 
                 problem.SearchSpace.Clamp(child);
 
-                MoCandidate candidate =
-                    MultiobjectiveToolkit.Evaluate(
-                        problem,
+                MoCandidate candidate = // Compute the candidate solution once for the operations that follow.
+                    MultiobjectiveToolkit.Evaluate( // Compute the candidate solution using the operation and inputs below.
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations);
+                        ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 for (int objective = 0;
                      objective < ideal.Length;
                      objective++)
                     ideal[objective] =
-                        Math.Min(
+                        Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                             ideal[objective],
                             MultiobjectiveToolkit.Normalize(
                                 candidate.Objectives[objective],
@@ -174,9 +174,9 @@ public sealed class MoeadDeOptimizer :
 
                     if (candidateValue <= currentValue)
                     {
-                        population[neighbor] =
+                        population[neighbor] = // Write the indexed entry from the parent population into its indexed slot.
                             MultiobjectiveToolkit.Clone(
-                                candidate);
+                                candidate); // Pass the candidate solution to Clone.
 
                         replacements++;
                     }
@@ -186,11 +186,11 @@ public sealed class MoeadDeOptimizer :
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
-                population,
+                population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[][] CreateWeights(
@@ -198,8 +198,8 @@ public sealed class MoeadDeOptimizer :
         int objectives,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the inputs and configuration assembled by CreateWeights.
-        double[][] weights =
-            new double[count][];
+        double[][] weights = // Allocate storage for the configured weight data before filling its entries.
+            new double[count][]; // Allocate the array that will hold the configured weight data.
 
         for (int i = 0; i < count; i++)
         { // Process the current item selected by the i index.
@@ -211,7 +211,7 @@ public sealed class MoeadDeOptimizer :
                         count - 1,
                         1);
 
-                weights[i] =
+                weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                     new[]
                     { // List the values in the order expected by the receiving operation.
                         first,
@@ -219,13 +219,13 @@ public sealed class MoeadDeOptimizer :
                     };
             }
             else
-                weights[i] =
+                weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                     MultiobjectiveAdvancedToolkit.RandomWeights(
-                        objectives,
-                        random);
+                        objectives, // Pass the objective coordinates to RandomWeights.
+                        random); // Pass the caller's random stream to RandomWeights.
         } // Finish the current indexed update before advancing i.
 
-        return weights;
+        return weights; // Return the configured weight data to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int[][] CreateNeighborhoods(
@@ -244,8 +244,8 @@ public sealed class MoeadDeOptimizer :
                     .OrderBy(
                         other =>
                             DistanceSquared(
-                                weights[index],
-                                weights[other]))
+                                weights[index], // Use the indexed entry from the configured weight data as an input to the comparison.
+                                weights[other])) // Use the indexed entry from the configured weight data as an input to the comparison.
                     .Take(size)
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
         } // Finish the current indexed update before advancing i.
@@ -257,14 +257,14 @@ public sealed class MoeadDeOptimizer :
         ReadOnlySpan<double> first,
         ReadOnlySpan<double> second)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
-            sum += delta * delta;
+            sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the running sum to the caller.
     }
 } // End the scope of the members that make up MoeadDeOptimizer.

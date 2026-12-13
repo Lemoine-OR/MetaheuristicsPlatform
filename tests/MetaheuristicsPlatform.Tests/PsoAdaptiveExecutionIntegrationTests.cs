@@ -11,7 +11,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoAdaptiveExecutionIntegrationTests
+public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoAdaptiveExecutionIntegrationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void AutoAndForcedSequential_RemainDeterministicallyEquivalent()
@@ -42,13 +42,13 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
         var problem =
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    32,
-                    -5.12,
-                    5.12),
+                    32, // Size this bounded fixture to the required number of coordinates.
+                    -5.12, // Apply the same lower endpoint to every decision coordinate.
+                    5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
                          i < position.Length;
@@ -56,17 +56,17 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                     { // Process the current item selected by the i index.
                         double x = position[i];
 
-                        sum +=
+                        sum += // Accumulate this contribution in the running sum.
                             x * x +
                             10.0 *
                             (1.0 -
-                             Math.Cos(
+                             Math.Cos( // Compute the problem definition using the operation and inputs below.
                                  2.0 *
                                  Math.PI *
                                  x));
                     } // Finish the current indexed update before advancing i.
 
-                    return sum;
+                    return sum; // Return the running sum to the caller.
                 },
                 supportsParallelEvaluation: true,
                 evaluationCostHint:
@@ -91,20 +91,20 @@ public sealed class PsoAdaptiveExecutionIntegrationTests
                 MovementExecution =
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
-                        Mode = movementMode
+                        Mode = movementMode // Select the behavior branch that this fixture is intended to exercise.
                     }, // Finish setting the selected fields before passing the constructed object onward.
                 EvaluationExecution =
-                    new EvaluationExecutionOptions
+                    new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                     { // Supply the configuration values before the constructed object is used.
-                        Mode = evaluationMode
+                        Mode = evaluationMode // Select the behavior branch that this fixture is intended to exercise.
                     } // Finish setting the selected fields before passing the constructed object onward.
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(10),
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
-            },
+            }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }

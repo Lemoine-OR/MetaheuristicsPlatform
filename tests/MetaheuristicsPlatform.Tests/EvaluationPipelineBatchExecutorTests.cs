@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationPipelineBatchExecutorTests
+public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineBatchExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ParallelLamarckianBatch_UpdatesCandidatesAndFitness()
@@ -14,8 +14,8 @@ public sealed class EvaluationPipelineBatchExecutorTests
                 .Select(static value => value * 2)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        double[] fitness =
-            new double[candidates.Length];
+        double[] fitness = // Allocate storage for the fitness data before filling its entries.
+            new double[candidates.Length]; // Allocate the array that will hold the fitness data.
 
         var pipeline =
             new EvaluationPipeline<int, MutableSolution>(
@@ -45,21 +45,21 @@ public sealed class EvaluationPipelineBatchExecutorTests
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            candidate =
+                            candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));
 
         EvaluationPipelineBatchExecutor.Evaluate(
             candidates,
-            fitness,
+            fitness, // Supply the fitness data to the evaluation operation.
             representationDimension: 1,
             pipeline,
-            new EvaluationExecutionOptions
+            new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
-                Mode =
+                Mode = // Select the behavior branch that this fixture is intended to exercise.
                     EvaluationExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4
-            },
+            }, // Keep the completed fixture settings together as one input.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         for (int i = 0;

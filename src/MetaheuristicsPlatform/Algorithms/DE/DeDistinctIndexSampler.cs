@@ -26,28 +26,28 @@ public static class DeDistinctIndexSampler
     { // Draw the values required by the sampling operation.
         r1 =
             NextDifferent(
-                random,
-                populationSize,
+                random, // Pass the caller's random stream to NextDifferent.
+                populationSize, // Pass the active population size to NextDifferent.
                 excluded);
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             r2 =
                 NextDifferent(
-                    random,
-                    populationSize,
+                    random, // Pass the caller's random stream to NextDifferent.
+                    populationSize, // Pass the active population size to NextDifferent.
                     excluded);
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (r2 == r1);
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             r3 =
                 NextDifferent(
-                    random,
-                    populationSize,
+                    random, // Pass the caller's random stream to NextDifferent.
+                    populationSize, // Pass the active population size to NextDifferent.
                     excluded);
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (r3 == r1 ||
                r3 == r2);
     } // End the sampling operation with the resulting value or output slots.
@@ -74,32 +74,32 @@ public static class DeDistinctIndexSampler
     { // Draw the values required by the sampling operation.
         Sample3(
             random, // Continue sampling from the stream supplied by the caller.
-            populationSize,
+            populationSize, // Use the active population size when determining the next selection.
             excluded,
             out r1,
             out r2,
             out r3);
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             r4 =
                 NextDifferent(
-                    random,
-                    populationSize,
+                    random, // Pass the caller's random stream to NextDifferent.
+                    populationSize, // Pass the active population size to NextDifferent.
                     excluded);
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (r4 == r1 ||
                r4 == r2 ||
                r4 == r3);
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             r5 =
                 NextDifferent(
-                    random,
-                    populationSize,
+                    random, // Pass the caller's random stream to NextDifferent.
+                    populationSize, // Pass the active population size to NextDifferent.
                     excluded);
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (r5 == r1 ||
                r5 == r2 ||
                r5 == r3 ||
@@ -109,19 +109,19 @@ public static class DeDistinctIndexSampler
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static int NextDifferent(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        int populationSize,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int excluded)
     {
         int candidate;
 
         do
-        {
-            candidate =
+        { // Attempt the work before checking whether another pass is needed.
+            candidate = // Update the candidate solution for the current search step.
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                    populationSize);
-        }
+                    populationSize); // Pass the active population size to NextInt32.
+        } // Evaluate the continuation rule after completing this attempt.
         while (candidate == excluded);
 
-        return candidate;
+        return candidate; // Return the candidate solution to the caller.
     }
 } // End the scope of the members that make up DeDistinctIndexSampler.

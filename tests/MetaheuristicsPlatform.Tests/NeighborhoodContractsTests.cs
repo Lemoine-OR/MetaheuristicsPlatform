@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Neighborhoods;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class NeighborhoodContractsTests
+public sealed class NeighborhoodContractsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for NeighborhoodContractsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void EnumeratedNeighborhoodCanUseStructCursor()
@@ -14,7 +14,7 @@ public sealed class NeighborhoodContractsTests
 
         IntegerMoveEnumerator cursor =
             neighborhood.GetEnumerator(
-                in solution);
+                in solution); // Pass the solution representation to GetEnumerator.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             cursor.MoveNext(
@@ -57,7 +57,7 @@ public sealed class NeighborhoodContractsTests
             out int move)
         {
             switch (_position++)
-            {
+            { // Dispatch the work using the requested mode or representation.
                 case 0:
                     move = -1;
                     return true;
@@ -66,10 +66,10 @@ public sealed class NeighborhoodContractsTests
                     move = +1;
                     return true;
 
-                default:
+                default: // Handle values not matched by any explicit case.
                     move = default;
                     return false;
-            }
+            } // Rejoin the common path after the selected case finishes.
         }
     } // End the fixture scope for IntegerMoveEnumerator.
 } // End the fixture scope for NeighborhoodContractsTests.

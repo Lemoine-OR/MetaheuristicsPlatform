@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.ReferenceGrade;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ReproducibilityManifestTests
+public sealed class ReproducibilityManifestTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReproducibilityManifestTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalFingerprint_IsStable()

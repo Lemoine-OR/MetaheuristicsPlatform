@@ -24,12 +24,12 @@ $badPatterns = @(
     (Join-Chars @(0x00C3,0x00A9)),
     (Join-Chars @(0x00C3,0x00A8)),
     (Join-Chars @(0x00C3,0x00A0))
-)
+) # Finish collecting the inputs for the next operation.
 
 $extensions = @(
     ".md", ".json", ".ps1", ".cs", ".yml", ".yaml", ".cff", ".props",
     ".targets", ".sln", ".csproj", ".svg", ".css", ".html", ".txt"
-)
+) # Finish collecting the inputs for the next operation.
 
 $roots = @(
     (Join-Path $Root "README.md"),
@@ -58,19 +58,19 @@ foreach ($candidate in $roots) {
 }
 
 $failures = New-Object System.Collections.Generic.List[string]
-foreach ($file in $files) {
+foreach ($file in $files) { # Process the current file before advancing the input collection.
     $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
     foreach ($bad in $badPatterns) {
-        if ($text.Contains($bad)) {
+        if ($text.Contains($bad)) { # Choose this path based on the expected content check.
             $failures.Add($file.FullName)
             break
-        }
+        } # Complete the actions selected by the expected content check.
     }
-}
+} # Complete the work for the current file before moving to the next item.
 
-if ($failures.Count -gt 0) {
+if ($failures.Count -gt 0) { # Choose this path based on the number of matches.
     $unique = @($failures | Sort-Object -Unique)
     throw "Text encoding validation failed; common mojibake markers found in: $($unique -join '; ')"
-}
+} # Complete the actions selected by the number of matches.
 
 Write-Host "Text encoding validation passed: no common UTF-8 mojibake markers found." -ForegroundColor Green

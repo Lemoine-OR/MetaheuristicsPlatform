@@ -35,7 +35,7 @@ public sealed class DelegateSolutionImprover<TSolution> :
     { // Establish the initial state of DelegateSolutionImprover.
         _byRefImprove =
             improve ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(improve));
     } // Complete DelegateSolutionImprover construction after its initialization steps.
 
@@ -48,11 +48,11 @@ public sealed class DelegateSolutionImprover<TSolution> :
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
         if (_byRefImprove is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             return _byRefImprove(
-                ref solution,
+                ref solution, // Pass the solution representation to _byRefImprove.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-        }
+        } // Rejoin the common path after processing the available optional input.
 
         return _byValueImprove!(
             solution,

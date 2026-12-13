@@ -19,29 +19,29 @@ if([version]([string]$v.version)-lt[version]"0.34.0"){throw "Dueck acceptance va
 
 C "src\MetaheuristicsPlatform\Algorithms\Acceptance\GreatDelugeAcceptancePolicy.cs" @(
 "ITrajectoryAcceptancePolicy","CandidateObjective <= WaterLevel","CandidateObjective >= WaterLevel","AdvanceLevel","Extended-GDA"
-)
+) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Algorithms\Acceptance\RecordToRecordTravelAcceptancePolicy.cs" @(
 "ITrajectoryAcceptancePolicy","ComputeDegradation","BestObjective","Deviation"
-)
+) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Trajectory\TrajectoryStepEvaluationAccounting.cs" @(
 "RegisterExternalProbeEvaluation","step.Accepted","PromoteOwnedExternalProbeSnapshot"
-)
+) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Algorithms\Acceptance\GreatDelugeOptimizer.cs" @(
 '"great-deluge-dueck-1993"',"ReversibleTrajectoryStepExecutor","TrajectoryStepEvaluationAccounting.RegisterVisitedStep","RainSpeed","10.1006/jcph.1993.1010"
-)
+) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Algorithms\Acceptance\RecordToRecordTravelOptimizer.cs" @(
 '"record-to-record-travel-dueck-1993"',"ReversibleTrajectoryStepExecutor","TrajectoryStepEvaluationAccounting.RegisterVisitedStep","Deviation","10.1006/jcph.1993.1010"
-)
+) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs" @("TrajectoryStepEvaluationAccounting.RegisterVisitedStep")
 C "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingOptimizer.cs" @("TrajectoryStepEvaluationAccounting.RegisterVisitedStep")
 C "tests\MetaheuristicsPlatform.Tests\DueckAcceptanceTrajectoryTests.cs" @(
 "GreatDelugeMinimizationUsesAbsoluteWaterLevel","ClassicalGreatDelugeCanRejectCurrentImprovementAboveAdvancedLevel",
 "RecordToRecordTravelUsesBestRecordNotCurrentSolution","GreatDelugeExactDeltaRejectsWithoutApplyingMove",
 "GreatDelugeDoesNotPromoteRejectedImprovingProbe","StableIdsAndCatalogExposeDueckMethods"
-)
+) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
 '"great-deluge-dueck-1993"','"record-to-record-travel-dueck-1993"'
-)
+) # Finish collecting the inputs for the next operation.
 
 $c=(Read-Utf8 "docs\acceptance-based-trajectory-catalog.json")|ConvertFrom-Json
 if(@($c.entries|Where-Object status -eq "implemented").Count-lt2){throw "Dueck acceptance validation: expected at least the two Dueck implemented entries."}
@@ -50,11 +50,11 @@ if(@($c.entries|Where-Object status -eq "reviewed-deferred").Count-lt2){throw "D
 C "docs\pages\components\acceptance-based-trajectory-methods.md" @(
 "@page acceptance_based_trajectory_methods","## Classical Great Deluge","## Classical Record-to-Record Travel",
 "## Extended Great Deluge","## Adaptive Flex-Deluge","10.1006/jcph.1993.1010","10.2298/YJOR0302139B","10.1287/ijoc.2015.0680"
-)
+) # Finish collecting the inputs for the next operation.
 foreach($p in @(
 "docs\pages\algorithms\great-deluge-dueck-1993.md",
 "docs\pages\algorithms\record-to-record-travel-dueck-1993.md"
-)){
+)){ # Finish collecting the input list before processing its entries.
 C $p @("## General description","## Technical specifications","## Complexity","## Applicability","## Detailed operation",
 "## Parameters","## API example","## Stable factory ID","## Mathematical details","### Problem formulation",
 "### Update equations / iterations","### Assumptions","### Convergence conditions","### Scientific references",

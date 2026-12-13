@@ -2,11 +2,11 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ClonedTrajectoryStepExecutorTests
+public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ClonedTrajectoryStepExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DeltaRejectedMoveDoesNotClone()
@@ -22,7 +22,7 @@ public sealed class ClonedTrajectoryStepExecutorTests
                     in IntSolution solution) =>
                 {
                     cloneCount++;
-                    return solution;
+                    return solution; // Return the solution representation to the caller.
                 },
                 static (
                     in IntSolution solution) =>
@@ -34,20 +34,20 @@ public sealed class ClonedTrajectoryStepExecutorTests
             new(10);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            CreateRandom();
+            CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
             new(+1);
 
         TrajectoryStepResult result =
             executor.Execute(
-                ref solution,
+                ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
                 in move,
                 iteration: 1,
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                random,
+                random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
@@ -82,20 +82,20 @@ public sealed class ClonedTrajectoryStepExecutorTests
             new(10);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            CreateRandom();
+            CreateRandom(); // Compute the caller's random stream using the operation and inputs below.
 
         AddMove move =
             new(-2);
 
         TrajectoryStepResult result =
             executor.Execute(
-                ref solution,
+                ref solution, // Pass the solution representation to Execute.
                 currentObjective: 10.0,
                 bestObjective: 10.0,
                 in move,
                 iteration: 1,
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
-                random,
+                random, // Pass the caller's random stream to Execute.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
@@ -125,12 +125,12 @@ public sealed class ClonedTrajectoryStepExecutorTests
         public void Apply(
             ref IntSolution solution,
             in AddMove move)
-        {
-            solution =
+        { // Apply the proposed operation to the supplied candidate or state.
+            solution = // Update the solution representation for the current search step.
                 new IntSolution(
                     solution.Value +
                     move.Delta);
-        }
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for AddMoveOperator.
 
     private sealed class AddMoveDeltaEvaluator :
@@ -140,15 +140,15 @@ public sealed class ClonedTrajectoryStepExecutorTests
     { // Keep scenario setup and checks for AddMoveDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution,
-            double currentObjective,
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move,
             out double candidateObjective)
-        {
-            candidateObjective =
-                currentObjective +
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = // Update the proposed candidate objective for the current search step.
+                currentObjective + // Include the incumbent objective as an additive contribution.
                 move.Delta;
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for AddMoveDeltaEvaluator.
 } // End the fixture scope for ClonedTrajectoryStepExecutorTests.

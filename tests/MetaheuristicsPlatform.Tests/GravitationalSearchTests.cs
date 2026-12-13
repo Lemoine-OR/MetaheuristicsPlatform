@@ -7,7 +7,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class GSAScientificTests
+public sealed class GSAScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GSAScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
@@ -21,8 +21,8 @@ public sealed class GSAScientificTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first = Run(12345UL);
-        OptimizationResult<double[]> second = Run(12345UL);
+        OptimizationResult<double[]> first = Run(12345UL); // Record the first result from the chosen seed.
+        OptimizationResult<double[]> second = Run(12345UL); // Repeat the run from the same seed to check reproducibility.
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
         Assert.Equal(first.Statistics.Evaluations, second.Statistics.Evaluations); // Check that both runs spend the same objective-call budget.
@@ -69,7 +69,7 @@ public sealed class GSAScientificTests
     public void EqualFitnessPopulationUsesFiniteTieMasses()
     { // Set up the input and exercise the contract under test.
         var problem = new ContinuousOptimizationProblem(
-            BoundedContinuousSearchSpace.Uniform(3, -1.0, 1.0),
+            BoundedContinuousSearchSpace.Uniform(3, -1.0, 1.0), // Compute the problem definition using the operation and inputs below.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static x => 1.0);
         OptimizationResult<double[]> result = new GravitationalSearchOptimizer().Optimize(
@@ -83,7 +83,7 @@ public sealed class GSAScientificTests
         Assert.Equal(12, result.Statistics.Evaluations); // Check the exact objective-call budget consumed by this scenario.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(ulong seed) =>
+    private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new GravitationalSearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new GravitationalSearchParameters { PopulationSize = 6, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
@@ -95,17 +95,17 @@ public sealed class GSAScientificTests
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(int dimension) =>
         new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Maximize, static x => x[0]);
 
-    private static ContinuousOptimizationProblem CreateSphere(int dimension) =>
+    private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Minimize, Sphere);
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
-        for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
+        for (int i = 0; i < x.Length; i++) sum += x[i] * x[i]; // Accumulate one squared term per coordinate of the sphere objective.
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion : IStoppingCriterion
+    private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
         public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) =>

@@ -79,18 +79,18 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
-            problem,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            problem, // Pass the problem definition to OptimizationContext<TSolution>.
+            solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
+            stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
+            options, // Pass the configured execution controls to OptimizationContext<TSolution>.
+            callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var controller =
             new PraisRibeiroReactiveAlphaController(
                 parameters.AlphaValues,
                 parameters.ProbabilityUpdatePeriod,
-                problem.Sense);
+                problem.Sense); // Pass the configured optimization direction to PraisRibeiroReactiveAlphaController.
 
         var state = new ReactiveGraspState(
             OuterIterationsCompleted: 0,
@@ -107,7 +107,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         long totalGreedyScoreEvaluations = 0;
         long totalAcceptedLocalMoves = 0;
 
-        for (int outerIteration = 1;
+        for (int outerIteration = 1; // Index this pass using the configured iteration limit as its boundary.
              outerIteration <= parameters.MaximumIterations;
              outerIteration++)
         { // Process the current item selected by the outerIteration index.
@@ -121,7 +121,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
             GraspConstructionResult<TSolution> constructionResult =
                 _construction.Construct(
-                    problem,
+                    problem, // Pass the problem definition to Construct.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     alpha,
                     parameters.MaximumConstructionSteps,
@@ -132,7 +132,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             totalGreedyScoreEvaluations +=
                 constructionResult.GreedyScoreEvaluations;
 
-            state = new ReactiveGraspState(
+            state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
                 outerIteration - 1,
                 totalConstructionSteps,
                 totalGreedyScoreEvaluations,
@@ -144,9 +144,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
             TSolution solution =
                 constructionResult.Solution;
 
-            double fitness =
+            double fitness = // Compute the fitness data once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                    solution,
+                    solution, // Supply the solution representation to the evaluation operation.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -159,19 +159,19 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
             LocalSearchProcedureResult localResult =
                 _localSearch.Improve(
-                    ref solution,
-                    fitness,
-                    context,
-                    solutionCloner,
+                    ref solution, // Pass the solution representation to Improve.
+                    fitness, // Pass the fitness data to Improve.
+                    context, // Pass the context carrying run state and services to Improve.
+                    solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            fitness = localResult.Fitness;
+            fitness = localResult.Fitness; // Update the fitness data for the current search step.
             totalAcceptedLocalMoves +=
                 localResult.AcceptedMoves;
 
             if (localResult.StoppingDecision.ShouldStop)
             {
-                state = new ReactiveGraspState(
+                state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
                     outerIteration - 1,
                     totalConstructionSteps,
                     totalGreedyScoreEvaluations,
@@ -187,9 +187,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
             controller.Observe(
                 alphaIndex,
-                fitness);
+                fitness); // Pass the fitness data to Observe.
 
-            state = new ReactiveGraspState(
+            state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
                 outerIteration,
                 totalConstructionSteps,
                 totalGreedyScoreEvaluations,
@@ -199,10 +199,10 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 controller.ProbabilityUpdates);
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                fitness,
+                fitness, // Carry the fitness data across the search step boundary.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            stop =
+            stop = // Update the checkpoint decision for the current search step.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -216,7 +216,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                 "MaximumReactiveGraspIterations",
                 "The configured Reactive GRASP outer-iteration limit was reached."),
             new ReactiveGraspState(
-                parameters.MaximumIterations,
+                parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
                 totalConstructionSteps,
                 totalGreedyScoreEvaluations,
                 totalAcceptedLocalMoves,

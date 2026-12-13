@@ -38,7 +38,7 @@ foreach ($relative in @(
     "docs\pages\components\advanced-ant-colony-optimization.md",
     "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md",
     "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced ACO validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -132,18 +132,18 @@ if ($implemented.Count -ne 8 -or $deferred.Count -ne 2) { # Check the number of 
     throw "Advanced ACO validation: expected 8 implemented and 2 reviewed/deferred components." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-foreach ($entry in $entries) {
+foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     if ([string]::IsNullOrWhiteSpace([string]$entry.formulaMode) -or
         [string]::IsNullOrWhiteSpace([string]$entry.formula)) {
         throw "Advanced ACO validation: '$($entry.id)' lacks a scientific model." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 foreach ($pageRelative in @(
     "docs\pages\algorithms\ant-colony-system-dorigo-gambardella-1997.md",
     "docs\pages\algorithms\max-min-ant-system-stutzle-hoos-2000.md",
     "docs\pages\components\advanced-ant-colony-optimization.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $page = Read-Utf8 $pageRelative
 
     if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
@@ -155,6 +155,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

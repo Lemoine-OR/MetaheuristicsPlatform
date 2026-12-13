@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.ReferenceGrade;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class BenchmarkProtocolTests
+public sealed class BenchmarkProtocolTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BenchmarkProtocolTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Protocol_AndResultEnvelope_ValidateReferenceGradeFields()

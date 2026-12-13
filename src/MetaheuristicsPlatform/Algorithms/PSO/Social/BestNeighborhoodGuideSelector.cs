@@ -11,7 +11,7 @@ public static class BestNeighborhoodGuideSelector
     public static int Select( // Returns the best informer index for a particle.
         int particle,
         PsoSocialContext context)
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         ReadOnlySpan<int> neighbors =
@@ -23,25 +23,25 @@ public static class BestNeighborhoodGuideSelector
                 $"Particle {particle} has no informers.");
         } // Continue into the operation only when the guard permits it.
 
-        int best = neighbors[0];
-        double bestFitness =
-            context.GetPersonalBestFitness(best);
+        int best = neighbors[0]; // Read the best solution retained so far from the relevant indexed position.
+        double bestFitness = // Compute the best objective recorded so far once for the operations that follow.
+            context.GetPersonalBestFitness(best); // Compute the best objective recorded so far using the operation and inputs below.
 
         for (int i = 1; i < neighbors.Length; i++)
         { // Process the current item selected by the i index.
-            int candidate = neighbors[i];
-            double candidateFitness =
-                context.GetPersonalBestFitness(candidate);
+            int candidate = neighbors[i]; // Read the candidate solution from the relevant indexed position.
+            double candidateFitness = // Compute the proposed fitness once for the operations that follow.
+                context.GetPersonalBestFitness(candidate); // Compute the proposed fitness using the operation and inputs below.
 
             if (context.Sense.IsBetter(
-                candidateFitness,
-                bestFitness))
-            {
-                best = candidate;
-                bestFitness = candidateFitness;
-            }
+                candidateFitness, // Pass the proposed fitness to IsBetter.
+                bestFitness)) // Pass the best objective recorded so far to IsBetter.
+            { // Enter the replacement path only for a better objective under the configured sense.
+                best = candidate; // Update the best solution retained so far for the current search step.
+                bestFitness = candidateFitness; // Update the best objective recorded so far for the current search step.
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        return best;
-    }
+        return best; // Return the best solution retained so far to the caller.
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up BestNeighborhoodGuideSelector.

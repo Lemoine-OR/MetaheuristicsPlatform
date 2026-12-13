@@ -23,9 +23,9 @@ if ($readme.Contains("## Documentation contract")) { # Check that this source or
 } # Continue only after the expected content has been found.
 
 function Test-HasTrailingWhitespace([string]$Line) {
-    if ($null -eq $Line -or $Line.Length -eq 0) {
+    if ($null -eq $Line -or $Line.Length -eq 0) { # Choose this path based on whether the optional input is available.
         return $false
-    }
+    } # Complete the actions selected by whether the optional input is available.
 
     $last =
         $Line[$Line.Length - 1]
@@ -115,7 +115,7 @@ foreach ($linkedTitle in @(
     "CMA-ES Components",
     "Advanced Ant Colony Optimization",
     "Memetic Algorithm Components"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $pattern =
         '<a\s+href="[^"]+"><strong>' +
         [regex]::Escape($linkedTitle) +
@@ -153,7 +153,7 @@ if (-not $readme.Contains($publicCountMarker)) { # Check that this source or gen
 } # Continue only after the expected content has been found.
 
 $swarmCount =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             [string]$_.category -eq "swarm-intelligence"
@@ -168,7 +168,7 @@ if (-not $readme.Contains($swarmCountMarker)) { # Check that this source or gene
 } # Continue only after the expected content has been found.
 
 $evolutionaryCount =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             [string]$_.category -eq "evolutionary-methods"
@@ -183,7 +183,7 @@ if (-not $readme.Contains($evolutionaryCountMarker)) { # Check that this source 
 } # Continue only after the expected content has been found.
 
 $trajectoryCount =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             [string]$_.category -eq "trajectory-based-methods"
@@ -197,7 +197,7 @@ if (-not $readme.Contains($trajectoryCountMarker)) { # Check that this source or
     throw "README quality: dynamic trajectory count marker '$trajectoryCountMarker' is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($algorithm in $algorithms) {
+foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
     $id =
         [string]$algorithm.id
 
@@ -221,8 +221,8 @@ foreach ($algorithm in $algorithms) {
             "README quality: stable ID '$id' is not contained " +
             "in a table card with a clickable title.")
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

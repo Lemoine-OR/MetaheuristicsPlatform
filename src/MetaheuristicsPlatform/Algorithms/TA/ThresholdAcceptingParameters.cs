@@ -97,14 +97,14 @@ public sealed class ThresholdAcceptingParameters :
         CreateThresholdSchedule()
     { // Prepare the inputs and configuration assembled by CreateThresholdSchedule.
         if (CustomThresholdSchedule is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             return
                 CustomThresholdSchedule;
-        }
+        } // Rejoin the common path after processing the available optional input.
 
         return
             ThresholdSchedule switch
-            {
+            { // Choose an outcome according to the incoming mode or category.
                 ThresholdAcceptingScheduleKind.Linear =>
                     new LinearThresholdSchedule(
                         LinearDecrement),
@@ -119,7 +119,7 @@ public sealed class ThresholdAcceptingParameters :
                         throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                             "ExplicitThresholds must be supplied for the Explicit schedule.")),
 
-                _ =>
+                _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(ThresholdSchedule))
             };

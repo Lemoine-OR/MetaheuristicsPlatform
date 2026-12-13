@@ -22,7 +22,7 @@ public sealed class PsoParticleRandomStreams
         ulong rootSeed, // Seed from which independent streams are derived.
         IRandomSourceFactory factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of PsoParticleRandomStreams.
-        if (swarmSize <= 0)
+        if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
@@ -36,7 +36,7 @@ public sealed class PsoParticleRandomStreams
         _streams =
             new IRandomSource[swarmSize];
 
-        for (int particle = 0;
+        for (int particle = 0; // Index this pass using the number of particles in the swarm as its boundary.
              particle < swarmSize;
              particle++)
         { // Process the current item selected by the particle index.
@@ -64,7 +64,7 @@ public sealed class PsoParticleRandomStreams
     /// <returns>The particle&apos;s random source.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Retrieves the random stream reserved for a particle.
     public IRandomSource Get(int particle)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if ((uint)particle >=
             (uint)_streams.Length)
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -73,5 +73,5 @@ public sealed class PsoParticleRandomStreams
         } // Continue into the operation only when the guard permits it.
 
         return _streams[particle];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up PsoParticleRandomStreams.

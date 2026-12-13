@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Evaluation.Caching;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ConcurrentEvaluationCacheTests
+public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ConcurrentEvaluationCacheTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public async Task ConcurrentDuplicateKeys_EvaluateFactoryOnce()
@@ -35,7 +35,7 @@ public sealed class ConcurrentEvaluationCacheTests
             await Task.WhenAll(tasks);
 
         Assert.All( // Apply the property being tested to every returned element.
-            values,
+            values, // Pass the coordinate values to All.
             static value =>
                 Assert.Equal(49, value));
 
@@ -55,7 +55,7 @@ public sealed class ConcurrentEvaluationCacheTests
             new ConcurrentEvaluationCache<int, int>();
 
         Assert.Throws<InvalidOperationException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 cache.GetOrAdd(
                     1,
                     static _ =>
@@ -86,7 +86,7 @@ public sealed class ConcurrentEvaluationCacheTests
         var cancellationToken = new CancellationToken(canceled: true);
 
         Assert.Throws<OperationCanceledException>(
-            () => cache.GetOrAdd(
+            () => cache.GetOrAdd( // Defer the invalid call until the assertion can observe its exception.
                 1,
                 _ =>
                 {

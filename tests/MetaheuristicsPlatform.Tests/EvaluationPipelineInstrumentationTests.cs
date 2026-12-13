@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationPipelineInstrumentationTests
+public sealed class EvaluationPipelineInstrumentationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineInstrumentationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void InstrumentedPipeline_RecordsAllConfiguredStages()
@@ -45,7 +45,7 @@ public sealed class EvaluationPipelineInstrumentationTests
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            candidate =
+                            candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }),
                 metricsSink:
@@ -55,7 +55,7 @@ public sealed class EvaluationPipelineInstrumentationTests
 
         EvaluationPipelineResult<MutableSolution> result =
             pipeline.Evaluate(
-                ref candidate,
+                ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         EvaluationPipelineMetricsSnapshot snapshot =

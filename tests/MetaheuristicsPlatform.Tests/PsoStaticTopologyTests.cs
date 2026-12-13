@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoStaticTopologyTests
+public sealed class PsoStaticTopologyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoStaticTopologyTests together.
     private static readonly IRandomSource Random =
         new Xoshiro256StarStarRandomSource(123UL);

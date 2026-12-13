@@ -19,14 +19,14 @@ public sealed class EvaluationLatencyHistogramSnapshot
     { // Keep the property's read and write policies with its declaration.
         get
         {
-            long total = 0;
+            long total = 0; // Initialize the running sum before accumulating contributions.
 
             for (int i = 0; i < Buckets.Count; i++)
             { // Process the current item selected by the i index.
-                total += Buckets[i];
+                total += Buckets[i]; // Accumulate this contribution in the running sum.
             } // Finish the current indexed update before advancing i.
 
-            return total;
+            return total; // Return the running sum to the caller.
         }
     } // Close the access contract before the next type member.
 
@@ -34,7 +34,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
     /// <param name="bucketIndex">The zero-based index of the latency bucket.</param>
     /// <returns>The approximate upper bound for the bucket.</returns>
     public TimeSpan GetApproximateUpperBound(int bucketIndex) // Resolves the time boundary associated with a histogram bucket.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if ((uint)bucketIndex >= (uint)Buckets.Count)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -49,5 +49,5 @@ public sealed class EvaluationLatencyHistogramSnapshot
         return TimeSpan.FromSeconds(
             upperTicks /
             System.Diagnostics.Stopwatch.Frequency);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EvaluationLatencyHistogramSnapshot.

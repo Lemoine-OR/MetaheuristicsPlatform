@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Circular success-history memory for SHADE control parameters.
@@ -75,22 +75,22 @@ public sealed class ShadeSuccessHistoryMemory
     /// <returns>The differential weight associated with the index.</returns>
     public double GetDifferentialWeight( // Reads the differential weight associated with a stored index.
         int index) // Index of the entry to read.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index);
 
         return _differentialWeights[index];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Reads the crossover probability associated with a stored index.</summary>
     /// <param name="index">Index of the entry to read.</param>
     /// <returns>The crossover probability associated with the index.</returns>
     public double GetCrossoverProbability( // Reads the crossover probability associated with a stored index.
         int index) // Index of the entry to read.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index);
 
         return _crossoverProbabilities[index];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
     /// <param name="weightedArithmeticMeanCr">The weighted arithmetic mean of successful crossover probabilities.</param>

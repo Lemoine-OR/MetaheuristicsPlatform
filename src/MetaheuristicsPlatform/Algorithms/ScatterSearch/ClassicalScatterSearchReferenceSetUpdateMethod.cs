@@ -80,8 +80,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                             CompareObjectives(
                                 left.Objective,
                                 right.Objective,
-                                sense)))
-                .ToList();
+                                sense))) // Use the objective direction as an input to the comparison.
+                .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         var remaining =
             new List<ScatterSearchReferencePoint<TSolution>>(ordered);
@@ -94,15 +94,15 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             if (IsDuplicate(
                     referenceSet,
                     candidate.Solution,
-                    distance))
+                    distance)) // Pass the computed distance to IsDuplicate.
             {
                 continue;
             }
 
             referenceSet.Add(
                 ClonePoint(
-                    candidate,
-                    solutionCloner));
+                    candidate, // Pass the candidate solution to ClonePoint.
+                    solutionCloner)); // Pass the solution snapshot policy to ClonePoint.
 
             remaining.Remove(candidate);
         } // Finish the current candidate before advancing the sequence.
@@ -126,7 +126,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 if (IsDuplicate(
                         referenceSet,
                         candidate.Solution,
-                        distance))
+                        distance)) // Pass the computed distance to IsDuplicate.
                 {
                     continue;
                 }
@@ -135,7 +135,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                     MinimumDistance(
                         referenceSet,
                         candidate.Solution,
-                        distance);
+                        distance); // Use the computed distance as an input to the comparison.
 
                 if (minimumDistance > selectedDistance)
                 {
@@ -150,10 +150,10 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                          sense.IsBetter(
                              candidate.Objective,
                              selected.Objective))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     selected =
                         candidate;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
@@ -165,7 +165,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             referenceSet.Add(
                 ClonePoint(
                     selected,
-                    solutionCloner));
+                    solutionCloner)); // Pass the solution snapshot policy to ClonePoint.
 
             remaining.Remove(selected);
         } // Return to the condition before attempting another pass.
@@ -184,7 +184,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
         OptimizationSense sense, // Direction in which objective values are compared.
         ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(candidate);
         ArgumentNullException.ThrowIfNull(distance);
@@ -196,7 +196,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (IsDuplicate(
                 referenceSet,
                 candidate.Solution,
-                distance))
+                distance)) // Pass the computed distance to IsDuplicate.
         {
             return false;
         }
@@ -208,25 +208,25 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             if (sense.IsBetter(
                     referenceSet[worstIndex].Objective,
                     referenceSet[i].Objective))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 worstIndex = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         if (!sense.IsBetter(
                 candidate.Objective,
                 referenceSet[worstIndex].Objective))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return false;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         referenceSet[worstIndex] =
             ClonePoint(
-                candidate,
-                solutionCloner);
+                candidate, // Pass the candidate solution to ClonePoint.
+                solutionCloner); // Pass the solution snapshot policy to ClonePoint.
 
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     private ScatterSearchReferencePoint<TSolution> ClonePoint(
         ScatterSearchReferencePoint<TSolution> point,
@@ -246,8 +246,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             double value =
                 CheckedDistance(
                     member.Solution,
-                    candidate,
-                    distance);
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (value <= DuplicateDistanceTolerance)
                 return true;
@@ -269,8 +269,8 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             double value =
                 CheckedDistance(
                     member.Solution,
-                    candidate,
-                    distance);
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (value < minimum)
                 minimum = value;

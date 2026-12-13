@@ -143,7 +143,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
     /// <returns>The matching cooling schedule descriptor.</returns>
     public static SimulatedAnnealingCoolingScheduleDescriptor Get( // Looks up a descriptor for a supported cooling schedule.
         SimulatedAnnealingCoolingScheduleKind kind) // The cooling schedule kind used as the catalog key.
-    {
+    { // Resolve the requested value from the available inputs and state.
         foreach (SimulatedAnnealingCoolingScheduleDescriptor entry in
                  Entries)
         { // Handle the current entry from the input sequence.
@@ -155,14 +155,14 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
 
         throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
             nameof(kind));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Looks up a descriptor for a supported cooling schedule.</summary>
     /// <param name="id">Stable identifier to look up.</param>
     /// <returns>The matching cooling schedule descriptor.</returns>
     public static SimulatedAnnealingCoolingScheduleDescriptor Get( // Looks up a descriptor for a supported cooling schedule.
         string id) // Stable identifier to look up.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (string.IsNullOrWhiteSpace(id))
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -184,5 +184,5 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
 
         throw new KeyNotFoundException(
             $"Unknown simulated-annealing cooling-schedule ID '{id}'.");
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up SimulatedAnnealingCoolingScheduleCatalog.

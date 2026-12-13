@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.SA; // Bring the algorithm family under 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class SimulatedAnnealingCoolingScheduleTests
+public sealed class SimulatedAnnealingCoolingScheduleTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SimulatedAnnealingCoolingScheduleTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void GeometricScheduleMultipliesTemperature()
@@ -22,8 +22,8 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             9.0, // Supply the expected value from the fixture's contract.
             schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
-                in context),
-            precision: 12);
+                in context), // Pass the context carrying run state and services to GetNextTemperature.
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -44,7 +44,7 @@ public sealed class SimulatedAnnealingCoolingScheduleTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10.0 / 1.1, // Supply the expected value from the fixture's contract.
             schedule.GetNextTemperature( // Read the observed result to compare against the expectation.
-                in context),
-            precision: 12);
+                in context), // Pass the context carrying run state and services to GetNextTemperature.
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for SimulatedAnnealingCoolingScheduleTests.

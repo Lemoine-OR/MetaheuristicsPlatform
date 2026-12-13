@@ -14,9 +14,9 @@ function Html([string]$value) { # Encode data before inserting it into HTML.
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $path
 
-    if ($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $path, # Supply the already resolved file path to the read operation.
@@ -30,9 +30,9 @@ function Get-OptionalPropertyString(
 
     $property = $Object.PSObject.Properties[$Name]
 
-    if ($null -eq $property) {
+    if ($null -eq $property) { # Choose this path based on whether the optional input is available.
         return ""
-    }
+    } # Complete the actions selected by whether the optional input is available.
 
     return [string]$property.Value
 }
@@ -47,13 +47,13 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entries = @($catalog.entries)
 
 $implementedCount =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $entries |
         Where-Object availability -eq "implemented"
     ).Count
 
 $reviewedCount =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $entries |
         Where-Object availability -eq "reviewed-composite"
     ).Count
@@ -63,15 +63,15 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
-Copy-Item `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "ts-memory-control-catalog.json") `
+    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
-foreach ($entry in $entries) {
+foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $status =
         if ([string]$entry.availability -eq "implemented") {
             "implemented"
@@ -84,9 +84,9 @@ foreach ($entry in $entries) {
         Get-OptionalPropertyString -Object $entry -Name "doi"
 
     $doi =
-        if ([string]::IsNullOrWhiteSpace($doiValue)) {
+        if ([string]::IsNullOrWhiteSpace($doiValue)) { # Choose this path based on whether the required text is present.
             ""
-        }
+        } # Complete the actions selected by whether the required text is present.
         else {
             "<br><strong>DOI:</strong> <code>$(Html $doiValue)</code>"
         }
@@ -125,7 +125,7 @@ $(Html ([string]$entry.reference))$doi
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
 "@)
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $page = @"
 <!doctype html>
@@ -196,7 +196,7 @@ $homeSection = @"
 $componentsGridMarker =
     '<h2 id="components">Scientific components</h2>'
 
-if ($homeContent.Contains($componentsGridMarker)) {
+if ($homeContent.Contains($componentsGridMarker)) { # Choose this path based on the expected content check.
     $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
@@ -213,7 +213,7 @@ if ($homeContent.Contains($componentsGridMarker)) {
         $homeContent.Insert(
             $insertAt,
             "`n" + $homeSection)
-}
+} # Complete the actions selected by the expected content check.
 else {
     if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced documentation: unable to inject component panel." # Report the missing marker so the affected input can be identified.
@@ -237,7 +237,7 @@ Write-Utf8 $homePath $homeContent
 foreach ($algorithmPageName in @(
     "tabu-search-glover.html",
     "reactive-tabu-search-battiti-tecchiolli-1994.html"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $algorithmPath =
         Join-Path $Site ("algorithms\" + $algorithmPageName)
 

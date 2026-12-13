@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdvancedGeneticAlgorithmTests
+public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedGeneticAlgorithmTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ComponentIdsAreStableAndDistinct()
@@ -359,7 +359,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         bool[] solution = [false, false, true, true];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new BoolArrayProblem(),
             new ScriptedRandomSource(
                 doubles: [0.1, 0.9, 0.2, 0.8]));
@@ -379,7 +379,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         int[] solution = [1, 11];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new IntArrayProblem(),
             new ScriptedRandomSource(
                 doubles: [0.0, 0.0],
@@ -410,7 +410,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         int[] solution = [1, 2, 3, 4];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new IntArrayProblem(),
             new ScriptedRandomSource(ints: [1, 1]));
 
@@ -426,7 +426,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         int[] solution = [1, 2, 3, 4, 5];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new IntArrayProblem(),
             new ScriptedRandomSource(ints: [1, 2]));
 
@@ -447,7 +447,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         double[] solution = [0.5];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new DoubleArrayProblem(),
             new ScriptedRandomSource(
                 doubles: [0.0, 0.5, 0.0]));
@@ -468,7 +468,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         double[] solution = [0.5, 0.0];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new DoubleArrayProblem(),
             new ScriptedRandomSource(
                 doubles: [0.0, 0.1, 0.0, 0.9]));
@@ -489,7 +489,7 @@ public sealed class AdvancedGeneticAlgorithmTests
         double[] solution = [0.25];
 
         method.Mutate(
-            solution,
+            solution, // Pass the solution representation to Mutate.
             new DoubleArrayProblem(),
             new ScriptedRandomSource(doubles: [0.0]));
 
@@ -555,7 +555,7 @@ public sealed class AdvancedGeneticAlgorithmTests
                 (objective, index) =>
                     new GeneticPopulationMember<int>(
                         index,
-                        objective))
+                        objective)) // Pass the objective value to GeneticPopulationMember<int>.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     private sealed class ArrayProblem<T> :

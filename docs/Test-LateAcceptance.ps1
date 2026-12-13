@@ -65,7 +65,7 @@ if([string]$lahc[0].doi -ne "10.1016/j.ejor.2016.07.012") { # Check the stated v
 foreach($demonId in @(
     "acceptance.demon.budget",
     "acceptance.demon.zimmermann-salamon-1992"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $d=@($catalog.entries|Where-Object { [string]$_.id -eq $demonId })
     if($d.Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Late Acceptance validation: distinct Demon entry '$demonId' must remain cataloged." # Fail when the result count does not meet the contract.

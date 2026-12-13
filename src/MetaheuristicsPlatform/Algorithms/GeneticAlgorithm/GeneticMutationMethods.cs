@@ -40,10 +40,10 @@ public sealed class BitFlipGeneticMutationMethod :
              index++)
         { // Process the current item selected by the index index.
             if (random.NextDouble() < PerBitProbability)
-                solution[index] = !solution[index];
+                solution[index] = !solution[index]; // Write the indexed entry from the solution representation into its indexed slot.
         } // Finish the current indexed update before advancing index.
 
-        return solution;
+        return solution; // Return the solution representation to the caller.
     }
 
     internal static void ValidateProbability(
@@ -147,9 +147,9 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
              index < solution.Length;
              index++)
         { // Process the current item selected by the index index.
-            int lower = _inclusiveLowerBounds[index];
-            int upper = _exclusiveUpperBounds[index];
-            int current = solution[index];
+            int lower = _inclusiveLowerBounds[index]; // Read the lower bound from the relevant indexed position.
+            int upper = _exclusiveUpperBounds[index]; // Read the upper bound from the relevant indexed position.
+            int current = solution[index]; // Read the incumbent solution from the relevant indexed position.
 
             if (current < lower || current >= upper)
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -173,10 +173,10 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
                     ? sampled + 1
                     : sampled;
 
-            solution[index] = lower + newOffset;
+            solution[index] = lower + newOffset; // Write the indexed entry from the solution representation into its indexed slot.
         } // Finish the current indexed update before advancing index.
 
-        return solution;
+        return solution; // Return the solution representation to the caller.
     }
 } // End the scope of the members that make up IntegerRandomResetGeneticMutationMethod.
 
@@ -198,7 +198,7 @@ public sealed class SwapGeneticMutationMethod<T> :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (solution.Length < 2)
-            return solution;
+            return solution; // Return the solution representation to the caller.
 
         int first = random.NextInt32(solution.Length);
         int second = random.NextInt32(solution.Length - 1);
@@ -209,7 +209,7 @@ public sealed class SwapGeneticMutationMethod<T> :
         (solution[first], solution[second]) =
             (solution[second], solution[first]);
 
-        return solution;
+        return solution; // Return the solution representation to the caller.
     }
 } // End the scope of the members that make up SwapGeneticMutationMethod.
 
@@ -231,7 +231,7 @@ public sealed class InversionGeneticMutationMethod<T> :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         if (solution.Length < 2)
-            return solution;
+            return solution; // Return the solution representation to the caller.
 
         int left = random.NextInt32(solution.Length - 1);
         int right =
@@ -250,7 +250,7 @@ public sealed class InversionGeneticMutationMethod<T> :
             high--;
         } // Return to the condition before attempting another pass.
 
-        return solution;
+        return solution; // Return the solution representation to the caller.
     }
 } // End the scope of the members that make up InversionGeneticMutationMethod.
 
@@ -307,10 +307,10 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         IRandomSource random) // Run-owned random source available to the operation.
     {
         RealMutationUtilities.ValidateSolution(
-            solution,
+            solution, // Pass the solution representation to ValidateSolution.
             _lowerBounds,
             _upperBounds,
-            random);
+            random); // Pass the caller's random stream to ValidateSolution.
 
         for (int index = 0;
              index < solution.Length;
@@ -321,21 +321,21 @@ public sealed class BoundedGaussianGeneticMutationMethod :
 
             if (_lowerBounds[index] == _upperBounds[index])
             {
-                solution[index] = _lowerBounds[index];
+                solution[index] = _lowerBounds[index]; // Load the indexed entry from the solution representation from the selected buffer position.
                 continue;
             }
 
             double z =
                 RealMutationUtilities.NextStandardNormal(random);
 
-            solution[index] =
+            solution[index] = // Write the indexed entry from the solution representation into its indexed slot.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
-                    solution[index] + StandardDeviation * z,
+                    solution[index] + StandardDeviation * z, // Include the indexed entry from the solution representation as an additive contribution.
                     _lowerBounds[index],
                     _upperBounds[index]);
         } // Finish the current indexed update before advancing index.
 
-        return solution;
+        return solution; // Return the solution representation to the caller.
     }
 } // End the scope of the members that make up BoundedGaussianGeneticMutationMethod.
 
@@ -390,10 +390,10 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         IRandomSource random) // Run-owned random source available to the operation.
     {
         RealMutationUtilities.ValidateSolution(
-            solution,
+            solution, // Pass the solution representation to ValidateSolution.
             _lowerBounds,
             _upperBounds,
-            random);
+            random); // Pass the caller's random stream to ValidateSolution.
 
         double mutationPower =
             1.0 / (DistributionIndex + 1.0);
@@ -405,12 +405,12 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
             if (random.NextDouble() >= PerGeneProbability)
                 continue;
 
-            double lower = _lowerBounds[index];
-            double upper = _upperBounds[index];
+            double lower = _lowerBounds[index]; // Read the lower bound from the relevant indexed position.
+            double upper = _upperBounds[index]; // Read the upper bound from the relevant indexed position.
 
             if (lower == upper)
             {
-                solution[index] = lower;
+                solution[index] = lower; // Write the indexed entry from the solution representation into its indexed slot.
                 continue;
             }
 
@@ -444,14 +444,14 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
                     1.0 - Math.Pow(term, mutationPower);
             }
 
-            solution[index] =
+            solution[index] = // Write the indexed entry from the solution representation into its indexed slot.
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     value + deltaQ * range,
-                    lower,
-                    upper);
+                    lower, // Pass the lower bound to Clamp.
+                    upper); // Pass the upper bound to Clamp.
         } // Finish the current indexed update before advancing index.
 
-        return solution;
+        return solution; // Return the solution representation to the caller.
     }
 } // End the scope of the members that make up BoundedPolynomialGeneticMutationMethod.
 
@@ -460,7 +460,7 @@ internal static class RealMutationUtilities
     public static (double[] Lower,double[] Upper) CopyAndValidateBounds(
         IReadOnlyList<double> lowerBounds,
         IReadOnlyList<double> upperBounds)
-    {
+    { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(lowerBounds);
         ArgumentNullException.ThrowIfNull(upperBounds);
 
@@ -470,8 +470,8 @@ internal static class RealMutationUtilities
                 "Real mutation bound vectors must have equal lengths.");
         } // Continue into the operation only when the guard permits it.
 
-        double[] lower = lowerBounds.ToArray();
-        double[] upper = upperBounds.ToArray();
+        double[] lower = lowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
+        double[] upper = upperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
 
         for (int index = 0;
              index < lower.Length;
@@ -487,7 +487,7 @@ internal static class RealMutationUtilities
         } // Finish the current indexed update before advancing index.
 
         return (lower, upper);
-    }
+    } // Finish the transfer before its destination is used by subsequent operations.
 
     public static void ValidateSolution(
         double[] solution,

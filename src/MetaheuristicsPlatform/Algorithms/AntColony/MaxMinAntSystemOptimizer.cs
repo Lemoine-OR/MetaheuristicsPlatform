@@ -67,7 +67,7 @@ public sealed class MaxMinAntSystemOptimizer<
             SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
             SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-            SearchSpaceKind.Mixed,
+            SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = [ AntSystemReferences.StutzleHoos2000 ]
     };
@@ -104,11 +104,11 @@ public sealed class MaxMinAntSystemOptimizer<
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<TSolution>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
+                options, // Pass the configured execution controls to OptimizationContext<TSolution>.
+                callback, // Pass the progress observer to OptimizationContext<TSolution>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var pheromones =
@@ -134,7 +134,7 @@ public sealed class MaxMinAntSystemOptimizer<
         int restarts = 0;
         int nonImproving = 0;
 
-        for (int iteration = 1;
+        for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
              iteration++)
         { // Process the current item selected by the iteration index.
@@ -150,7 +150,7 @@ public sealed class MaxMinAntSystemOptimizer<
             { // Process the current item selected by the ant index.
                 AntColonyConstructionResult<TSolution,TPheromoneKey> construction =
                     _construction.Construct(
-                        problem,
+                        problem, // Pass the problem definition to Construct.
                         context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                         pheromones,
                         parameters.Alpha,
@@ -162,7 +162,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 constructionSteps += construction.ConstructionSteps;
                 transitionEvaluations += construction.TransitionEvaluations;
 
-                state = new AdvancedAntColonyState(
+                state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
                     iteration - 1,
                     antsConstructed,
                     constructionSteps,
@@ -175,26 +175,26 @@ public sealed class MaxMinAntSystemOptimizer<
                     hasIterationBest ? iterationBestObjective : null);
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
-                    context.Evaluate(construction.Solution, state);
+                    context.Evaluate(construction.Solution, state); // Compute the objective value using the operation and inputs below.
 
                 if (!hasIterationBest ||
                     problem.Sense.IsBetter(objective, iterationBestObjective))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     iterationBestObjective = objective;
                     iterationBestSolution = solutionCloner.Clone(construction.Solution);
                     iterationBestPath = construction.PheromoneKeys.ToArray();
                     hasIterationBest = true;
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 if (!hasGlobalBest ||
                     problem.Sense.IsBetter(objective, globalBestObjective))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     globalBestObjective = objective;
-                    globalBestSolution = solutionCloner.Clone(construction.Solution);
+                    globalBestSolution = solutionCloner.Clone(construction.Solution); // Update the global best solution for the current search step.
                     globalBestPath = construction.PheromoneKeys.ToArray();
                     hasGlobalBest = true;
                     improvedThisIteration = true;
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                     context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.
@@ -242,7 +242,7 @@ public sealed class MaxMinAntSystemOptimizer<
                     reinforcementObjective,
                     0,
                     1,
-                    problem);
+                    problem); // Pass the problem definition to GetDeposit.
 
             if (!double.IsFinite(deposit) || deposit < 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -269,8 +269,8 @@ public sealed class MaxMinAntSystemOptimizer<
                 nonImproving = 0;
             }
 
-            state = new AdvancedAntColonyState(
-                iteration,
+            state = new AdvancedAntColonyState( // Update the current algorithm state for the current search step.
+                iteration, // Capture the current iteration index in the state snapshot.
                 antsConstructed,
                 constructionSteps,
                 transitionEvaluations,

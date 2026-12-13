@@ -6,12 +6,12 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoInfluencePolicyTests
+public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoInfluencePolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void CanonicalInfluence_IsReproducibleForFixedSeed()
     { // Set up the input and exercise the contract under test.
-        PsoSocialContext context = CreateFullyConnectedContext();
+        PsoSocialContext context = CreateFullyConnectedContext(); // Compute the context carrying run state and services once for the operations that follow.
         var policy =
             new CanonicalBestInfluencePolicy(
                 2.05,
@@ -22,13 +22,13 @@ public sealed class PsoInfluencePolicyTests
 
         policy.ComputeAttraction(
             0,
-            context,
+            context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(123UL),
             first);
 
         policy.ComputeAttraction(
             0,
-            context,
+            context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(123UL),
             second);
 
@@ -39,18 +39,18 @@ public sealed class PsoInfluencePolicyTests
     public void Fips_UsesAllTopologyDefinedInformers()
     { // Set up the input and exercise the contract under test.
         double[][] positions =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 0.0 },
             new[] { 0.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest =
-        {
+        { // Initialize array storage in representation order.
             new[] { 1.0 },
             new[] { 2.0 },
             new[] { 3.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[] fitness = { 3.0, 2.0, 1.0 };
 
@@ -68,9 +68,9 @@ public sealed class PsoInfluencePolicyTests
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext(
-                positions,
-                personalBest,
-                fitness,
+                positions, // Pass the particle coordinates to PsoSocialContext.
+                personalBest, // Pass the particle's historical best state to PsoSocialContext.
+                fitness, // Pass the fitness data to PsoSocialContext.
                 graph,
                 OptimizationSense.Minimize);
 
@@ -82,7 +82,7 @@ public sealed class PsoInfluencePolicyTests
 
         fips.ComputeAttraction(
             0,
-            context,
+            context, // Pass the context carrying run state and services to ComputeAttraction.
             new ConstantHalfRandomSource(),
             attraction);
 
@@ -94,22 +94,22 @@ public sealed class PsoInfluencePolicyTests
     public void Fips_RespectsTopologyRatherThanGlobalPopulation()
     { // Set up the input and exercise the contract under test.
         double[][] positions =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 0.0 },
             new[] { 0.0 },
             new[] { 0.0 },
             new[] { 0.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest =
-        {
+        { // Initialize array storage in representation order.
             new[] { 1.0 },
             new[] { 2.0 },
             new[] { 1000.0 },
             new[] { 1000.0 },
             new[] { 5.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[] fitness = { 1, 2, 3, 4, 5 };
 
@@ -128,9 +128,9 @@ public sealed class PsoInfluencePolicyTests
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new PsoSocialContext(
-                positions,
-                personalBest,
-                fitness,
+                positions, // Pass the particle coordinates to PsoSocialContext.
+                personalBest, // Pass the particle's historical best state to PsoSocialContext.
+                fitness, // Pass the fitness data to PsoSocialContext.
                 graph,
                 OptimizationSense.Minimize);
 
@@ -141,7 +141,7 @@ public sealed class PsoInfluencePolicyTests
 
         fips.ComputeAttraction(
             0,
-            context,
+            context, // Pass the context carrying run state and services to ComputeAttraction.
             new ConstantHalfRandomSource(),
             attraction);
 
@@ -153,8 +153,8 @@ public sealed class PsoInfluencePolicyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void WeightedFullyInformed_EqualWeightsMatchesFips()
     { // Set up the input and exercise the contract under test.
-        PsoSocialContext context =
-            CreateFullyConnectedContext();
+        PsoSocialContext context = // Compute the context carrying run state and services once for the operations that follow.
+            CreateFullyConnectedContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
         var fips =
             new FullyInformedInfluencePolicy(4.1);
@@ -169,13 +169,13 @@ public sealed class PsoInfluencePolicyTests
 
         fips.ComputeAttraction(
             1,
-            context,
+            context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(99UL),
             first);
 
         weighted.ComputeAttraction(
             1,
-            context,
+            context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(99UL),
             second);
 
@@ -185,25 +185,25 @@ public sealed class PsoInfluencePolicyTests
     private static PsoSocialContext CreateFullyConnectedContext()
     { // Assemble the fixture supplied by CreateFullyConnectedContext.
         double[][] positions =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0, 0.0 },
             new[] { 1.0, 1.0 },
             new[] { 2.0, 2.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.5, -0.5 },
             new[] { 0.0, 0.0 },
             new[] { -1.0, 1.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[] fitness =
-        {
+        { // Initialize array storage in representation order.
             2.0,
             1.0,
             3.0
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         var topology =
             new FullyConnectedTopology(
@@ -218,9 +218,9 @@ public sealed class PsoInfluencePolicyTests
                 new Xoshiro256StarStarRandomSource(1UL));
 
         return new PsoSocialContext(
-            positions,
-            personalBest,
-            fitness,
+            positions, // Pass the particle coordinates to PsoSocialContext.
+            personalBest, // Pass the particle's historical best state to PsoSocialContext.
+            fitness, // Pass the fitness data to PsoSocialContext.
             graph,
             OptimizationSense.Minimize);
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.

@@ -59,7 +59,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     public int EvaporationRounds => _evaporationRounds;
 
     public double Get(TKey key)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (_entries.TryGetValue(key, out Entry entry))
         {
             entry = Materialize(entry);
@@ -75,7 +75,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             new Entry(value, _evaporationRounds));
 
         return value;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     public void Evaporate() =>
         _evaporationRounds++;
@@ -87,7 +87,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
             throw new ArgumentOutOfRangeException(nameof(amount));
         } // Keep the validation failure inside the guard condition.
 
-        double current = Get(key);
+        double current = Get(key); // Compute the incumbent solution once for the operations that follow.
         Set(key, current + amount);
     }
 
@@ -106,10 +106,10 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     }
 
     public void Reset()
-    {
+    { // Remove prior operation state before it can affect subsequent work.
         _entries.Clear();
         _evaporationRounds = 0;
-    }
+    } // Complete the reset before another operation uses this state.
 
     private Entry Materialize(Entry entry)
     {
@@ -148,7 +148,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         double value,
         double minimum,
         double maximum) =>
-        Math.Min(
+        Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
             maximum,
             Math.Max(minimum, value));
 

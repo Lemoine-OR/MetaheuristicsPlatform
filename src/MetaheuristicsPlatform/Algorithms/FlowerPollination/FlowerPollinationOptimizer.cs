@@ -61,7 +61,7 @@ public sealed class FlowerPollinationOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "FPA requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace =
@@ -80,8 +80,8 @@ public sealed class FlowerPollinationOptimizer :
         double[][] flowers =
             new double[n][];
 
-        double[] objectives =
-            new double[n];
+        double[] objectives = // Allocate storage for the objective coordinates before filling its entries.
+            new double[n]; // Allocate the array that will hold the objective coordinates.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
             flowers[i] = new double[dimension];
@@ -89,11 +89,11 @@ public sealed class FlowerPollinationOptimizer :
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
@@ -113,7 +113,7 @@ public sealed class FlowerPollinationOptimizer :
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 flowers[i]);
 
-            objectives[i] =
+            objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     flowers[i],
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -130,10 +130,10 @@ public sealed class FlowerPollinationOptimizer :
         int globalCount = 0;
         int localCount = 0;
 
-        double[] candidate =
+        double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        for (int iteration = 1;
+        for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
              iteration++)
         { // Process the current item selected by the iteration index.
@@ -141,7 +141,7 @@ public sealed class FlowerPollinationOptimizer :
 
             int bestIndex =
                 BestIndex(
-                    objectives,
+                    objectives, // Pass the objective coordinates to BestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             double[] best =
@@ -154,7 +154,7 @@ public sealed class FlowerPollinationOptimizer :
                     n,
                     globalCount,
                     localCount,
-                    objectives[bestIndex]);
+                    objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
@@ -167,7 +167,7 @@ public sealed class FlowerPollinationOptimizer :
                             parameters.LevyScale *
                             LevyStep(context.Random);
 
-                        candidate[d] =
+                        candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                             flowers[i][d] +
                             levy *
                             (
@@ -186,10 +186,10 @@ public sealed class FlowerPollinationOptimizer :
                     int second;
 
                     do
-                    {
+                    { // Attempt the work before checking whether another pass is needed.
                         second =
                             context.Random.NextInt32(n);
-                    }
+                    } // Evaluate the continuation rule after completing this attempt.
                     while (second == first);
 
                     double epsilon =
@@ -197,7 +197,7 @@ public sealed class FlowerPollinationOptimizer :
 
                     for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     { // Process the current item selected by the d index.
-                        candidate[d] =
+                        candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                             flowers[i][d] +
                             epsilon *
                             (
@@ -212,7 +212,7 @@ public sealed class FlowerPollinationOptimizer :
                 searchSpace.Clamp(
                     candidate.AsSpan());
 
-                double candidateObjective =
+                double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                         candidate, // Evaluate the proposed candidate through the run's accounting context.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -220,17 +220,17 @@ public sealed class FlowerPollinationOptimizer :
                 RequireFinite(candidateObjective);
 
                 if (problem.Sense.IsBetter(
-                        candidateObjective,
+                        candidateObjective, // Pass the proposed candidate objective to IsBetter.
                         objectives[i]))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(
-                        candidate,
+                        candidate, // Pass the candidate solution to Copy.
                         flowers[i],
-                        dimension);
+                        dimension); // Pass the number of decision coordinates to Copy.
 
-                    objectives[i] =
+                    objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                         candidateObjective;
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     state with
@@ -248,17 +248,17 @@ public sealed class FlowerPollinationOptimizer :
 
             bestIndex =
                 BestIndex(
-                    objectives,
+                    objectives, // Pass the objective coordinates to BestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new FlowerPollinationState(
-                    iteration,
+                    iteration, // Capture the current iteration index in the state snapshot.
                     FlowerPollinationPhase.CompletedIteration,
                     n,
                     globalCount,
                     localCount,
-                    objectives[bestIndex]);
+                    objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.IterationBestFitness,
@@ -303,7 +303,7 @@ public sealed class FlowerPollinationOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         double u1 =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 random.NextDouble(),
                 1e-15);
 
@@ -321,24 +321,24 @@ public sealed class FlowerPollinationOptimizer :
         ReadOnlySpan<double> values,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
 
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter(
                     values[i],
                     values[best]))
-            {
-                best = i;
-            }
+            { // Enter the replacement path only for a better objective under the configured sense.
+                best = i; // Update the best solution retained so far for the current search step.
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "FPA requires finite objective values.");

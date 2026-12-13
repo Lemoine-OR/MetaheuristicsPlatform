@@ -34,7 +34,7 @@ foreach ($relative in @(
     "benchmarks\MetaheuristicsPlatform.Benchmarks\AdvancedCmaEsBenchmarks.cs",
     "docs\pages\algorithms\active-cma-es-hansen-ros-2010.md",
     "docs\pages\algorithms\separable-cma-es-ros-hansen-2008.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -71,7 +71,7 @@ foreach ($doi in @(
     "10.1007/978-3-540-87700-4_30",
     "10.1109/CEC.2005.1554902",
     "10.1145/1570256.1570333"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced CMA-ES validation: reference DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -85,7 +85,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 foreach ($id in @(
     "cma.covariance.active",
     "cma.variant.separable"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $entry = # Select the catalog entry associated with this documentation target.
         @($catalog.entries | Where-Object { [string]$_.id -eq $id })
 
@@ -94,7 +94,7 @@ foreach ($id in @(
         [string]$entry[0].formulaMode -ne "math") {
         throw "Advanced CMA-ES validation: '$id' is not one executable mathematical component." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 
 $tests =
@@ -115,7 +115,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 foreach ($pageRelative in @(
     "docs\pages\algorithms\active-cma-es-hansen-ros-2010.md",
     "docs\pages\algorithms\separable-cma-es-ros-hansen-2008.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $page = Read-Utf8 $pageRelative
 
     if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
@@ -127,6 +127,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Advanced CMA-ES validation passed: weighted Active CMA-ES + linear-memory sep-CMA-ES executable with stable v0.47 identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

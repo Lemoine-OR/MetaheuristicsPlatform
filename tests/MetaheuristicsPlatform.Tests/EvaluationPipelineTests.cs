@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationPipelineTests
+public sealed class EvaluationPipelineTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DecodeRepairEvaluate_ComposesInOrder()
@@ -38,7 +38,7 @@ public sealed class EvaluationPipelineTests
 
         EvaluationPipelineResult<MutableSolution> result =
             pipeline.Evaluate(
-                ref candidate,
+                ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(0.0, result.Fitness);
@@ -59,7 +59,7 @@ public sealed class EvaluationPipelineTests
 
         EvaluationPipelineResult<MutableSolution> result =
             pipeline.Evaluate(
-                ref candidate,
+                ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(5.0, result.Fitness);
@@ -79,7 +79,7 @@ public sealed class EvaluationPipelineTests
 
         EvaluationPipelineResult<MutableSolution> result =
             pipeline.Evaluate(
-                ref candidate,
+                ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(5.0, result.Fitness);
@@ -92,7 +92,7 @@ public sealed class EvaluationPipelineTests
     public void LamarckianMode_RequiresFeedback()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new EvaluationPipeline<int, MutableSolution>(
                     new DelegateSolutionDecoder<int, MutableSolution>(
                         static (candidate, _) =>
@@ -140,7 +140,7 @@ public sealed class EvaluationPipelineTests
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            candidate =
+                            candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         })
                     : null);

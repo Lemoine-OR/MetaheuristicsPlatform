@@ -33,7 +33,7 @@ $topicArgs = @(
     "-f", "names[]=simulated-annealing",
     "-f", "names[]=tabu-search",
     "-f", "names[]=local-search"
-)
+) # Finish collecting the inputs for the next operation.
 & gh @topicArgs | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Unable to update repository topics." }
 

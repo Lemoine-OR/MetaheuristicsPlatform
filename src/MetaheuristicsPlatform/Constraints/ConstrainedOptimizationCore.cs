@@ -76,7 +76,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
         InequalityCount = inequalityCount;
         EqualityCount = equalityCount;
         EqualityTolerance = equalityTolerance;
-        _objective = objective;
+        _objective = objective; // Update the objective value for the current search step.
         _constraints = constraints;
     } // Complete ContinuousConstrainedOptimizationProblem construction after its initialization steps.
 
@@ -137,7 +137,7 @@ public sealed class ConstraintEvaluation // Stores evaluated constraints and the
         Inequalities = (double[])inequalities.Clone();
         Equalities = (double[])equalities.Clone();
         EqualityTolerance = equalityTolerance;
-        double total = 0.0;
+        double total = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < inequalities.Length; i++) total += Math.Max(0.0, inequalities[i]);
         for (int i = 0; i < equalities.Length; i++) total += Math.Max(0.0, Math.Abs(equalities[i]) - equalityTolerance);
         TotalViolation = total;
@@ -157,10 +157,10 @@ public sealed class ConstraintEvaluation // Stores evaluated constraints and the
     /// <returns>The vector of constraint violations.</returns>
     public double[] ViolationVector() // Projects the constraint residuals into their violation components.
     {
-        double[] values = new double[Inequalities.Length + Equalities.Length];
+        double[] values = new double[Inequalities.Length + Equalities.Length]; // Allocate storage for the coordinate values before filling its entries.
         for (int i = 0; i < Inequalities.Length; i++) values[i] = Math.Max(0.0, Inequalities[i]);
         for (int i = 0; i < Equalities.Length; i++) values[Inequalities.Length + i] = Math.Max(0.0, Math.Abs(Equalities[i]) - EqualityTolerance);
-        return values;
+        return values; // Return the coordinate values to the caller.
     }
 } // End the scope of the members that make up ConstraintEvaluation.
 
@@ -240,7 +240,7 @@ internal static class ConstraintToolkit
     public static double ObjectiveKey(double objective, OptimizationSense sense) => sense == OptimizationSense.Minimize ? objective : -objective;
     public static ConstrainedCandidate Evaluate(IContinuousConstrainedOptimizationProblem problem, double[] position, ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
-        double objective = problem.EvaluateObjective(position);
+        double objective = problem.EvaluateObjective(position); // Compute the objective value once for the operations that follow.
         double[] inequalities = new double[problem.InequalityCount];
         double[] equalities = new double[problem.EqualityCount];
         problem.EvaluateConstraints(position, inequalities, equalities);
@@ -251,7 +251,7 @@ internal static class ConstraintToolkit
     { // Prepare the state consumed by the first search update.
         List<ConstrainedCandidate> population = new(size);
         for (int i = 0; i < size; i++) { double[] position = new double[problem.SearchSpace.Dimension]; problem.SearchSpace.Sample(random, position); population.Add(Evaluate(problem, position, ref evaluations)); }
-        return population;
+        return population; // Return the parent population to the caller.
     } // End initialization after setting up the initial search state.
     public static int DebCompare(ConstrainedCandidate left, ConstrainedCandidate right, OptimizationSense sense)
     {
@@ -262,16 +262,16 @@ internal static class ConstraintToolkit
     }
     public static ConstrainedCandidate BestByDeb(IReadOnlyList<ConstrainedCandidate> population, OptimizationSense sense)
     {
-        ConstrainedCandidate best = population[0]; for (int i = 1; i < population.Count; i++) if (DebCompare(population[i], best, sense) < 0) best = population[i]; return best;
+        ConstrainedCandidate best = population[0]; for (int i = 1; i < population.Count; i++) if (DebCompare(population[i], best, sense) < 0) best = population[i]; return best; // Read the best solution retained so far from the relevant indexed position.
     }
     public static ConstrainedCandidate Tournament(IReadOnlyList<ConstrainedCandidate> population, IRandomSource random, Func<ConstrainedCandidate,ConstrainedCandidate,int> compare)
     {
         ConstrainedCandidate first = population[random.NextInt32(population.Count)]; ConstrainedCandidate second = population[random.NextInt32(population.Count)]; int order = compare(first, second); return order < 0 ? first : order > 0 ? second : (random.NextDouble() < 0.5 ? first : second);
     }
     public static List<ConstrainedCandidate> Select(IEnumerable<ConstrainedCandidate> candidates, int count, Comparison<ConstrainedCandidate> comparison)
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<ConstrainedCandidate> ordered = candidates.ToList(); ordered.Sort(comparison); if (ordered.Count > count) ordered.RemoveRange(count, ordered.Count-count); return ordered;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
     public static double[] SbxChild(ReadOnlySpan<double> first, ReadOnlySpan<double> second, IBoundedContinuousSearchSpace space, IRandomSource random, double crossoverProbability, double distributionIndex)
     {
         double[] child = first.ToArray(); if (random.NextDouble() > crossoverProbability) return child; ReadOnlySpan<double> lower = space.LowerBounds; ReadOnlySpan<double> upper = space.UpperBounds;

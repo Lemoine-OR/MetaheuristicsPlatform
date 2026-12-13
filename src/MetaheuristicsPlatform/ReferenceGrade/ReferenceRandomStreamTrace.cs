@@ -55,8 +55,8 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
         nameBytes.AsSpan().CopyTo(payload.AsSpan(12));
 
         byte[] hash = SHA256.HashData(payload);
-        ulong seed = BinaryPrimitives.ReadUInt64LittleEndian(hash.AsSpan(0, 8));
+        ulong seed = BinaryPrimitives.ReadUInt64LittleEndian(hash.AsSpan(0, 8)); // Compute the seed controlling the stochastic sequence once for the operations that follow.
         _entries.Add(new ReferenceRandomStreamEntry(streamName.Trim(), ordinal, seed));
-        return seed;
+        return seed; // Return the seed controlling the stochastic sequence to the caller.
     }
 } // End the scope of the members that make up ReferenceRandomStreamTrace.

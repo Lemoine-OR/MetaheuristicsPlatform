@@ -33,19 +33,19 @@ public static class DeAutoExecutionPolicy
         }
 
         int minimumPopulation =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 16,
                 checked(
                     2 * processorCount));
 
         long minimumWork =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 768L,
                 96L * processorCount);
 
         long work =
             (long)populationSize *
-            dimension;
+            dimension; // Use the number of decision coordinates in the multiplicative term.
 
         return
             populationSize >= minimumPopulation &&
@@ -57,7 +57,7 @@ public static class DeAutoExecutionPolicy
     /// <returns>The minimum population for parallel execution.</returns>
     public static int GetMinimumPopulation( // Computes the population crossover point for automatic scheduling.
         int processorCount) // The processor count considered by the scheduling heuristic.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (processorCount <= 0)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -68,14 +68,14 @@ public static class DeAutoExecutionPolicy
             16,
             checked(
                 2 * processorCount));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Computes the workload crossover point for automatic scheduling.</summary>
     /// <param name="processorCount">The processor count considered by the scheduling heuristic.</param>
     /// <returns>The minimum estimated work for parallel execution.</returns>
     public static long GetMinimumWork( // Computes the workload crossover point for automatic scheduling.
         int processorCount) // The processor count considered by the scheduling heuristic.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (processorCount <= 0)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -85,5 +85,5 @@ public static class DeAutoExecutionPolicy
         return Math.Max(
             768L,
             96L * processorCount);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up DeAutoExecutionPolicy.

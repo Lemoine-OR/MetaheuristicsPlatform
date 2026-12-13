@@ -9,7 +9,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class MemeticAlgorithmTests
+public sealed class MemeticAlgorithmTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for MemeticAlgorithmTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableHybridId()
@@ -36,8 +36,8 @@ public sealed class MemeticAlgorithmTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1109/TEVC.2005.850260");
     } // End the scenario after all assertions have been evaluated.
 
@@ -51,16 +51,16 @@ public sealed class MemeticAlgorithmTests
     public void PolicyConstructorsRejectInvalidParameters()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new PeriodicMemeticLocalSearchPolicy(0));
+            () => new PeriodicMemeticLocalSearchPolicy(0)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new ProbabilisticMemeticLocalSearchPolicy(-0.1));
+            () => new ProbabilisticMemeticLocalSearchPolicy(-0.1)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new TopFractionMemeticLocalSearchPolicy(0.0));
+            () => new TopFractionMemeticLocalSearchPolicy(0.0)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new StagnationAdaptiveMemeticLocalSearchPolicy(
+            () => new StagnationAdaptiveMemeticLocalSearchPolicy( // Defer the invalid call until the assertion can observe its exception.
                 minimumProbability: 0.8,
                 maximumProbability: 0.2));
     } // End the scenario after all assertions have been evaluated.
@@ -76,7 +76,7 @@ public sealed class MemeticAlgorithmTests
                 localSearch,
                 new ProbabilisticMemeticLocalSearchPolicy(0.0));
 
-        OptimizationResult<int> result =
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             Run(
                 optimizer,
                 generations: 1,
@@ -97,7 +97,7 @@ public sealed class MemeticAlgorithmTests
                 localSearch,
                 new EveryOffspringMemeticLocalSearchPolicy());
 
-        OptimizationResult<int> result =
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             Run(
                 optimizer,
                 generations: 1,
@@ -155,8 +155,8 @@ public sealed class MemeticAlgorithmTests
             CreateOptimizer(
                 localSearch);
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new LinearProblem(),
                 Parameters(
                     populationSize: 2,
@@ -278,7 +278,7 @@ public sealed class MemeticAlgorithmTests
         var crossover =
             new RecordingArrayCrossover();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int[]>(
                 new ArrayInitializer(),
                 new FixedArrayParentSelection(),
@@ -295,14 +295,14 @@ public sealed class MemeticAlgorithmTests
                 GeneticAlgorithm =
                     new GeneticAlgorithmParameters
                     { // Supply the configuration values before the constructed object is used.
-                        PopulationSize = 2,
-                        MaximumGenerations = 2,
+                        PopulationSize = 2, // Fix the initial population size for this scenario.
+                        MaximumGenerations = 2, // Bound the number of generations used by this verification workload.
                         CrossoverProbability = 1.0,
                         MutationProbability = 0.0
                     } // Finish setting the selected fields before passing the constructed object onward.
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<int>(),
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -325,29 +325,29 @@ public sealed class MemeticAlgorithmTests
             learningPolicy);
 
     private static MemeticAlgorithmParameters Parameters(
-        int populationSize,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int generations) =>
         new()
         { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm =
                 new GeneticAlgorithmParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = populationSize,
-                    MaximumGenerations = generations,
+                    PopulationSize = populationSize, // Fix the initial population size for this scenario.
+                    MaximumGenerations = generations, // Bound the number of generations used by this verification workload.
                     CrossoverProbability = 1.0,
                     MutationProbability = 0.0,
                     EliteCount = 0
                 } // Finish setting the selected fields before passing the constructed object onward.
-        };
+        }; // Keep the completed fixture settings together as one input.
 
     private static OptimizationResult<int> Run(
         MemeticAlgorithmOptimizer<int> optimizer,
         int generations,
-        int populationSize) =>
-        optimizer.Optimize(
+        int populationSize) => // Use the number of active candidates rather than the allocated population capacity.
+        optimizer.Optimize( // Exercise the configured search through its usual entry point.
             new LinearProblem(),
             Parameters(
-                populationSize,
+                populationSize, // Pass the active population size to Parameters.
                 generations),
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(1000),
@@ -357,7 +357,7 @@ public sealed class MemeticAlgorithmTests
     private static OptimizationResult<int> RunSeeded(
         ulong seed)
     {
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>(
                 new RandomInitializer(),
                 new TournamentGeneticParentSelectionMethod<int>(2),
@@ -380,7 +380,7 @@ public sealed class MemeticAlgorithmTests
             new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
             { // Supply the configuration values before the constructed object is used.
                 Seed = seed // Fix the random stream for repeatable execution of this fixture.
-            },
+            }, // Keep the completed fixture settings together as one input.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
@@ -483,14 +483,14 @@ public sealed class MemeticAlgorithmTests
         public SingleStepImprover(
             int step = 1)
         { // Establish the initial state of SingleStepImprover.
-            _step = step;
+            _step = step; // Update the size of the proposed update for the current search step.
         } // Complete SingleStepImprover construction after its initialization steps.
 
         public int Calls { get; private set; }
 
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -498,19 +498,19 @@ public sealed class MemeticAlgorithmTests
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             Calls++;
-            solution -= _step;
+            solution -= _step; // Deduct this contribution from the solution representation.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
-                context.Evaluate(solution);
+                context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
-                context.EvaluateStopping();
+                context.EvaluateStopping(); // Compute the checkpoint decision using the operation and inputs below.
 
             return new LocalSearchProcedureResult(
-                objective,
+                objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
-                localOptimum: true,
-                stop);
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
+                stop); // Pass the checkpoint decision to LocalSearchProcedureResult.
         }
     } // End the fixture scope for SingleStepImprover.
 
@@ -518,21 +518,21 @@ public sealed class MemeticAlgorithmTests
         ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for WorseningLocalSearch together.
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
-            solution += 1;
+            solution += 1; // Accumulate this contribution in the solution representation.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
-                context.Evaluate(solution);
+                context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
             return new LocalSearchProcedureResult(
-                objective,
+                objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("Worsened"));
         }
     } // End the fixture scope for WorseningLocalSearch.
@@ -610,20 +610,20 @@ public sealed class MemeticAlgorithmTests
     { // Keep scenario setup and checks for ArrayImprover together.
         public LocalSearchProcedureResult Improve(
             ref int[] solution,
-            double currentFitness,
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int[]> context,
             ISolutionCloner<int[]> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
-            solution[0] -= 5;
+            solution[0] -= 5; // Deduct this contribution from the indexed entry from the solution representation.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
-                context.Evaluate(solution);
+                context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
             return new LocalSearchProcedureResult(
-                objective,
+                objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 context.EvaluateStopping());
         }
     } // End the fixture scope for ArrayImprover.

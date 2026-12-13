@@ -35,7 +35,7 @@ foreach ($relative in @(
     "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs",
     "benchmarks\MetaheuristicsPlatform.Benchmarks\ContinuousCrossEntropyBenchmarks.cs",
     "docs\pages\algorithms\cross-entropy-continuous-kroese-porotsky-rubinstein-2006.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Continuous Cross-Entropy validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -66,7 +66,7 @@ foreach ($doi in @(
     "10.1023/A:1010091220143",
     "10.1007/s10479-005-5724-z",
     "10.1007/s11009-006-9753-0"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Continuous Cross-Entropy validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -92,13 +92,13 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "cross-entropy-continuous-kroese-porotsky-rubinstein-2006"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Continuous Cross-Entropy validation: catalog identity is missing or duplicated." # Fail when the result count does not meet the contract.
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Continuous Cross-Entropy validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Continuous Cross-Entropy validation passed: elite normal updating + dynamic sigma smoothing + exact partial-iteration accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

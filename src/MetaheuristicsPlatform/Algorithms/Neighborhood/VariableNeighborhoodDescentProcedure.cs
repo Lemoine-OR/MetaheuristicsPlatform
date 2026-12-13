@@ -50,8 +50,8 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
     /// <inheritdoc />
     public LocalSearchProcedureResult Improve(
-        ref TSolution solution,
-        double currentFitness,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -61,7 +61,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
         int neighborhoodIndex = 0;
         int restarts = 0;
-        long acceptedMoves = 0;
+        long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
         while (neighborhoodIndex < _neighborhoods.Length)
         { // Perform one pass while the loop condition still permits progress.
@@ -71,39 +71,39 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
             LocalSearchProcedureResult result =
                 _neighborhoods[neighborhoodIndex].Improve(
-                    ref solution,
-                    currentFitness,
-                    context,
-                    solutionCloner,
+                    ref solution, // Pass the solution representation to Improve.
+                    currentFitness, // Pass the current fitness to Improve.
+                    context, // Pass the context carrying run state and services to Improve.
+                    solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            currentFitness = result.Fitness;
-            acceptedMoves += result.AcceptedMoves;
+            currentFitness = result.Fitness; // Update the current fitness for the current search step.
+            acceptedMoves += result.AcceptedMoves; // Accumulate this contribution in the accepted-move count.
 
             if (result.StoppingDecision.ShouldStop)
             {
                 return new LocalSearchProcedureResult(
-                    currentFitness,
-                    acceptedMoves,
+                    currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+                    acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false,
                     result.StoppingDecision);
             }
 
             if (context.Problem.Sense.IsBetter(currentFitness, beforeFitness))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 restarts++;
 
                 if (restarts >= _maximumNeighborhoodRestarts)
                 {
                     return new LocalSearchProcedureResult(
-                        currentFitness,
-                        acceptedMoves,
+                        currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+                        acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                         localOptimum: false,
                         StoppingDecision.Continue("MaximumNeighborhoodRestarts"));
                 }
 
                 neighborhoodIndex = 0;
-            }
+            } // Keep the improvement update within the successful comparison branch.
             else
             { // Handle the complementary case after the preceding condition failed.
                 neighborhoodIndex++;
@@ -111,25 +111,25 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
             var state = new VariableNeighborhoodDescentState(
                 NeighborhoodIndex:
-                    Math.Min(neighborhoodIndex + 1, _neighborhoods.Length),
+                    Math.Min(neighborhoodIndex + 1, _neighborhoods.Length), // Compute the current algorithm state using the operation and inputs below.
                 NeighborhoodCount: _neighborhoods.Length,
                 NeighborhoodRestarts: restarts,
-                AcceptedLocalMoves: acceptedMoves);
+                AcceptedLocalMoves: acceptedMoves); // Capture the accepted-move count in the state snapshot.
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return new LocalSearchProcedureResult(
-                    currentFitness,
-                    acceptedMoves,
+                    currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+                    acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
                     localOptimum: false,
-                    stop);
+                    stop); // Pass the checkpoint decision to LocalSearchProcedureResult.
             } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return new LocalSearchProcedureResult(
-            currentFitness,
-            acceptedMoves,
+            currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
+            acceptedMoves, // Pass the accepted-move count to LocalSearchProcedureResult.
             localOptimum: true,
             StoppingDecision.Continue("VariableNeighborhoodLocalOptimum"));
     }

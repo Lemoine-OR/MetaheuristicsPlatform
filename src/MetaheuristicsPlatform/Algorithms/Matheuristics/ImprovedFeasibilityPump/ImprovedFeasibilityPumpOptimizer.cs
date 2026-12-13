@@ -31,7 +31,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -58,10 +58,10 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            ExactRepairToolkit.CreateRandom(options, out ulong seed);
+            ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
-        MatheuristicPoint best =
-            ExactRepairToolkit.Initialize(domain, random);
+        MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
+            ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
         int exactSolves = 0;
         int relaxationSolves = 0;
@@ -71,7 +71,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             ExactRepairToolkit.SolveRelaxation(
                 domain,
                 new ExactRepairRequest(),
-                cancellationToken,
+                cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves);
 
         MatheuristicPoint? relaxation =
@@ -79,7 +79,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                 ? relaxationResult.Point
                 : null;
 
-        int iteration = 0;
+        int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
         while (relaxation is not null &&
                iteration < parameters.MaximumIterations)
@@ -93,9 +93,9 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
             {
                 if (ExactRepairToolkit.Better(
                         rounded,
-                        best,
-                        domain.Sense))
-                    best = rounded;
+                        best, // Pass the best solution retained so far to Better.
+                        domain.Sense)) // Pass the configured optimization direction to Better.
+                    best = rounded; // Update the best solution retained so far for the current search step.
 
                 trace.Add("improved-feasibility-pump-feasible");
                 iteration++;
@@ -112,7 +112,7 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
                 ExactRepairToolkit.SolveRelaxation(
                     domain,
                     request,
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves);
 
             trace.Add("improved-feasibility-pump-weighted-projection");
@@ -126,12 +126,12 @@ public sealed class ImprovedFeasibilityPumpOptimizer :
         } // Return to the condition before attempting another pass.
 
         return ExactRepairToolkit.Result(
-            best,
+            best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            iteration,
-            seed);
+            iteration, // Pass the current iteration index to Result.
+            seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest WeightedPumpStep(

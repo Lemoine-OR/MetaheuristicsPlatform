@@ -77,8 +77,8 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         _destroy(
             ref partialSolution,
             destructionSize,
-            problem,
-            random);
+            problem, // Pass the problem definition to _destroy.
+            random); // Pass the caller's random stream to _destroy.
 } // End the scope of the members that make up DelegateLargeNeighborhoodDestroyOperator.
 
 /// <summary>Delegate signature for a domain-defined LNS repair operator.</summary>
@@ -118,8 +118,8 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
         _repair(
             ref partialSolution,
             in removedComponents,
-            problem,
-            random);
+            problem, // Pass the problem definition to _repair.
+            random); // Pass the caller's random stream to _repair.
 } // End the scope of the members that make up DelegateLargeNeighborhoodRepairOperator.
 
 /// <summary>Context supplied to an LNS incumbent-acceptance policy.</summary>

@@ -22,7 +22,7 @@ public sealed class DeTargetRandomStreams
         ulong rootSeed, // Seed from which independent streams are derived.
         IRandomSourceFactory factory) // Callback or factory used to create the requested run component.
     { // Establish the initial state of DeTargetRandomStreams.
-        if (populationSize <= 0)
+        if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
@@ -34,7 +34,7 @@ public sealed class DeTargetRandomStreams
             new IRandomSource[
                 populationSize];
 
-        for (int target = 0;
+        for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
              target++)
         { // Process the current item selected by the target index.

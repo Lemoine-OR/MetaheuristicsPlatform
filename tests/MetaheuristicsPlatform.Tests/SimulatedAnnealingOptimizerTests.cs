@@ -3,20 +3,20 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class SimulatedAnnealingOptimizerTests
+public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SimulatedAnnealingOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void GenericValueTypeSaFindsZeroOnSimpleQuadratic()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer();
 
         OptimizationResult<IntSolution> result =
-            optimizer.Optimize(
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new QuadraticProblem(),
                 new SimulatedAnnealingParameters
                 { // Supply the configuration values before the constructed object is used.
@@ -24,13 +24,13 @@ public sealed class SimulatedAnnealingOptimizerTests
                     MinimumTemperature = 1e-12,
                     TransitionsPerTemperatureLevel = 100,
                     StopAtMinimumTemperature = false
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<IntSolution>(),
                 new MaxIterationsStoppingCriterion(20),
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -73,7 +73,7 @@ public sealed class SimulatedAnnealingOptimizerTests
     public void DescriptorIsGenericSingleSolutionTrajectoryAlgorithm()
     { // Set up the input and exercise the contract under test.
         var descriptor =
-            CreateOptimizer()
+            CreateOptimizer() // Compute the implementation descriptor using the operation and inputs below.
                 .Descriptor;
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -94,8 +94,8 @@ public sealed class SimulatedAnnealingOptimizerTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1126/science.220.4598.671");
     } // End the scenario after all assertions have been evaluated.
 
@@ -110,13 +110,13 @@ public sealed class SimulatedAnnealingOptimizerTests
                     MinimumTemperature = 1e-12,
                     TransitionsPerTemperatureLevel = 10,
                     StopAtMinimumTemperature = false
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<IntSolution>(),
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -159,7 +159,7 @@ public sealed class SimulatedAnnealingOptimizerTests
             in IntSolution solution,
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out AddMove move)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
             move =
@@ -168,7 +168,7 @@ public sealed class SimulatedAnnealingOptimizerTests
                     : new AddMove(+1);
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for TowardZeroNeighborhood.
 
     private sealed class AddMoveOperator :
@@ -185,19 +185,19 @@ public sealed class SimulatedAnnealingOptimizerTests
         public void Apply(
             ref IntSolution solution,
             in AddMove move)
-        {
-            solution =
+        { // Apply the proposed operation to the supplied candidate or state.
+            solution = // Update the solution representation for the current search step.
                 new IntSolution(
                     solution.Value +
                     move.Delta);
-        }
+        } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
             ref IntSolution solution,
             in AddMove move,
             in int undo)
         {
-            solution =
+            solution = // Update the solution representation for the current search step.
                 new IntSolution(
                     undo);
         }
@@ -210,19 +210,19 @@ public sealed class SimulatedAnnealingOptimizerTests
     { // Keep scenario setup and checks for QuadraticDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
             in IntSolution solution,
-            double currentObjective,
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in AddMove move,
             out double candidateObjective)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             int value =
                 solution.Value +
                 move.Delta;
 
-            candidateObjective =
+            candidateObjective = // Update the proposed candidate objective for the current search step.
                 (double)value *
                 value;
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 } // End the fixture scope for SimulatedAnnealingOptimizerTests.

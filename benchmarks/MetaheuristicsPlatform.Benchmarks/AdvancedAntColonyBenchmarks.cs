@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class AdvancedAntColonyBenchmarks
+public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AdvancedAntColonyBenchmarks together.
     private readonly Model _model = new();
     private readonly Problem _problem = new();
@@ -16,43 +16,43 @@ public class AdvancedAntColonyBenchmarks
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double AntColonySystem()
-    {
-        var optimizer =
+    { // Enter the measured operation after fixture setup.
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntColonySystemOptimizer<int,int,int,Enumerator>(
                 _model,
                 _deposit);
 
-        return optimizer.Optimize(
+        return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntColonySystemParameters
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 32,
-                MaximumIterations = 5
-            },
+                MaximumIterations = 5 // Bound the number of search updates this fixture can run.
+            }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double MaxMinAntSystem()
-    {
-        var optimizer =
+    { // Enter the measured operation after fixture setup.
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MaxMinAntSystemOptimizer<int,int,int,Enumerator>(
                 _model,
                 _deposit);
 
-        return optimizer.Optimize(
+        return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new MaxMinAntSystemParameters
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 32,
-                MaximumIterations = 5
-            },
+                MaximumIterations = 5 // Bound the number of search updates this fixture can run.
+            }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     private sealed class Problem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for Problem together.

@@ -62,23 +62,23 @@ public sealed class BareBonesParticleSwarmOptimizer :
         int dimension = searchSpace.Dimension;
         int n = parameters.SwarmSize;
 
-        double[][] positions = CreateMatrix(n, dimension);
-        double[][] personalBest = CreateMatrix(n, dimension);
+        double[][] positions = CreateMatrix(n, dimension); // Compute the particle coordinates once for the operations that follow.
+        double[][] personalBest = CreateMatrix(n, dimension); // Compute the particle's historical best state once for the operations that follow.
         double[] personalBestFitness = new double[n];
-        double[] globalBest = new double[dimension];
-        double[] candidate = new double[dimension];
+        double[] globalBest = new double[dimension]; // Allocate storage for the global best solution before filling its entries.
+        double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         var context = new OptimizationContext<double[]>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new BareBonesPsoState(0, n, null);
         context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int particle = 0; particle < n; particle++)
+        for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
-            double fitness = context.Evaluate(positions[particle], state);
+            double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
             personalBestFitness[particle] = fitness;
             Array.Copy(positions[particle], personalBest[particle], dimension);
@@ -87,17 +87,17 @@ public sealed class BareBonesParticleSwarmOptimizer :
             if (stop.ShouldStop) return context.Complete(stop, state);
         } // Finish the current indexed update before advancing particle.
 
-        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
+        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
             Array.Copy(personalBest[globalBestIndex], globalBest, dimension);
 
-            state = new BareBonesPsoState(
+            state = new BareBonesPsoState( // Update the current algorithm state for the current search step.
                 iteration - 1, n, personalBestFitness[globalBestIndex]);
 
-            for (int particle = 0; particle < n; particle++)
+            for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
             { // Process the current item selected by the particle index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
@@ -106,7 +106,7 @@ public sealed class BareBonesParticleSwarmOptimizer :
                             personalBest[particle][d],
                             globalBest[d]);
 
-                    candidate[d] =
+                    candidate[d] = // Write the indexed entry from the candidate solution into its indexed slot.
                         distribution.Mean +
                         distribution.StandardDeviation *
                         NextStandardNormal(context.Random.NextDouble(), context.Random.NextDouble());
@@ -115,22 +115,22 @@ public sealed class BareBonesParticleSwarmOptimizer :
                 searchSpace.Clamp(candidate);
                 Array.Copy(candidate, positions[particle], dimension);
 
-                double fitness = context.Evaluate(positions[particle], state);
+                double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
                 RequireFinite(fitness);
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness;
                     Array.Copy(positions[particle], personalBest[particle], dimension);
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) return context.Complete(stop, state);
             } // Finish the current indexed update before advancing particle.
 
             globalBestIndex = BestIndex(personalBestFitness, problem.Sense);
-            state = new BareBonesPsoState(
-                iteration, n, personalBestFitness[globalBestIndex]);
+            state = new BareBonesPsoState( // Update the current algorithm state for the current search step.
+                iteration, n, personalBestFitness[globalBestIndex]); // Capture the current iteration index in the state snapshot.
             context.CompleteIteration(personalBestFitness[globalBestIndex], state);
 
             StoppingDecision iterationStop = context.EvaluateStopping(state);
@@ -157,15 +157,15 @@ public sealed class BareBonesParticleSwarmOptimizer :
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Bare Bones PSO requires finite objective values.");
     }
 } // End the scope of the members that make up BareBonesParticleSwarmOptimizer.

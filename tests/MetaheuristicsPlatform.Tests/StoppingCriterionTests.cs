@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class StoppingCriterionTests
+public sealed class StoppingCriterionTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for StoppingCriterionTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void MaxIterations_StopsAtLimit()
@@ -11,7 +11,7 @@ public sealed class StoppingCriterionTests
         var criterion = new MaxIterationsStoppingCriterion(10);
         var state = new OptimizationState(10, 50, TimeSpan.Zero, true, 1.0, 8, 40, 4);
 
-        StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize);
+        StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize); // Compute the checkpoint decision once for the operations that follow.
 
         Assert.True(decision.ShouldStop);
         Assert.Equal("MaxIterations", decision.Criterion);
@@ -23,7 +23,7 @@ public sealed class StoppingCriterionTests
         var criterion = new TargetFitnessStoppingCriterion(10.0);
         var state = new OptimizationState(1, 1, TimeSpan.Zero, true, 9.5, 0, 1, 1);
 
-        StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize);
+        StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize); // Compute the checkpoint decision once for the operations that follow.
 
         Assert.True(decision.ShouldStop);
     } // End the scenario after all assertions have been evaluated.
@@ -37,7 +37,7 @@ public sealed class StoppingCriterionTests
 
         var state = new OptimizationState(2, 10, TimeSpan.Zero, true, 1.0, 1, 5, 2);
 
-        StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize);
+        StoppingDecision decision = criterion.Evaluate(in state, OptimizationSense.Minimize); // Compute the checkpoint decision once for the operations that follow.
 
         Assert.True(decision.ShouldStop);
         Assert.Equal("MaxEvaluations", decision.Criterion);

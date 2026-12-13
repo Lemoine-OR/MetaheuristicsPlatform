@@ -30,12 +30,12 @@ public interface IAntColonyConstructionModel<
 
     /// <summary>Returns whether the partial solution is complete.</summary>
     bool IsComplete( // Returns whether the partial solution is complete.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>Creates a fresh cursor over feasible next components.</summary>
     TEnumerator GetCandidateEnumerator( // Creates a fresh cursor over feasible next components.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>
@@ -43,7 +43,7 @@ public interface IAntColonyConstructionModel<
     /// decision belongs to a completed ant solution.
     /// </summary>
     TPheromoneKey GetPheromoneKey(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         in TComponent component,
         IOptimizationProblem<TSolution> problem);
 
@@ -52,13 +52,13 @@ public interface IAntColonyConstructionModel<
     /// decision when beta is positive.
     /// </summary>
     double EvaluateHeuristic(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         in TComponent component,
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>Applies the selected construction component to the owned partial solution.</summary>
     void ApplyComponent( // Applies the selected construction component to the owned partial solution.
-        ref TSolution solution,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         in TComponent component,
         IOptimizationProblem<TSolution> problem);
 } // End the scope of the members that make up IAntColonyConstructionModel.
@@ -79,7 +79,7 @@ public interface IAntSystemDepositPolicy<TSolution>
 
     /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
     double GetDeposit( // Returns the deposit multiplier applied to every used pheromone key.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double objective,
         int antIndex,
         int antCount,

@@ -1,15 +1,15 @@
 using MetaheuristicsPlatform.Algorithms.Constraints.DebConstraintGa; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
-using MetaheuristicsPlatform.Constraints;
+using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contracts shared by optimization methods.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
-public sealed class DebConstraintGaOptimizerTests
+public sealed class DebConstraintGaOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DebConstraintGaOptimizerTests together.
  [Fact] public void Optimize_UsesNativeConstraintContract_AndFactoryCreatesCanonicalType()
  { // Set up the input and exercise the contract under test.
-   var problem=CreateProblem();
+   var problem=CreateProblem(); // Compute the problem definition once for the operations that follow.
    ConstrainedOptimizationResult result=new DebConstraintGaOptimizer().Optimize(problem,new DebConstraintGaParameters { MaximumGenerations = 4 },new OptimizationOptions{Seed=11223344UL},cancellationToken: TestContext.Current.CancellationToken);
    Assert.True(result.Evaluations>0);Assert.True(double.IsFinite(result.Best.Objective));Assert.True(result.Best.Constraints.TotalViolation>=0.0);
    Assert.IsType<DebConstraintGaOptimizer>(MetaheuristicFactory.Create<DebConstraintGaOptimizer>(MetaheuristicAlgorithmIds.DebConstraintGa)); // Verify that the returned instance has the expected concrete implementation type.

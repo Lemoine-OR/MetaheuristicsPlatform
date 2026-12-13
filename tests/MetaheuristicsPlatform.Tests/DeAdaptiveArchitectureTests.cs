@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DeAdaptiveArchitectureTests
+public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DeAdaptiveArchitectureTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ParameterBuffers_AcceptTrialCopiesTrialToParent()
@@ -24,7 +24,7 @@ public sealed class DeAdaptiveArchitectureTests
 
         buffers.SetTrial(
             1,
-            in trial);
+            in trial); // Pass the proposed trial representation to SetTrial.
 
         buffers.AcceptTrial(1);
 
@@ -45,10 +45,10 @@ public sealed class DeAdaptiveArchitectureTests
                 0.9);
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 8);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < 8;
              target++)
         { // Process the current item selected by the target index.
@@ -74,7 +74,7 @@ public sealed class DeAdaptiveArchitectureTests
                 0.4);
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 4);
 
         var changed =
@@ -98,8 +98,8 @@ public sealed class DeAdaptiveArchitectureTests
                 MaximumFunctionEvaluations: 100);
 
         policy.PrepareGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             streams);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -158,7 +158,7 @@ public sealed class DeAdaptiveArchitectureTests
                 dimension: 2);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            Xoshiro256StarStarRandomSourceFactory
+            Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
                 .Instance
                 .Create(99UL);
 
@@ -167,7 +167,7 @@ public sealed class DeAdaptiveArchitectureTests
 
         archive.Add(
             source,
-            random);
+            random); // Pass the caller's random stream to Add.
 
         source[0] = 999.0;
 
@@ -175,7 +175,7 @@ public sealed class DeAdaptiveArchitectureTests
             new double[2];
 
         archive.CopyRandomTo(
-            random,
+            random, // Pass the caller's random stream to CopyRandomTo.
             sampled);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -192,7 +192,7 @@ public sealed class DeAdaptiveArchitectureTests
                 dimension: 3);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            Xoshiro256StarStarRandomSourceFactory
+            Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
                 .Instance
                 .Create(1234UL);
 
@@ -206,11 +206,11 @@ public sealed class DeAdaptiveArchitectureTests
                     (double)i,
                     i + 1.0,
                     i + 2.0
-                };
+                }; // Complete the ordered fixture data before the next operation.
 
             archive.Add(
                 vector,
-                random);
+                random); // Pass the caller's random stream to Add.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 archive.Count,

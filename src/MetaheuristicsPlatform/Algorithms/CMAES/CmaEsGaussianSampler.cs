@@ -22,7 +22,7 @@ internal sealed class CmaEsGaussianSampler
         }
 
         double u1 =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 double.Epsilon,
                 random.NextDouble());
 

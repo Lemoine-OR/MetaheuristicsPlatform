@@ -22,7 +22,7 @@ public sealed class BipopCmaEsOptimizer :
             Name = "BIPOP-CMA-ES",
             Acronym = "BIPOP-CMA-ES",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators |
                 MetaheuristicMechanism.Adaptive |
@@ -68,5 +68,5 @@ public sealed class BipopCmaEsOptimizer :
             stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
             options, // Forward the run-wide controls without rechoosing the seed.
             callback, // Forward the observer for the optimization lifecycle.
-            cancellationToken);
+            cancellationToken); // Pass the caller's cancellation signal to Optimize.
 } // End the scope of the members that make up BipopCmaEsOptimizer.

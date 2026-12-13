@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Linear population-size reduction schedule used by the L-SHADE family.
@@ -18,9 +18,9 @@ public sealed class LinearDePopulationSizeReductionPolicy :
     /// <returns>The target number of active candidates.</returns>
     public int GetTargetPopulationSize( // Selects the target population size for the supplied run state.
         in DePopulationSizeContext context) // Run state available to the population-size schedule.
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate(
-            in context);
+            in context); // Pass the context carrying run state and services to Validate.
 
         long boundedEvaluations =
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
@@ -44,10 +44,10 @@ public sealed class LinearDePopulationSizeReductionPolicy :
                 MidpointRounding.AwayFromZero);
 
         return Math.Clamp(
-            target,
+            target, // Pass the target candidate index to Clamp.
             context.MinimumPopulationSize,
             context.InitialPopulationSize);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static void Validate(
         in DePopulationSizeContext context)

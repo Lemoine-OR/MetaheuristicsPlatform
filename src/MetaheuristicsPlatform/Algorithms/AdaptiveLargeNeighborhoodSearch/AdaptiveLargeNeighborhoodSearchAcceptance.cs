@@ -34,12 +34,12 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
     /// <param name="iteration">Search iteration at which this operation is invoked.</param>
     /// <returns>The temperature for the specified iteration.</returns>
     public double GetTemperature(int iteration) // Applies geometric cooling to the initial temperature.
-    {
-        if (iteration <= 0)
+    { // Resolve the requested value from the available inputs and state.
+        if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
             throw new ArgumentOutOfRangeException(nameof(iteration));
 
         return InitialTemperature * Math.Pow(CoolingRate, iteration - 1);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Decides whether to retain the proposed transition.</summary>
     /// <param name="context">Search state used by this operation.</param>
@@ -53,14 +53,14 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
 
         double degradation =
             TrajectoryObjectiveComparison.ComputeDegradation(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective,
                 context.CandidateObjective);
 
         if (degradation <= 0.0)
             return true;
 
-        double temperature = GetTemperature(context.Iteration);
+        double temperature = GetTemperature(context.Iteration); // Compute the current temperature once for the operations that follow.
 
         if (!double.IsFinite(temperature) || temperature <= 0.0)
             return false;

@@ -89,25 +89,25 @@ Require-Contains "docs\restart-iterated-local-search-catalog.json" @(
 
 $catalog = Get-Content (Join-Path $Root "docs\algorithm-catalog.json") -Raw | ConvertFrom-Json
 $ids = @($catalog.algorithms | ForEach-Object { [string]$_.id })
-foreach ($id in @("multi-start-local-search", "iterated-local-search-lourenco-martin-stutzle")) {
+foreach ($id in @("multi-start-local-search", "iterated-local-search-lourenco-martin-stutzle")) { # Process the current stable identifier before advancing the input collection.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "v0.24 validation: docs/algorithm-catalog.json is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 # Keep the v0.24 scope exact. These belong to later neighborhood-search releases.
 $futureTokens = @(
 
 
-)
+) # Finish collecting the inputs for the next operation.
 $neighborhoodFiles = Get-ChildItem (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") -Filter "*.cs" -File
-foreach ($file in $neighborhoodFiles) {
+foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.
     $text = Get-Content $file.FullName -Raw
     foreach ($token in $futureTokens) {
         if ($text.Contains($token)) { # Check that this source or generated artifact contains the required marker.
             throw "v0.24 validation: future algorithm '$token' must not be preintroduced in this release." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
     }
-}
+} # Complete the work for the current file before moving to the next item.
 
 Write-Host "v0.24 restart / ILS validation passed." -ForegroundColor Green

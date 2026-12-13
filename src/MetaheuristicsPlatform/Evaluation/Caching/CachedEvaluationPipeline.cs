@@ -44,22 +44,22 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     { // Establish the initial state of CachedEvaluationPipeline.
         _inner =
             inner ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(inner));
 
         _keySelector =
             keySelector ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(keySelector));
 
         _cache =
             cache ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(cache));
 
-        _solutionCloner =
+        _solutionCloner = // Update the solution snapshot policy for the current search step.
             solutionCloner ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(solutionCloner));
 
         _candidateCloner = candidateCloner;
@@ -102,7 +102,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         // Select the key before feedback can replace or modify the candidate.
         TKey key =
             _keySelector.GetKey(
-                candidate);
+                candidate); // Pass the candidate solution to GetKey.
 
         TCandidate inputCandidate =
             candidate;
@@ -114,7 +114,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
                 _ =>
                     EvaluateAndSnapshot(
                         inputCandidate,
-                        cancellationToken));
+                        cancellationToken)); // Supply the caller's cancellation signal to the evaluation operation.
 
         if (lookup.IsHit)
         {
@@ -131,7 +131,7 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
         // Replay feedback using a fresh clone so caller edits cannot mutate the stored candidate.
         if (entry.HasCandidateSnapshot)
         {
-            candidate =
+            candidate = // Update the candidate solution for the current search step.
                 _candidateCloner!.Clone(
                     entry.CandidateSnapshot);
         }

@@ -34,7 +34,7 @@ public sealed record ScientificProvenanceRecord(
     /// <summary>Derives a fingerprint from the scientific provenance fields.</summary>
     /// <returns>The fingerprint of the provenance record.</returns>
     public string ComputeFingerprint() // Derives a fingerprint from the scientific provenance fields.
-    {
+    { // Perform this calculation using local intermediate values.
         Validate();
 
         string canonical =
@@ -50,7 +50,7 @@ public sealed record ScientificProvenanceRecord(
                 SHA256.HashData(
                     Encoding.UTF8.GetBytes(canonical)))
             .ToLowerInvariant();
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     private static void Require(
         string value,

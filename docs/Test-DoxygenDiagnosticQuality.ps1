@@ -67,7 +67,7 @@ foreach ($graphPolicyMarker in @(
     'CALLER_GRAPH           = NO',
     'DOT_GRAPH_MAX_NODES    = 40',
     'MAX_DOT_GRAPH_DEPTH    = 2'
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $doxyfile.Contains($graphPolicyMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: scalable graph policy is missing '$graphPolicyMarker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -110,20 +110,20 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $markdownFiles =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs\pages") `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -File `
             -Filter "*.md"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $mainpage =
     Join-Path $Root "docs\mainpage.md"
 
-if (Test-Path -LiteralPath $mainpage) {
+if (Test-Path -LiteralPath $mainpage) { # Choose this path based on the path existence check.
     $markdownFiles += Get-Item -LiteralPath $mainpage
-}
+} # Complete the actions selected by the path existence check.
 
 $bareDisplayOpen =
     [regex]'(?m)^[ \t]*\\\[[ \t]*$'
@@ -134,7 +134,7 @@ $bareDisplayClose =
 $legacyInline =
     [regex]'\\\([^\r\n]*?\\\)'
 
-foreach ($file in $markdownFiles) {
+foreach ($file in $markdownFiles) { # Process the current file before advancing the input collection.
     $text =
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
             $file.FullName,
@@ -152,8 +152,8 @@ foreach ($file in $markdownFiles) {
             "Doxygen quality validation: legacy inline-math delimiter remains in '{0}'." -f
             $file.FullName)
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current file before moving to the next item.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Doxygen quality validation passed: compatibility filter wired, strict diagnostics enabled, Markdown math normalized." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

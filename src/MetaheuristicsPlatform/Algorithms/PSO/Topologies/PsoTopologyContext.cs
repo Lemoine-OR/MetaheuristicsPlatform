@@ -21,7 +21,7 @@ public sealed class PsoTopologyContext
         double[]? personalBestFitness = null,
         IReadOnlyList<double[]>? positions = null)
     { // Establish the initial state of PsoTopologyContext.
-        if (swarmSize <= 0)
+        if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(swarmSize));
         } // Continue into the operation only when the guard permits it.
@@ -29,9 +29,9 @@ public sealed class PsoTopologyContext
         SwarmSize = swarmSize;
         Iteration = iteration;
         Sense = sense;
-        _currentFitness = currentFitness ?? Array.Empty<double>();
+        _currentFitness = currentFitness ?? Array.Empty<double>(); // Update the current fitness for the current search step.
         _personalBestFitness = personalBestFitness ?? Array.Empty<double>();
-        _positions = positions;
+        _positions = positions; // Update the particle coordinates for the current search step.
 
         if (_currentFitness.Length != 0 &&
             _currentFitness.Length != swarmSize)
@@ -75,7 +75,7 @@ public sealed class PsoTopologyContext
     /// <param name="particle">The zero-based index of the particle.</param>
     /// <returns>The current fitness for the requested index.</returns>
     public double GetCurrentFitness(int particle) // Reads the objective at the current position of a particle.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle);
         if (!HasCurrentFitness)
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -83,14 +83,14 @@ public sealed class PsoTopologyContext
                 "Current fitness is required but was not supplied.");
         } // Continue into the operation only when the guard permits it.
 
-        return _currentFitness[particle];
-    }
+        return _currentFitness[particle]; // Return the indexed entry from the current fitness to the caller.
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Obtains the personal-best fitness recorded for a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>Fitness of the particle&apos;s best-known position.</returns>
     public double GetPersonalBestFitness(int particle) // Obtains the personal-best fitness recorded for a particle.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle);
         if (!HasPersonalBestFitness)
         { // Stop at the input or state boundary when the preceding guard fails.
@@ -99,22 +99,22 @@ public sealed class PsoTopologyContext
         } // Continue into the operation only when the guard permits it.
 
         return _personalBestFitness[particle];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Obtains the current position of a particle.</summary>
     /// <param name="particle">Index of the particle being processed.</param>
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
     public ReadOnlySpan<double> GetPosition(int particle) // Obtains the current position of a particle.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle);
-        if (_positions is null)
+        if (_positions is null) // Handle missing the particle coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Particle positions are required but were not supplied.");
         } // Continue into the operation only when the guard permits it.
 
-        return _positions[particle];
-    }
+        return _positions[particle]; // Return the indexed entry from the particle coordinates to the caller.
+    } // End the lookup after resolving the requested value or its failure path.
 
     private void ValidateParticle(int particle)
     { // Check the preconditions handled by ValidateParticle.

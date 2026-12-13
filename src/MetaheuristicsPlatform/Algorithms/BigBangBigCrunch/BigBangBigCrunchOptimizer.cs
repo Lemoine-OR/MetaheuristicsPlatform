@@ -64,15 +64,15 @@ public sealed class BigBangBigCrunchOptimizer :
             throw new InvalidOperationException("BB-BC requires a positive dimension.");
 
         int n = parameters.PopulationSize;
-        double[][] population = CreatePopulation(n, dimension);
+        double[][] population = CreatePopulation(n, dimension); // Compute the parent population once for the operations that follow.
         double[][] nextPopulation = CreatePopulation(n, dimension);
-        double[] objectives = new double[n];
+        double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
         double[] nextObjectives = new double[n];
         double[] representative = new double[dimension];
 
         var context = new OptimizationContext<double[]>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new BigBangBigCrunchState(
             0, BigBangBigCrunchPhase.Initialization, n, 1.0, null);
@@ -81,14 +81,14 @@ public sealed class BigBangBigCrunchOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, population[i]);
-            objectives[i] = context.Evaluate(population[i], state);
+            objectives[i] = context.Evaluate(population[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]);
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
+        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -96,12 +96,12 @@ public sealed class BigBangBigCrunchOptimizer :
             Array.Copy(population[bestIndex], representative, dimension);
             double radiusFactor = parameters.Alpha / iteration;
 
-            state = new BigBangBigCrunchState(
+            state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 BigBangBigCrunchPhase.BigBang,
                 n,
                 radiusFactor,
-                objectives[bestIndex]);
+                objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             ReadOnlySpan<double> lower = searchSpace.LowerBounds;
             ReadOnlySpan<double> upper = searchSpace.UpperBounds;
@@ -129,12 +129,12 @@ public sealed class BigBangBigCrunchOptimizer :
             (objectives, nextObjectives) = (nextObjectives, objectives);
 
             int currentBest = BestIndex(objectives, problem.Sense);
-            state = new BigBangBigCrunchState(
-                iteration,
+            state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
+                iteration, // Capture the current iteration index in the state snapshot.
                 BigBangBigCrunchPhase.CompletedIteration,
                 n,
                 radiusFactor,
-                objectives[currentBest]);
+                objectives[currentBest]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(state.RepresentativeFitness, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
@@ -158,10 +158,10 @@ public sealed class BigBangBigCrunchOptimizer :
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static double NextStandardNormal(double u1Raw, double u2)
@@ -172,7 +172,7 @@ public sealed class BigBangBigCrunchOptimizer :
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("BB-BC requires finite objective values.");
     }
 } // End the scope of the members that make up BigBangBigCrunchOptimizer.

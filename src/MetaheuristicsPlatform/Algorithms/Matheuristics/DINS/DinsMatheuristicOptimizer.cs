@@ -31,7 +31,7 @@ public sealed class DinsMatheuristicOptimizer :
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -58,23 +58,23 @@ public sealed class DinsMatheuristicOptimizer :
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            ExactRepairToolkit.CreateRandom(options, out ulong seed);
+            ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
-        MatheuristicPoint best =
-            ExactRepairToolkit.Initialize(domain, random);
+        MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
+            ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
         int exactSolves = 0;
         int relaxationSolves = 0;
         List<string> trace = new(parameters.MaximumIterations);
 
         int iteration;
-        for (iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             MatheuristicSolveResult relaxationResult =
                 ExactRepairToolkit.SolveRelaxation(
                     domain,
                     new ExactRepairRequest(),
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves);
 
             if (!relaxationResult.HasSolution)
@@ -88,7 +88,7 @@ public sealed class DinsMatheuristicOptimizer :
             ExactRepairRequest request =
                 BuildDistanceInducedRequest(
                     domain,
-                    best,
+                    best, // Use the best solution retained so far as an input to the comparison.
                     relaxation,
                     parameters.AgreementTolerance,
                     parameters.NodeLimit);
@@ -97,7 +97,7 @@ public sealed class DinsMatheuristicOptimizer :
                 ExactRepairToolkit.SolveExact(
                     domain,
                     request,
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves);
 
             trace.Add("dins");
@@ -113,16 +113,16 @@ public sealed class DinsMatheuristicOptimizer :
             if (!ExactRepairToolkit.Better(candidate, best, domain.Sense))
                 break;
 
-            best = candidate;
+            best = candidate; // Update the best solution retained so far for the current search step.
         }
 
         return ExactRepairToolkit.Result(
-            best,
+            best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            iteration,
-            seed);
+            iteration, // Pass the current iteration index to Result.
+            seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static ExactRepairRequest BuildDistanceInducedRequest(

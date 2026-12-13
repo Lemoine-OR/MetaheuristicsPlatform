@@ -20,9 +20,9 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
 function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $Path
 
-    if ($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
@@ -44,7 +44,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
-foreach ($entry in @($catalog.entries)) {
+foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $badge =
         if ([string]$entry.status -eq "implemented") {
             "implemented"
@@ -74,7 +74,7 @@ foreach ($entry in @($catalog.entries)) {
         '<span class="id">' +
         (Html ([string]$entry.id)) +
         '</span></div>')
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
 '<!doctype html>
@@ -108,11 +108,11 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") `
+    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> `
     $page
 
 Write-Utf8 `
-    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") `
+    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> `
     (Read-Utf8 $catalogPath)
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
@@ -156,13 +156,13 @@ if (-not $homeHtml.Contains(
             [Environment]::NewLine + $card)
 
     Write-Utf8 $homePath $homeHtml
-}
+} # Complete the actions selected by the expected content check.
 
 foreach ($algorithmId in @(
     "ant-system-dorigo-maniezzo-colorni-1996",
     "ant-colony-system-dorigo-gambardella-1997",
     "max-min-ant-system-stutzle-hoos-2000"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $algorithmPath =
         Join-Path $Site ("algorithms\" + $algorithmId + ".html")
 
@@ -188,5 +188,5 @@ foreach ($algorithmId in @(
                 $componentLink)
 
         Write-Utf8 $algorithmPath $algorithmHtml
-    }
+    } # Complete the actions selected by the expected content check.
 }

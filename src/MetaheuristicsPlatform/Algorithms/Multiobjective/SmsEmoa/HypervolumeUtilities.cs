@@ -6,9 +6,9 @@ internal static class HypervolumeUtilities
     public static double Contribution(
         IReadOnlyList<MoCandidate> front,
         int index,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
-        double total = Hypervolume(front, senses);
+        double total = Hypervolume(front, senses); // Compute the running sum once for the operations that follow.
         List<MoCandidate> reduced = new(front.Count - 1);
         for (int i = 0; i < front.Count; i++)
             if (i != index) reduced.Add(front[i]);
@@ -16,7 +16,7 @@ internal static class HypervolumeUtilities
     }
     private static double Hypervolume(
         IReadOnlyList<MoCandidate> points,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         if (points.Count == 0) return 0.0;
         int dimensions = senses.Count;
@@ -25,11 +25,11 @@ internal static class HypervolumeUtilities
         for (int i = 0; i < points.Count; i++)
         { // Process the current item selected by the i index.
             normalized[i] = new double[dimensions];
-            for (int objective = 0; objective < dimensions; objective++)
+            for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
                 normalized[i][objective] =
                     MultiobjectiveToolkit.Normalize(points[i].Objectives[objective], senses[objective]);
         } // Finish the current indexed update before advancing i.
-        for (int objective = 0; objective < dimensions; objective++)
+        for (int objective = 0; objective < dimensions; objective++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the objective index.
             double min = double.PositiveInfinity;
             double max = double.NegativeInfinity;
@@ -47,7 +47,7 @@ internal static class HypervolumeUtilities
         if (points.Length == 0) return 0.0;
         if (dimensions == 1)
         {
-            double best = points.Min(point => point[0]);
+            double best = points.Min(point => point[0]); // Compute the best solution retained so far once for the operations that follow.
             return Math.Max(0.0, reference[0] - best);
         }
         double volume = 0.0;

@@ -65,14 +65,14 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 
         int n = parameters.PopulationSize;
         double[][] learners = CreatePopulation(n, dimension);
-        double[] objectives = new double[n];
+        double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
         double[] teacher = new double[dimension];
-        double[] mean = new double[dimension];
-        double[] candidate = new double[dimension];
+        double[] mean = new double[dimension]; // Allocate storage for the current mean before filling its entries.
+        double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         var context = new OptimizationContext<double[]>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<double[]>.
 
         var state = new TeachingLearningBasedOptimizationState(
             0, TeachingLearningBasedOptimizationPhase.Initialization, n, null);
@@ -81,14 +81,14 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, learners[i]);
-            objectives[i] = context.Evaluate(learners[i], state);
+            objectives[i] = context.Evaluate(learners[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]);
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
+        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -96,35 +96,35 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
             int teacherIndex = BestIndex(objectives, problem.Sense);
             Array.Copy(learners[teacherIndex], teacher, dimension);
 
-            state = new TeachingLearningBasedOptimizationState(
+            state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 TeachingLearningBasedOptimizationPhase.Teacher,
                 n,
-                objectives[teacherIndex]);
+                objectives[teacherIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
                 int teachingFactor = context.Random.NextDouble() < 0.5 ? 1 : 2;
                 double r = context.Random.NextDouble();
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
-                    candidate[d] = learners[i][d] + r * (teacher[d] - teachingFactor * mean[d]);
+                    candidate[d] = learners[i][d] + r * (teacher[d] - teachingFactor * mean[d]); // Write the indexed entry from the candidate solution into its indexed slot.
 
                 searchSpace.Clamp(candidate);
-                double candidateObjective = context.Evaluate(candidate, state);
+                double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
                 RequireFinite(candidateObjective);
 
                 if (problem.Sense.IsBetter(candidateObjective, objectives[i]))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(candidate, learners[i], dimension);
-                    objectives[i] = candidateObjective;
-                }
+                    objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
+                } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            state = state with { Phase = TeachingLearningBasedOptimizationPhase.Learner };
+            state = state with { Phase = TeachingLearningBasedOptimizationPhase.Learner }; // Update the current algorithm state for the current search step.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
@@ -138,30 +138,30 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                     double direction = iIsBetter
                         ? learners[i][d] - learners[partner][d]
                         : learners[partner][d] - learners[i][d];
-                    candidate[d] = learners[i][d] + r * direction;
+                    candidate[d] = learners[i][d] + r * direction; // Write the indexed entry from the candidate solution into its indexed slot.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(candidate);
-                double candidateObjective = context.Evaluate(candidate, state);
+                double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
                 RequireFinite(candidateObjective);
 
                 if (problem.Sense.IsBetter(candidateObjective, objectives[i]))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     Array.Copy(candidate, learners[i], dimension);
-                    objectives[i] = candidateObjective;
-                }
+                    objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
+                } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            double best = BestObjective(objectives, problem.Sense);
-            state = new TeachingLearningBasedOptimizationState(
-                iteration,
+            double best = BestObjective(objectives, problem.Sense); // Compute the best solution retained so far once for the operations that follow.
+            state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
+                iteration, // Capture the current iteration index in the state snapshot.
                 TeachingLearningBasedOptimizationPhase.CompletedIteration,
                 n,
-                best);
+                best); // Capture the best solution retained so far in the state snapshot.
 
             context.CompleteIteration(best, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
@@ -184,30 +184,30 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
     } // Finish construction before returning the requested component or value.
 
     private static void ComputeMean(double[][] population, Span<double> mean)
-    {
+    { // Perform this calculation using local intermediate values.
         mean.Clear();
         for (int i = 0; i < population.Length; i++) // Visit each element of population in index order.
             for (int d = 0; d < mean.Length; d++) // Visit each element of mean in index order.
-                mean[d] += population[i][d];
+                mean[d] += population[i][d]; // Accumulate this contribution in the indexed entry from the current mean.
         for (int d = 0; d < mean.Length; d++) mean[d] /= population.Length;
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best])) best = i;
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static double BestObjective(ReadOnlySpan<double> values, OptimizationSense sense)
     {
-        return values[BestIndex(values, sense)];
+        return values[BestIndex(values, sense)]; // Return the indexed entry from the coordinate values to the caller.
     }
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("TLBO requires finite objective values.");
     }
 } // End the scope of the members that make up TeachingLearningBasedOptimizationOptimizer.

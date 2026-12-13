@@ -58,11 +58,11 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
 
         return
             TrajectoryObjectiveComparison.IsBetter(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective,
                 historyReference) ||
             IsNoWorse(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to IsNoWorse.
                 context.CandidateObjective,
                 context.CurrentObjective);
     }
@@ -75,19 +75,19 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
     public void CompleteTransition(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double resultingObjective)
-    {
+    { // Resolve the final state and accounting for this operation.
         if (TrajectoryObjectiveComparison.IsBetter(
-                sense,
+                sense, // Pass the objective direction to IsBetter.
                 resultingObjective,
                 _history[_index]))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             _history[_index] = resultingObjective;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         _index++;
         if (_index == _history.Length)
             _index = 0;
-    }
+    } // Finish publication of this operation's outcome.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsNoWorse(

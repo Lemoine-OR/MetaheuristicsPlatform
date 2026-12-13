@@ -98,12 +98,12 @@ public sealed class DifferentialEvolutionParameters :
     public static int MinimumPopulationSizeFor( // Identifies the population required to supply a target and the strategy's distinct donors.
         DeMutationStrategy strategy) => // The donor strategy for differential mutation.
         strategy switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             DeMutationStrategy.Rand1 => 4,
             DeMutationStrategy.Best1 => 4,
             DeMutationStrategy.CurrentToBest1 => 4,
             DeMutationStrategy.Rand2 => 6,
-            _ => throw new ArgumentOutOfRangeException(
+            _ => throw new ArgumentOutOfRangeException( // Use this fallback for modes that have no more specific branch.
                 nameof(strategy))
         };
 } // End the scope of the members that make up DifferentialEvolutionParameters.

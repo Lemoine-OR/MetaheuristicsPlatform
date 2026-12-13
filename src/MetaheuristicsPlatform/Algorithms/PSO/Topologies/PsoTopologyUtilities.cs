@@ -21,9 +21,9 @@ internal static class PsoTopologyUtilities
     { // Check the preconditions handled by ValidateSwarm.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
-        if (random is null)
-        {
+        if (random is null) // Handle missing the caller's random stream.
+        { // Handle the path where no optional value is available.
             return;
-        }
+        } // Keep the missing-value handling separate from the common path.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PsoTopologyUtilities.

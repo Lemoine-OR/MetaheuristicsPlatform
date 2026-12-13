@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class AntSystemBenchmarks
+public class AntSystemBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AntSystemBenchmarks together.
     private readonly AntSystemOptimizer<int, int, int, CandidateEnumerator>
         _optimizer =
@@ -20,21 +20,21 @@ public class AntSystemBenchmarks
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double CanonicalAntSystem()
-    {
-        return _optimizer.Optimize(
+    { // Enter the measured operation after fixture setup.
+        return _optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             new AntSystemParameters
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 32,
-                MaximumIterations = 10,
+                MaximumIterations = 10, // Bound the number of search updates this fixture can run.
                 Alpha = 1.0,
                 Beta = 2.0,
                 EvaporationRate = 0.5
-            },
+            }, // Keep the completed fixture settings together as one input.
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     private sealed class Problem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for Problem together.
@@ -72,31 +72,31 @@ public class AntSystemBenchmarks
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution >= 100;
 
         public CandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public int GetPheromoneKey(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             ((solution % 32) * 10) + component;
 
         public double EvaluateHeuristic(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             component;
 
         public void ApplyComponent(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int component,
-            IOptimizationProblem<int> problem) =>
-            solution += component;
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
+            solution += component; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for ConstructionModel.
 } // End the fixture scope for AntSystemBenchmarks.

@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.DE.Execution;
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Parameters of the Brest et al. self-adaptive Differential Evolution algorithm.

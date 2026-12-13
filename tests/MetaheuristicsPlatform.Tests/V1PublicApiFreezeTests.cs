@@ -8,7 +8,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class V1PublicApiFreezeTests
+public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for V1PublicApiFreezeTests together.
     private const string GenerateVariable =
         "METAHEURISTICSPLATFORM_GENERATE_V1_API_BASELINE";

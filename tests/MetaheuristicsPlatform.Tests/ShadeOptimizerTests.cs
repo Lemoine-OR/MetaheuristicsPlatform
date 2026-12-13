@@ -9,21 +9,21 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ShadeOptimizerTests
+public sealed class ShadeOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ShadeOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run(
-                seed: 20260814UL,
-                DeExecutionMode.Sequential,
+                seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
-        OptimizationResult<double[]> second =
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run(
-                seed: 20260814UL,
-                DeExecutionMode.Sequential,
+                seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -40,13 +40,13 @@ public sealed class ShadeOptimizerTests
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(
-                seed: 987654321UL,
-                DeExecutionMode.Sequential,
+                seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
         OptimizationResult<double[]> parallel =
             Run(
-                seed: 987654321UL,
+                seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel);
 
@@ -65,14 +65,14 @@ public sealed class ShadeOptimizerTests
         const int populationSize = 100;
         const ulong seed = 123456789UL;
 
-        ContinuousOptimizationProblem problem =
-            CreateSphereProblem();
+        ContinuousOptimizationProblem problem = // Compute the problem definition once for the operations that follow.
+            CreateSphereProblem(); // Compute the problem definition using the operation and inputs below.
 
         double initialBest =
             ComputeInitialBest(
-                problem,
-                populationSize,
-                seed);
+                problem, // Pass the problem definition to ComputeInitialBest.
+                populationSize, // Pass the active population size to ComputeInitialBest.
+                seed); // Pass the seed controlling the stochastic sequence to ComputeInitialBest.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             new ShadeOptimizer()
@@ -80,21 +80,21 @@ public sealed class ShadeOptimizerTests
                     problem, // Supply the objective, search space, and optimization sense for this run.
                     new ShadeParameters
                     { // Supply the configuration values before the constructed object is used.
-                        PopulationSize =
+                        PopulationSize = // Fix the initial population size for this scenario.
                             populationSize,
                         VariationExecution =
                             new DeExecutionOptions
                             { // Supply the configuration values before the constructed object is used.
-                                Mode =
+                                Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
                             }, // Finish setting the selected fields before passing the constructed object onward.
                         EvaluationExecution =
-                            new EvaluationExecutionOptions
+                            new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                             { // Supply the configuration values before the constructed object is used.
-                                Mode =
+                                Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     EvaluationExecutionMode.Sequential
                             } // Finish setting the selected fields before passing the constructed object onward.
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
@@ -102,7 +102,7 @@ public sealed class ShadeOptimizerTests
                         Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                         RandomSourceFactory =
                             Xoshiro256StarStarRandomSourceFactory.Instance
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -133,8 +133,8 @@ public sealed class ShadeOptimizerTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1109/CEC.2013.6557555");
     } // End the scenario after all assertions have been evaluated.
 
@@ -143,97 +143,97 @@ public sealed class ShadeOptimizerTests
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode)
     {
-        return new ShadeOptimizer()
+        return new ShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new ShadeParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 64,
+                    PopulationSize = 64, // Fix the initial population size for this scenario.
                     MemorySize = 64,
                     VariationExecution =
                         new DeExecutionOptions
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = variationMode,
+                            Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4
                         }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution =
-                        new EvaluationExecutionOptions
+                        new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = evaluationMode,
+                            Mode = evaluationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4
                         } // Finish setting the selected fields before passing the constructed object onward.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
 
     private static double ComputeInitialBest(
         ContinuousOptimizationProblem problem,
-        int populationSize,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         ulong seed)
-    {
+    { // Perform this calculation using local intermediate values.
         var streams =
             new DeTargetRandomStreams(
-                populationSize,
-                seed,
+                populationSize, // Pass the active population size to DeTargetRandomStreams.
+                seed, // Pass the seed controlling the stochastic sequence to DeTargetRandomStreams.
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
-        double[] candidate =
-            new double[
+        double[] candidate = // Allocate storage for the candidate solution before filling its entries.
+            new double[ // Allocate the array that will hold the candidate solution.
                 problem.SearchSpace.Dimension];
 
         double best =
             double.PositiveInfinity;
 
-        for (int target = 0;
+        for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
              target++)
         { // Process the current item selected by the target index.
             problem.SearchSpace.Sample(
                 streams.Get(target),
-                candidate);
+                candidate); // Use the candidate solution when determining the next selection.
 
-            double fitness =
-                problem.Evaluate(
-                    candidate);
+            double fitness = // Compute the fitness data once for the operations that follow.
+                problem.Evaluate( // Compute the fitness data using the operation and inputs below.
+                    candidate); // Supply the candidate solution to the evaluation operation.
 
-            if (fitness < best)
-            {
-                best = fitness;
-            }
+            if (fitness < best) // Take the update path when the fitness data is below the best solution retained so far.
+            { // Take the update path when the fitness data is below the best solution retained so far.
+                best = fitness; // Update the best solution retained so far for the current search step.
+            } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing target.
 
-        return best;
-    }
+        return best; // Return the best solution retained so far to the caller.
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     private static ContinuousOptimizationProblem
         CreateSphereProblem() =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                16,
-                -5.12,
-                5.12),
+                16, // Size this bounded fixture to the required number of coordinates.
+                -5.12, // Apply the same lower endpoint to every decision coordinate.
+                5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;
                      i < position.Length;
                      i++)
                 { // Process the current item selected by the i index.
-                    sum +=
+                    sum += // Accumulate this contribution in the running sum.
                         position[i] *
                         position[i];
                 } // Finish the current indexed update before advancing i.
 
-                return sum;
+                return sum; // Return the running sum to the caller.
             },
             supportsParallelEvaluation: true,
             evaluationCostHint:

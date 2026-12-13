@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>
 /// <param name="InitialPopulationSize">Population size at initialization.</param>

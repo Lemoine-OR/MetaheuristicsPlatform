@@ -41,12 +41,12 @@ public interface IGraspConstructionModel<
 
     /// <summary>Returns whether the partial solution is complete and ready for objective evaluation.</summary>
     bool IsComplete( // Returns whether the partial solution is complete and ready for objective evaluation.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>Creates a fresh candidate cursor for the current partial solution.</summary>
     TEnumerator GetCandidateEnumerator( // Creates a fresh candidate cursor for the current partial solution.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>
@@ -54,13 +54,13 @@ public interface IGraspConstructionModel<
     /// The score must be finite and side-effect free.
     /// </summary>
     double EvaluateGreedyScore(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         in TCandidate candidate,
         IOptimizationProblem<TSolution> problem);
 
     /// <summary>Applies the selected construction component to the owned partial solution.</summary>
     void ApplyCandidate( // Applies the selected construction component to the owned partial solution.
-        ref TSolution solution,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         in TCandidate candidate,
         IOptimizationProblem<TSolution> problem);
 } // End the scope of the members that make up IGraspConstructionModel.

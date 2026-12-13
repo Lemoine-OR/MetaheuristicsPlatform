@@ -7,7 +7,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class CooperativePsoScientificTests
+public sealed class CooperativePsoScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CooperativePsoScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorFactoryAndDoiUseCanonicalIdentity()
@@ -21,8 +21,8 @@ public sealed class CooperativePsoScientificTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first = Run(12345UL);
-        OptimizationResult<double[]> second = Run(12345UL);
+        OptimizationResult<double[]> first = Run(12345UL); // Record the first result from the chosen seed.
+        OptimizationResult<double[]> second = Run(12345UL); // Repeat the run from the same seed to check reproducibility.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -46,7 +46,7 @@ public sealed class CooperativePsoScientificTests
         Assert.Equal(1, result.Statistics.Iterations); // Check how many iterations the run actually completed.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(ulong seed) =>
+    private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new CooperativeParticleSwarmOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(6),
             new CooperativePsoParameters { SubswarmCount = 2, SubswarmSize = 3, MaximumIterations = 2 }, // Bound the search effort so the fixture exercises a small, known run.
@@ -55,7 +55,7 @@ public sealed class CooperativePsoScientificTests
             new OptimizationOptions { Seed = seed }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
-    private static ContinuousOptimizationProblem CreateSphere(int dimension) =>
+    private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -64,15 +64,15 @@ public sealed class CooperativePsoScientificTests
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
-        for (int i = 0; i < x.Length; i++) sum += x[i] * x[i];
+        for (int i = 0; i < x.Length; i++) sum += x[i] * x[i]; // Accumulate one squared term per coordinate of the sphere objective.
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion : IStoppingCriterion
+    private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

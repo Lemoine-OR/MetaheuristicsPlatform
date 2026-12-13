@@ -43,26 +43,26 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
         var state=new BlackHoleState(0,BlackHolePhase.Initialization,n,null,null); context.Start(state);
         for(int i=0;i<n;i++){ searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); }
         int bh=BestIndex(f);
-        for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++)
+        for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); state=new BlackHoleState(iteration-1,BlackHolePhase.Attraction,n,f[bh],null);
             for(int i=0;i<n;i++)
             { // Process the current item selected by the i index.
                 if(i==bh) continue; double r=context.Random.NextDouble();
-                for(int d=0;d<dimension;d++) stars[i][d]=stars[i][d]+r*(stars[bh][d]-stars[i][d]);
+                for(int d=0;d<dimension;d++) stars[i][d]=stars[i][d]+r*(stars[bh][d]-stars[i][d]); // Index this pass using the number of decision coordinates as its boundary.
                 searchSpace.Clamp(stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]);
                 if(f[i]<f[bh]) Swap(stars,f,i,bh);
-                var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state);
+                var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); // Compute the checkpoint decision once for the operations that follow.
             } // Finish the current indexed update before advancing i.
-            double sum=0.0; for(int i=0;i<n;i++) sum+=f[i]; if(!(sum>0.0)||!double.IsFinite(sum)) throw new InvalidOperationException("Black Hole event-horizon denominator must be finite and positive.");
+            double sum=0.0; for(int i=0;i<n;i++) sum+=f[i]; if(!(sum>0.0)||!double.IsFinite(sum)) throw new InvalidOperationException("Black Hole event-horizon denominator must be finite and positive."); // Initialize the running sum before accumulating contributions.
             double radius=Math.Abs(f[bh]/sum); state=new BlackHoleState(iteration-1,BlackHolePhase.EventHorizon,n,f[bh],radius);
             for(int i=0;i<n;i++)
             { // Process the current item selected by the i index.
                 if(i==bh) continue; if(Distance(stars[i],stars[bh])>=radius) continue;
                 searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); if(f[i]<f[bh]) Swap(stars,f,i,bh);
-                var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state);
+                var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); // Compute the checkpoint decision once for the operations that follow.
             } // Finish the current indexed update before advancing i.
-            state=new BlackHoleState(iteration,BlackHolePhase.CompletedIteration,n,f[bh],radius); context.CompleteIteration(state.BlackHoleFitness,state); var itStop=context.EvaluateStopping(state); if(itStop.ShouldStop) return context.Complete(itStop,state);
+            state=new BlackHoleState(iteration,BlackHolePhase.CompletedIteration,n,f[bh],radius); context.CompleteIteration(state.BlackHoleFitness,state); var itStop=context.EvaluateStopping(state); if(itStop.ShouldStop) return context.Complete(itStop,state); // Update the current algorithm state for the current search step.
         } // Finish the current indexed update before advancing iteration.
         return context.Complete(StoppingDecision.Stop("MaximumBlackHoleIterations","The configured Black Hole iteration limit was reached."),state);
     } // End the run after its result or stopping path has been resolved.

@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -32,7 +32,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         IMoveObjectiveDeltaEvaluator<TSolution, TMove>? deltaEvaluator = null)
     { // Establish the initial state of AdvancedPathRelinkingProcedure.
         _neighborhood = neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
-        _distance = distance ?? throw new ArgumentNullException(nameof(distance));
+        _distance = distance ?? throw new ArgumentNullException(nameof(distance)); // Update the computed distance for the current search step.
         _moveOperator = moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
         _deltaEvaluator = deltaEvaluator;
     } // Complete AdvancedPathRelinkingProcedure construction after its initialization steps.
@@ -58,8 +58,8 @@ public sealed class AdvancedPathRelinkingProcedure<
             PathRelinkingMoveSelectionStrategy.Greedy,
             greedyRandomizedAlpha: 0.0,
             pathFraction: 1.0,
-            context,
-            solutionCloner,
+            context, // Pass the context carrying run state and services to RunDirectional.
+            solutionCloner, // Pass the solution snapshot policy to RunDirectional.
             maximumPathSteps,
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
@@ -86,7 +86,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         executionOptions.Validate();
 
         return executionOptions.Direction switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             PathRelinkingDirectionStrategy.Forward =>
                 RunDirectional(
                     in initiatingSolution,
@@ -95,10 +95,10 @@ public sealed class AdvancedPathRelinkingProcedure<
                     executionOptions.MoveSelection,
                     executionOptions.GreedyRandomizedAlpha,
                     executionOptions.PathFraction,
-                    context,
-                    solutionCloner,
+                    context, // Pass the context carrying run state and services to RunDirectional.
+                    solutionCloner, // Pass the solution snapshot policy to RunDirectional.
                     maximumPathSteps,
-                    cancellationToken),
+                    cancellationToken), // Pass the caller's cancellation signal to RunDirectional.
 
             PathRelinkingDirectionStrategy.Backward =>
                 RunDirectional(
@@ -108,10 +108,10 @@ public sealed class AdvancedPathRelinkingProcedure<
                     executionOptions.MoveSelection,
                     executionOptions.GreedyRandomizedAlpha,
                     executionOptions.PathFraction,
-                    context,
-                    solutionCloner,
+                    context, // Pass the context carrying run state and services to RunDirectional.
+                    solutionCloner, // Pass the solution snapshot policy to RunDirectional.
                     maximumPathSteps,
-                    cancellationToken),
+                    cancellationToken), // Pass the caller's cancellation signal to RunDirectional.
 
             PathRelinkingDirectionStrategy.BackAndForward =>
                 RunBackAndForward(
@@ -119,11 +119,11 @@ public sealed class AdvancedPathRelinkingProcedure<
                     initiatingFitness,
                     in guidingSolution,
                     guidingFitness,
-                    executionOptions,
-                    context,
-                    solutionCloner,
+                    executionOptions, // Pass the configured execution controls to RunBackAndForward.
+                    context, // Pass the context carrying run state and services to RunBackAndForward.
+                    solutionCloner, // Pass the solution snapshot policy to RunBackAndForward.
                     maximumPathSteps,
-                    cancellationToken),
+                    cancellationToken), // Pass the caller's cancellation signal to RunBackAndForward.
 
             PathRelinkingDirectionStrategy.Mixed =>
                 RunMixed(
@@ -131,13 +131,13 @@ public sealed class AdvancedPathRelinkingProcedure<
                     initiatingFitness,
                     in guidingSolution,
                     guidingFitness,
-                    executionOptions,
-                    context,
-                    solutionCloner,
+                    executionOptions, // Pass the configured execution controls to RunMixed.
+                    context, // Pass the context carrying run state and services to RunMixed.
+                    solutionCloner, // Pass the solution snapshot policy to RunMixed.
                     maximumPathSteps,
-                    cancellationToken),
+                    cancellationToken), // Pass the caller's cancellation signal to RunMixed.
 
-            _ => throw new ArgumentOutOfRangeException(nameof(executionOptions))
+            _ => throw new ArgumentOutOfRangeException(nameof(executionOptions)) // Use this fallback for modes that have no more specific branch.
         };
     }
 
@@ -160,8 +160,8 @@ public sealed class AdvancedPathRelinkingProcedure<
                 options.MoveSelection,
                 options.GreedyRandomizedAlpha,
                 options.PathFraction,
-                context,
-                solutionCloner,
+                context, // Pass the context carrying run state and services to RunDirectional.
+                solutionCloner, // Pass the solution snapshot policy to RunDirectional.
                 maximumPathSteps,
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
@@ -178,8 +178,8 @@ public sealed class AdvancedPathRelinkingProcedure<
                 options.MoveSelection,
                 options.GreedyRandomizedAlpha,
                 options.PathFraction,
-                context,
-                solutionCloner,
+                context, // Pass the context carrying run state and services to RunDirectional.
+                solutionCloner, // Pass the solution snapshot policy to RunDirectional.
                 maximumPathSteps,
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
@@ -187,19 +187,19 @@ public sealed class AdvancedPathRelinkingProcedure<
         double bestFitness;
 
         if (context.Problem.Sense.IsBetter(backward.BestFitness, forward.BestFitness))
-        {
-            bestSolution = backward.BestSolution;
-            bestFitness = backward.BestFitness;
-        }
+        { // Enter the replacement path only for a better objective under the configured sense.
+            bestSolution = backward.BestSolution; // Update the best solution retained so far for the current search step.
+            bestFitness = backward.BestFitness; // Update the best objective recorded so far for the current search step.
+        } // Keep the improvement update within the successful comparison branch.
         else
         { // Handle the complementary case after the preceding condition failed.
-            bestSolution = forward.BestSolution;
-            bestFitness = forward.BestFitness;
+            bestSolution = forward.BestSolution; // Update the best solution retained so far for the current search step.
+            bestFitness = forward.BestFitness; // Update the best objective recorded so far for the current search step.
         }
 
         return new PathRelinkingProcedureResult<TSolution>(
-            bestSolution,
-            bestFitness,
+            bestSolution, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+            bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
             backward.PathSteps + forward.PathSteps,
             backward.CandidateEvaluations + forward.CandidateEvaluations,
             backward.ReachedGuidingSolution && forward.ReachedGuidingSolution,
@@ -220,9 +220,9 @@ public sealed class AdvancedPathRelinkingProcedure<
         int maximumPathSteps,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
-        TSolution current = solutionCloner.Clone(startSolution);
+        TSolution current = solutionCloner.Clone(startSolution); // Compute the incumbent solution once for the operations that follow.
         double currentFitness = startFitness;
-        TSolution best = solutionCloner.Clone(startSolution);
+        TSolution best = solutionCloner.Clone(startSolution); // Compute the best solution retained so far once for the operations that follow.
         double bestFitness = startFitness;
 
         int currentDistance =
@@ -231,7 +231,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         int requiredReduction = RequiredReduction(initialDistance, pathFraction);
 
         int pathSteps = 0;
-        long candidateEvaluations = 0;
+        long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         while (currentDistance > 0 &&
                pathSteps < maximumPathSteps &&
@@ -241,23 +241,23 @@ public sealed class AdvancedPathRelinkingProcedure<
 
             MoveSelectionResult selected =
                 SelectMove(
-                    ref current,
-                    currentFitness,
+                    ref current, // Use the incumbent solution when determining the next selection.
+                    currentFitness, // Use the current fitness when determining the next selection.
                     in targetSolution,
                     moveSelection,
                     greedyRandomizedAlpha,
-                    context,
+                    context, // Use the context carrying run state and services when determining the next selection.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            candidateEvaluations += selected.CandidateEvaluations;
+            candidateEvaluations += selected.CandidateEvaluations; // Accumulate this contribution in the number of candidate objective calls.
 
             if (selected.StoppingDecision.ShouldStop)
             {
                 return new PathRelinkingProcedureResult<TSolution>(
-                    best,
-                    bestFitness,
+                    best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+                    bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
                     false,
                     selected.StoppingDecision);
             }
@@ -284,40 +284,40 @@ public sealed class AdvancedPathRelinkingProcedure<
             } // Continue into the operation only when the guard permits it.
 
             currentDistance = nextDistance;
-            currentFitness = selected.Fitness;
+            currentFitness = selected.Fitness; // Update the current fitness for the current search step.
             pathSteps++;
 
             PromoteVisitedProbe(
-                in current,
-                currentFitness,
+                in current, // Pass the incumbent solution to PromoteVisitedProbe.
+                currentFitness, // Pass the current fitness to PromoteVisitedProbe.
                 selected.EvaluationIndex,
-                context,
-                solutionCloner);
+                context, // Pass the context carrying run state and services to PromoteVisitedProbe.
+                solutionCloner); // Pass the solution snapshot policy to PromoteVisitedProbe.
 
             if (context.Problem.Sense.IsBetter(currentFitness, bestFitness))
-            {
-                best = solutionCloner.Clone(current);
-                bestFitness = currentFitness;
-            }
+            { // Enter the replacement path only for a better objective under the configured sense.
+                best = solutionCloner.Clone(current); // Update the best solution retained so far for the current search step.
+                bestFitness = currentFitness; // Update the best objective recorded so far for the current search step.
+            } // Keep the improvement update within the successful comparison branch.
 
             StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return new PathRelinkingProcedureResult<TSolution>(
-                    best,
-                    bestFitness,
+                    best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+                    bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
                     currentDistance == 0,
-                    stop);
+                    stop); // Pass the checkpoint decision to PathRelinkingProcedureResult<TSolution>.
             } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
-            best,
-            bestFitness,
+            best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+            bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
             pathSteps,
-            candidateEvaluations,
+            candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
             currentDistance == 0,
             StoppingDecision.Continue(
                 currentDistance == 0
@@ -347,14 +347,14 @@ public sealed class AdvancedPathRelinkingProcedure<
         double bestFitness;
 
         if (context.Problem.Sense.IsBetter(leftFitness, rightFitness))
-        {
-            best = solutionCloner.Clone(left);
-            bestFitness = leftFitness;
-        }
+        { // Enter the replacement path only for a better objective under the configured sense.
+            best = solutionCloner.Clone(left); // Update the best solution retained so far for the current search step.
+            bestFitness = leftFitness; // Update the best objective recorded so far for the current search step.
+        } // Keep the improvement update within the successful comparison branch.
         else
         { // Handle the complementary case after the preceding condition failed.
-            best = solutionCloner.Clone(right);
-            bestFitness = rightFitness;
+            best = solutionCloner.Clone(right); // Update the best solution retained so far for the current search step.
+            bestFitness = rightFitness; // Update the best objective recorded so far for the current search step.
         }
 
         int currentDistance =
@@ -363,7 +363,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         int requiredReduction = RequiredReduction(initialDistance, options.PathFraction);
 
         int pathSteps = 0;
-        long candidateEvaluations = 0;
+        long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
         bool advanceLeft = true;
 
         while (currentDistance > 0 &&
@@ -382,7 +382,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     in right,
                     options.MoveSelection,
                     options.GreedyRandomizedAlpha,
-                    context,
+                    context, // Use the context carrying run state and services when determining the next selection.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             }
             else
@@ -393,19 +393,19 @@ public sealed class AdvancedPathRelinkingProcedure<
                     in left,
                     options.MoveSelection,
                     options.GreedyRandomizedAlpha,
-                    context,
+                    context, // Use the context carrying run state and services when determining the next selection.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             }
 
-            candidateEvaluations += selected.CandidateEvaluations;
+            candidateEvaluations += selected.CandidateEvaluations; // Accumulate this contribution in the number of candidate objective calls.
 
             if (selected.StoppingDecision.ShouldStop)
             {
                 return new PathRelinkingProcedureResult<TSolution>(
-                    best,
-                    bestFitness,
+                    best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+                    bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
                     false,
                     selected.StoppingDecision);
             }
@@ -449,14 +449,14 @@ public sealed class AdvancedPathRelinkingProcedure<
                     in left,
                     leftFitness,
                     selected.EvaluationIndex,
-                    context,
-                    solutionCloner);
+                    context, // Pass the context carrying run state and services to PromoteVisitedProbe.
+                    solutionCloner); // Pass the solution snapshot policy to PromoteVisitedProbe.
 
                 if (context.Problem.Sense.IsBetter(leftFitness, bestFitness))
-                {
-                    best = solutionCloner.Clone(left);
-                    bestFitness = leftFitness;
-                }
+                { // Enter the replacement path only for a better objective under the configured sense.
+                    best = solutionCloner.Clone(left); // Update the best solution retained so far for the current search step.
+                    bestFitness = leftFitness; // Update the best objective recorded so far for the current search step.
+                } // Keep the improvement update within the successful comparison branch.
             }
             else
             { // Handle the complementary case after the preceding condition failed.
@@ -464,14 +464,14 @@ public sealed class AdvancedPathRelinkingProcedure<
                     in right,
                     rightFitness,
                     selected.EvaluationIndex,
-                    context,
-                    solutionCloner);
+                    context, // Pass the context carrying run state and services to PromoteVisitedProbe.
+                    solutionCloner); // Pass the solution snapshot policy to PromoteVisitedProbe.
 
                 if (context.Problem.Sense.IsBetter(rightFitness, bestFitness))
-                {
-                    best = solutionCloner.Clone(right);
-                    bestFitness = rightFitness;
-                }
+                { // Enter the replacement path only for a better objective under the configured sense.
+                    best = solutionCloner.Clone(right); // Update the best solution retained so far for the current search step.
+                    bestFitness = rightFitness; // Update the best objective recorded so far for the current search step.
+                } // Keep the improvement update within the successful comparison branch.
             }
 
             advanceLeft = !advanceLeft;
@@ -480,20 +480,20 @@ public sealed class AdvancedPathRelinkingProcedure<
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return new PathRelinkingProcedureResult<TSolution>(
-                    best,
-                    bestFitness,
+                    best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+                    bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
                     currentDistance == 0,
-                    stop);
+                    stop); // Pass the checkpoint decision to PathRelinkingProcedureResult<TSolution>.
             } // Keep the early return scoped to a positive stop decision.
         } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
-            best,
-            bestFitness,
+            best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+            bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
             pathSteps,
-            candidateEvaluations,
+            candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
             currentDistance == 0,
             StoppingDecision.Continue(
                 currentDistance == 0
@@ -505,41 +505,41 @@ public sealed class AdvancedPathRelinkingProcedure<
 
     private MoveSelectionResult SelectMove(
         ref TSolution current,
-        double currentFitness,
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TSolution target,
         PathRelinkingMoveSelectionStrategy selection,
         double alpha,
         OptimizationContext<TSolution> context,
         CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
         selection switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             PathRelinkingMoveSelectionStrategy.Greedy =>
                 SelectGreedyMove(
-                    ref current,
-                    currentFitness,
-                    in target,
-                    context,
-                    cancellationToken),
+                    ref current, // Use the incumbent solution when determining the next selection.
+                    currentFitness, // Use the current fitness when determining the next selection.
+                    in target, // Use the target candidate index when determining the next selection.
+                    context, // Use the context carrying run state and services when determining the next selection.
+                    cancellationToken), // Use the caller's cancellation signal when determining the next selection.
 
             PathRelinkingMoveSelectionStrategy.GreedyRandomizedAdaptive =>
                 SelectGreedyRandomizedMove(
-                    ref current,
-                    currentFitness,
-                    in target,
+                    ref current, // Use the incumbent solution when determining the next selection.
+                    currentFitness, // Use the current fitness when determining the next selection.
+                    in target, // Use the target candidate index when determining the next selection.
                     alpha,
-                    context,
-                    cancellationToken),
+                    context, // Use the context carrying run state and services when determining the next selection.
+                    cancellationToken), // Use the caller's cancellation signal when determining the next selection.
 
-            _ => throw new ArgumentOutOfRangeException(nameof(selection))
+            _ => throw new ArgumentOutOfRangeException(nameof(selection)) // Use this fallback for modes that have no more specific branch.
         };
 
     private MoveSelectionResult SelectGreedyMove(
         ref TSolution current,
-        double currentFitness,
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TSolution target,
         OptimizationContext<TSolution> context,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         TEnumerator enumerator =
             _neighborhood.GetEnumerator(in current, in target, context.Problem);
 
@@ -547,17 +547,17 @@ public sealed class AdvancedPathRelinkingProcedure<
         TMove selectedMove = default!;
         double selectedFitness = currentFitness;
         long selectedEvaluationIndex = 0;
-        long candidateEvaluations = 0;
+        long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         while (enumerator.MoveNext(out TMove move))
         { // Perform one pass while the loop condition still permits progress.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double candidateFitness =
-                EvaluateCandidate(
+            double candidateFitness = // Compute the proposed fitness once for the operations that follow.
+                EvaluateCandidate( // Compute the proposed fitness using the operation and inputs below.
                     context.Problem,
-                    ref current,
-                    currentFitness,
+                    ref current, // Supply the incumbent solution to the evaluation operation.
+                    currentFitness, // Supply the current fitness to the evaluation operation.
                     in move);
 
             long evaluationIndex =
@@ -571,20 +571,20 @@ public sealed class AdvancedPathRelinkingProcedure<
                 return new MoveSelectionResult(
                     false,
                     default!,
-                    currentFitness,
+                    currentFitness, // Use the current fitness when determining the next selection.
                     0,
-                    candidateEvaluations,
+                    candidateEvaluations, // Use the number of candidate objective calls when determining the next selection.
                     probeStop);
             }
 
             if (!selected ||
                 context.Problem.Sense.IsBetter(candidateFitness, selectedFitness))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 selected = true;
                 selectedMove = move;
                 selectedFitness = candidateFitness;
                 selectedEvaluationIndex = evaluationIndex;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Return to the condition before attempting another pass.
 
         return new MoveSelectionResult(
@@ -592,25 +592,25 @@ public sealed class AdvancedPathRelinkingProcedure<
             selectedMove,
             selectedFitness,
             selectedEvaluationIndex,
-            candidateEvaluations,
+            candidateEvaluations, // Use the number of candidate objective calls when determining the next selection.
             StoppingDecision.Continue("PathRelinkingMoveSelected"));
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 
     private MoveSelectionResult SelectGreedyRandomizedMove(
         ref TSolution current,
-        double currentFitness,
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TSolution target,
         double alpha,
         OptimizationContext<TSolution> context,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
-        CandidateProbe[] buffer =
-            ArrayPool<CandidateProbe>.Shared.Rent(16);
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
+        CandidateProbe[] buffer = // Compute the search workspace once for the operations that follow.
+            ArrayPool<CandidateProbe>.Shared.Rent(16); // Compute the search workspace using the operation and inputs below.
 
         int count = 0;
-        double best = 0.0;
+        double best = 0.0; // Initialize the best solution retained so far before accumulating contributions.
         double worst = 0.0;
-        long candidateEvaluations = 0;
+        long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         try
         { // Protect this work with the cleanup that follows.
@@ -621,11 +621,11 @@ public sealed class AdvancedPathRelinkingProcedure<
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                double candidateFitness =
-                    EvaluateCandidate(
+                double candidateFitness = // Compute the proposed fitness once for the operations that follow.
+                    EvaluateCandidate( // Compute the proposed fitness using the operation and inputs below.
                         context.Problem,
-                        ref current,
-                        currentFitness,
+                        ref current, // Supply the incumbent solution to the evaluation operation.
+                        currentFitness, // Supply the current fitness to the evaluation operation.
                         in move);
 
                 if (!double.IsFinite(candidateFitness))
@@ -645,9 +645,9 @@ public sealed class AdvancedPathRelinkingProcedure<
                     return new MoveSelectionResult(
                         false,
                         default!,
-                        currentFitness,
+                        currentFitness, // Use the current fitness when determining the next selection.
                         0,
-                        candidateEvaluations,
+                        candidateEvaluations, // Use the number of candidate objective calls when determining the next selection.
                         probeStop);
                 }
 
@@ -658,28 +658,28 @@ public sealed class AdvancedPathRelinkingProcedure<
 
                     Array.Copy(buffer, larger, count);
                     ReturnBuffer(buffer);
-                    buffer = larger;
+                    buffer = larger; // Update the search workspace for the current search step.
                 }
 
-                buffer[count++] =
+                buffer[count++] = // Write the indexed entry from the search workspace into its indexed slot.
                     new CandidateProbe(move, candidateFitness, evaluationIndex);
 
                 if (count == 1)
                 {
-                    best = candidateFitness;
+                    best = candidateFitness; // Update the best solution retained so far for the current search step.
                     worst = candidateFitness;
                 }
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     if (context.Problem.Sense.IsBetter(candidateFitness, best))
-                    {
-                        best = candidateFitness;
-                    }
+                    { // Enter the replacement path only for a better objective under the configured sense.
+                        best = candidateFitness; // Update the best solution retained so far for the current search step.
+                    } // Keep the improvement update within the successful comparison branch.
 
                     if (context.Problem.Sense.IsBetter(worst, candidateFitness))
-                    {
+                    { // Enter the replacement path only for a better objective under the configured sense.
                         worst = candidateFitness;
-                    }
+                    } // Keep the improvement update within the successful comparison branch.
                 }
             } // Return to the condition before attempting another pass.
 
@@ -688,9 +688,9 @@ public sealed class AdvancedPathRelinkingProcedure<
                 return new MoveSelectionResult(
                     false,
                     default!,
-                    currentFitness,
+                    currentFitness, // Use the current fitness when determining the next selection.
                     0,
-                    candidateEvaluations,
+                    candidateEvaluations, // Use the number of candidate objective calls when determining the next selection.
                     StoppingDecision.Continue("NoTargetDirectedMove"));
             }
 
@@ -731,7 +731,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                         probe.Move,
                         probe.Fitness,
                         probe.EvaluationIndex,
-                        candidateEvaluations,
+                        candidateEvaluations, // Use the number of candidate objective calls when determining the next selection.
                         StoppingDecision.Continue("GreedyRandomizedPathMoveSelected"));
                 }
 
@@ -745,7 +745,7 @@ public sealed class AdvancedPathRelinkingProcedure<
         { // Enter the cleanup path on both normal and exceptional exit.
             ReturnBuffer(buffer);
         } // Complete cleanup before control leaves the protected operation.
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 
     private static bool IsEligible(
         double fitness,
@@ -770,7 +770,7 @@ public sealed class AdvancedPathRelinkingProcedure<
     }
 
     private void PromoteVisitedProbe(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness,
         long evaluationIndex,
         OptimizationContext<TSolution> context,
@@ -789,28 +789,28 @@ public sealed class AdvancedPathRelinkingProcedure<
         in TSolution first,
         in TSolution second,
         IOptimizationProblem<TSolution> problem)
-    {
-        int distance = _distance.GetDistance(in first, in second, problem);
+    { // Resolve the requested value from the available inputs and state.
+        int distance = _distance.GetDistance(in first, in second, problem); // Compute the computed distance once for the operations that follow.
 
-        if (distance < 0)
+        if (distance < 0) // Handle a negative value for the computed distance.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Path-relinking distance must be non-negative.");
         } // Continue into the operation only when the guard permits it.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private double EvaluateCandidate(
         IOptimizationProblem<TSolution> problem,
-        ref TSolution solution,
-        double currentFitness,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TMove move)
     { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
-                in solution,
-                currentFitness,
+                in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
+                currentFitness, // Pass the current fitness to TryEvaluateCandidateObjective.
                 in move,
                 out double candidateFitness))
         {
@@ -820,7 +820,7 @@ public sealed class AdvancedPathRelinkingProcedure<
                     "The path-relinking delta evaluator returned NaN.");
             } // Continue into the operation only when the guard permits it.
 
-            return candidateFitness;
+            return candidateFitness; // Return the proposed fitness to the caller.
         }
 
         TUndo undo = _moveOperator.CaptureUndo(in solution, in move);
@@ -866,7 +866,7 @@ public sealed class AdvancedPathRelinkingProcedure<
 
     private static void ReturnBuffer(CandidateProbe[] buffer) =>
         ArrayPool<CandidateProbe>.Shared.Return(
-            buffer,
+            buffer, // Pass the search workspace to Return.
             clearArray: RuntimeHelpers.IsReferenceOrContainsReferences<CandidateProbe>());
 
     private readonly record struct CandidateProbe(

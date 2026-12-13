@@ -2,12 +2,12 @@ using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm fami
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class LShadeParameterAndScheduleTests
+public sealed class LShadeParameterAndScheduleTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeParameterAndScheduleTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void TunedPaperDefaultsResolveForTenDimensions()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new LShadeParameters();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

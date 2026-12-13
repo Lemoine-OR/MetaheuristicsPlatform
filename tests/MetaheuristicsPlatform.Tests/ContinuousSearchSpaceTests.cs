@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vect
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ContinuousSearchSpaceTests
+public sealed class ContinuousSearchSpaceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ContinuousSearchSpaceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Sample_IsReproducibleAndInsideBounds()

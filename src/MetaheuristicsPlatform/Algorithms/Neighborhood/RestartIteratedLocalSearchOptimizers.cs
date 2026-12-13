@@ -65,24 +65,24 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
-            problem,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            problem, // Pass the problem definition to OptimizationContext<TSolution>.
+            solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
+            stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
+            options, // Pass the configured execution controls to OptimizationContext<TSolution>.
+            callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         context.Start();
 
-        long acceptedMoves = 0;
+        long acceptedMoves = 0; // Initialize the accepted-move count before accumulating contributions.
 
         for (int start = 1; start <= parameters.MaximumStarts; start++)
         { // Process the current item selected by the start index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            TSolution solution = _initialGenerator.Create(problem, context.Random);
-            double fitness = context.Evaluate(
-                solution,
+            TSolution solution = _initialGenerator.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
+            double fitness = context.Evaluate( // Compute the fitness data once for the operations that follow.
+                solution, // Supply the solution representation to the evaluation operation.
                 new MultiStartLocalSearchState(start, acceptedMoves));
 
             StoppingDecision stop = context.EvaluateStopping( // Check whether the current evaluation counters or state require termination.
@@ -93,20 +93,20 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
             } // Keep the early return scoped to a positive stop decision.
 
             LocalSearchProcedureResult localResult = _localSearch.Improve(
-                ref solution,
-                fitness,
-                context,
-                solutionCloner,
+                ref solution, // Pass the solution representation to Improve.
+                fitness, // Pass the fitness data to Improve.
+                context, // Pass the context carrying run state and services to Improve.
+                solutionCloner, // Pass the solution snapshot policy to Improve.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            acceptedMoves += localResult.AcceptedMoves;
+            acceptedMoves += localResult.AcceptedMoves; // Accumulate this contribution in the accepted-move count.
 
             if (localResult.StoppingDecision.ShouldStop)
             {
                 return context.Complete(localResult.StoppingDecision);
             }
 
-            stop = context.EvaluateStopping(
+            stop = context.EvaluateStopping( // Update the checkpoint decision for the current search step.
                 new MultiStartLocalSearchState(start, acceptedMoves));
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
@@ -184,17 +184,17 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
         var context = new OptimizationContext<TSolution>(
             Descriptor,
-            problem,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            problem, // Pass the problem definition to OptimizationContext<TSolution>.
+            solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
+            stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
+            options, // Pass the configured execution controls to OptimizationContext<TSolution>.
+            callback, // Pass the progress observer to OptimizationContext<TSolution>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         context.Start();
 
-        TSolution current = _initialGenerator.Create(problem, context.Random);
-        double currentFitness = context.Evaluate(current);
+        TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
+        double currentFitness = context.Evaluate(current); // Compute the current fitness once for the operations that follow.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -203,12 +203,12 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         } // Keep the early return scoped to a positive stop decision.
 
         LocalSearchProcedureResult initialLocalResult = _localSearch.Improve(
-            ref current,
-            currentFitness,
-            context,
-            solutionCloner,
+            ref current, // Pass the incumbent solution to Improve.
+            currentFitness, // Pass the current fitness to Improve.
+            context, // Pass the context carrying run state and services to Improve.
+            solutionCloner, // Pass the solution snapshot policy to Improve.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-        currentFitness = initialLocalResult.Fitness;
+        currentFitness = initialLocalResult.Fitness; // Update the current fitness for the current search step.
 
         if (initialLocalResult.StoppingDecision.ShouldStop)
         {
@@ -218,34 +218,34 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         long acceptedLocalMoves = initialLocalResult.AcceptedMoves;
         int acceptedCandidates = 0;
 
-        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
+        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            TSolution candidate = solutionCloner.Clone(current);
+            TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
             _perturbation.Perturb(ref candidate, problem, context.Random);
 
             var state = new IteratedLocalSearchState(
-                iteration,
+                iteration, // Capture the current iteration index in the state snapshot.
                 acceptedCandidates,
                 acceptedLocalMoves,
                 parameters.Acceptance);
 
-            double candidateFitness = context.Evaluate(candidate, state);
+            double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
 
-            stop = context.EvaluateStopping(state);
+            stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return context.Complete(stop);
             } // Keep the early return scoped to a positive stop decision.
 
             LocalSearchProcedureResult localResult = _localSearch.Improve(
-                ref candidate,
-                candidateFitness,
-                context,
-                solutionCloner,
+                ref candidate, // Pass the candidate solution to Improve.
+                candidateFitness, // Pass the proposed fitness to Improve.
+                context, // Pass the context carrying run state and services to Improve.
+                solutionCloner, // Pass the solution snapshot policy to Improve.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-            candidateFitness = localResult.Fitness;
+            candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
             acceptedLocalMoves += localResult.AcceptedMoves;
 
             if (localResult.StoppingDecision.ShouldStop)
@@ -255,22 +255,22 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
 
             if (ShouldAccept(
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
-                    candidateFitness,
-                    currentFitness,
+                    candidateFitness, // Pass the proposed fitness to ShouldAccept.
+                    currentFitness, // Pass the current fitness to ShouldAccept.
                     parameters.Acceptance))
             {
-                current = candidate;
-                currentFitness = candidateFitness;
+                current = candidate; // Update the incumbent solution for the current search step.
+                currentFitness = candidateFitness; // Update the current fitness for the current search step.
                 acceptedCandidates++;
             }
 
-            state = new IteratedLocalSearchState(
-                iteration,
+            state = new IteratedLocalSearchState( // Update the current algorithm state for the current search step.
+                iteration, // Capture the current iteration index in the state snapshot.
                 acceptedCandidates,
                 acceptedLocalMoves,
                 parameters.Acceptance);
 
-            stop = context.EvaluateStopping(state);
+            stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -282,7 +282,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
                 "MaximumIlsIterations",
                 "The configured iterated-local-search cycle limit was reached."),
             new IteratedLocalSearchState(
-                parameters.MaximumIterations,
+                parameters.MaximumIterations, // Capture the configured iteration limit in the state snapshot.
                 acceptedCandidates,
                 acceptedLocalMoves,
                 parameters.Acceptance));
@@ -291,7 +291,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
     private static bool ShouldAccept(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidateFitness,
-        double currentFitness,
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         NeighborhoodAcceptanceKind acceptance)
     {
         if (double.IsNaN(candidateFitness))
@@ -300,14 +300,14 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         }
 
         return acceptance switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             NeighborhoodAcceptanceKind.ImprovingOnly =>
                 sense.IsBetter(candidateFitness, currentFitness),
             NeighborhoodAcceptanceKind.ImprovingOrEqual =>
                 sense.IsBetter(candidateFitness, currentFitness) ||
                 candidateFitness.Equals(currentFitness),
             NeighborhoodAcceptanceKind.Always => true,
-            _ => throw new ArgumentOutOfRangeException(nameof(acceptance))
+            _ => throw new ArgumentOutOfRangeException(nameof(acceptance)) // Use this fallback for modes that have no more specific branch.
         };
     }
 } // End the scope of the members that make up IteratedLocalSearchOptimizer.

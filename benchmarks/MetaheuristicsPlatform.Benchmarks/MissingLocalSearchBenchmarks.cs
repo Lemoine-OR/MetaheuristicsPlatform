@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 /// End-to-end cases include the optimizer, stopping and ownership used by production runs.
 /// </summary>
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class MissingLocalSearchBenchmarks
+public class MissingLocalSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for MissingLocalSearchBenchmarks together.
     private const int BasinWidth = 32;
     private static readonly ImmutableSolutionCloner<int> Cloner = new();
@@ -35,13 +35,13 @@ public class MissingLocalSearchBenchmarks
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        _problem = new MultiBasinProblem(Capacity * 3 / 4);
-        _bounds = new BoundedMoves(Capacity);
+        _problem = new MultiBasinProblem(Capacity * 3 / 4); // Update the problem definition for the current search step.
+        _bounds = new BoundedMoves(Capacity); // Update the applicable variable bounds for the current search step.
         _starts = new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(
             (_, random) => random.NextInt32(Capacity));
         _descent = new MoveLocalSearchProcedure<int, int, int, StepEnumerator>(
             FineSteps, MoveOperator, LocalSearchSelectionPolicy.BestImprovement,
-            moveApplicability: _bounds);
+            moveApplicability: _bounds); // Pass the applicable variable bounds to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
         _localNeighborhoods =
         [
             _descent,
@@ -95,7 +95,7 @@ public class MissingLocalSearchBenchmarks
     public OptimizationResult<int> GuidedLocalSearch() =>
         new GuidedLocalSearchOptimizer<int, int, int, StepEnumerator, int, FeatureEnumerator>(
             _starts, FineSteps, MoveOperator, new LocationFeatureModel(_problem),
-            moveApplicability: _bounds)
+            moveApplicability: _bounds) // Pass the applicable variable bounds to GuidedLocalSearchOptimizer<int, int, int, StepEnumerator, int, FeatureEnumerator>.
             .Optimize(_problem, new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 MaximumPenaltyUpdates = 24,
@@ -175,7 +175,7 @@ public class MissingLocalSearchBenchmarks
     private sealed class BoundedShake(int radius, int capacity) : ISolutionPerturbation<int>
     { // Keep scenario setup and checks for BoundedShake together.
         public void Perturb(ref int solution, IOptimizationProblem<int> problem, IRandomSource random) =>
-            solution = Math.Clamp(solution + random.NextInt32(-radius, radius + 1), 0, capacity - 1);
+            solution = Math.Clamp(solution + random.NextInt32(-radius, radius + 1), 0, capacity - 1); // Update the solution representation for the current search step.
     } // End the fixture scope for BoundedShake.
 
     private sealed class AbsoluteDistance : ISolutionDistance<int>

@@ -35,7 +35,7 @@ public sealed class DelegateSolutionRepair<TSolution> :
     { // Establish the initial state of DelegateSolutionRepair.
         _byRefRepair =
             repair ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(repair));
     } // Complete DelegateSolutionRepair construction after its initialization steps.
 
@@ -46,16 +46,16 @@ public sealed class DelegateSolutionRepair<TSolution> :
     public bool Repair( // Invokes the supplied repair callback.
         ref TSolution solution, // Solution passed to the operation.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
-    {
+    { // Apply the proposed operation to the supplied candidate or state.
         if (_byRefRepair is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             return _byRefRepair(
-                ref solution,
+                ref solution, // Pass the solution representation to the update or repair operation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-        }
+        } // Rejoin the common path after processing the available optional input.
 
         return _byValueRepair!(
             solution,
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
-    }
+    } // End the update before the surrounding search consumes the resulting state.
 } // End the scope of the members that make up DelegateSolutionRepair.

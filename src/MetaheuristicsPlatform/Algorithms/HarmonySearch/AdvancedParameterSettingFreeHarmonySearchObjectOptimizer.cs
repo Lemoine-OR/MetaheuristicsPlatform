@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Object-dependent Advanced Parameter-Setting-Free Harmony Search
@@ -80,13 +80,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         if (problem.Sense !=
             OptimizationSense.Minimize)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "The published Object PSF-HS Equation (7) is minimization-only.");
         } // Continue into the operation only when the guard permits it.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "Object Advanced PSF-HS requires ISpanContinuousOptimizationProblem.");
         } // Continue into the operation only when the guard permits it.
 
@@ -103,7 +103,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         ValidateFinitePositiveSpans(
-            searchSpace);
+            searchSpace); // Pass the search-space representation and bounds to ValidateFinitePositiveSpans.
 
         int hms =
             parameters.HarmonyMemorySize;
@@ -111,8 +111,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         double[][] harmonyMemory =
             new double[hms][];
 
-        double[] objectiveValues =
-            new double[hms];
+        double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
+            new double[hms]; // Allocate the array that will hold the objective coordinates.
 
         for (int row = 0;
              row < hms;
@@ -125,18 +125,18 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         double bandwidthFraction =
             parameters.InitialPitchAdjustmentBandwidthFractionOfRange;
 
-        AdvancedParameterSettingFreeHarmonySearchObjectState state =
-            BuildState(
+        AdvancedParameterSettingFreeHarmonySearchObjectState state = // Compute the current algorithm state once for the operations that follow.
+            BuildState( // Compute the current algorithm state using the operation and inputs below.
                 iteration: 0,
                 phase: HarmonySearchPhase.Initialization,
                 isRehearsal: true,
@@ -164,7 +164,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 harmonyMemory[row]);
 
-            objectiveValues[row] =
+            objectiveValues[row] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     harmonyMemory[row],
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -198,7 +198,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             }
         } // Finish the current indexed update before advancing row.
 
-        double[] candidate =
+        double[] candidate = // Allocate storage for the candidate solution before filling its entries.
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
         // Paper: perform HMS improvisations with fixed HMCR/PAR before Loss_start.
@@ -213,15 +213,15 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 RunOneImprovisation(
-                    context,
-                    searchSpace,
+                    context, // Pass the context carrying run state and services to RunOneImprovisation.
+                    searchSpace, // Pass the search-space representation and bounds to RunOneImprovisation.
                     harmonyMemory,
-                    objectiveValues,
-                    candidate,
+                    objectiveValues, // Pass the objective coordinates to RunOneImprovisation.
+                    candidate, // Pass the candidate solution to RunOneImprovisation.
                     parameters.RehearsalHarmonyMemoryConsiderationRate,
                     parameters.RehearsalPitchAdjustmentRate,
                     bandwidthFraction,
-                    parameters,
+                    parameters, // Pass the method-specific settings to RunOneImprovisation.
                     totalImprovisations,
                     isRehearsal: true,
                     completedBandwidthBlocks: 0,
@@ -265,7 +265,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
         double lossStart =
             Mean(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to Mean.
 
         if (!(lossStart >
               parameters.TargetObjective))
@@ -290,34 +290,34 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
             double currentMean =
                 Mean(
-                    objectiveValues);
+                    objectiveValues); // Pass the objective coordinates to Mean.
 
             double hmcr =
                 parameters.GetObjectHarmonyMemoryConsiderationRate(
                     currentMean,
                     lossStart,
-                    dimension);
+                    dimension); // Pass the number of decision coordinates to GetObjectHarmonyMemoryConsiderationRate.
 
             double par =
                 AdvancedParameterSettingFreeHarmonySearchObjectParameters
                     .GetPitchAdjustmentRate(
                         hmcr,
-                        dimension);
+                        dimension); // Pass the number of decision coordinates to GetPitchAdjustmentRate.
 
             totalImprovisations++;
             positionInBlock++;
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 RunOneImprovisation(
-                    context,
-                    searchSpace,
+                    context, // Pass the context carrying run state and services to RunOneImprovisation.
+                    searchSpace, // Pass the search-space representation and bounds to RunOneImprovisation.
                     harmonyMemory,
-                    objectiveValues,
-                    candidate,
+                    objectiveValues, // Pass the objective coordinates to RunOneImprovisation.
+                    candidate, // Pass the candidate solution to RunOneImprovisation.
                     hmcr,
                     par,
                     bandwidthFraction,
-                    parameters,
+                    parameters, // Pass the method-specific settings to RunOneImprovisation.
                     totalImprovisations,
                     isRehearsal: false,
                     completedBandwidthBlocks,
@@ -341,7 +341,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             {
                 double blockMean =
                     Mean(
-                        objectiveValues);
+                        objectiveValues); // Pass the objective coordinates to Mean.
 
                 bandwidthFraction =
                     parameters.GetAdaptiveBandwidthFraction(
@@ -400,7 +400,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
     private static AdvancedParameterSettingFreeHarmonySearchObjectState
         RunOneImprovisation(
             OptimizationContext<double[]> context,
-            IBoundedContinuousSearchSpace searchSpace,
+            IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
             double[][] harmonyMemory,
             double[] objectiveValues,
             double[] candidate,
@@ -415,18 +415,18 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
     {
         int bestIndex =
             FindBestIndex(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to FindBestIndex.
 
         int worstIndex =
             FindWorstIndex(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to FindWorstIndex.
 
         double currentMean =
             Mean(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to Mean.
 
-        AdvancedParameterSettingFreeHarmonySearchObjectState state =
-            BuildState(
+        AdvancedParameterSettingFreeHarmonySearchObjectState state = // Compute the current algorithm state once for the operations that follow.
+            BuildState( // Compute the current algorithm state using the operation and inputs below.
                 iteration: totalImprovisations - 1,
                 phase: HarmonySearchPhase.Improvisation,
                 isRehearsal,
@@ -440,29 +440,29 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 lossStart,
                 bandwidthFraction,
                 replacedWorst: false,
-                best: objectiveValues[bestIndex],
-                worst: objectiveValues[worstIndex]);
+                best: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                worst: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
         ImproviseHarmony(
             harmonyMemory,
-            candidate,
+            candidate, // Pass the candidate solution to ImproviseHarmony.
             hmcr,
             par,
             bandwidthFraction,
-            searchSpace,
+            searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
             context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-        double candidateObjective =
+        double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                 candidate, // Evaluate the proposed candidate through the run's accounting context.
                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
         RequireFiniteObjective(
-            candidateObjective);
+            candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
         worstIndex =
             FindWorstIndex(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to FindWorstIndex.
 
         bool replacedWorst =
             candidateObjective <
@@ -473,17 +473,17 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             candidate.AsSpan().CopyTo(
                 harmonyMemory[worstIndex]);
 
-            objectiveValues[worstIndex] =
+            objectiveValues[worstIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 candidateObjective;
         }
 
         bestIndex =
             FindBestIndex(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to FindBestIndex.
 
         worstIndex =
             FindWorstIndex(
-                objectiveValues);
+                objectiveValues); // Pass the objective coordinates to FindWorstIndex.
 
         return
             BuildState(
@@ -500,8 +500,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 lossStart,
                 bandwidthFraction,
                 replacedWorst,
-                objectiveValues[bestIndex],
-                objectiveValues[worstIndex]);
+                objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
     }
 
     private static void ImproviseHarmony(
@@ -510,7 +510,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         double hmcr,
         double par,
         double bandwidthFraction,
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ReadOnlySpan<double> lower =
@@ -519,7 +519,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         ReadOnlySpan<double> upper =
             searchSpace.UpperBounds;
 
-        for (int coordinate = 0;
+        for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < destination.Length;
              coordinate++)
         { // Process the current item selected by the coordinate index.
@@ -541,7 +541,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                     double bandwidth =
                         bandwidthFraction *
                         (upper[coordinate] -
-                         lower[coordinate]);
+                         lower[coordinate]); // Use the indexed entry from the lower bound as the reference being subtracted.
 
                     value +=
                         ((2.0 * random.NextDouble()) - 1.0) *
@@ -551,10 +551,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             else
             { // Handle the complementary case after the preceding condition failed.
                 value =
-                    lower[coordinate] +
+                    lower[coordinate] + // Include the indexed entry from the lower bound as an additive contribution.
                     random.NextDouble() *
                     (upper[coordinate] -
-                     lower[coordinate]);
+                     lower[coordinate]); // Use the indexed entry from the lower bound as the reference being subtracted.
             }
 
             destination[coordinate] =
@@ -602,13 +602,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
     private static double Mean(
         ReadOnlySpan<double> values)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0;
              i < values.Length;
              i++)
         { // Process the current item selected by the i index.
-            sum +=
+            sum += // Accumulate this contribution in the running sum.
                 values[i];
         } // Finish the current indexed update before advancing i.
 
@@ -626,11 +626,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
              i < values.Length;
              i++)
         { // Process the current item selected by the i index.
-            if (values[i] <
+            if (values[i] < // Take the update path when the indexed entry from the coordinate values is below the indexed entry from the coordinate values.
                 values[index])
-            {
+            { // Take the update path when the indexed entry from the coordinate values is below the indexed entry from the coordinate values.
                 index = i;
-            }
+            } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
 
         return index;
@@ -645,18 +645,18 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
              i < values.Length;
              i++)
         { // Process the current item selected by the i index.
-            if (values[i] >
+            if (values[i] > // Take the update path when the indexed entry from the coordinate values exceeds the indexed entry from the coordinate values.
                 values[index])
-            {
+            { // Take the update path when the indexed entry from the coordinate values exceeds the indexed entry from the coordinate values.
                 index = i;
-            }
+            } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
 
         return index;
     }
 
     private static void ValidateFinitePositiveSpans(
-        IBoundedContinuousSearchSpace searchSpace)
+        IBoundedContinuousSearchSpace searchSpace) // Use the bounds and dimension from the supplied continuous representation.
     { // Check the preconditions handled by ValidateFinitePositiveSpans.
         ReadOnlySpan<double> lower =
             searchSpace.LowerBounds;
@@ -670,7 +670,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         { // Process the current item selected by the i index.
             double span =
                 upper[i] -
-                lower[i];
+                lower[i]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
             if (!double.IsFinite(span) ||
                 span <= 0.0)

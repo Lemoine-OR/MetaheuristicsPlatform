@@ -1,6 +1,6 @@
 using BenchmarkDotNet.Attributes; // Expose benchmark lifecycle and measurement metadata to the runner.
 using MetaheuristicsPlatform.Algorithms.Constraints.InfeasibilityDrivenEa; // Bring the algorithm family under evaluation into scope.
-using MetaheuristicsPlatform.Constraints;
+using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contracts shared by optimization methods.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.

@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.State; // Bring the algorithm family
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoSwarmBuffersTests
+public sealed class PsoSwarmBuffersTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoSwarmBuffersTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ParticleViews_AreIndependentAndContiguous()
@@ -26,7 +26,7 @@ public sealed class PsoSwarmBuffersTests
             { // List the values in the order expected by the receiving operation.
                 1.0, 1.0, 1.0, 1.0,
                 2.0, 2.0, 2.0, 2.0
-            },
+            }, // Complete the ordered fixture data before the next operation.
             buffers.Positions[..8]); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -36,10 +36,10 @@ public sealed class PsoSwarmBuffersTests
         var buffers =
             new PsoSwarmBuffers(2, 3);
 
-        Span<double> best =
-            buffers.GetPersonalBestPosition(1);
+        Span<double> best = // Compute the best solution retained so far once for the operations that follow.
+            buffers.GetPersonalBestPosition(1); // Compute the best solution retained so far using the operation and inputs below.
 
-        best[0] = 7.0;
+        best[0] = 7.0; // Write the indexed entry from the best solution retained so far into its indexed slot.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             7.0, // Supply the expected value from the fixture's contract.

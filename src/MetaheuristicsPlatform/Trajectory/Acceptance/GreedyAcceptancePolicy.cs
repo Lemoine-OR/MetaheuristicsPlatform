@@ -30,7 +30,7 @@ public sealed class GreedyAcceptancePolicy :
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Quality switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             TrajectoryTransitionQuality.Improving =>
                 true,
 
@@ -40,7 +40,7 @@ public sealed class GreedyAcceptancePolicy :
             TrajectoryTransitionQuality.Worsening =>
                 false,
 
-            _ =>
+            _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException()
         };
     }

@@ -50,7 +50,7 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
 
         return
             _factory(
-                problem,
-                random);
+                problem, // Pass the problem definition to _factory.
+                random); // Pass the caller's random stream to _factory.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up DelegateThresholdAcceptingInitialSolutionGenerator.

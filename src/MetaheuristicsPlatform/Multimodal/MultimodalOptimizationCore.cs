@@ -64,7 +64,7 @@ public sealed class ContinuousMultimodalOptimizationProblem :
 
         double value = _evaluator(solution);
 
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Multimodal objective evaluation must be finite.");
 
@@ -170,7 +170,7 @@ internal static class MultimodalToolkit
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
-        seed = options.Seed;
+        seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed);
     } // Finish construction before returning the requested component or value.
 
@@ -196,7 +196,7 @@ internal static class MultimodalToolkit
         double[] position,
         ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
-        double objective = problem.Evaluate(position);
+        double objective = problem.Evaluate(position); // Compute the objective value once for the operations that follow.
         evaluations++;
         return new MultimodalCandidate(position, objective);
     } // Finish this evaluation path before returning control to the caller.
@@ -216,18 +216,18 @@ internal static class MultimodalToolkit
             population.Add(Evaluate(problem, position, ref evaluations));
         } // Finish the current indexed update before advancing i.
 
-        return population;
+        return population; // Return the parent population to the caller.
     } // End initialization after setting up the initial search state.
 
     public static double Distance(
         ReadOnlySpan<double> left,
         ReadOnlySpan<double> right)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < left.Length; i++) // Visit each element of left in index order.
         { // Process the current item selected by the i index.
             double delta = left[i] - right[i];
-            sum += delta * delta;
+            sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);
@@ -237,23 +237,23 @@ internal static class MultimodalToolkit
         IReadOnlyList<MultimodalCandidate> population,
         ReadOnlySpan<double> position)
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         double bestDistance =
             Distance(population[0].Position, position);
 
         for (int i = 1; i < population.Count; i++)
         { // Process the current item selected by the i index.
-            double distance =
-                Distance(population[i].Position, position);
+            double distance = // Compute the computed distance once for the operations that follow.
+                Distance(population[i].Position, position); // Compute the computed distance using the operation and inputs below.
 
             if (distance < bestDistance)
             {
                 bestDistance = distance;
-                best = i;
+                best = i; // Update the best solution retained so far for the current search step.
             }
         } // Finish the current indexed update before advancing i.
 
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     public static int[] NearestIndices(
@@ -288,8 +288,8 @@ internal static class MultimodalToolkit
                 if (i == j)
                     continue;
 
-                best = Math.Min(
-                    best,
+                best = Math.Min( // Update the best solution retained so far for the current search step.
+                    best, // Pass the best solution retained so far to Min.
                     Distance(
                         population[i].Position,
                         population[j].Position));
@@ -412,21 +412,21 @@ internal static class MultimodalToolkit
         int c;
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             b =
                 available[
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         available.Length)];
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (b == a);
 
         do
-        {
+        { // Attempt the work before checking whether another pass is needed.
             c =
                 available[
                     random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                         available.Length)];
-        }
+        } // Evaluate the continuation rule after completing this attempt.
         while (c == a || c == b);
 
         double[] trial =
@@ -442,17 +442,17 @@ internal static class MultimodalToolkit
                 random.NextDouble() > crossoverProbability)
                 continue;
 
-            trial[d] =
+            trial[d] = // Write the indexed entry from the proposed trial representation into its indexed slot.
                 population[a].Position[d] +
                 differentialWeight *
                 (population[b].Position[d] -
                  population[c].Position[d]);
 
-            trial[d] =
+            trial[d] = // Write the indexed entry from the proposed trial representation into its indexed slot.
                 Math.Clamp(trial[d], lower[d], upper[d]);
         } // Finish the current indexed update before advancing d.
 
-        return trial;
+        return trial; // Return the proposed trial representation to the caller.
     }
 
     public static List<MultimodalPoint> ExtractDistinctOptima(

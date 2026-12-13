@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class RandomSourceTests
+public sealed class RandomSourceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for RandomSourceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeed_ProducesSameSequence()

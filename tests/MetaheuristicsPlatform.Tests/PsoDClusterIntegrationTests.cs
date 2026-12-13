@@ -9,7 +9,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoDClusterIntegrationTests
+public sealed class PsoDClusterIntegrationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoDClusterIntegrationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExactDCluster_RunsInsideOptimizer()
@@ -17,27 +17,27 @@ public sealed class PsoDClusterIntegrationTests
         var problem =
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    3,
-                    -5.0,
-                    5.0),
+                    3, // Size this bounded fixture to the required number of coordinates.
+                    -5.0, // Apply the same lower endpoint to every decision coordinate.
+                    5.0), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
                          i < position.Length;
                          i++)
                     { // Process the current item selected by the i index.
-                        sum +=
+                        sum += // Accumulate this contribution in the running sum.
                             position[i] *
                             position[i];
                     } // Finish the current indexed update before advancing i.
 
-                    return sum;
+                    return sum; // Return the running sum to the caller.
                 });
 
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new PsoParameters
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 20,
@@ -50,19 +50,19 @@ public sealed class PsoDClusterIntegrationTests
                 VelocityDynamics =
                     new ClercKennedyConstrictionDynamics(
                         4.10),
-                Execution =
+                Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
-                        Mode =
+                        Mode = // Select the behavior branch that this fixture is intended to exercise.
                             PsoExecutionMode.Sequential
                     } // Finish setting the selected fields before passing the constructed object onward.
-            };
+            }; // Keep the completed fixture settings together as one input.
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ParticleSwarmOptimizer();
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            optimizer.Optimize(
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 parameters, // Apply the method-specific configuration selected by the caller.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -70,12 +70,12 @@ public sealed class PsoDClusterIntegrationTests
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 42UL // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             double.IsFinite(
-                result.BestFitness));
+                result.BestFitness)); // Pass the best recorded fitness to IsFinite.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoDClusterIntegrationTests.

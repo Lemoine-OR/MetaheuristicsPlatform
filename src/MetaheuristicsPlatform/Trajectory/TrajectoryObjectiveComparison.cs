@@ -17,14 +17,14 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         double candidate, // Candidate considered by the operation.
         double reference) => // The reference objective in the comparison.
         sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize =>
                 candidate < reference,
 
             OptimizationSense.Maximize =>
                 candidate > reference,
 
-            _ =>
+            _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(sense))
         };
@@ -46,21 +46,21 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static double ComputeDegradation(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double currentObjective,
+        double currentObjective, // Receive the objective already associated with the incumbent solution.
         double candidateObjective)
-    {
+    { // Perform this calculation using local intermediate values.
         double degradation =
             sense switch
-            {
+            { // Choose an outcome according to the incoming mode or category.
                 OptimizationSense.Minimize =>
                     candidateObjective -
-                    currentObjective,
+                    currentObjective, // Use the incumbent objective as the reference being subtracted.
 
                 OptimizationSense.Maximize =>
                     currentObjective -
-                    candidateObjective,
+                    candidateObjective, // Use the proposed candidate objective as the reference being subtracted.
 
-                _ =>
+                _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(sense))
             };
@@ -68,7 +68,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         return Math.Max(
             0.0,
             degradation);
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     /// <summary>Classifies a candidate objective relative to the incumbent.</summary>
     /// <param name="sense">Direction in which objective values are compared.</param>
@@ -82,17 +82,17 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         double current) // The incumbent objective in the comparison.
     {
         if (IsBetter(
-                sense,
-                candidate,
-                current))
-        {
+                sense, // Pass the objective direction to IsBetter.
+                candidate, // Pass the candidate solution to IsBetter.
+                current)) // Pass the incumbent solution to IsBetter.
+        { // Enter the replacement path only for a better objective under the configured sense.
             return
                 TrajectoryTransitionQuality.Improving;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         if (IsEqual(
-                candidate,
-                current))
+                candidate, // Pass the candidate solution to IsEqual.
+                current)) // Pass the incumbent solution to IsEqual.
         {
             return
                 TrajectoryTransitionQuality.Equal;

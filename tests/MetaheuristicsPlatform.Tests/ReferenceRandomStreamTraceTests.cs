@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.ReferenceGrade;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ReferenceRandomStreamTraceTests
+public sealed class ReferenceRandomStreamTraceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReferenceRandomStreamTraceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DeriveSeed_IsDeterministicAcrossEquivalentTraces()

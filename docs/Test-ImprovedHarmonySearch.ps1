@@ -28,13 +28,13 @@ if ([version][string]$version.version -lt [version]"0.56.0") { # Check the repos
 } # Continue only for a repository version supported by this check.
 
 $requiredFiles =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ImprovedHarmonySearchOptimizer.cs",
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\ImprovedHarmonySearchParameters.cs",
         "tests\MetaheuristicsPlatform.Tests\ImprovedHarmonySearchTests.cs",
         "benchmarks\MetaheuristicsPlatform.Benchmarks\ImprovedHarmonySearchBenchmarks.cs",
         "docs\pages\algorithms\improved-harmony-search-mahdavi-fesanghary-damangir-2007.md"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
@@ -80,7 +80,7 @@ foreach ($formulaMarker in @(
     "Math.Log(",
     "MinimumPitchAdjustmentBandwidth /",
     "MaximumPitchAdjustmentBandwidth"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $parameters.Contains($formulaMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Improved Harmony Search validation: schedule marker '$formulaMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -93,7 +93,7 @@ foreach ($testMarker in @(
     "MaximizationUsesObjectiveSenseSymmetrically",
     "SameSeedProducesSameResult",
     "FactoryCreatesImprovedHarmonySearchAndCanonicalHsRemainsDistinct"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Improved Harmony Search validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -104,13 +104,13 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $ihs =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "improved-harmony-search-mahdavi-fesanghary-damangir-2007"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($ihs.Count -ne 1) { # Check the number of matching entries before using the result.
     throw "Improved Harmony Search validation: public catalog identity must occur exactly once." # Fail when the result count does not meet the contract.
@@ -129,26 +129,26 @@ if (-not ([string]$ihs[0].update).Contains("\begin{aligned}")) { # Check that th
 } # Continue only after the expected content has been found.
 
 $canonical =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "harmony-search-geem-kim-loganathan-2001"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($canonical.Count -ne 1) { # Check the number of matching entries before using the result.
     throw "Improved Harmony Search validation: canonical 2001 HS identity must remain exactly once." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
 $ghs =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "global-best-harmony-search-omran-mahdavi-2008"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($ghs.Count -ne 1) { # Check the number of matching entries before using the result.
     throw "Improved Harmony Search validation: GHS must remain a separate public identity." # Fail when the result count does not meet the contract.
@@ -194,6 +194,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Improved Harmony Search validation passed: Mahdavi-Fesanghary-Damangir 2007 PAR/bw schedules executable; HS and GHS remain separate identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -19,7 +19,7 @@ public sealed class NsgaIIOptimizer :
             Name = "NSGA-II",
             Acronym = "NSGA-II",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -47,21 +47,21 @@ public sealed class NsgaIIOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
-        List<MoCandidate> population =
-            MultiobjectiveToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MoCandidate> population = // Compute the parent population once for the operations that follow.
+            MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         MultiobjectiveToolkit.SortFronts(
-            population,
+            population, // Pass the parent population to SortFronts.
             problem.ObjectiveSenses);
 
         double mutationProbability =
@@ -69,7 +69,7 @@ public sealed class NsgaIIOptimizer :
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -83,27 +83,27 @@ public sealed class NsgaIIOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate firstParent =
                     MultiobjectiveToolkit.Tournament(
-                        population,
-                        random);
+                        population, // Pass the parent population to Tournament.
+                        random); // Pass the caller's random stream to Tournament.
 
                 MoCandidate secondParent =
                     MultiobjectiveToolkit.Tournament(
-                        population,
-                        random);
+                        population, // Pass the parent population to Tournament.
+                        random); // Pass the caller's random stream to Tournament.
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild(
                         firstParent.Position,
                         secondParent.Position,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability,
                         parameters.CrossoverDistributionIndex);
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
                     parameters.MutationDistributionIndex);
 
@@ -111,9 +111,9 @@ public sealed class NsgaIIOptimizer :
 
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations));
+                        ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
             List<MoCandidate> combined =
@@ -124,19 +124,19 @@ public sealed class NsgaIIOptimizer :
             combined.AddRange(population);
             combined.AddRange(offspring);
 
-            population =
+            population = // Update the parent population for the current search step.
                 MultiobjectiveToolkit.NsgaEnvironmentalSelection(
                     combined,
-                    parameters.PopulationSize,
+                    parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     problem.ObjectiveSenses);
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
-                population,
+                population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up NsgaIIOptimizer.

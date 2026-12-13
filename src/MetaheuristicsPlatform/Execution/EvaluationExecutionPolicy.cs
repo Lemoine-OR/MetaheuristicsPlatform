@@ -31,7 +31,7 @@ public static class EvaluationExecutionPolicy
         options.Validate();
 
         return options.Mode switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             EvaluationExecutionMode.Sequential => false,
             EvaluationExecutionMode.Parallel => true,
             EvaluationExecutionMode.Auto =>
@@ -40,7 +40,7 @@ public static class EvaluationExecutionPolicy
                     representationDimension,
                     characteristics,
                     processorCount),
-            _ => throw new ArgumentOutOfRangeException()
+            _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
     }
 
@@ -70,7 +70,7 @@ public static class EvaluationExecutionPolicy
             Math.Max(1, representationDimension);
 
         return characteristics.CostHint switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             EvaluationCostHint.VeryHeavy =>
                 candidateCount >= 2,
 
@@ -81,7 +81,7 @@ public static class EvaluationExecutionPolicy
                 candidateCount >=
                     Math.Max(8, processorCount) &&
                 work >=
-                    Math.Max(
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         512L,
                         64L * processorCount),
 
@@ -93,7 +93,7 @@ public static class EvaluationExecutionPolicy
                     work,
                     processorCount),
 
-            _ => false
+            _ => false // Use this fallback for modes that have no more specific branch.
         };
     }
 
@@ -104,12 +104,12 @@ public static class EvaluationExecutionPolicy
         int processorCount)
     {
         int minimumCandidates =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 16,
                 2 * processorCount);
 
         long minimumWork =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1_024L,
                 160L * processorCount);
 

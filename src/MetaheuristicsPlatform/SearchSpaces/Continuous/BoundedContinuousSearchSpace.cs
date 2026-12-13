@@ -36,8 +36,8 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
         for (int i = 0; i < lowerBounds.Count; i++)
         { // Process the current item selected by the i index.
-            double lower = lowerBounds[i];
-            double upper = upperBounds[i];
+            double lower = lowerBounds[i]; // Read the lower bound from the relevant indexed position.
+            double upper = upperBounds[i]; // Read the upper bound from the relevant indexed position.
 
             if (!double.IsFinite(lower))
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -73,7 +73,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
     /// <summary>Creates a search space using the same bounds in every dimension.</summary>
     public static BoundedContinuousSearchSpace Uniform( // Creates a search space using the same bounds in every dimension.
-        int dimension,
+        int dimension, // Use the coordinate count of the representation processed by this operation.
         double lowerBound,
         double upperBound)
     {
@@ -82,8 +82,8 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
             throw new ArgumentOutOfRangeException(nameof(dimension));
         } // Continue into the operation only when the guard permits it.
 
-        double[] lower = new double[dimension];
-        double[] upper = new double[dimension];
+        double[] lower = new double[dimension]; // Allocate storage for the lower bound before filling its entries.
+        double[] upper = new double[dimension]; // Allocate storage for the upper bound before filling its entries.
         Array.Fill(lower, lowerBound);
         Array.Fill(upper, upperBound);
 
@@ -107,8 +107,8 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.
-            double lower = _lowerBounds[i];
-            double upper = _upperBounds[i];
+            double lower = _lowerBounds[i]; // Read the lower bound from the relevant indexed position.
+            double upper = _upperBounds[i]; // Read the upper bound from the relevant indexed position.
             destination[i] = lower + ((upper - lower) * random.NextDouble());
         } // Finish the current indexed update before advancing i.
     } // End the sampling operation with the resulting value or output slots.
@@ -118,7 +118,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     {
         if (position.Length != _lowerBounds.Length)
         {
-            return false;
+            return false; // Report that the tested input shape does not satisfy this predicate.
         }
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.

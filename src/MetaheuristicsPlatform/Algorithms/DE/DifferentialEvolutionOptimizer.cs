@@ -75,7 +75,7 @@ public sealed class DifferentialEvolutionOptimizer :
         if (problem is not
             ISpanContinuousOptimizationProblem continuousProblem)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "The high-performance continuous DE requires " +
                 "ISpanContinuousOptimizationProblem.");
         } // Continue into the operation only when the guard permits it.
@@ -94,29 +94,29 @@ public sealed class DifferentialEvolutionOptimizer :
 
         var buffers =
             new DePopulationBuffers(
-                populationSize,
-                dimension);
+                populationSize, // Pass the active population size to DePopulationBuffers.
+                dimension); // Pass the number of decision coordinates to DePopulationBuffers.
 
         var randomStreams =
             new DeTargetRandomStreams(
-                populationSize,
+                populationSize, // Pass the active population size to DeTargetRandomStreams.
                 runtimeOptions.Seed,
                 runtimeOptions.RandomSourceFactory);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
                 runtimeOptions,
-                callback,
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
             new DeIterationState(
-                populationSize,
-                dimension,
+                populationSize, // Capture the active population size in the state snapshot.
+                dimension, // Capture the number of decision coordinates in the state snapshot.
                 parameters.MutationStrategy,
                 parameters.CrossoverStrategy,
                 AcceptedTrials: 0);
@@ -124,22 +124,22 @@ public sealed class DifferentialEvolutionOptimizer :
         context.Start(state); // Publish the initial state before advancing the search.
 
         InitializePopulation(
-            buffers,
-            continuousProblem.SearchSpace,
+            buffers, // Use the search workspace when building the requested state or component.
+            continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
             parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
-            randomStreams,
+            randomStreams, // Use the indexed random streams for this run when building the requested state or component.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         EvaluatePopulation( // Evaluate the selected population buffer before committing any selection decisions.
-            continuousProblem,
+            continuousProblem, // Supply the problem definition to the evaluation operation.
             parameters.EvaluationExecution, // Use the caller's scheduling policy for objective evaluation.
-            buffers,
+            buffers, // Supply the search workspace to the evaluation operation.
             useTrialPopulation: false, // Select the parent buffer for initial evaluation or publication.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
-            context,
-            buffers,
+            context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
+            buffers, // Pass the search workspace to CommitPopulationEvaluations.
             useTrialPopulation: false); // Select the parent buffer for initial evaluation or publication.
 
         StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -163,36 +163,36 @@ public sealed class DifferentialEvolutionOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             BuildTrialPopulation( // Construct trial vectors while leaving the parent generation available for every donor lookup.
-                buffers,
-                continuousProblem.SearchSpace,
-                parameters,
-                randomStreams,
+                buffers, // Pass the storage that separates current candidates from generation work.
+                continuousProblem.SearchSpace, // Use the dimension and bounds from the checked continuous problem contract.
+                parameters, // Pass the method-specific settings to BuildTrialPopulation.
+                randomStreams, // Pass the indexed random streams for this run to BuildTrialPopulation.
                 bestIndex,
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             EvaluatePopulation( // Evaluate the selected population buffer before committing any selection decisions.
-                continuousProblem,
+                continuousProblem, // Supply the problem definition to the evaluation operation.
                 parameters.EvaluationExecution, // Use the caller's scheduling policy for objective evaluation.
-                buffers,
+                buffers, // Supply the search workspace to the evaluation operation.
                 useTrialPopulation: true, // Select the trial buffer rather than the incumbent parents.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
-                context,
-                buffers,
+                context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
+                buffers, // Pass the search workspace to CommitPopulationEvaluations.
                 useTrialPopulation: true); // Select the trial buffer rather than the incumbent parents.
 
             int accepted =
                 SelectGeneration(
-                    buffers,
+                    buffers, // Pass the storage that separates current candidates from generation work.
                     problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                     parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new DeIterationState(
-                    populationSize,
-                    dimension,
+                    populationSize, // Capture the active population size in the state snapshot.
+                    dimension, // Capture the number of decision coordinates in the state snapshot.
                     parameters.MutationStrategy,
                     parameters.CrossoverStrategy,
                     accepted);
@@ -201,7 +201,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
-            stop =
+            stop = // Update the checkpoint decision for the current search step.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
@@ -215,19 +215,19 @@ public sealed class DifferentialEvolutionOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
     private static void InitializePopulation(
-        DePopulationBuffers buffers,
-        IBoundedContinuousSearchSpace searchSpace,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         DeExecutionOptions execution,
         DeTargetRandomStreams randomStreams,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Prepare the state consumed by the first search update.
         DeRangeExecutor.ForTargets(
-            buffers.PopulationSize,
-            buffers.Dimension,
+            buffers.PopulationSize, // Pass the configured population size to ForTargets.
+            buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
             {
-                for (int target = start;
+                for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
                      target++)
                 { // Process the current item selected by the target index.
@@ -242,18 +242,18 @@ public sealed class DifferentialEvolutionOptimizer :
     private static void EvaluatePopulation(
         ISpanContinuousOptimizationProblem problem,
         EvaluationExecutionOptions execution,
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool useTrialPopulation,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         EvaluationExecutor.ForCandidates(
-            buffers.PopulationSize,
-            buffers.Dimension,
+            buffers.PopulationSize, // Pass the configured population size to ForCandidates.
+            buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             problem.EvaluationCharacteristics,
             execution,
             (start, end) =>
             {
-                for (int target = start;
+                for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
                      target++)
                 { // Process the current item selected by the target index.
@@ -262,21 +262,21 @@ public sealed class DifferentialEvolutionOptimizer :
                             ? buffers.GetTrialVectorReadOnly(target)
                             : buffers.GetVectorReadOnly(target);
 
-                    double fitness =
-                        problem.Evaluate(
+                    double fitness = // Compute the fitness data once for the operations that follow.
+                        problem.Evaluate( // Compute the fitness data using the operation and inputs below.
                             vector);
 
                     if (useTrialPopulation)
                     {
                         buffers.SetTrialFitness(
-                            target,
-                            fitness);
+                            target, // Supply the target candidate index to the evaluation operation.
+                            fitness); // Supply the fitness data to the evaluation operation.
                     }
                     else
                     { // Handle the complementary case after the preceding condition failed.
                         buffers.SetFitness(
-                            target,
-                            fitness);
+                            target, // Supply the target candidate index to the evaluation operation.
+                            fitness); // Supply the fitness data to the evaluation operation.
                     }
                 } // Finish the current indexed update before advancing target.
             },
@@ -285,7 +285,7 @@ public sealed class DifferentialEvolutionOptimizer :
 
     private static void CommitPopulationEvaluations(
         OptimizationContext<double[]> context,
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         bool useTrialPopulation)
     {
         ReadOnlySpan<double> fitness =
@@ -293,7 +293,7 @@ public sealed class DifferentialEvolutionOptimizer :
                 ? buffers.TrialFitness
                 : buffers.Fitness;
 
-        for (int target = 0;
+        for (int target = 0; // Index this pass using the configured population size as its boundary.
              target < buffers.PopulationSize;
              target++)
         { // Process the current item selected by the target index.
@@ -332,41 +332,41 @@ public sealed class DifferentialEvolutionOptimizer :
         } // Continue into the operation only when the guard permits it.
 
         int bestIndex = 0;
-        double best = fitness[0];
+        double best = fitness[0]; // Read the best solution retained so far from the relevant indexed position.
 
         for (int i = 1;
              i < fitness.Length;
              i++)
         { // Process the current item selected by the i index.
-            double candidate =
+            double candidate = // Read the candidate solution from the relevant indexed position.
                 fitness[i];
 
             if (sense.IsBetter(
-                    candidate,
-                    best))
-            {
-                best =
+                    candidate, // Pass the candidate solution to IsBetter.
+                    best)) // Pass the best solution retained so far to IsBetter.
+            { // Enter the replacement path only for a better objective under the configured sense.
+                best = // Update the best solution retained so far for the current search step.
                     candidate;
 
                 bestIndex =
                     i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         return bestIndex;
     }
 
     private static void BuildTrialPopulation(
-        DePopulationBuffers buffers,
-        IBoundedContinuousSearchSpace searchSpace,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         DifferentialEvolutionParameters parameters,
         DeTargetRandomStreams randomStreams,
         int bestIndex,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     {
         DeRangeExecutor.ForTargets(
-            buffers.PopulationSize,
-            buffers.Dimension,
+            buffers.PopulationSize, // Pass the configured population size to ForTargets.
+            buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             parameters.VariationExecution, // Use the caller's variation scheduling policy for movement or selection.
             (start, end) =>
             {
@@ -376,60 +376,60 @@ public sealed class DifferentialEvolutionOptimizer :
                 ReadOnlySpan<double> upper =
                     searchSpace.UpperBounds;
 
-                for (int target = start;
+                for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
                      target++)
                 { // Process the current item selected by the target index.
                     IRandomSource random = // Resolve the random source used by the operations that follow.
-                        randomStreams.Get(
-                            target);
+                        randomStreams.Get( // Compute the caller's random stream using the operation and inputs below.
+                            target); // Pass the target candidate index to Get.
 
-                    Span<double> trial =
-                        buffers.GetTrialVector(
-                            target);
+                    Span<double> trial = // Compute the proposed trial representation once for the operations that follow.
+                        buffers.GetTrialVector( // Compute the proposed trial representation using the operation and inputs below.
+                            target); // Pass the target candidate index to GetTrialVector.
 
-                    ReadOnlySpan<double> current =
-                        buffers.GetVectorReadOnly(
-                            target);
+                    ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
+                        buffers.GetVectorReadOnly( // Compute the incumbent solution using the operation and inputs below.
+                            target); // Pass the target candidate index to GetVectorReadOnly.
 
                     switch (parameters.CrossoverStrategy)
-                    {
+                    { // Dispatch the work using the requested mode or representation.
                         case DeCrossoverStrategy.Binomial:
                             BuildBinomialTrial(
-                                buffers,
-                                target,
+                                buffers, // Pass the storage that separates current candidates from generation work.
+                                target, // Pass the target candidate index to BuildBinomialTrial.
                                 bestIndex,
-                                current,
-                                trial,
-                                lower,
-                                upper,
-                                parameters,
-                                random);
+                                current, // Pass the incumbent solution to BuildBinomialTrial.
+                                trial, // Pass the proposed trial representation to BuildBinomialTrial.
+                                lower, // Pass the lower bound to BuildBinomialTrial.
+                                upper, // Pass the upper bound to BuildBinomialTrial.
+                                parameters, // Pass the method-specific settings to BuildBinomialTrial.
+                                random); // Pass the caller's random stream to BuildBinomialTrial.
                             break;
 
                         case DeCrossoverStrategy.Exponential:
                             BuildExponentialTrial(
-                                buffers,
-                                target,
+                                buffers, // Pass the storage that separates current candidates from generation work.
+                                target, // Pass the target candidate index to BuildExponentialTrial.
                                 bestIndex,
-                                current,
-                                trial,
-                                lower,
-                                upper,
-                                parameters,
-                                random);
+                                current, // Pass the incumbent solution to BuildExponentialTrial.
+                                trial, // Pass the proposed trial representation to BuildExponentialTrial.
+                                lower, // Pass the lower bound to BuildExponentialTrial.
+                                upper, // Pass the upper bound to BuildExponentialTrial.
+                                parameters, // Pass the method-specific settings to BuildExponentialTrial.
+                                random); // Pass the caller's random stream to BuildExponentialTrial.
                             break;
 
-                        default:
+                        default: // Handle values not matched by any explicit case.
                             throw new ArgumentOutOfRangeException();
-                    }
+                    } // Rejoin the common path after the selected case finishes.
                 } // Finish the current indexed update before advancing target.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     }
 
     private static void BuildBinomialTrial(
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         int target,
         int bestIndex,
         ReadOnlySpan<double> current,
@@ -441,20 +441,20 @@ public sealed class DifferentialEvolutionOptimizer :
     {
         int jRandom =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                buffers.Dimension);
+                buffers.Dimension); // Pass the number of decision coordinates to NextInt32.
 
         GetDonorIndices(
-            buffers.PopulationSize,
-            target,
+            buffers.PopulationSize, // Pass the configured population size to GetDonorIndices.
+            target, // Pass the target candidate index to GetDonorIndices.
             parameters.MutationStrategy,
-            random,
+            random, // Pass the caller's random stream to GetDonorIndices.
             out int r1,
             out int r2,
             out int r3,
             out int r4,
             out int r5);
 
-        for (int d = 0;
+        for (int d = 0; // Index this pass using the number of decision coordinates as its boundary.
              d < buffers.Dimension;
              d++)
         { // Process the current item selected by the d index.
@@ -466,8 +466,8 @@ public sealed class DifferentialEvolutionOptimizer :
             double value =
                 fromMutant
                     ? MutantComponent(
-                        buffers,
-                        target,
+                        buffers, // Pass the search workspace to MutantComponent.
+                        target, // Pass the target candidate index to MutantComponent.
                         bestIndex,
                         d,
                         r1,
@@ -475,10 +475,10 @@ public sealed class DifferentialEvolutionOptimizer :
                         r3,
                         r4,
                         r5,
-                        parameters)
+                        parameters) // Pass the method-specific settings to MutantComponent.
                     : current[d];
 
-            trial[d] =
+            trial[d] = // Write the indexed entry from the proposed trial representation into its indexed slot.
                 HandleBoundary(
                     value,
                     lower[d],
@@ -488,7 +488,7 @@ public sealed class DifferentialEvolutionOptimizer :
     }
 
     private static void BuildExponentialTrial(
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         int target,
         int bestIndex,
         ReadOnlySpan<double> current,
@@ -499,13 +499,13 @@ public sealed class DifferentialEvolutionOptimizer :
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         current.CopyTo(
-            trial);
+            trial); // Pass the proposed trial representation to CopyTo.
 
         GetDonorIndices(
-            buffers.PopulationSize,
-            target,
+            buffers.PopulationSize, // Pass the configured population size to GetDonorIndices.
+            target, // Pass the target candidate index to GetDonorIndices.
             parameters.MutationStrategy,
-            random,
+            random, // Pass the caller's random stream to GetDonorIndices.
             out int r1,
             out int r2,
             out int r3,
@@ -514,7 +514,7 @@ public sealed class DifferentialEvolutionOptimizer :
 
         int startDimension =
             random.NextInt32( // Select an integer index using the supplied random stream and bounds.
-                buffers.Dimension);
+                buffers.Dimension); // Pass the number of decision coordinates to NextInt32.
 
         int length = 1;
 
@@ -540,8 +540,8 @@ public sealed class DifferentialEvolutionOptimizer :
 
             double value =
                 MutantComponent(
-                    buffers,
-                    target,
+                    buffers, // Pass the search workspace to MutantComponent.
+                    target, // Pass the target candidate index to MutantComponent.
                     bestIndex,
                     d,
                     r1,
@@ -549,9 +549,9 @@ public sealed class DifferentialEvolutionOptimizer :
                     r3,
                     r4,
                     r5,
-                    parameters);
+                    parameters); // Pass the method-specific settings to MutantComponent.
 
-            trial[d] =
+            trial[d] = // Write the indexed entry from the proposed trial representation into its indexed slot.
                 HandleBoundary(
                     value,
                     lower[d],
@@ -561,7 +561,7 @@ public sealed class DifferentialEvolutionOptimizer :
     }
 
     private static void GetDonorIndices(
-        int populationSize,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int target,
         DeMutationStrategy strategy,
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -570,7 +570,7 @@ public sealed class DifferentialEvolutionOptimizer :
         out int r3,
         out int r4,
         out int r5)
-    {
+    { // Resolve the requested value from the available inputs and state.
         r4 = -1;
         r5 = -1;
 
@@ -579,8 +579,8 @@ public sealed class DifferentialEvolutionOptimizer :
         {
             DeDistinctIndexSampler.Sample5(
                 random, // Continue sampling from the stream supplied by the caller.
-                populationSize,
-                target,
+                populationSize, // Use the active population size when determining the next selection.
+                target, // Use the target candidate index when determining the next selection.
                 out r1,
                 out r2,
                 out r3,
@@ -592,18 +592,18 @@ public sealed class DifferentialEvolutionOptimizer :
 
         DeDistinctIndexSampler.Sample3(
             random, // Continue sampling from the stream supplied by the caller.
-            populationSize,
-            target,
+            populationSize, // Use the active population size when determining the next selection.
+            target, // Use the target candidate index when determining the next selection.
             out r1,
             out r2,
             out r3);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static double MutantComponent(
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         int target,
         int bestIndex,
-        int dimension,
+        int dimension, // Use the coordinate count of the representation processed by this operation.
         int r1,
         int r2,
         int r3,
@@ -615,7 +615,7 @@ public sealed class DifferentialEvolutionOptimizer :
             parameters.DifferentialWeight;
 
         return parameters.MutationStrategy switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             DeMutationStrategy.Rand1 =>
                 Component(buffers, r1, dimension) +
                 f *
@@ -646,17 +646,17 @@ public sealed class DifferentialEvolutionOptimizer :
                 (Component(buffers, r4, dimension) -
                  Component(buffers, r5, dimension)),
 
-            _ =>
+            _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException()
         };
     }
 
     private static double Component(
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         int target,
-        int dimension) =>
+        int dimension) => // Use the coordinate count of the representation processed by this operation.
         buffers.GetVectorReadOnly(
-            target)[dimension];
+            target)[dimension]; // Pass the target candidate index to GetVectorReadOnly.
 
     private static double HandleBoundary(
         double value,
@@ -671,20 +671,20 @@ public sealed class DifferentialEvolutionOptimizer :
         }
 
         return handling switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             DeBoundaryHandling.Clamp =>
                 Math.Clamp( // Project the value into the lower and upper limits supplied below.
                     value,
-                    lower,
-                    upper),
+                    lower, // Pass the lower bound to Clamp.
+                    upper), // Pass the upper bound to Clamp.
 
             DeBoundaryHandling.Reflect =>
                 Reflect(
                     value,
-                    lower,
-                    upper),
+                    lower, // Pass the lower bound to Reflect.
+                    upper), // Pass the upper bound to Reflect.
 
-            _ =>
+            _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                     nameof(handling))
         };
@@ -718,50 +718,50 @@ public sealed class DifferentialEvolutionOptimizer :
     }
 
     private static int SelectGeneration(
-        DePopulationBuffers buffers,
+        DePopulationBuffers buffers, // Access the parent and trial storage through the population buffer abstraction.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         DeExecutionOptions execution,
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int accepted = 0;
 
         DeRangeExecutor.ForTargets(
-            buffers.PopulationSize,
-            buffers.Dimension,
+            buffers.PopulationSize, // Pass the configured population size to ForTargets.
+            buffers.Dimension, // Pass the number of decision coordinates to ForTargets.
             execution,
             (start, end) =>
             {
                 int localAccepted = 0;
 
-                for (int target = start;
+                for (int target = start; // Process one target candidate per pass of this generation loop.
                      target < end;
                      target++)
                 { // Process the current item selected by the target index.
-                    double trialFitness =
-                        buffers.GetTrialFitness(
-                            target);
+                    double trialFitness = // Compute the proposed fitness once for the operations that follow.
+                        buffers.GetTrialFitness( // Compute the proposed fitness using the operation and inputs below.
+                            target); // Supply the target candidate index to the evaluation operation.
 
-                    double currentFitness =
-                        buffers.GetFitness(
-                            target);
+                    double currentFitness = // Compute the current fitness once for the operations that follow.
+                        buffers.GetFitness( // Compute the current fitness using the operation and inputs below.
+                            target); // Supply the target candidate index to the evaluation operation.
 
                     if (sense.IsBetter(
-                            trialFitness,
-                            currentFitness) ||
+                            trialFitness, // Pass the proposed fitness to IsBetter.
+                            currentFitness) || // Pass the current fitness to IsBetter.
                         trialFitness ==
                             currentFitness)
-                    {
+                    { // Enter the replacement path only for a better objective under the configured sense.
                         buffers
                             .GetTrialVectorReadOnly(target)
                             .CopyTo(
                                 buffers.GetVector(target));
 
                         buffers.SetFitness(
-                            target,
-                            trialFitness);
+                            target, // Supply the target candidate index to the evaluation operation.
+                            trialFitness); // Supply the proposed fitness to the evaluation operation.
 
                         localAccepted++;
-                    }
+                    } // Keep the improvement update within the successful comparison branch.
                 } // Finish the current indexed update before advancing target.
 
                 if (localAccepted != 0)
@@ -774,5 +774,5 @@ public sealed class DifferentialEvolutionOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return accepted;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up DifferentialEvolutionOptimizer.

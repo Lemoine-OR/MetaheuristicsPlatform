@@ -24,7 +24,7 @@ function Get-InvalidDoxygenMathEscapes(
     [string]$Text) {
 
     $patterns =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             # Doxygen inline/display math delimiters must be \f$, \f[, \f].
             '\\\\f(?:\$|\[|\])',
 
@@ -32,7 +32,7 @@ function Get-InvalidDoxygenMathEscapes(
             # Two backslashes are reserved for TeX line breaks and are valid
             # only when they are not immediately starting another command.
             '\\\\(?:begin|end|min|max|argmin|argmax|mathcal|mathbb|operatorname|text|prod|sum|quad|qquad|sim|in|subseteq|supseteq|prec|ge|le|ldots|cdot|frac|sqrt)\b'
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     $found =
         New-Object System.Collections.Generic.List[string]
@@ -67,24 +67,24 @@ if (@(Get-InvalidDoxygenMathEscapes $invalidFixture).Count -lt 2) { # Check the 
 } # Continue only with the expected number of matches.
 
 $files =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Join-Path $Root "docs\mainpage.md"
     ) +
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Root "docs\pages") `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -File `
             -Filter "*.md" |
         ForEach-Object {
             $_.FullName
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
-foreach ($path in $files) {
+foreach ($path in $files) { # Process the current source or artifact path before advancing the input collection.
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
         continue
-    }
+    } # Complete the actions selected by the path existence check.
 
     $text =
         Get-DocumentationTextWithoutCodeFences `
@@ -93,7 +93,7 @@ foreach ($path in $files) {
     $invalid =
         @(Get-InvalidDoxygenMathEscapes $text)
 
-    if ($invalid.Count -ne 0) {
+    if ($invalid.Count -ne 0) { # Choose this path based on the number of matches.
         $relative =
             $path.Substring($Root.Length).TrimStart('\')
 
@@ -105,9 +105,9 @@ foreach ($path in $files) {
             ) -f
             $relative,
             (($invalid | Sort-Object -Unique) -join ", "))
-    }
-}
+    } # Complete the actions selected by the number of matches.
+} # Complete the work for the current source or artifact path before moving to the next item.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

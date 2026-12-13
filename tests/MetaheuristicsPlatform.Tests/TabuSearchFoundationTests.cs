@@ -4,11 +4,11 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class TabuSearchFoundationTests
+public sealed class TabuSearchFoundationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for TabuSearchFoundationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExpirationMemoryHonorsInclusiveTenureBoundary()
@@ -102,14 +102,14 @@ public sealed class TabuSearchFoundationTests
     public void ParametersRejectInvalidTenures()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new TabuSearchParameters { FixedTabuTenure = 0 }.Validate());
+            () => new TabuSearchParameters { FixedTabuTenure = 0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new TabuSearchParameters
+            () => new TabuSearchParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
                 RandomTenureMinimum = 5,
                 RandomTenureMaximum = 4
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -121,7 +121,7 @@ public sealed class TabuSearchFoundationTests
             deltaEvaluator: new QuadraticDeltaEvaluator(),
             memoryFactory: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(target: 2),
             new TabuSearchParameters { FixedTabuTenure = 2 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -142,7 +142,7 @@ public sealed class TabuSearchFoundationTests
             deltaEvaluator: new QuadraticDeltaEvaluator(),
             memoryFactory: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(target: 2),
             new TabuSearchParameters { FixedTabuTenure = 2 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -164,7 +164,7 @@ public sealed class TabuSearchFoundationTests
             deltaEvaluator: null,
             memoryFactory: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(target: 2),
             new TabuSearchParameters { FixedTabuTenure = 2 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -185,7 +185,7 @@ public sealed class TabuSearchFoundationTests
             memoryFactory: null,
             initialValue: 1);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new LandscapeProblem(),
             new TabuSearchParameters { FixedTabuTenure = 2 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -204,13 +204,13 @@ public sealed class TabuSearchFoundationTests
             deltaEvaluator: new QuadraticDeltaEvaluator(),
             memoryFactory: _ => new AlwaysTabuMemory<int>());
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(target: 2),
             new TabuSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 FixedTabuTenure = 2,
                 AspirationCriterionKind = TabuAspirationCriterionKind.BestSoFar
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -227,13 +227,13 @@ public sealed class TabuSearchFoundationTests
             deltaEvaluator: new QuadraticDeltaEvaluator(),
             memoryFactory: _ => new AlwaysTabuMemory<int>());
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(target: 2),
             new TabuSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 FixedTabuTenure = 2,
                 AspirationCriterionKind = TabuAspirationCriterionKind.None
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(10),
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -250,7 +250,7 @@ public sealed class TabuSearchFoundationTests
             deltaEvaluator: new QuadraticDeltaEvaluator(target: 3),
             memoryFactory: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(target: 3),
             new TabuSearchParameters { FixedTabuTenure = 2 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -341,15 +341,15 @@ public sealed class TabuSearchFoundationTests
         public int CaptureUndo(in int solution, in StepMove move) => solution;
 
         public void Apply(ref int solution, in StepMove move)
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++;
-            solution += move.Delta;
-        }
+            solution += move.Delta; // Accumulate this contribution in the solution representation.
+        } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in StepMove move, in int undo)
         {
             UndoCount++;
-            solution = undo;
+            solution = undo; // Update the solution representation for the current search step.
         }
     } // End the fixture scope for CountingMoveOperator.
 
@@ -357,7 +357,7 @@ public sealed class TabuSearchFoundationTests
         ITabuAttributeProvider<int, StepMove, int>
     { // Keep scenario setup and checks for LineAttributeProvider together.
         public int GetCandidateAttribute(in int solution, in StepMove move) =>
-            solution + move.Delta;
+            solution + move.Delta; // Include the solution representation as an additive contribution.
 
         public int GetAttributeToForbid(in int solution, in StepMove move) =>
             solution;
@@ -380,15 +380,15 @@ public sealed class TabuSearchFoundationTests
         public QuadraticDeltaEvaluator(int target = 2) => _target = target;
 
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
             out double candidateObjective)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate = solution + move.Delta;
-            candidateObjective = (candidate - _target) * (double)(candidate - _target);
+            candidateObjective = (candidate - _target) * (double)(candidate - _target); // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
     private sealed class LandscapeProblem : IOptimizationProblem<int>
@@ -396,13 +396,13 @@ public sealed class TabuSearchFoundationTests
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => Landscape(solution);
         public static double Landscape(int x) => x switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             -1 => 4.0,
             0 => 3.0,
             1 => 0.0,
             2 => 2.0,
             3 => -1.0,
-            _ => 10.0 + Math.Abs(x)
+            _ => 10.0 + Math.Abs(x) // Use this fallback for modes that have no more specific branch.
         };
     } // End the fixture scope for LandscapeProblem.
 
@@ -410,14 +410,14 @@ public sealed class TabuSearchFoundationTests
         IMoveObjectiveDeltaEvaluator<int, StepMove>
     { // Keep scenario setup and checks for LandscapeDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
             out double candidateObjective)
-        {
-            candidateObjective = LandscapeProblem.Landscape(solution + move.Delta);
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = LandscapeProblem.Landscape(solution + move.Delta); // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for LandscapeDeltaEvaluator.
 
     private sealed class AlwaysTabuMemory<T> : ITabuMemory<T>

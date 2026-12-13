@@ -47,11 +47,11 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
     public int GetTenure( // Selects the tenure for a tabu registration.
         in TabuTenureContext context, // Move and trajectory information available to the policy.
         IRandomSource random) // Run-owned source available for randomized tenure.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return random.NextInt32(
             MinimumTenure,
             MaximumTenure + 1);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up UniformRandomTabuTenurePolicy.

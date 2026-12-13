@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Algorithms.SA;
 
@@ -80,17 +80,17 @@ public sealed class SimulatedAnnealingOptimizer<
     { // Establish the initial state of SimulatedAnnealingOptimizer.
         _initialSolutionGenerator =
             initialSolutionGenerator ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(initialSolutionGenerator));
 
         _neighborhood =
             neighborhood ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(neighborhood));
 
         _moveOperator =
             moveOperator ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(moveOperator));
 
         _deltaEvaluator =
@@ -118,7 +118,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -172,17 +172,17 @@ public sealed class SimulatedAnnealingOptimizer<
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<TSolution>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<TSolution>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<TSolution>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<TSolution>.
+                options, // Pass the configured execution controls to OptimizationContext<TSolution>.
+                callback, // Pass the progress observer to OptimizationContext<TSolution>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         // Start the trajectory from a point drawn using the stream owned by this run.
-        TSolution solution =
-            _initialSolutionGenerator.Create(
-                problem,
+        TSolution solution = // Compute the solution representation once for the operations that follow.
+            _initialSolutionGenerator.Create( // Compute the solution representation using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
         double temperature =
@@ -190,7 +190,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
         var acceptancePolicy =
             new MetropolisAcceptancePolicy(
-                temperature);
+                temperature); // Pass the current temperature to MetropolisAcceptancePolicy.
 
         ISimulatedAnnealingCoolingSchedule coolingSchedule =
             parameters.CreateCoolingSchedule();
@@ -215,7 +215,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 (
                     in TSolution candidate) =>
                     problem.Evaluate(
-                        candidate),
+                        candidate), // Supply the candidate solution to the evaluation operation.
                 acceptancePolicy,
                 _deltaEvaluator);
 
@@ -233,7 +233,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     double.NaN,
                 BestObjective:
                     problem.Sense.WorstValue(),
-                Temperature:
+                Temperature: // Capture the current temperature in the state snapshot.
                     temperature,
                 TemperatureLevel:
                     temperatureLevel,
@@ -259,16 +259,16 @@ public sealed class SimulatedAnnealingOptimizer<
         context.Start(
             initialState);
 
-        double currentObjective =
+        double currentObjective = // Compute the incumbent objective once for the operations that follow.
             context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
-                solution,
+                solution, // Supply the solution representation to the evaluation operation.
                 initialState);
 
-        SimulatedAnnealingState state =
-            CreateState(
-                currentObjective,
+        SimulatedAnnealingState state = // Compute the current algorithm state once for the operations that follow.
+            CreateState( // Compute the current algorithm state using the operation and inputs below.
+                currentObjective, // Record the current incumbent objective in the progress snapshot.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                temperature,
+                temperature, // Capture the current temperature in the state snapshot.
                 temperatureLevel,
                 transitionsInLevel,
                 in statistics,
@@ -294,7 +294,7 @@ public sealed class SimulatedAnnealingOptimizer<
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             if (!_neighborhood.TrySampleMove(
-                    in solution,
+                    in solution, // Use the solution representation when determining the next selection.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     out TMove move))
             {
@@ -303,9 +303,9 @@ public sealed class SimulatedAnnealingOptimizer<
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState(
-                        currentObjective,
+                        currentObjective, // Record the current incumbent objective in the progress snapshot.
                         context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                        temperature,
+                        temperature, // Capture the current temperature in the state snapshot.
                         temperatureLevel,
                         transitionsInLevel,
                         in statistics,
@@ -322,7 +322,7 @@ public sealed class SimulatedAnnealingOptimizer<
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
                 }
 
-                stop =
+                stop = // Update the checkpoint decision for the current search step.
                     context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
@@ -342,12 +342,12 @@ public sealed class SimulatedAnnealingOptimizer<
 
             // Use one temperature throughout a level and publish cooling only after its last step.
             acceptancePolicy.SetTemperature(
-                temperature);
+                temperature); // Pass the current temperature to SetTemperature.
 
-            TrajectoryStepResult step =
-                executor.Execute(
-                    ref solution,
-                    currentObjective,
+            TrajectoryStepResult step = // Compute the size of the proposed update once for the operations that follow.
+                executor.Execute( // Compute the size of the proposed update using the operation and inputs below.
+                    ref solution, // Pass the solution representation to Execute.
+                    currentObjective, // Pass the incumbent objective to Execute.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                     in move,
                     transitionIndex,
@@ -357,22 +357,22 @@ public sealed class SimulatedAnnealingOptimizer<
 
             // Account for candidate evaluations before publishing the new trajectory snapshot.
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
-                context,
-                solutionCloner,
-                in solution,
-                in step);
+                context, // Pass the context carrying run state and services to RegisterVisitedStep.
+                solutionCloner, // Pass the solution snapshot policy to RegisterVisitedStep.
+                in solution, // Pass the solution representation to RegisterVisitedStep.
+                in step); // Pass the size of the proposed update to RegisterVisitedStep.
 
-            currentObjective =
+            currentObjective = // Update the incumbent objective for the current search step.
                 step.ResultingObjective;
 
             statistics.Record(
-                in step);
+                in step); // Pass the size of the proposed update to Record.
 
             if (collectCoolingLevelStatistics)
             {
                 // Sample the occupied state, so a rejection contributes the retained objective.
                 coolingLevelStatistics.Record(
-                    currentObjective);
+                    currentObjective); // Pass the incumbent objective to Record.
             }
 
             transitionsInLevel++;
@@ -393,7 +393,7 @@ public sealed class SimulatedAnnealingOptimizer<
                             statistics.Accepted,
                         InitialTemperature:
                             parameters.InitialTemperature,
-                        CurrentTemperature:
+                        CurrentTemperature: // Pass the current temperature to SimulatedAnnealingCoolingContext.
                             temperature)
                     { // Supply the configuration values before the constructed object is used.
                         LevelAttemptedTransitions =
@@ -428,8 +428,8 @@ public sealed class SimulatedAnnealingOptimizer<
                 } // Keep the validation failure inside the guard condition.
 
                 // Clamp the validated schedule output to the configured minimum.
-                temperature =
-                    Math.Max(
+                temperature = // Update the current temperature for the current search step.
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         nextTemperature,
                         parameters.MinimumTemperature);
 
@@ -444,9 +444,9 @@ public sealed class SimulatedAnnealingOptimizer<
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState(
-                    currentObjective,
+                    currentObjective, // Record the current incumbent objective in the progress snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
-                    temperature,
+                    temperature, // Capture the current temperature in the state snapshot.
                     temperatureLevel,
                     transitionsInLevel,
                     in statistics,
@@ -454,7 +454,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
             // Report the completed transition before testing termination conditions.
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                currentObjective,
+                currentObjective, // Record the current incumbent objective in the progress snapshot.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             if (parameters.StopAtMinimumTemperature &&
@@ -469,7 +469,7 @@ public sealed class SimulatedAnnealingOptimizer<
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
             }
 
-            stop =
+            stop = // Update the checkpoint decision for the current search step.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
@@ -485,7 +485,7 @@ public sealed class SimulatedAnnealingOptimizer<
 
     // Capture the current trajectory point and the context-owned best point in one snapshot.
     private static SimulatedAnnealingState CreateState(
-        double currentObjective,
+        double currentObjective, // Receive the objective already associated with the incumbent solution.
         double bestObjective,
         double temperature,
         long temperatureLevel,

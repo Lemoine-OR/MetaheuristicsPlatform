@@ -126,7 +126,7 @@ public sealed class EvaluationPipelineMetrics :
     /// <returns>A snapshot of the latency histogram.</returns>
     public EvaluationLatencyHistogramSnapshot // Copies the accumulated total evaluation latency distribution.
         GetTotalLatencyHistogram()
-    {
+    { // Resolve the requested value from the available inputs and state.
         long[] copy =
             new long[HistogramBucketCount];
 
@@ -141,11 +141,11 @@ public sealed class EvaluationPipelineMetrics :
 
         return new EvaluationLatencyHistogramSnapshot(
             copy);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Clears the accumulated instrumentation counters and timing data.</summary>
     public void Reset() // Clears the accumulated instrumentation counters and timing data.
-    {
+    { // Remove prior operation state before it can affect subsequent work.
         Interlocked.Exchange(
             ref _evaluationCount,
             0);
@@ -202,11 +202,11 @@ public sealed class EvaluationPipelineMetrics :
                 ref _totalLatencyBuckets[i],
                 0);
         } // Finish the current indexed update before advancing i.
-    }
+    } // Complete the reset before another operation uses this state.
 
     private static int GetHistogramBucket(
         long ticks)
-    {
+    { // Resolve the requested value from the available inputs and state.
         ulong value =
             (ulong)Math.Max(
                 1L,
@@ -219,5 +219,5 @@ public sealed class EvaluationPipelineMetrics :
         return Math.Min(
             HistogramBucketCount - 1,
             bucket);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EvaluationPipelineMetrics.

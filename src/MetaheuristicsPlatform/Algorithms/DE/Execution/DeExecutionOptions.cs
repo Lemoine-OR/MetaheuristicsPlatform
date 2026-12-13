@@ -68,7 +68,7 @@ public sealed class DeExecutionOptions
         }
 
         return Mode switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             DeExecutionMode.Sequential =>
                 false,
 
@@ -78,14 +78,14 @@ public sealed class DeExecutionOptions
             DeExecutionMode.Auto =>
                 MinimumParallelWork > 0
                     ? (long)populationSize *
-                        dimension >=
+                        dimension >= // Use the number of decision coordinates in the multiplicative term.
                         MinimumParallelWork
                     : DeAutoExecutionPolicy.ShouldParallelize(
-                        populationSize,
-                        dimension,
+                        populationSize, // Pass the active population size to ShouldParallelize.
+                        dimension, // Pass the number of decision coordinates to ShouldParallelize.
                         Environment.ProcessorCount),
 
-            _ =>
+            _ => // Use this fallback for modes that have no more specific branch.
                 throw new ArgumentOutOfRangeException()
         };
     }

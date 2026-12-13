@@ -72,14 +72,14 @@ public static class SpeciesPartitioner // Groups particles into species using a 
         if (left.Length != right.Length)
             throw new ArgumentException("Species positions must have the same dimension.");
 
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int d = 0; d < left.Length; d++) // Visit each element of left in index order.
         { // Process the current item selected by the d index.
             double delta = left[d] - right[d];
-            sum += delta * delta;
+            sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing d.
 
-        return sum;
+        return sum; // Return the running sum to the caller.
     }
 } // End the scope of the members that make up SpeciesPartitioner.

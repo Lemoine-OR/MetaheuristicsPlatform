@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Social; // Bring the algorithm famil
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoSocialDescriptorTests
+public sealed class PsoSocialDescriptorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoSocialDescriptorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void FipsDescriptor_ContainsOriginalDoi()
@@ -15,8 +15,8 @@ public sealed class PsoSocialDescriptorTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             fips.Descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1109/TEVC.2004.826074");
     } // End the scenario after all assertions have been evaluated.
 

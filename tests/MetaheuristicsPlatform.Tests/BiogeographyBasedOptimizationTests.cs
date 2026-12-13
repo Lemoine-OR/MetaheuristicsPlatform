@@ -7,12 +7,12 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class BBOScientificTests
+public sealed class BBOScientificTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BBOScientificTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorAndFactoryUseCanonicalScientificIdentity()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new BiogeographyBasedOptimizationOptimizer();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -21,22 +21,22 @@ public sealed class BBOScientificTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1109/TEVC.2008.919004");
 
         Assert.NotNull( // Require construction or lookup to return an instance for the scenario.
             MetaheuristicFactory.Create<BiogeographyBasedOptimizationOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.BiogeographyBasedOptimization));
+                MetaheuristicAlgorithmIds.BiogeographyBasedOptimization)); // Use the stable identifier associated with the concrete type expected by this test.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run(12345UL);
 
-        OptimizationResult<double[]> second =
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run(12345UL);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -64,11 +64,11 @@ public sealed class BBOScientificTests
                 CreateSphere(4),
                 new BiogeographyBasedOptimizationParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 6,
+                    PopulationSize = 6, // Fix the initial population size for this scenario.
                     EliteCount = 2,
-                    MaximumIterations = 1,
+                    MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                     MaximumMutationRate = 0.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
@@ -92,11 +92,11 @@ public sealed class BBOScientificTests
                 CreateLinearMaximizationProblem(4),
                 new BiogeographyBasedOptimizationParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 6,
+                    PopulationSize = 6, // Fix the initial population size for this scenario.
                     EliteCount = 2,
-                    MaximumIterations = 1,
+                    MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                     MaximumMutationRate = 0.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 91UL }, // Control the input random stream so repeated runs can be compared.
@@ -111,20 +111,20 @@ public sealed class BBOScientificTests
     public void InvalidScientificControlsAreRejected()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () =>
-                new BiogeographyBasedOptimizationParameters { PopulationSize = 2 }.Validate());
+            () => // Defer the invalid call until the assertion can observe its exception.
+                new BiogeographyBasedOptimizationParameters { PopulationSize = 2 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> Run(ulong seed) =>
+    private static OptimizationResult<double[]> Run(ulong seed) => // Run the fixture with a caller-selected seed to make controlled comparisons possible.
         new BiogeographyBasedOptimizationOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new BiogeographyBasedOptimizationParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 6,
+                    PopulationSize = 6, // Fix the initial population size for this scenario.
                     EliteCount = 2,
-                    MaximumIterations = 2,
+                    MaximumIterations = 2, // Bound the number of search updates this fixture can run.
                     MaximumMutationRate = 0.0
-                },
+                }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = seed }, // Control the input random stream so repeated runs can be compared.
@@ -135,9 +135,9 @@ public sealed class BBOScientificTests
         int dimension) => // Size the constructed representation for this many coordinates.
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -5.0,
-                5.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -5.0, // Apply the same lower endpoint to every decision coordinate.
+                5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
             static x => x[0]);
 
@@ -145,30 +145,30 @@ public sealed class BBOScientificTests
         int dimension) => // Size the constructed representation for this many coordinates.
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -5.0,
-                5.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -5.0, // Apply the same lower endpoint to every decision coordinate.
+                5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static double Sphere(
-        ReadOnlySpan<double> x)
+    private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
+        ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
-            sum += x[i] * x[i];
+            sum += x[i] * x[i]; // Accumulate this contribution in the running sum.
 
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion :
+    private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

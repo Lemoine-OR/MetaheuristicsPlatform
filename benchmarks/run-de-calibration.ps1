@@ -16,7 +16,7 @@ $root =
         $PSScriptRoot
 
 $project =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $PSScriptRoot `
         "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"
 
@@ -24,7 +24,7 @@ $timestamp =
     Get-Date -Format "yyyyMMdd-HHmmss"
 
 $report =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $PSScriptRoot `
         "Reports\DeCalibration\$timestamp"
 
@@ -49,11 +49,11 @@ $filters =
         }
 
         "All" {
-            @(
+            @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 "*DeVariationCrossoverBenchmarks*",
                 "*DeVariationShapeSensitivityBenchmarks*",
                 "*DeEndToEndCalibrationBenchmarks*"
-            )
+            ) # Finish collecting the inputs for the next operation.
         }
     }
 
@@ -73,17 +73,17 @@ try {
     }
 
     $artifacts =
-        Join-Path `
+        Join-Path <# Resolve the path from the specified base and child location. #> `
             $root `
             "BenchmarkDotNet.Artifacts\results"
 
-    if (Test-Path $artifacts) {
-        Copy-Item `
-            -Path (Join-Path $artifacts "*De*") `
+    if (Test-Path $artifacts) { # Choose this path based on the path existence check.
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
+            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> `
             -Destination $report `
             -Force `
             -ErrorAction SilentlyContinue
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         (Join-Path $report "machine.txt"),

@@ -305,9 +305,9 @@ internal static class V1PublicApiSurface
     private static string EscapeValue(object? value)
     {
         if (value is null)
-        {
+        { // Handle the path where no optional value is available.
             return "null";
-        }
+        } // Keep the missing-value handling separate from the common path.
 
         var text =
             Convert.ToString(value, CultureInfo.InvariantCulture) ??

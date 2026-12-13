@@ -6,12 +6,12 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ScatterSearchTests
+public sealed class ScatterSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ScatterSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdIsCanonicalAndCatalogReady()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new QueueDiversification(0, 1, 5, 10),
                 static subset =>
@@ -38,22 +38,22 @@ public sealed class ScatterSearchTests
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
-        var population =
+        var population = // Allocate storage for the parent population before filling its entries.
             new[]
             { // List the values in the order expected by the receiving operation.
-                Point(0),
-                Point(1),
-                Point(2),
-                Point(10),
-                Point(11)
-            };
+                Point(0), // Compute the parent population using the operation and inputs below.
+                Point(1), // Compute the parent population using the operation and inputs below.
+                Point(2), // Compute the parent population using the operation and inputs below.
+                Point(10), // Compute the parent population using the operation and inputs below.
+                Point(11) // Compute the parent population using the operation and inputs below.
+            }; // Complete the ordered fixture data before the next operation.
 
         var referenceSet =
             new List<ScatterSearchReferencePoint<int>>();
 
         updater.Initialize(
             referenceSet,
-            population,
+            population, // Use the parent population when building the requested state or component.
             referenceSetSize: 3,
             qualityReferenceSetSize: 2,
             new AbsoluteDistance(),
@@ -78,7 +78,7 @@ public sealed class ScatterSearchTests
                 new ScatterSearchReferencePoint<int>(0, 0, false),
                 new ScatterSearchReferencePoint<int>(1, 1, false),
                 new ScatterSearchReferencePoint<int>(2, 2, true)
-            };
+            }; // Complete the ordered fixture data before the next operation.
 
         IReadOnlyList<ScatterSearchSubset<int>> subsets =
             generator.Generate(referenceSet);
@@ -193,7 +193,7 @@ public sealed class ScatterSearchTests
                     return new[] { Average(subset) };
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ScatterSearchOptimizer<int>(
                 diversification,
                 improvement,
@@ -202,18 +202,18 @@ public sealed class ScatterSearchTests
                 combination,
                 new AbsoluteDistance());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new MinProblem(),
                 new ScatterSearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     DiversificationPopulationSize = 4,
                     ReferenceSetSize = 3,
                     QualityReferenceSetSize = 2,
-                    MaximumIterations = 3
-                },
+                    MaximumIterations = 3 // Bound the number of search updates this fixture can run.
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(100),
+                new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Contains("diversify", trace);
@@ -225,24 +225,24 @@ public sealed class ScatterSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableReferenceSetTerminatesWithoutBurningMaximumIterations()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new QueueDiversification(0, 2, 8, 10),
                 static subset =>
                     new[] { 100 + Average(subset) });
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new MinProblem(),
                 new ScatterSearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     DiversificationPopulationSize = 4,
                     ReferenceSetSize = 3,
                     QualityReferenceSetSize = 2,
-                    MaximumIterations = 50
-                },
+                    MaximumIterations = 50 // Bound the number of search updates this fixture can run.
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(100),
+                new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -288,7 +288,7 @@ public sealed class ScatterSearchTests
                         candidate.Value = 1000;
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ScatterSearchOptimizer<MutableBox>(
                 diversification,
                 improvement,
@@ -304,10 +304,10 @@ public sealed class ScatterSearchTests
                 DiversificationPopulationSize = 3,
                 ReferenceSetSize = 2,
                 QualityReferenceSetSize = 1,
-                MaximumIterations = 1
-            },
+                MaximumIterations = 1 // Bound the number of search updates this fixture can run.
+            }, // Keep the completed fixture settings together as one input.
             new BoxCloner(),
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         // The original object handed to diversification must never become a RefSet alias.
@@ -323,7 +323,7 @@ public sealed class ScatterSearchTests
                 DiversificationPopulationSize = 1,
                 ReferenceSetSize = 2,
                 QualityReferenceSetSize = 1
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
@@ -331,7 +331,7 @@ public sealed class ScatterSearchTests
                 DiversificationPopulationSize = 10,
                 ReferenceSetSize = 4,
                 QualityReferenceSetSize = 4
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ScatterSearchParameters
@@ -339,8 +339,8 @@ public sealed class ScatterSearchTests
                 DiversificationPopulationSize = 10,
                 ReferenceSetSize = 4,
                 QualityReferenceSetSize = 2,
-                MaximumIterations = 0
-            }.Validate());
+                MaximumIterations = 0 // Bound the number of search updates this fixture can run.
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -349,18 +349,18 @@ public sealed class ScatterSearchTests
         var updater =
             new ClassicalScatterSearchReferenceSetUpdateMethod<int>();
 
-        var population =
+        var population = // Allocate storage for the parent population before filling its entries.
             new[]
             { // List the values in the order expected by the receiving operation.
-                Point(0),
-                Point(1),
-                Point(2)
-            };
+                Point(0), // Compute the parent population using the operation and inputs below.
+                Point(1), // Compute the parent population using the operation and inputs below.
+                Point(2) // Compute the parent population using the operation and inputs below.
+            }; // Complete the ordered fixture data before the next operation.
 
         Assert.Throws<InvalidOperationException>(() =>
             updater.Initialize(
                 new List<ScatterSearchReferencePoint<int>>(),
-                population,
+                population, // Use the parent population when building the requested state or component.
                 2,
                 1,
                 new NonFiniteDistance(),
@@ -410,7 +410,7 @@ public sealed class ScatterSearchTests
 
         public QueueDiversification(
             params int[] values) =>
-            _values =
+            _values = // Update the coordinate values for the current search step.
                 new Queue<int>(values);
 
         public int Generate(
@@ -430,7 +430,7 @@ public sealed class ScatterSearchTests
             params int[] values)
         { // Establish the initial state of TraceDiversification.
             _trace = trace;
-            _values =
+            _values = // Update the coordinate values for the current search step.
                 new Queue<int>(values);
         } // Complete TraceDiversification construction after its initialization steps.
 
@@ -453,7 +453,7 @@ public sealed class ScatterSearchTests
             _trace = trace;
 
         public void Improve(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -515,7 +515,7 @@ public sealed class ScatterSearchTests
 
         public BoxDiversification(
             params MutableBox[] values) =>
-            _values =
+            _values = // Update the coordinate values for the current search step.
                 new Queue<MutableBox>(values);
 
         public MutableBox Generate(

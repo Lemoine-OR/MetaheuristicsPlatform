@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class CallbackTests
+public sealed class CallbackTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CallbackTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ConvergenceTrace_RecordsOnlySelectedEvents()
@@ -17,14 +17,14 @@ public sealed class CallbackTests
             SolutionModel = MetaheuristicSolutionModel.SingleSolution, // Identify this search by its one active solution trajectory.
             Families = MetaheuristicFamily.Other,
             SearchSpaces = SearchSpaceKind.Continuous
-        };
+        }; // Keep the completed fixture settings together as one input.
 
         var trace = new ConvergenceTraceCallback<double>(
             OptimizationCallbackEvents.BestImproved |
             OptimizationCallbackEvents.Completed);
 
         var context = new OptimizationContext<double>(
-            descriptor,
+            descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
             new ScalarProblem(),
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(1),
@@ -35,7 +35,7 @@ public sealed class CallbackTests
         context.Evaluate(3.0);
         context.CompleteIteration();
 
-        StoppingDecision decision = context.EvaluateStopping();
+        StoppingDecision decision = context.EvaluateStopping(); // Compute the checkpoint decision once for the operations that follow.
         context.Complete(decision);
 
         IReadOnlyList<ConvergencePoint> points = trace.GetSnapshot();

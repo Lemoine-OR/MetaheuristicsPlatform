@@ -15,7 +15,7 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
         Name = "PESA-II",
         Acronym = "PESA-II",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Evolutionary,
+        Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
         Mechanisms = MetaheuristicMechanism.Adaptive,
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -36,14 +36,14 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
+        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
         List<MoCandidate> archive = new();
         foreach (MoCandidate candidate in population)
             MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
-        for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
+        for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             List<MoCandidate> next = new(parameters.PopulationSize);
@@ -58,10 +58,10 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
                 next.Add(evaluated);
                 MultiobjectiveToolkit.InsertGridArchive(archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
             } // Return to the condition before attempting another pass.
-            population = next;
+            population = next; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumGenerations, seed);
+            evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up PesaIIOptimizer.

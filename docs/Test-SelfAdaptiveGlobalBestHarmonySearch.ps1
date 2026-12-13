@@ -28,14 +28,14 @@ if ([version][string]$version.version -lt [version]"0.58.0") { # Check the repos
 } # Continue only for a repository version supported by this check.
 
 $requiredFiles =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchOptimizer.cs",
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchParameters.cs",
         "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\SelfAdaptiveGlobalBestHarmonySearchState.cs",
         "tests\MetaheuristicsPlatform.Tests\SelfAdaptiveGlobalBestHarmonySearchTests.cs",
         "benchmarks\MetaheuristicsPlatform.Benchmarks\SelfAdaptiveGlobalBestHarmonySearchBenchmarks.cs",
         "docs\pages\algorithms\self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010.md"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative) -PathType Leaf)) { # Check that the required path exists before accessing it.
@@ -103,7 +103,7 @@ foreach ($constantMarker in @(
     "LearningPeriod { get; init; } = 100",
     "MinimumPitchAdjustmentBandwidth { get; init; } = 0.0005",
     "MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $parameters.Contains($constantMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "SGHS validation: canonical setting marker '$constantMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -120,7 +120,7 @@ foreach ($testMarker in @(
     "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
     "SameSeedProducesSameResult",
     "FactoryCreatesFourDistinctHarmonySearchIdentities"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "SGHS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -150,14 +150,14 @@ foreach ($identity in @(
     "global-best-harmony-search-omran-mahdavi-2008",
     "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
     "novel-global-harmony-search-zou-gao-wu-li-2010"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $matches =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $catalog.algorithms |
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq $identity
             } # Finish matching the requested catalog identity.
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if ($matches.Count -ne 1) { # Check the number of matching entries before using the result.
         throw "SGHS validation: identity '$identity' must occur exactly once." # Fail when the result count does not meet the contract.
@@ -165,7 +165,7 @@ foreach ($identity in @(
 }
 
 $sghs =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
@@ -220,6 +220,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "SGHS validation passed: Pan-Suganthan-Tasgetiren-Liang 2010 adaptive HMCR/PAR learning, piecewise BW and corresponding-coordinate global-best pitch executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

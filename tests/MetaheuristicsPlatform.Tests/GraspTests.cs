@@ -8,7 +8,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class GraspTests
+public sealed class GraspTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GraspTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaZeroKeepsOnlyGreedyBestCandidateForMinimizationScore()
@@ -102,7 +102,7 @@ public sealed class GraspTests
                 new AlwaysReplaceRandomSource(),
                 alpha: 0.2,
                 maximumConstructionSteps: 10,
-                TestContext.Current.CancellationToken));
+                TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Construct.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -118,25 +118,25 @@ public sealed class GraspTests
                 new AlwaysReplaceRandomSource(),
                 alpha: 0.2,
                 maximumConstructionSteps: 10,
-                TestContext.Current.CancellationToken));
+                TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Construct.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void GraspOptimizerComposesConstructionAndReusableLocalSearch()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspOptimizer<int>(
                 new FixedConstructionProcedure(5),
                 new TargetLocalSearchProcedure());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new DistanceProblem(),
                 new GraspParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MaximumIterations = 3,
+                    MaximumIterations = 3, // Bound the number of search updates this fixture can run.
                     Alpha = 0.2
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -150,16 +150,16 @@ public sealed class GraspTests
     public void GraspParametersRejectInvalidValues()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspParameters { MaximumIterations = 0 }.Validate());
+            new GraspParameters { MaximumIterations = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspParameters { Alpha = -0.01 }.Validate());
+            new GraspParameters { Alpha = -0.01 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspParameters { Alpha = 1.01 }.Validate());
+            new GraspParameters { Alpha = 1.01 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspParameters { MaximumConstructionSteps = 0 }.Validate());
+            new GraspParameters { MaximumConstructionSteps = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -180,7 +180,7 @@ public sealed class GraspTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorCarriesCanonicalFeoResendeReference()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GraspOptimizer<int>(
                 new FixedConstructionProcedure(5),
                 new TargetLocalSearchProcedure());
@@ -191,7 +191,7 @@ public sealed class GraspTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
+            reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == "10.1007/BF01096763");
     } // End the scenario after all assertions have been evaluated.
 
@@ -219,7 +219,7 @@ public sealed class GraspTests
 
             if (_index <= 3)
             {
-                candidate = _index;
+                candidate = _index; // Update the candidate solution for the current search step.
                 return true;
             }
 
@@ -253,26 +253,26 @@ public sealed class GraspTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution != 0;
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public double EvaluateGreedyScore(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int candidate,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             candidate;
 
         public void ApplyCandidate(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate,
-            IOptimizationProblem<int> problem) =>
-            solution = candidate;
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
+            solution = candidate; // Update the solution representation for the current search step.
     } // End the fixture scope for OneStepConstructionModel.
 
     private sealed class AdaptiveTargetConstructionModel :
@@ -288,29 +288,29 @@ public sealed class GraspTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution >= 5;
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public double EvaluateGreedyScore(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int candidate,
-            IOptimizationProblem<int> problem)
+            IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
         {
             ScoreCalls++;
             return Math.Abs(5 - (solution + candidate));
         }
 
         public void ApplyCandidate(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate,
-            IOptimizationProblem<int> problem) =>
-            solution += candidate;
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
+            solution += candidate; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for AdaptiveTargetConstructionModel.
 
     private sealed class NonFiniteConstructionModel :
@@ -324,27 +324,27 @@ public sealed class GraspTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             false;
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public double EvaluateGreedyScore(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int candidate,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             double.NaN;
 
         public void ApplyCandidate(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate,
-            IOptimizationProblem<int> problem)
-        {
-        }
+            IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
+        { // Apply the proposed operation to the supplied candidate or state.
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for NonFiniteConstructionModel.
 
     private sealed class EmptyConstructionModel :
@@ -358,27 +358,27 @@ public sealed class GraspTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             false;
 
         public EmptyCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public double EvaluateGreedyScore(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int candidate,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             0.0;
 
         public void ApplyCandidate(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int candidate,
-            IOptimizationProblem<int> problem)
-        {
-        }
+            IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
+        { // Apply the proposed operation to the supplied candidate or state.
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for EmptyConstructionModel.
 
     private sealed class FixedConstructionProcedure :
@@ -388,7 +388,7 @@ public sealed class GraspTests
 
         public FixedConstructionProcedure(int solution)
         { // Establish the initial state of FixedConstructionProcedure.
-            _solution = solution;
+            _solution = solution; // Update the solution representation for the current search step.
         } // Complete FixedConstructionProcedure construction after its initialization steps.
 
         public GraspConstructionResult<int> Construct(
@@ -404,28 +404,28 @@ public sealed class GraspTests
         ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for TargetLocalSearchProcedure together.
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         {
             solution = 10;
-            double fitness = context.Evaluate(solution);
+            double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
             return new LocalSearchProcedureResult(
-                fitness,
+                fitness, // Pass the fitness data to LocalSearchProcedureResult.
                 acceptedMoves: 1,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("TargetLocalSearch"));
         }
     } // End the fixture scope for TargetLocalSearchProcedure.
 
-    private sealed class NeverStoppingCriterion : IStoppingCriterion
+    private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

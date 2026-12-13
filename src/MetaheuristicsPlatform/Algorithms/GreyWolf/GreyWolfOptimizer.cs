@@ -56,7 +56,7 @@ public sealed class GreyWolfOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "GWO requires ISpanContinuousOptimizationProblem.");
 
         IBoundedContinuousSearchSpace searchSpace =
@@ -78,8 +78,8 @@ public sealed class GreyWolfOptimizer :
         double[][] next =
             new double[n][];
 
-        double[] objectives =
-            new double[n];
+        double[] objectives = // Allocate storage for the objective coordinates before filling its entries.
+            new double[n]; // Allocate the array that will hold the objective coordinates.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
@@ -93,11 +93,11 @@ public sealed class GreyWolfOptimizer :
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state =
@@ -118,7 +118,7 @@ public sealed class GreyWolfOptimizer :
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 wolves[i]);
 
-            objectives[i] =
+            objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     wolves[i],
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -132,7 +132,7 @@ public sealed class GreyWolfOptimizer :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        for (int iteration = 1;
+        for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
              iteration++)
         { // Process the current item selected by the iteration index.
@@ -140,7 +140,7 @@ public sealed class GreyWolfOptimizer :
 
             int[] leaders =
                 BestThree(
-                    objectives,
+                    objectives, // Pass the objective coordinates to BestThree.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             double[] alpha =
@@ -168,9 +168,9 @@ public sealed class GreyWolfOptimizer :
                     GreyWolfOptimizerPhase.Search,
                     n,
                     a,
-                    objectives[leaders[0]],
-                    objectives[leaders[1]],
-                    objectives[leaders[2]]);
+                    objectives[leaders[0]], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    objectives[leaders[1]], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    objectives[leaders[2]]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
@@ -215,7 +215,7 @@ public sealed class GreyWolfOptimizer :
 
                 RequireFinite(nextObjective);
 
-                objectives[i] =
+                objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     nextObjective;
 
                 StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -230,18 +230,18 @@ public sealed class GreyWolfOptimizer :
 
             leaders =
                 BestThree(
-                    objectives,
+                    objectives, // Pass the objective coordinates to BestThree.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 new GreyWolfOptimizerState(
-                    iteration,
+                    iteration, // Capture the current iteration index in the state snapshot.
                     GreyWolfOptimizerPhase.CompletedIteration,
                     n,
                     a,
-                    objectives[leaders[0]],
-                    objectives[leaders[1]],
-                    objectives[leaders[2]]);
+                    objectives[leaders[0]], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    objectives[leaders[1]], // Capture the indexed entry from the objective coordinates in the state snapshot.
+                    objectives[leaders[2]]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
                 state.AlphaFitness,
@@ -275,10 +275,10 @@ public sealed class GreyWolfOptimizer :
         double coefficientC =
             2.0 * r2;
 
-        double distance =
-            Math.Abs(
+        double distance = // Compute the computed distance once for the operations that follow.
+            Math.Abs( // Compute the computed distance using the operation and inputs below.
                 (coefficientC * leader) -
-                current);
+                current); // Use the incumbent solution as the reference being subtracted.
 
         return
             leader -
@@ -321,7 +321,7 @@ public sealed class GreyWolfOptimizer :
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "GWO requires finite objective values.");

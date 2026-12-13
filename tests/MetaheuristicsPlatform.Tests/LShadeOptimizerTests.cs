@@ -7,21 +7,21 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class LShadeOptimizerTests
+public sealed class LShadeOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run(
-                seed: 20260814UL,
-                DeExecutionMode.Sequential,
+                seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
-        OptimizationResult<double[]> second =
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run(
-                seed: 20260814UL,
-                DeExecutionMode.Sequential,
+                seed: 20260814UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -38,13 +38,13 @@ public sealed class LShadeOptimizerTests
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(
-                seed: 987654321UL,
-                DeExecutionMode.Sequential,
+                seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
         OptimizationResult<double[]> parallel =
             Run(
-                seed: 987654321UL,
+                seed: 987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel);
 
@@ -71,22 +71,22 @@ public sealed class LShadeOptimizerTests
                         VariationExecution =
                             new DeExecutionOptions
                             { // Supply the configuration values before the constructed object is used.
-                                Mode =
+                                Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
                             }, // Finish setting the selected fields before passing the constructed object onward.
                         EvaluationExecution =
-                            new EvaluationExecutionOptions
+                            new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                             { // Supply the configuration values before the constructed object is used.
-                                Mode =
+                                Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     EvaluationExecutionMode.Sequential
                             } // Finish setting the selected fields before passing the constructed object onward.
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(50),
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -113,8 +113,8 @@ public sealed class LShadeOptimizerTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1109/CEC.2014.6900380");
     } // End the scenario after all assertions have been evaluated.
 
@@ -123,7 +123,7 @@ public sealed class LShadeOptimizerTests
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode)
     {
-        return new LShadeOptimizer()
+        return new LShadeOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new LShadeParameters
@@ -133,22 +133,22 @@ public sealed class LShadeOptimizerTests
                     VariationExecution =
                         new DeExecutionOptions
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = variationMode,
+                            Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4
                         }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution =
-                        new EvaluationExecutionOptions
+                        new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = evaluationMode,
+                            Mode = evaluationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4
                         } // Finish setting the selected fields before passing the constructed object onward.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
@@ -157,24 +157,24 @@ public sealed class LShadeOptimizerTests
         CreateSphereProblem() =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                16,
-                -5.12,
-                5.12),
+                16, // Size this bounded fixture to the required number of coordinates.
+                -5.12, // Apply the same lower endpoint to every decision coordinate.
+                5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;
                      i < position.Length;
                      i++)
                 { // Process the current item selected by the i index.
-                    sum +=
+                    sum += // Accumulate this contribution in the running sum.
                         position[i] *
                         position[i];
                 } // Finish the current indexed update before advancing i.
 
-                return sum;
+                return sum; // Return the running sum to the caller.
             },
             supportsParallelEvaluation: true,
             evaluationCostHint:

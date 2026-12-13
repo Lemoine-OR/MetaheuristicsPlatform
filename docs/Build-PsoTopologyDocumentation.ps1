@@ -17,9 +17,9 @@ function Write-Utf8(
 
     $directory = Split-Path -Parent $Path
 
-    if ($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
@@ -55,15 +55,15 @@ New-Item `
     -Path $componentDirectory |
     Out-Null
 
-Copy-Item `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "pso-topology-catalog.json") `
+    -Destination (Join-Path $Site "pso-topology-catalog.json") <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
-foreach ($entry in $entries) {
+foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $status =
         switch ([string]$entry.publishedStatus) {
             "published-exact" { "published exact" }
@@ -107,15 +107,15 @@ foreach ($entry in $entries) {
                 " &middot; DOI: <code>" +
                 (Html ([string]$reference.doi)) +
                 "</code>"
-        }
+        } # Complete the actions selected by whether the required text is present.
 
         $referenceLines.Add($line)
     }
 
     $references =
-        if ($referenceLines.Count -eq 0) {
+        if ($referenceLines.Count -eq 0) { # Choose this path based on the number of matches.
             "User-defined extension; no publication identity is claimed."
-        }
+        } # Complete the actions selected by the number of matches.
         else {
             $referenceLines -join "<br>"
         }
@@ -136,7 +136,7 @@ foreach ($entry in $entries) {
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
 "@)
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $page = @"
 <!doctype html>
@@ -217,8 +217,8 @@ $componentsMarker =
 if ($homeContent.Contains(
     "components/pso-communication-topologies.html")) {
     # Idempotent no-op.
-}
-elseif ($homeContent.Contains($componentsMarker)) {
+} # Complete the actions selected by the expected content check.
+elseif ($homeContent.Contains($componentsMarker)) { # Choose this path based on the expected content check.
     $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
@@ -235,7 +235,7 @@ elseif ($homeContent.Contains($componentsMarker)) {
         $homeContent.Insert(
             $insertAt,
             "`n" + $homeCard)
-}
+} # Complete the actions selected by the expected content check.
 else {
     if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
         throw "PSO topology documentation: unable to inject Scientific components." # Report the missing marker so the affected input can be identified.
@@ -289,7 +289,7 @@ if (-not $psoContent.Contains(
             $psoSection + "`n</main>")
 
     Write-Utf8 $psoPath $psoContent
-}
+} # Complete the actions selected by the expected content check.
 
 Write-Host (
     "PSO topology documentation generated: {0} implemented topology classes." -f

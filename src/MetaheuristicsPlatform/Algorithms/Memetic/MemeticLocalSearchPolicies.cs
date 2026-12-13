@@ -202,7 +202,7 @@ public sealed class TopFractionMemeticLocalSearchPolicy :
         IRandomSource random) // Run-owned random source available to the operation.
     {
         int selected =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (int)Math.Ceiling(
                     context.OffspringCount *
@@ -286,7 +286,7 @@ public sealed class StagnationAdaptiveMemeticLocalSearchPolicy :
         IRandomSource random) // Run-owned random source available to the operation.
     {
         double pressure =
-            Math.Min(
+            Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 1.0,
                 (double)context.ConsecutiveNonImprovingGenerations /
                 StagnationWindow);

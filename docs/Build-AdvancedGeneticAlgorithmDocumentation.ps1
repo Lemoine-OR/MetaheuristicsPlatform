@@ -14,9 +14,9 @@ function Html([string]$Value) { # Encode data before inserting it into HTML.
 function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $Path
 
-    if($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
@@ -42,15 +42,15 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
-Copy-Item `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "advanced-genetic-algorithm-catalog.json") `
+    -Destination (Join-Path $Site "advanced-genetic-algorithm-catalog.json") <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
-foreach($entry in @($catalog.entries)) {
+foreach($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $model =
         if([string]$entry.formulaMode -eq "math") {
             '<div class="math">\[' +
@@ -72,7 +72,7 @@ $model
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
 "@)
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $referenceLines =
     New-Object System.Collections.Generic.List[string]
@@ -159,8 +159,8 @@ $componentsMarker =
 if($homeContent.Contains(
     "components/advanced-genetic-algorithm-operators.html")) {
     # Idempotent.
-}
-elseif($homeContent.Contains($componentsMarker)) {
+} # Complete the actions selected by the expected content check.
+elseif($homeContent.Contains($componentsMarker)) { # Choose this path based on the expected content check.
     $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
@@ -177,7 +177,7 @@ elseif($homeContent.Contains($componentsMarker)) {
         $homeContent.Insert(
             $insertAt,
             "`n" + $homeCard)
-}
+} # Complete the actions selected by the expected content check.
 else {
     throw "Advanced Genetic Algorithm documentation: Scientific components section is missing."
 }
@@ -230,10 +230,10 @@ if(-not $algorithmHtml.Contains(
         $algorithmHtml.Insert(
             $sectionIndex,
             $linkBlock + "`n")
-}
+} # Complete the actions selected by the expected content check.
 
 Write-Utf8 $algorithmPath $algorithmHtml
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Advanced Genetic Algorithm documentation generated: 18 implemented, 1 reviewed/deferred." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

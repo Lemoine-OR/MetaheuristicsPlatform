@@ -24,7 +24,7 @@ $implementedCount=@($catalog.entries|Where-Object { [string]$_.status -eq "imple
 $deferredCount=@($catalog.entries|Where-Object { [string]$_.status -ne "implemented" }).Count
 
 $cards=New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
-foreach($entry in @($catalog.entries)){
+foreach($entry in @($catalog.entries)){ # Process the current catalog entry before advancing the input collection.
     $f=Html([string]$entry.formula)
     $fh=switch([string]$entry.formulaMode){
         "math" {'<div class="math">\['+$f+'\]</div>'}
@@ -33,7 +33,7 @@ foreach($entry in @($catalog.entries)){
     }
     $badge=if([string]$entry.status -eq "implemented"){"implemented"}else{"reviewed / deferred"}
     $cards.Add("<div class='card'><h3>$(Html([string]$entry.name)) <span class='badge'>$badge</span></h3><div class='meta'>$(Html([string]$entry.kind))</div>$fh<span class='id'>$(Html([string]$entry.id))</span></div>")
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $page=@"
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -53,9 +53,9 @@ Write-Utf8File (Join-Path $componentDirectory "acceptance-based-trajectory-metho
 
 $homePath=Join-Path $Site "index.html" # Locate the generated home page before inspecting or updating its links.
 $homeContent=[System.IO.File]::ReadAllText($homePath,[System.Text.Encoding]::UTF8)
-if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.html")){
+if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.html")){ # Choose this path based on the expected content check.
     $marker='<h2 id="components">Scientific components</h2>'
-    if($homeContent.Contains($marker)){
+    if($homeContent.Contains($marker)){ # Choose this path based on the expected content check.
         $g=$homeContent.IndexOf('<div class="grid">',$homeContent.IndexOf($marker))
         if($g-lt 0){throw "Scientific-components grid missing."}
         $at=$g+'<div class="grid">'.Length
@@ -63,21 +63,21 @@ if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.ht
         $homeContent=$homeContent.Insert($at,"`n"+$card)
     }else{throw "Scientific components marker missing."}
     Write-Utf8File $homePath $homeContent
-}
+} # Complete the actions selected by the expected content check.
 
 foreach($id in @(
     "great-deluge-dueck-1993",
     "record-to-record-travel-dueck-1993",
     "late-acceptance-hill-climbing-burke-bykov-2017",
     "demon-based-acceptance-talbi-2009"
-)){
+)){ # Finish collecting the input list before processing its entries.
     $algorithmPath=Join-Path $Site ("algorithms\"+$id+".html")
     $algorithmContent=[System.IO.File]::ReadAllText($algorithmPath,[System.Text.Encoding]::UTF8)
-    if(-not $algorithmContent.Contains("components/acceptance-based-trajectory-methods.html")){
+    if(-not $algorithmContent.Contains("components/acceptance-based-trajectory-methods.html")){ # Choose this path based on the expected content check.
         $section='<div class="section"><h2>Acceptance-family catalog</h2><p><a href="../components/acceptance-based-trajectory-methods.html"><strong>Open the acceptance-based trajectory method catalog</strong></a></p></div>'
         $algorithmContent=$algorithmContent.Replace("</main>",$section+"`n</main>")
         Write-Utf8File $algorithmPath $algorithmContent
-    }
-}
+    } # Complete the actions selected by the expected content check.
+} # Complete the work for the current stable identifier before moving to the next item.
 
 Write-Host "Acceptance-based trajectory component documentation generated: $implementedCount implemented, $deferredCount reviewed/deferred." -ForegroundColor Green

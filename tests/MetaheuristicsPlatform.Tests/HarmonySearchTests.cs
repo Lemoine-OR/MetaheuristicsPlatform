@@ -8,12 +8,12 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class HarmonySearchTests
+public sealed class HarmonySearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for HarmonySearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesCanonicalStableIdPrimaryDoiAndOtherFamily()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new HarmonySearchOptimizer();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -26,8 +26,8 @@ public sealed class HarmonySearchTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1177/003754970107600201");
     } // End the scenario after all assertions have been evaluated.
 
@@ -39,12 +39,12 @@ public sealed class HarmonySearchTests
                 CreateSphere(3),
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    HarmonyMemorySize = 4,
+                    HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 1,
                     HarmonyMemoryConsiderationRate = 1.0,
                     PitchAdjustmentRate = 0.0,
                     PitchAdjustmentBandwidth = 0.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
@@ -72,9 +72,9 @@ public sealed class HarmonySearchTests
                 CreateSphere(2),
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    HarmonyMemorySize = 5,
+                    HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 10
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(3),
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
@@ -103,11 +103,11 @@ public sealed class HarmonySearchTests
                     OptimizationSense.Maximize),
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    HarmonyMemorySize = 3,
+                    HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 4,
                     HarmonyMemoryConsiderationRate = 0.0,
                     PitchAdjustmentRate = 0.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 31UL }, // Control the input random stream so repeated runs can be compared.
@@ -131,12 +131,12 @@ public sealed class HarmonySearchTests
                 CreateSphere(5),
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    HarmonyMemorySize = 4,
+                    HarmonyMemorySize = 4, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 8,
                     HarmonyMemoryConsiderationRate = 0.0,
                     PitchAdjustmentRate = 1.0,
                     PitchAdjustmentBandwidth = 100.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 41UL }, // Control the input random stream so repeated runs can be compared.
@@ -155,11 +155,11 @@ public sealed class HarmonySearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
-            RunDeterministic();
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
-        OptimizationResult<double[]> second =
-            RunDeterministic();
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -178,32 +178,32 @@ public sealed class HarmonySearchTests
     public void InvalidParametersAreRejected()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    HarmonyMemorySize = 0
-                }.Validate());
+                    HarmonyMemorySize = 0 // Fix the number of retained harmonies in the fixture.
+                }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemoryConsiderationRate = 1.01
-                }.Validate());
+                }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     PitchAdjustmentRate = -0.01
-                }.Validate());
+                }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new HarmonySearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     PitchAdjustmentBandwidth = -1.0
-                }.Validate());
+                }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -217,17 +217,17 @@ public sealed class HarmonySearchTests
             optimizer);
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> RunDeterministic() =>
+    private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new HarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new HarmonySearchParameters
             { // Supply the configuration values before the constructed object is used.
-                HarmonyMemorySize = 8,
+                HarmonyMemorySize = 8, // Fix the number of retained harmonies in the fixture.
                 MaximumImprovisations = 20,
                 HarmonyMemoryConsiderationRate = 0.9,
                 PitchAdjustmentRate = 0.3,
                 PitchAdjustmentBandwidth = 0.1
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
@@ -238,9 +238,9 @@ public sealed class HarmonySearchTests
         CreateLinearProblem(OptimizationSense sense) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                1,
-                -10.0,
-                10.0),
+                1, // Size this bounded fixture to the required number of coordinates.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             sense,
             static x => x[0]);
 
@@ -248,20 +248,20 @@ public sealed class HarmonySearchTests
         CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -5.0,
-                5.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -5.0, // Apply the same lower endpoint to every decision coordinate.
+                5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static double Sphere(
-        ReadOnlySpan<double> x)
+    private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
+        ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
-            sum +=
+            sum += // Accumulate this contribution in the running sum.
                 x[i] *
                 x[i];
         } // Finish the current indexed update before advancing i.
@@ -269,13 +269,13 @@ public sealed class HarmonySearchTests
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion :
+    private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(

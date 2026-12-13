@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root `
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> `
         "docs\pages\algorithms\bandit-aos-fialho-da-costa-schoenauer-sebag-2010.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.

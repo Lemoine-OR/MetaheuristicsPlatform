@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Algorithms.Constructive;
 
@@ -32,7 +32,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
     { // Establish the initial state of GreedyForwardPathRelinkingProcedure.
         _neighborhood =
             neighborhood ?? throw new ArgumentNullException(nameof(neighborhood));
-        _distance =
+        _distance = // Update the computed distance for the current search step.
             distance ?? throw new ArgumentNullException(nameof(distance));
         _moveOperator =
             moveOperator ?? throw new ArgumentNullException(nameof(moveOperator));
@@ -62,26 +62,26 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             throw new ArgumentOutOfRangeException(nameof(maximumPathSteps));
         } // Continue into the operation only when the guard permits it.
 
-        TSolution current =
-            solutionCloner.Clone(initiatingSolution);
+        TSolution current = // Compute the incumbent solution once for the operations that follow.
+            solutionCloner.Clone(initiatingSolution); // Compute the incumbent solution using the operation and inputs below.
 
         double currentFitness =
             initiatingFitness;
 
-        TSolution best =
-            solutionCloner.Clone(initiatingSolution);
+        TSolution best = // Compute the best solution retained so far once for the operations that follow.
+            solutionCloner.Clone(initiatingSolution); // Compute the best solution retained so far using the operation and inputs below.
 
         double bestFitness =
             initiatingFitness;
 
         int currentDistance =
             GetValidatedDistance(
-                in current,
+                in current, // Use the incumbent solution as an input to the comparison.
                 in guidingSolution,
                 context.Problem);
 
         int pathSteps = 0;
-        long candidateEvaluations = 0;
+        long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
 
         while (currentDistance > 0 &&
                pathSteps < maximumPathSteps)
@@ -90,7 +90,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
             TEnumerator enumerator =
                 _neighborhood.GetEnumerator(
-                    in current,
+                    in current, // Pass the incumbent solution to GetEnumerator.
                     in guidingSolution,
                     context.Problem);
 
@@ -103,16 +103,16 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                double candidateFitness =
-                    EvaluateCandidate(
+                double candidateFitness = // Compute the proposed fitness once for the operations that follow.
+                    EvaluateCandidate( // Compute the proposed fitness using the operation and inputs below.
                         context.Problem,
-                        ref current,
-                        currentFitness,
+                        ref current, // Supply the incumbent solution to the evaluation operation.
+                        currentFitness, // Supply the current fitness to the evaluation operation.
                         in move);
 
                 long evaluationIndex =
                     context.RegisterExternalProbeEvaluation(
-                        candidateFitness);
+                        candidateFitness); // Pass the proposed fitness to RegisterExternalProbeEvaluation.
 
                 candidateEvaluations++;
 
@@ -122,24 +122,24 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 if (probeStop.ShouldStop)
                 {
                     return new PathRelinkingProcedureResult<TSolution>(
-                        best,
-                        bestFitness,
+                        best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+                        bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                         pathSteps,
-                        candidateEvaluations,
+                        candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
                         ReachedGuidingSolution: false,
                         probeStop);
                 }
 
                 if (!selected ||
                     context.Problem.Sense.IsBetter(
-                        candidateFitness,
+                        candidateFitness, // Pass the proposed fitness to IsBetter.
                         selectedFitness))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     selected = true;
                     selectedMove = move;
                     selectedFitness = candidateFitness;
                     selectedEvaluationIndex = evaluationIndex;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
             if (!selected)
@@ -150,12 +150,12 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             } // Continue into the operation only when the guard permits it.
 
             _moveOperator.Apply(
-                ref current,
+                ref current, // Pass the incumbent solution to the update or repair operation.
                 in selectedMove);
 
             int nextDistance =
                 GetValidatedDistance(
-                    in current,
+                    in current, // Use the incumbent solution as an input to the comparison.
                     in guidingSolution,
                     context.Problem);
 
@@ -167,7 +167,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             } // Continue into the operation only when the guard permits it.
 
             currentDistance = nextDistance;
-            currentFitness = selectedFitness;
+            currentFitness = selectedFitness; // Update the current fitness for the current search step.
             pathSteps++;
 
             if (context.WouldImprove(currentFitness))
@@ -177,19 +177,19 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
                 context.PromoteOwnedExternalProbeSnapshot(
                     globalSnapshot,
-                    currentFitness,
+                    currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex);
             }
 
             if (context.Problem.Sense.IsBetter(
-                    currentFitness,
-                    bestFitness))
-            {
-                best =
+                    currentFitness, // Pass the current fitness to IsBetter.
+                    bestFitness)) // Pass the best objective recorded so far to IsBetter.
+            { // Enter the replacement path only for a better objective under the configured sense.
+                best = // Update the best solution retained so far for the current search step.
                     solutionCloner.Clone(current);
-                bestFitness =
+                bestFitness = // Update the best objective recorded so far for the current search step.
                     currentFitness;
-            }
+            } // Keep the improvement update within the successful comparison branch.
 
             StoppingDecision stepStop =
                 context.EvaluateStopping();
@@ -197,20 +197,20 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             if (stepStop.ShouldStop)
             {
                 return new PathRelinkingProcedureResult<TSolution>(
-                    best,
-                    bestFitness,
+                    best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+                    bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
                     currentDistance == 0,
                     stepStop);
             }
         } // Return to the condition before attempting another pass.
 
         return new PathRelinkingProcedureResult<TSolution>(
-            best,
-            bestFitness,
+            best, // Pass the best solution retained so far to PathRelinkingProcedureResult<TSolution>.
+            bestFitness, // Pass the best objective recorded so far to PathRelinkingProcedureResult<TSolution>.
             pathSteps,
-            candidateEvaluations,
+            candidateEvaluations, // Pass the number of candidate objective calls to PathRelinkingProcedureResult<TSolution>.
             currentDistance == 0,
             StoppingDecision.Continue(
                 currentDistance == 0
@@ -222,32 +222,32 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         in TSolution first,
         in TSolution second,
         IOptimizationProblem<TSolution> problem)
-    {
-        int distance =
-            _distance.GetDistance(
+    { // Resolve the requested value from the available inputs and state.
+        int distance = // Compute the computed distance once for the operations that follow.
+            _distance.GetDistance( // Compute the computed distance using the operation and inputs below.
                 in first,
                 in second,
-                problem);
+                problem); // Use the problem definition as an input to the comparison.
 
-        if (distance < 0)
+        if (distance < 0) // Handle a negative value for the computed distance.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Path-relinking distance must be non-negative.");
         } // Continue into the operation only when the guard permits it.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private double EvaluateCandidate(
         IOptimizationProblem<TSolution> problem,
-        ref TSolution solution,
-        double currentFitness,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         in TMove move)
     { // Keep the evaluation state and temporary results scoped to this call.
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
-                in solution,
-                currentFitness,
+                in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
+                currentFitness, // Pass the current fitness to TryEvaluateCandidateObjective.
                 in move,
                 out double candidateFitness))
         {
@@ -257,16 +257,16 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                     "The path-relinking delta evaluator returned NaN.");
             } // Continue into the operation only when the guard permits it.
 
-            return candidateFitness;
+            return candidateFitness; // Return the proposed fitness to the caller.
         }
 
         TUndo undo =
             _moveOperator.CaptureUndo(
-                in solution,
+                in solution, // Pass the solution representation to CaptureUndo.
                 in move);
 
         _moveOperator.Apply(
-            ref solution,
+            ref solution, // Pass the solution representation to the update or repair operation.
             in move);
 
         try
@@ -285,7 +285,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
         finally
         { // Enter the cleanup path on both normal and exceptional exit.
             _moveOperator.Undo(
-                ref solution,
+                ref solution, // Pass the solution representation to Undo.
                 in move,
                 in undo);
         } // Complete cleanup before control leaves the protected operation.

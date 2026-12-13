@@ -250,7 +250,7 @@ internal static class ExactRepairToolkit
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
-        seed = options.Seed;
+        seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed);
     } // Finish construction before returning the requested component or value.
 
@@ -335,32 +335,32 @@ internal static class ExactRepairToolkit
         IExactRepairMatheuristicDomain domain,
         MatheuristicPoint relaxation)
     {
-        double[] values = relaxation.Values.ToArray();
+        double[] values = relaxation.Values.ToArray(); // Compute the coordinate values once for the operations that follow.
 
         for (int index = 0; index < values.Length; index++) // Visit each element of values in index order.
         { // Process the current item selected by the index index.
             switch (domain.VariableKinds[index])
-            {
+            { // Dispatch the work using the requested mode or representation.
                 case MatheuristicVariableKind.Binary:
-                    values[index] = values[index] >= 0.5 ? 1.0 : 0.0;
+                    values[index] = values[index] >= 0.5 ? 1.0 : 0.0; // Write the indexed entry from the coordinate values into its indexed slot.
                     break;
 
                 case MatheuristicVariableKind.Integer:
-                    values[index] =
+                    values[index] = // Write the indexed entry from the coordinate values into its indexed slot.
                         Math.Round(values[index], MidpointRounding.AwayFromZero);
                     break;
-            }
+            } // Rejoin the common path after the selected case finishes.
         } // Finish the current indexed update before advancing index.
 
-        double objective = domain.Evaluate(values);
+        double objective = domain.Evaluate(values); // Compute the objective value once for the operations that follow.
 
         if (!double.IsFinite(objective))
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Rounded objective must be finite.");
 
         return new MatheuristicPoint(
-            values,
-            objective,
+            values, // Pass the coordinate values to MatheuristicPoint.
+            objective, // Pass the objective value to MatheuristicPoint.
             domain.IsIntegerFeasible(values));
     }
 
@@ -388,10 +388,10 @@ internal static class ExactRepairToolkit
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Distance vectors must have the same dimension.");
 
-        double distance = 0.0;
+        double distance = 0.0; // Initialize the computed distance before accumulating contributions.
 
         for (int index = 0; index < first.Count; index++) // Pair coordinates by index while comparing the two inputs.
-            distance += Math.Abs(first[index] - second[index]);
+            distance += Math.Abs(first[index] - second[index]); // Accumulate this contribution in the computed distance.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
     }
@@ -406,7 +406,7 @@ internal static class ExactRepairToolkit
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
                 "Hamming vectors and variable kinds must have the same dimension.");
 
-        int distance = 0;
+        int distance = 0; // Initialize the computed distance before accumulating contributions.
 
         for (int index = 0; index < first.Count; index++) // Pair coordinates by index while comparing the two inputs.
         { // Process the current item selected by the index index.
@@ -518,8 +518,8 @@ internal static class ExactRepairToolkit
                     nameof(request));
         } // Finish the current bound before advancing the sequence.
 
-        if (request.AllowedActiveIndices is not null)
-        {
+        if (request.AllowedActiveIndices is not null) // Use the permitted set of active coordinates only when available.
+        { // Use the optional input only after verifying that it was supplied.
             foreach (int index in request.AllowedActiveIndices)
             { // Handle the current index from the input sequence.
                 if (index < 0 || index >= domain.VariableKinds.Count)
@@ -527,6 +527,6 @@ internal static class ExactRepairToolkit
                         "Invalid allowed-active variable index.",
                         nameof(request));
             } // Finish the current index before advancing the sequence.
-        }
+        } // Rejoin the common path after processing the available optional input.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ExactRepairToolkit.

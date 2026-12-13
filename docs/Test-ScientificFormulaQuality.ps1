@@ -79,7 +79,7 @@ function Assert-TeXContent(
         '(?i)(?<!\\)\brho\b',
         '(?i)(?<!\\)\bln\s*\(',
         '(?i)(?<!\\)\bexp\s*\('
-    )) {
+    )) { # Finish collecting the input list before processing its entries.
         if ([regex]::IsMatch($Formula, $rule)) { # Check the stated validation precondition.
             throw "Scientific formula quality: '$Id/$Field' contains pseudo-mathematics: $Formula" # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
@@ -118,7 +118,7 @@ if ($algorithms.Count -lt 44) { # Check the number of matching entries before us
     throw "Scientific formula quality: expected at least 44 public algorithms." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-foreach ($algorithm in $algorithms) {
+foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
     Assert-TeXContent `
         -Id ([string]$algorithm.id) `
         -Field "problem" `
@@ -138,7 +138,7 @@ foreach ($algorithm in $algorithms) {
     if ($apiExample.Contains('MetaheuristicFactory.Create<...>')) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: '$($algorithm.id)' canonical API example still contains the generic placeholder." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $componentMathCount = 0
 $componentProseCount = 0
@@ -157,12 +157,12 @@ foreach ($catalogRelative in @(
     "docs\large-neighborhood-search-component-catalog.json",
     "docs\adaptive-large-neighborhood-search-component-catalog.json",
     "docs\advanced-adaptive-large-neighborhood-search-catalog.json"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $componentCatalog =
         (Read-Utf8 $catalogRelative) |
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
-    foreach ($entry in @($componentCatalog.entries)) {
+    foreach ($entry in @($componentCatalog.entries)) { # Process the current catalog entry before advancing the input collection.
         $modeProperty =
             $entry.PSObject.Properties["formulaMode"]
 
@@ -200,7 +200,7 @@ foreach ($catalogRelative in @(
                 throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
             }
         }
-    }
+    } # Complete the work for the current catalog entry before moving to the next item.
 }
 
 $pathRelinkingCatalog =
@@ -211,7 +211,7 @@ $pathRelinkingEntries =
     @($pathRelinkingCatalog.implemented) +
     @($pathRelinkingCatalog.reviewedDeferred)
 
-foreach ($entry in $pathRelinkingEntries) {
+foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry before advancing the input collection.
     $mode = [string]$entry.formulaMode
     $formula = [string]$entry.formula
 
@@ -242,7 +242,7 @@ foreach ($entry in $pathRelinkingEntries) {
             throw "Scientific formula quality: '$($entry.id)' has unsupported formulaMode '$mode'."
         }
     }
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 $builder = Read-Utf8 "docs\build-documentation.ps1"
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -282,7 +282,7 @@ foreach ($specialBuilder in @(
     "docs\Build-CmaEsDocumentation.ps1",
     "docs\Build-AdaptiveLargeNeighborhoodSearchDocumentation.ps1",
     "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $specialSource = Read-Utf8 $specialBuilder
 
     foreach ($marker in @( # Check the required documentation markers one at a time.

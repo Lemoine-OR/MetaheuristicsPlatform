@@ -19,5 +19,5 @@ public sealed class BestSoFarAspirationCriterion : ITabuAspirationCriterion
         OptimizationSense sense) => // Optimization direction used for objective comparisons.
         sense.IsBetter(
             context.CandidateObjective,
-            context.BestObjective);
+            context.BestObjective); // Pass the best recorded objective to IsBetter.
 } // End the scope of the members that make up BestSoFarAspirationCriterion.

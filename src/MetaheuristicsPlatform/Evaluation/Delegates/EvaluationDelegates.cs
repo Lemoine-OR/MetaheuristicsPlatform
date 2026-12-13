@@ -25,7 +25,7 @@ public delegate bool SolutionMutationDelegate<in TSolution>(
 /// Mutation delegate with correct replacement semantics for both classes and structs.
 /// </summary>
 public delegate bool RefSolutionMutationDelegate<TSolution>(
-    ref TSolution solution,
+    ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
     CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.
 
 /// <summary>Computes the objective value of a decoded solution.</summary>

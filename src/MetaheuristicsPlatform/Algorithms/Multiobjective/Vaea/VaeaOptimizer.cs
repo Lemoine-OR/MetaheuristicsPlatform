@@ -20,7 +20,7 @@ public sealed class VaeaOptimizer :
             Name = "Vector Angle-Based Evolutionary Algorithm",
             Acronym = "VaEA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -44,32 +44,32 @@ public sealed class VaeaOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
-        List<MoCandidate> population =
-            MultiobjectiveToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MoCandidate> population = // Compute the parent population once for the operations that follow.
+            MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double mutationProbability =
             parameters.MutationProbability < 0
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             MultiobjectiveToolkit.SortFronts(
-                population,
+                population, // Pass the parent population to SortFronts.
                 problem.ObjectiveSenses);
 
             List<MoCandidate> offspring =
@@ -80,27 +80,27 @@ public sealed class VaeaOptimizer :
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first =
                     MultiobjectiveToolkit.Tournament(
-                        population,
-                        random);
+                        population, // Pass the parent population to Tournament.
+                        random); // Pass the caller's random stream to Tournament.
 
                 MoCandidate second =
                     MultiobjectiveToolkit.Tournament(
-                        population,
-                        random);
+                        population, // Pass the parent population to Tournament.
+                        random); // Pass the caller's random stream to Tournament.
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild(
                         first.Position,
                         second.Position,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability,
                         parameters.DistributionIndex);
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
                     parameters.DistributionIndex);
 
@@ -108,9 +108,9 @@ public sealed class VaeaOptimizer :
 
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations));
+                        ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
@@ -119,31 +119,31 @@ public sealed class VaeaOptimizer :
             union.AddRange(population);
             union.AddRange(offspring);
 
-            population =
+            population = // Update the parent population for the current search step.
                 Select(
                     union,
-                    parameters.PopulationSize,
+                    parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     problem.ObjectiveSenses);
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
-                population,
+                population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> Select(
         IReadOnlyList<MoCandidate> candidates,
         int size,
-        IReadOnlyList<OptimizationSense> senses)
-    {
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<List<MoCandidate>> fronts =
             MultiobjectiveToolkit.SortFronts(
                 candidates,
-                senses);
+                senses); // Pass the directions for the objective coordinates to SortFronts.
 
         List<MoCandidate> selected = new(size);
 
@@ -163,7 +163,7 @@ public sealed class VaeaOptimizer :
                 AngleSelection(
                     front,
                     candidates,
-                    senses,
+                    senses, // Use the directions for the objective coordinates when determining the next selection.
                     needed));
 
             break;
@@ -171,13 +171,13 @@ public sealed class VaeaOptimizer :
 
         return selected
             .Select(MultiobjectiveToolkit.Clone)
-            .ToList();
-    }
+            .ToList(); // Materialize the sequence for stable indexed access or local changes.
+    } // Return the selected item or outcome before the caller applies the next update.
 
     private static IEnumerable<MoCandidate> AngleSelection(
         IReadOnlyList<MoCandidate> front,
         IReadOnlyList<MoCandidate> population,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         int needed)
     {
         List<MoCandidate> pool =
@@ -203,9 +203,9 @@ public sealed class VaeaOptimizer :
                     .OrderBy(
                         candidate =>
                             MultiobjectiveAdvancedToolkit.NormalizeObjectives(
-                                candidate,
-                                population,
-                                senses)[index])
+                                candidate, // Pass the candidate solution to NormalizeObjectives.
+                                population, // Pass the parent population to NormalizeObjectives.
+                                senses)[index]) // Pass the directions for the objective coordinates to NormalizeObjectives.
                     .First();
 
             if (!chosen.Contains(extreme))
@@ -227,8 +227,8 @@ public sealed class VaeaOptimizer :
                 double[] candidateDirection =
                     MultiobjectiveAdvancedToolkit.UnitDirection(
                         pool[i],
-                        population,
-                        senses);
+                        population, // Pass the parent population to UnitDirection.
+                        senses); // Pass the directions for the objective coordinates to UnitDirection.
 
                 double minimumAngle =
                     double.PositiveInfinity;
@@ -237,12 +237,12 @@ public sealed class VaeaOptimizer :
                 { // Handle the current current from the input sequence.
                     double[] currentDirection =
                         MultiobjectiveAdvancedToolkit.UnitDirection(
-                            current,
-                            population,
-                            senses);
+                            current, // Pass the incumbent solution to UnitDirection.
+                            population, // Pass the parent population to UnitDirection.
+                            senses); // Pass the directions for the objective coordinates to UnitDirection.
 
                     minimumAngle =
-                        Math.Min(
+                        Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                             minimumAngle,
                             MultiobjectiveAdvancedToolkit.VectorAngle(
                                 candidateDirection,
@@ -255,8 +255,8 @@ public sealed class VaeaOptimizer :
                 double convergence =
                     MultiobjectiveAdvancedToolkit.NormalizeObjectives(
                         pool[i],
-                        population,
-                        senses)
+                        population, // Pass the parent population to NormalizeObjectives.
+                        senses) // Pass the directions for the objective coordinates to NormalizeObjectives.
                     .Sum();
 
                 double score =

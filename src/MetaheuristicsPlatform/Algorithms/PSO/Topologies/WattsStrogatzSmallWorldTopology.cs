@@ -96,7 +96,7 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
                 if (!edges.Contains(original) ||
                     random.NextDouble() >= RewiringProbability)
                 {
-                    continue;
+                    continue; // Leave this item out when it fails the membership criterion above.
                 }
 
                 List<int> candidates = [];

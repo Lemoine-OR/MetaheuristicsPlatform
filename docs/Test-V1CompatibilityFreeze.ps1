@@ -6,7 +6,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-if ([string]::IsNullOrWhiteSpace($Root)) {
+if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether the required text is present.
     if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { # Check the stated validation precondition.
         throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
@@ -15,7 +15,7 @@ if ([string]::IsNullOrWhiteSpace($Root)) {
         Split-Path `
             -Parent `
             $PSScriptRoot
-}
+} # Complete the actions selected by whether the required text is present.
 
 $Root =
     [System.IO.Path]::GetFullPath(
@@ -113,22 +113,22 @@ function Read-Json([string]$Path) {
 }
 
 $manifestPath =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-compatibility-freeze-manifest.json"
 
 $catalogBaselinePath =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-scientific-catalog-baseline.json"
 
 $apiBaselinePath =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\v1-public-api-baseline.json"
 
 $currentCatalogPath =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -180,24 +180,24 @@ if ([string]$manifest.publicApiBaselineSha256 -ne
 } # Continue only if this validation guard passes.
 
 $baselineAlgorithms =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalogBaseline.algorithms
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $baselineFamilies =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalogBaseline.families
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $currentAlgorithms =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $currentCatalog.algorithms
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $currentFamilies =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $currentCatalog.families
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($baselineAlgorithms).Length -ne 155) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -224,13 +224,13 @@ if ([int]$manifest.familyCount -ne
 } # Continue only if this validation guard passes.
 
 $duplicateCurrentIds =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $currentAlgorithms |
         Group-Object id |
         Where-Object {
             @($_.Group).Length -ne 1
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($duplicateCurrentIds).Length -ne 0) { # Check the stated validation precondition.
     throw "Current scientific catalog contains duplicate stable IDs." # Stop before proceeding with invalid or incomplete inputs.
@@ -238,13 +238,13 @@ if (@($duplicateCurrentIds).Length -ne 0) { # Check the stated validation precon
 
 foreach ($baseline in $baselineAlgorithms) {
     $matches =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $currentAlgorithms |
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
                 [string]$baseline.id
             } # Finish matching the requested catalog identity.
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -261,7 +261,7 @@ foreach ($baseline in $baselineAlgorithms) {
         "category",
         "factoryMode",
         "page"
-    )) {
+    )) { # Finish collecting the input list before processing its entries.
         $baselineValue =
             [string]$baseline.$propertyName
 
@@ -283,13 +283,13 @@ foreach ($baseline in $baselineAlgorithms) {
 
 foreach ($baselineFamily in $baselineFamilies) {
     $matches =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $currentFamilies |
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
                 [string]$baselineFamily.id
             } # Finish matching the requested catalog identity.
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if (@($matches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -307,9 +307,9 @@ foreach ($baselineFamily in $baselineFamilies) {
 }
 
 $apiSignatures =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $apiBaseline.signatures
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($apiSignatures).Length -le 100) { # Check the stated validation precondition.
     throw "The public API baseline is unexpectedly small." # Stop before proceeding with invalid or incomplete inputs.
@@ -335,7 +335,7 @@ foreach ($markerText in @(
     "## v1.0.0 - stable compatibility baseline",
     "155 scientific catalog identities",
     "Semantic Versioning"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($apiStability.IndexOf(
             $markerText,
             [System.StringComparison]::Ordinal) -lt 0) {

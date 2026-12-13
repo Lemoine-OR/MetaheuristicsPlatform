@@ -5,25 +5,25 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
+public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void PairCoupledSegmentedRouletteLearnsJointPairWeight()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdaptiveLargeNeighborhoodSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 SegmentLength = 1,
                 ReactionFactor = 1.0,
                 InitialOperatorWeight = 1.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy()
                 .CreateSession(
                     2,
                     2,
-                    parameters);
+                    parameters); // Use the method-specific settings when building the requested state or component.
 
         var firstRandom =
             new SequenceRandomSource(
@@ -83,7 +83,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
                     random, // Continue sampling from the stream supplied by the caller.
-                    iteration);
+                    iteration); // Use the current iteration index when determining the next selection.
 
             seen.Add(
                 (selection.DestroyIndex, selection.RepairIndex));
@@ -99,7 +99,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
                 reward);
 
             session.CompleteIteration(
-                iteration);
+                iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
         Assert.Equal(4, seen.Count);
@@ -143,12 +143,12 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             acceptance.ShouldAccept(
                 in accepted,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             acceptance.ShouldAccept(
                 in rejected,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.Equal(0, random.NextDoubleCalls);
     } // End the scenario after all assertions have been evaluated.
@@ -182,25 +182,25 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             acceptance.ShouldAccept(
                 in accepted,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             acceptance.ShouldAccept(
                 in rejected,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void AlphaUcbParameterGuardsAreStrict()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AlphaUcbOperatorPairSelectionStrategy(alpha: -0.01));
+            () => new AlphaUcbOperatorPairSelectionStrategy(alpha: -0.01)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AlphaUcbOperatorPairSelectionStrategy(alpha: 1.01));
+            () => new AlphaUcbOperatorPairSelectionStrategy(alpha: 1.01)); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AlphaUcbOperatorPairSelectionStrategy(
+            () => new AlphaUcbOperatorPairSelectionStrategy( // Defer the invalid call until the assertion can observe its exception.
                 alpha: 0.05,
                 initialAverageReward: -1.0));
     } // End the scenario after all assertions have been evaluated.

@@ -34,8 +34,8 @@ public sealed class RecordToRecordTravelAcceptancePolicy : ITrajectoryAcceptance
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double d = TrajectoryObjectiveComparison.ComputeDegradation(
-            context.Sense,
-            context.BestObjective,
+            context.Sense, // Pass the configured optimization direction to ComputeDegradation.
+            context.BestObjective, // Pass the best recorded objective to ComputeDegradation.
             context.CandidateObjective);
 
         return d <= Deviation;

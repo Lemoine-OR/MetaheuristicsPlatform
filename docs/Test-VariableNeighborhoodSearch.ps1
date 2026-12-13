@@ -96,11 +96,11 @@ $ids = @($catalog.algorithms | ForEach-Object { [string]$_.id })
 foreach ($id in @(
     "variable-neighborhood-descent",
     "variable-neighborhood-search-mladenovic-hansen"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "v0.25 VNS validation: docs/algorithm-catalog.json is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 if (@($catalog.algorithms).Count -lt 15) { # Check the number of matching entries before using the result.
     throw "v0.25 VNS validation: expected at least fifteen public algorithms." # Fail when the result count does not meet the contract.
@@ -118,18 +118,18 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $futureTokens = @(
 
-)
+) # Finish collecting the inputs for the next operation.
 $neighborhoodFiles = Get-ChildItem `
-    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") `
+    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> `
     -Filter "*.cs" -File
 
-foreach ($file in $neighborhoodFiles) {
+foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.
     $text = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
     foreach ($token in $futureTokens) {
         if ($text.Contains($token)) { # Check that this source or generated artifact contains the required marker.
             throw "v0.25 VNS validation: future algorithm '$token' must not be preintroduced." # Report the missing marker so the affected input can be identified.
         } # Continue only after the expected content has been found.
     }
-}
+} # Complete the work for the current file before moving to the next item.
 
 Write-Host "Variable Neighborhood Search validation passed: VND + canonical basic VNS." -ForegroundColor Green

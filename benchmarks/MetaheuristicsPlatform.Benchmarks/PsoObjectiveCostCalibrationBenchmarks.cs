@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 /// Measures how objective-function cost changes the value of parallel evaluation.
 /// </summary>
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class PsoObjectiveCostCalibrationBenchmarks
+public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoObjectiveCostCalibrationBenchmarks together.
     private ParticleSwarmOptimizer _optimizer = null!;
     private ContinuousOptimizationProblem _cheapProblem = null!;
@@ -39,23 +39,23 @@ public class PsoObjectiveCostCalibrationBenchmarks
 
         IBoundedContinuousSearchSpace space =
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                Dimension,
-                -5.12,
-                5.12);
+                Dimension, // Size this bounded fixture to the required number of coordinates.
+                -5.12, // Apply the same lower endpoint to every decision coordinate.
+                5.12); // Apply the same upper endpoint to every decision coordinate.
 
         _cheapProblem = new ContinuousOptimizationProblem(
             space,
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
                 { // Process the current item selected by the i index.
-                    sum += position[i] * position[i];
+                    sum += position[i] * position[i]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing i.
 
-                return sum;
+                return sum; // Return the running sum to the caller.
             },
             supportsParallelEvaluation: true,
             evaluationCostHint:
@@ -68,7 +68,7 @@ public class PsoObjectiveCostCalibrationBenchmarks
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
                 { // Process the current item selected by the i index.
@@ -78,10 +78,10 @@ public class PsoObjectiveCostCalibrationBenchmarks
                     double local = x * x;
                     local += 10.0 * (1.0 - Math.Cos(2.0 * Math.PI * x));
                     local += Math.Abs(Math.Sin(x)) * 0.01;
-                    sum += local;
+                    sum += local; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing i.
 
-                return sum;
+                return sum; // Return the running sum to the caller.
             },
             supportsParallelEvaluation: true,
             evaluationCostHint:
@@ -99,12 +99,12 @@ public class PsoObjectiveCostCalibrationBenchmarks
         { // Supply the configuration values before the constructed object is used.
             Seed = 0x0BADF00DUL,
             CallbackEvents = OptimizationCallbackEvents.None
-        };
+        }; // Keep the completed fixture settings together as one input.
 
         _stopping = new MaxIterationsStoppingCriterion(20);
     } // Leave the timed benchmark with its prepared inputs.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> CheapSequential() =>
         Run(_cheapProblem, _sequential);
 
@@ -132,13 +132,13 @@ public class PsoObjectiveCostCalibrationBenchmarks
                     2.05),
             VelocityDynamics =
                 new ClercKennedyConstrictionDynamics(4.10),
-            Execution = new PsoExecutionOptions
+            Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.
             { // Supply the configuration values before the constructed object is used.
-                Mode = mode,
+                Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                 MinimumParallelWork = 0
             }, // Finish setting the selected fields before passing the constructed object onward.
             EnableParallelObjectiveEvaluation = true
-        };
+        }; // Keep the completed fixture settings together as one input.
 
     private OptimizationResult<double[]> Run(
         ContinuousOptimizationProblem problem,

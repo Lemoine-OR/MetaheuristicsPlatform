@@ -16,7 +16,7 @@ $required = @(
     "docs\pages\algorithms\tabu-search-glover.md",
     "docs\pages\families\trajectory-based-methods.md",
     "tests\MetaheuristicsPlatform.Tests\TabuSearchFoundationTests.cs"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $required) {
     if (-not (Test-Path (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
@@ -65,7 +65,7 @@ $optimizerMarkers = @(
     "PromoteOwnedExternalProbeSnapshot",
     "NoAdmissibleMove",
     "tabu-search-glover"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($marker in $optimizerMarkers) { # Visit each required marker and report it precisely if absent.
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
@@ -118,10 +118,10 @@ $docsCatalog =
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $docsCatalog.algorithms |
         Where-Object id -eq "tabu-search-glover"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Tabu Search foundation: documentation catalog must contain exactly one TS entry." # Fail when the result count does not meet the contract.

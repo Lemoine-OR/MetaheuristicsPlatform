@@ -20,7 +20,7 @@ public sealed class NsgaOptimizer :
             Name = "Nondominated Sorting Genetic Algorithm",
             Acronym = "NSGA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -44,32 +44,32 @@ public sealed class NsgaOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
-        List<MoCandidate> population =
-            MultiobjectiveToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MoCandidate> population = // Compute the parent population once for the operations that follow.
+            MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double mutationProbability =
             parameters.MutationProbability < 0
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignSharedRankFitness(
-                population,
+                population, // Supply the parent population to the evaluation operation.
                 problem.ObjectiveSenses,
                 parameters.SharingRadius,
                 parameters.SharingAlpha);
@@ -83,28 +83,28 @@ public sealed class NsgaOptimizer :
                 MoCandidate first =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            population,
-                            random)];
+                            population, // Supply the parent population to the evaluation operation.
+                            random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            population,
-                            random)];
+                            population, // Supply the parent population to the evaluation operation.
+                            random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild(
                         first.Position,
                         second.Position,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability,
                         parameters.DistributionIndex);
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
                     parameters.DistributionIndex);
 
@@ -112,33 +112,33 @@ public sealed class NsgaOptimizer :
 
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations));
+                        ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            population = offspring;
+            population = offspring; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
-                population,
+                population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static void AssignSharedRankFitness(
         IReadOnlyList<MoCandidate> population,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double radius,
         double alpha)
     {
         List<List<MoCandidate>> fronts =
             MultiobjectiveToolkit.SortFronts(
-                population,
-                senses);
+                population, // Pass the parent population to SortFronts.
+                senses); // Pass the directions for the objective coordinates to SortFronts.
 
         double baseFitness = population.Count;
 
@@ -152,12 +152,12 @@ public sealed class NsgaOptimizer :
 
                 foreach (MoCandidate other in front)
                 { // Handle the current other from the input sequence.
-                    double distance =
-                        MultiobjectiveAdvancedToolkit.ObjectiveDistance(
-                            candidate,
+                    double distance = // Compute the computed distance once for the operations that follow.
+                        MultiobjectiveAdvancedToolkit.ObjectiveDistance( // Compute the computed distance using the operation and inputs below.
+                            candidate, // Use the candidate solution as an input to the comparison.
                             other,
-                            population,
-                            senses);
+                            population, // Use the parent population as an input to the comparison.
+                            senses); // Use the directions for the objective coordinates as an input to the comparison.
 
                     if (distance < radius)
                         nicheCount +=
@@ -168,13 +168,13 @@ public sealed class NsgaOptimizer :
                 } // Finish the current other before advancing the sequence.
 
                 double raw =
-                    Math.Max(
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         1.0,
                         baseFitness - rank);
 
                 candidate.Fitness =
                     -raw /
-                    Math.Max(
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         nicheCount,
                         1e-12);
             } // Finish the current candidate before advancing the sequence.

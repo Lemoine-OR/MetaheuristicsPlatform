@@ -32,7 +32,7 @@ $requiredFiles = @(
     "benchmarks\MetaheuristicsPlatform.Benchmarks\AntSystemBenchmarks.cs",
     "docs\ant-colony-optimization-catalog.json",
     "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
@@ -130,7 +130,7 @@ foreach ($foundationId in @(
     "aco.update.all-ants",
     "aco.deposit.constant",
     "aco.deposit.inverse-positive-objective"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $foundation =
         @($entries | Where-Object { [string]$_.id -eq $foundationId })
 
@@ -147,11 +147,11 @@ foreach ($id in @(
     "aco.deposit.inverse-positive-objective",
     "aco.variant.ant-colony-system",
     "aco.variant.max-min-ant-system"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (@($entries | Where-Object { [string]$_.id -eq $id }).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Ant System validation: catalog identity '$id' is missing or duplicated." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md"
@@ -198,6 +198,6 @@ if ([regex]::IsMatch(
     throw "Ant System validation: scientific page contains legacy display Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

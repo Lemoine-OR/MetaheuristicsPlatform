@@ -58,7 +58,7 @@ public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
         return
             double.IsFinite(context.CandidateObjective) &&
             TrajectoryObjectiveComparison.IsBetter(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective,
                 context.CurrentObjective);
     }
@@ -103,15 +103,15 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
         }
 
         if (TrajectoryObjectiveComparison.IsBetter(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to IsBetter.
                 context.CandidateObjective,
                 context.CurrentObjective) ||
             TrajectoryObjectiveComparison.IsEqual(
                 context.CandidateObjective,
                 context.CurrentObjective))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return true;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         double probability =
             Math.Exp(-context.Degradation / Temperature);

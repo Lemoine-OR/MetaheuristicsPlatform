@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.DE; // Bring the algorithm family under 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DifferentialEvolutionParametersTests
+public sealed class DifferentialEvolutionParametersTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialEvolutionParametersTests together.
     [Theory] // Run the scenario for each supplied input case.
     [InlineData(DeMutationStrategy.Rand1, 4)]
@@ -23,13 +23,13 @@ public sealed class DifferentialEvolutionParametersTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void Rand2RejectsPopulationBelowSix()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new DifferentialEvolutionParameters
             { // Supply the configuration values before the constructed object is used.
-                PopulationSize = 5,
+                PopulationSize = 5, // Fix the initial population size for this scenario.
                 MutationStrategy =
                     DeMutationStrategy.Rand2
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             parameters.Validate);

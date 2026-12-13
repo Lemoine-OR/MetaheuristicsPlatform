@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class CachedEvaluationPipelineTests
+public sealed class CachedEvaluationPipelineTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CachedEvaluationPipelineTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianCache_HitDoesNotAliasCachedSolution()
@@ -22,7 +22,7 @@ public sealed class CachedEvaluationPipelineTests
                     (solution, _) =>
                     {
                         Interlocked.Increment(
-                            ref evaluations);
+                            ref evaluations); // Pass the objective-evaluation count to Increment.
 
                         return solution.Value;
                     }),
@@ -98,7 +98,7 @@ public sealed class CachedEvaluationPipelineTests
                     (solution, _) =>
                     {
                         Interlocked.Increment(
-                            ref evaluations);
+                            ref evaluations); // Pass the objective-evaluation count to Increment.
 
                         return solution.Value;
                     }),
@@ -122,7 +122,7 @@ public sealed class CachedEvaluationPipelineTests
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            candidate =
+                            candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));
 
@@ -200,13 +200,13 @@ public sealed class CachedEvaluationPipelineTests
         int candidate = 42;
 
         cached.Evaluate(
-            ref candidate,
+            ref candidate, // Supply the candidate solution to the evaluation operation.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         candidate = 42;
 
         cached.Evaluate(
-            ref candidate,
+            ref candidate, // Supply the candidate solution to the evaluation operation.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         EvaluationPipelineMetricsSnapshot snapshot =
@@ -241,12 +241,12 @@ public sealed class CachedEvaluationPipelineTests
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            candidate =
+                            candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));
 
         Assert.Throws<ArgumentException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new CachedEvaluationPipeline<
                     int,
                     MutableSolution,

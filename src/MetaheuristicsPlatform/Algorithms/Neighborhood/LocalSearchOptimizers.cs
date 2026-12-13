@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
@@ -81,11 +81,11 @@ public abstract class LocalSearchOptimizerBase<
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<TSolution>.
 
         context.Start();
-        TSolution solution = _initialGenerator.Create(problem, context.Random);
-        double fitness = context.Evaluate(solution);
+        TSolution solution = _initialGenerator.Create(problem, context.Random); // Compute the solution representation once for the operations that follow.
+        double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -100,10 +100,10 @@ public abstract class LocalSearchOptimizerBase<
             parameters.MaximumAcceptedMoves);
 
         LocalSearchProcedureResult result = procedure.Improve(
-            ref solution,
-            fitness,
-            context,
-            solutionCloner,
+            ref solution, // Pass the solution representation to Improve.
+            fitness, // Pass the fitness data to Improve.
+            context, // Pass the context carrying run state and services to Improve.
+            solutionCloner, // Pass the solution snapshot policy to Improve.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         if (result.StoppingDecision.ShouldStop)

@@ -6,22 +6,22 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoSocialContextTests
+public sealed class PsoSocialContextTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoSocialContextTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Context_RejectsInconsistentDimensions()
     { // Set up the input and exercise the contract under test.
         double[][] positions =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0, 0.0 },
             new[] { 1.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0, 0.0 },
             new[] { 1.0, 1.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         var topology =
             new FullyConnectedTopology();
@@ -36,8 +36,8 @@ public sealed class PsoSocialContextTests
 
         Assert.Throws<ArgumentException>(() =>
             new PsoSocialContext(
-                positions,
-                personalBest,
+                positions, // Pass the particle coordinates to PsoSocialContext.
+                personalBest, // Pass the particle's historical best state to PsoSocialContext.
                 new[] { 1.0, 2.0 },
                 graph,
                 OptimizationSense.Minimize));

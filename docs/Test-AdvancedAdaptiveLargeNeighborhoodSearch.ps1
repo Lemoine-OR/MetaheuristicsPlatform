@@ -36,7 +36,7 @@ foreach ($relative in @(
     "docs\advanced-adaptive-large-neighborhood-search-catalog.json",
     "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1",
     "docs\pages\components\advanced-adaptive-large-neighborhood-search-components.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Advanced ALNS validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -93,7 +93,7 @@ foreach ($doi in @(
     "10.1002/net.21905",
     "10.1007/s12532-021-00209-7",
     "10.1007/s10732-018-9377-x"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -125,11 +125,11 @@ if ([int]$catalog.implementedCount -ne 4 -or
     throw "Advanced ALNS validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-foreach ($entry in @($catalog.entries | Where-Object formulaMode -eq "math")) {
+foreach ($entry in @($catalog.entries | Where-Object formulaMode -eq "math")) { # Process the current catalog entry before advancing the input collection.
     if (-not ([string]$entry.formula).StartsWith('\begin{aligned}')) { # Check the stated validation precondition.
         throw "Advanced ALNS validation: mathematical component '$($entry.id)' must use aligned layout." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $publicCatalog =
     (Read-Utf8 "docs\algorithm-catalog.json") |
@@ -144,6 +144,6 @@ if (@($publicCatalog.algorithms |
     throw "Advanced ALNS validation: canonical v0.53 ALNS identity must remain unique." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Advanced ALNS validation passed: pair-coupled segmented roulette + alpha-UCB pair learning + Threshold/RTR acceptance composition; v0.54 public-algorithm floor preserved." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

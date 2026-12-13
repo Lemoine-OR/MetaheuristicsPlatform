@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Trajectory;
 
@@ -58,22 +58,22 @@ public sealed class ClonedTrajectoryStepExecutor<
     { // Establish the initial state of ClonedTrajectoryStepExecutor.
         _moveOperator =
             moveOperator ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(moveOperator));
 
-        _solutionCloner =
+        _solutionCloner = // Update the solution snapshot policy for the current search step.
             solutionCloner ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(solutionCloner));
 
         _objectiveEvaluator =
             objectiveEvaluator ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(objectiveEvaluator));
 
         _acceptancePolicy =
             acceptancePolicy ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(acceptancePolicy));
 
         _deltaEvaluator =
@@ -106,35 +106,35 @@ public sealed class ClonedTrajectoryStepExecutor<
 
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
-                in solution,
-                currentObjective,
+                in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
+                currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
                 in move,
                 out double deltaCandidateObjective))
         {
             var deltaContext =
                 new TrajectoryAcceptanceContext(
-                    sense,
-                    iteration,
-                    currentObjective,
+                    sense, // Pass the objective direction to TrajectoryAcceptanceContext.
+                    iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
+                    currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
                     deltaCandidateObjective,
-                    bestObjective);
+                    bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
                 _acceptancePolicy.ShouldAccept(
                     in deltaContext,
-                    random);
+                    random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
             {
                 TSolution acceptedCandidate =
                     _solutionCloner(
-                        in solution);
+                        in solution); // Pass the solution representation to _solutionCloner.
 
                 _moveOperator.Apply(
                     ref acceptedCandidate,
                     in move);
 
-                solution =
+                solution = // Update the solution representation for the current search step.
                     acceptedCandidate;
             }
 
@@ -144,7 +144,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                     UsedDeltaEvaluation: true,
                     MoveApplied: accepted,
                     MoveUndone: false,
-                    PreviousObjective:
+                    PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                         currentObjective,
                     CandidateObjective:
                         deltaCandidateObjective,
@@ -156,36 +156,36 @@ public sealed class ClonedTrajectoryStepExecutor<
                         deltaContext.Quality);
         }
 
-        TSolution candidate =
-            _solutionCloner(
-                in solution);
+        TSolution candidate = // Compute the candidate solution once for the operations that follow.
+            _solutionCloner( // Compute the candidate solution using the operation and inputs below.
+                in solution); // Pass the solution representation to _solutionCloner.
 
         _moveOperator.Apply(
-            ref candidate,
+            ref candidate, // Pass the candidate solution to the update or repair operation.
             in move);
 
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-        double candidateObjective =
-            _objectiveEvaluator(
-                in candidate);
+        double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
+            _objectiveEvaluator( // Compute the proposed candidate objective using the operation and inputs below.
+                in candidate); // Pass the candidate solution to _objectiveEvaluator.
 
         var fullContext =
             new TrajectoryAcceptanceContext(
-                sense,
-                iteration,
-                currentObjective,
-                candidateObjective,
-                bestObjective);
+                sense, // Pass the objective direction to TrajectoryAcceptanceContext.
+                iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
+                currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
+                candidateObjective, // Pass the proposed candidate objective to TrajectoryAcceptanceContext.
+                bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
         bool fullAccepted =
             _acceptancePolicy.ShouldAccept(
                 in fullContext,
-                random);
+                random); // Pass the caller's random stream to ShouldAccept.
 
         if (fullAccepted)
         {
-            solution =
+            solution = // Update the solution representation for the current search step.
                 candidate;
         }
 
@@ -195,9 +195,9 @@ public sealed class ClonedTrajectoryStepExecutor<
                 UsedDeltaEvaluation: false,
                 MoveApplied: true,
                 MoveUndone: false,
-                PreviousObjective:
+                PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                     currentObjective,
-                CandidateObjective:
+                CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
                     candidateObjective,
                 ResultingObjective:
                     fullAccepted

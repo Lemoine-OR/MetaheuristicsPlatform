@@ -56,7 +56,7 @@ public sealed class PsoParameters :
         init =>
             _movementExecution =
                 value ??
-                throw new ArgumentNullException(
+                throw new ArgumentNullException( // Report the missing input before using it in this operation.
                     nameof(value));
     } // Close the access contract before the next type member.
 
@@ -69,7 +69,7 @@ public sealed class PsoParameters :
         init =>
             _movementExecution =
                 value ??
-                throw new ArgumentNullException(
+                throw new ArgumentNullException( // Report the missing input before using it in this operation.
                     nameof(value));
     } // Close the access contract before the next type member.
 

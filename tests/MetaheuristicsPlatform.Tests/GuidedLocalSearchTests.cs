@@ -3,11 +3,11 @@ using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory 
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class GuidedLocalSearchTests
+public sealed class GuidedLocalSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for GuidedLocalSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void GlsPenalizationEscapesOriginalLocalOptimum()
@@ -17,16 +17,16 @@ public sealed class GuidedLocalSearchTests
             penaltyDeltaEvaluator: null,
             objectiveDeltaEvaluator: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PiecewiseMinProblem(),
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0,
                 MaximumPenaltyUpdates = 1,
                 SelectionPolicy = LocalSearchSelectionPolicy.BestImprovement
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution);
@@ -44,15 +44,15 @@ public sealed class GuidedLocalSearchTests
             penaltyDeltaEvaluator: null,
             objectiveDeltaEvaluator: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PiecewiseMinProblem(),
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 1.0,
                 MaximumPenaltyUpdates = 1
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         // At x=0, two active features have equal maximal utility.
@@ -70,15 +70,15 @@ public sealed class GuidedLocalSearchTests
             penaltyDeltaEvaluator: null,
             objectiveDeltaEvaluator: null);
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PiecewiseMaxProblem(),
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0,
                 MaximumPenaltyUpdates = 1
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution);
@@ -94,15 +94,15 @@ public sealed class GuidedLocalSearchTests
             new SingleFeaturePenaltyDeltaEvaluator(),
             new PiecewiseObjectiveDeltaEvaluator());
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             problem, // Supply the objective, search space, and optimization sense for this run.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 2.0,
                 MaximumPenaltyUpdates = 1
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(2, result.BestSolution);
@@ -117,25 +117,25 @@ public sealed class GuidedLocalSearchTests
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 0.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 MaximumPenaltyUpdates = 0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 MaximumAcceptedMovesPerPenaltyPhase = 0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new GuidedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 SelectionPolicy = (LocalSearchSelectionPolicy)999
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -169,12 +169,12 @@ public sealed class GuidedLocalSearchTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
+            reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == "10.1016/S0167-6377(96)00042-9");
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
+            reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == "10.1016/S0377-2217(98)00099-X");
     } // End the scenario after all assertions have been evaluated.
 
@@ -239,7 +239,7 @@ public sealed class GuidedLocalSearchTests
         IMoveApplicability<int, int>
     { // Keep scenario setup and checks for BoundsApplicability together.
         public bool IsApplicable(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int move)
         {
             int candidate = solution + move;
@@ -251,20 +251,20 @@ public sealed class GuidedLocalSearchTests
         IReversibleMoveOperator<int, int, int>
     { // Keep scenario setup and checks for IntMoveOperator together.
         public int CaptureUndo(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int move) =>
             solution;
 
         public void Apply(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move) =>
-            solution += move;
+            solution += move; // Accumulate this contribution in the solution representation.
 
         public void Undo(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move,
             in int undo) =>
-            solution = undo;
+            solution = undo; // Update the solution representation for the current search step.
     } // End the fixture scope for IntMoveOperator.
 
     private sealed class SingleFeatureModel :
@@ -278,7 +278,7 @@ public sealed class GuidedLocalSearchTests
             new(FeatureFor(solution));
 
         public double GetFeatureCost(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int feature) =>
             feature == 0 ? 10.0 : 1.0;
     } // End the fixture scope for SingleFeatureModel.
@@ -296,7 +296,7 @@ public sealed class GuidedLocalSearchTests
                 : new SingleFeatureEnumerator(2);
 
         public double GetFeatureCost(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int feature) =>
             feature is 0 or 1 ? 10.0 : 1.0;
     } // End the fixture scope for TiedFeatureModel.
@@ -345,15 +345,15 @@ public sealed class GuidedLocalSearchTests
         IMoveObjectiveDeltaEvaluator<int, int>
     { // Keep scenario setup and checks for PiecewiseObjectiveDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move,
             out double candidateObjective)
-        {
-            candidateObjective =
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = // Update the proposed candidate objective for the current search step.
                 PiecewiseMinProblem.Value(solution + move);
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for PiecewiseObjectiveDeltaEvaluator.
 
     private sealed class SingleFeaturePenaltyDeltaEvaluator :
@@ -363,18 +363,18 @@ public sealed class GuidedLocalSearchTests
             int>
     { // Keep scenario setup and checks for SingleFeaturePenaltyDeltaEvaluator together.
         public bool TryEvaluateCandidatePenaltySum(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             long currentPenaltySum,
             in int move,
             IReadOnlyDictionary<int, int> penalties,
             out long candidatePenaltySum)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate = solution + move;
             int feature = FeatureFor(candidate);
             penalties.TryGetValue(feature, out int penalty);
             candidatePenaltySum = penalty;
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SingleFeaturePenaltyDeltaEvaluator.
 
     private sealed class PiecewiseMinProblem :
@@ -388,11 +388,11 @@ public sealed class GuidedLocalSearchTests
 
         public static double Value(int solution) =>
             solution switch
-            {
+            { // Choose an outcome according to the incoming mode or category.
                 0 => 5.0,
                 1 => 6.0,
                 2 => 0.0,
-                _ => 1000.0
+                _ => 1000.0 // Use this fallback for modes that have no more specific branch.
             };
     } // End the fixture scope for PiecewiseMinProblem.
 
@@ -419,11 +419,11 @@ public sealed class GuidedLocalSearchTests
 
         public double Evaluate(int solution) =>
             solution switch
-            {
+            { // Choose an outcome according to the incoming mode or category.
                 0 => 5.0,
                 1 => 4.0,
                 2 => 10.0,
-                _ => -1000.0
+                _ => -1000.0 // Use this fallback for modes that have no more specific branch.
             };
     } // End the fixture scope for PiecewiseMaxProblem.
 

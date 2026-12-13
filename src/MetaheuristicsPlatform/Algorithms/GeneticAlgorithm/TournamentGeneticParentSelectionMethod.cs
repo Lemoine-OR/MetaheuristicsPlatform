@@ -33,7 +33,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(population); // Require the current candidate set before selecting or updating members.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -57,12 +57,12 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
             if (sense.IsBetter(
                     population[challengerIndex].Objective,
                     population[bestIndex].Objective))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 bestIndex =
                     challengerIndex;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing draw.
 
         return bestIndex;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up TournamentGeneticParentSelectionMethod.

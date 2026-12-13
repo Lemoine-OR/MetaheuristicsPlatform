@@ -5,11 +5,11 @@ using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DueckAcceptanceTrajectoryTests
+public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DueckAcceptanceTrajectoryTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void GreatDelugeMinimizationUsesAbsoluteWaterLevel()
@@ -181,10 +181,10 @@ public sealed class DueckAcceptanceTrajectoryTests
     public void InvalidMethodParametersAreRejected()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GreatDelugeParameters { RainSpeed = 0.0 }.Validate());
+            new GreatDelugeParameters { RainSpeed = 0.0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new RecordToRecordTravelParameters { Deviation = -1.0 }.Validate());
+            new RecordToRecordTravelParameters { Deviation = -1.0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class MinProblem : IOptimizationProblem<int>
@@ -205,10 +205,10 @@ public sealed class DueckAcceptanceTrajectoryTests
         private readonly int _move;
         public ConstantMove(int move) => _move = move;
         public bool TrySampleMove(in int solution,IRandomSource random,out int move)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             move = _move;
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.
 
     private sealed class SequenceMoves : IStochasticNeighborhood<int,int>
@@ -217,11 +217,11 @@ public sealed class DueckAcceptanceTrajectoryTests
         private int _index;
         public SequenceMoves(params int[] moves) => _moves = moves;
         public bool TrySampleMove(in int solution,IRandomSource random,out int move)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             if (_index >= _moves.Length) { move = default; return false; }
             move = _moves[_index++];
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for SequenceMoves.
 
     private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
@@ -237,10 +237,10 @@ public sealed class DueckAcceptanceTrajectoryTests
     { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective(
             in int solution,double currentObjective,in int move,out double candidateObjective)
-        {
-            candidateObjective = solution + move;
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDelta.
 
     private sealed class FixedRandomSource : IRandomSource

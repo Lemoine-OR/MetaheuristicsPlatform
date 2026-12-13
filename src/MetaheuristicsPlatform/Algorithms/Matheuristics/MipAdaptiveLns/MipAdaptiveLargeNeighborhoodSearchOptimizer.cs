@@ -31,7 +31,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -58,10 +58,10 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            ExactRepairToolkit.CreateRandom(options, out ulong seed);
+            ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
-        MatheuristicPoint best =
-            ExactRepairToolkit.Initialize(domain, random);
+        MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
+            ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
         int exactSolves = 0;
         int relaxationSolves = 0;
@@ -69,7 +69,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
         double destroyFraction = parameters.DestroyFraction;
 
         int iteration;
-        for (iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             HashSet<int> destroy =
                 SelectDestroySet(
@@ -91,7 +91,7 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                         FixedValues = fixings,
                         NodeLimit = parameters.NodeLimit
                     },
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves);
 
             trace.Add("mip-alns-exact-repair");
@@ -105,9 +105,9 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
                 {
-                    best = candidate;
+                    best = candidate; // Update the best solution retained so far for the current search step.
                     destroyFraction =
-                        Math.Max(
+                        Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             0.1,
                             destroyFraction * 0.9);
                     continue;
@@ -115,27 +115,27 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
             }
 
             destroyFraction =
-                Math.Min(
+                Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     1.0,
                     destroyFraction * 1.1);
         }
 
         return ExactRepairToolkit.Result(
-            best,
+            best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            iteration,
-            seed);
+            iteration, // Pass the current iteration index to Result.
+            seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static HashSet<int> SelectDestroySet(
         int variableCount,
         double fraction,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
-        int target =
-            Math.Max(
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
+        int target = // Compute the target candidate index once for the operations that follow.
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (int)Math.Ceiling(
                     fraction *
@@ -149,5 +149,5 @@ public sealed class MipAdaptiveLargeNeighborhoodSearchOptimizer :
                     variableCount));
 
         return selected;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up MipAdaptiveLargeNeighborhoodSearchOptimizer.

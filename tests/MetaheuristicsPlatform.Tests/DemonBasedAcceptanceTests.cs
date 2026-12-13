@@ -6,11 +6,11 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
 using MetaheuristicsPlatform.Trajectory.Acceptance;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DemonBasedAcceptanceTests
+public sealed class DemonBasedAcceptanceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DemonBasedAcceptanceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void MinimizationAcceptsWorseningCandidateWithinCredit()
@@ -195,9 +195,9 @@ public sealed class DemonBasedAcceptanceTests
     public void InvalidCreditIsRejected()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new DemonAcceptanceParameters { InitialCredit = -1.0 }.Validate());
+            new DemonAcceptanceParameters { InitialCredit = -1.0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new DemonAcceptanceParameters { InitialCredit = double.NaN }.Validate());
+            new DemonAcceptanceParameters { InitialCredit = double.NaN }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new DemonAcceptancePolicy(-0.1));
     } // End the scenario after all assertions have been evaluated.
@@ -221,10 +221,10 @@ public sealed class DemonBasedAcceptanceTests
         public ConstantMove(int move) => _move = move;
 
         public bool TrySampleMove(in int solution, IRandomSource random, out int move)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             move = _move;
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMove.
 
     private sealed class CountingIntMoveOperator : IReversibleMoveOperator<int,int,int>
@@ -235,29 +235,29 @@ public sealed class DemonBasedAcceptanceTests
         public int CaptureUndo(in int solution, in int move) => solution;
 
         public void Apply(ref int solution, in int move)
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             ApplyCalls++;
-            solution += move;
-        }
+            solution += move; // Accumulate this contribution in the solution representation.
+        } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in int move, in int undo)
         {
             UndoCalls++;
-            solution = undo;
+            solution = undo; // Update the solution representation for the current search step.
         }
     } // End the fixture scope for CountingIntMoveOperator.
 
     private sealed class IntDelta : IMoveObjectiveDeltaEvaluator<int,int>
     { // Keep scenario setup and checks for IntDelta together.
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move,
             out double candidateObjective)
-        {
-            candidateObjective = solution + move;
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = solution + move; // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDelta.
 
     private sealed class FixedRandomSource : IRandomSource

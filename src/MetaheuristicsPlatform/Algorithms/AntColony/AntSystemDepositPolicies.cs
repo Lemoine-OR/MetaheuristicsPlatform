@@ -29,7 +29,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
 
     /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
     public double GetDeposit( // Returns the deposit multiplier applied to every used pheromone key.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double objective,
         int antIndex,
         int antCount,
@@ -64,12 +64,12 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
 
     /// <summary>Returns the deposit multiplier applied to every used pheromone key.</summary>
     public double GetDeposit( // Returns the deposit multiplier applied to every used pheromone key.
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double objective,
         int antIndex,
         int antCount,
         IOptimizationProblem<TSolution> problem)
-    {
+    { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
 
         if (problem.Sense != OptimizationSense.Minimize)
@@ -85,5 +85,5 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
         } // Keep the validation failure inside the guard condition.
 
         return _q / objective;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up PositiveInverseObjectiveAntSystemDepositPolicy.

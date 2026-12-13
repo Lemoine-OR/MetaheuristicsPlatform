@@ -42,14 +42,14 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     } // Complete MemeticGeneticExecutionExtension construction after its initialization steps.
 
     public void Reset()
-    {
+    { // Remove prior operation state before it can affect subsequent work.
         _localSearchInvocations = 0;
         _successfulLocalSearches = 0;
         _acceptedLocalSearchMoves = 0;
         _cumulativeLocalSearchGain = 0.0;
         _consecutiveNonImprovingGenerations = 0;
         _lastLocalSearchProbability = 0.0;
-    }
+    } // Complete the reset before another operation uses this state.
 
     public object CreateAlgorithmState(
         in GeneticAlgorithmState state) =>
@@ -104,13 +104,13 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 BuildOffspringRanks(
                     nextPopulation,
                     firstOffspringIndex,
-                    context.Problem.Sense);
+                    context.Problem.Sense); // Pass the configured optimization direction to BuildOffspringRanks.
         }
 
-        double bestObjective =
-            BestObjective(
+        double bestObjective = // Compute the best objective recorded so far once for the operations that follow.
+            BestObjective( // Compute the best objective recorded so far using the operation and inputs below.
                 nextPopulation,
-                context.Problem.Sense);
+                context.Problem.Sense); // Pass the configured optimization direction to BestObjective.
 
         for (int index = firstOffspringIndex;
              index < nextPopulation.Count;
@@ -137,7 +137,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     offspringRank,
                     offspringCount,
                     member.Objective,
-                    bestObjective,
+                    bestObjective, // Pass the best objective recorded so far to MemeticLocalSearchCandidateContext.
                     _consecutiveNonImprovingGenerations,
                     _localSearchInvocations,
                     _successfulLocalSearches);
@@ -170,8 +170,8 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 _localSearch.Improve(
                     ref phenotype,
                     member.Objective,
-                    context,
-                    solutionCloner,
+                    context, // Pass the context carrying run state and services to Improve.
+                    solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             _localSearchInvocations++;
@@ -239,10 +239,10 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
-                    CreateAlgorithmState(state));
+                    CreateAlgorithmState(state)); // Compute the checkpoint decision using the operation and inputs below.
 
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
-                return stop;
+                return stop; // Return the checkpoint decision to the caller.
         } // Finish the current indexed update before advancing index.
 
         return StoppingDecision.Continue(
@@ -251,7 +251,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
     public void CompleteGeneration(
         bool improvedGlobalBest)
-    {
+    { // Resolve the final state and accounting for this operation.
         if (improvedGlobalBest)
         {
             _consecutiveNonImprovingGenerations = 0;
@@ -260,15 +260,15 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         { // Handle the complementary case after the preceding condition failed.
             _consecutiveNonImprovingGenerations++;
         }
-    }
+    } // Finish publication of this operation's outcome.
 
     private static int[] BuildOffspringRanks(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         int firstOffspringIndex,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
-        int[] indices =
-            Enumerable
+        int[] indices = // Compute the selected indices once for the operations that follow.
+            Enumerable // Compute the selected indices using the operation and inputs below.
                 .Range(
                     firstOffspringIndex,
                     population.Count -
@@ -276,12 +276,12 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Array.Sort(
-            indices,
+            indices, // Pass the selected indices to Sort.
             (left, right) =>
                 CompareObjectives(
                     population[left].Objective,
                     population[right].Objective,
-                    sense));
+                    sense)); // Use the objective direction as an input to the comparison.
 
         var ranks =
             new int[population.Count];
@@ -310,14 +310,14 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         { // Process the current item selected by the index index.
             if (sense.IsBetter(
                     population[index].Objective,
-                    best))
-            {
-                best =
+                    best)) // Pass the best solution retained so far to IsBetter.
+            { // Enter the replacement path only for a better objective under the configured sense.
+                best = // Update the best solution retained so far for the current search step.
                     population[index].Objective;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing index.
 
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static int CompareObjectives(

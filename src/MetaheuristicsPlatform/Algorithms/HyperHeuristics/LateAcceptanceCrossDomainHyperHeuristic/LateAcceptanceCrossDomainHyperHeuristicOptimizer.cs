@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.HyperHeuristics;
+using MetaheuristicsPlatform.HyperHeuristics; // Use the common domain and low-level heuristic abstractions.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.HyperHeuristics.LateAcceptanceCrossDomainHyperHeuristic;
@@ -32,7 +32,7 @@ public sealed class LateAcceptanceCrossDomainHyperHeuristicOptimizer :
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Permutation | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -59,11 +59,11 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         HyperHeuristicToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            HyperHeuristicToolkit.CreateRandom(options, out ulong seed);
+            HyperHeuristicToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        HyperHeuristicCandidate current =
-            HyperHeuristicToolkit.Initialize(domain, random, ref evaluations);
+        HyperHeuristicCandidate current = // Compute the incumbent solution once for the operations that follow.
+            HyperHeuristicToolkit.Initialize(domain, random, ref evaluations); // Compute the incumbent solution using the operation and inputs below.
         HyperHeuristicCandidate best =
             new(current.Solution.Clone(), current.Objective);
         List<string> trace = new(parameters.MaximumIterations);
@@ -73,14 +73,14 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         double[] scores = new double[count];
         int[] lastUsed = Enumerable.Repeat(-1, count).ToArray();
 
-        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int selected = ChoiceFunctionSelect(scores, lastUsed, iteration, parameters.ChoiceRecencyWeight, random);
 
-            HyperHeuristicCandidate candidate =
-                HyperHeuristicToolkit.CloneAndApply(
+            HyperHeuristicCandidate candidate = // Compute the candidate solution once for the operations that follow.
+                HyperHeuristicToolkit.CloneAndApply( // Compute the candidate solution using the operation and inputs below.
                     domain, current, selected, random, ref evaluations);
 
             double reward = HyperHeuristicToolkit.Improvement(current.Objective, candidate.Objective, domain.Sense);
@@ -95,8 +95,8 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
             if (HyperHeuristicToolkit.Better(
                     current.Objective,
                     best.Objective,
-                    domain.Sense))
-                best =
+                    domain.Sense)) // Pass the configured optimization direction to Better.
+                best = // Update the best solution retained so far for the current search step.
                     new HyperHeuristicCandidate(
                         current.Solution.Clone(),
                         current.Objective);
@@ -105,7 +105,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         } // Finish the current indexed update before advancing iteration.
 
         return HyperHeuristicToolkit.Result(
-            best, trace, evaluations, parameters.MaximumIterations, seed);
+            best, trace, evaluations, parameters.MaximumIterations, seed); // Pass the best solution retained so far to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static bool LateAcceptance(double candidate, double current, double historical)
@@ -114,11 +114,11 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
     }
     private static int ChoiceFunctionSelect(IReadOnlyList<double> scores, IReadOnlyList<int> lastUsed, int iteration, double recency, IRandomSource random)
     {
-        double[] values = new double[scores.Count];
+        double[] values = new double[scores.Count]; // Allocate storage for the coordinate values before filling its entries.
         for (int i = 0; i < values.Length; i++) // Visit each element of values in index order.
         { // Process the current item selected by the i index.
             int age = lastUsed[i] < 0 ? iteration + 1 : iteration - lastUsed[i];
-            values[i] = scores[i] + recency * age;
+            values[i] = scores[i] + recency * age; // Write the indexed entry from the coordinate values into its indexed slot.
         } // Finish the current indexed update before advancing i.
         return HyperHeuristicToolkit.BestScoreIndex(values, random);
     }

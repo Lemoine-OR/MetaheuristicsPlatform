@@ -139,14 +139,14 @@ public sealed class SimulatedAnnealingParameters :
         CreateCoolingSchedule()
     { // Prepare the inputs and configuration assembled by CreateCoolingSchedule.
         if (CustomCoolingSchedule is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             return
                 CustomCoolingSchedule;
-        }
+        } // Rejoin the common path after processing the available optional input.
 
         return
             CoolingSchedule switch
-            {
+            { // Choose an outcome according to the incoming mode or category.
                 SimulatedAnnealingCoolingScheduleKind.Geometric =>
                     new GeometricCoolingSchedule(
                         GeometricAlpha),
@@ -186,7 +186,7 @@ public sealed class SimulatedAnnealingParameters :
                     new TrikiAdaptiveCoolingSchedule(
                         TrikiTargetMeanObjectiveDecrease),
 
-                _ =>
+                _ => // Use this fallback for modes that have no more specific branch.
                     throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                         nameof(CoolingSchedule))
             };

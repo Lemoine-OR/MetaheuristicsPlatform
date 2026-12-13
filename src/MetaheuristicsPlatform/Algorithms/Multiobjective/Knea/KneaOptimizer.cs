@@ -20,7 +20,7 @@ public sealed class KneaOptimizer :
             Name = "Knee Point Driven Evolutionary Algorithm",
             Acronym = "KnEA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -44,32 +44,32 @@ public sealed class KneaOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
-        List<MoCandidate> population =
-            MultiobjectiveToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MoCandidate> population = // Compute the parent population once for the operations that follow.
+            MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double mutationProbability =
             parameters.MutationProbability < 0
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             AssignKneeFitness(
-                population,
+                population, // Supply the parent population to the evaluation operation.
                 parameters.KneeNeighbors,
                 parameters.KneePreference,
                 problem.ObjectiveSenses);
@@ -83,28 +83,28 @@ public sealed class KneaOptimizer :
                 MoCandidate first =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            population,
-                            random)];
+                            population, // Supply the parent population to the evaluation operation.
+                            random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     population[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            population,
-                            random)];
+                            population, // Supply the parent population to the evaluation operation.
+                            random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild(
                         first.Position,
                         second.Position,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability,
                         parameters.DistributionIndex);
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
                     parameters.DistributionIndex);
 
@@ -112,9 +112,9 @@ public sealed class KneaOptimizer :
 
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations));
+                        ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
             List<MoCandidate> union =
@@ -123,10 +123,10 @@ public sealed class KneaOptimizer :
             union.AddRange(population);
             union.AddRange(offspring);
 
-            population =
+            population = // Update the parent population for the current search step.
                 EnvironmentalSelection(
                     union,
-                    parameters.PopulationSize,
+                    parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     parameters.KneeNeighbors,
                     parameters.KneePreference,
                     problem.ObjectiveSenses);
@@ -134,11 +134,11 @@ public sealed class KneaOptimizer :
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
-                population,
+                population, // Pass the parent population to ResultFront.
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static List<MoCandidate> EnvironmentalSelection(
@@ -146,12 +146,12 @@ public sealed class KneaOptimizer :
         int size,
         int neighbors,
         double preference,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         List<List<MoCandidate>> fronts =
             MultiobjectiveToolkit.SortFronts(
                 candidates,
-                senses);
+                senses); // Pass the directions for the objective coordinates to SortFronts.
 
         List<MoCandidate> selected = new(size);
 
@@ -167,7 +167,7 @@ public sealed class KneaOptimizer :
                 front,
                 neighbors,
                 preference,
-                senses);
+                senses); // Supply the directions for the objective coordinates to the evaluation operation.
 
             selected.AddRange(
                 front
@@ -180,27 +180,27 @@ public sealed class KneaOptimizer :
 
         return selected
             .Select(MultiobjectiveToolkit.Clone)
-            .ToList();
+            .ToList(); // Materialize the sequence for stable indexed access or local changes.
     }
 
     private static void AssignKneeFitness(
         IReadOnlyList<MoCandidate> candidates,
         int neighbors,
         double preference,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         MultiobjectiveToolkit.SortFronts(
             candidates,
-            senses);
+            senses); // Pass the directions for the objective coordinates to SortFronts.
 
         double[][] normalized =
             candidates
                 .Select(
                     candidate =>
                         MultiobjectiveAdvancedToolkit.NormalizeObjectives(
-                            candidate,
+                            candidate, // Pass the candidate solution to NormalizeObjectives.
                             candidates,
-                            senses))
+                            senses)) // Pass the directions for the objective coordinates to NormalizeObjectives.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         for (int i = 0; i < candidates.Count; i++)
@@ -209,9 +209,9 @@ public sealed class KneaOptimizer :
                 normalized[i].Sum();
 
             int neighborCount =
-                Math.Min(
+                Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     neighbors,
-                    Math.Max(
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         candidates.Count - 1,
                         0));
 
@@ -241,14 +241,14 @@ public sealed class KneaOptimizer :
                     knee = false;
 
                 localGain +=
-                    Math.Max(
+                    Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                         0.0,
                         neighborConvergence -
                         convergence);
             } // Finish the current neighbor before advancing the sequence.
 
             localGain /=
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     nearest.Length,
                     1);
 
@@ -270,12 +270,12 @@ public sealed class KneaOptimizer :
         ReadOnlySpan<double> first,
         ReadOnlySpan<double> second)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
-            sum += delta * delta;
+            sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);

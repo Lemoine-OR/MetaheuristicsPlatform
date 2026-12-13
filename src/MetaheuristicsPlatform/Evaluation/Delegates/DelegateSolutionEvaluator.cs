@@ -15,7 +15,7 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
     { // Establish the initial state of DelegateSolutionEvaluator.
         _evaluate =
             evaluate ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(evaluate));
     } // Complete DelegateSolutionEvaluator construction after its initialization steps.
 
@@ -27,6 +27,6 @@ public sealed class DelegateSolutionEvaluator<TSolution> :
         TSolution solution, // Problem solution to evaluate.
         CancellationToken cancellationToken = default) => // Token the objective evaluation can observe.
         _evaluate(
-            solution,
+            solution, // Pass the solution representation to _evaluate.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 } // End the scope of the members that make up DelegateSolutionEvaluator.

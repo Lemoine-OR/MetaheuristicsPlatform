@@ -79,12 +79,12 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<TSolution>.
 
         context.Start();
 
-        TSolution current = _initialGenerator.Create(problem, context.Random);
-        double currentFitness = context.Evaluate(current);
+        TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
+        double currentFitness = context.Evaluate(current); // Compute the current fitness once for the operations that follow.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -102,29 +102,29 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                AdvancedVariableNeighborhoodSearchState state = CreateState(
+                AdvancedVariableNeighborhoodSearchState state = CreateState( // Compute the current algorithm state once for the operations that follow.
                     "RVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length, acceptedCandidates, 0, 0);
 
-                TSolution candidate = solutionCloner.Clone(current);
+                TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
                 _shakingNeighborhoods[neighborhoodIndex].Perturb(
-                    ref candidate, problem, context.Random);
+                    ref candidate, problem, context.Random); // Pass the candidate solution to Perturb.
 
-                double candidateFitness = context.Evaluate(candidate, state);
+                double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
 
                 if (problem.Sense.IsBetter(candidateFitness, currentFitness))
-                {
-                    current = candidate;
-                    currentFitness = candidateFitness;
+                { // Enter the replacement path only for a better objective under the configured sense.
+                    current = candidate; // Update the incumbent solution for the current search step.
+                    currentFitness = candidateFitness; // Update the current fitness for the current search step.
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
-                }
+                } // Keep the improvement update within the successful comparison branch.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++;
                 }
 
-                state = CreateState(
+                state = CreateState( // Update the current algorithm state for the current search step.
                     "RVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length, acceptedCandidates, 0, 0);
 
@@ -132,7 +132,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
                 // the natural common iteration unit for callbacks/iteration stops.
                 context.CompleteIteration(currentFitness, state);
 
-                stop = context.EvaluateStopping(state);
+                stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -151,7 +151,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
 
     private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods)
-    {
+    { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
@@ -173,7 +173,7 @@ public sealed class ReducedVariableNeighborhoodSearchOptimizer<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return copy;
-    }
+    } // Finish the transfer before its destination is used by subsequent operations.
 
     private static AdvancedVariableNeighborhoodSearchState CreateState(
         string variant,
@@ -288,12 +288,12 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<TSolution>.
 
         context.Start();
 
-        TSolution current = _initialGenerator.Create(problem, context.Random);
-        double currentFitness = context.Evaluate(current);
+        TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
+        double currentFitness = context.Evaluate(current); // Compute the current fitness once for the operations that follow.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -316,31 +316,31 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                AdvancedVariableNeighborhoodSearchState state = CreateState(
+                AdvancedVariableNeighborhoodSearchState state = CreateState( // Compute the current algorithm state once for the operations that follow.
                     "GVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
                     acceptedCandidates, acceptedLocalMoves, 0);
 
-                TSolution candidate = solutionCloner.Clone(current);
+                TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
                 _shakingNeighborhoods[neighborhoodIndex].Perturb(
-                    ref candidate, problem, context.Random);
+                    ref candidate, problem, context.Random); // Pass the candidate solution to Perturb.
 
-                double candidateFitness = context.Evaluate(candidate, state);
+                double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
 
-                stop = context.EvaluateStopping(state);
+                stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 } // Keep the early return scoped to a positive stop decision.
 
                 LocalSearchProcedureResult localResult = vnd.Improve(
-                    ref candidate,
-                    candidateFitness,
-                    context,
-                    solutionCloner,
+                    ref candidate, // Pass the candidate solution to Improve.
+                    candidateFitness, // Pass the proposed fitness to Improve.
+                    context, // Pass the context carrying run state and services to Improve.
+                    solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                candidateFitness = localResult.Fitness;
+                candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
                 acceptedLocalMoves += localResult.AcceptedMoves;
 
                 if (localResult.StoppingDecision.ShouldStop)
@@ -349,23 +349,23 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
                 }
 
                 if (problem.Sense.IsBetter(candidateFitness, currentFitness))
-                {
-                    current = candidate;
-                    currentFitness = candidateFitness;
+                { // Enter the replacement path only for a better objective under the configured sense.
+                    current = candidate; // Update the incumbent solution for the current search step.
+                    currentFitness = candidateFitness; // Update the current fitness for the current search step.
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
-                }
+                } // Keep the improvement update within the successful comparison branch.
                 else
                 { // Handle the complementary case after the preceding condition failed.
                     neighborhoodIndex++;
                 }
 
-                state = CreateState(
+                state = CreateState( // Update the current algorithm state for the current search step.
                     "GVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
                     acceptedCandidates, acceptedLocalMoves, 0);
 
-                stop = context.EvaluateStopping(state);
+                stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -385,7 +385,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
 
     private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods)
-    {
+    { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
@@ -407,7 +407,7 @@ public sealed class GeneralVariableNeighborhoodSearchOptimizer<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return copy;
-    }
+    } // Finish the transfer before its destination is used by subsequent operations.
 
     private static AdvancedVariableNeighborhoodSearchState CreateState(
         string variant,
@@ -455,7 +455,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
             initialGenerator ?? throw new ArgumentNullException(nameof(initialGenerator));
         _localSearch =
             localSearch ?? throw new ArgumentNullException(nameof(localSearch));
-        _distance =
+        _distance = // Update the computed distance for the current search step.
             distance ?? throw new ArgumentNullException(nameof(distance));
         _shakingNeighborhoods = CopyShakingNeighborhoods(shakingNeighborhoods);
     } // Complete SkewedVariableNeighborhoodSearchOptimizer construction after its initialization steps.
@@ -510,12 +510,12 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion,
-            options, callback, cancellationToken);
+            options, callback, cancellationToken); // Pass the configured execution controls to OptimizationContext<TSolution>.
 
         context.Start();
 
-        TSolution current = _initialGenerator.Create(problem, context.Random);
-        double currentFitness = context.Evaluate(current);
+        TSolution current = _initialGenerator.Create(problem, context.Random); // Compute the incumbent solution once for the operations that follow.
+        double currentFitness = context.Evaluate(current); // Compute the current fitness once for the operations that follow.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -535,31 +535,31 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
             { // Perform one pass while the loop condition still permits progress.
                 cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                AdvancedVariableNeighborhoodSearchState state = CreateState(
+                AdvancedVariableNeighborhoodSearchState state = CreateState( // Compute the current algorithm state once for the operations that follow.
                     "SVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
                     acceptedCandidates, acceptedLocalMoves, skewedAcceptances);
 
-                TSolution candidate = solutionCloner.Clone(current);
+                TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
                 _shakingNeighborhoods[neighborhoodIndex].Perturb(
-                    ref candidate, problem, context.Random);
+                    ref candidate, problem, context.Random); // Pass the candidate solution to Perturb.
 
-                double candidateFitness = context.Evaluate(candidate, state);
+                double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
 
-                stop = context.EvaluateStopping(state);
+                stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
                 } // Keep the early return scoped to a positive stop decision.
 
                 LocalSearchProcedureResult localResult = _localSearch.Improve(
-                    ref candidate,
-                    candidateFitness,
-                    context,
-                    solutionCloner,
+                    ref candidate, // Pass the candidate solution to Improve.
+                    candidateFitness, // Pass the proposed fitness to Improve.
+                    context, // Pass the context carrying run state and services to Improve.
+                    solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                candidateFitness = localResult.Fitness;
+                candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
                 acceptedLocalMoves += localResult.AcceptedMoves;
 
                 if (localResult.StoppingDecision.ShouldStop)
@@ -572,8 +572,8 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 if (!accept)
                 {
-                    double distance =
-                        _distance.Distance(in current, in candidate);
+                    double distance = // Compute the computed distance once for the operations that follow.
+                        _distance.Distance(in current, in candidate); // Compute the computed distance using the operation and inputs below.
 
                     if (!double.IsFinite(distance) || distance < 0.0)
                     { // Reject values that fail the numeric validity check before further arithmetic.
@@ -597,8 +597,8 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
                 if (accept)
                 {
-                    current = candidate;
-                    currentFitness = candidateFitness;
+                    current = candidate; // Update the incumbent solution for the current search step.
+                    currentFitness = candidateFitness; // Update the current fitness for the current search step.
                     acceptedCandidates++;
                     neighborhoodIndex = 0;
                 }
@@ -607,12 +607,12 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
                     neighborhoodIndex++;
                 }
 
-                state = CreateState(
+                state = CreateState( // Update the current algorithm state for the current search step.
                     "SVNS", cycle - 1, neighborhoodIndex,
                     _shakingNeighborhoods.Length,
                     acceptedCandidates, acceptedLocalMoves, skewedAcceptances);
 
-                stop = context.EvaluateStopping(state);
+                stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 { // Take the requested termination path before starting another search step.
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
@@ -632,7 +632,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
 
     private static ISolutionPerturbation<TSolution>[] CopyShakingNeighborhoods(
         IReadOnlyList<ISolutionPerturbation<TSolution>> shakingNeighborhoods)
-    {
+    { // Perform this transfer without exposing intermediate buffer state.
         ArgumentNullException.ThrowIfNull(shakingNeighborhoods);
 
         if (shakingNeighborhoods.Count == 0)
@@ -654,7 +654,7 @@ public sealed class SkewedVariableNeighborhoodSearchOptimizer<TSolution> :
         } // Finish the current indexed update before advancing i.
 
         return copy;
-    }
+    } // Finish the transfer before its destination is used by subsequent operations.
 
     private static AdvancedVariableNeighborhoodSearchState CreateState(
         string variant,

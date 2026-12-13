@@ -126,6 +126,6 @@ if ($automaticPrerequisiteMatches.Count -ne 1) { # Check the number of matching 
         "found $($automaticPrerequisiteMatches.Count).")
 } # Continue only with the expected number of matches.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Release workflow topology passed: Build -> Documentation -> artifact-only Release; no release-stage rebuild/retest/Doxygen." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

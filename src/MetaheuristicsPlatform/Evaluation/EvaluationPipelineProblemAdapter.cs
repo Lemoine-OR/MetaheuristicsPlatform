@@ -22,7 +22,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     { // Establish the initial state of EvaluationPipelineProblemAdapter.
         _pipeline =
             pipeline ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(pipeline));
 
         if (pipeline.FeedbackMode ==
@@ -56,7 +56,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
 
         return _pipeline
             .Evaluate(
-                ref candidate)
+                ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up EvaluationPipelineProblemAdapter.

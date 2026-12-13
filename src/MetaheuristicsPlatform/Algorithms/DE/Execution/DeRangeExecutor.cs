@@ -16,7 +16,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         DeRangeAction action, // The operation to invoke for each index in the range.
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     {
-        if (populationSize <= 0)
+        if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
@@ -32,8 +32,8 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
         ArgumentNullException.ThrowIfNull(action);
 
         if (!options.ShouldParallelize(
-                populationSize,
-                dimension))
+                populationSize, // Pass the active population size to ShouldParallelize.
+                dimension)) // Pass the number of decision coordinates to ShouldParallelize.
         {
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             action(0, populationSize);
@@ -44,20 +44,20 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             options.MaxDegreeOfParallelism > 0
                 ? Math.Min(
                     options.MaxDegreeOfParallelism,
-                    populationSize)
+                    populationSize) // Pass the active population size to Min.
                 : Math.Min(
                     Environment.ProcessorCount,
-                    populationSize);
+                    populationSize); // Pass the active population size to Min.
 
         int requestedRanges =
-            Math.Min(
-                populationSize,
+            Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
+                populationSize, // Pass the active population size to Min.
                 checked(
                     processors *
                     options.RangesPerWorker));
 
         int rangeSize =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (populationSize +
                     requestedRanges - 1) /
@@ -88,8 +88,8 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                     rangeSize;
 
                 int end =
-                    Math.Min(
-                        populationSize,
+                    Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
+                        populationSize, // Pass the active population size to Min.
                         start + rangeSize);
 
                 action(start, end);

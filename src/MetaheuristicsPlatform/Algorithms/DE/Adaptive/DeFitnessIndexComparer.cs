@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Algorithms.DE.State;
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Deterministic current-fitness index comparer for p-best ranking.
@@ -17,12 +17,12 @@ internal sealed class DeFitnessIndexComparer :
         DePopulationBuffers population,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of DeFitnessIndexComparer.
-        _population =
+        _population = // Update the parent population for the current search step.
             population ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(population));
 
-        _sense = sense;
+        _sense = sense; // Update the objective direction for the current search step.
     } // Complete DeFitnessIndexComparer construction after its initialization steps.
 
     public int Compare(
@@ -43,16 +43,16 @@ internal sealed class DeFitnessIndexComparer :
         if (_sense.IsBetter(
                 leftFitness,
                 rightFitness))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return -1;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         if (_sense.IsBetter(
                 rightFitness,
                 leftFitness))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return 1;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         return left.CompareTo(right);
     }

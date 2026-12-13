@@ -35,7 +35,7 @@ $requiredFields = @(
     "convergence",
     "reference",
     "source"
-)
+) # Finish collecting the inputs for the next operation.
 
 $ids = @{}
 $implemented = 0
@@ -83,11 +83,11 @@ $parametersPath =
 $optimizerPath =
     Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs"
 
-foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$optimizerPath)) {
+foreach ($path in @($enumPath,$idsPath,$runtimeCatalogPath,$parametersPath,$optimizerPath)) { # Process the current source or artifact path before advancing the input collection.
     if (-not (Test-Path -LiteralPath $path)) { # Report a missing input before attempting to open it.
         throw "SA cooling catalog validation: required source file missing: '$path'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Complete the work for the current source or artifact path before moving to the next item.
 
 $enumSource = Get-Content -LiteralPath $enumPath -Raw -Encoding UTF8
 $idsSource = Get-Content -LiteralPath $idsPath -Raw -Encoding UTF8
@@ -95,7 +95,7 @@ $runtimeCatalogSource = Get-Content -LiteralPath $runtimeCatalogPath -Raw -Encod
 $parametersSource = Get-Content -LiteralPath $parametersPath -Raw -Encoding UTF8
 $optimizerSource = Get-Content -LiteralPath $optimizerPath -Raw -Encoding UTF8
 
-foreach ($entry in $entries) {
+foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     foreach ($field in $requiredFields) {
         $value = $entry.$field
         if ($null -eq $value -or
@@ -183,7 +183,7 @@ foreach ($entry in $entries) {
             throw "SA cooling catalog validation: unsupported availability '$($entry.availability)' for '$id'."
         }
     }
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 if ($implemented -ne 10) { # Check the stated validation precondition.
     throw "SA cooling catalog validation: expected exactly 10 implemented built-in schedules, found $implemented." # Stop before proceeding with invalid or incomplete inputs.

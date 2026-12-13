@@ -76,7 +76,7 @@ $checkedFormulaBlocks = 0
 $checkedApiExamples = 0
 $checkedScienceLinks = 0
 
-foreach ($algorithm in @($catalog.algorithms)) {
+foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
     $pagePath = # Resolve the documentation page in the configured checkout.
         Join-Path $Site ("algorithms\" + [string]$algorithm.id + ".html")
 
@@ -161,7 +161,7 @@ foreach ($algorithm in @($catalog.algorithms)) {
     } # Continue only after the required path has been found.
 
     $checkedScienceLinks++
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $componentChecks = @(
     @{
@@ -201,8 +201,8 @@ $componentChecks = @(
     @{
         catalog = "docs\cma-es-component-catalog.json"
         page = "components\cma-es-components.html"
-    }
-)
+    } # Finish the mapping of field names to values before publishing this record or option set.
+) # Finish collecting the inputs for the next operation.
 
 $componentMathBlocks = 0
 $componentProseModels = 0
@@ -219,7 +219,7 @@ foreach ($check in $componentChecks) {
         throw "Rendered portal quality: '$($check.page)' is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
-    foreach ($entry in @($componentCatalog.entries)) {
+    foreach ($entry in @($componentCatalog.entries)) { # Process the current catalog entry before advancing the input collection.
         $encoded =
             [System.Net.WebUtility]::HtmlEncode([string]$entry.formula)
 
@@ -259,7 +259,7 @@ foreach ($check in $componentChecks) {
                 throw "Rendered portal quality: unsupported formulaMode '$($entry.formulaMode)' for '$($entry.id)'."
             }
         }
-    }
+    } # Complete the work for the current catalog entry before moving to the next item.
 }
 
 $thresholdAcceptingPortal =
@@ -281,7 +281,7 @@ foreach ($dueckAlgorithm in @(
     "record-to-record-travel-dueck-1993",
     "late-acceptance-hill-climbing-burke-bykov-2017",
     "demon-based-acceptance-talbi-2009"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $dueckPortal =
         Read-Utf8Path (Join-Path $Site ("algorithms\" + $dueckAlgorithm + ".html"))
 
@@ -308,7 +308,7 @@ if (-not $pathRelinkingHtml.Contains('mathjax@3.2.2/es5/tex-chtml.js')) { # Chec
     throw "Rendered portal quality: Path Relinking component is not using pinned MathJax 3.2.2." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($entry in @($pathRelinkingCatalog.implemented)) {
+foreach ($entry in @($pathRelinkingCatalog.implemented)) { # Process the current catalog entry before advancing the input collection.
     $encoded =
         [System.Net.WebUtility]::HtmlEncode([string]$entry.formula)
 
@@ -322,9 +322,9 @@ foreach ($entry in @($pathRelinkingCatalog.implemented)) {
     } # Continue only after the expected content has been found.
 
     $componentMathBlocks++
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
-foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) {
+foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the current catalog entry before advancing the input collection.
     $encoded =
         [System.Net.WebUtility]::HtmlEncode([string]$entry.formula)
 
@@ -343,7 +343,7 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) {
     } # Continue only after the expected content has been found.
 
     $componentProseModels++
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $graspPathRelinkingPortal =
     Read-Utf8Path (Join-Path $Site "algorithms\grasp-path-relinking.html")
@@ -389,13 +389,13 @@ if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the requ
     throw "Rendered portal quality: canonical Path Relinking Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 $apiHtmlFiles =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem `
-            -LiteralPath (Join-Path $Site "api") `
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -File `
             -Filter "*.html"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $mathJaxApiPages = 0
 
@@ -411,7 +411,7 @@ foreach ($apiPage in $apiHtmlFiles) {
             '<script\b[^>]*\bsrc=["''](?<src>[^"'']*mathjax[^"'']*)["''][^>]*>',
             [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
 
-    if ($mathJaxScriptMatches.Count -gt 0) {
+    if ($mathJaxScriptMatches.Count -gt 0) { # Choose this path based on the number of matches.
         $mathJaxApiPages++
 
         $validPinnedScript = $false
@@ -444,7 +444,7 @@ foreach ($apiPage in $apiHtmlFiles) {
                 $apiPage.Name,
                 ($observedSources -join ', '))
         } # Continue only if this validation guard passes.
-    }
+    } # Complete the actions selected by the number of matches.
 }
 
 if ($mathJaxApiPages -eq 0) { # Check the stated validation precondition.

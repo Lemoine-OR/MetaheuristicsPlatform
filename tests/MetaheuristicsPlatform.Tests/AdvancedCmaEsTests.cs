@@ -7,7 +7,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdvancedCmaEsTests
+public sealed class AdvancedCmaEsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedCmaEsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveDescriptorUsesWeightedNegativeReference()
@@ -20,8 +20,8 @@ public sealed class AdvancedCmaEsTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1145/1830761.1830788");
     } // End the scenario after all assertions have been evaluated.
 
@@ -36,8 +36,8 @@ public sealed class AdvancedCmaEsTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1007/978-3-540-87700-4_30");
     } // End the scenario after all assertions have been evaluated.
 
@@ -47,14 +47,14 @@ public sealed class AdvancedCmaEsTests
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot(
         bool active)
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
-                PopulationSize = 10,
+                PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5,
-                MaximumGenerations = 50,
+                MaximumGenerations = 50, // Bound the number of generations used by this verification workload.
                 InitialStepSize = 1.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
             active
@@ -90,9 +90,9 @@ public sealed class AdvancedCmaEsTests
                 CreateSphere(3),
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MaximumGenerations = 1,
+                    MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
                     InitialStepSize = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 77UL }, // Control the input random stream so repeated runs can be compared.
@@ -110,10 +110,10 @@ public sealed class AdvancedCmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ActiveSameSeedProducesSameResult()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             RunActive();
 
-        OptimizationResult<double[]> second =
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             RunActive();
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
@@ -123,10 +123,10 @@ public sealed class AdvancedCmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SeparableSameSeedProducesSameResult()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             RunSeparable();
 
-        OptimizationResult<double[]> second =
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             RunSeparable();
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
@@ -152,15 +152,15 @@ public sealed class AdvancedCmaEsTests
     public void ActiveRequiresAtLeastOneNonParentOffspring()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new ActiveCmaEsOptimizer().Optimize(
+            () => new ActiveCmaEsOptimizer().Optimize( // Defer the invalid call until the assertion can observe its exception.
                 CreateSphere(3),
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 4,
+                    PopulationSize = 4, // Fix the initial population size for this scenario.
                     ParentCount = 4,
-                    MaximumGenerations = 1,
+                    MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
                     InitialStepSize = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
@@ -173,11 +173,11 @@ public sealed class AdvancedCmaEsTests
             CreateRotatedLikeQuadratic(5),
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
-                PopulationSize = 10,
+                PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5,
-                MaximumGenerations = 6,
+                MaximumGenerations = 6, // Bound the number of generations used by this verification workload.
                 InitialStepSize = 1.0
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
@@ -189,11 +189,11 @@ public sealed class AdvancedCmaEsTests
             CreateSphere(5),
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
-                PopulationSize = 10,
+                PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5,
-                MaximumGenerations = 6,
+                MaximumGenerations = 6, // Bound the number of generations used by this verification workload.
                 InitialStepSize = 1.0
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 1234UL }, // Control the input random stream so repeated runs can be compared.
@@ -204,9 +204,9 @@ public sealed class AdvancedCmaEsTests
         CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -10.0,
-                10.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
@@ -214,20 +214,20 @@ public sealed class AdvancedCmaEsTests
         CreateRotatedLikeQuadratic(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -10.0,
-                10.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             RotatedLikeQuadratic);
 
-    private static double Sphere(
-        ReadOnlySpan<double> x)
+    private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
+        ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
-            sum += x[i] * x[i];
+            sum += x[i] * x[i]; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
@@ -236,7 +236,7 @@ public sealed class AdvancedCmaEsTests
     private static double RotatedLikeQuadratic(
         ReadOnlySpan<double> x)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
@@ -246,21 +246,21 @@ public sealed class AdvancedCmaEsTests
                     ? 0.0
                     : 0.35 * x[i - 1]);
 
-            sum +=
+            sum += // Accumulate this contribution in the running sum.
                 (1.0 + i) *
                 coupled *
                 coupled;
         } // Finish the current indexed update before advancing i.
 
-        return sum;
+        return sum; // Return the running sum to the caller.
     }
 
-    private sealed class NeverStoppingCriterion :
+    private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

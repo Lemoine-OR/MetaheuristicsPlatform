@@ -7,12 +7,12 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class CmaEsTests
+public sealed class CmaEsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CmaEsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesCanonicalStableIdAndReference()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -21,8 +21,8 @@ public sealed class CmaEsTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1162/106365601750190398");
     } // End the scenario after all assertions have been evaluated.
 
@@ -36,46 +36,46 @@ public sealed class CmaEsTests
     public void InvalidParametersAreRejected()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new CmaEsParameters
+            () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
-                PopulationSize = -1
-            }.Validate());
+                PopulationSize = -1 // Fix the initial population size for this scenario.
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new CmaEsParameters
+            () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
-                MaximumGenerations = 0
-            }.Validate());
+                MaximumGenerations = 0 // Bound the number of generations used by this verification workload.
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new CmaEsParameters
+            () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
                 InitialStepSize = 0.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new CmaEsParameters
+            () => new CmaEsParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
                 MinimumCovarianceEigenvalue = 0.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void CompleteGenerationsUseExactlyLambdaEvaluations()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer();
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            optimizer.Optimize(
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 CreateSphere(4),
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 8,
+                    PopulationSize = 8, // Fix the initial population size for this scenario.
                     ParentCount = 4,
-                    MaximumGenerations = 3,
+                    MaximumGenerations = 3, // Bound the number of generations used by this verification workload.
                     InitialStepSize = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 42UL }, // Control the input random stream so repeated runs can be compared.
@@ -92,19 +92,19 @@ public sealed class CmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsInsideGenerationWithoutOvershoot()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer();
 
         OptimizationResult<double[]> result = // Capture the returned optimization result for the assertions that follow.
-            optimizer.Optimize(
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 CreateSphere(3),
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 10,
+                    PopulationSize = 10, // Fix the initial population size for this scenario.
                     ParentCount = 5,
-                    MaximumGenerations = 100,
+                    MaximumGenerations = 100, // Bound the number of generations used by this verification workload.
                     InitialStepSize = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(5),
                 new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
@@ -121,11 +121,11 @@ public sealed class CmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
-            RunDeterministic();
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
-        OptimizationResult<double[]> second =
-            RunDeterministic();
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
         Assert.Equal(first.BestFitness, second.BestFitness); // Check that both runs reach the same best objective value.
         Assert.Equal(first.BestSolution, second.BestSolution); // Check that both runs retain the same best solution.
@@ -147,20 +147,20 @@ public sealed class CmaEsTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void InitialMeanMustBelongToBoundedSearchSpace()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new CmaEsOptimizer();
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => optimizer.Optimize(
+            () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
                 CreateSphere(2),
                 new CmaEsParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 4,
+                    PopulationSize = 4, // Fix the initial population size for this scenario.
                     ParentCount = 2,
-                    MaximumGenerations = 1,
+                    MaximumGenerations = 1, // Bound the number of generations used by this verification workload.
                     InitialMean = [100.0, 100.0],
                     InitialStepSize = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
@@ -168,16 +168,16 @@ public sealed class CmaEsTests
                     TestContext.Current.CancellationToken));
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> RunDeterministic() =>
+    private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new CmaEsOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new CmaEsParameters
             { // Supply the configuration values before the constructed object is used.
-                PopulationSize = 10,
+                PopulationSize = 10, // Fix the initial population size for this scenario.
                 ParentCount = 5,
-                MaximumGenerations = 7,
+                MaximumGenerations = 7, // Bound the number of generations used by this verification workload.
                 InitialStepSize = 1.5
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 123456UL }, // Control the input random stream so repeated runs can be compared.
@@ -188,31 +188,31 @@ public sealed class CmaEsTests
         CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -10.0,
-                10.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
-    private static double Sphere(
-        ReadOnlySpan<double> x)
+    private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
+        ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
-            sum += x[i] * x[i];
+            sum += x[i] * x[i]; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion :
+    private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

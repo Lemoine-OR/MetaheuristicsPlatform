@@ -23,12 +23,12 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "bare-bones-particle-swarm-kennedy-2003"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Scientific contract expected exactly one catalog entry for bare-bones-particle-swarm-kennedy-2003." # Fail when the result count does not meet the contract.
@@ -56,7 +56,7 @@ foreach ($requiredText in @(
     "bare-bones-particle-swarm-kennedy-2003",
     "## API example", # Require a usage example in the checked material.
     "### Update equations / iterations"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $page.Contains($requiredText)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific page lacks required text '$requiredText'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.

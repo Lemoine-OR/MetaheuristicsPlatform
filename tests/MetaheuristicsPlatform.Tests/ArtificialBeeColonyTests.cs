@@ -7,12 +7,12 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ArtificialBeeColonyTests
+public sealed class ArtificialBeeColonyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ArtificialBeeColonyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesCanonicalStableIdAndDoi()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ArtificialBeeColonyOptimizer();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -21,8 +21,8 @@ public sealed class ArtificialBeeColonyTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1007/s10898-007-9149-x");
     } // End the scenario after all assertions have been evaluated.
 
@@ -37,7 +37,7 @@ public sealed class ArtificialBeeColonyTests
                     FoodSourceCount = 4,
                     MaximumCycles = 1,
                     AbandonmentLimit = 1000
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 17UL }, // Control the input random stream so repeated runs can be compared.
@@ -62,7 +62,7 @@ public sealed class ArtificialBeeColonyTests
                     FoodSourceCount = 4,
                     MaximumCycles = 100,
                     AbandonmentLimit = 1000
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxEvaluationsStoppingCriterion(5),
                 new OptimizationOptions { Seed = 23UL }, // Control the input random stream so repeated runs can be compared.
@@ -87,7 +87,7 @@ public sealed class ArtificialBeeColonyTests
                     FoodSourceCount = 4,
                     MaximumCycles = 1,
                     AbandonmentLimit = 1
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
@@ -101,11 +101,11 @@ public sealed class ArtificialBeeColonyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
-            RunDeterministic();
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
-        OptimizationResult<double[]> second =
-            RunDeterministic();
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -127,7 +127,7 @@ public sealed class ArtificialBeeColonyTests
             optimizer);
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> RunDeterministic() =>
+    private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new ArtificialBeeColonyOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             new ArtificialBeeColonyParameters
@@ -135,7 +135,7 @@ public sealed class ArtificialBeeColonyTests
                 FoodSourceCount = 8,
                 MaximumCycles = 6,
                 AbandonmentLimit = 40
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
             new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
@@ -146,9 +146,9 @@ public sealed class ArtificialBeeColonyTests
         CreateSphere(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -10.0,
-                10.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             Sphere); // Use the sum-of-squares objective with its known minimum at the origin.
 
@@ -156,20 +156,20 @@ public sealed class ArtificialBeeColonyTests
         CreateConstantProblem(int dimension) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -10.0,
-                10.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static _ => 1.0);
 
-    private static double Sphere(
-        ReadOnlySpan<double> x)
+    private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
+        ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
-            sum +=
+            sum += // Accumulate this contribution in the running sum.
                 x[i] *
                 x[i];
         } // Finish the current indexed update before advancing i.
@@ -177,13 +177,13 @@ public sealed class ArtificialBeeColonyTests
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion :
+    private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(

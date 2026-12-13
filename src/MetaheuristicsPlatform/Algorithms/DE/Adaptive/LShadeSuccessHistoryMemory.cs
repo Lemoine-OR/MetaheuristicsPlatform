@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// SHADE 1.1 historical memory used by L-SHADE.
@@ -77,11 +77,11 @@ public sealed class LShadeSuccessHistoryMemory
     /// <returns>The differential weight associated with the index.</returns>
     public double GetDifferentialWeight( // Reads the differential weight associated with a stored index.
         int index) // Index of the entry to read.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index);
 
         return _differentialWeights[index];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Checks whether a memory slot uses terminal crossover handling.</summary>
     /// <param name="index">Index of the entry to read.</param>
@@ -99,13 +99,13 @@ public sealed class LShadeSuccessHistoryMemory
     /// <returns>The crossover probability associated with the index.</returns>
     public double GetCrossoverProbability( // Reads the crossover probability associated with a stored index.
         int index) // Index of the entry to read.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateIndex(index);
 
         return _terminalCrossover[index]
             ? 0.0
             : _crossoverProbabilities[index];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Marks the current crossover memory slot as terminal and advances the write position.</summary>
     public void UpdateTerminalCrossover() // Marks the current crossover memory slot as terminal and advances the write position.

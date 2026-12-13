@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ImprovedFeasibilityPumpOptimizerTests
+public sealed class ImprovedFeasibilityPumpOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ImprovedFeasibilityPumpOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Optimize_UsesExactRepairDomain_AndFactoryCreatesCanonicalType()
@@ -20,7 +20,7 @@ public sealed class ImprovedFeasibilityPumpOptimizerTests
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 77553311UL // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(double.IsFinite(result.BestObjective));
@@ -31,7 +31,7 @@ public sealed class ImprovedFeasibilityPumpOptimizerTests
 
         Assert.IsType<ImprovedFeasibilityPumpOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
             MetaheuristicFactory.Create<ImprovedFeasibilityPumpOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.ImprovedFeasibilityPump));
+                MetaheuristicAlgorithmIds.ImprovedFeasibilityPump)); // Use the stable identifier associated with the concrete type expected by this test.
     } // End the scenario after all assertions have been evaluated.
 
 

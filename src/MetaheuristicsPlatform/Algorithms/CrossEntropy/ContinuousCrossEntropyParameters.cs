@@ -104,7 +104,7 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
         } // Keep the validation failure inside the guard condition.
 
         if (InitialMean is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             for (int i = 0; i < InitialMean.Length; i++) // Visit each element of InitialMean in index order.
             { // Process the current item selected by the i index.
                 if (!double.IsFinite(InitialMean[i]))
@@ -114,6 +114,6 @@ public sealed class ContinuousCrossEntropyParameters : IMetaheuristicParameters
                         $"InitialMean[{i}] must be finite.");
                 } // Keep the validation failure inside the guard condition.
             } // Finish the current indexed update before advancing i.
-        }
+        } // Rejoin the common path after processing the available optional input.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up ContinuousCrossEntropyParameters.

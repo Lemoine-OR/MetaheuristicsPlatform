@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class EvaluationPipelineOverheadBenchmarks
+public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for EvaluationPipelineOverheadBenchmarks together.
     private readonly EvaluationPipeline<int, Box> _plain;
     private readonly EvaluationPipeline<int, Box> _instrumented;
@@ -43,27 +43,27 @@ public class EvaluationPipelineOverheadBenchmarks
                     new EvaluationPipelineMetrics());
     } // Complete EvaluationPipelineOverheadBenchmarks construction after its initialization steps.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double PlainPipeline()
-    {
+    { // Enter the measured operation after fixture setup.
         int candidate = 17;
 
         return _plain
             .Evaluate(
-                ref candidate)
+                ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double InstrumentedPipeline()
-    {
+    { // Enter the measured operation after fixture setup.
         int candidate = 17;
 
         return _instrumented
             .Evaluate(
-                ref candidate)
+                ref candidate) // Supply the candidate solution to the evaluation operation.
             .Fitness;
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     private sealed class Box
     { // Keep scenario setup and checks for Box together.

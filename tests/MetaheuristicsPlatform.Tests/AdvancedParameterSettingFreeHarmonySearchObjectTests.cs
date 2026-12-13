@@ -7,12 +7,12 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
+public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedParameterSettingFreeHarmonySearchObjectTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesObjectStableIdAndJeongParkGeemSimDoi()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -21,19 +21,19 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.3390/app10072586");
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void PublishedObjectHmcrEquationIsMatched()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
             { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         const double lossStart = 10.0;
         const double lossMean = 5.0;
@@ -55,7 +55,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
             parameters.GetObjectHarmonyMemoryConsiderationRate( // Read the observed result to compare against the expectation.
                 lossMean,
                 lossStart,
-                dimension),
+                dimension), // Pass the number of decision coordinates to GetObjectHarmonyMemoryConsiderationRate.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -82,11 +82,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EquationNineUsesImprovementBranchAtThreshold()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
             { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.01, // Supply the expected value from the fixture's contract.
@@ -100,11 +100,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EquationNineUsesFallbackWhenImprovementIsTooSmall()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
             { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         double expected =
             (1.0 -
@@ -124,11 +124,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OneDimensionUsesDocumentedRightHandLimit()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdvancedParameterSettingFreeHarmonySearchObjectParameters
             { // Supply the configuration values before the constructed object is used.
                 TargetObjective = 0.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.5, // Supply the expected value from the fixture's contract.
@@ -143,7 +143,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     public void MaximizationIsRejectedBecausePublishedEquationIsForMinimum()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<NotSupportedException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
                     .Optimize( // Measure or verify the production search with the configured fixture.
                         CreateLinearProblem(
@@ -151,9 +151,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                         new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                         { // Supply the configuration values before the constructed object is used.
                             TargetObjective = 0.0,
-                            HarmonyMemorySize = 3,
+                            HarmonyMemorySize = 3, // Fix the number of retained harmonies in the fixture.
                             MaximumImprovisations = 5
-                        },
+                        }, // Keep the completed fixture settings together as one input.
                         new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                         new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                         new OptimizationOptions { Seed = 10UL }, // Control the input random stream so repeated runs can be compared.
@@ -172,9 +172,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                     new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                     { // Supply the configuration values before the constructed object is used.
                         TargetObjective = 0.0,
-                        HarmonyMemorySize = 5,
+                        HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                         MaximumImprovisations = 20
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                     new OptimizationOptions { Seed = 11UL }, // Control the input random stream so repeated runs can be compared.
@@ -193,11 +193,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeedProducesSameResult() // Exercise reproducibility when both runs use the same seed.
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
-            RunDeterministic();
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
-        OptimizationResult<double[]> second =
-            RunDeterministic();
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
+            RunDeterministic(); // Repeat the deterministic scenario independently.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             first.BestFitness, // Supply the expected value from the fixture's contract.
@@ -241,7 +241,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                 StringComparer.Ordinal).Count());
     } // End the scenario after all assertions have been evaluated.
 
-    private static OptimizationResult<double[]> RunDeterministic() =>
+    private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new AdvancedParameterSettingFreeHarmonySearchObjectOptimizer()
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateShiftedSphere(
@@ -250,10 +250,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
                 new AdvancedParameterSettingFreeHarmonySearchObjectParameters
                 { // Supply the configuration values before the constructed object is used.
                     TargetObjective = 100.0,
-                    HarmonyMemorySize = 5,
+                    HarmonyMemorySize = 5, // Fix the number of retained harmonies in the fixture.
                     MaximumImprovisations = 30,
                     InitialPitchAdjustmentBandwidthFractionOfRange = 0.001
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 12345UL }, // Control the input random stream so repeated runs can be compared.
@@ -265,9 +265,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         double offset) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                dimension,
-                -5.0,
-                5.0),
+                dimension, // Pass the number of decision coordinates to Uniform.
+                -5.0, // Apply the same lower endpoint to every decision coordinate.
+                5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             x =>
                 offset +
@@ -277,9 +277,9 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         double value) =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                2,
-                -5.0,
-                5.0),
+                2, // Size this bounded fixture to the required number of coordinates.
+                -5.0, // Apply the same lower endpoint to every decision coordinate.
+                5.0), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             _ => value);
 
@@ -287,14 +287,14 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                1,
-                -10.0,
-                10.0),
+                1, // Size this bounded fixture to the required number of coordinates.
+                -10.0, // Apply the same lower endpoint to every decision coordinate.
+                10.0), // Apply the same upper endpoint to every decision coordinate.
             sense,
             static x => x[0]);
 
-    private static double Sphere(
-        ReadOnlySpan<double> x)
+    private static double Sphere( // Define the sum-of-squares objective used to exercise this optimizer.
+        ReadOnlySpan<double> x) // Read the candidate coordinates without copying them for the sphere objective.
     {
         double sum = 0.0; // Start the coordinate sum from its additive identity.
 
@@ -302,7 +302,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
              i < x.Length;
              i++)
         { // Process the current item selected by the i index.
-            sum +=
+            sum += // Accumulate this contribution in the running sum.
                 x[i] *
                 x[i];
         } // Finish the current indexed update before advancing i.
@@ -310,13 +310,13 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion :
+    private sealed class NeverStoppingCriterion : // Provide a fixture policy that leaves termination to the other configured limits.
         IStoppingCriterion
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name =>
             "Never";
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(

@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdvancedIteratedGreedyTests
+public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedIteratedGreedyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void StagnationEscalatingDestructionSizeIncreasesAndCaps()
@@ -55,10 +55,10 @@ public sealed class AdvancedIteratedGreedyTests
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 3,
-                MaximumIterations = 2
-            },
+                MaximumIterations = 2 // Bound the number of search updates this fixture can run.
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -90,10 +90,10 @@ public sealed class AdvancedIteratedGreedyTests
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 1,
-                MaximumIterations = 3
-            },
+                MaximumIterations = 3 // Bound the number of search updates this fixture can run.
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -120,10 +120,10 @@ public sealed class AdvancedIteratedGreedyTests
             new IteratedGreedyParameters
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
-                MaximumIterations = 1
-            },
+                MaximumIterations = 1 // Bound the number of search updates this fixture can run.
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -132,7 +132,7 @@ public sealed class AdvancedIteratedGreedyTests
                 "destroy",
                 "partial-improve",
                 "reconstruct"
-            },
+            }, // Complete the ordered fixture data before the next operation.
             trace); // Read the observed result to compare against the expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -152,8 +152,8 @@ public sealed class AdvancedIteratedGreedyTests
                 new IteratedGreedyParameters
                 { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 1,
-                    MaximumIterations = 5
-                },
+                    MaximumIterations = 5 // Bound the number of search updates this fixture can run.
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new CandidateObjectiveAwareStoppingCriterion(),
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
@@ -206,7 +206,7 @@ public sealed class AdvancedIteratedGreedyTests
     private static int Select(
         IIteratedGreedyDestructionSizePolicy policy,
         int stagnation)
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new IteratedGreedyDestructionSizeContext(
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -218,8 +218,8 @@ public sealed class AdvancedIteratedGreedyTests
 
         return
             policy.SelectDestructionSize(
-                in context);
-    }
+                in context); // Use the context carrying run state and services when determining the next selection.
+    } // Return the selected item or outcome before the caller applies the next update.
 
     private sealed class MinProblem :
         IOptimizationProblem<int>
@@ -257,7 +257,7 @@ public sealed class AdvancedIteratedGreedyTests
             _sizes = sizes;
 
         public int Destroy(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -277,7 +277,7 @@ public sealed class AdvancedIteratedGreedyTests
         IIteratedGreedyConstruction<int,int>
     { // Keep scenario setup and checks for WorseningConstruction together.
         public void Reconstruct(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -291,7 +291,7 @@ public sealed class AdvancedIteratedGreedyTests
         IIteratedGreedyConstruction<int,int>
     { // Keep scenario setup and checks for ImprovingConstruction together.
         public void Reconstruct(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -311,7 +311,7 @@ public sealed class AdvancedIteratedGreedyTests
             _trace = trace;
 
         public int Destroy(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -332,7 +332,7 @@ public sealed class AdvancedIteratedGreedyTests
             _trace = trace;
 
         public void Improve(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -354,7 +354,7 @@ public sealed class AdvancedIteratedGreedyTests
             _trace = trace;
 
         public void Reconstruct(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -370,7 +370,7 @@ public sealed class AdvancedIteratedGreedyTests
         public string Name =>
             "CandidateObjectiveObserved";
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
         {

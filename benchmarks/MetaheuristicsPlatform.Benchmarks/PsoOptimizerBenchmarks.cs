@@ -11,7 +11,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class PsoOptimizerBenchmarks
+public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoOptimizerBenchmarks together.
     private ContinuousOptimizationProblem _problem = null!;
     private ParticleSwarmOptimizer _optimizer = null!;
@@ -25,27 +25,27 @@ public class PsoOptimizerBenchmarks
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        _problem =
+        _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    Dimension,
-                    -5.12,
-                    5.12),
+                    Dimension, // Size this bounded fixture to the required number of coordinates.
+                    -5.12, // Apply the same lower endpoint to every decision coordinate.
+                    5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
                          i < position.Length;
                          i++)
                     { // Process the current item selected by the i index.
-                        sum +=
+                        sum += // Accumulate this contribution in the running sum.
                             position[i] *
                             position[i];
                     } // Finish the current indexed update before advancing i.
 
-                    return sum;
+                    return sum; // Return the running sum to the caller.
                 },
                 supportsParallelEvaluation: true);
 
@@ -53,7 +53,7 @@ public class PsoOptimizerBenchmarks
             new ParticleSwarmOptimizer();
     } // Leave the timed benchmark with its prepared inputs.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> SequentialCanonical() =>
         Run(PsoExecutionMode.Sequential);
 
@@ -64,7 +64,7 @@ public class PsoOptimizerBenchmarks
     private OptimizationResult<double[]> Run(
         PsoExecutionMode mode)
     {
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new PsoParameters
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = SwarmSize,
@@ -77,13 +77,13 @@ public class PsoOptimizerBenchmarks
                 VelocityDynamics =
                     new ClercKennedyConstrictionDynamics(
                         4.10),
-                Execution =
+                Execution = // Select the execution policy used by this test or benchmark.
                     new PsoExecutionOptions
                     { // Supply the configuration values before the constructed object is used.
-                        Mode = mode,
+                        Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                         MinimumParallelWork = 0
                     } // Finish setting the selected fields before passing the constructed object onward.
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         return _optimizer.Optimize(
             _problem, // Supply the objective, search space, and optimization sense for this run.

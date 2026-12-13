@@ -31,7 +31,7 @@ public sealed class CmsaMatheuristicOptimizer :
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -58,10 +58,10 @@ public sealed class CmsaMatheuristicOptimizer :
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            ExactRepairToolkit.CreateRandom(options, out ulong seed);
+            ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
-        MatheuristicPoint best =
-            ExactRepairToolkit.Initialize(domain, random);
+        MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
+            ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
         int exactSolves = 0;
         int relaxationSolves = 0;
@@ -69,7 +69,7 @@ public sealed class CmsaMatheuristicOptimizer :
         Dictionary<int, int> ages = new();
 
         int iteration;
-        for (iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         {
             HashSet<int> components = new();
 
@@ -83,7 +83,7 @@ public sealed class CmsaMatheuristicOptimizer :
                 MatheuristicPoint sample =
                     ExactRepairToolkit.Initialize(
                         domain,
-                        random);
+                        random); // Use the caller's random stream when building the requested state or component.
 
                 foreach (int active in
                     ExactRepairToolkit.ActiveBinaryIndices(
@@ -100,7 +100,7 @@ public sealed class CmsaMatheuristicOptimizer :
                         AllowedActiveIndices = components.ToArray(),
                         NodeLimit = parameters.NodeLimit
                     },
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves);
 
             trace.Add("cmsa-solve");
@@ -117,11 +117,11 @@ public sealed class CmsaMatheuristicOptimizer :
                 foreach (int active in
                     ExactRepairToolkit.ActiveBinaryIndices(
                         domain,
-                        candidate))
+                        candidate)) // Pass the candidate solution to ActiveBinaryIndices.
                     used.Add(active);
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                    best = candidate;
+                    best = candidate; // Update the best solution retained so far for the current search step.
             }
 
             UpdateComponentAges(
@@ -132,12 +132,12 @@ public sealed class CmsaMatheuristicOptimizer :
         }
 
         return ExactRepairToolkit.Result(
-            best,
+            best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            iteration,
-            seed);
+            iteration, // Pass the current iteration index to Result.
+            seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static void UpdateComponentAges(

@@ -34,7 +34,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
             totalAccelerationCoefficient;
 
         _weightProvider = weightProvider ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(weightProvider));
     } // Complete WeightedFullyInformedInfluencePolicy construction after its initialization steps.
 
@@ -68,7 +68,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         PsoSocialContext context, // Search state used by this operation.
         IRandomSource random, // Run-owned random source available to the operation.
         Span<double> destination) // Caller-owned buffer receiving the computed values.
-    {
+    { // Perform this calculation using local intermediate values.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
@@ -95,16 +95,16 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 : new double[informers.Length];
 
         _weightProvider.GetWeights(
-            particle,
-            context,
+            particle, // Pass the index of the particle being processed to GetWeights.
+            context, // Pass the context carrying run state and services to GetWeights.
             informers,
-            weights);
+            weights); // Pass the configured weight data to GetWeights.
 
         double totalWeight = 0.0;
 
         for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
         { // Process the current item selected by the i index.
-            double weight = weights[i];
+            double weight = weights[i]; // Read the configured weight data from the relevant indexed position.
 
             if (!double.IsFinite(weight) ||
                 weight < 0.0)
@@ -125,8 +125,8 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 
         destination.Clear();
 
-        ReadOnlySpan<double> current =
-            context.GetPosition(particle);
+        ReadOnlySpan<double> current = // Compute the incumbent solution once for the operations that follow.
+            context.GetPosition(particle); // Compute the incumbent solution using the operation and inputs below.
 
         for (int informerIndex = 0;
              informerIndex < informers.Length;
@@ -155,5 +155,5 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                     (informerBest[d] - current[d]);
             } // Finish the current indexed update before advancing d.
         } // Finish the current indexed update before advancing informerIndex.
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up WeightedFullyInformedInfluencePolicy.

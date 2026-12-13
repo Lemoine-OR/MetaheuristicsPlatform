@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Novel Global Harmony Search following Zou, Gao, Wu and Li (2010).
@@ -72,7 +72,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "Novel Global Harmony Search requires ISpanContinuousOptimizationProblem.");
         } // Continue into the operation only when the guard permits it.
 
@@ -94,8 +94,8 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         double[][] harmonyMemory =
             new double[harmonyMemorySize][];
 
-        double[] objectiveValues =
-            new double[harmonyMemorySize];
+        double[] objectiveValues = // Allocate storage for the objective coordinates before filling its entries.
+            new double[harmonyMemorySize]; // Allocate the array that will hold the objective coordinates.
 
         for (int i = 0; i < harmonyMemorySize; i++)
         { // Process the current item selected by the i index.
@@ -106,11 +106,11 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         NovelGlobalHarmonySearchState state =
@@ -137,7 +137,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 harmonyMemory[i]);
 
-            objectiveValues[i] =
+            objectiveValues[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     harmonyMemory[i],
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
@@ -168,12 +168,12 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
             int bestIndex =
                 FindBestIndex(
-                    objectiveValues,
+                    objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             int worstIndex =
                 FindWorstIndex(
-                    objectiveValues,
+                    objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -188,11 +188,11 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     UnconditionallyReplacedWorstHarmony: false,
                     CandidateWasStrictlyBetterThanReplacedWorst: false,
                     CandidateFitness: null,
-                    ReplacedWorstFitness:
+                    ReplacedWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[worstIndex],
-                    MemoryBestFitness:
+                    MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[bestIndex],
-                    MemoryWorstFitness:
+                    MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[worstIndex]);
 
             int mutatedCoordinates =
@@ -201,23 +201,23 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     harmonyMemory[worstIndex],
                     improvisedHarmony,
                     parameters.MutationProbability,
-                    searchSpace,
+                    searchSpace, // Pass the search-space representation and bounds to ImproviseHarmony.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            double candidateObjective =
+            double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
                 context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
                     improvisedHarmony,
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
             RequireFiniteObjective(
-                candidateObjective);
+                candidateObjective); // Pass the proposed candidate objective to RequireFiniteObjective.
 
             double replacedWorstObjective =
                 objectiveValues[worstIndex];
 
             bool candidateWasStrictlyBetter =
                 problem.Sense.IsBetter(
-                    candidateObjective,
+                    candidateObjective, // Pass the proposed candidate objective to IsBetter.
                     replacedWorstObjective);
 
             // Canonical NGHS replacement is unconditional: the new harmony
@@ -225,17 +225,17 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             improvisedHarmony.AsSpan().CopyTo(
                 harmonyMemory[worstIndex]);
 
-            objectiveValues[worstIndex] =
+            objectiveValues[worstIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
                 candidateObjective;
 
             bestIndex =
                 FindBestIndex(
-                    objectiveValues,
+                    objectiveValues, // Pass the objective coordinates to FindBestIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             worstIndex =
                 FindWorstIndex(
-                    objectiveValues,
+                    objectiveValues, // Pass the objective coordinates to FindWorstIndex.
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -251,17 +251,17 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     UnconditionallyReplacedWorstHarmony: true,
                     CandidateWasStrictlyBetterThanReplacedWorst:
                         candidateWasStrictlyBetter,
-                    CandidateFitness:
+                    CandidateFitness: // Capture the proposed candidate objective in the state snapshot.
                         candidateObjective,
                     ReplacedWorstFitness:
                         replacedWorstObjective,
-                    MemoryBestFitness:
+                    MemoryBestFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[bestIndex],
-                    MemoryWorstFitness:
+                    MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[worstIndex]);
 
             context.CompleteIteration( // Publish the algorithm state at the completed-iteration boundary.
-                objectiveValues[bestIndex],
+                objectiveValues[bestIndex], // Carry the indexed entry from the objective coordinates across the search step boundary.
                 state); // Publish the algorithm-specific state after completing this iteration.
 
             StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -288,7 +288,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         ReadOnlySpan<double> worstHarmony,
         Span<double> destination,
         double mutationProbability,
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ReadOnlySpan<double> lowerBounds =
@@ -299,14 +299,14 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
 
         int mutatedCoordinates = 0;
 
-        for (int coordinate = 0;
+        for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < destination.Length;
              coordinate++)
         { // Process the current item selected by the coordinate index.
-            double lower =
+            double lower = // Read the lower bound from the relevant indexed position.
                 lowerBounds[coordinate];
 
-            double upper =
+            double upper = // Read the upper bound from the relevant indexed position.
                 upperBounds[coordinate];
 
             double reflectedBest =
@@ -334,14 +334,14 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 mutationProbability)
             {
                 value =
-                    lower +
+                    lower + // Include the lower bound as an additive contribution.
                     (random.NextDouble() *
                      (upper - lower));
 
                 mutatedCoordinates++;
             }
 
-            if (!double.IsFinite(value))
+            if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             { // Reject values that fail the numeric validity check before further arithmetic.
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Novel Global Harmony Search produced a non-finite coordinate.");
@@ -365,9 +365,9 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             if (sense.IsBetter(
                 objectiveValues[i],
                 objectiveValues[bestIndex]))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 bestIndex = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         return bestIndex;
@@ -384,9 +384,9 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             if (sense.IsBetter(
                 objectiveValues[worstIndex],
                 objectiveValues[i]))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 worstIndex = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         return worstIndex;

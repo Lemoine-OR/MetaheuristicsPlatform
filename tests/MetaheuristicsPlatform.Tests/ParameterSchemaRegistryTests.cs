@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.ReferenceGrade;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ParameterSchemaRegistryTests
+public sealed class ParameterSchemaRegistryTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ParameterSchemaRegistryTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Register_RejectsDuplicateParameterNames_AndDuplicateAlgorithmIds()
@@ -11,7 +11,7 @@ public sealed class ParameterSchemaRegistryTests
         var schema = new[]
         { // List the values in the order expected by the receiving operation.
             new ReferenceParameterDescriptor("iterations", "System.Int32", "100", "Maximum iterations.", 1, 10000)
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         registry.Register("algorithm-id", schema);
         Assert.Single(registry.Get("algorithm-id"));

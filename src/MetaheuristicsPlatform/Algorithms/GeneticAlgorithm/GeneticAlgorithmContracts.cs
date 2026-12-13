@@ -232,8 +232,8 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
         _crossover(
             firstParent,
             secondParent,
-            problem,
-            random);
+            problem, // Pass the problem definition to _crossover.
+            random); // Pass the caller's random stream to _crossover.
 } // End the scope of the members that make up DelegateGeneticCrossoverMethod.
 
 /// <summary>Adapts a caller&apos;s mutation delegate to the genetic mutation interface.</summary>
@@ -264,7 +264,7 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
         _mutation(
-            solution,
-            problem,
-            random);
+            solution, // Pass the solution representation to _mutation.
+            problem, // Pass the problem definition to _mutation.
+            random); // Pass the caller's random stream to _mutation.
 } // End the scope of the members that make up DelegateGeneticMutationMethod.

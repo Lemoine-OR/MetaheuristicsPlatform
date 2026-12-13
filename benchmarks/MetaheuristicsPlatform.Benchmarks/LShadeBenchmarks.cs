@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class LShadeBenchmarks
+public class LShadeBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for LShadeBenchmarks together.
     private ContinuousOptimizationProblem _problem = null!;
 
@@ -17,45 +17,45 @@ public class LShadeBenchmarks
     [GlobalSetup] // Prepare fixture state outside the timed benchmark iterations.
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
-        _problem =
+        _problem = // Update the problem definition for the current search step.
             new ContinuousOptimizationProblem(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    Dimension,
-                    -5.12,
-                    5.12),
+                    Dimension, // Size this bounded fixture to the required number of coordinates.
+                    -5.12, // Apply the same lower endpoint to every decision coordinate.
+                    5.12), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static position =>
                 {
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     for (int i = 0;
                          i < position.Length;
                          i++)
                     { // Process the current item selected by the i index.
-                        sum +=
+                        sum += // Accumulate this contribution in the running sum.
                             position[i] *
                             position[i];
                     } // Finish the current indexed update before advancing i.
 
-                    return sum;
+                    return sum; // Return the running sum to the caller.
                 },
                 supportsParallelEvaluation: true);
     } // Leave the timed benchmark with its prepared inputs.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double ShadeFixedPopulation()
-    {
+    { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result =
             new ShadeOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
                     _problem, // Supply the objective, search space, and optimization sense for this run.
                     new ShadeParameters
                     { // Supply the configuration values before the constructed object is used.
-                        PopulationSize =
+                        PopulationSize = // Fix the initial population size for this scenario.
                             18 * Dimension,
                         MemorySize = 6,
                         PBestFraction = 0.11
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(20),
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
@@ -63,12 +63,12 @@ public class LShadeBenchmarks
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
-        return result.BestFitness;
-    }
+        return result.BestFitness; // Return the best recorded fitness to the caller.
+    } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double LShadeLinearPopulation()
-    {
+    { // Enter the measured operation after fixture setup.
         OptimizationResult<double[]> result =
             new LShadeOptimizer()
                 .Optimize( // Measure or verify the production search with the configured fixture.
@@ -77,7 +77,7 @@ public class LShadeBenchmarks
                     { // Supply the configuration values before the constructed object is used.
                         MaximumFunctionEvaluations =
                             10_000L * Dimension
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(20),
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
@@ -85,6 +85,6 @@ public class LShadeBenchmarks
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
                     });
 
-        return result.BestFitness;
-    }
+        return result.BestFitness; // Return the best recorded fitness to the caller.
+    } // Finish the measurement workload after returning its observable result.
 } // End the fixture scope for LShadeBenchmarks.

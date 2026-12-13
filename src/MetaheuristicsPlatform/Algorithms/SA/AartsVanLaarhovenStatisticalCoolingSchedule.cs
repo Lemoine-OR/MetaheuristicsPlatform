@@ -39,10 +39,10 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     /// <returns>The temperature proposed for the next annealing level.</returns>
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
-    {
+    { // Resolve the requested value from the available inputs and state.
         double sigma =
             RequireStandardDeviation(
-                in context);
+                in context); // Pass the context carrying run state and services to RequireStandardDeviation.
 
         if (sigma == 0.0)
         {
@@ -61,7 +61,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
         return
             context.CurrentTemperature /
             denominator;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static double RequireStandardDeviation(
         in SimulatedAnnealingCoolingContext context)
@@ -84,7 +84,7 @@ public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
 
         return
             Math.Sqrt(
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     0.0,
                     variance));
     }

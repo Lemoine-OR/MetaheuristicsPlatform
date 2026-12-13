@@ -14,7 +14,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
     public FixedInformerWeightProvider( // Initializes the component with the supplied settings.
         Func<int, int, double> weight) // Fixed weight supplied by the informer policy.
     { // Establish the initial state of FixedInformerWeightProvider.
-        _weight = weight ??
+        _weight = weight ?? // Update the configured weight data for the current search step.
             throw new ArgumentNullException(nameof(weight));
     } // Complete FixedInformerWeightProvider construction after its initialization steps.
 
@@ -28,7 +28,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
         PsoSocialContext context, // Search state used by this operation.
         ReadOnlySpan<int> informers, // Indices of the particles informing this update.
         Span<double> weights) // Weights used or written by the operation.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
@@ -41,7 +41,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
         for (int i = 0; i < informers.Length; i++) // Visit each element of informers in index order.
         { // Process the current item selected by the i index.
             double value = _weight(
-                particle,
+                particle, // Pass the index of the particle being processed to _weight.
                 informers[i]);
 
             if (!double.IsFinite(value) ||
@@ -51,7 +51,7 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
                     "Informer weights must be finite and non-negative.");
             } // Keep the validation failure inside the guard condition.
 
-            weights[i] = value;
+            weights[i] = value; // Write the indexed entry from the configured weight data into its indexed slot.
         } // Finish the current indexed update before advancing i.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up FixedInformerWeightProvider.

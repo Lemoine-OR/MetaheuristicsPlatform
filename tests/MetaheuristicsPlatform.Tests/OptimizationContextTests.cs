@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class OptimizationContextTests
+public sealed class OptimizationContextTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for OptimizationContextTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Context_TracksEvaluationsIterationsAndBest()
@@ -17,12 +17,12 @@ public sealed class OptimizationContextTests
             Families = MetaheuristicFamily.Other,
             Mechanisms = MetaheuristicMechanism.None,
             SearchSpaces = SearchSpaceKind.Continuous
-        };
+        }; // Keep the completed fixture settings together as one input.
 
         var problem = new ScalarProblem();
         var context = new OptimizationContext<double>(
-            descriptor,
-            problem,
+            descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
+            problem, // Pass the problem definition to OptimizationContext<double>.
             new ImmutableSolutionCloner<double>(),
             new MaxIterationsStoppingCriterion(2));
 
@@ -57,16 +57,16 @@ public sealed class OptimizationContextTests
             Families = MetaheuristicFamily.Other,
             Mechanisms = MetaheuristicMechanism.None,
             SearchSpaces = SearchSpaceKind.Continuous
-        };
+        }; // Keep the completed fixture settings together as one input.
 
-        OptimizationContext<double>? context = null;
+        OptimizationContext<double>? context = null; // Start without the context carrying run state and services; populate it only when the operation finds a suitable value.
         var problem = new ScalarProblem
         { // Supply the configuration values before the constructed object is used.
             OnSenseRead = () => context?.RegisterExternalProbeEvaluation(1.0)
-        };
-        context = new OptimizationContext<double>(
-            descriptor,
-            problem,
+        }; // Keep the completed fixture settings together as one input.
+        context = new OptimizationContext<double>( // Update the context carrying run state and services for the current search step.
+            descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
+            problem, // Pass the problem definition to OptimizationContext<double>.
             new ImmutableSolutionCloner<double>(),
             new MaxEvaluationsStoppingCriterion(1));
         context.Start();

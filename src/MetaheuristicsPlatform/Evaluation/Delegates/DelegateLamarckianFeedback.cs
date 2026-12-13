@@ -16,7 +16,7 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
     { // Establish the initial state of DelegateLamarckianFeedback.
         _apply =
             apply ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(apply));
     } // Complete DelegateLamarckianFeedback construction after its initialization steps.
 
@@ -30,6 +30,6 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
         CancellationToken cancellationToken = default) => // Token the feedback operator can observe.
         _apply(
             improvedSolution,
-            ref candidate,
+            ref candidate, // Pass the candidate solution to _apply.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 } // End the scope of the members that make up DelegateLamarckianFeedback.

@@ -18,7 +18,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         Name = "Indicator-Based Evolutionary Algorithm",
         Acronym = "IBEA",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Evolutionary,
+        Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
         Mechanisms = MetaheuristicMechanism.Adaptive,
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -39,11 +39,11 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
+        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
-        for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
+        for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
@@ -62,7 +62,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
                 population.Count <= MaximumCachedPopulation)
             {
                 TrimWithCachedContributions(
-                    population, parameters.PopulationSize, standardProblem.ObjectiveSenses, parameters.Kappa);
+                    population, parameters.PopulationSize, standardProblem.ObjectiveSenses, parameters.Kappa); // Pass the parent population to TrimWithCachedContributions.
                 continue;
             }
 
@@ -77,20 +77,20 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumGenerations, seed);
+            evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static void AssignFitness(
         IReadOnlyList<MoCandidate> population,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
     {
         for (int i = 0; i < population.Count; i++)
         { // Process the current item selected by the i index.
-            double sum = 0.0;
+            double sum = 0.0; // Initialize the running sum before accumulating contributions.
             for (int j = 0; j < population.Count; j++)
             { // Process the current item selected by the j index.
                 if (i == j) continue;
-                sum += ComputeContribution(population[i], population[j], senses, kappa);
+                sum += ComputeContribution(population[i], population[j], senses, kappa); // Accumulate this contribution in the running sum.
             } // Finish the current indexed update before advancing j.
             population[i].Fitness = sum;
         } // Finish the current indexed update before advancing i.
@@ -98,7 +98,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     private static void TrimWithCachedContributions(
         List<MoCandidate> population,
         int targetCount,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
     {
         int count = population.Count;
@@ -124,13 +124,13 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
                 for (int i = 0; i < survivors.Length; i++) // Visit each element of survivors in index order.
                 { // Process the current item selected by the i index.
                     int row = survivors[i] * count;
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                     // Re-sum in population order to preserve floating-point rounding.
                     for (int j = 0; j < i; j++)
-                        sum += contributions[row + survivors[j]];
+                        sum += contributions[row + survivors[j]]; // Accumulate this contribution in the running sum.
                     for (int j = i + 1; j < survivors.Length; j++)
-                        sum += contributions[row + survivors[j]];
+                        sum += contributions[row + survivors[j]]; // Accumulate this contribution in the running sum.
 
                     population[i].Fitness = sum;
                     if (sum.CompareTo(worstFitness) > 0)
@@ -154,9 +154,9 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     private static double ComputeContribution(
         MoCandidate candidate,
         MoCandidate other,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double kappa)
-    {
+    { // Perform this calculation using local intermediate values.
         double indicator = double.NegativeInfinity;
         for (int objective = 0; objective < senses.Count; objective++)
         { // Process the current item selected by the objective index.
@@ -167,7 +167,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         } // Finish the current indexed update before advancing objective.
 
         return Math.Exp(-indicator / kappa);
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 
     private static MoCandidate IndicatorTournament(IReadOnlyList<MoCandidate> population, IRandomSource random)
     {

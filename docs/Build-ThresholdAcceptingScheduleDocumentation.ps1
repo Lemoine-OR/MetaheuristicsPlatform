@@ -17,9 +17,9 @@ function Write-Utf8(
 
     $directory = Split-Path -Parent $Path
 
-    if ($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
@@ -49,15 +49,15 @@ New-Item `
     -Path $componentDirectory |
     Out-Null
 
-Copy-Item `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "threshold-accepting-schedule-catalog.json") `
+    -Destination (Join-Path $Site "threshold-accepting-schedule-catalog.json") <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
-foreach ($entry in @($catalog.entries)) {
+foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $formula =
         Html ([string]$entry.formula)
 
@@ -98,7 +98,7 @@ $formulaHtml
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
 "@)
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $referenceLines =
     New-Object System.Collections.Generic.List[string]
@@ -186,8 +186,8 @@ $componentsMarker =
 if ($homeContent.Contains(
     "components/threshold-accepting-schedules.html")) {
     # Idempotent no-op.
-}
-elseif ($homeContent.Contains($componentsMarker)) {
+} # Complete the actions selected by the expected content check.
+elseif ($homeContent.Contains($componentsMarker)) { # Choose this path based on the expected content check.
     $gridStart = # Locate the component grid within the target page.
         $homeContent.IndexOf(
             '<div class="grid">',
@@ -205,7 +205,7 @@ elseif ($homeContent.Contains($componentsMarker)) {
         $homeContent.Insert(
             $insertAt,
             "`n" + $homeCard)
-}
+} # Complete the actions selected by the expected content check.
 else {
     if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
         throw "Threshold Accepting documentation: unable to inject Scientific components." # Report the missing marker so the affected input can be identified.
@@ -258,7 +258,7 @@ if (-not $algorithmContent.Contains(
             $section + "`n</main>")
 
     Write-Utf8 $algorithmPath $algorithmContent
-}
+} # Complete the actions selected by the expected content check.
 
 Write-Host (
     "Threshold Accepting component documentation generated: {0} implemented, {1} reviewed/deferred." -f

@@ -34,8 +34,8 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
         IBoundedContinuousSearchSpace searchSpace=continuousProblem.SearchSpace;int d=searchSpace.Dimension;if(d<=0)throw new InvalidOperationException("MVO requires a positive dimension.");
         int n=parameters.PopulationSize;double[][] u=CreatePopulation(n,d);double[] f=new double[n];var context=new OptimizationContext<double[]>(Descriptor,problem,solutionCloner,stoppingCriterion,options,callback,cancellationToken);var state=new MultiVerseOptimizerState(0,MultiVerseOptimizerPhase.Initialization,parameters.WormholeExistenceProbabilityMinimum,1.0,null);context.Start(state);
         for(int i=0;i<n;i++){searchSpace.Sample(context.Random,u[i]);f[i]=context.Evaluate(u[i],state);RequireNonNegative(f[i]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
-        double[] best=new double[d];
-        for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++)
+        double[] best=new double[d]; // Allocate storage for the best solution retained so far before filling its entries.
+        for(int iteration=1;iteration<=parameters.MaximumIterations;iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested();int[] order=Enumerable.Range(0,n).OrderBy(i=>f[i]).ToArray();Array.Copy(u[order[0]],best,d);double bestFitness=f[order[0]];
             double norm=Math.Sqrt(order.Sum(i=>f[i]*f[i]));double[] ni=new double[n];if(norm>0.0)for(int rank=0;rank<n;rank++)ni[rank]=f[order[rank]]/norm;
@@ -51,7 +51,7 @@ public sealed class MultiVerseOptimizer : IMetaheuristic<double[], MultiVerseOpt
                 } // Finish the current indexed update before advancing j.
                 searchSpace.Clamp(next[rank]);
             } // Finish the current indexed update before advancing rank.
-            state=new MultiVerseOptimizerState(iteration-1,MultiVerseOptimizerPhase.WhiteHoleAndWormhole,wep,tdr,bestFitness);
+            state=new MultiVerseOptimizerState(iteration-1,MultiVerseOptimizerPhase.WhiteHoleAndWormhole,wep,tdr,bestFitness); // Update the current algorithm state for the current search step.
             for(int rank=0;rank<n;rank++){u[rank]=next[rank];f[rank]=context.Evaluate(u[rank],state);RequireNonNegative(f[rank]);var stop=context.EvaluateStopping(state);if(stop.ShouldStop)return context.Complete(stop,state);}
             int bi=BestIndex(f);state=new MultiVerseOptimizerState(iteration,MultiVerseOptimizerPhase.CompletedIteration,wep,tdr,f[bi]);context.CompleteIteration(state.BestInflationRate,state);var itStop=context.EvaluateStopping(state);if(itStop.ShouldStop)return context.Complete(itStop,state);
         } // Finish the current indexed update before advancing iteration.

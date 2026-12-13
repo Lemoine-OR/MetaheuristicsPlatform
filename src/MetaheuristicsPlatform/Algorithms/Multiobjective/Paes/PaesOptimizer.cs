@@ -36,25 +36,25 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int d = problem.SearchSpace.Dimension;
         double[] x = new double[d];
         problem.SearchSpace.Sample(random, x);
-        MoCandidate current = MultiobjectiveToolkit.Evaluate(problem, x, ref evaluations);
+        MoCandidate current = MultiobjectiveToolkit.Evaluate(problem, x, ref evaluations); // Compute the incumbent solution once for the operations that follow.
         List<MoCandidate> archive = new();
         MultiobjectiveToolkit.InsertGridArchive(archive, current, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         double pm = parameters.MutationProbability < 0.0 ? 1.0 / d : parameters.MutationProbability;
-        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             double[] y = (double[])current.Position.Clone();
             MultiobjectiveToolkit.PolynomialMutate(y, problem.SearchSpace, random, pm, parameters.MutationDistributionIndex);
             problem.SearchSpace.Clamp(y);
-            MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, y, ref evaluations);
+            MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, y, ref evaluations); // Compute the candidate solution once for the operations that follow.
             int cmp = ParetoDominance.Compare(candidate.Objectives, current.Objectives, problem.ObjectiveSenses);
             if (cmp < 0)
-                current = candidate;
+                current = candidate; // Update the incumbent solution for the current search step.
             else if (cmp == 0)
             {
                 MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
@@ -66,6 +66,6 @@ public sealed class PaesOptimizer : IMultiobjectiveOptimizer<PaesParameters>
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumIterations, seed);
+            evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up PaesOptimizer.

@@ -42,7 +42,7 @@ foreach ($relative in @(
     "docs\Build-AdaptiveLargeNeighborhoodSearchDocumentation.ps1",
     "docs\pages\components\adaptive-large-neighborhood-search-components.md",
     "docs\pages\algorithms\adaptive-large-neighborhood-search-ropke-pisinger-2006.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Adaptive Large Neighborhood Search validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -122,7 +122,7 @@ $references =
 foreach ($doi in @(
     "10.1287/trsc.1050.0135",
     "10.1016/j.cor.2005.09.012"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -158,13 +158,13 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "adaptive-large-neighborhood-search-ropke-pisinger-2006"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Adaptive Large Neighborhood Search validation: public catalog identity is missing or duplicated." # Fail when the result count does not meet the contract.
@@ -191,6 +191,6 @@ if ([int]$components.implementedCount -ne 4 -or
     throw "Adaptive Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Adaptive Large Neighborhood Search validation passed: independent roulette pools + novelty-aware sigma rewards + segmented reaction-factor learning + geometric Metropolis acceptance." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

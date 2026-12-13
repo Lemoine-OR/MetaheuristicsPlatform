@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Multimodal;
+using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.LocallyInformedPso;
@@ -47,17 +47,17 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     parameters.Validate(); // Reject inconsistent search settings before using them.
 
     IRandomSource random = // Resolve the random source used by the operations that follow.
-        MultimodalToolkit.CreateRandom(
-            options,
+        MultimodalToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+            options, // Use the configured execution controls when building the requested state or component.
             out ulong seed);
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
     List<MultimodalCandidate> swarm =
         MultimodalToolkit.Initialize(
-            problem,
+            problem, // Provide the objective and representation used to prepare the algorithm state.
             parameters.SwarmSize,
-            random,
-            ref evaluations);
+            random, // Use the caller's random stream when building the requested state or component.
+            ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
     ReadOnlySpan<double> lower =
         problem.SearchSpace.LowerBounds;
@@ -65,7 +65,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     ReadOnlySpan<double> upper =
         problem.SearchSpace.UpperBounds;
 
-    for (int iteration = 0;
+    for (int iteration = 0; // Index this pass using the configured iteration limit as its boundary.
          iteration < parameters.MaximumIterations;
          iteration++)
     { // Process the current item selected by the iteration index.
@@ -124,26 +124,26 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         } // Finish the current indexed update before advancing i.
     } // Finish the current indexed update before advancing iteration.
 
-    List<MultimodalCandidate> archive =
-        swarm
+    List<MultimodalCandidate> archive = // Compute the donor or solution archive once for the operations that follow.
+        swarm // Compute the donor or solution archive using the operation and inputs below.
             .Select(candidate =>
                 new MultimodalCandidate(
                     (double[])candidate.PersonalBest.Clone(),
                     candidate.PersonalBestObjective))
-            .ToList();
+            .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
     double resultRadius =
         parameters.NicheRadius;
 
     return new MultimodalOptimizationResult(
         MultimodalToolkit.ExtractDistinctOptima(
-            archive,
+            archive, // Pass the donor or solution archive to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             resultRadius,
             parameters.MaximumOptima),
-        evaluations,
-        parameters.MaximumIterations,
-        seed);
+        evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
+        parameters.MaximumIterations, // Pass the configured iteration limit to MultimodalOptimizationResult.
+        seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
     private static double[] LocallyInformedBest(
@@ -173,7 +173,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                  Math.Abs(
                      MultimodalToolkit.Key(
                          swarm[neighbor].PersonalBestObjective,
-                         sense)));
+                         sense))); // Pass the objective direction to Key.
 
             double weight =
                 quality *
@@ -183,7 +183,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
             for (int d = 0; d < informed.Length; d++) // Visit each element of informed in index order.
                 informed[d] +=
-                    weight *
+                    weight * // Use the configured weight data in the multiplicative term.
                     swarm[neighbor].PersonalBest[d];
         } // Finish the current neighbor before advancing the sequence.
 

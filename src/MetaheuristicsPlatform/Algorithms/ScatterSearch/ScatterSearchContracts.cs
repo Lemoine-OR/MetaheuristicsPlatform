@@ -262,9 +262,9 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
         IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken) => // Token the operation may observe for cancellation.
         _improvement(
-            ref solution,
-            problem,
-            random,
+            ref solution, // Pass the solution representation to _improvement.
+            problem, // Pass the problem definition to _improvement.
+            random, // Pass the caller's random stream to _improvement.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 } // End the scope of the members that make up DelegateScatterSearchImprovementMethod.
 
@@ -281,7 +281,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
     public DelegateScatterSearchDistance( // Creates an adapter around a caller-supplied callback.
         ScatterSearchDistanceDelegate<TSolution> distance) // Distance function or component used to compare solutions.
     { // Establish the initial state of DelegateScatterSearchDistance.
-        _distance =
+        _distance = // Update the computed distance for the current search step.
             distance ??
             throw new ArgumentNullException(nameof(distance));
     } // Complete DelegateScatterSearchDistance construction after its initialization steps.

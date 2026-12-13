@@ -37,16 +37,16 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
 
         var trajectoryContext =
             new TrajectoryAcceptanceContext(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to TrajectoryAcceptanceContext.
                 context.Iteration,
                 context.CurrentObjective,
                 context.CandidateObjective,
-                context.BestObjective);
+                context.BestObjective); // Pass the best recorded objective to TrajectoryAcceptanceContext.
 
         return
             _policy.ShouldAccept(
                 in trajectoryContext,
-                random);
+                random); // Pass the caller's random stream to ShouldAccept.
     }
 } // End the scope of the members that make up TrajectoryAcceptanceLargeNeighborhoodAdapter.
 
@@ -60,7 +60,7 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience c
         double threshold) => // The permitted deterioration relative to the incumbent objective.
         new TrajectoryAcceptanceLargeNeighborhoodAdapter(
             new ThresholdAcceptancePolicy(
-                threshold));
+                threshold)); // Pass the decision threshold to ThresholdAcceptancePolicy.
 
     /// <summary>Creates a policy that bounds deterioration relative to the record.</summary>
     /// <param name="deviation">The permitted deterioration relative to the best recorded objective.</param>

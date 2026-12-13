@@ -50,8 +50,8 @@ internal sealed class AntSystemConstructionEngine<
             throw new ArgumentOutOfRangeException(nameof(exploitationProbability));
         } // Keep the validation failure inside the guard condition.
 
-        TSolution solution =
-            _model.CreateInitialSolution(problem, random);
+        TSolution solution = // Compute the solution representation once for the operations that follow.
+            _model.CreateInitialSolution(problem, random); // Compute the solution representation using the operation and inputs below.
 
         var path =
             new List<TPheromoneKey>();
@@ -82,9 +82,9 @@ internal sealed class AntSystemConstructionEngine<
 
                 TPheromoneKey key =
                     _model.GetPheromoneKey(
-                        in solution,
+                        in solution, // Pass the solution representation to GetPheromoneKey.
                         in component,
-                        problem);
+                        problem); // Pass the problem definition to GetPheromoneKey.
 
                 double tau =
                     pheromones.Get(key);
@@ -104,9 +104,9 @@ internal sealed class AntSystemConstructionEngine<
                 {
                     double eta =
                         _model.EvaluateHeuristic(
-                            in solution,
+                            in solution, // Supply the solution representation to the evaluation operation.
                             in component,
-                            problem);
+                            problem); // Supply the problem definition to the evaluation operation.
 
                     if (!double.IsFinite(eta) || eta <= 0.0)
                     { // Reject values that fail the numeric validity check before further arithmetic.
@@ -185,9 +185,9 @@ internal sealed class AntSystemConstructionEngine<
                 keys[selectedIndex];
 
             _model.ApplyComponent(
-                ref solution,
+                ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedComponent,
-                problem);
+                problem); // Pass the problem definition to the update or repair operation.
 
             path.Add(selectedKey);
             selectedKeyUpdate?.Invoke(selectedKey);
@@ -195,7 +195,7 @@ internal sealed class AntSystemConstructionEngine<
         } // Return to the condition before attempting another pass.
 
         return new AntColonyConstructionResult<TSolution, TPheromoneKey>(
-            solution,
+            solution, // Pass the solution representation to AntColonyConstructionResult<TSolution, TPheromoneKey>.
             path,
             steps,
             transitionEvaluations);

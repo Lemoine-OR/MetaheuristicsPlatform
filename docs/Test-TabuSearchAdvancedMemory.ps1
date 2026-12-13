@@ -27,7 +27,7 @@ $required = @(
     "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md",
     "docs\Build-TabuSearchAdvancedDocumentation.ps1",
     "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $required) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
@@ -74,17 +74,17 @@ $implemented = 0
 $reviewed = 0
 
 $idsSource =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentIds.cs"
     ) -Raw -Encoding UTF8
 
 $runtimeCatalog =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\TabuSearchComponentCatalog.cs"
     ) -Raw -Encoding UTF8
 
 $page = # Hold the rendered page text for the checks or updates below.
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\pages\components\tabu-search-memory-control-strategies.md"
     ) -Raw -Encoding UTF8
 
@@ -92,7 +92,7 @@ if ($page.Contains("\(") -or $page.Contains("\)")) { # Check that this source or
     throw "Tabu Search advanced memory: component page must use Doxygen \f$...\f$ inline math delimiters." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-foreach ($entry in $entries) {
+foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $id = [string]$entry.id
 
     if ([string]::IsNullOrWhiteSpace($id)) { # Check the stated validation precondition.
@@ -115,7 +115,7 @@ foreach ($entry in $entries) {
         "parameters",
         "reference",
         "source"
-    )) {
+    )) { # Finish collecting the input list before processing its entries.
         $property = $entry.PSObject.Properties[$field]
         if ($null -eq $property -or
             [string]::IsNullOrWhiteSpace([string]$property.Value)) {
@@ -129,9 +129,9 @@ foreach ($entry in $entries) {
 
     $doiProperty = $entry.PSObject.Properties["doi"]
     $doi =
-        if ($null -eq $doiProperty) {
+        if ($null -eq $doiProperty) { # Choose this path based on whether the optional input is available.
             ""
-        }
+        } # Complete the actions selected by whether the optional input is available.
         else {
             [string]$doiProperty.Value
         }
@@ -191,7 +191,7 @@ foreach ($entry in $entries) {
             throw "Tabu Search advanced memory: unsupported availability '$($entry.availability)' for '$id'."
         }
     }
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 if ($implemented -lt 10) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: expected at least 10 executable component entries, found $implemented." # Stop before proceeding with invalid or incomplete inputs.
@@ -215,12 +215,12 @@ if ($null -eq $reviewedCountProperty -or
 } # Continue only if this validation guard passes.
 
 $algorithmIds =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs"
     ) -Raw -Encoding UTF8
 
 $metaCatalog =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs"
     ) -Raw -Encoding UTF8
 
@@ -239,10 +239,10 @@ $docsCatalog =
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $rtsEntries =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $docsCatalog.algorithms |
         Where-Object id -eq $rtsId
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($rtsEntries.Count -ne 1) { # Check the number of matching entries before using the result.
     throw "Tabu Search advanced memory: documentation catalog must contain exactly one RTS entry." # Fail when the result count does not meet the contract.
@@ -253,7 +253,7 @@ if ([string]$rtsEntries[0].doi -ne "10.1287/ijoc.6.2.126") { # Check the stated 
 } # Continue only if this validation guard passes.
 
 $rtsOptimizer =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuSearchOptimizer.cs"
     ) -Raw -Encoding UTF8
 
@@ -291,14 +291,14 @@ foreach ($fastPathMarker in @(
     "FrequencyPenaltyWeight > 0.0",
     "frequencyMemory is not null",
     "intensificationEnabled"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $rtsOptimizer.Contains($fastPathMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: optional-control fast-path marker '$fastPathMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 }
 
 $reactivePolicy =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuTenurePolicy.cs"
     ) -Raw -Encoding UTF8
 
@@ -314,7 +314,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $reactiveReaction =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ReactiveTabuReaction.cs"
     ) -Raw -Encoding UTF8
 
@@ -330,7 +330,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 $repetitionMemory =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\TS\ConfigurationRepetitionMemory.cs"
     ) -Raw -Encoding UTF8
 
@@ -339,7 +339,7 @@ if (-not $repetitionMemory.Contains("Dictionary<ulong, Entry>")) { # Check that 
 } # Continue only after the expected content has been found.
 
 $rtsPage =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\pages\algorithms\reactive-tabu-search-battiti-tecchiolli-1994.md"
     ) -Raw -Encoding UTF8
 
@@ -371,7 +371,7 @@ if ($rtsPage.Contains("\(") -or $rtsPage.Contains("\)")) { # Check that this sou
 } # Continue only after the expected content has been found.
 
 $builder =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "docs\Build-TabuSearchAdvancedDocumentation.ps1"
     ) -Raw -Encoding UTF8
 
@@ -390,7 +390,7 @@ if (-not $builder.Contains("Get-OptionalPropertyString")) { # Check that this so
 } # Continue only after the expected content has been found.
 
 $advancedTests =
-    Get-Content -LiteralPath (
+    Get-Content -LiteralPath ( # Read the input using a literal path so metacharacters are not expanded.
         Join-Path $Root "tests\MetaheuristicsPlatform.Tests\ReactiveTabuSearchAdvancedTests.cs"
     ) -Raw -Encoding UTF8
 

@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.DE.Execution;
 using MetaheuristicsPlatform.Execution; // Use the common execution options and scheduling contracts.
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// L-SHADE configuration using the tuned settings reported by
@@ -153,7 +153,7 @@ public sealed class LShadeParameters :
     /// <returns>The initial size after applying configured defaults.</returns>
     public int ResolveInitialPopulationSize( // Resolves the initial population size for the search dimension.
         int dimension) // The number of coordinates in each candidate.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -165,7 +165,7 @@ public sealed class LShadeParameters :
                 ? InitialPopulationSize
                 : checked(
                     (int)Math.Round(
-                        dimension *
+                        dimension * // Use the number of decision coordinates in the multiplicative term.
                         InitialPopulationSizeMultiplier,
                         MidpointRounding.AwayFromZero));
 
@@ -176,14 +176,14 @@ public sealed class LShadeParameters :
         } // Continue into the operation only when the guard permits it.
 
         return resolved;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Resolves the objective-evaluation budget for the search dimension.</summary>
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The evaluation budget after applying configured defaults.</returns>
     public long ResolveMaximumFunctionEvaluations( // Resolves the objective-evaluation budget for the search dimension.
         int dimension) // The number of coordinates in each candidate.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
@@ -194,16 +194,16 @@ public sealed class LShadeParameters :
             ? MaximumFunctionEvaluations
             : checked(
                 FunctionEvaluationsPerDimension *
-                dimension);
-    }
+                dimension); // Use the number of decision coordinates in the multiplicative term.
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Resolves the capacity of the external archive for the population.</summary>
     /// <param name="populationSize">The number of candidates in the population.</param>
     /// <returns>The configured archive capacity.</returns>
     public int ResolveArchiveCapacity( // Resolves the capacity of the external archive for the population.
         int populationSize) // The number of candidates in the population.
-    {
-        if (populationSize <= 0)
+    { // Resolve the requested value from the available inputs and state.
+        if (populationSize <= 0) // Handle the case where the active population size has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(populationSize));
@@ -213,8 +213,8 @@ public sealed class LShadeParameters :
             1,
             checked(
                 (int)Math.Round(
-                    populationSize *
+                    populationSize * // Use the active population size in the multiplicative term.
                     ArchiveSizeRatio,
                     MidpointRounding.AwayFromZero)));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up LShadeParameters.

@@ -51,8 +51,8 @@ public sealed class CanonicalGraspConstructionProcedure<
             throw new ArgumentOutOfRangeException(nameof(maximumConstructionSteps));
         } // Continue into the operation only when the guard permits it.
 
-        TSolution solution =
-            _model.CreateInitialSolution(problem, random);
+        TSolution solution = // Compute the solution representation once for the operations that follow.
+            _model.CreateInitialSolution(problem, random); // Compute the solution representation using the operation and inputs below.
 
         int constructionSteps = 0;
         long scoreEvaluations = 0;
@@ -71,7 +71,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                 _model.GetCandidateEnumerator(in solution, problem);
 
             bool found = false;
-            double best = 0.0;
+            double best = 0.0; // Initialize the best solution retained so far before accumulating contributions.
             double worst = 0.0;
 
             while (rangeEnumerator.MoveNext(out TCandidate candidate))
@@ -80,9 +80,9 @@ public sealed class CanonicalGraspConstructionProcedure<
 
                 double score =
                     _model.EvaluateGreedyScore(
-                        in solution,
-                        in candidate,
-                        problem);
+                        in solution, // Supply the solution representation to the evaluation operation.
+                        in candidate, // Supply the candidate solution to the evaluation operation.
+                        problem); // Supply the problem definition to the evaluation operation.
 
                 scoreEvaluations++;
 
@@ -95,20 +95,20 @@ public sealed class CanonicalGraspConstructionProcedure<
                 if (!found)
                 {
                     found = true;
-                    best = score;
+                    best = score; // Update the best solution retained so far for the current search step.
                     worst = score;
                     continue;
                 }
 
                 if (IsBetter(score, best, _model.GreedyScoreSense))
-                {
-                    best = score;
-                }
+                { // Enter the replacement path only for a better objective under the configured sense.
+                    best = score; // Update the best solution retained so far for the current search step.
+                } // Keep the improvement update within the successful comparison branch.
 
                 if (IsBetter(worst, score, _model.GreedyScoreSense))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     worst = score;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Return to the condition before attempting another pass.
 
             if (!found)
@@ -117,9 +117,9 @@ public sealed class CanonicalGraspConstructionProcedure<
                     "GRASP construction is incomplete but the candidate list is empty.");
             } // Continue into the operation only when the guard permits it.
 
-            double threshold =
-                ComputeThreshold(
-                    best,
+            double threshold = // Compute the decision threshold once for the operations that follow.
+                ComputeThreshold( // Compute the decision threshold using the operation and inputs below.
+                    best, // Pass the best solution retained so far to ComputeThreshold.
                     worst,
                     alpha,
                     _model.GreedyScoreSense);
@@ -137,9 +137,9 @@ public sealed class CanonicalGraspConstructionProcedure<
 
                 double score =
                     _model.EvaluateGreedyScore(
-                        in solution,
-                        in candidate,
-                        problem);
+                        in solution, // Supply the solution representation to the evaluation operation.
+                        in candidate, // Supply the candidate solution to the evaluation operation.
+                        problem); // Supply the problem definition to the evaluation operation.
 
                 scoreEvaluations++;
 
@@ -151,7 +151,7 @@ public sealed class CanonicalGraspConstructionProcedure<
 
                 if (!Qualifies(
                     score,
-                    threshold,
+                    threshold, // Pass the decision threshold to Qualifies.
                     _model.GreedyScoreSense))
                 {
                     continue;
@@ -173,15 +173,15 @@ public sealed class CanonicalGraspConstructionProcedure<
             } // Continue into the operation only when the guard permits it.
 
             _model.ApplyCandidate(
-                ref solution,
+                ref solution, // Pass the solution representation to the update or repair operation.
                 in selectedCandidate,
-                problem);
+                problem); // Pass the problem definition to the update or repair operation.
 
             constructionSteps++;
         } // Return to the condition before attempting another pass.
 
         return new GraspConstructionResult<TSolution>(
-            solution,
+            solution, // Pass the solution representation to GraspConstructionResult<TSolution>.
             constructionSteps,
             scoreEvaluations);
     }
@@ -191,10 +191,10 @@ public sealed class CanonicalGraspConstructionProcedure<
         double right,
         GraspGreedyScoreSense sense) =>
         sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => left < right,
             GraspGreedyScoreSense.Maximize => left > right,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense))
+            _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 
     private static double ComputeThreshold(
@@ -203,12 +203,12 @@ public sealed class CanonicalGraspConstructionProcedure<
         double alpha,
         GraspGreedyScoreSense sense) =>
         sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize =>
-                best + alpha * (worst - best),
+                best + alpha * (worst - best), // Include the best solution retained so far as an additive contribution.
             GraspGreedyScoreSense.Maximize =>
                 best - alpha * (best - worst),
-            _ => throw new ArgumentOutOfRangeException(nameof(sense))
+            _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 
     private static bool Qualifies(
@@ -216,9 +216,9 @@ public sealed class CanonicalGraspConstructionProcedure<
         double threshold,
         GraspGreedyScoreSense sense) =>
         sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => score <= threshold,
             GraspGreedyScoreSense.Maximize => score >= threshold,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense))
+            _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 } // End the scope of the members that make up CanonicalGraspConstructionProcedure.

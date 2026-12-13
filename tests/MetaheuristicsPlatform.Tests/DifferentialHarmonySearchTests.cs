@@ -7,7 +7,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DifferentialHarmonySearchTests
+public sealed class DifferentialHarmonySearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialHarmonySearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableIdAndDoi()
@@ -73,7 +73,7 @@ public sealed class DifferentialHarmonySearchTests
     } // End the scenario after all assertions have been evaluated.
 
 
-    private static OptimizationResult<double[]> RunDeterministic() =>
+    private static OptimizationResult<double[]> RunDeterministic() => // Run the fixed-input scenario used to verify reproducibility.
         new DifferentialHarmonySearchOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
             CreateSphere(5),
             CreateShortParameters(),
@@ -85,7 +85,7 @@ public sealed class DifferentialHarmonySearchTests
     private static DifferentialHarmonySearchParameters CreateShortParameters() =>
         new DifferentialHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
 
-    private static ContinuousOptimizationProblem CreateSphere(int dimension) =>
+    private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new(
             BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0),
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -103,16 +103,16 @@ public sealed class DifferentialHarmonySearchTests
         double sum = 0.0; // Start the coordinate sum from its additive identity.
         for (int i = 0; i < x.Length; i++) // Visit each element of x in index order.
         { // Process the current item selected by the i index.
-            sum += x[i] * x[i];
+            sum += x[i] * x[i]; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
         return sum; // Return the contributions accumulated over the input coordinates.
     }
 
-    private sealed class NeverStoppingCriterion : IStoppingCriterion
+    private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

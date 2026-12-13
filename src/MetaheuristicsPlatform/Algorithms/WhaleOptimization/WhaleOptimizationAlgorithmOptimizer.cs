@@ -67,15 +67,15 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
 
         double[][] whales = CreatePopulation(n, dimension);
         double[][] next = CreatePopulation(n, dimension);
-        double[] objectives = new double[n];
+        double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
 
         var context = new OptimizationContext<double[]>(
             Descriptor,
-            problem,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            problem, // Pass the problem definition to OptimizationContext<double[]>.
+            solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+            stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+            options, // Pass the configured execution controls to OptimizationContext<double[]>.
+            callback, // Pass the progress observer to OptimizationContext<double[]>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new WhaleOptimizationAlgorithmState(
@@ -90,7 +90,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, whales[i]);
-            objectives[i] = context.Evaluate(whales[i], state);
+            objectives[i] = context.Evaluate(whales[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]);
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -98,7 +98,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing i.
 
-        for (int iteration = 1;
+        for (int iteration = 1; // Index this pass using the configured iteration limit as its boundary.
              iteration <= parameters.MaximumIterations;
              iteration++)
         { // Process the current item selected by the iteration index.
@@ -116,14 +116,14 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
             double a2 =
                 -1.0 -
                 sourceTime /
-                parameters.MaximumIterations;
+                parameters.MaximumIterations; // Use the configured iteration limit as the normalization divisor.
 
-            state = new WhaleOptimizationAlgorithmState(
+            state = new WhaleOptimizationAlgorithmState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 WhaleOptimizationAlgorithmPhase.Search,
                 n,
                 a,
-                objectives[bestIndex]);
+                objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
@@ -145,7 +145,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                         {
                             int randomIndex = context.Random.NextInt32(n);
                             double randomLeader = whales[randomIndex][d];
-                            double distance = Math.Abs(
+                            double distance = Math.Abs( // Compute the computed distance once for the operations that follow.
                                 coefficientC * randomLeader - whales[i][d]);
 
                             next[i][d] =
@@ -154,7 +154,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                         }
                         else
                         { // Handle the complementary case after the preceding condition failed.
-                            double distance = Math.Abs(
+                            double distance = Math.Abs( // Compute the computed distance once for the operations that follow.
                                 coefficientC * leader[d] - whales[i][d]);
 
                             next[i][d] =
@@ -164,10 +164,10 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                     }
                     else
                     { // Handle the complementary case after the preceding condition failed.
-                        double distance = Math.Abs(leader[d] - whales[i][d]);
+                        double distance = Math.Abs(leader[d] - whales[i][d]); // Compute the computed distance once for the operations that follow.
 
                         next[i][d] =
-                            distance *
+                            distance * // Use the computed distance in the multiplicative term.
                             Math.Exp(parameters.SpiralConstant * l) *
                             Math.Cos(2.0 * Math.PI * l) +
                             leader[d];
@@ -175,7 +175,7 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(next[i]);
-                objectives[i] = context.Evaluate(next[i], state);
+                objectives[i] = context.Evaluate(next[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
                 RequireFinite(objectives[i]);
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -186,12 +186,12 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
             (whales, next) = (next, whales);
             bestIndex = BestIndex(objectives, problem.Sense);
 
-            state = new WhaleOptimizationAlgorithmState(
-                iteration,
+            state = new WhaleOptimizationAlgorithmState( // Update the current algorithm state for the current search step.
+                iteration, // Capture the current iteration index in the state snapshot.
                 WhaleOptimizationAlgorithmPhase.CompletedIteration,
                 n,
                 a,
-                objectives[bestIndex]);
+                objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
             context.CompleteIteration(state.BestFitness, state);
 
@@ -209,26 +209,26 @@ public sealed class WhaleOptimizationAlgorithmOptimizer :
 
     private static double[][] CreatePopulation(int count, int dimension)
     { // Prepare the inputs and configuration assembled by CreatePopulation.
-        double[][] population = new double[count][];
+        double[][] population = new double[count][]; // Allocate storage for the parent population before filling its entries.
         for (int i = 0; i < count; i++)
-            population[i] = new double[dimension];
-        return population;
+            population[i] = new double[dimension]; // Write the indexed entry from the parent population into its indexed slot.
+        return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
         { // Process the current item selected by the i index.
             if (sense.IsBetter(values[i], values[best]))
-                best = i;
+                best = i; // Update the best solution retained so far for the current search step.
         } // Finish the current indexed update before advancing i.
-        return best;
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("WOA requires finite objective values.");
     }
 } // End the scope of the members that make up WhaleOptimizationAlgorithmOptimizer.

@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationPipelineValueTypeTests
+public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineValueTypeTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void RefRepairAndImprove_PropagateForStructSolution()
@@ -24,7 +24,7 @@ public sealed class EvaluationPipelineValueTypeTests
                             ref ValueSolution solution,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            solution =
+                            solution = // Update the solution representation for the current search step.
                                 new ValueSolution(
                                     solution.Value + 2);
 
@@ -36,7 +36,7 @@ public sealed class EvaluationPipelineValueTypeTests
                             ref ValueSolution solution,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            solution =
+                            solution = // Update the solution representation for the current search step.
                                 new ValueSolution(
                                     solution.Value * 3);
 
@@ -49,7 +49,7 @@ public sealed class EvaluationPipelineValueTypeTests
 
         EvaluationPipelineResult<ValueSolution> result =
             pipeline.Evaluate(
-                ref candidate,
+                ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.True(result.WasRepaired);
@@ -65,7 +65,7 @@ public sealed class EvaluationPipelineValueTypeTests
         SolutionMutationDelegate<ValueSolution> repair =
             static (solution, _) =>
             {
-                solution =
+                solution = // Update the solution representation for the current search step.
                     new ValueSolution(
                         solution.Value + 1);
 
@@ -73,7 +73,7 @@ public sealed class EvaluationPipelineValueTypeTests
             };
 
         Assert.Throws<ArgumentException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new DelegateSolutionRepair<ValueSolution>(
                     repair));
     } // End the scenario after all assertions have been evaluated.
@@ -96,7 +96,7 @@ public sealed class EvaluationPipelineValueTypeTests
                             ref ReferenceSolution solution,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            solution =
+                            solution = // Update the solution representation for the current search step.
                                 new ReferenceSolution(
                                     solution.Value + 10);
 
@@ -109,7 +109,7 @@ public sealed class EvaluationPipelineValueTypeTests
 
         EvaluationPipelineResult<ReferenceSolution> result =
             pipeline.Evaluate(
-                ref candidate,
+                ref candidate, // Supply the candidate solution to the evaluation operation.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
         Assert.Equal(15.0, result.Fitness);

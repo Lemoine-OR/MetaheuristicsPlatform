@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.ReferenceGrade;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ScientificProvenanceRecordTests
+public sealed class ScientificProvenanceRecordTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ScientificProvenanceRecordTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Fingerprint_IsDeterministic_AndSensitiveToBoundary()

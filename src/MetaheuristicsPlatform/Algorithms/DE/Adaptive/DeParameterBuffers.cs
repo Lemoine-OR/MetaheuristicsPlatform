@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Reusable flat parameter storage for adaptive DE variants.
@@ -68,26 +68,26 @@ public sealed class DeParameterBuffers
     /// <returns>The parent&apos;s differential weight and crossover probability.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a parent.
     public DeControlParameters GetParent(int target)
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
         return new DeControlParameters(
             _parentF[target],
             _parentCr[target]);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Reads the control parameters currently associated with a trial.</summary>
     /// <param name="target">The zero-based target index in the population.</param>
     /// <returns>The trial&apos;s differential weight and crossover probability.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a trial.
     public DeControlParameters GetTrial(int target)
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateTarget(target);
 
         return new DeControlParameters(
             _trialF[target],
             _trialCr[target]);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Writes the control parameters associated with a parent.</summary>
     /// <param name="target">The zero-based target index in the population.</param>

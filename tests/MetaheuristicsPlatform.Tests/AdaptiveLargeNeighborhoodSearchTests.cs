@@ -8,7 +8,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdaptiveLargeNeighborhoodSearchTests
+public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdaptiveLargeNeighborhoodSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void RouletteSelectionUsesPublishedWeightProportions()
@@ -51,7 +51,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void NovelOutcomeRewardTiersAreCanonical()
     { // Set up the input and exercise the contract under test.
-        var parameters =
+        var parameters = // Collect the settings used to define this fixture's search behavior.
             new AdaptiveLargeNeighborhoodSearchParameters();
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -106,12 +106,12 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             acceptance.ShouldAccept(
                 in improvingMin,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             acceptance.ShouldAccept(
                 in worseningMax,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.Equal(1, random.NextDoubleCalls);
     } // End the scenario after all assertions have been evaluated.
@@ -125,24 +125,24 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         var repair =
             new ImprovingRepair();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 destroy,
                 repair);
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new MinProblem(),
                 new AdaptiveLargeNeighborhoodSearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     DestructionSize = 2,
-                    MaximumIterations = 1,
+                    MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                     SegmentLength = 1,
                     InitialTemperature = 1.0,
                     CoolingRate = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(100),
+                new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
                 new OptimizationOptions { Seed = 123UL }, // Control the input random stream so repeated runs can be compared.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -157,18 +157,18 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void EvaluationBudgetStopsBeforeIncompleteAdaptiveCycleIsCounted()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new CountingDestroy(),
                 new ImprovingRepair());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new MinProblem(),
                 new AdaptiveLargeNeighborhoodSearchParameters
                 { // Supply the configuration values before the constructed object is used.
-                    MaximumIterations = 10
-                },
+                    MaximumIterations = 10 // Bound the number of search updates this fixture can run.
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(2),
                 new OptimizationOptions { Seed = 456UL }, // Control the input random stream so repeated runs can be compared.
@@ -205,7 +205,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             new ImprovingRepair();
 
         Assert.Throws<ArgumentException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
                     new ConstantInitial(10),
                     new[]
@@ -216,13 +216,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                         new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                             "same",
                             destroy)
-                    },
+                    }, // Complete the ordered fixture data before the next operation.
                     new[]
                     { // List the values in the order expected by the receiving operation.
                         new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                             "repair",
                             repair)
-                    },
+                    }, // Complete the ordered fixture data before the next operation.
                     EqualityComparer<int>.Default));
     } // End the scenario after all assertions have been evaluated.
 
@@ -268,18 +268,18 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                 new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                     "destroy",
                     destroy)
-            },
+            }, // Complete the ordered fixture data before the next operation.
             new[]
             { // List the values in the order expected by the receiving operation.
                 new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                     "repair",
                     repair)
-            },
+            }, // Complete the ordered fixture data before the next operation.
             EqualityComparer<int>.Default);
 
     private static OptimizationResult<int> RunSeeded()
     {
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AdaptiveLargeNeighborhoodSearchOptimizer<int,int>(
                 new ConstantInitial(20),
                 new[]
@@ -290,7 +290,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                     new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
                         "d2",
                         new RandomDestroy(1))
-                },
+                }, // Complete the ordered fixture data before the next operation.
                 new[]
                 { // List the values in the order expected by the receiving operation.
                     new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
@@ -299,7 +299,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
                     new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
                         "r2",
                         new RandomRepair(1))
-                },
+                }, // Complete the ordered fixture data before the next operation.
                 EqualityComparer<int>.Default);
 
         return optimizer.Optimize(
@@ -307,13 +307,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
             new AdaptiveLargeNeighborhoodSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 DestructionSize = 2,
-                MaximumIterations = 12,
+                MaximumIterations = 12, // Bound the number of search updates this fixture can run.
                 SegmentLength = 4,
                 InitialTemperature = 2.0,
                 CoolingRate = 0.99
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             new OptimizationOptions { Seed = 20260822UL }, // Control the input random stream so repeated runs can be compared.
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                 TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -350,7 +350,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         public int Calls { get; private set; }
 
         public int Destroy(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -367,14 +367,14 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         public int Calls { get; private set; }
 
         public void Repair(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             Calls++;
             partialSolution += removedComponents - 1;
-        }
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for ImprovingRepair.
 
     private sealed class RandomDestroy :
@@ -388,7 +388,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         } // Complete RandomDestroy construction after its initialization steps.
 
         public int Destroy(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             int destructionSize,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -414,16 +414,16 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests
         } // Complete RandomRepair construction after its initialization steps.
 
         public void Repair(
-            ref int partialSolution,
+            ref int partialSolution, // Permit the fixture to mutate the partial integer candidate during construction.
             in int removedComponents,
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             partialSolution +=
                 removedComponents -
                 _bias -
                 random.NextInt32(0, 2);
-        }
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for RandomRepair.
 
     private sealed class CountingRandomSource : IRandomSource

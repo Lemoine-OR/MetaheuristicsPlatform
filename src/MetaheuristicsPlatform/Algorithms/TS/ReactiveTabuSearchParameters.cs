@@ -172,12 +172,12 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
         CustomAspirationCriterion ??
         (AspirationCriterionKind switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             TabuAspirationCriterionKind.BestSoFar =>
                 new BestSoFarAspirationCriterion(),
             TabuAspirationCriterionKind.None =>
                 new NoTabuAspirationCriterion(),
-            _ => throw new ArgumentOutOfRangeException(
+            _ => throw new ArgumentOutOfRangeException( // Use this fallback for modes that have no more specific branch.
                 nameof(AspirationCriterionKind))
         });
 } // End the scope of the members that make up ReactiveTabuSearchParameters.

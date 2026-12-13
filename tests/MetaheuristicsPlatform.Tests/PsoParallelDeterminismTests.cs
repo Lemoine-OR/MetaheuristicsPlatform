@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoParallelDeterminismTests
+public sealed class PsoParallelDeterminismTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoParallelDeterminismTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ParticleOwnedRandomStreams_MakeSchedulingIrrelevant()
@@ -14,14 +14,14 @@ public sealed class PsoParallelDeterminismTests
         double[] sequential =
             Run(
                 PsoExecutionMode.Sequential,
-                swarmSize,
-                dimension);
+                swarmSize, // Pass the number of particles in the swarm to Run.
+                dimension); // Pass the number of decision coordinates to Run.
 
         double[] parallel =
             Run(
                 PsoExecutionMode.Parallel,
-                swarmSize,
-                dimension);
+                swarmSize, // Pass the number of particles in the swarm to Run.
+                dimension); // Pass the number of decision coordinates to Run.
 
         Assert.Equal(sequential, parallel);
     } // End the scenario after all assertions have been evaluated.
@@ -29,11 +29,11 @@ public sealed class PsoParallelDeterminismTests
     private static double[] Run(
         PsoExecutionMode mode,
         int swarmSize,
-        int dimension)
+        int dimension) // Use the coordinate count of the representation processed by this operation.
     {
         var streams =
             new PsoParticleRandomStreams(
-                swarmSize,
+                swarmSize, // Pass the number of particles in the swarm to PsoParticleRandomStreams.
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
@@ -41,29 +41,29 @@ public sealed class PsoParallelDeterminismTests
             new double[swarmSize];
 
         PsoRangeExecutor.ForParticles(
-            swarmSize,
-            dimension,
+            swarmSize, // Pass the number of particles in the swarm to ForParticles.
+            dimension, // Pass the number of decision coordinates to ForParticles.
             new PsoExecutionOptions
             { // Supply the configuration values before the constructed object is used.
-                Mode = mode,
+                Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                 MaxDegreeOfParallelism = 4
-            },
+            }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             {
-                for (int particle = start;
+                for (int particle = start; // Process the particle at the current swarm index.
                      particle < end;
                      particle++)
                 { // Process the current item selected by the particle index.
                     IRandomSource random = // Resolve the random source used by the operations that follow.
-                        streams.Get(particle);
+                        streams.Get(particle); // Compute the caller's random stream using the operation and inputs below.
 
-                    double sum = 0.0;
+                    double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
-                    for (int d = 0;
+                    for (int d = 0; // Index this pass using the number of decision coordinates as its boundary.
                          d < dimension;
                          d++)
                     { // Process the current item selected by the d index.
-                        sum += random.NextDouble();
+                        sum += random.NextDouble(); // Accumulate this contribution in the running sum.
                     } // Finish the current indexed update before advancing d.
 
                     result[particle] = sum;

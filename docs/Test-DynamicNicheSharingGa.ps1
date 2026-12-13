@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root `
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> `
         "docs\pages\algorithms\dynamic-niche-sharing-ga-miller-shaw-1996.md"
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
@@ -51,12 +51,12 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "dynamic-niche-sharing-ga-miller-shaw-1996"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entries.Count -ne 1) { # Check the number of matching entries before using the result.
     throw "Scientific catalog identity count mismatch for dynamic-niche-sharing-ga-miller-shaw-1996." # Fail when the result count does not meet the contract.

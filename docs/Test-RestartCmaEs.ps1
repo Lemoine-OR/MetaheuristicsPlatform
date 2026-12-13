@@ -36,7 +36,7 @@ foreach ($relative in @(
     "benchmarks\MetaheuristicsPlatform.Benchmarks\RestartCmaEsBenchmarks.cs",
     "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md",
     "docs\pages\algorithms\bipop-cma-es-hansen-2009.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Restart CMA-ES validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -74,7 +74,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 foreach ($id in @(
     "cma.restart.ipop",
     "cma.restart.bipop"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $entry = # Select the catalog entry associated with this documentation target.
         @($catalog.entries | Where-Object { [string]$_.id -eq $id })
 
@@ -84,7 +84,7 @@ foreach ($id in @(
         [string]::IsNullOrWhiteSpace([string]$entry[0].doi)) {
         throw "Restart CMA-ES validation: '$id' is not one implemented mathematical component." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $tests =
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\RestartCmaEsTests.cs"
@@ -104,7 +104,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 foreach ($pageRelative in @(
     "docs\pages\algorithms\ipop-cma-es-auger-hansen-2005.md",
     "docs\pages\algorithms\bipop-cma-es-hansen-2009.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $page = Read-Utf8 $pageRelative
 
     if ([regex]::IsMatch($page, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
@@ -116,6 +116,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Restart CMA-ES validation passed: IPOP + BIPOP executable under one exact global OptimizationContext and evaluation lifecycle." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

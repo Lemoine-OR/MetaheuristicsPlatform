@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum HarmonySearchPhase // Identifies the algorithm phase reported by a search checkpoint.

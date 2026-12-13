@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DClusterTopologyTests
+public sealed class DClusterTopologyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DClusterTopologyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Minimization_ReproducesRegularFourByFiveConstruction()
@@ -13,7 +13,7 @@ public sealed class DClusterTopologyTests
         // p = 4 => N = 4 * 5 = 20.
         // Fitness equals particle index; minimization therefore ranks
         // 19,18,...,0 from worst to best.
-        double[] fitness = Enumerable.Range(0, 20)
+        double[] fitness = Enumerable.Range(0, 20) // Compute the fitness data once for the operations that follow.
             .Select(static value => (double)value)
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -25,10 +25,10 @@ public sealed class DClusterTopologyTests
             20,
             iteration: 7,
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            currentFitness: fitness);
+            currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            context,
+            context, // Use the context carrying run state and services when building the requested state or component.
             new Xoshiro256StarStarRandomSource(1UL));
 
         // Central worst cluster: 19,18,17,16 is a clique.
@@ -52,7 +52,7 @@ public sealed class DClusterTopologyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void Maximization_RanksLowFitnessAsWorst()
     { // Set up the input and exercise the contract under test.
-        double[] fitness = Enumerable.Range(0, 20)
+        double[] fitness = Enumerable.Range(0, 20) // Compute the fitness data once for the operations that follow.
             .Select(static value => (double)value)
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -64,10 +64,10 @@ public sealed class DClusterTopologyTests
             20,
             iteration: 1,
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
-            currentFitness: fitness);
+            currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
         NeighborhoodGraph graph = topology.CreateGraph(
-            context,
+            context, // Use the context carrying run state and services when building the requested state or component.
             new Xoshiro256StarStarRandomSource(1UL));
 
         // Worst central cluster for maximization is 0,1,2,3.
@@ -81,7 +81,7 @@ public sealed class DClusterTopologyTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ExactVariant_RejectsNonRegularSwarmSize()
     { // Set up the input and exercise the contract under test.
-        double[] fitness = new double[21];
+        double[] fitness = new double[21]; // Allocate storage for the fitness data before filling its entries.
 
         var topology = new DClusterTopology(clusterSize: 4);
 
@@ -89,11 +89,11 @@ public sealed class DClusterTopologyTests
             21,
             iteration: 0,
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            currentFitness: fitness);
+            currentFitness: fitness); // Pass the fitness data to PsoTopologyContext.
 
         Assert.Throws<ArgumentException>(() =>
             topology.CreateGraph(
-                context,
+                context, // Use the context carrying run state and services when building the requested state or component.
                 new Xoshiro256StarStarRandomSource(1UL)));
     } // End the scenario after all assertions have been evaluated.
 
@@ -106,7 +106,7 @@ public sealed class DClusterTopologyTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             topology.Descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
+            reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == "10.1007/s11047-014-9465-2");
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DClusterTopologyTests.

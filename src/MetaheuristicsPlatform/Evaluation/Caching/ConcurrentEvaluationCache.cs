@@ -38,7 +38,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     public bool TryGet( // Looks up an entry and obtains its outcome.
         TKey key, // Non-null lookup key.
         out TValue value) // Outcome on a successful lookup, or the default value when no entry exists.
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         if (_entries.TryGetValue(
                 key,
                 out Lazy<TValue>? lazy))
@@ -60,7 +60,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
         value = default!;
         return false;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     /// <summary>Obtains an outcome through the entry chosen by the concurrent dictionary.</summary>
     /// <param name="key">Non-null lookup key.</param>
@@ -71,7 +71,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     public EvaluationCacheLookup<TValue> GetOrAdd( // Obtains an outcome through the entry chosen by the concurrent dictionary.
         TKey key, // Non-null lookup key.
         Func<TKey, TValue> valueFactory) // Function used if this call installs the selected entry.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(
             valueFactory);
 
@@ -109,7 +109,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 key,
                 selected),
             isHit);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Removes the dictionary entries.</summary>
     /// <remarks>This operation does not cancel factories already running in callers that obtained an entry.</remarks>
@@ -120,7 +120,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     private TValue GetValueOrRemove(
         TKey key,
         Lazy<TValue> lazy)
-    {
+    { // Resolve the requested value from the available inputs and state.
         try
         { // Enter the operation covered by the following error handling.
             return lazy.Value;
@@ -133,7 +133,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
 
             throw;
         } // Finish handling the failure before leaving this recovery path.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     // Compare the stored wrapper before attempting key-based removal.
     private void RemoveIfCurrent(
@@ -144,7 +144,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 key,
                 out Lazy<TValue>? current) &&
             ReferenceEquals(
-                current,
+                current, // Pass the incumbent solution to ReferenceEquals.
                 lazy))
         {
             _entries.TryRemove(

@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Multimodal;
+using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.BiobjectiveMultimodalEa;
@@ -19,7 +19,7 @@ public sealed class BiobjectiveMultimodalEaOptimizer :
             Name = "Bi-Objective Evolutionary Multimodal Optimizer",
             Acronym = "BiOMEA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -47,24 +47,24 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultimodalToolkit.CreateRandom(
-                options,
+            MultimodalToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MultimodalCandidate> population =
-            MultimodalToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MultimodalCandidate> population = // Compute the parent population once for the operations that follow.
+            MultimodalToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double mutationProbability =
             parameters.MutationProbability < 0.0
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -89,23 +89,23 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     MultimodalToolkit.SbxChild(
                         first.Position,
                         second.Position,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability,
                         parameters.DistributionIndex);
 
                 MultimodalToolkit.PolynomialMutate(
                     child,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
                     parameters.DistributionIndex);
 
                 offspring.Add(
                     MultimodalToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations));
+                        ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
             List<MultimodalCandidate> union =
@@ -114,29 +114,29 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             union.AddRange(population);
             union.AddRange(offspring);
 
-            population =
+            population = // Update the parent population for the current search step.
                 BuildBiobjectiveScores(
                     union,
-                    parameters.PopulationSize,
-                    problem,
+                    parameters.PopulationSize, // Pass the configured population size to BuildBiobjectiveScores.
+                    problem, // Pass the problem definition to BuildBiobjectiveScores.
                     parameters.GradientStep,
-                    ref evaluations);
+                    ref evaluations); // Pass the objective-evaluation count to BuildBiobjectiveScores.
         } // Finish the current indexed update before advancing generation.
 
         return new MultimodalOptimizationResult(
             MultimodalToolkit.ExtractDistinctOptima(
-                population,
+                population, // Pass the parent population to ExtractDistinctOptima.
                 problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                 parameters.NicheRadius,
                 parameters.MaximumOptima),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static List<MultimodalCandidate> BuildBiobjectiveScores(
         IReadOnlyList<MultimodalCandidate> candidates,
-        int populationSize,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         IContinuousMultimodalOptimizationProblem problem,
         double gradientStep,
         ref int evaluations)
@@ -148,13 +148,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             gradientNorm[i] =
                 GradientNorm(
                     candidates[i].Position,
-                    problem,
+                    problem, // Pass the problem definition to GradientNorm.
                     gradientStep,
-                    ref evaluations);
+                    ref evaluations); // Pass the objective-evaluation count to GradientNorm.
 
         List<int> remaining =
             Enumerable.Range(0, candidates.Count)
-                .ToList();
+                .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         List<MultimodalCandidate> selected =
             new(populationSize);
@@ -249,8 +249,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             double width =
                 upper[d] - lower[d];
 
-            double step =
-                Math.Max(
+            double step = // Compute the size of the proposed update once for the operations that follow.
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     relativeStep * width,
                     1e-12);
 
@@ -258,12 +258,12 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             double[] minus = position.ToArray();
 
             plus[d] =
-                Math.Min(
+                Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     upper[d],
                     position[d] + step);
 
             minus[d] =
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     lower[d],
                     position[d] - step);
 
@@ -279,7 +279,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             double fMinus =
                 problem.Evaluate(minus);
 
-            evaluations += 2;
+            evaluations += 2; // Accumulate this contribution in the objective-evaluation count.
 
             double derivative =
                 (fPlus - fMinus) /

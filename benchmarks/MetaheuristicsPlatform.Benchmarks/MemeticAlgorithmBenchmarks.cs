@@ -9,7 +9,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class MemeticAlgorithmBenchmarks
+public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for MemeticAlgorithmBenchmarks together.
     private readonly RandomInitializer _initializer = new();
     private readonly TournamentGeneticParentSelectionMethod<int> _selection = new(2);
@@ -22,12 +22,12 @@ public class MemeticAlgorithmBenchmarks
     private readonly GeneticAlgorithmParameters _gaParameters =
         new()
         { // Supply the configuration values before the constructed object is used.
-            PopulationSize = 32,
-            MaximumGenerations = 5,
+            PopulationSize = 32, // Fix the initial population size for this scenario.
+            MaximumGenerations = 5, // Bound the number of generations used by this verification workload.
             CrossoverProbability = 0.9,
             MutationProbability = 0.0,
             EliteCount = 1
-        };
+        }; // Keep the completed fixture settings together as one input.
 
     private readonly MemeticAlgorithmParameters _memeticParameters =
         new()
@@ -35,36 +35,36 @@ public class MemeticAlgorithmBenchmarks
             GeneticAlgorithm =
                 new GeneticAlgorithmParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 32,
-                    MaximumGenerations = 5,
+                    PopulationSize = 32, // Fix the initial population size for this scenario.
+                    MaximumGenerations = 5, // Bound the number of generations used by this verification workload.
                     CrossoverProbability = 0.9,
                     MutationProbability = 0.0,
                     EliteCount = 1
                 } // Finish setting the selected fields before passing the constructed object onward.
-        };
+        }; // Keep the completed fixture settings together as one input.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double GenerationalGa()
-    {
-        var optimizer =
+    { // Enter the measured operation after fixture setup.
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new GenerationalGeneticAlgorithmOptimizer<int>(
                 _initializer,
                 _selection,
                 _crossover,
                 _mutation);
 
-        return optimizer.Optimize(
+        return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _gaParameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double MemeticLayerDisabled()
-    {
-        var optimizer =
+    { // Enter the measured operation after fixture setup.
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>(
                 _initializer,
                 _selection,
@@ -74,18 +74,18 @@ public class MemeticAlgorithmBenchmarks
                 new ProbabilisticMemeticLocalSearchPolicy(0.0),
                 new LamarckianMemeticLearningPolicy());
 
-        return optimizer.Optimize(
+        return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _memeticParameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double MemeticEveryOffspring()
-    {
-        var optimizer =
+    { // Enter the measured operation after fixture setup.
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new MemeticAlgorithmOptimizer<int>(
                 _initializer,
                 _selection,
@@ -95,13 +95,13 @@ public class MemeticAlgorithmBenchmarks
                 new EveryOffspringMemeticLocalSearchPolicy(),
                 new LamarckianMemeticLearningPolicy());
 
-        return optimizer.Optimize(
+        return optimizer.Optimize( // Return the best recorded fitness to the caller.
             _problem, // Supply the objective, search space, and optimization sense for this run.
             _memeticParameters,
             _cloner, // Use the selected cloning policy when a solution snapshot must be retained.
             new MaxEvaluationsStoppingCriterion(10000),
             new OptimizationOptions { Seed = 123456UL }).BestFitness; // Use a fixed input stream and return the final best objective as the benchmark result.
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     private sealed class LinearProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for LinearProblem together.
@@ -139,8 +139,8 @@ public class MemeticAlgorithmBenchmarks
     private sealed class OneStepLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for OneStepLocalSearch together.
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -148,12 +148,12 @@ public class MemeticAlgorithmBenchmarks
             solution--;
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
-                context.Evaluate(solution);
+                context.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
             return new LocalSearchProcedureResult(
-                objective,
+                objective, // Pass the objective value to LocalSearchProcedureResult.
                 acceptedMoves: 1,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 context.EvaluateStopping());
         }
     } // End the fixture scope for OneStepLocalSearch.

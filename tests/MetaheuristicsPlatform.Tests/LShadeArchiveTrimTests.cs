@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class LShadeArchiveTrimTests
+public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeArchiveTrimTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void TrimToCountShrinksWithoutChangingStorageCapacity()
@@ -14,7 +14,7 @@ public sealed class LShadeArchiveTrimTests
                 dimension: 2);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            Xoshiro256StarStarRandomSourceFactory
+            Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
                 .Instance
                 .Create(123UL);
 
@@ -27,16 +27,16 @@ public sealed class LShadeArchiveTrimTests
                 { // List the values in the order expected by the receiving operation.
                     (double)i,
                     (double)(-i)
-                };
+                }; // Complete the ordered fixture data before the next operation.
 
             archive.Add(
                 vector,
-                random);
+                random); // Pass the caller's random stream to Add.
         } // Finish the current indexed update before advancing i.
 
         archive.TrimToCount(
             maxCount: 4,
-            random);
+            random); // Pass the caller's random stream to TrimToCount.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             4, // Supply the expected value from the fixture's contract.

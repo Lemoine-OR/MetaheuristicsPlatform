@@ -25,15 +25,15 @@ public static class PsoAutoExecutionPolicy
 
         long work =
             (long)particleCount *
-            dimension;
+            dimension; // Use the number of decision coordinates in the multiplicative term.
 
         int minimumParticles =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 16,
                 2 * processorCount);
 
         long minimumWork =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1_024L,
                 160L * processorCount);
 

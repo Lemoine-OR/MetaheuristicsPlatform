@@ -7,21 +7,21 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
+public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for SelfAdaptiveDifferentialEvolutionOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void SameSeed_ProducesSameResult()
     { // Set up the input and exercise the contract under test.
-        OptimizationResult<double[]> first =
+        OptimizationResult<double[]> first = // Capture the first run's objective, solution, and accounting for comparison.
             Run(
-                123456789UL,
-                DeExecutionMode.Sequential,
+                123456789UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
-        OptimizationResult<double[]> second =
+        OptimizationResult<double[]> second = // Capture the second run separately so it can be compared with the first.
             Run(
-                123456789UL,
-                DeExecutionMode.Sequential,
+                123456789UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -38,13 +38,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
     { // Set up the input and exercise the contract under test.
         OptimizationResult<double[]> sequential =
             Run(
-                987654321UL,
-                DeExecutionMode.Sequential,
+                987654321UL, // Seed this independent run with the chosen repeatable starting state.
+                DeExecutionMode.Sequential, // Exercise the execution policy that processes differential evolution targets serially.
                 EvaluationExecutionMode.Sequential);
 
         OptimizationResult<double[]> parallel =
             Run(
-                987654321UL,
+                987654321UL, // Seed this independent run with the chosen repeatable starting state.
                 DeExecutionMode.Parallel,
                 EvaluationExecutionMode.Parallel);
 
@@ -66,26 +66,26 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
                     CreateSphereProblem(),
                     new JdeParameters
                     { // Supply the configuration values before the constructed object is used.
-                        PopulationSize = 100,
+                        PopulationSize = 100, // Fix the initial population size for this scenario.
                         VariationExecution =
                             new DeExecutionOptions
                             { // Supply the configuration values before the constructed object is used.
-                                Mode =
+                                Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     DeExecutionMode.Sequential
                             }, // Finish setting the selected fields before passing the constructed object onward.
                         EvaluationExecution =
-                            new EvaluationExecutionOptions
+                            new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                             { // Supply the configuration values before the constructed object is used.
-                                Mode =
+                                Mode = // Select the behavior branch that this fixture is intended to exercise.
                                     EvaluationExecutionMode.Sequential
                             } // Finish setting the selected fields before passing the constructed object onward.
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(100),
                     new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                     { // Supply the configuration values before the constructed object is used.
                         Seed = 20260814UL // Fix the random stream for repeatable execution of this fixture.
-                    },
+                    }, // Keep the completed fixture settings together as one input.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -111,8 +111,8 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1109/TEVC.2006.872133");
     } // End the scenario after all assertions have been evaluated.
 
@@ -121,31 +121,31 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
         DeExecutionMode variationMode,
         EvaluationExecutionMode evaluationMode)
     {
-        return new SelfAdaptiveDifferentialEvolutionOptimizer()
+        return new SelfAdaptiveDifferentialEvolutionOptimizer() // Include creation of the concrete search object in the measured invocation.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 CreateSphereProblem(),
                 new JdeParameters
                 { // Supply the configuration values before the constructed object is used.
-                    PopulationSize = 64,
+                    PopulationSize = 64, // Fix the initial population size for this scenario.
                     VariationExecution =
                         new DeExecutionOptions
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = variationMode,
+                            Mode = variationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4
                         }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution =
-                        new EvaluationExecutionOptions
+                        new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
-                            Mode = evaluationMode,
+                            Mode = evaluationMode, // Select the behavior branch that this fixture is intended to exercise.
                             MaxDegreeOfParallelism = 4
                         } // Finish setting the selected fields before passing the constructed object onward.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                 new MaxIterationsStoppingCriterion(30),
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
     }
@@ -154,24 +154,24 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests
         CreateSphereProblem() =>
         new(
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                16,
-                -5.12,
-                5.12),
+                16, // Size this bounded fixture to the required number of coordinates.
+                -5.12, // Apply the same lower endpoint to every decision coordinate.
+                5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0;
                      i < position.Length;
                      i++)
                 { // Process the current item selected by the i index.
-                    sum +=
+                    sum += // Accumulate this contribution in the running sum.
                         position[i] *
                         position[i];
                 } // Finish the current indexed update before advancing i.
 
-                return sum;
+                return sum; // Return the running sum to the caller.
             },
             supportsParallelEvaluation: true,
             evaluationCostHint:

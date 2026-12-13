@@ -15,7 +15,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         Name = "NSGA-III",
         Acronym = "NSGA-III",
         SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-        Families = MetaheuristicFamily.Evolutionary,
+        Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
         Mechanisms = MetaheuristicMechanism.Adaptive,
         SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -36,12 +36,12 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations);
+        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
         double[][] references = ReferenceDirectionUtilities.DasDennis(problem.ObjectiveCount, parameters.ReferenceDivisions);
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability;
-        for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
+        for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
@@ -58,19 +58,19 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             List<MoCandidate> combined = new(population.Count + children.Count);
             combined.AddRange(population);
             combined.AddRange(children);
-            population = Select(combined, parameters.PopulationSize, problem.ObjectiveSenses, references, random);
+            population = Select(combined, parameters.PopulationSize, problem.ObjectiveSenses, references, random); // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumGenerations, seed);
+            evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static List<MoCandidate> Select(
         IReadOnlyList<MoCandidate> candidates,
         int size,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         double[][] references,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(candidates, senses);
         List<MoCandidate> selected = new(size);
         List<MoCandidate>? lastFront = null;
@@ -111,7 +111,7 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             int reference = eligibleReferences[random.NextInt32(eligibleReferences.Length)];
             List<MoCandidate> niche = remaining
                 .Where(candidate => association[candidate].Reference == reference)
-                .ToList();
+                .ToList(); // Materialize the sequence for stable indexed access or local changes.
             MoCandidate chosen = nicheCount[reference] == 0
                 ? niche.OrderBy(candidate => association[candidate].Distance).First()
                 : niche[random.NextInt32(niche.Count)];
@@ -120,5 +120,5 @@ public sealed class NsgaIIIOptimizer : IMultiobjectiveOptimizer<NsgaIIIParameter
             nicheCount[reference]++;
         } // Return to the condition before attempting another pass.
         return selected;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up NsgaIIIOptimizer.

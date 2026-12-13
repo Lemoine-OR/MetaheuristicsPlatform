@@ -7,7 +7,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoFlatSocialContextTests
+public sealed class PsoFlatSocialContextTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoFlatSocialContextTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void FlatContext_ReadsParticleMajorBuffersWithoutCopy()
@@ -42,7 +42,7 @@ public sealed class PsoFlatSocialContextTests
                 buffers.PersonalBestPositions,
                 buffers.PersonalBestFitness,
                 buffers.SwarmSize,
-                buffers.Dimension,
+                buffers.Dimension, // Pass the number of decision coordinates to PsoSocialContext.
                 graph,
                 OptimizationSense.Minimize);
 

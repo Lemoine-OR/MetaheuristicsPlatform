@@ -3,13 +3,13 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DeDistinctIndexSamplerTests
+public sealed class DeDistinctIndexSamplerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DeDistinctIndexSamplerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Sample5_ReturnsFiveDistinctIndicesExcludingTarget()
     { // Set up the input and exercise the contract under test.
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            Xoshiro256StarStarRandomSourceFactory
+            Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
                 .Instance
                 .Create(12345UL);
 
@@ -27,7 +27,7 @@ public sealed class DeDistinctIndexSamplerTests
                 out int r4,
                 out int r5);
 
-            int[] values =
+            int[] values = // Allocate storage for the coordinate values before filling its entries.
                 new[]
                 { // List the values in the order expected by the receiving operation.
                     r1,
@@ -35,11 +35,11 @@ public sealed class DeDistinctIndexSamplerTests
                     r3,
                     r4,
                     r5
-                };
+                }; // Complete the ordered fixture data before the next operation.
 
             Assert.DoesNotContain(
                 7,
-                values);
+                values); // Pass the coordinate values to DoesNotContain.
 
             Assert.Equal( // Compare the observed result with the value required by this scenario.
                 5, // Supply the expected value from the fixture's contract.

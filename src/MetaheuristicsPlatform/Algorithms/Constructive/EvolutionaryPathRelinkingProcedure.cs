@@ -60,7 +60,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
         ArgumentNullException.ThrowIfNull(solutionCloner); // Require a snapshot policy before retaining mutable candidates.
 
-        if (maximumGenerations <= 0)
+        if (maximumGenerations <= 0) // Handle the case where the generation limit has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maximumGenerations));
         } // Continue into the operation only when the guard permits it.
@@ -88,14 +88,14 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                 "Evolutionary path relinking requires a non-empty elite population.");
         } // Continue into the operation only when the guard permits it.
 
-        bestSolution =
+        bestSolution = // Update the best solution retained so far for the current search step.
             solutionCloner.Clone(bestSolution);
 
         if (initialPopulation.Count < 2)
         {
             return new EvolutionaryPathRelinkingResult<TSolution>(
-                bestSolution,
-                bestFitness,
+                bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.
+                bestFitness, // Pass the best objective recorded so far to EvolutionaryPathRelinkingResult<TSolution>.
                 GenerationsCompleted: 0,
                 PairRelinkings: 0,
                 PathSteps: 0,
@@ -112,11 +112,11 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
         int generationsCompleted = 0;
         long pairRelinkings = 0;
         long pathSteps = 0;
-        long candidateEvaluations = 0;
+        long candidateEvaluations = 0; // Initialize the number of candidate objective calls before accumulating contributions.
         long acceptedLocalMoves = 0;
         long elitePoolUpdates = 0;
 
-        for (int generation = 1;
+        for (int generation = 1; // Index this pass using the generation limit as its boundary.
              generation <= maximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -136,12 +136,12 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             if (populationCount < 2)
             {
                 return CreateResult(
-                    bestSolution,
-                    bestFitness,
+                    bestSolution, // Use the best solution retained so far when building the requested state or component.
+                    bestFitness, // Use the best objective recorded so far when building the requested state or component.
                     generationsCompleted,
                     pairRelinkings,
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
                     acceptedLocalMoves,
                     elitePoolUpdates,
                     "EvolutionaryPathRelinkingPopulationCollapsed");
@@ -184,8 +184,8 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 in second,
                                 secondFitness,
                                 pathRelinkingOptions,
-                                context,
-                                solutionCloner,
+                                context, // Pass the context carrying run state and services to RelinkAdvanced.
+                                solutionCloner, // Pass the solution snapshot policy to RelinkAdvanced.
                                 maximumPathSteps,
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
                     }
@@ -196,26 +196,26 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 in first,
                                 firstFitness,
                                 in second,
-                                context,
-                                solutionCloner,
+                                context, // Pass the context carrying run state and services to Relink.
+                                solutionCloner, // Pass the solution snapshot policy to Relink.
                                 maximumPathSteps,
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
                     }
 
                     pathSteps +=
                         relinkingResult.PathSteps;
-                    candidateEvaluations +=
+                    candidateEvaluations += // Accumulate this contribution in the number of candidate objective calls.
                         relinkingResult.CandidateEvaluations;
 
                     if (relinkingResult.StoppingDecision.ShouldStop)
                     {
                         return new EvolutionaryPathRelinkingResult<TSolution>(
-                            bestSolution,
-                            bestFitness,
+                            bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.
+                            bestFitness, // Pass the best objective recorded so far to EvolutionaryPathRelinkingResult<TSolution>.
                             generationsCompleted,
                             pairRelinkings,
                             pathSteps,
-                            candidateEvaluations,
+                            candidateEvaluations, // Pass the number of candidate objective calls to EvolutionaryPathRelinkingResult<TSolution>.
                             acceptedLocalMoves,
                             elitePoolUpdates,
                             relinkingResult.StoppingDecision);
@@ -232,8 +232,8 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                             _localSearch.Improve(
                                 ref offspring,
                                 offspringFitness,
-                                context,
-                                solutionCloner,
+                                context, // Pass the context carrying run state and services to Improve.
+                                solutionCloner, // Pass the solution snapshot policy to Improve.
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                         offspringFitness =
@@ -244,12 +244,12 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                         if (localResult.StoppingDecision.ShouldStop)
                         {
                             return new EvolutionaryPathRelinkingResult<TSolution>(
-                                bestSolution,
-                                bestFitness,
+                                bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.
+                                bestFitness, // Pass the best objective recorded so far to EvolutionaryPathRelinkingResult<TSolution>.
                                 generationsCompleted,
                                 pairRelinkings,
                                 pathSteps,
-                                candidateEvaluations,
+                                candidateEvaluations, // Pass the number of candidate objective calls to EvolutionaryPathRelinkingResult<TSolution>.
                                 acceptedLocalMoves,
                                 elitePoolUpdates,
                                 localResult.StoppingDecision);
@@ -258,13 +258,13 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
 
                     if (context.Problem.Sense.IsBetter(
                             offspringFitness,
-                            bestFitness))
-                    {
-                        bestSolution =
+                            bestFitness)) // Pass the best objective recorded so far to IsBetter.
+                    { // Enter the replacement path only for a better objective under the configured sense.
+                        bestSolution = // Update the best solution retained so far for the current search step.
                             solutionCloner.Clone(offspring);
-                        bestFitness =
+                        bestFitness = // Update the best objective recorded so far for the current search step.
                             offspringFitness;
-                    }
+                    } // Keep the improvement update within the successful comparison branch.
 
                     if (nextPopulation.TryAddEvolutionary(
                             in offspring,
@@ -275,20 +275,20 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     }
 
                     StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
-                        context.EvaluateStopping();
+                        context.EvaluateStopping(); // Compute the checkpoint decision using the operation and inputs below.
 
                     if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                     { // Take the requested termination path before starting another search step.
                         return new EvolutionaryPathRelinkingResult<TSolution>(
-                            bestSolution,
-                            bestFitness,
+                            bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.
+                            bestFitness, // Pass the best objective recorded so far to EvolutionaryPathRelinkingResult<TSolution>.
                             generationsCompleted,
                             pairRelinkings,
                             pathSteps,
-                            candidateEvaluations,
+                            candidateEvaluations, // Pass the number of candidate objective calls to EvolutionaryPathRelinkingResult<TSolution>.
                             acceptedLocalMoves,
                             elitePoolUpdates,
-                            stop);
+                            stop); // Pass the checkpoint decision to EvolutionaryPathRelinkingResult<TSolution>.
                     } // Keep the early return scoped to a positive stop decision.
                 } // Finish the current indexed update before advancing secondIndex.
             } // Finish the current indexed update before advancing firstIndex.
@@ -298,12 +298,12 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     out double nextGenerationBest))
             {
                 return CreateResult(
-                    bestSolution,
-                    bestFitness,
+                    bestSolution, // Use the best solution retained so far when building the requested state or component.
+                    bestFitness, // Use the best objective recorded so far when building the requested state or component.
                     generationsCompleted,
                     pairRelinkings,
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
                     acceptedLocalMoves,
                     elitePoolUpdates,
                     "EvolutionaryPathRelinkingNoAdmissibleOffspring");
@@ -314,30 +314,30 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             if (!context.Problem.Sense.IsBetter(
                     nextGenerationBest,
                     previousGenerationBest))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 return CreateResult(
-                    bestSolution,
-                    bestFitness,
+                    bestSolution, // Use the best solution retained so far when building the requested state or component.
+                    bestFitness, // Use the best objective recorded so far when building the requested state or component.
                     generationsCompleted,
                     pairRelinkings,
                     pathSteps,
-                    candidateEvaluations,
+                    candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
                     acceptedLocalMoves,
                     elitePoolUpdates,
                     "EvolutionaryPathRelinkingConverged");
-            }
+            } // Keep the improvement update within the successful comparison branch.
 
-            population =
+            population = // Update the parent population for the current search step.
                 nextPopulation;
         } // Finish the current indexed update before advancing generation.
 
         return CreateResult(
-            bestSolution,
-            bestFitness,
+            bestSolution, // Use the best solution retained so far when building the requested state or component.
+            bestFitness, // Use the best objective recorded so far when building the requested state or component.
             generationsCompleted,
             pairRelinkings,
             pathSteps,
-            candidateEvaluations,
+            candidateEvaluations, // Use the number of candidate objective calls when building the requested state or component.
             acceptedLocalMoves,
             elitePoolUpdates,
             "MaximumEvolutionaryPathRelinkingGenerations");

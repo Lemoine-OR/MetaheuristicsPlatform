@@ -35,16 +35,16 @@ public sealed class EliteSolutionPool<TSolution>
             throw new ArgumentOutOfRangeException(nameof(minimumDistance));
         } // Continue into the operation only when the guard permits it.
 
-        _distance =
+        _distance = // Update the computed distance for the current search step.
             distance ?? throw new ArgumentNullException(nameof(distance));
-        _problem =
+        _problem = // Update the problem definition for the current search step.
             problem ?? throw new ArgumentNullException(nameof(problem));
-        _solutionCloner =
+        _solutionCloner = // Update the solution snapshot policy for the current search step.
             solutionCloner ?? throw new ArgumentNullException(nameof(solutionCloner));
 
         _minimumDistance = minimumDistance;
         _solutions = new TSolution[capacity];
-        _fitness = new double[capacity];
+        _fitness = new double[capacity]; // Update the fitness data for the current search step.
     } // Complete EliteSolutionPool construction after its initialization steps.
 
     /// <summary>Number of entries the storage can hold.</summary>
@@ -58,10 +58,10 @@ public sealed class EliteSolutionPool<TSolution>
     /// replaces the current worst retained elite.
     /// </summary>
     public bool TryAdd(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness,
         out bool replaced)
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ValidateFitness(fitness);
         replaced = false;
 
@@ -72,15 +72,15 @@ public sealed class EliteSolutionPool<TSolution>
         {
             return ReplaceDuplicateIfBetter(
                 exactDuplicate,
-                in solution,
-                fitness,
+                in solution, // Pass the solution representation to ReplaceDuplicateIfBetter.
+                fitness, // Pass the fitness data to ReplaceDuplicateIfBetter.
                 out replaced);
         }
 
         if (_count < Capacity)
         {
             if (!IsSufficientlyDiverse(
-                    in solution,
+                    in solution, // Pass the solution representation to IsSufficientlyDiverse.
                     excludedIndex: -1))
             {
                 return false;
@@ -94,14 +94,14 @@ public sealed class EliteSolutionPool<TSolution>
             FindWorstIndex();
 
         if (!_problem.Sense.IsBetter(
-                fitness,
+                fitness, // Pass the fitness data to IsBetter.
                 _fitness[worstIndex]))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return false;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         if (!IsSufficientlyDiverse(
-                in solution,
+                in solution, // Pass the solution representation to IsSufficientlyDiverse.
                 worstIndex))
         {
             return false;
@@ -109,22 +109,22 @@ public sealed class EliteSolutionPool<TSolution>
 
         ReplaceOwned(
             worstIndex,
-            in solution,
-            fitness);
+            in solution, // Pass the solution representation to ReplaceOwned.
+            fitness); // Pass the fitness data to ReplaceOwned.
 
         replaced = true;
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     /// <summary>
     /// Evolutionary path-relinking population admission following the
     /// Resende-Werneck quality/diversity replacement policy.
     /// </summary>
     public bool TryAddEvolutionary(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness,
         out bool replaced)
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ValidateFitness(fitness);
         replaced = false;
 
@@ -135,15 +135,15 @@ public sealed class EliteSolutionPool<TSolution>
         {
             return ReplaceDuplicateIfBetter(
                 exactDuplicate,
-                in solution,
-                fitness,
+                in solution, // Pass the solution representation to ReplaceDuplicateIfBetter.
+                fitness, // Pass the fitness data to ReplaceDuplicateIfBetter.
                 out replaced);
         }
 
         if (_count < Capacity)
         {
             if (!IsSufficientlyDiverse(
-                    in solution,
+                    in solution, // Pass the solution representation to IsSufficientlyDiverse.
                     excludedIndex: -1))
             {
                 return false;
@@ -160,12 +160,12 @@ public sealed class EliteSolutionPool<TSolution>
 
         bool improvesBest =
             _problem.Sense.IsBetter(
-                fitness,
+                fitness, // Pass the fitness data to IsBetter.
                 _fitness[bestIndex]);
 
         bool improvesWorst =
             _problem.Sense.IsBetter(
-                fitness,
+                fitness, // Pass the fitness data to IsBetter.
                 _fitness[worstIndex]);
 
         if (!improvesBest && !improvesWorst)
@@ -175,7 +175,7 @@ public sealed class EliteSolutionPool<TSolution>
 
         if (!improvesBest &&
             !IsSufficientlyDiverse(
-                in solution,
+                in solution, // Pass the solution representation to IsSufficientlyDiverse.
                 excludedIndex: -1))
         {
             return false;
@@ -188,14 +188,14 @@ public sealed class EliteSolutionPool<TSolution>
         { // Process the current item selected by the i index.
             if (_problem.Sense.IsBetter(
                     _fitness[i],
-                    fitness))
-            {
+                    fitness)) // Pass the fitness data to IsBetter.
+            { // Enter the replacement path only for a better objective under the configured sense.
                 continue;
-            }
+            } // Keep the improvement update within the successful comparison branch.
 
-            int distance =
-                GetValidatedDistance(
-                    in solution,
+            int distance = // Compute the computed distance once for the operations that follow.
+                GetValidatedDistance( // Compute the computed distance using the operation and inputs below.
+                    in solution, // Use the solution representation as an input to the comparison.
                     in _solutions[i]);
 
             if (distance < closestDistance)
@@ -212,32 +212,32 @@ public sealed class EliteSolutionPool<TSolution>
 
         ReplaceOwned(
             replacementIndex,
-            in solution,
-            fitness);
+            in solution, // Pass the solution representation to ReplaceOwned.
+            fitness); // Pass the fitness data to ReplaceOwned.
 
         replaced = true;
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     /// <summary>Returns the best retained elite and its stored objective value.</summary>
     public bool TryGetBest( // Returns the best retained elite and its stored objective value.
         out TSolution solution,
         out double fitness)
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         if (_count == 0)
         {
-            solution = default!;
-            fitness = double.NaN;
+            solution = default!; // Update the solution representation for the current search step.
+            fitness = double.NaN; // Update the fitness data for the current search step.
             return false;
         }
 
         int index =
             FindBestIndex();
 
-        solution = _solutions[index];
-        fitness = _fitness[index];
+        solution = _solutions[index]; // Load the solution representation from the selected buffer position.
+        fitness = _fitness[index]; // Load the fitness data from the selected buffer position.
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     /// <summary>
     /// Returns one retained elite by slot index. Treat the returned solution as read-only.
@@ -246,15 +246,15 @@ public sealed class EliteSolutionPool<TSolution>
         int index,
         out TSolution solution,
         out double fitness)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if ((uint)index >= (uint)_count)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(index));
         } // Continue into the operation only when the guard permits it.
 
-        solution = _solutions[index];
-        fitness = _fitness[index];
-    }
+        solution = _solutions[index]; // Load the solution representation from the selected buffer position.
+        fitness = _fitness[index]; // Load the fitness data from the selected buffer position.
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>
     /// Selects uniformly among elite solutions distinct from the initiating solution.
@@ -278,7 +278,7 @@ public sealed class EliteSolutionPool<TSolution>
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution,
         out double guidingFitness)
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         int eligible = 0;
@@ -311,7 +311,7 @@ public sealed class EliteSolutionPool<TSolution>
         guidingSolution = _solutions[selectedIndex];
         guidingFitness = _fitness[selectedIndex];
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     internal EliteSolutionPool<TSolution> CreateEmptySibling() =>
         new(
@@ -322,12 +322,12 @@ public sealed class EliteSolutionPool<TSolution>
             _solutionCloner);
 
     private int FindExactDuplicate(
-        in TSolution solution)
+        in TSolution solution) // Inspect the current solution without replacing the caller's value.
     {
         for (int i = 0; i < _count; i++)
         { // Process the current item selected by the i index.
             if (GetValidatedDistance(
-                    in solution,
+                    in solution, // Use the solution representation as an input to the comparison.
                     in _solutions[i]) == 0)
             {
                 return i;
@@ -346,9 +346,9 @@ public sealed class EliteSolutionPool<TSolution>
             if (_problem.Sense.IsBetter(
                     _fitness[i],
                     _fitness[bestIndex]))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 bestIndex = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         return bestIndex;
@@ -363,16 +363,16 @@ public sealed class EliteSolutionPool<TSolution>
             if (_problem.Sense.IsBetter(
                     _fitness[worstIndex],
                     _fitness[i]))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 worstIndex = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         return worstIndex;
     }
 
     private bool IsSufficientlyDiverse(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         int excludedIndex)
     {
         for (int i = 0; i < _count; i++)
@@ -383,7 +383,7 @@ public sealed class EliteSolutionPool<TSolution>
             }
 
             if (GetValidatedDistance(
-                    in solution,
+                    in solution, // Use the solution representation as an input to the comparison.
                     in _solutions[i]) < _minimumDistance)
             {
                 return false;
@@ -395,46 +395,46 @@ public sealed class EliteSolutionPool<TSolution>
 
     private bool ReplaceDuplicateIfBetter(
         int duplicateIndex,
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness,
         out bool replaced)
     {
         replaced = false;
 
         if (!_problem.Sense.IsBetter(
-                fitness,
+                fitness, // Pass the fitness data to IsBetter.
                 _fitness[duplicateIndex]))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return false;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         ReplaceOwned(
             duplicateIndex,
-            in solution,
-            fitness);
+            in solution, // Pass the solution representation to ReplaceOwned.
+            fitness); // Pass the fitness data to ReplaceOwned.
 
         replaced = true;
         return true;
     }
 
     private void AddOwned(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness)
     {
         _solutions[_count] =
             _solutionCloner.Clone(solution);
-        _fitness[_count] = fitness;
+        _fitness[_count] = fitness; // Write the indexed entry from the fitness data into its indexed slot.
         _count++;
     }
 
     private void ReplaceOwned(
         int index,
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         double fitness)
     {
         _solutions[index] =
             _solutionCloner.Clone(solution);
-        _fitness[index] = fitness;
+        _fitness[index] = fitness; // Write the indexed entry from the fitness data into its indexed slot.
     }
 
     private static void ValidateFitness(
@@ -449,19 +449,19 @@ public sealed class EliteSolutionPool<TSolution>
     private int GetValidatedDistance(
         in TSolution first,
         in TSolution second)
-    {
-        int distance =
-            _distance.GetDistance(
+    { // Resolve the requested value from the available inputs and state.
+        int distance = // Compute the computed distance once for the operations that follow.
+            _distance.GetDistance( // Compute the computed distance using the operation and inputs below.
                 in first,
                 in second,
-                _problem);
+                _problem); // Use the problem definition as an input to the comparison.
 
-        if (distance < 0)
+        if (distance < 0) // Handle a negative value for the computed distance.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Elite-pool distance must be non-negative.");
         } // Continue into the operation only when the guard permits it.
 
         return distance; // Return the distance after accumulating the contributions from the compared inputs.
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EliteSolutionPool.

@@ -81,7 +81,7 @@ foreach ($testMarker in @(
     "SameSeedProducesSameResult",
     "FactoryCreatesSixDistinctHarmonySearchIdentities",
     "OptimizationCallbackEvents.IterationCompleted"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "PSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -92,14 +92,14 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $ids =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "harmony-search-geem-kim-loganathan-2001",
         "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
         "global-best-harmony-search-omran-mahdavi-2008",
         "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
         "novel-global-harmony-search-zou-gao-wu-li-2010",
         "parameter-setting-free-harmony-search-geem-sim-2010"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) {
     if (@(
@@ -113,7 +113,7 @@ foreach ($identity in $ids) {
 }
 
 $psf =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
@@ -149,6 +149,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "PSF-HS validation passed: Geem-Sim 2010 OTM rehearsal/performance HMCR-PAR adaptation executable; zero-denominator corner case explicit." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

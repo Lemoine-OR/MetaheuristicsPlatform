@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Equation (10) Linear Population Size Reduction schedule.
@@ -21,21 +21,21 @@ public sealed class LShadePopulationSchedule
         int minimumPopulationSize, // The lower bound for the reduced population size.
         long functionEvaluations, // The number of objective evaluations already performed.
         long maximumFunctionEvaluations) // The objective-evaluation budget.
-    {
+    { // Resolve the requested value from the available inputs and state.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DePopulationSizeContext(
                 initialPopulationSize,
                 currentPopulationSize,
                 minimumPopulationSize,
-                functionEvaluations,
+                functionEvaluations, // Pass the objective-evaluation count to DePopulationSizeContext.
                 maximumFunctionEvaluations);
 
-        int target =
-            _policy.GetTargetPopulationSize(
-                in context);
+        int target = // Compute the target candidate index once for the operations that follow.
+            _policy.GetTargetPopulationSize( // Compute the target candidate index using the operation and inputs below.
+                in context); // Pass the context carrying run state and services to GetTargetPopulationSize.
 
         return Math.Min(
             currentPopulationSize,
-            target);
-    }
+            target); // Pass the target candidate index to Min.
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up LShadePopulationSchedule.

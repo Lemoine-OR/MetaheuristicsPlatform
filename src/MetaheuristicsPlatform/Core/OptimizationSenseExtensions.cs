@@ -27,10 +27,10 @@ public static class OptimizationSenseExtensions
         }
 
         return sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => candidate < incumbent,
             OptimizationSense.Maximize => candidate > incumbent,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.")
+            _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
     }
 
@@ -50,10 +50,10 @@ public static class OptimizationSenseExtensions
         }
 
         return sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => bestFitness <= targetFitness,
             OptimizationSense.Maximize => bestFitness >= targetFitness,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.")
+            _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
     }
 
@@ -65,9 +65,9 @@ public static class OptimizationSenseExtensions
     /// <exception cref="ArgumentOutOfRangeException">The sense is unsupported.</exception>
     public static double WorstValue(this OptimizationSense sense) => // Gets the worst possible initial best value for the specified sense.
         sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => double.PositiveInfinity,
             OptimizationSense.Maximize => double.NegativeInfinity,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.")
+            _ => throw new ArgumentOutOfRangeException(nameof(sense), sense, "Unsupported optimization sense.") // Use this fallback for modes that have no more specific branch.
         };
 } // End the scope of the members that make up OptimizationSenseExtensions.

@@ -34,7 +34,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         PermutationGeneticCrossoverUtilities.ValidateParents(
             firstParent,
             secondParent,
-            random,
+            random, // Pass the caller's random stream to ValidateParents.
             _comparer);
 
         if (firstParent.Length < 2)
@@ -157,7 +157,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         PermutationGeneticCrossoverUtilities.ValidateParents(
             firstParent,
             secondParent,
-            random,
+            random, // Pass the caller's random stream to ValidateParents.
             _comparer);
 
         if (firstParent.Length < 2)
@@ -220,11 +220,11 @@ public sealed class OrderGeneticCrossoverMethod<T> :
              offset < length;
              offset++)
         { // Process the current item selected by the offset index.
-            T candidate =
+            T candidate = // Read the candidate solution from the relevant indexed position.
                 orderParent[(right + offset) % length];
 
             if (used.Contains(candidate))
-                continue;
+                continue; // Leave this item out when it fails the membership criterion above.
 
             while (assigned[write])
                 write = (write + 1) % length;

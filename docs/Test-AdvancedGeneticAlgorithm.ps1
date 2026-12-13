@@ -36,7 +36,7 @@ if([version]([string]$version.version) -lt [version]"0.42.0") { # Check the repo
     throw "Advanced Genetic Algorithm validation: expected version 0.42.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticAlgorithmComponentIds.cs" @( # Resolve this input relative to the repository before testing its content.
         "ga.selection.tournament", # Require the stable component key used by discovery and documentation.
         "ga.selection.truncation", # Require the stable component key used by discovery and documentation.
@@ -59,7 +59,7 @@ Require-Contains `
         "ga.replacement.steady-state" # Require the stable component key used by discovery and documentation.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\AdvancedGeneticSelectionMethods.cs" @( # Resolve this input relative to the repository before testing its content.
         "TruncationGeneticParentSelectionMethod", # Require this specific source or documentation marker in the checked file.
         "LinearRankingGeneticParentSelectionMethod", # Require this specific source or documentation marker in the checked file.
@@ -69,7 +69,7 @@ Require-Contains `
         "SampleWeights" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\SequenceGeneticCrossoverMethods.cs" @( # Resolve this input relative to the repository before testing its content.
         "OnePointGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
         "TwoPointGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
@@ -77,7 +77,7 @@ Require-Contains `
         "ExchangeProbability" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\PermutationGeneticCrossoverMethods.cs" @( # Resolve this input relative to the repository before testing its content.
         "PartiallyMappedGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
         "OrderGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
@@ -85,7 +85,7 @@ Require-Contains `
         "SetEquals" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\RealGeneticCrossoverMethods.cs" @( # Resolve this input relative to the repository before testing its content.
         "BoundedSimulatedBinaryGeneticCrossoverMethod", # Require this specific source or documentation marker in the checked file.
         "DistributionIndex", # Require this specific source or documentation marker in the checked file.
@@ -93,7 +93,7 @@ Require-Contains `
         "Math.Clamp" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\GeneticMutationMethods.cs" @( # Resolve this input relative to the repository before testing its content.
         "BitFlipGeneticMutationMethod", # Require this specific source or documentation marker in the checked file.
         "IntegerRandomResetGeneticMutationMethod", # Require this specific source or documentation marker in the checked file.
@@ -104,7 +104,7 @@ Require-Contains `
         "NextStandardNormal" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\GeneticAlgorithm\AdvancedGeneticAlgorithmReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "10.1016/B978-0-08-050684-5.50008-2", # Require the recorded publication DOI to remain present.
         "Uniform Crossover in Genetic Algorithms", # Require this specific source or documentation marker in the checked file.
@@ -118,7 +118,7 @@ Require-Contains `
         "10.1504/IJAISC.2014.059280" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\AdvancedGeneticAlgorithmTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "ComponentIdsAreStableAndDistinct", # Require this specific source or documentation marker in the checked file.
         "TruncationSelectionHonorsMinimization", # Require this specific source or documentation marker in the checked file.
@@ -162,11 +162,11 @@ if(@($ids | Select-Object -Unique).Count -ne $ids.Count) { # Check the number of
     throw "Advanced Genetic Algorithm validation: duplicate component ID." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-foreach($id in $ids) {
+foreach($id in $ids) { # Process the current stable identifier before advancing the input collection.
     if(-not $id.StartsWith("ga.")) { # Check the stated validation precondition.
         throw "Advanced Genetic Algorithm validation: non-ga component ID '$id'." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $fitnessProportionate =
     @($entries | Where-Object id -eq "ga.selection.fitness-proportionate-explicit-weights")
@@ -186,7 +186,7 @@ if($steadyState.Count -ne 1 -or
     throw "Advanced Genetic Algorithm validation: steady-state lifecycle provenance mismatch." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-genetic-algorithm-operators.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_genetic_algorithm_operators", # Require this specific source or documentation marker in the checked file.
         "ga.selection.linear-ranking", # Require the stable component key used by discovery and documentation.
@@ -203,7 +203,7 @@ Require-Contains `
         "No DOI is asserted" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedGeneticAlgorithmDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Genetic Algorithm Operators", # Require this specific source or documentation marker in the checked file.
         "advanced-genetic-algorithm-operators.html", # Require this specific source or documentation marker in the checked file.
@@ -213,7 +213,7 @@ Require-Contains `
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\genetic-algorithm-generational.md" @( # Resolve this input relative to the repository before testing its content.
         "@subpage advanced_genetic_algorithm_operators" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
@@ -230,6 +230,6 @@ if($gaEntries.Count -ne 1) { # Check the number of matching entries before using
     throw "Advanced Genetic Algorithm validation: canonical GA public catalog entry count changed." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Advanced Genetic Algorithm validation passed: 18 executable ga.* components + steady-state replacement reviewed/deferred; canonical public GA ID unchanged." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

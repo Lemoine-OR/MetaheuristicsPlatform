@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationPipelineProblemAdapterTests
+public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationPipelineProblemAdapterTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void BaldwinianPipeline_CanBeUsedAsStandardOptimizationProblem()
@@ -63,12 +63,12 @@ public sealed class EvaluationPipelineProblemAdapterTests
                             ref int candidate,
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         {
-                            candidate =
+                            candidate = // Update the candidate solution for the current search step.
                                 solution.Value;
                         }));
 
         Assert.Throws<ArgumentException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 new EvaluationPipelineProblemAdapter<int, MutableSolution>(
                     OptimizationSense.Minimize, // Treat lower objective values as preferable.
                     pipeline));

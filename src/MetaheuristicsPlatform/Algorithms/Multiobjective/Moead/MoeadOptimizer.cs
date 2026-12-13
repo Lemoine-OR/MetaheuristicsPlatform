@@ -36,17 +36,17 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int n = parameters.PopulationSize;
         int m = problem.ObjectiveCount;
         int d = problem.SearchSpace.Dimension;
-        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, n, random, ref evaluations);
-        double[][] weights = CreateWeights(n, m, random);
+        List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, n, random, ref evaluations); // Compute the parent population once for the operations that follow.
+        double[][] weights = CreateWeights(n, m, random); // Compute the configured weight data once for the operations that follow.
         int[][] neighborhoods = CreateNeighborhoods(weights, parameters.NeighborhoodSize);
         double[] ideal = Enumerable.Repeat(double.PositiveInfinity, m).ToArray();
         UpdateIdeal(population, ideal, problem.ObjectiveSenses);
-        for (int generation = 0; generation < parameters.MaximumGenerations; generation++)
+        for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -59,48 +59,48 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
                 while (r3 == r1 || r3 == r2) r3 = neighbors[random.NextInt32(neighbors.Length)];
                 double[] child = (double[])population[r1].Position.Clone();
                 int forced = random.NextInt32(d);
-                for (int coordinate = 0; coordinate < d; coordinate++)
+                for (int coordinate = 0; coordinate < d; coordinate++) // Walk the decision coordinates in representation order.
                     if (coordinate == forced || random.NextDouble() < parameters.CrossoverProbability)
                         child[coordinate] =
                             population[r1].Position[coordinate] +
                             parameters.DifferentialWeight *
                             (population[r2].Position[coordinate] - population[r3].Position[coordinate]);
                 problem.SearchSpace.Clamp(child);
-                MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations);
+                MoCandidate candidate = MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations); // Compute the candidate solution once for the operations that follow.
                 UpdateIdeal(new[] { candidate }, ideal, problem.ObjectiveSenses);
                 foreach (int neighbor in neighbors)
                     if (MultiobjectiveToolkit.Tchebycheff(candidate.Objectives, weights[neighbor], ideal, problem.ObjectiveSenses) <=
                         MultiobjectiveToolkit.Tchebycheff(population[neighbor].Objectives, weights[neighbor], ideal, problem.ObjectiveSenses))
-                        population[neighbor] = MultiobjectiveToolkit.Clone(candidate);
+                        population[neighbor] = MultiobjectiveToolkit.Clone(candidate); // Write the indexed entry from the parent population into its indexed slot.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing generation.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(population, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumGenerations, seed);
+            evaluations, parameters.MaximumGenerations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static double[][] CreateWeights(int n, int m, IRandomSource random)
     { // Prepare the inputs and configuration assembled by CreateWeights.
-        double[][] weights = new double[n][];
+        double[][] weights = new double[n][]; // Allocate storage for the configured weight data before filling its entries.
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            weights[i] = new double[m];
+            weights[i] = new double[m]; // Write the indexed entry from the configured weight data into its indexed slot.
             if (m == 2)
             {
-                weights[i][0] = i / (double)(n - 1);
-                weights[i][1] = 1.0 - weights[i][0];
+                weights[i][0] = i / (double)(n - 1); // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
+                weights[i][1] = 1.0 - weights[i][0]; // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
             }
             else
             { // Handle the complementary case after the preceding condition failed.
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
                 for (int j = 0; j < m; j++)
                 { // Process the current item selected by the j index.
-                    weights[i][j] = -Math.Log(Math.Max(random.NextDouble(), double.Epsilon));
-                    sum += weights[i][j];
+                    weights[i][j] = -Math.Log(Math.Max(random.NextDouble(), double.Epsilon)); // Write the indexed entry from the indexed entry from the configured weight data into its indexed slot.
+                    sum += weights[i][j]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing j.
                 for (int j = 0; j < m; j++) weights[i][j] /= sum;
             }
         } // Finish the current indexed update before advancing i.
-        return weights;
+        return weights; // Return the configured weight data to the caller.
     } // Finish construction before returning the requested component or value.
     private static int[][] CreateNeighborhoods(double[][] weights, int size)
     { // Prepare the inputs and configuration assembled by CreateNeighborhoods.
@@ -118,18 +118,18 @@ public sealed class MoeadOptimizer : IMultiobjectiveOptimizer<MoeadParameters>
     } // Finish construction before returning the requested component or value.
     private static double SquaredDistance(double[] first, double[] second)
     {
-        double sum = 0.0;
+        double sum = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < first.Length; i++) // Visit each element of first in index order.
         { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
-            sum += delta * delta;
+            sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
-        return sum;
+        return sum; // Return the running sum to the caller.
     }
     private static void UpdateIdeal(
         IEnumerable<MoCandidate> candidates,
         double[] ideal,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Keep the intermediate state for UpdateIdeal local to this update.
         foreach (MoCandidate candidate in candidates)
             for (int objective = 0; objective < ideal.Length; objective++) // Visit each element of ideal in index order.

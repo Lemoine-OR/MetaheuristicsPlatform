@@ -57,7 +57,7 @@ public sealed class InertiaWeightParticleSwarmOptimizer :
             "Shi-Eberhart-1998-constant-inertia",
             problem, // Supply the objective, search space, and optimization sense for this run.
             parameters.SwarmSize,
-            parameters.MaximumIterations,
+            parameters.MaximumIterations, // Pass the configured iteration limit to Optimize.
             parameters.CognitiveCoefficient,
             parameters.SocialCoefficient,
             parameters.InitialVelocityRangeFraction,
@@ -66,6 +66,6 @@ public sealed class InertiaWeightParticleSwarmOptimizer :
             stoppingCriterion, // Evaluate this caller-supplied policy at the optimizer's stopping checkpoints.
             options, // Forward the run-wide controls without rechoosing the seed.
             callback, // Forward the observer for the optimization lifecycle.
-            cancellationToken);
+            cancellationToken); // Pass the caller's cancellation signal to Optimize.
     } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up InertiaWeightParticleSwarmOptimizer.

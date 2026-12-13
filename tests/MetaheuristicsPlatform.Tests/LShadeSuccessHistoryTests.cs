@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Bring the algorithm fami
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class LShadeSuccessHistoryTests
+public sealed class LShadeSuccessHistoryTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LShadeSuccessHistoryTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void MemoryInitializesToHalf()
@@ -67,7 +67,7 @@ public sealed class LShadeSuccessHistoryTests
                 memorySize: 6);
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2);
 
         var first =
@@ -110,11 +110,11 @@ public sealed class LShadeSuccessHistoryTests
                     ParentFitness: 10.0,
                     TrialFitness: 7.0,
                     Improvement: 3.0)
-            };
+            }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             feedback);
 
         double expectedCr =
@@ -132,12 +132,12 @@ public sealed class LShadeSuccessHistoryTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedCr, // Supply the expected value from the fixture's contract.
             policy.Memory.GetCrossoverProbability(0), // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expectedF, // Supply the expected value from the fixture's contract.
             policy.Memory.GetDifferentialWeight(0), // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             1, // Supply the expected value from the fixture's contract.
@@ -155,7 +155,7 @@ public sealed class LShadeSuccessHistoryTests
                 memorySize: 1);
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 1);
 
         var zeroCr =
@@ -183,11 +183,11 @@ public sealed class LShadeSuccessHistoryTests
                     ParentFitness: 2.0,
                     TrialFitness: 1.0,
                     Improvement: 1.0)
-            };
+            }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             feedback);
 
         Assert.True( // Require the predicate below to hold for the resulting state.

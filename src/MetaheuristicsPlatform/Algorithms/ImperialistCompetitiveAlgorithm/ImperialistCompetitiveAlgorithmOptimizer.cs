@@ -60,11 +60,11 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
-        if (dimension <= 0) throw new InvalidOperationException("ICA requires a positive dimension.");
+        if (dimension <= 0) throw new InvalidOperationException("ICA requires a positive dimension."); // Handle the case where the number of decision coordinates has no positive value.
 
         int n = parameters.PopulationSize;
         double[][] countries = CreatePopulation(n, dimension);
-        double[] objectives = new double[n];
+        double[] objectives = new double[n]; // Allocate storage for the objective coordinates before filling its entries.
 
         var context = new OptimizationContext<double[]>(Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken);
         var state = new ImperialistCompetitiveAlgorithmState(0, ImperialistCompetitiveAlgorithmPhase.Initialization, parameters.InitialImperialistCount, null);
@@ -73,21 +73,21 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, countries[i]);
-            objectives[i] = context.Evaluate(countries[i], state);
+            objectives[i] = context.Evaluate(countries[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]);
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) return context.Complete(stop, state);
         } // Finish the current indexed update before advancing i.
 
         List<Empire> empires = CreateInitialEmpires(objectives, problem.Sense, parameters.InitialImperialistCount, context.Random);
-        double[] candidate = new double[dimension];
+        double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
         double[] direction = new double[dimension];
         double[] orthogonal = new double[dimension];
 
-        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++)
+        for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Assimilation, empires.Count, null);
+            state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Assimilation, empires.Count, null); // Update the current algorithm state for the current search step.
 
             foreach (Empire empire in empires)
             { // Handle the current empire from the input sequence.
@@ -98,7 +98,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
                     double value = context.Evaluate(candidate, state);
                     RequireFinite(value);
                     Array.Copy(candidate, countries[colony], dimension);
-                    objectives[colony] = value;
+                    objectives[colony] = value; // Write the indexed entry from the objective coordinates into its indexed slot.
                     if (problem.Sense.IsBetter(objectives[colony], objectives[empire.ImperialistIndex]))
                         SwapCountries(countries, objectives, colony, empire.ImperialistIndex);
                     StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -106,14 +106,14 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
                 } // Finish the current colony before advancing the sequence.
             } // Finish the current empire before advancing the sequence.
 
-            state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Revolution, empires.Count, null);
+            state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Revolution, empires.Count, null); // Update the current algorithm state for the current search step.
             foreach (Empire empire in empires)
             { // Handle the current empire from the input sequence.
                 foreach (int colony in empire.Colonies.ToArray())
                 { // Handle the current colony from the input sequence.
                     if (context.Random.NextDouble() >= parameters.RevolutionRate) continue;
                     searchSpace.Sample(context.Random, countries[colony]);
-                    objectives[colony] = context.Evaluate(countries[colony], state);
+                    objectives[colony] = context.Evaluate(countries[colony], state); // Write the indexed entry from the objective coordinates into its indexed slot.
                     RequireFinite(objectives[colony]);
                     if (problem.Sense.IsBetter(objectives[colony], objectives[empire.ImperialistIndex]))
                         SwapCountries(countries, objectives, colony, empire.ImperialistIndex);
@@ -122,12 +122,12 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
                 } // Finish the current colony before advancing the sequence.
             } // Finish the current empire before advancing the sequence.
 
-            state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Competition, empires.Count, null);
+            state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Competition, empires.Count, null); // Update the current algorithm state for the current search step.
             if (empires.Count > 1)
                 ImperialisticCompetition(empires, objectives, problem.Sense, parameters.ColonyCostWeight, context.Random);
 
             int bestIndex = BestIndex(objectives, problem.Sense);
-            state = new ImperialistCompetitiveAlgorithmState(iteration, ImperialistCompetitiveAlgorithmPhase.CompletedIteration, empires.Count, objectives[bestIndex]);
+            state = new ImperialistCompetitiveAlgorithmState(iteration, ImperialistCompetitiveAlgorithmPhase.CompletedIteration, empires.Count, objectives[bestIndex]); // Update the current algorithm state for the current search step.
             context.CompleteIteration(state.BestFitness, state);
             StoppingDecision iterationStop = context.EvaluateStopping(state);
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
@@ -140,8 +140,8 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     {
         double distanceSquared = 0.0;
         for (int d = 0; d < colony.Length; d++) { direction[d] = imperialist[d] - colony[d]; distanceSquared += direction[d] * direction[d]; }
-        double distance = Math.Sqrt(distanceSquared);
-        if (distance == 0.0) { Array.Copy(colony, candidate, colony.Length); return; }
+        double distance = Math.Sqrt(distanceSquared); // Compute the computed distance once for the operations that follow.
+        if (distance == 0.0) { Array.Copy(colony, candidate, colony.Length); return; } // Special-case a zero value for the computed distance.
         for (int d = 0; d < colony.Length; d++) direction[d] /= distance;
         double step = parameters.AssimilationCoefficient * distance * random.NextDouble();
         double angle = parameters.AssimilationAngleCoefficient * (2.0 * random.NextDouble() - 1.0);
@@ -163,7 +163,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
         for (int i = 0; i < imperialistCount; i++) empires.Add(new Empire(order[i]));
         double[] power = new double[imperialistCount];
         double worst = Enumerable.Range(0, imperialistCount).Max(i => OrientedCost(objectives[order[i]], sense));
-        double total = 0.0;
+        double total = 0.0; // Initialize the running sum before accumulating contributions.
         for (int i = 0; i < imperialistCount; i++) { power[i] = worst - OrientedCost(objectives[order[i]], sense) + 1e-12; total += power[i]; }
         for (int k = imperialistCount; k < order.Length; k++) empires[Roulette(power, total, random)].Colonies.Add(order[k]);
         return empires;
@@ -195,7 +195,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
     {
         double result = OrientedCost(objectives[e.ImperialistIndex], sense);
         if (e.Colonies.Count == 0) return result;
-        double mean = e.Colonies.Average(i => OrientedCost(objectives[i], sense));
+        double mean = e.Colonies.Average(i => OrientedCost(objectives[i], sense)); // Compute the current mean once for the operations that follow.
         return result + weight * mean;
     }
 

@@ -45,7 +45,7 @@ public interface IGuidedLocalSearchPenaltyDeltaEvaluator<
     /// sum_i p_i I_i(x) without applying the move or rescanning all active features.
     /// </summary>
     bool TryEvaluateCandidatePenaltySum(
-        in TSolution solution,
+        in TSolution solution, // Inspect the current solution without replacing the caller's value.
         long currentPenaltySum,
         in TMove move,
         IReadOnlyDictionary<TFeature, int> penalties,

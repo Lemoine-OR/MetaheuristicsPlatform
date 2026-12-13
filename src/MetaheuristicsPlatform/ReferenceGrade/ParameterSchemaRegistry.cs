@@ -73,11 +73,11 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
     /// <param name="algorithmId">The identifier associated with the algorithm.</param>
     /// <returns>The descriptors for the requested algorithm.</returns>
     public IReadOnlyList<ReferenceParameterDescriptor> Get(string algorithmId) // Looks up the parameter schema associated with an algorithm identifier.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (!_schemas.TryGetValue(algorithmId, out IReadOnlyList<ReferenceParameterDescriptor>? schema))
             throw new KeyNotFoundException(
                 "No parameter schema is registered for this stable algorithm ID.");
 
         return schema;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ParameterSchemaRegistry.

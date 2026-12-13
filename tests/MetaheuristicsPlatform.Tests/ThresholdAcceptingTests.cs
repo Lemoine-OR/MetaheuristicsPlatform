@@ -5,11 +5,11 @@ using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ThresholdAcceptingTests
+public sealed class ThresholdAcceptingTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ThresholdAcceptingTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void AcceptancePolicyAcceptsImprovingAndEqualMoves()
@@ -39,12 +39,12 @@ public sealed class ThresholdAcceptingTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in improving,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in equal,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -75,12 +75,12 @@ public sealed class ThresholdAcceptingTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in boundary,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.ShouldAccept(
                 in outside,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
@@ -115,12 +115,12 @@ public sealed class ThresholdAcceptingTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             policy.ShouldAccept(
                 in accepted,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.ShouldAccept(
                 in rejected,
-                random));
+                random)); // Pass the caller's random stream to ShouldAccept.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -160,7 +160,7 @@ public sealed class ThresholdAcceptingTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
-                in context));
+                in context)); // Pass the context carrying run state and services to GetNextThreshold.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -180,7 +180,7 @@ public sealed class ThresholdAcceptingTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             4.0, // Supply the expected value from the fixture's contract.
             schedule.GetNextThreshold( // Read the observed result to compare against the expectation.
-                in context),
+                in context), // Pass the context carrying run state and services to GetNextThreshold.
             12);
     } // End the scenario after all assertions have been evaluated.
 
@@ -238,7 +238,7 @@ public sealed class ThresholdAcceptingTests
         var moveOperator =
             new CountingIntMoveOperator();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ThresholdAcceptingOptimizer<
                 int,
                 int,
@@ -248,8 +248,8 @@ public sealed class ThresholdAcceptingTests
                 moveOperator,
                 new IntDeltaEvaluator());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new IdentityMinimizationProblem(),
                 new ThresholdAcceptingParameters
                 { // Supply the configuration values before the constructed object is used.
@@ -257,7 +257,7 @@ public sealed class ThresholdAcceptingTests
                     MinimumThreshold = 0.0,
                     TransitionsPerThresholdLevel = 100,
                     StopAtMinimumThreshold = false
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(2),
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -283,7 +283,7 @@ public sealed class ThresholdAcceptingTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void OptimizerAdvancesThresholdLevelsAndStopsAtMinimum()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ThresholdAcceptingOptimizer<
                 int,
                 int,
@@ -293,8 +293,8 @@ public sealed class ThresholdAcceptingTests
                 new CountingIntMoveOperator(),
                 new IntDeltaEvaluator());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new IdentityMinimizationProblem(),
                 new ThresholdAcceptingParameters
                 { // Supply the configuration values before the constructed object is used.
@@ -305,9 +305,9 @@ public sealed class ThresholdAcceptingTests
                         ThresholdAcceptingScheduleKind.Linear,
                     LinearDecrement = 0.5,
                     StopAtMinimumThreshold = true
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-                new MaxEvaluationsStoppingCriterion(100),
+                new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
 
@@ -334,7 +334,7 @@ public sealed class ThresholdAcceptingTests
         Assert.True( // Require the predicate below to hold for the resulting state.
             entry.RequiresComposition);
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ThresholdAcceptingOptimizer<
                 int,
                 int,
@@ -350,8 +350,8 @@ public sealed class ThresholdAcceptingTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1016/0021-9991(90)90201-B");
     } // End the scenario after all assertions have been evaluated.
 
@@ -362,27 +362,27 @@ public sealed class ThresholdAcceptingTests
             new ThresholdAcceptingParameters
             { // Supply the configuration values before the constructed object is used.
                 InitialThreshold = -1.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
             { // Supply the configuration values before the constructed object is used.
                 InitialThreshold = 1.0,
                 MinimumThreshold = 2.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new ThresholdAcceptingParameters
             { // Supply the configuration values before the constructed object is used.
                 TransitionsPerThresholdLevel = 0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<InvalidOperationException>(() =>
             new ThresholdAcceptingParameters
             { // Supply the configuration values before the constructed object is used.
                 ThresholdSchedule =
                     ThresholdAcceptingScheduleKind.Explicit
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     private sealed class IdentityMinimizationProblem :
@@ -425,15 +425,15 @@ public sealed class ThresholdAcceptingTests
         } // Complete ConstantMoveNeighborhood construction after its initialization steps.
 
         public bool TrySampleMove(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             out int move)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             move =
                 _move;
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for ConstantMoveNeighborhood.
 
     private sealed class CountingIntMoveOperator :
@@ -444,26 +444,26 @@ public sealed class ThresholdAcceptingTests
         public int UndoCalls { get; private set; }
 
         public int CaptureUndo(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int move) =>
             solution;
 
         public void Apply(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move)
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             ApplyCalls++;
-            solution +=
+            solution += // Accumulate this contribution in the solution representation.
                 move;
-        }
+        } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move,
             in int undo)
         {
             UndoCalls++;
-            solution =
+            solution = // Update the solution representation for the current search step.
                 undo;
         }
     } // End the fixture scope for CountingIntMoveOperator.
@@ -472,17 +472,17 @@ public sealed class ThresholdAcceptingTests
         IMoveObjectiveDeltaEvaluator<int, int>
     { // Keep scenario setup and checks for IntDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in int move,
             out double candidateObjective)
-        {
-            candidateObjective =
-                solution +
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = // Update the proposed candidate objective for the current search step.
+                solution + // Include the solution representation as an additive contribution.
                 move;
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for IntDeltaEvaluator.
 
     private sealed class FixedRandomSource :

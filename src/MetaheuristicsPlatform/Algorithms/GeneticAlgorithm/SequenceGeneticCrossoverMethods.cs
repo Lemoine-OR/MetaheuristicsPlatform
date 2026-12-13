@@ -77,7 +77,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
             firstParent,
             secondParent,
-            random);
+            random); // Pass the caller's random stream to ValidateParents.
 
         T[] firstChild = (T[])firstParent.Clone();
         T[] secondChild = (T[])secondParent.Clone();
@@ -143,7 +143,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         OnePointGeneticCrossoverMethod<T>.ValidateParents(
             firstParent,
             secondParent,
-            random);
+            random); // Pass the caller's random stream to ValidateParents.
 
         T[] firstChild = (T[])firstParent.Clone();
         T[] secondChild = (T[])secondParent.Clone();

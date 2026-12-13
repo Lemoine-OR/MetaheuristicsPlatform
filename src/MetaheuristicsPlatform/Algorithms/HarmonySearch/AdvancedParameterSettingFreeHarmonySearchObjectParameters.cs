@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Parameters of the object-dependent Advanced Parameter-Setting-Free
@@ -86,7 +86,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         double lossMean, // The aggregate rehearsal loss supplied to the rate formula.
         double lossStart, // The reference loss at the start of rehearsal.
         int dimension) // The number of coordinates in each candidate.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (!double.IsFinite(lossMean) ||
             !double.IsFinite(lossStart))
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -125,7 +125,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         return
             0.5 +
             (0.5 * Sigmoid(argument));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Resolves the pitch adjustment rate from the memory consideration rate and dimension.</summary>
     /// <param name="harmonyMemoryConsiderationRate">The current probability of using harmony memory.</param>
@@ -134,7 +134,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
     public static double GetPitchAdjustmentRate( // Resolves the pitch adjustment rate from the memory consideration rate and dimension.
         double harmonyMemoryConsiderationRate, // The current probability of using harmony memory.
         int dimension) // The number of coordinates in each candidate.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (!double.IsFinite(harmonyMemoryConsiderationRate) ||
             harmonyMemoryConsiderationRate < 0.0 ||
             harmonyMemoryConsiderationRate > 1.0)
@@ -154,7 +154,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
             Sigmoid(
                 (4.0 / dimension) -
                 2.0);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>
     /// Equation (9) expressed as a fraction of U-L. This permits the exact
@@ -164,7 +164,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
         double previousBlockMean,
         double currentBlockMean,
         double lossStart)
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (!double.IsFinite(previousBlockMean) ||
             !double.IsFinite(currentBlockMean) ||
             !double.IsFinite(lossStart))
@@ -190,7 +190,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
 
         if (candidate >= 0.0001)
         {
-            return candidate;
+            return candidate; // Return the candidate solution to the caller.
         }
 
         return
@@ -199,7 +199,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
                currentBlockMean) /
               denominator)) *
             0.1;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static void ValidateProbability(
         double value,

@@ -10,13 +10,13 @@ $errors = New-Object System.Collections.Generic.List[string]
 
 $markdownFiles = @(
     Get-ChildItem `
-        -Path (Join-Path $Root "docs") `
+        -Path (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> `
         -Recurse `
         -File `
         -Filter "*.md"
-)
+) # Finish collecting the inputs for the next operation.
 
-foreach ($file in $markdownFiles) {
+foreach ($file in $markdownFiles) { # Process the current file before advancing the input collection.
     $content = Get-Content $file.FullName -Raw
     $matches = [regex]::Matches(
         $content,
@@ -25,29 +25,29 @@ foreach ($file in $markdownFiles) {
     foreach ($match in $matches) {
         $target = $match.Groups[1].Value.Split('#')[0]
 
-        if ([string]::IsNullOrWhiteSpace($target)) {
+        if ([string]::IsNullOrWhiteSpace($target)) { # Choose this path based on whether the required text is present.
             continue
-        }
+        } # Complete the actions selected by whether the required text is present.
 
         $resolved =
             [System.IO.Path]::GetFullPath(
                 (Join-Path $file.DirectoryName $target))
 
-        if (-not (Test-Path $resolved)) {
+        if (-not (Test-Path $resolved)) { # Choose this path based on the path existence check.
             $errors.Add("$($file.FullName): broken local link '$target'")
-        }
+        } # Complete the actions selected by the path existence check.
     }
-}
+} # Complete the work for the current file before moving to the next item.
 
 $site =
     Join-Path $Root "Documentation\site"
 
-if (Test-Path $site) {
+if (Test-Path $site) { # Choose this path based on the path existence check.
     $htmlFiles = @(
         Get-ChildItem $site -Recurse -File -Filter "*.html"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
-    foreach ($file in $htmlFiles) {
+    foreach ($file in $htmlFiles) { # Process the current file before advancing the input collection.
         $content = Get-Content $file.FullName -Raw
         $matches = [regex]::Matches(
             $content,
@@ -56,20 +56,20 @@ if (Test-Path $site) {
         foreach ($match in $matches) {
             $target = $match.Groups[1].Value.Split('#')[0].Split('?')[0]
 
-            if ([string]::IsNullOrWhiteSpace($target)) {
+            if ([string]::IsNullOrWhiteSpace($target)) { # Choose this path based on whether the required text is present.
                 continue
-            }
+            } # Complete the actions selected by whether the required text is present.
 
             $resolved =
                 [System.IO.Path]::GetFullPath(
                     (Join-Path $file.DirectoryName $target))
 
-            if (-not (Test-Path $resolved)) {
+            if (-not (Test-Path $resolved)) { # Choose this path based on the path existence check.
                 $errors.Add("$($file.FullName): broken generated link '$target'")
-            }
+            } # Complete the actions selected by the path existence check.
         }
-    }
-}
+    } # Complete the work for the current file before moving to the next item.
+} # Complete the actions selected by the path existence check.
 
 if ($errors.Count -gt 0) { # Check the number of matching entries before using the result.
     throw ("Documentation link validation failed:`n" + ($errors -join "`n")) # Fail when the result count does not meet the contract.

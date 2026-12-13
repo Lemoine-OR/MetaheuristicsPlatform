@@ -18,7 +18,7 @@ try {
     $files = & git -c core.quotepath=false ls-files '*.ps1' '.github/workflows/*.yml' '.github/workflows/*.yaml'
     if ($LASTEXITCODE -ne 0) { throw 'Could not enumerate tracked scripts and workflows.' }
 
-    $scripts = foreach ($path in $files | Where-Object { $_ -like '*.ps1' }) {
+    $scripts = foreach ($path in $files | Where-Object { $_ -like '*.ps1' }) { # Process the current source or artifact path before advancing the input collection.
         $tokens = $null
         $errors = $null
         $lines = [IO.File]::ReadAllLines((Join-Path $root $path))
@@ -57,8 +57,8 @@ try {
             CodeLines = $code.Count
             LinesWithInlineComment = $comments.Count
             InactiveLines = 0
-        }
-    }
+        } # Finish the mapping of field names to values before publishing this record or option set.
+    } # Complete the work for the current source or artifact path before moving to the next item.
 
     [pscustomobject]@{
         CSharp = @($csharp | ConvertFrom-Json)

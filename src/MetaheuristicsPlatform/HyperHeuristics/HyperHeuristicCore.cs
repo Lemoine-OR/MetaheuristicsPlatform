@@ -138,7 +138,7 @@ internal static class HyperHeuristicToolkit
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
-        seed = options.Seed;
+        seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed);
     } // Finish construction before returning the requested component or value.
 
@@ -177,13 +177,13 @@ internal static class HyperHeuristicToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     { // Prepare the state consumed by the first search update.
-        IHyperHeuristicSolution solution =
-            domain.CreateInitial(random);
+        IHyperHeuristicSolution solution = // Compute the solution representation once for the operations that follow.
+            domain.CreateInitial(random); // Compute the solution representation using the operation and inputs below.
 
         return Evaluate(
             domain,
-            solution,
-            ref evaluations);
+            solution, // Supply the solution representation to the evaluation operation.
+            ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
     } // End initialization after setting up the initial search state.
 
     public static HyperHeuristicCandidate CloneAndApply(
@@ -193,17 +193,17 @@ internal static class HyperHeuristicToolkit
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         ref int evaluations)
     {
-        IHyperHeuristicSolution solution =
-            current.Solution.Clone();
+        IHyperHeuristicSolution solution = // Compute the solution representation once for the operations that follow.
+            current.Solution.Clone(); // Compute the solution representation using the operation and inputs below.
 
         domain.Heuristics[heuristicIndex].Apply(
-            solution,
-            random);
+            solution, // Pass the solution representation to the update or repair operation.
+            random); // Pass the caller's random stream to the update or repair operation.
 
         return Evaluate(
             domain,
-            solution,
-            ref evaluations);
+            solution, // Supply the solution representation to the evaluation operation.
+            ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
     }
 
     public static HyperHeuristicCandidate Evaluate(
@@ -212,7 +212,7 @@ internal static class HyperHeuristicToolkit
         ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
         double objective = // Keep the candidate's scalar objective for the comparison or update below.
-            domain.Evaluate(solution);
+            domain.Evaluate(solution); // Compute the objective value using the operation and inputs below.
 
         if (!double.IsFinite(objective))
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -221,8 +221,8 @@ internal static class HyperHeuristicToolkit
         evaluations++;
 
         return new HyperHeuristicCandidate(
-            solution,
-            objective);
+            solution, // Pass the solution representation to HyperHeuristicCandidate.
+            objective); // Pass the objective value to HyperHeuristicCandidate.
     } // Finish this evaluation path before returning control to the caller.
 
     public static double Key(
@@ -263,7 +263,7 @@ internal static class HyperHeuristicToolkit
             SignedImprovement(
                 before,
                 after,
-                sense));
+                sense)); // Pass the objective direction to SignedImprovement.
     }
 
     public static int RandomHeuristic(
@@ -278,8 +278,8 @@ internal static class HyperHeuristicToolkit
         IReadOnlyList<double> scores,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
-        double best =
-            scores.Max();
+        double best = // Compute the best solution retained so far once for the operations that follow.
+            scores.Max(); // Compute the best solution retained so far using the operation and inputs below.
 
         int[] ties =
             Enumerable.Range(0, scores.Count)
@@ -298,14 +298,14 @@ internal static class HyperHeuristicToolkit
         if (first.Count != second.Count)
             return double.PositiveInfinity;
 
-        double total = 0.0;
+        double total = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0; i < first.Count; i++)
         { // Process the current item selected by the i index.
             double delta =
                 first[i] - second[i];
 
-            total +=
+            total += // Accumulate this contribution in the running sum.
                 delta * delta;
         } // Finish the current indexed update before advancing i.
 
@@ -323,8 +323,8 @@ internal static class HyperHeuristicToolkit
             best.Solution,
             best.Objective,
             trace,
-            evaluations,
-            iterations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to HyperHeuristicOptimizationResult.
+            iterations, // Pass the iteration count to HyperHeuristicOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to HyperHeuristicOptimizationResult.
     }
 } // End the scope of the members that make up HyperHeuristicToolkit.

@@ -53,7 +53,7 @@ public sealed class IngberVeryFastCoolingSchedule :
     /// <returns>The temperature proposed for the next annealing level.</returns>
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
-    {
+    { // Resolve the requested value from the available inputs and state.
         double annealingTime =
             context.CompletedTemperatureLevels;
 
@@ -67,5 +67,5 @@ public sealed class IngberVeryFastCoolingSchedule :
             Math.Exp(
                 -C *
                 exponent);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up IngberVeryFastCoolingSchedule.

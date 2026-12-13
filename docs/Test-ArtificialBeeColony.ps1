@@ -35,7 +35,7 @@ foreach ($relative in @(
     "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs",
     "benchmarks\MetaheuristicsPlatform.Benchmarks\ArtificialBeeColonyBenchmarks.cs",
     "docs\pages\algorithms\artificial-bee-colony-karaboga-basturk-2007.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Artificial Bee Colony validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -67,7 +67,7 @@ $references =
 foreach ($doi in @(
     "10.1007/s10898-007-9149-x",
     "10.1016/j.asoc.2007.05.007"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Artificial Bee Colony validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -99,6 +99,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Artificial Bee Colony validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

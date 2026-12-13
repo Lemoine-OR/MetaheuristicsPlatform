@@ -50,7 +50,7 @@ public static class EvaluationExecutor
                 candidateCount,
                 representationDimension,
                 characteristics,
-                options,
+                options, // Pass the configured execution controls to ShouldParallelize.
                 processors);
 
         if (!parallel)
@@ -86,8 +86,8 @@ public static class EvaluationExecutor
                 parallelOptions,
                 candidate =>
                     action(
-                        candidate,
-                        candidate + 1));
+                        candidate, // Pass the candidate solution to action.
+                        candidate + 1)); // Include the candidate solution as an additive contribution.
 
             return;
         }
@@ -103,7 +103,7 @@ public static class EvaluationExecutor
                     candidateCount);
 
         int requestedRangeCount =
-            Math.Min(
+            Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 candidateCount,
                 checked(
                     maxWorkers *
@@ -111,7 +111,7 @@ public static class EvaluationExecutor
 
         // Use ceiling division for contiguous ranges and clip the last range at the batch boundary.
         int rangeSize =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (candidateCount +
                     requestedRangeCount - 1) /
@@ -133,7 +133,7 @@ public static class EvaluationExecutor
                     rangeSize;
 
                 int end =
-                    Math.Min(
+                    Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         candidateCount,
                         start + rangeSize);
 

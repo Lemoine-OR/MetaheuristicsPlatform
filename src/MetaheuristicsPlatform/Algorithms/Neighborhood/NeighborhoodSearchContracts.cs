@@ -63,14 +63,14 @@ public interface ISolutionPerturbation<TSolution>
 { // Keep the implementation and owned state for ISolutionPerturbation within this type.
     /// <summary>Perturbs an owned candidate solution in place.</summary>
     void Perturb( // Perturbs an owned candidate solution in place.
-        ref TSolution solution,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         IOptimizationProblem<TSolution> problem,
         IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 } // End the scope of the members that make up ISolutionPerturbation.
 
 /// <summary>Delegate signature for a domain-owned ILS perturbation.</summary>
 public delegate void SolutionPerturbationDelegate<TSolution>(
-    ref TSolution solution,
+    ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
     IOptimizationProblem<TSolution> problem,
     IRandomSource random); // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
@@ -87,7 +87,7 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
 
     /// <inheritdoc />
     public void Perturb(
-        ref TSolution solution,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         IOptimizationProblem<TSolution> problem,
         IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         _perturbation(ref solution, problem, random);
@@ -130,8 +130,8 @@ public interface ILocalSearchProcedure<TSolution>
 { // Keep the implementation and owned state for ILocalSearchProcedure within this type.
     /// <summary>Improves <paramref name="solution"/> in place from its known objective value.</summary>
     LocalSearchProcedureResult Improve(
-        ref TSolution solution,
-        double currentFitness,
+        ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
+        double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
         OptimizationContext<TSolution> context,
         ISolutionCloner<TSolution> solutionCloner,
         CancellationToken cancellationToken); // Receive the cancellation signal owned by the caller.

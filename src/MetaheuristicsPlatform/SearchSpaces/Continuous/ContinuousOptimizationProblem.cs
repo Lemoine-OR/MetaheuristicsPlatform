@@ -31,14 +31,14 @@ public sealed class ContinuousOptimizationProblem :
     { // Establish the initial state of ContinuousOptimizationProblem.
         SearchSpace =
             searchSpace ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(searchSpace));
 
         Sense = sense;
 
-        _objective =
+        _objective = // Update the objective value for the current search step.
             objective ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(objective));
 
         EvaluationCharacteristics =

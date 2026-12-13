@@ -136,8 +136,8 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                             CompareObjectives(
                                 left.Objective,
                                 right.Objective,
-                                sense)))
-                .ToList();
+                                sense))) // Use the objective direction as an input to the comparison.
+                .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         var remaining =
             new List<ScatterSearchReferencePoint<TSolution>>(ordered);
@@ -150,7 +150,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             if (IsDuplicate(
                     referenceSet,
                     candidate.Solution,
-                    distance))
+                    distance)) // Pass the computed distance to IsDuplicate.
             {
                 continue;
             }
@@ -159,15 +159,15 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 MinimumDistance(
                     referenceSet,
                     candidate.Solution,
-                    distance) < MinimumQualityDistance)
+                    distance) < MinimumQualityDistance) // Use the computed distance as an input to the comparison.
             {
                 continue;
             }
 
             referenceSet.Add(
                 ClonePoint(
-                    candidate,
-                    solutionCloner,
+                    candidate, // Pass the candidate solution to ClonePoint.
+                    solutionCloner, // Pass the solution snapshot policy to ClonePoint.
                     isNew: true));
 
             remaining.Remove(candidate);
@@ -189,7 +189,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 if (IsDuplicate(
                         referenceSet,
                         candidate.Solution,
-                        distance))
+                        distance)) // Pass the computed distance to IsDuplicate.
                 {
                     continue;
                 }
@@ -198,7 +198,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     MinimumDistance(
                         referenceSet,
                         candidate.Solution,
-                        distance);
+                        distance); // Use the computed distance as an input to the comparison.
 
                 if (minimumDistance > selectedDistance)
                 {
@@ -210,9 +210,9 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                          sense.IsBetter(
                              candidate.Objective,
                              selected.Objective))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     selected = candidate;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
@@ -224,7 +224,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             referenceSet.Add(
                 ClonePoint(
                     selected,
-                    solutionCloner,
+                    solutionCloner, // Pass the solution snapshot policy to ClonePoint.
                     isNew: true));
 
             remaining.Remove(selected);
@@ -244,7 +244,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
         OptimizationSense sense, // Direction in which objective values are compared.
         ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(candidate);
         ArgumentNullException.ThrowIfNull(distance);
@@ -260,7 +260,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         if (IsDuplicate(
                 referenceSet,
                 candidate.Solution,
-                distance))
+                distance)) // Pass the computed distance to IsDuplicate.
         {
             return false;
         }
@@ -272,9 +272,9 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             if (sense.IsBetter(
                     referenceSet[worstQualityIndex].Objective,
                     referenceSet[i].Objective))
-            {
+            { // Enter the replacement path only for a better objective under the configured sense.
                 worstQualityIndex = i;
-            }
+            } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing i.
 
         if (sense.IsBetter(
@@ -284,16 +284,16 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 referenceSet,
                 worstQualityIndex,
                 candidate.Solution,
-                distance))
-        {
+                distance)) // Use the computed distance as an input to the comparison.
+        { // Enter the replacement path only for a better objective under the configured sense.
             referenceSet[worstQualityIndex] =
                 ClonePoint(
-                    candidate,
-                    solutionCloner,
+                    candidate, // Pass the candidate solution to ClonePoint.
+                    solutionCloner, // Pass the solution snapshot policy to ClonePoint.
                     isNew: true);
 
             return true;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         int leastDiverseIndex = QualityTierSize;
         double leastDiversity =
@@ -301,7 +301,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 referenceSet,
                 leastDiverseIndex,
                 referenceSet[leastDiverseIndex].Solution,
-                distance);
+                distance); // Use the computed distance as an input to the comparison.
 
         for (int i = QualityTierSize + 1; i < referenceSet.Count; i++)
         { // Process the current item selected by the i index.
@@ -310,7 +310,7 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                     referenceSet,
                     i,
                     referenceSet[i].Solution,
-                    distance);
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (diversity < leastDiversity)
             {
@@ -324,19 +324,19 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
                 referenceSet,
                 leastDiverseIndex,
                 candidate.Solution,
-                distance);
+                distance); // Use the computed distance as an input to the comparison.
 
         if (candidateDiversity <= leastDiversity)
             return false;
 
         referenceSet[leastDiverseIndex] =
             ClonePoint(
-                candidate,
-                solutionCloner,
+                candidate, // Pass the candidate solution to ClonePoint.
+                solutionCloner, // Pass the solution snapshot policy to ClonePoint.
                 isNew: true);
 
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     private bool MeetsQualityDistanceAfterReplacement(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
@@ -360,8 +360,8 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             double value =
                 CheckedDistance(
                     referenceSet[i].Solution,
-                    candidate,
-                    distance);
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (value < minimum)
                 minimum = value;
@@ -379,8 +379,8 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         { // Handle the current member from the input sequence.
             if (CheckedDistance(
                     member.Solution,
-                    candidate,
-                    distance) <= DuplicateDistanceTolerance)
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance) <= DuplicateDistanceTolerance) // Use the computed distance as an input to the comparison.
             {
                 return true;
             }
@@ -401,8 +401,8 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             double value =
                 CheckedDistance(
                     member.Solution,
-                    candidate,
-                    distance);
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (value < minimum)
                 minimum = value;
@@ -427,8 +427,8 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
             double value =
                 CheckedDistance(
                     referenceSet[i].Solution,
-                    candidate,
-                    distance);
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (value < minimum)
                 minimum = value;
@@ -523,7 +523,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         IScatterSearchDistance<TSolution> distance, // Distance component used to compare solutions.
         OptimizationSense sense, // Direction in which objective values are compared.
         ISolutionCloner<TSolution> solutionCloner) // Component used to retain independent solution snapshots.
-    {
+    { // Attempt the operation while keeping an explicit outcome for the caller.
         ArgumentNullException.ThrowIfNull(referenceSet);
         ArgumentNullException.ThrowIfNull(diversifiedPopulation);
         ArgumentNullException.ThrowIfNull(distance);
@@ -551,16 +551,16 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                             if (sense.IsBetter(
                                     left.Objective,
                                     right.Objective))
-                            {
+                            { // Enter the replacement path only for a better objective under the configured sense.
                                 return -1;
-                            }
+                            } // Keep the improvement update within the successful comparison branch.
 
                             if (sense.IsBetter(
                                     right.Objective,
                                     left.Objective))
-                            {
+                            { // Enter the replacement path only for a better objective under the configured sense.
                                 return 1;
-                            }
+                            } // Keep the improvement update within the successful comparison branch.
 
                             return 0;
                         }))
@@ -590,7 +590,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                 if (IsDuplicate(
                         rebuilt,
                         candidate.Solution,
-                        distance))
+                        distance)) // Pass the computed distance to IsDuplicate.
                 {
                     continue;
                 }
@@ -599,7 +599,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                     MinimumDistance(
                         rebuilt,
                         candidate.Solution,
-                        distance);
+                        distance); // Use the computed distance as an input to the comparison.
 
                 if (minimumDistance > selectedDistance)
                 {
@@ -611,9 +611,9 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                          sense.IsBetter(
                              candidate.Objective,
                              selected.Objective))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     selected = candidate;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Finish the current candidate before advancing the sequence.
 
             if (selected is null)
@@ -634,7 +634,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
             referenceSet.Add(point);
 
         return true;
-    }
+    } // Return the outcome after resolving the method's success and failure paths.
 
     private bool IsDuplicate(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet,
@@ -645,8 +645,8 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         { // Handle the current member from the input sequence.
             if (CheckedDistance(
                     member.Solution,
-                    candidate,
-                    distance) <= DuplicateDistanceTolerance)
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance) <= DuplicateDistanceTolerance) // Use the computed distance as an input to the comparison.
             {
                 return true;
             }
@@ -667,8 +667,8 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
             double value =
                 CheckedDistance(
                     member.Solution,
-                    candidate,
-                    distance);
+                    candidate, // Use the candidate solution as an input to the comparison.
+                    distance); // Use the computed distance as an input to the comparison.
 
             if (value < minimum)
                 minimum = value;
@@ -713,7 +713,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
     /// <param name="sense">Direction in which objective values are compared.</param>
     public GloverScatterSearchSubsetGenerationMethod( // Initializes the component with the supplied settings.
         OptimizationSense sense) => // Direction in which objective values are compared.
-        _sense = sense;
+        _sense = sense; // Update the objective direction for the current search step.
 
     /// <summary>Generates subsets from the current reference set.</summary>
     /// <param name="referenceSet">Reference set used or updated by the operation.</param>
@@ -738,7 +738,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                             CompareObjectives(
                                 left.Point.Objective,
                                 right.Point.Objective,
-                                _sense)))
+                                _sense))) // Use the objective direction as an input to the comparison.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         var result =

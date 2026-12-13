@@ -46,7 +46,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     {
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
         double energyChange = ComputeEnergyChange(
-            context.Sense,
+            context.Sense, // Pass the configured optimization direction to ComputeEnergyChange.
             context.CurrentObjective,
             context.CandidateObjective);
 
@@ -61,12 +61,12 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
     public void CompleteTransition(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         in TrajectoryStepResult step)
-    {
+    { // Resolve the final state and accounting for this operation.
         if (!step.Accepted)
             return;
 
         double energyChange = ComputeEnergyChange(
-            sense,
+            sense, // Pass the objective direction to ComputeEnergyChange.
             step.PreviousObjective,
             step.CandidateObjective);
 
@@ -77,17 +77,17 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         // ShouldAccept guarantees non-negativity in exact arithmetic. Clamp only the
         // possible negative zero / last-bit round-off residue.
         Credit = Math.Max(0.0, next);
-    }
+    } // Finish publication of this operation's outcome.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static double ComputeEnergyChange(
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
-        double currentObjective,
+        double currentObjective, // Receive the objective already associated with the incumbent solution.
         double candidateObjective) =>
         sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => candidateObjective - currentObjective,
             OptimizationSense.Maximize => currentObjective - candidateObjective,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense))
+            _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 } // End the scope of the members that make up DemonAcceptancePolicy.

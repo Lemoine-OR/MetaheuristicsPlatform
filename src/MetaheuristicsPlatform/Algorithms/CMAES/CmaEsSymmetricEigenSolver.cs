@@ -9,7 +9,7 @@ internal static class CmaEsSymmetricEigenSolver
 { // Keep the implementation and owned state for CmaEsSymmetricEigenSolver within this type.
     public static double Decompose(
         ReadOnlySpan<double> matrix,
-        int dimension,
+        int dimension, // Use the coordinate count of the representation processed by this operation.
         double minimumEigenvalue,
         Span<double> eigenvectors,
         Span<double> axisScales)
@@ -37,13 +37,13 @@ internal static class CmaEsSymmetricEigenSolver
 
         eigenvectors.Clear();
 
-        for (int i = 0; i < dimension; i++)
+        for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
             eigenvectors[(i * dimension) + i] = 1.0;
         } // Finish the current indexed update before advancing i.
 
         int maximumSweeps =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 32,
                 8 * dimension * dimension);
 
@@ -58,7 +58,7 @@ internal static class CmaEsSymmetricEigenSolver
                 int pOffset = p * dimension;
                 int pp = pOffset + p;
 
-                for (int q = p + 1; q < dimension; q++)
+                for (int q = p + 1; q < dimension; q++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the q index.
                     int qOffset = q * dimension;
                     int qq = qOffset + q;
@@ -66,7 +66,7 @@ internal static class CmaEsSymmetricEigenSolver
                     double apq = a[pq];
 
                     offDiagonalMax =
-                        Math.Max(
+                        Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             offDiagonalMax,
                             Math.Abs(apq));
 
@@ -75,7 +75,7 @@ internal static class CmaEsSymmetricEigenSolver
 
                     double scale =
                         Math.Sqrt(
-                            Math.Max(
+                            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 minimumEigenvalue,
                                 Math.Abs(app * aqq)));
 
@@ -117,7 +117,7 @@ internal static class CmaEsSymmetricEigenSolver
                     a[pq] = 0.0;
                     a[qOffset + p] = 0.0;
 
-                    for (int r = 0, rowOffset = 0;
+                    for (int r = 0, rowOffset = 0; // Index this pass using the number of decision coordinates as its boundary.
                          r < dimension;
                          r++, rowOffset += dimension)
                     {
@@ -143,7 +143,7 @@ internal static class CmaEsSymmetricEigenSolver
                         a[qOffset + r] = rotatedQ;
                     }
 
-                    for (int r = 0, rowOffset = 0;
+                    for (int r = 0, rowOffset = 0; // Index this pass using the number of decision coordinates as its boundary.
                          r < dimension;
                          r++, rowOffset += dimension)
                     {
@@ -170,7 +170,7 @@ internal static class CmaEsSymmetricEigenSolver
         double maxEigenvalue =
             0.0;
 
-        for (int i = 0; i < dimension; i++)
+        for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
         { // Process the current item selected by the i index.
             double eigenvalue =
                 a[(i * dimension) + i];
@@ -182,17 +182,17 @@ internal static class CmaEsSymmetricEigenSolver
             } // Keep the validation failure inside the guard condition.
 
             eigenvalue =
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     minimumEigenvalue,
                     eigenvalue);
 
             minEigenvalue =
-                Math.Min(
+                Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                     minEigenvalue,
                     eigenvalue);
 
             maxEigenvalue =
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     maxEigenvalue,
                     eigenvalue);
 
@@ -222,7 +222,7 @@ internal static class CmaEsSymmetricEigenSolver
 
         matrix.Clear();
 
-        for (int column = 0;
+        for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension;
              column++)
         { // Process the current item selected by the column index.
@@ -230,7 +230,7 @@ internal static class CmaEsSymmetricEigenSolver
                 axisScales[column] *
                 axisScales[column];
 
-            for (int row = 0;
+            for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension;
                  row++)
             { // Process the current item selected by the row index.
@@ -286,7 +286,7 @@ internal static class CmaEsSymmetricEigenSolver
 
         destination.Clear();
 
-        for (int column = 0;
+        for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension;
              column++)
         { // Process the current item selected by the column index.
@@ -294,7 +294,7 @@ internal static class CmaEsSymmetricEigenSolver
                 axisScales[column] *
                 standardNormal[column];
 
-            for (int row = 0;
+            for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension;
                  row++)
             { // Process the current item selected by the row index.
@@ -312,7 +312,7 @@ internal static class CmaEsSymmetricEigenSolver
         ReadOnlySpan<double> axisScales,
         ReadOnlySpan<double> vector,
         Span<double> destination)
-    {
+    { // Apply the proposed operation to the supplied candidate or state.
         int dimension =
             axisScales.Length;
 
@@ -327,13 +327,13 @@ internal static class CmaEsSymmetricEigenSolver
         double[] projected =
             new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-        for (int column = 0;
+        for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension;
              column++)
         { // Process the current item selected by the column index.
             double dot = 0.0;
 
-            for (int row = 0;
+            for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension;
                  row++)
             { // Process the current item selected by the row index.
@@ -351,14 +351,14 @@ internal static class CmaEsSymmetricEigenSolver
 
         destination.Clear();
 
-        for (int column = 0;
+        for (int column = 0; // Index this pass using the number of decision coordinates as its boundary.
              column < dimension;
              column++)
         { // Process the current item selected by the column index.
             double coefficient =
                 projected[column];
 
-            for (int row = 0;
+            for (int row = 0; // Index this pass using the number of decision coordinates as its boundary.
                  row < dimension;
                  row++)
             { // Process the current item selected by the row index.
@@ -369,5 +369,5 @@ internal static class CmaEsSymmetricEigenSolver
                     coefficient;
             } // Finish the current indexed update before advancing row.
         } // Finish the current indexed update before advancing column.
-    }
+    } // End the update before the surrounding search consumes the resulting state.
 } // End the scope of the members that make up CmaEsSymmetricEigenSolver.

@@ -33,7 +33,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         return new Session(
             destroyOperatorCount,
             repairOperatorCount,
-            parameters);
+            parameters); // Pass the method-specific settings to Session.
     } // Finish construction before returning the requested component or value.
 
     private sealed class Session :
@@ -53,7 +53,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             _repairOperatorCount =
                 repairOperatorCount;
 
-            _parameters =
+            _parameters = // Update the method-specific settings for the current search step.
                 parameters;
 
             int pairCount =
@@ -83,10 +83,10 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
-        {
+        { // Keep the selection criteria and candidate bookkeeping local to this decision.
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-            if (iteration <= 0)
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             int pairIndex =
@@ -110,7 +110,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                 repairIndex,
                 pairWeight,
                 pairWeight);
-        }
+        } // Return the selected item or outcome before the caller applies the next update.
 
         public void RecordOutcome(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
@@ -132,8 +132,8 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 
         public void CompleteIteration(
             int iteration)
-        {
-            if (iteration <= 0)
+        { // Resolve the final state and accounting for this operation.
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             if ((iteration % _parameters.SegmentLength) != 0)
@@ -156,13 +156,13 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             } // Finish the current indexed update before advancing i.
 
             SegmentUpdateCount++;
-        }
+        } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
             int iteration)
-        {
-            if (iteration <= 0)
+        { // Resolve the requested value from the available inputs and state.
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             int pairIndex =
@@ -178,7 +178,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                 selection.RepairIndex,
                 pairWeight,
                 pairWeight);
-        }
+        } // End the lookup after resolving the requested value or its failure path.
     } // End the scope of the members that make up Session.
 } // End the scope of the members that make up PairCoupledSegmentedRouletteOperatorSelectionStrategy.
 
@@ -296,16 +296,16 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
-        {
+        { // Keep the selection criteria and candidate bookkeeping local to this decision.
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-            if (iteration <= 0)
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             int pairIndex =
                 SelectPair(
                     random, // Continue sampling from the stream supplied by the caller.
-                    iteration);
+                    iteration); // Use the current iteration index when determining the next selection.
 
             int destroyIndex =
                 pairIndex /
@@ -318,14 +318,14 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             double score =
                 ComputeScore(
                     pairIndex,
-                    iteration);
+                    iteration); // Pass the current iteration index to ComputeScore.
 
             return new AdaptiveLargeNeighborhoodOperatorSelection(
                 destroyIndex,
                 repairIndex,
                 score,
                 score);
-        }
+        } // Return the selected item or outcome before the caller applies the next update.
 
         public void RecordOutcome(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
@@ -352,16 +352,16 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
         public void CompleteIteration(
             int iteration)
-        {
-            if (iteration <= 0)
+        { // Resolve the final state and accounting for this operation.
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
-        }
+        } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
             int iteration)
-        {
-            if (iteration <= 0)
+        { // Resolve the requested value from the available inputs and state.
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             int pairIndex =
@@ -372,19 +372,19 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             double score =
                 ComputeScore(
                     pairIndex,
-                    iteration);
+                    iteration); // Pass the current iteration index to ComputeScore.
 
             return new AdaptiveLargeNeighborhoodOperatorSelection(
                 selection.DestroyIndex,
                 selection.RepairIndex,
                 score,
                 score);
-        }
+        } // End the lookup after resolving the requested value or its failure path.
 
         private int SelectPair(
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
-        {
+        { // Keep the selection criteria and candidate bookkeeping local to this decision.
             var unseen =
                 new List<int>();
 
@@ -407,14 +407,14 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             double bestScore =
                 ComputeScore(
                     0,
-                    iteration);
+                    iteration); // Pass the current iteration index to ComputeScore.
 
             for (int i = 1; i < _plays.Length; i++)
             { // Process the current item selected by the i index.
                 double score =
                     ComputeScore(
                         i,
-                        iteration);
+                        iteration); // Pass the current iteration index to ComputeScore.
 
                 if (score > bestScore)
                 {
@@ -427,12 +427,12 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             } // Finish the current indexed update before advancing i.
 
             return bestIndex;
-        }
+        } // Return the selected item or outcome before the caller applies the next update.
 
         private double ComputeScore(
             int pairIndex,
             int iteration)
-        {
+        { // Perform this calculation using local intermediate values.
             if (_plays[pairIndex] == 0)
                 return double.PositiveInfinity;
 
@@ -444,6 +444,6 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             return
                 _averageReward[pairIndex] +
                 exploration;
-        }
+        } // Complete the calculation before returning to the surrounding algorithm.
     } // End the scope of the members that make up Session.
 } // End the scope of the members that make up AlphaUcbOperatorPairSelectionStrategy.

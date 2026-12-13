@@ -25,48 +25,48 @@ internal static class PsoNeighborhoodGuideCache
 
         if (topology is FullyConnectedTopology)
         {
-            int globalBest = 0;
+            int globalBest = 0; // Initialize the global best solution before accumulating contributions.
             double globalBestFitness =
                 context.GetPersonalBestFitness(0);
 
-            for (int particle = 1;
+            for (int particle = 1; // Process the particle at the current swarm index.
                  particle < context.SwarmSize;
                  particle++)
             { // Process the current item selected by the particle index.
-                double fitness =
-                    context.GetPersonalBestFitness(
-                        particle);
+                double fitness = // Compute the fitness data once for the operations that follow.
+                    context.GetPersonalBestFitness( // Compute the fitness data using the operation and inputs below.
+                        particle); // Supply the index of the particle being processed to the evaluation operation.
 
                 if (context.Sense.IsBetter(
-                    fitness,
+                    fitness, // Pass the fitness data to IsBetter.
                     globalBestFitness))
-                {
-                    globalBest = particle;
+                { // Enter the replacement path only for a better objective under the configured sense.
+                    globalBest = particle; // Update the global best solution for the current search step.
                     globalBestFitness = fitness;
-                }
+                } // Keep the improvement update within the successful comparison branch.
             } // Finish the current indexed update before advancing particle.
 
             Array.Fill(
                 guides,
-                globalBest);
+                globalBest); // Pass the global best solution to Fill.
 
             return;
         }
 
         PsoRangeExecutor.ForParticles(
             context.SwarmSize,
-            context.Dimension,
+            context.Dimension, // Pass the number of decision coordinates to ForParticles.
             execution,
             (start, end) =>
             {
-                for (int particle = start;
+                for (int particle = start; // Process the particle at the current swarm index.
                      particle < end;
                      particle++)
                 { // Process the current item selected by the particle index.
                     guides[particle] =
                         BestNeighborhoodGuideSelector.Select(
-                            particle,
-                            context);
+                            particle, // Use the index of the particle being processed when determining the next selection.
+                            context); // Use the context carrying run state and services when determining the next selection.
                 } // Finish the current indexed update before advancing particle.
             },
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.

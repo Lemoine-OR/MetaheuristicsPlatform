@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Random;
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// SHADE 1.1 success-history parameter adaptation used by L-SHADE.
@@ -75,7 +75,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize);
 
         var initial =
@@ -83,16 +83,16 @@ public sealed class LShadeParameterAdaptationPolicy :
                 _memory.GetDifferentialWeight(0),
                 _memory.GetCrossoverProbability(0));
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             buffers.SetParent(
-                target,
+                target, // Pass the target candidate index to SetParent.
                 in initial);
 
             buffers.SetTrial(
-                target,
+                target, // Pass the target candidate index to SetTrial.
                 in initial);
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
@@ -110,15 +110,15 @@ public sealed class LShadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(randomStreams);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
-            var random =
-                randomStreams.Get(target);
+            var random = // Compute the caller's random stream once for the operations that follow.
+                randomStreams.Get(target); // Compute the caller's random stream using the operation and inputs below.
 
             int memoryIndex =
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
@@ -147,14 +147,14 @@ public sealed class LShadeParameterAdaptationPolicy :
             double f;
 
             do
-            {
+            { // Attempt the work before checking whether another pass is needed.
                 f =
                     DeRandomDistributions.SampleCauchy(
                         random, // Continue sampling from the stream supplied by the caller.
                         _memory.GetDifferentialWeight(
                             memoryIndex),
                         DistributionScale);
-            }
+            } // Evaluate the continuation rule after completing this attempt.
             while (f <= 0.0 ||
                    double.IsNaN(f));
 
@@ -170,8 +170,8 @@ public sealed class LShadeParameterAdaptationPolicy :
                     cr);
 
             buffers.SetTrial(
-                target,
-                in trial);
+                target, // Pass the target candidate index to SetTrial.
+                in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
     }
 
@@ -183,11 +183,11 @@ public sealed class LShadeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // State of the completed generation.
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
-    {
+    { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
         if (feedback.Length <
@@ -202,7 +202,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         double totalImprovement = 0.0;
         double maximumSuccessfulCr = 0.0;
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
@@ -231,13 +231,13 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             DeControlParameters successful =
                 buffers.GetTrial(
-                    target);
+                    target); // Pass the target candidate index to GetTrial.
 
             totalImprovement +=
                 item.Improvement;
 
             maximumSuccessfulCr =
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     maximumSuccessfulCr,
                     successful.CrossoverProbability);
 
@@ -262,7 +262,7 @@ public sealed class LShadeParameterAdaptationPolicy :
         double weightedFSquared = 0.0;
         double weightedF = 0.0;
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
@@ -280,7 +280,7 @@ public sealed class LShadeParameterAdaptationPolicy :
 
             DeControlParameters successful =
                 buffers.GetTrial(
-                    target);
+                    target); // Pass the target candidate index to GetTrial.
 
             double cr =
                 successful.CrossoverProbability;
@@ -289,16 +289,16 @@ public sealed class LShadeParameterAdaptationPolicy :
                 successful.DifferentialWeight;
 
             weightedCrSquared +=
-                weight * cr * cr;
+                weight * cr * cr; // Use the configured weight data in the multiplicative term.
 
             weightedCr +=
-                weight * cr;
+                weight * cr; // Use the configured weight data in the multiplicative term.
 
             weightedFSquared +=
-                weight * f * f;
+                weight * f * f; // Use the configured weight data in the multiplicative term.
 
             weightedF +=
-                weight * f;
+                weight * f; // Use the configured weight data in the multiplicative term.
         } // Finish the current indexed update before advancing target.
 
         double weightedLehmerCr =
@@ -318,7 +318,7 @@ public sealed class LShadeParameterAdaptationPolicy :
                 weightedLehmerF,
                 double.Epsilon,
                 1.0));
-    }
+    } // Finish publication of this operation's outcome.
 
     private static void ValidateActivePopulation(
         DeParameterBuffers buffers,

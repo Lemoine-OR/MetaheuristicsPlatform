@@ -7,7 +7,7 @@ using Xunit; // Use xUnit's test discovery and assertion APIs.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AntSystemTests
+public sealed class AntSystemTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AntSystemTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DescriptorUsesStableCanonicalIdAndReference()
@@ -21,7 +21,7 @@ public sealed class AntSystemTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             optimizer.Descriptor.References, // Search the implementation's declared scientific sources.
-            reference =>
+            reference => // Match scientific reference evidence using the predicate that follows.
                 reference.Doi == "10.1109/3477.484436");
     } // End the scenario after all assertions have been evaluated.
 
@@ -35,28 +35,28 @@ public sealed class AntSystemTests
     public void InvalidParametersAreRejected()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { AntCount = 0 }.Validate());
+            () => new AntSystemParameters { AntCount = 0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { MaximumIterations = 0 }.Validate());
+            () => new AntSystemParameters { MaximumIterations = 0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { Alpha = -1.0 }.Validate());
+            () => new AntSystemParameters { Alpha = -1.0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { Beta = -1.0 }.Validate());
+            () => new AntSystemParameters { Beta = -1.0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { EvaporationRate = 0.0 }.Validate());
+            () => new AntSystemParameters { EvaporationRate = 0.0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { EvaporationRate = 1.0 }.Validate());
+            () => new AntSystemParameters { EvaporationRate = 1.0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { InitialPheromone = 0.0 }.Validate());
+            () => new AntSystemParameters { InitialPheromone = 0.0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new AntSystemParameters { MaximumConstructionSteps = 0 }.Validate());
+            () => new AntSystemParameters { MaximumConstructionSteps = 0 }.Validate()); // Defer the invalid call until the assertion can observe its exception.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -65,16 +65,16 @@ public sealed class AntSystemTests
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
             CreateOptimizer();
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 4,
-                    MaximumIterations = 3,
+                    MaximumIterations = 3, // Bound the number of search updates this fixture can run.
                     Alpha = 1.0,
                     Beta = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 42UL }, // Control the input random stream so repeated runs can be compared.
@@ -93,14 +93,14 @@ public sealed class AntSystemTests
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> optimizer =
             CreateOptimizer();
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 10,
-                    MaximumIterations = 10
-                },
+                    MaximumIterations = 10 // Bound the number of search updates this fixture can run.
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(5),
                 new OptimizationOptions { Seed = 7UL }, // Control the input random stream so repeated runs can be compared.
@@ -124,10 +124,10 @@ public sealed class AntSystemTests
             new()
             { // Supply the configuration values before the constructed object is used.
                 AntCount = 8,
-                MaximumIterations = 5,
+                MaximumIterations = 5, // Bound the number of search updates this fixture can run.
                 Alpha = 1.0,
                 Beta = 2.0
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         OptimizationResult<int> a =
             first.Optimize(
@@ -159,7 +159,7 @@ public sealed class AntSystemTests
             new PositiveInverseObjectiveAntSystemDepositPolicy<int>();
 
         Assert.Throws<InvalidOperationException>(
-            () => policy.GetDeposit(
+            () => policy.GetDeposit( // Defer the invalid call until the assertion can observe its exception.
                 1,
                 1.0,
                 0,
@@ -167,7 +167,7 @@ public sealed class AntSystemTests
                 new MaximizeProblem()));
 
         Assert.Throws<InvalidOperationException>(
-            () => policy.GetDeposit(
+            () => policy.GetDeposit( // Defer the invalid call until the assertion can observe its exception.
                 1,
                 0.0,
                 0,
@@ -178,46 +178,46 @@ public sealed class AntSystemTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void IncompleteConstructionWithoutCandidatesIsRejected()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntSystemOptimizer<int, int, int, EmptyCandidateEnumerator>(
                 new EmptyModel(),
                 new ConstantAntSystemDepositPolicy<int>());
 
         Assert.Throws<InvalidOperationException>(
-            () => optimizer.Optimize(
+            () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 1,
-                    MaximumIterations = 1
-                },
+                    MaximumIterations = 1 // Bound the number of search updates this fixture can run.
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 1UL }, // Control the input random stream so repeated runs can be compared.
-                cancellationToken: TestContext.Current.CancellationToken));
+                cancellationToken: TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Optimize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void NonPositiveHeuristicIsRejectedWhenBetaIsPositive()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator>(
                 new ZeroHeuristicModel(),
                 new ConstantAntSystemDepositPolicy<int>());
 
         Assert.Throws<InvalidOperationException>(
-            () => optimizer.Optimize(
+            () => optimizer.Optimize( // Defer the invalid call until the assertion can observe its exception.
                 new TargetProblem(),
                 new AntSystemParameters
                 { // Supply the configuration values before the constructed object is used.
                     AntCount = 1,
-                    MaximumIterations = 1,
+                    MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                     Beta = 1.0
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new NeverStoppingCriterion(), // Let the scenario's own budget determine when the search ends.
                 new OptimizationOptions { Seed = 2UL }, // Control the input random stream so repeated runs can be compared.
-                cancellationToken: TestContext.Current.CancellationToken));
+                cancellationToken: TestContext.Current.CancellationToken)); // Pass the caller's cancellation signal to Optimize.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -298,32 +298,32 @@ public sealed class AntSystemTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution >= 10;
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public int GetPheromoneKey(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             (solution * 10) + component;
 
         public double EvaluateHeuristic(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             1.0 / (1.0 + Math.Abs(10 - (solution + component)));
 
         public void ApplyComponent(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int component,
-            IOptimizationProblem<int> problem) =>
-            solution += component;
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
+            solution += component; // Accumulate this contribution in the solution representation.
     } // End the fixture scope for SumToTargetConstructionModel.
 
     private sealed class ZeroHeuristicModel :
@@ -334,32 +334,32 @@ public sealed class AntSystemTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             solution > 0;
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public int GetPheromoneKey(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             component;
 
         public double EvaluateHeuristic(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             0.0;
 
         public void ApplyComponent(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int component,
-            IOptimizationProblem<int> problem) =>
-            solution = component;
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
+            solution = component; // Update the solution representation for the current search step.
     } // End the fixture scope for ZeroHeuristicModel.
 
     private sealed class EmptyModel :
@@ -370,40 +370,40 @@ public sealed class AntSystemTests
             IRandomSource random) => 0; // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
 
         public bool IsComplete(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             false;
 
         public EmptyCandidateEnumerator GetCandidateEnumerator(
-            in int solution,
-            IOptimizationProblem<int> problem) =>
+            in int solution, // Read the integer fixture state without replacing it.
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             new();
 
         public int GetPheromoneKey(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             component;
 
         public double EvaluateHeuristic(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in int component,
-            IOptimizationProblem<int> problem) =>
+            IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
             1.0;
 
         public void ApplyComponent(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int component,
-            IOptimizationProblem<int> problem)
-        {
-        }
+            IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
+        { // Apply the proposed operation to the supplied candidate or state.
+        } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for EmptyModel.
 
-    private sealed class NeverStoppingCriterion : IStoppingCriterion
+    private sealed class NeverStoppingCriterion : IStoppingCriterion // Provide a fixture policy that leaves termination to the other configured limits.
     { // Keep scenario setup and checks for NeverStoppingCriterion together.
         public string Name => "Never"; // Identify the fixture policy that never asks the run to stop.
 
-        public StoppingDecision Evaluate(
+        public StoppingDecision Evaluate( // Implement the checkpoint decision exposed by this fixture's stopping policy.
             in OptimizationState state, // Read the current run snapshot without modifying it.
             OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
             StoppingDecision.Continue(Name); // Leave the run's termination decision to the other applicable limits.

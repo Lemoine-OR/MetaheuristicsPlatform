@@ -608,9 +608,9 @@ public static class MetaheuristicFactory
         if (type is null ||
             type.IsAbstract ||
             type.GetConstructor(Type.EmptyTypes) is null)
-        {
+        { // Handle the path where no optional value is available.
             return;
-        }
+        } // Keep the missing-value handling separate from the common path.
 
         Registrations.TryAdd(
             id,

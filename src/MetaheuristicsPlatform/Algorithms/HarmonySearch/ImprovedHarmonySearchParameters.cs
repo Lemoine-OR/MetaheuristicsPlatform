@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Parameters of the Improved Harmony Search algorithm of
@@ -98,7 +98,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     /// The platform maps completed improvisations to t = 1,...,NI.
     /// </summary>
     public double GetPitchAdjustmentRate(int generation)
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate();
         ValidateGeneration(generation);
 
@@ -111,13 +111,13 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
             ((MaximumPitchAdjustmentRate -
               MinimumPitchAdjustmentRate) *
              fraction);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>
     /// Returns bw(t) = bw_max * exp((t/NI) * ln(bw_min/bw_max)).
     /// </summary>
     public double GetPitchAdjustmentBandwidth(int generation) // Returns bw(t) = bw_max * exp((t/NI) * ln(bw_min/bw_max)).
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate();
         ValidateGeneration(generation);
 
@@ -132,7 +132,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
                 Math.Log(
                     MinimumPitchAdjustmentBandwidth /
                     MaximumPitchAdjustmentBandwidth));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private void ValidateGeneration(int generation)
     { // Check the preconditions handled by ValidateGeneration.
@@ -141,7 +141,7 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
-                generation,
+                generation, // Pass the current generation index to ArgumentOutOfRangeException.
                 $"Generation must be in [1,{MaximumImprovisations}].");
         } // Continue into the operation only when the guard permits it.
     } // Return normally once the applicable validation checks have passed.

@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class AdvancedScatterSearchTests
+public sealed class AdvancedScatterSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for AdvancedScatterSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void AdvancedComponentIdsAreStable()
@@ -101,7 +101,7 @@ public sealed class AdvancedScatterSearchTests
                 Point(1),
                 Point(10),
                 Point(20)
-            },
+            }, // Complete the ordered fixture data before the next operation.
             referenceSetSize: 3,
             qualityReferenceSetSize: 2,
             new AbsoluteDistance(),
@@ -159,7 +159,7 @@ public sealed class AdvancedScatterSearchTests
                     Point(50),
                     Point(100),
                     Point(200)
-                },
+                }, // Complete the ordered fixture data before the next operation.
                 qualityReferenceSetSize: 2,
                 new AbsoluteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -197,7 +197,7 @@ public sealed class AdvancedScatterSearchTests
                         : new[] { 1000 };
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ScatterSearchOptimizer<int>(
                 new QueueDiversification(0, 10, 20, 30),
                 improvement: null,
@@ -214,12 +214,12 @@ public sealed class AdvancedScatterSearchTests
                 DiversificationPopulationSize = 4,
                 ReferenceSetSize = 3,
                 QualityReferenceSetSize = 2,
-                MaximumIterations = 5,
+                MaximumIterations = 5, // Bound the number of search updates this fixture can run.
                 ReferenceSetRefreshMode =
                     ScatterSearchReferenceSetRefreshMode.DynamicImmediate
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.True(combinationCalls.Count >= 2);
@@ -278,7 +278,7 @@ public sealed class AdvancedScatterSearchTests
                     Point(200),
                     Point(300),
                     Point(400)
-                },
+                }, // Complete the ordered fixture data before the next operation.
                 qualityReferenceSetSize: 2,
                 new AbsoluteDistance(),
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
@@ -344,7 +344,7 @@ public sealed class AdvancedScatterSearchTests
 
         public QueueDiversification(
             params int[] values) =>
-            _values =
+            _values = // Update the coordinate values for the current search step.
                 new Queue<int>(values);
 
         public int Generate(

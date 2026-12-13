@@ -31,7 +31,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -58,10 +58,10 @@ public sealed class KernelSearchMatheuristicOptimizer :
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            ExactRepairToolkit.CreateRandom(options, out ulong seed);
+            ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
-        MatheuristicPoint best =
-            ExactRepairToolkit.Initialize(domain, random);
+        MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
+            ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
         int exactSolves = 0;
         int relaxationSolves = 0;
@@ -71,12 +71,12 @@ public sealed class KernelSearchMatheuristicOptimizer :
             ExactRepairToolkit.SolveRelaxation(
                 domain,
                 new ExactRepairRequest(),
-                cancellationToken,
+                cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves);
 
         if (!relaxationResult.HasSolution)
             return ExactRepairToolkit.Result(
-                best, trace, exactSolves, relaxationSolves, 0, seed);
+                best, trace, exactSolves, relaxationSolves, 0, seed); // Pass the best solution retained so far to Result.
 
         MatheuristicPoint relaxation =
             relaxationResult.Point ??
@@ -91,7 +91,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 parameters.BucketSize,
                 out HashSet<int> kernel);
 
-        int iteration = 0;
+        int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
         foreach (int[] bucket in buckets)
         { // Handle the current bucket from the input sequence.
@@ -108,7 +108,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                         AllowedActiveIndices = allowed.ToArray(),
                         NodeLimit = parameters.NodeLimit
                     },
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves);
 
             trace.Add("kernel-search-bucket");
@@ -123,23 +123,23 @@ public sealed class KernelSearchMatheuristicOptimizer :
                     "Kernel Search exact solve returned no point.");
 
             if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                best = candidate;
+                best = candidate; // Update the best solution retained so far for the current search step.
 
             foreach (int active in
                 ExactRepairToolkit.ActiveBinaryIndices(
                     domain,
-                    candidate))
+                    candidate)) // Pass the candidate solution to ActiveBinaryIndices.
                 if (allowed.Contains(active))
                     kernel.Add(active);
         } // Finish the current bucket before advancing the sequence.
 
         return ExactRepairToolkit.Result(
-            best,
+            best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            iteration,
-            seed);
+            iteration, // Pass the current iteration index to Result.
+            seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static List<int[]> BuildKernelBuckets(
@@ -168,7 +168,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
         kernel =
             new HashSet<int>(
                 ranked.Take(
-                    Math.Min(
+                    Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         kernelSize,
                         ranked.Length)));
 

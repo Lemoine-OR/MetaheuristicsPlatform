@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 using MetaheuristicsPlatform.Trajectory;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 
@@ -85,7 +85,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
         var context = new OptimizationContext<TSolution>(
             Descriptor, problem, solutionCloner, stoppingCriterion, options, callback, cancellationToken);
 
-        TSolution solution = _initial.Create(problem,context.Random);
+        TSolution solution = _initial.Create(problem,context.Random); // Compute the solution representation once for the operations that follow.
         var policy = new RecordToRecordTravelAcceptancePolicy(parameters.Deviation);
         var executor = new ReversibleTrajectoryStepExecutor<TSolution,TMove,TUndo>(
             _moveOperator,
@@ -101,10 +101,10 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             0,0,0,0,0,0,0,0);
 
         context.Start(initialState);
-        double current = context.Evaluate(solution,initialState);
+        double current = context.Evaluate(solution,initialState); // Compute the incumbent solution once for the operations that follow.
 
-        RecordToRecordTravelState state = CreateState(
-            current,context.State.BestFitness,parameters.Deviation,in statistics,failures);
+        RecordToRecordTravelState state = CreateState( // Compute the current algorithm state once for the operations that follow.
+            current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
         StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
         if (stop.ShouldStop) return context.Complete(stop,state);
@@ -118,8 +118,8 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             if (!_neighborhood.TrySampleMove(in solution,context.Random,out TMove move))
             {
                 failures++;
-                state = CreateState(
-                    current,context.State.BestFitness,parameters.Deviation,in statistics,failures);
+                state = CreateState( // Update the current algorithm state for the current search step.
+                    current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
                 if (failures >= parameters.MaximumConsecutiveSamplingFailures)
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
@@ -127,7 +127,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
                             "The stochastic neighborhood could not provide a move within the configured consecutive-failure limit."),
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                stop = context.EvaluateStopping(state);
+                stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
                 if (stop.ShouldStop) return context.Complete(stop,state);
                 continue;
             }
@@ -135,9 +135,9 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             failures = 0;
             transition++;
 
-            TrajectoryStepResult step = executor.Execute(
-                ref solution,
-                current,
+            TrajectoryStepResult step = executor.Execute( // Compute the size of the proposed update once for the operations that follow.
+                ref solution, // Pass the solution representation to Execute.
+                current, // Pass the incumbent solution to Execute.
                 context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
                 in move,
                 transition,
@@ -146,16 +146,16 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
-                context,solutionCloner,in solution,in step);
+                context,solutionCloner,in solution,in step); // Pass the context carrying run state and services to RegisterVisitedStep.
 
-            current = step.ResultingObjective;
+            current = step.ResultingObjective; // Update the incumbent solution for the current search step.
             statistics.Record(in step);
 
-            state = CreateState(
-                current,context.State.BestFitness,parameters.Deviation,in statistics,failures);
+            state = CreateState( // Update the current algorithm state for the current search step.
+                current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
             context.CompleteIteration(current,state);
-            stop = context.EvaluateStopping(state);
+            stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
             if (stop.ShouldStop) return context.Complete(stop,state);
         } // Return to the condition before attempting another pass.
     } // End the run after its result or stopping path has been resolved.

@@ -40,7 +40,7 @@ public sealed class MoCmaEsOptimizer :
             Name = "Multi-objective CMA-ES",
             Acronym = "MO-CMA-ES",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -64,8 +64,8 @@ public sealed class MoCmaEsOptimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
@@ -73,26 +73,26 @@ public sealed class MoCmaEsOptimizer :
 
         List<MoCandidate> initial =
             MultiobjectiveToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         double averageRange = 0.0;
 
-        for (int coordinate = 0; coordinate < dimension; coordinate++)
+        for (int coordinate = 0; coordinate < dimension; coordinate++) // Index this pass using the number of decision coordinates as its boundary.
             averageRange +=
                 problem.SearchSpace.UpperBounds[coordinate] -
                 problem.SearchSpace.LowerBounds[coordinate];
 
         averageRange /=
-            Math.Max(
-                dimension,
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
+                dimension, // Pass the number of decision coordinates to Max.
                 1);
 
         double initialSigma =
             parameters.InitialStepSizeFraction *
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 averageRange,
                 1e-12);
 
@@ -101,13 +101,13 @@ public sealed class MoCmaEsOptimizer :
                 .Select(
                     candidate =>
                         new StrategyState(
-                            candidate,
+                            candidate, // Capture the candidate solution in the state snapshot.
                             Identity(dimension),
                             initialSigma,
                             parameters.SuccessTarget))
-                .ToList();
+                .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -125,20 +125,20 @@ public sealed class MoCmaEsOptimizer :
                 double[] normal =
                     new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
-                for (int coordinate = 0;
+                for (int coordinate = 0; // Index this pass using the number of decision coordinates as its boundary.
                      coordinate < dimension;
                      coordinate++)
                     normal[coordinate] =
                         MultiobjectiveAdvancedToolkit.NextGaussian(
-                            random);
+                            random); // Pass the caller's random stream to NextGaussian.
 
-                double[] step =
+                double[] step = // Allocate storage for the size of the proposed update before filling its entries.
                     new double[dimension]; // Allocate one slot per decision coordinate for the value being assembled.
 
                 double[] child =
                     (double[])parent.Candidate.Position.Clone();
 
-                for (int row = 0; row < dimension; row++)
+                for (int row = 0; row < dimension; row++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the row index.
                     double value = 0.0;
 
@@ -147,7 +147,7 @@ public sealed class MoCmaEsOptimizer :
                             factor[row, column] *
                             normal[column];
 
-                    step[row] =
+                    step[row] = // Write the indexed entry from the size of the proposed update into its indexed slot.
                         parent.Sigma *
                         value;
 
@@ -158,9 +158,9 @@ public sealed class MoCmaEsOptimizer :
 
                 MoCandidate evaluated =
                     MultiobjectiveToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations);
+                        ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
 
                 bool success =
                     ParetoDominance.Compare(
@@ -182,7 +182,7 @@ public sealed class MoCmaEsOptimizer :
                             parameters.SuccessTarget) /
                         (
                             parameters.StepSizeDamping *
-                            Math.Max(
+                            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                                 1.0 -
                                 parameters.SuccessTarget,
                                 1e-12)));
@@ -190,8 +190,8 @@ public sealed class MoCmaEsOptimizer :
                 double[,] covariance =
                     RankOneUpdate(
                         parent.Covariance,
-                        step,
-                        Math.Max(
+                        step, // Pass the size of the proposed update to RankOneUpdate.
+                        Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                             parent.Sigma,
                             1e-12),
                         parameters.CovarianceLearningRate);
@@ -215,7 +215,7 @@ public sealed class MoCmaEsOptimizer :
                     union
                         .Select(state => state.Candidate)
                         .ToList(),
-                    parameters.PopulationSize,
+                    parameters.PopulationSize, // Use the configured population size when determining the next selection.
                     problem.ObjectiveSenses);
 
             Dictionary<MoCandidate, StrategyState> map =
@@ -226,16 +226,16 @@ public sealed class MoCmaEsOptimizer :
             states =
                 selected
                     .Select(candidate => map[candidate])
-                    .ToList();
+                    .ToList(); // Materialize the sequence for stable indexed access or local changes.
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
                 states.Select(state => state.Candidate).ToList(),
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static double[,] Identity(int dimension)
@@ -243,7 +243,7 @@ public sealed class MoCmaEsOptimizer :
         double[,] matrix =
             new double[dimension, dimension];
 
-        for (int i = 0; i < dimension; i++)
+        for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             matrix[i, i] = 1.0;
 
         return matrix;
@@ -260,8 +260,8 @@ public sealed class MoCmaEsOptimizer :
         double[,] result =
             new double[dimension, dimension];
 
-        for (int row = 0; row < dimension; row++)
-            for (int column = 0; column < dimension; column++)
+        for (int row = 0; row < dimension; row++) // Index this pass using the number of decision coordinates as its boundary.
+            for (int column = 0; column < dimension; column++) // Index this pass using the number of decision coordinates as its boundary.
             { // Process the current item selected by the column index.
                 double normalizedOuter =
                     (step[row] / sigma) *
@@ -274,9 +274,9 @@ public sealed class MoCmaEsOptimizer :
                     normalizedOuter;
             } // Finish the current indexed update before advancing column.
 
-        for (int i = 0; i < dimension; i++)
+        for (int i = 0; i < dimension; i++) // Index this pass using the number of decision coordinates as its boundary.
             result[i, i] =
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     result[i, i],
                     1e-12);
 

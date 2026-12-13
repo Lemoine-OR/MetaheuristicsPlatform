@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 /// Workload is encoded as swarmSize x dimension.
 /// </summary>
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class PsoParallelCalibrationBenchmarks
+public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for PsoParallelCalibrationBenchmarks together.
     private ParticleSwarmOptimizer _optimizer = null!;
     private ContinuousOptimizationProblem _problem = null!;
@@ -40,27 +40,27 @@ public class PsoParallelCalibrationBenchmarks
     public void Setup()
     { // Prepare reusable inputs outside the timed benchmark iterations.
         string[] parts = Workload.Split('x');
-        _swarmSize = int.Parse(parts[0]);
-        _dimension = int.Parse(parts[1]);
+        _swarmSize = int.Parse(parts[0]); // Update the number of particles in the swarm for the current search step.
+        _dimension = int.Parse(parts[1]); // Update the number of decision coordinates for the current search step.
 
         _optimizer = new ParticleSwarmOptimizer();
 
-        _problem = new ContinuousOptimizationProblem(
+        _problem = new ContinuousOptimizationProblem( // Update the problem definition for the current search step.
             BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                _dimension,
-                -5.12,
-                5.12),
+                _dimension, // Pass the number of decision coordinates to Uniform.
+                -5.12, // Apply the same lower endpoint to every decision coordinate.
+                5.12), // Apply the same upper endpoint to every decision coordinate.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             static position =>
             {
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int i = 0; i < position.Length; i++) // Visit each element of position in index order.
                 { // Process the current item selected by the i index.
-                    sum += position[i] * position[i];
+                    sum += position[i] * position[i]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing i.
 
-                return sum;
+                return sum; // Return the running sum to the caller.
             },
             supportsParallelEvaluation: true);
 
@@ -74,12 +74,12 @@ public class PsoParallelCalibrationBenchmarks
         { // Supply the configuration values before the constructed object is used.
             Seed = 0x0123456789ABCDEFUL,
             CallbackEvents = OptimizationCallbackEvents.None
-        };
+        }; // Keep the completed fixture settings together as one input.
 
         _stopping = new MaxIterationsStoppingCriterion(30);
     } // Leave the timed benchmark with its prepared inputs.
 
-    [Benchmark(Baseline = true)]
+    [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> Sequential() =>
         Run(_sequential);
 
@@ -103,12 +103,12 @@ public class PsoParallelCalibrationBenchmarks
                 PsoBoundaryHandling.Clamp,
             VelocityLimitRangeFraction = 1.0,
             EnableParallelObjectiveEvaluation = true,
-            Execution = new PsoExecutionOptions
+            Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.
             { // Supply the configuration values before the constructed object is used.
-                Mode = mode,
+                Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                 MinimumParallelWork = 0
             } // Finish setting the selected fields before passing the constructed object onward.
-        };
+        }; // Keep the completed fixture settings together as one input.
 
     private OptimizationResult<double[]> Run(
         PsoParameters parameters) =>

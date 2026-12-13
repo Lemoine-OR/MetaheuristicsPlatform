@@ -61,7 +61,7 @@ foreach ($forbidden in @(
     "operationTypeMemory",
     "ParameterSettingFreeHarmonySearchOperationType",
     "10.0 * improvisation /"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($optimizer.Contains($forbidden) -or
         $parameters.Contains($forbidden)) {
         throw "Object APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
@@ -78,7 +78,7 @@ foreach ($testMarker in @(
     "TargetCanStopDuringInitialization",
     "SameSeedProducesSameResult",
     "FactoryCreatesEightDistinctHarmonySearchIdentities"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Object APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -94,7 +94,7 @@ $ids = @(
     "parameter-setting-free-harmony-search-geem-sim-2010",
     "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020",
     "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) {
     if (@($catalog.algorithms | Where-Object { # Check the number of matching entries before using the result.
@@ -140,6 +140,6 @@ if ($page.Contains('\\f') -or
     throw "Object APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Object APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (7),(8),(9), minimization target semantics and object-only adaptive bandwidth executable." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

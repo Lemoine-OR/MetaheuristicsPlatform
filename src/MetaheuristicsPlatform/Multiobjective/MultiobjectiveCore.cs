@@ -54,7 +54,7 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
                 nameof(objectiveSenses));
 
         SearchSpace = searchSpace;
-        _senses = objectiveSenses.ToArray();
+        _senses = objectiveSenses.ToArray(); // Update the directions for the objective coordinates for the current search step.
         _evaluator = evaluator;
     } // Complete ContinuousMultiobjectiveOptimizationProblem construction after its initialization steps.
 
@@ -229,7 +229,7 @@ internal static class MultiobjectiveToolkit
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
         options.Validate();
-        seed = options.Seed;
+        seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed);
     } // Finish construction before returning the requested component or value.
 
@@ -238,7 +238,7 @@ internal static class MultiobjectiveToolkit
         double[] position,
         ref int evaluations)
     { // Keep the evaluation state and temporary results scoped to this call.
-        double[] objectives = new double[problem.ObjectiveCount];
+        double[] objectives = new double[problem.ObjectiveCount]; // Allocate storage for the objective coordinates before filling its entries.
         problem.Evaluate(position, objectives);
         evaluations++;
         return new MoCandidate(position, objectives);
@@ -260,12 +260,12 @@ internal static class MultiobjectiveToolkit
             population.Add(Evaluate(problem, x, ref evaluations));
         } // Finish the current indexed update before advancing i.
 
-        return population;
+        return population; // Return the parent population to the caller.
     } // End initialization after setting up the initial search state.
 
     public static List<List<MoCandidate>> SortFronts(
         IReadOnlyList<MoCandidate> population,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         int n = population.Count;
         List<int>[] dominates = new List<int>[n];
@@ -281,7 +281,7 @@ internal static class MultiobjectiveToolkit
                 int comparison = ParetoDominance.Compare(
                     population[i].Objectives,
                     population[j].Objectives,
-                    senses);
+                    senses); // Interpret each objective coordinate in its own optimization direction.
 
                 if (comparison < 0)
                 {
@@ -325,7 +325,7 @@ internal static class MultiobjectiveToolkit
 
             AssignCrowding(front, senses);
             fronts.Add(front);
-            current = next;
+            current = next; // Update the incumbent solution for the current search step.
             rank++;
         } // Return to the condition before attempting another pass.
 
@@ -334,7 +334,7 @@ internal static class MultiobjectiveToolkit
 
     public static void AssignCrowding(
         IList<MoCandidate> front,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         if (front.Count == 0)
             return;
@@ -359,7 +359,7 @@ internal static class MultiobjectiveToolkit
                     candidate => Normalize(
                         candidate.Objectives[index],
                         senses[index]))
-                    .ToList();
+                    .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
             ordered[0].Crowding = double.PositiveInfinity;
             ordered[^1].Crowding = double.PositiveInfinity;
@@ -397,7 +397,7 @@ internal static class MultiobjectiveToolkit
     public static List<MoCandidate> NsgaEnvironmentalSelection(
         IReadOnlyList<MoCandidate> candidates,
         int size,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         List<MoCandidate> selected = new(size);
 
@@ -455,7 +455,7 @@ internal static class MultiobjectiveToolkit
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
-        for (int coordinate = 0;
+        for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < child.Length;
              coordinate++)
         { // Process the current item selected by the coordinate index.
@@ -558,7 +558,7 @@ internal static class MultiobjectiveToolkit
         ReadOnlySpan<double> lower = space.LowerBounds;
         ReadOnlySpan<double> upper = space.UpperBounds;
 
-        for (int coordinate = 0;
+        for (int coordinate = 0; // Walk the decision coordinates in representation order.
              coordinate < position.Length;
              coordinate++)
         { // Process the current item selected by the coordinate index.
@@ -567,14 +567,14 @@ internal static class MultiobjectiveToolkit
 
             double width =
                 upper[coordinate] -
-                lower[coordinate];
+                lower[coordinate]; // Use the indexed entry from the lower bound as the reference being subtracted.
 
             if (width <= 0.0)
                 continue;
 
             double delta1 =
                 (position[coordinate] -
-                 lower[coordinate]) /
+                 lower[coordinate]) / // Use the indexed entry from the lower bound as the reference being subtracted.
                 width;
 
             double delta2 =
@@ -635,7 +635,7 @@ internal static class MultiobjectiveToolkit
         List<MoCandidate> archive,
         MoCandidate candidate,
         int capacity,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         for (int i = archive.Count - 1; i >= 0; i--)
         { // Process the current item selected by the i index.
@@ -643,7 +643,7 @@ internal static class MultiobjectiveToolkit
                 ParetoDominance.Compare(
                     candidate.Objectives,
                     archive[i].Objectives,
-                    senses);
+                    senses); // Interpret each objective coordinate in its own optimization direction.
 
             if (comparison > 0)
                 return false;
@@ -680,7 +680,7 @@ internal static class MultiobjectiveToolkit
         MoCandidate candidate,
         int capacity,
         int divisions,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         for (int i = archive.Count - 1; i >= 0; i--)
@@ -689,7 +689,7 @@ internal static class MultiobjectiveToolkit
                 ParetoDominance.Compare(
                     candidate.Objectives,
                     archive[i].Objectives,
-                    senses);
+                    senses); // Interpret each objective coordinate in its own optimization direction.
 
             if (comparison > 0)
                 return false;
@@ -708,9 +708,9 @@ internal static class MultiobjectiveToolkit
         { // Perform one pass while the loop condition still permits progress.
             GridSnapshot grid =
                 BuildGrid(
-                    archive,
+                    archive, // Pass the donor or solution archive to BuildGrid.
                     divisions,
-                    senses);
+                    senses); // Pass the directions for the objective coordinates to BuildGrid.
 
             int maximumDensity =
                 grid.Densities.Values.Max();
@@ -751,44 +751,44 @@ internal static class MultiobjectiveToolkit
     public static MoCandidate SelectAdaptiveGridLeader(
         IReadOnlyList<MoCandidate> archive,
         int divisions,
-        IReadOnlyList<OptimizationSense> senses,
+        IReadOnlyList<OptimizationSense> senses, // Carry one optimization direction per objective coordinate.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         if (archive.Count == 0)
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "Adaptive-grid archive cannot be empty.");
 
         GridSnapshot grid =
             BuildGrid(
-                archive,
+                archive, // Pass the donor or solution archive to BuildGrid.
                 divisions,
-                senses);
+                senses); // Pass the directions for the objective coordinates to BuildGrid.
 
         int[] occupiedCells =
             grid.Densities.Keys
                 .OrderBy(value => value)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        double[] weights =
-            new double[occupiedCells.Length];
+        double[] weights = // Allocate storage for the configured weight data before filling its entries.
+            new double[occupiedCells.Length]; // Allocate the array that will hold the configured weight data.
 
-        double total = 0.0;
+        double total = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int i = 0;
              i < occupiedCells.Length;
              i++)
         { // Process the current item selected by the i index.
-            weights[i] =
+            weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                 1.0 /
                 grid.Densities[
                     occupiedCells[i]];
 
-            total += weights[i];
+            total += weights[i]; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         double draw =
             random.NextDouble() *
-            total;
+            total; // Use the running sum in the multiplicative term.
 
         int selectedCell =
             occupiedCells[^1];
@@ -817,11 +817,11 @@ internal static class MultiobjectiveToolkit
                         selectedCell)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-        return archive[
+        return archive[ // Return the indexed entry from the donor or solution archive to the caller.
             members[
                 random.NextInt32( // Select an integer index using the supplied random stream and bounds.
                     members.Length)]];
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 
     public static MoCandidate Clone(MoCandidate source)
     {
@@ -841,12 +841,12 @@ internal static class MultiobjectiveToolkit
 
     public static List<MultiobjectivePoint> ResultFront(
         IReadOnlyList<MoCandidate> population,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         List<List<MoCandidate>> fronts =
             SortFronts(
-                population,
-                senses);
+                population, // Pass the parent population to SortFronts.
+                senses); // Pass the directions for the objective coordinates to SortFronts.
 
         if (fronts.Count == 0)
             return new List<MultiobjectivePoint>();
@@ -857,7 +857,7 @@ internal static class MultiobjectiveToolkit
                     new MultiobjectivePoint(
                         candidate.Position,
                         candidate.Objectives))
-            .ToList();
+            .ToList(); // Materialize the sequence for stable indexed access or local changes.
     }
 
     public static double Normalize(
@@ -873,7 +873,7 @@ internal static class MultiobjectiveToolkit
         ReadOnlySpan<double> objectives,
         ReadOnlySpan<double> weights,
         ReadOnlySpan<double> ideal,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         double worst =
             double.NegativeInfinity;
@@ -893,9 +893,9 @@ internal static class MultiobjectiveToolkit
                     : weights[i];
 
             worst =
-                Math.Max(
+                Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                     worst,
-                    weight *
+                    weight * // Use the configured weight data in the multiplicative term.
                     Math.Abs(
                         normalized -
                         ideal[i]));
@@ -908,20 +908,20 @@ internal static class MultiobjectiveToolkit
         IReadOnlyList<MoCandidate> archive,
         MoCandidate candidate,
         int divisions,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         GridSnapshot grid =
             BuildGrid(
-                archive,
+                archive, // Pass the donor or solution archive to BuildGrid.
                 divisions,
-                senses);
+                senses); // Pass the directions for the objective coordinates to BuildGrid.
 
         int candidateIndex = -1;
 
         for (int i = 0; i < archive.Count; i++)
             if (ReferenceEquals(
                     archive[i],
-                    candidate))
+                    candidate)) // Pass the candidate solution to ReferenceEquals.
             {
                 candidateIndex = i;
                 break;
@@ -947,7 +947,7 @@ internal static class MultiobjectiveToolkit
     private static GridSnapshot BuildGrid(
         IReadOnlyList<MoCandidate> archive,
         int divisions,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         if (archive.Count == 0)
             return new GridSnapshot();
@@ -956,7 +956,7 @@ internal static class MultiobjectiveToolkit
         double[] minimum = new double[objectives];
         double[] maximum = new double[objectives];
 
-        for (int objective = 0;
+        for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
              objective < objectives;
              objective++)
         { // Process the current item selected by the objective index.
@@ -1002,7 +1002,7 @@ internal static class MultiobjectiveToolkit
             int id = 0;
             int multiplier = 1;
 
-            for (int objective = 0;
+            for (int objective = 0; // Index this pass using the objective coordinates as its boundary.
                  objective < objectives;
                  objective++)
             { // Process the current item selected by the objective index.
@@ -1065,7 +1065,7 @@ internal static class MultiobjectiveToolkit
         ReadOnlySpan<double> second)
     {
         if (first.Length != second.Length)
-            return false;
+            return false; // Report that the tested input shape does not satisfy this predicate.
 
         for (int i = 0;
              i < first.Length;

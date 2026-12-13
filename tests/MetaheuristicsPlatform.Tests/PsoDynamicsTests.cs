@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Dynamics; // Bring the algorithm fam
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoDynamicsTests
+public sealed class PsoDynamicsTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoDynamicsTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void ClercKennedy_DefaultPhi_HasExpectedConstriction()

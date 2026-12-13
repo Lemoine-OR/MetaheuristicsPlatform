@@ -31,7 +31,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 SearchSpaceKind.Binary | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Integer | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
-                SearchSpaceKind.Mixed,
+                SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[]
@@ -58,10 +58,10 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         ExactRepairToolkit.ValidateDomain(domain);
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            ExactRepairToolkit.CreateRandom(options, out ulong seed);
+            ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
 
-        MatheuristicPoint best =
-            ExactRepairToolkit.Initialize(domain, random);
+        MatheuristicPoint best = // Compute the best solution retained so far once for the operations that follow.
+            ExactRepairToolkit.Initialize(domain, random); // Compute the best solution retained so far using the operation and inputs below.
 
         int exactSolves = 0;
         int relaxationSolves = 0;
@@ -71,7 +71,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             ExactRepairToolkit.SolveRelaxation(
                 domain,
                 new ExactRepairRequest(),
-                cancellationToken,
+                cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                 ref relaxationSolves);
 
         MatheuristicPoint? relaxation =
@@ -80,7 +80,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                 : null;
 
         double[]? lastTarget = null;
-        int iteration = 0;
+        int iteration = 0; // Initialize the current iteration index before accumulating contributions.
 
         while (relaxation is not null &&
                iteration < parameters.MaximumIterations)
@@ -94,25 +94,25 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             {
                 if (ExactRepairToolkit.Better(
                         rounded,
-                        best,
-                        domain.Sense))
-                    best = rounded;
+                        best, // Pass the best solution retained so far to Better.
+                        domain.Sense)) // Pass the configured optimization direction to Better.
+                    best = rounded; // Update the best solution retained so far for the current search step.
 
                 trace.Add("general-feasibility-pump-feasible");
                 iteration++;
                 break;
             }
 
-            double[] target =
-                rounded.Values.ToArray();
+            double[] target = // Compute the target candidate index once for the operations that follow.
+                rounded.Values.ToArray(); // Compute the target candidate index using the operation and inputs below.
 
             if (lastTarget is not null &&
                 EqualTargets(lastTarget, target))
                 PerturbTarget(
                     domain,
-                    target,
+                    target, // Pass the target candidate index to PerturbTarget.
                     parameters.PerturbationFraction,
-                    random);
+                    random); // Pass the caller's random stream to PerturbTarget.
 
             relaxationResult =
                 ExactRepairToolkit.SolveRelaxation(
@@ -123,7 +123,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                         TargetValues = target,
                         NodeLimit = parameters.NodeLimit
                     },
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveRelaxation.
                     ref relaxationSolves);
 
             trace.Add("general-feasibility-pump-projection");
@@ -140,7 +140,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                  domain,
                  relaxation).IsIntegerFeasible) &&
             lastTarget is not null)
-        {
+        { // Use the optional input only after verifying that it was supplied.
             MatheuristicSolveResult exactResult =
                 ExactRepairToolkit.SolveExact(
                     domain,
@@ -150,7 +150,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                         TargetValues = lastTarget,
                         NodeLimit = parameters.NodeLimit
                     },
-                    cancellationToken,
+                    cancellationToken, // Pass the caller's cancellation signal to SolveExact.
                     ref exactSolves);
 
             trace.Add("general-feasibility-pump-exact-finish");
@@ -163,17 +163,17 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
                         "General Feasibility Pump exact finish returned no point.");
 
                 if (ExactRepairToolkit.Better(candidate, best, domain.Sense))
-                    best = candidate;
+                    best = candidate; // Update the best solution retained so far for the current search step.
             }
-        }
+        } // Rejoin the common path after processing the available optional input.
 
         return ExactRepairToolkit.Result(
-            best,
+            best, // Pass the best solution retained so far to Result.
             trace,
             exactSolves,
             relaxationSolves,
-            iteration,
-            seed);
+            iteration, // Pass the current iteration index to Result.
+            seed); // Pass the seed controlling the stochastic sequence to Result.
     } // End the run after its result or stopping path has been resolved.
 
     private static void PerturbTarget(
@@ -194,7 +194,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             return;
 
         int changes =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (int)Math.Ceiling(
                     fraction *
@@ -209,12 +209,12 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 
             if (domain.VariableKinds[index] ==
                 MatheuristicVariableKind.Binary)
-                target[index] =
+                target[index] = // Write the indexed entry from the target candidate index into its indexed slot.
                     target[index] >= 0.5
                         ? 0.0
                         : 1.0;
             else
-                target[index] +=
+                target[index] += // Accumulate this contribution in the indexed entry from the target candidate index.
                     random.NextDouble() < 0.5
                         ? -1.0
                         : 1.0;

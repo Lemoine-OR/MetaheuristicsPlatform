@@ -20,7 +20,7 @@ public sealed class Spea2Optimizer :
             Name = "Strength Pareto Evolutionary Algorithm 2",
             Acronym = "SPEA2",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -44,17 +44,17 @@ public sealed class Spea2Optimizer :
         parameters.Validate(); // Reject inconsistent search settings before using them.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
-            MultiobjectiveToolkit.CreateRandom(
-                options,
+            MultiobjectiveToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+                options, // Use the configured execution controls when building the requested state or component.
                 out ulong seed);
 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
-        List<MoCandidate> population =
-            MultiobjectiveToolkit.Initialize(
-                problem,
-                parameters.PopulationSize,
-                random,
-                ref evaluations);
+        List<MoCandidate> population = // Compute the parent population once for the operations that follow.
+            MultiobjectiveToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+                problem, // Provide the objective and representation used to prepare the algorithm state.
+                parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+                random, // Use the caller's random stream when building the requested state or component.
+                ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
         List<MoCandidate> archive = new();
 
@@ -63,7 +63,7 @@ public sealed class Spea2Optimizer :
                 ? 1.0 / problem.SearchSpace.Dimension
                 : parameters.MutationProbability;
 
-        for (int generation = 0;
+        for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
              generation < parameters.MaximumGenerations;
              generation++)
         { // Process the current item selected by the generation index.
@@ -79,14 +79,14 @@ public sealed class Spea2Optimizer :
                 union,
                 problem.ObjectiveSenses);
 
-            archive =
+            archive = // Update the donor or solution archive for the current search step.
                 EnvironmentalSelection(
                     union,
                     parameters.ArchiveSize,
                     problem.ObjectiveSenses);
 
             AssignFitness(
-                archive,
+                archive, // Supply the donor or solution archive to the evaluation operation.
                 problem.ObjectiveSenses);
 
             List<MoCandidate> offspring =
@@ -98,28 +98,28 @@ public sealed class Spea2Optimizer :
                 MoCandidate first =
                     archive[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            archive,
-                            random)];
+                            archive, // Supply the donor or solution archive to the evaluation operation.
+                            random)]; // Supply the caller's random stream to the evaluation operation.
 
                 MoCandidate second =
                     archive[
                         MultiobjectiveAdvancedToolkit.TournamentByFitness(
-                            archive,
-                            random)];
+                            archive, // Supply the donor or solution archive to the evaluation operation.
+                            random)]; // Supply the caller's random stream to the evaluation operation.
 
                 double[] child =
                     MultiobjectiveToolkit.SbxChild(
                         first.Position,
                         second.Position,
-                        problem.SearchSpace,
-                        random,
+                        problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                        random, // Pass the caller's random stream to SbxChild.
                         parameters.CrossoverProbability,
                         parameters.DistributionIndex);
 
                 MultiobjectiveToolkit.PolynomialMutate(
                     child,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to PolynomialMutate.
                     mutationProbability,
                     parameters.DistributionIndex);
 
@@ -127,26 +127,26 @@ public sealed class Spea2Optimizer :
 
                 offspring.Add(
                     MultiobjectiveToolkit.Evaluate(
-                        problem,
+                        problem, // Supply the problem definition to the evaluation operation.
                         child,
-                        ref evaluations));
+                        ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
             } // Return to the condition before attempting another pass.
 
-            population = offspring;
+            population = offspring; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.
 
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(
-                archive,
+                archive, // Pass the donor or solution archive to ResultFront.
                 problem.ObjectiveSenses),
-            evaluations,
-            parameters.MaximumGenerations,
-            seed);
+            evaluations, // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
+            parameters.MaximumGenerations, // Pass the configured generation limit to MultiobjectiveOptimizationResult.
+            seed); // Pass the seed controlling the stochastic sequence to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
 
     private static void AssignFitness(
         IReadOnlyList<MoCandidate> candidates,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         int n = candidates.Count;
         int[] strength = new int[n];
@@ -157,7 +157,7 @@ public sealed class Spea2Optimizer :
                     ParetoDominance.Compare(
                         candidates[i].Objectives,
                         candidates[j].Objectives,
-                        senses) < 0)
+                        senses) < 0) // Interpret each objective coordinate in its own optimization direction.
                     strength[i]++;
 
         // Array-backed senses have no user-defined indexer. Keep the original
@@ -173,7 +173,7 @@ public sealed class Spea2Optimizer :
 
 
         int k =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (int)Math.Sqrt(n));
 
@@ -186,7 +186,7 @@ public sealed class Spea2Optimizer :
                     ParetoDominance.Compare(
                         candidates[j].Objectives,
                         candidates[i].Objectives,
-                        senses) < 0)
+                        senses) < 0) // Interpret each objective coordinate in its own optimization direction.
                     raw += strength[j];
 
             List<double> distances = new();
@@ -210,7 +210,7 @@ public sealed class Spea2Optimizer :
                 distances.Count == 0
                     ? double.PositiveInfinity
                     : distances[
-                        Math.Min(
+                        Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                             k - 1,
                             distances.Count - 1)];
 
@@ -226,19 +226,19 @@ public sealed class Spea2Optimizer :
     private static List<MoCandidate> EnvironmentalSelection(
         IReadOnlyList<MoCandidate> union,
         int archiveSize,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         List<MoCandidate> selected =
             union
                 .Where(candidate => candidate.Fitness < 1.0)
                 .Select(MultiobjectiveToolkit.Clone)
-                .ToList();
+                .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         if (selected.Count > archiveSize)
             return MultiobjectiveAdvancedToolkit.TruncateByNearestNeighbor(
                 selected,
                 archiveSize,
-                senses);
+                senses); // Pass the directions for the objective coordinates to TruncateByNearestNeighbor.
 
         if (selected.Count < archiveSize)
         {
@@ -254,7 +254,7 @@ public sealed class Spea2Optimizer :
 
                 selected.Add(
                     MultiobjectiveToolkit.Clone(
-                        candidate));
+                        candidate)); // Pass the candidate solution to Clone.
             } // Finish the current candidate before advancing the sequence.
         }
 

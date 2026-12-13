@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class MetaheuristicCatalogTests
+public sealed class MetaheuristicCatalogTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for MetaheuristicCatalogTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void StableIdsAreUniqueAndNonEmpty()

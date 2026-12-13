@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
-using MetaheuristicsPlatform.Constraints;
+using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contracts shared by optimization methods.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 

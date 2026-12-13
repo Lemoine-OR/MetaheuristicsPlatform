@@ -60,7 +60,7 @@ public sealed class LinearThresholdSchedule :
     /// <returns>The proposed acceptance threshold.</returns>
     public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
         in ThresholdAcceptingScheduleContext context) => // Search state used by this operation.
-        Math.Max(
+        Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
             0.0,
             context.CurrentThreshold -
             Decrement);
@@ -141,7 +141,7 @@ public sealed class ExplicitThresholdSchedule :
              i < _thresholds.Length;
              i++)
         { // Process the current item selected by the i index.
-            double threshold =
+            double threshold = // Read the decision threshold from the relevant indexed position.
                 _thresholds[i];
 
             if (!double.IsFinite(threshold) ||
@@ -169,9 +169,9 @@ public sealed class ExplicitThresholdSchedule :
     /// <returns>The proposed acceptance threshold.</returns>
     public double GetNextThreshold( // Proposes the acceptance threshold for the next search stage.
         in ThresholdAcceptingScheduleContext context) // Search state used by this operation.
-    {
+    { // Resolve the requested value from the available inputs and state.
         long zeroBased =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 0L,
                 context.CompletedThresholdLevels - 1L);
 
@@ -182,5 +182,5 @@ public sealed class ExplicitThresholdSchedule :
 
         return
             _thresholds[index];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ExplicitThresholdSchedule.

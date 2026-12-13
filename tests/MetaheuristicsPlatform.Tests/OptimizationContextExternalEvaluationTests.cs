@@ -4,13 +4,13 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class OptimizationContextExternalEvaluationTests
+public sealed class OptimizationContextExternalEvaluationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for OptimizationContextExternalEvaluationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void NonImprovingExternalEvaluation_DoesNotNeedCandidate()
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            CreateContext();
+            CreateContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
         context.Start();
 
@@ -34,12 +34,12 @@ public sealed class OptimizationContextExternalEvaluationTests
     public void ImprovingExternalEvaluation_WithoutCandidateIsRejected()
     { // Set up the input and exercise the contract under test.
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
-            CreateContext();
+            CreateContext(); // Compute the context carrying run state and services using the operation and inputs below.
 
         context.Start();
 
         Assert.Throws<InvalidOperationException>(
-            () =>
+            () => // Defer the invalid call until the assertion can observe its exception.
                 context.RegisterExternalEvaluation(
                     1.0));
     } // End the scenario after all assertions have been evaluated.
@@ -54,10 +54,10 @@ public sealed class OptimizationContextExternalEvaluationTests
                 Name = "Test",
                 SolutionModel =
                     MetaheuristicSolutionModel.Population
-            };
+            }; // Keep the completed fixture settings together as one input.
 
         return new OptimizationContext<double[]>(
-            descriptor,
+            descriptor, // Pass the implementation descriptor to OptimizationContext<double[]>.
             new ArrayProblem(),
             new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
             new MaxIterationsStoppingCriterion(1));

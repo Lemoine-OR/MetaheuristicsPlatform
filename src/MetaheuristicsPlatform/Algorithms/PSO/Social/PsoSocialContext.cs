@@ -22,27 +22,27 @@ public sealed class PsoSocialContext
         double[] personalBestPositions,
         double[] personalBestFitness,
         int swarmSize,
-        int dimension,
+        int dimension, // Use the coordinate count of the representation processed by this operation.
         NeighborhoodGraph graph,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
-        _positions = positions ??
+        _positions = positions ?? // Update the particle coordinates for the current search step.
             throw new ArgumentNullException(nameof(positions));
 
         _personalBestPositions =
             personalBestPositions ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestPositions));
 
         _personalBestFitness =
             personalBestFitness ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestFitness));
 
         _graph = graph ??
             throw new ArgumentNullException(nameof(graph));
 
-        if (swarmSize <= 0)
+        if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
@@ -81,23 +81,23 @@ public sealed class PsoSocialContext
         double[] personalBestPositions,
         double[] personalBestFitness,
         int swarmSize,
-        int dimension,
+        int dimension, // Use the coordinate count of the representation processed by this operation.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Establish the initial state of PsoSocialContext.
-        _positions = positions ??
+        _positions = positions ?? // Update the particle coordinates for the current search step.
             throw new ArgumentNullException(nameof(positions));
 
         _personalBestPositions =
             personalBestPositions ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestPositions));
 
         _personalBestFitness =
             personalBestFitness ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(personalBestFitness));
 
-        if (swarmSize <= 0)
+        if (swarmSize <= 0) // Handle the case where the number of particles in the swarm has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(swarmSize));
@@ -183,7 +183,7 @@ public sealed class PsoSocialContext
         int vectorLength =
             checked(SwarmSize * Dimension);
 
-        _positions =
+        _positions = // Update the particle coordinates for the current search step.
             GC.AllocateUninitializedArray<double>(
                 vectorLength);
 
@@ -194,7 +194,7 @@ public sealed class PsoSocialContext
         _personalBestFitness =
             (double[])personalBestFitness.Clone();
 
-        for (int particle = 0;
+        for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize;
              particle++)
         { // Process the current item selected by the particle index.
@@ -208,7 +208,7 @@ public sealed class PsoSocialContext
                 personalBestPositions[particle] ??
                 throw new ArgumentException( // Fail before using arguments that violate the input contract.
                     "Personal-best arrays cannot contain null.",
-                    nameof(personalBestPositions));
+                    nameof(personalBestPositions)); // Compute the particle's historical best state using the operation and inputs below.
 
             if (position.Length != Dimension ||
                 personalBest.Length != Dimension)
@@ -218,7 +218,7 @@ public sealed class PsoSocialContext
             } // Continue into the operation only when the guard permits it.
 
             position.CopyTo(
-                _positions,
+                _positions, // Pass the particle coordinates to CopyTo.
                 particle * Dimension);
 
             personalBest.CopyTo(
@@ -277,10 +277,10 @@ public sealed class PsoSocialContext
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the personal-best fitness recorded for a particle.
     public double GetPersonalBestFitness(
         int particle) // Index of the particle being processed.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateParticle(particle);
         return _personalBestFitness[particle];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private int Offset(int particle)

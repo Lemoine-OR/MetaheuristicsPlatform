@@ -57,7 +57,7 @@ public sealed class LinearInertiaDynamics :
     /// <returns>The coefficients to use for this iteration.</returns>
     public PsoVelocityCoefficients GetCoefficients( // Obtains the velocity-update coefficients for a search iteration.
         long iteration) // Search iteration at which this operation is invoked.
-    {
+    { // Resolve the requested value from the available inputs and state.
         double progress =
             Math.Clamp( // Project the value into the lower and upper limits supplied below.
                 iteration /
@@ -73,5 +73,5 @@ public sealed class LinearInertiaDynamics :
         return new(
             weight,
             1.0);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up LinearInertiaDynamics.

@@ -7,7 +7,7 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
-if ([string]::IsNullOrWhiteSpace($Root)) {
+if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether the required text is present.
     if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) { # Check the stated validation precondition.
         throw "Repository root is required." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
@@ -16,7 +16,7 @@ if ([string]::IsNullOrWhiteSpace($Root)) {
         Split-Path `
             -Parent `
             $PSScriptRoot
-}
+} # Complete the actions selected by whether the required text is present.
 
 $Root =
     [System.IO.Path]::GetFullPath(
@@ -53,9 +53,9 @@ function Write-Utf8NoBomLf(
 }
 
 function Html([string]$Text) { # Encode data before inserting it into HTML.
-    if ($null -eq $Text) {
+    if ($null -eq $Text) { # Choose this path based on whether the optional input is available.
         return ""
-    }
+    } # Complete the actions selected by whether the optional input is available.
 
     return [System.Net.WebUtility]::HtmlEncode(
         [string]$Text)
@@ -65,9 +65,9 @@ function Shorten(
     [string]$Text,
     [int]$Maximum = 180) {
 
-    if ([string]::IsNullOrWhiteSpace($Text)) {
+    if ([string]::IsNullOrWhiteSpace($Text)) { # Choose this path based on whether the required text is present.
         return ""
-    }
+    } # Complete the actions selected by whether the required text is present.
 
     $value =
         ([string]$Text).Trim()
@@ -292,7 +292,7 @@ function Add-CompactLinks(
 
     $links = @()
 
-    foreach ($algorithm in @($Algorithms)) {
+    foreach ($algorithm in @($Algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
         $url =
             Algorithm-Url `
                 -Algorithm $algorithm
@@ -308,7 +308,7 @@ function Add-CompactLinks(
                 '">' +
                 $name +
                 '</a>')
-    }
+    } # Complete the work for the current algorithm descriptor before moving to the next item.
 
     Add-Line $Builder (
         @($links) -join "  |  ")
@@ -316,18 +316,18 @@ function Add-CompactLinks(
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
     $docsRoot =
-        Join-Path `
+        Join-Path <# Resolve the path from the specified base and child location. #> `
             $RepositoryRoot `
             "docs"
 
     $testScripts =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-ChildItem `
                 -LiteralPath $docsRoot `
                 -Filter "Test-*.ps1" `
                 -File |
             Sort-Object FullName
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if (@($testScripts).Length -eq 0) { # Check the stated validation precondition.
         throw "README compatibility extraction: no docs/Test-*.ps1 scripts were found." # Stop before proceeding with invalid or incomplete inputs.
@@ -363,7 +363,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
         # containing the exact README.md literal is inspected; string literals
         # occurring after README.md within that same CommandAst are preserved.
         $commands =
-            @(
+            @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 $ast.FindAll(
                     {
                         param($node)
@@ -373,11 +373,11 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                             [System.Management.Automation.Language.CommandAst])
                     },
                     $true)
-            )
+            ) # Finish collecting the inputs for the next operation.
 
         foreach ($command in $commands) {
             $stringNodes =
-                @(
+                @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $command.FindAll(
                         {
                             param($node)
@@ -392,10 +392,10 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                     Sort-Object {
                         $_.Extent.StartOffset
                     }
-                )
+                ) # Finish collecting the inputs for the next operation.
 
             $readmeNodes =
-                @(
+                @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                     $stringNodes |
                     Where-Object {
                         [string]::Equals(
@@ -403,7 +403,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                             "README.md",
                             [System.StringComparison]::OrdinalIgnoreCase)
                     }
-                )
+                ) # Finish collecting the inputs for the next operation.
 
             if (@($readmeNodes).Length -eq 0) {
                 continue
@@ -429,7 +429,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                         $value)) {
 
                     continue
-                }
+                } # Complete the actions selected by whether the required text is present.
 
                 $requirements +=
                     $value
@@ -440,7 +440,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
         # assumption and may still be useful if a validator later stores
         # per-file requirements in a hashtable keyed by README.md.
         $hashtables =
-            @(
+            @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 $ast.FindAll(
                     {
                         param($node)
@@ -450,7 +450,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                             [System.Management.Automation.Language.HashtableAst])
                     },
                     $true)
-            )
+            ) # Finish collecting the inputs for the next operation.
 
         foreach ($hashtable in $hashtables) {
             foreach ($pair in $hashtable.KeyValuePairs) {
@@ -481,7 +481,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                 }
 
                 $stringNodes =
-                    @(
+                    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                         $pair.Item2.FindAll(
                             {
                                 param($node)
@@ -496,7 +496,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                         Sort-Object {
                             $_.Extent.StartOffset
                         }
-                    )
+                    ) # Finish collecting the inputs for the next operation.
 
                 foreach ($stringNode in $stringNodes) {
                     $value =
@@ -506,7 +506,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) {
                             $value)) {
 
                         continue
-                    }
+                    } # Complete the actions selected by whether the required text is present.
 
                     $requirements +=
                         $value
@@ -551,7 +551,7 @@ function New-ScientificComponentCard([object]$Component) {
 }
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $Root `
         "docs\algorithm-catalog.json"
 
@@ -561,14 +561,14 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $algorithms =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $families =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.families
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($algorithms).Length -ne 155) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -583,7 +583,7 @@ if (@($families).Length -ne 8) { # Check the stated validation precondition.
 } # Continue only if this validation guard passes.
 
 $familyOrder =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "swarm-intelligence",
         "evolutionary-methods",
         "trajectory-based-methods",
@@ -592,12 +592,12 @@ $familyOrder =
         "other-metaheuristics",
         "hyper-heuristics",
         "matheuristics-exact-repair"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $familyById =
     @{}
 
-foreach ($family in $families) {
+foreach ($family in $families) { # Process the current scientific family before advancing the input collection.
     $familyId =
         [string]$family.id
 
@@ -611,7 +611,7 @@ foreach ($family in $families) {
 
     $familyById[$familyId] =
         $family
-}
+} # Complete the work for the current scientific family before moving to the next item.
 
 foreach ($familyId in $familyOrder) {
     if (-not $familyById.ContainsKey(
@@ -626,7 +626,7 @@ foreach ($familyId in $familyOrder) {
 $algorithmById =
     @{}
 
-foreach ($algorithm in $algorithms) {
+foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
     $algorithmId =
         [string]$algorithm.id
 
@@ -646,7 +646,7 @@ foreach ($algorithm in $algorithms) {
 
     $algorithmById[$algorithmId] =
         $algorithm
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $familyCounts =
     @{}
@@ -656,7 +656,7 @@ $totalByFamily =
 
 foreach ($familyId in $familyOrder) {
     $count =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $algorithms |
             Where-Object {
                 [string]$_.category -eq
@@ -681,7 +681,7 @@ if ($totalByFamily -ne
 } # Continue only if this validation guard passes.
 
 $multiobjective =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             ([string]$_.sourcePath).IndexOf(
@@ -691,10 +691,10 @@ $multiobjective =
                 "ParetoMin",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $manyObjective =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $multiobjective |
         Where-Object {
             (
@@ -707,20 +707,20 @@ $manyObjective =
                 "many-objective",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $constrained =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             ([string]$_.sourcePath).IndexOf(
                 "/Constraints/",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $multimodal =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             ([string]$_.sourcePath).IndexOf(
@@ -733,61 +733,61 @@ $multimodal =
                 "multi-extremal",
                 [System.StringComparison]::OrdinalIgnoreCase) -ge 0
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $hyperHeuristics =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             [string]$_.category -eq
             "hyper-heuristics"
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $matheuristics =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             [string]$_.category -eq
             "matheuristics-exact-repair"
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $composed =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             [bool]$_.requiresComposition
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $direct =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $algorithms |
         Where-Object {
             -not [bool]$_.requiresComposition
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $historicalReadmeRequirements =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-HistoricalReadmeRequirements `
             -RepositoryRoot $Root
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($historicalReadmeRequirements).Length -eq 0) { # Check the stated validation precondition.
     throw "README generator: no historical README requirements were extracted from docs/Test-*.ps1." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 $knownThresholdRequirements =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         "threshold-accepting-dueck-scheuer-1990",
         "components/threshold-accepting-schedules.html"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
     $knownThresholdMatches =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $historicalReadmeRequirements |
             Where-Object {
                 [string]::Equals(
@@ -795,7 +795,7 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
                     $knownThresholdRequirement,
                     [System.StringComparison]::Ordinal)
             }
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if (@($knownThresholdMatches).Length -ne 1) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -805,7 +805,7 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) {
 }
 
 $scientificComponents =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         [pscustomobject]@{
             Title = "CMA-ES Components"
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/cma-es-components.html"
@@ -901,8 +901,8 @@ $scientificComponents =
             Url = "https://lemoine-or.github.io/MetaheuristicsPlatform/components/advanced-adaptive-large-neighborhood-search-components.html"
             Summary = "Pair-coupled roulette, alpha-UCB learning, Threshold Accepting and Record-to-Record composition."
             Code = "alns.advanced.*"
-        }
-    )
+        } # Finish the mapping of field names to values before publishing this record or option set.
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($scientificComponents).Length -ne 16) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -916,11 +916,11 @@ $builder =
 Add-Line $builder '<p align="center">'
 Add-Line $builder '  <img src="docs/assets/metaheuristicsplatform-logo.svg" alt="MetaheuristicsPlatform" width="680">'
 Add-Line $builder '</p>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<p align="center">'
 Add-Line $builder '  <strong>Research-grade C# / .NET metaheuristics for single-objective, multi-objective, many-objective, constrained and multimodal optimization.</strong>'
 Add-Line $builder '</p>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<p align="center">'
 Add-Line $builder '  <a href="https://github.com/Lemoine-OR/MetaheuristicsPlatform/actions/workflows/build.yml"><img alt="Build and Test" src="https://github.com/Lemoine-OR/MetaheuristicsPlatform/actions/workflows/build.yml/badge.svg"></a>'
 Add-Line $builder '  <a href="https://github.com/Lemoine-OR/MetaheuristicsPlatform/actions/workflows/documentation.yml"><img alt="Documentation" src="https://github.com/Lemoine-OR/MetaheuristicsPlatform/actions/workflows/documentation.yml/badge.svg"></a>'
@@ -931,7 +931,7 @@ Add-Line $builder '  <img alt="155 algorithms" src="https://img.shields.io/badge
 Add-Line $builder '  <img alt="8 families" src="https://img.shields.io/badge/taxonomy-8%20families-0B7285">'
 Add-Line $builder '  <img alt="Multi-objective" src="https://img.shields.io/badge/optimization-multi--objective%20%7C%20many--objective-6F42C1">'
 Add-Line $builder '</p>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<p align="center">'
 Add-Line $builder '  <a href="https://lemoine-or.github.io/MetaheuristicsPlatform/"><strong>Documentation</strong></a>'
 Add-Line $builder '   | '
@@ -945,11 +945,11 @@ Add-Line $builder '  <a href="https://lemoine-or.github.io/MetaheuristicsPlatfor
 Add-Line $builder '   | '
 Add-Line $builder '  <a href="https://github.com/Lemoine-OR/MetaheuristicsPlatform/releases/latest"><strong>Latest release</strong></a>'
 Add-Line $builder '</p>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '---'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'MetaheuristicsPlatform is a scientific optimization library built around one reusable lifecycle, deterministic random-stream ownership, stable catalog IDs, explicit literature provenance and machine-checked documentation parity.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 Add-TwoColumnTextRow `
     -Builder $builder `
@@ -982,7 +982,7 @@ Add-TwoColumnTextRow `
     )
 
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder (
     '<p align="center"><strong>' +
     @($algorithms).Length +
@@ -995,9 +995,9 @@ Add-Line $builder (
     ' trajectory methods  |  ' +
     @($families).Length +
     ' scientific families</strong></p>')
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Optimization capabilities'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 
 Add-TwoColumnTextRow `
@@ -1047,30 +1047,30 @@ Add-TwoColumnTextRow `
     )
 
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Multi-objective and many-objective optimization'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'Multi-objective optimization is a first-class part of the catalog, not an extension hidden behind the single-objective API. The platform includes Pareto ranking, archives, decomposition, reference directions/vectors, hypervolume/indicator selection and multi-objective particle swarms.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 
 $moLeft =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $multiobjective |
         Where-Object {
             [string]$_.category -eq
             "evolutionary-methods"
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 $moRight =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $multiobjective |
         Where-Object {
             [string]$_.category -eq
             "swarm-intelligence"
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 Add-Line $builder '<tr>'
 Add-Line $builder '<td width="50%" valign="top"><strong>Evolutionary / decomposition / indicator methods</strong><br><sub>'
@@ -1085,9 +1085,9 @@ Add-CompactLinks `
 Add-Line $builder '</sub></td>'
 Add-Line $builder '</tr>'
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Constraint handling and multimodal optimization'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 Add-Line $builder '<tr>'
 Add-Line $builder '<td width="50%" valign="top"><strong>Constraint handling</strong><br><sub>'
@@ -1102,9 +1102,9 @@ Add-CompactLinks `
 Add-Line $builder '</sub></td>'
 Add-Line $builder '</tr>'
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Hyper-heuristics and matheuristics'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 Add-Line $builder '<tr>'
 Add-Line $builder '<td width="50%" valign="top"><strong>Hyper-heuristics / adaptive operator selection</strong><br><sub>'
@@ -1119,11 +1119,11 @@ Add-CompactLinks `
 Add-Line $builder '</sub></td>'
 Add-Line $builder '</tr>'
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Complete scientific taxonomy'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'The canonical catalog currently contains all eight scientific families below. Counts are generated directly from `docs/algorithm-catalog.json`.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 
 for ($index = 0;
@@ -1173,9 +1173,9 @@ for ($index = 0;
 }
 
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Why MetaheuristicsPlatform?'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>'
 
 Add-TwoColumnTextRow `
@@ -1189,70 +1189,70 @@ Add-TwoColumnTextRow `
     -Right '<strong>Reproducible engineering</strong><br><sub>Build, tests, documentation parity, reference-grade checks, versioned documentation, release artifacts and canonical SHA-256 evidence are automated.</sub>'
 
 Add-Line $builder '</table>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## v1.0 stability contract'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'Version 1.0.0 established the stable Semantic Versioning baseline for the public API and scientific catalog. The 155 existing algorithm identities and 8 family identities remain frozen as compatibility baselines; compatible 1.x releases may add capabilities but must preserve every v1 baseline signature and scientific mapping.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Start in 30 seconds'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'For a parameterless built-in method, use its stable factory ID:'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '```csharp'
 Add-Line $builder 'using MetaheuristicsPlatform.Algorithms.ArtificialBeeColony;'
 Add-Line $builder 'using MetaheuristicsPlatform.Catalog;'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'ArtificialBeeColonyOptimizer algorithm ='
 Add-Line $builder '    MetaheuristicFactory.Create<ArtificialBeeColonyOptimizer>('
 Add-Line $builder '        MetaheuristicAlgorithmIds.ArtificialBeeColony);'
 Add-Line $builder '```'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'For a composed generic method, register the typed composition once under its stable ID:'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '```csharp'
 Add-Line $builder 'MetaheuristicFactory.Register('
 Add-Line $builder '    MetaheuristicAlgorithmIds.SimulatedAnnealing,'
 Add-Line $builder '    () => configuredSimulatedAnnealing,'
 Add-Line $builder '    replace: true);'
 Add-Line $builder '```'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '> **New to the library?** Open the [Getting Started guide](https://lemoine-or.github.io/MetaheuristicsPlatform/api/getting_started.html).'
 Add-Line $builder '> **Looking for a method?** Browse the complete two-column scientific catalog below.'
 Add-Line $builder '> **Need reproducibility?** Use stable IDs, deterministic seeds, reference-grade manifests and versioned releases.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Build and validate'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '```powershell'
 Add-Line $builder '.\build\Build-Validated.ps1'
 Add-Line $builder '```'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'The validated build restores, compiles, runs the .NET test suite, verifies documentation/catalog parity, checks this generated README contract and enforces the frozen v1 compatibility baseline.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Documentation and scientific provenance'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '- [Versioned project documentation](https://lemoine-or.github.io/MetaheuristicsPlatform/)'
 Add-Line $builder '- [Getting Started](https://lemoine-or.github.io/MetaheuristicsPlatform/api/getting_started.html)'
 Add-Line $builder '- [Latest GitHub release](https://github.com/Lemoine-OR/MetaheuristicsPlatform/releases/latest)'
 Add-Line $builder '- `docs/algorithm-catalog.json` is the canonical machine-readable scientific catalog.'
 Add-Line $builder '- `CITATION.cff` provides software citation metadata; individual algorithm pages preserve the original scientific references and DOI metadata.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Keywords and discoverability'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '**Keywords:** metaheuristics  |  operations research  |  optimization  |  combinatorial optimization  |  continuous optimization  |  global optimization  |  multi-objective optimization  |  multiobjective optimization  |  many-objective optimization  |  Pareto optimization  |  evolutionary computation  |  genetic algorithms  |  differential evolution  |  CMA-ES  |  swarm intelligence  |  particle swarm optimization  |  ant colony optimization  |  simulated annealing  |  threshold accepting  |  tabu search  |  local search  |  iterated local search  |  variable neighborhood search  |  VNS  |  large neighborhood search  |  LNS  |  adaptive large neighborhood search  |  ALNS  |  GRASP  |  scatter search  |  memetic algorithms  |  multimodal optimization  |  niching  |  constraint handling  |  hyper-heuristics  |  adaptive operator selection  |  matheuristics  |  mathematical programming  |  mixed-integer programming  |  MIP  |  exact repair  |  reproducible optimization  |  scientific software  |  C#  |  .NET.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## License'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'MetaheuristicsPlatform is released under the MIT License. When using a scientific algorithm, cite both the software and the original paper associated with that algorithm.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<p align="center"><sub>MetaheuristicsPlatform  |  scientific metaheuristics for .NET  |  stable IDs  |  reproducible releases  |  literature-backed documentation</sub></p>'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## All algorithms'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder (
     'The catalog below contains all ' +
     @($algorithms).Length +
     ' public algorithms. Every title opens dedicated scientific documentation; every card exposes the stable catalog ID, implementation class, factory mode and DOI. The catalog is generated deterministically from `docs/algorithm-catalog.json`.')
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<!-- PROFESSIONAL-ALGORITHM-CATALOG-BEGIN -->'
 
 foreach ($familyId in $familyOrder) {
@@ -1260,15 +1260,15 @@ foreach ($familyId in $familyOrder) {
         $familyById[$familyId]
 
     $familyAlgorithms =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $algorithms |
             Where-Object {
                 [string]$_.category -eq
                 $familyId
             }
-        )
+        ) # Finish collecting the inputs for the next operation.
 
-    Add-Line $builder
+    Add-Line $builder # Separate generated documentation sections with an empty line.
     Add-Line $builder (
         "### " +
         [string]$family.name +
@@ -1277,7 +1277,7 @@ foreach ($familyId in $familyOrder) {
         ")"
     )
 
-    Add-Line $builder
+    Add-Line $builder # Separate generated documentation sections with an empty line.
 
     Add-AlgorithmTable `
         -Builder $builder `
@@ -1285,13 +1285,13 @@ foreach ($familyId in $familyOrder) {
 }
 
 Add-Line $builder '<!-- PROFESSIONAL-ALGORITHM-CATALOG-END -->'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<!-- HISTORICAL-README-COMPATIBILITY-PLACEHOLDER -->'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Scientific components'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder 'The scientific component catalogs validated throughout the pre-v1 history remain first-class documentation resources. They are retained in the same strict two-column visual system as the algorithm catalog.'
-Add-Line $builder
+Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<!-- SCIENTIFIC-COMPONENT-CATALOG-BEGIN -->'
 Add-Line $builder '<table>'
 
@@ -1356,7 +1356,7 @@ if (@($missingHistoricalRequirements).Length -ne 0) {
     foreach ($requirement in @(
         $missingHistoricalRequirements |
         Sort-Object -Unique
-    )) {
+    )) { # Finish collecting the input list before processing its entries.
         if ($requirement.IndexOf(
                 "`r",
                 [System.StringComparison]::Ordinal) -ge 0 -or
@@ -1393,9 +1393,9 @@ $content =
 # emit trailing spaces/tabs, and the exact historical quality validator is
 # invoked independently by Test-ProfessionalReadme before Build-Validated.
 $contentLines =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $content -split "`r?`n"
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 for ($lineIndex = 0;
      $lineIndex -lt @($contentLines).Length;
@@ -1474,7 +1474,7 @@ foreach ($qualityLinkedTitle in @(
     "CMA-ES Components",
     "Advanced Ant Colony Optimization",
     "Memetic Algorithm Components"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $qualityLinkedPattern =
         '<a\s+href="[^"]+"><strong>' +
         [regex]::Escape($qualityLinkedTitle) +
@@ -1496,7 +1496,7 @@ foreach ($qualityMarker in @(
     ("{0} evolutionary methods" -f [int]$familyCounts["evolutionary-methods"]),
     ("{0} trajectory methods" -f [int]$familyCounts["trajectory-based-methods"]),
     "artificial-bee-colony-karaboga-basturk-2007"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($content.IndexOf(
             $qualityMarker,
             [System.StringComparison]::Ordinal) -lt 0) {
@@ -1534,7 +1534,7 @@ Write-Host (
     "README GENERATOR QUALITY PREFLIGHT GREEN: exact historical structure, 155 clickable algorithm identities, five mandatory clickable titles, dynamic counts, zero trailing whitespace and final Scientific components section are all satisfied.") -ForegroundColor Green
 
 $readmePath =
-    Join-Path `
+    Join-Path <# Resolve the path from the specified base and child location. #> `
         $Root `
         "README.md"
 

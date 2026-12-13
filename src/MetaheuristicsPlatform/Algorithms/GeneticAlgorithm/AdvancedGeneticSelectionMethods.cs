@@ -37,22 +37,22 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
         int[] ranked =
             GeneticSelectionUtilities.RankBestFirst(
-                population,
-                sense);
+                population, // Pass the parent population to RankBestFirst.
+                sense); // Pass the objective direction to RankBestFirst.
 
         int eligible =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 (int)Math.Ceiling(
                     population.Count * SelectedFraction));
 
         return ranked[random.NextInt32(eligible)];
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up TruncationGeneticParentSelectionMethod.
 
 /// <summary>
@@ -90,7 +90,7 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
         if (population.Count == 1)
@@ -98,17 +98,17 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
 
         int[] ranked =
             GeneticSelectionUtilities.RankBestFirst(
-                population,
-                sense);
+                population, // Pass the parent population to RankBestFirst.
+                sense); // Pass the objective direction to RankBestFirst.
 
-        double[] weights =
-            new double[population.Count];
+        double[] weights = // Allocate storage for the configured weight data before filling its entries.
+            new double[population.Count]; // Allocate the array that will hold the configured weight data.
 
         for (int rank = 0;
              rank < weights.Length;
              rank++)
         { // Process the current item selected by the rank index.
-            weights[rank] =
+            weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
                 SelectivePressure -
                 (2.0 * (SelectivePressure - 1.0) * rank /
                  (weights.Length - 1));
@@ -116,11 +116,11 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
 
         int rankedIndex =
             GeneticSelectionUtilities.SampleWeights(
-                weights,
+                weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
 
         return ranked[rankedIndex];
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up LinearRankingGeneticParentSelectionMethod.
 
 /// <summary>
@@ -153,32 +153,32 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
         int[] ranked =
             GeneticSelectionUtilities.RankBestFirst(
-                population,
-                sense);
+                population, // Pass the parent population to RankBestFirst.
+                sense); // Pass the objective direction to RankBestFirst.
 
-        double[] weights =
-            new double[population.Count];
+        double[] weights = // Allocate storage for the configured weight data before filling its entries.
+            new double[population.Count]; // Allocate the array that will hold the configured weight data.
 
         for (int rank = 0;
              rank < weights.Length;
              rank++)
         { // Process the current item selected by the rank index.
-            weights[rank] =
+            weights[rank] = // Write the indexed entry from the configured weight data into its indexed slot.
                 Math.Exp(-Decay * rank);
         } // Finish the current indexed update before advancing rank.
 
         int rankedIndex =
             GeneticSelectionUtilities.SampleWeights(
-                weights,
+                weights, // Use the configured weight data when determining the next selection.
                 random); // Continue sampling from the stream supplied by the caller.
 
         return ranked[rankedIndex];
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up ExponentialRankingGeneticParentSelectionMethod.
 
 /// <summary>
@@ -210,20 +210,20 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         GeneticSelectionUtilities.ValidatePopulation(population, random);
 
-        double[] weights =
-            new double[population.Count];
+        double[] weights = // Allocate storage for the configured weight data before filling its entries.
+            new double[population.Count]; // Allocate the array that will hold the configured weight data.
 
         for (int index = 0;
              index < population.Count;
              index++)
         { // Process the current item selected by the index index.
-            double weight =
-                _weightSelector(
-                    population[index],
-                    sense);
+            double weight = // Compute the configured weight data once for the operations that follow.
+                _weightSelector( // Compute the configured weight data using the operation and inputs below.
+                    population[index], // Use the indexed entry from the parent population when determining the next selection.
+                    sense); // Use the objective direction when determining the next selection.
 
             if (!double.IsFinite(weight) || weight < 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -231,13 +231,13 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
                     "Fitness-proportionate selection requires finite non-negative explicit weights.");
             } // Keep the validation failure inside the guard condition.
 
-            weights[index] = weight;
+            weights[index] = weight; // Write the indexed entry from the configured weight data into its indexed slot.
         } // Finish the current indexed update before advancing index.
 
         return GeneticSelectionUtilities.SampleWeights(
-            weights,
+            weights, // Use the configured weight data when determining the next selection.
             random); // Continue sampling from the stream supplied by the caller.
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up ExplicitFitnessProportionateGeneticParentSelectionMethod.
 
 internal static class GeneticSelectionUtilities
@@ -261,13 +261,13 @@ internal static class GeneticSelectionUtilities
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     {
-        int[] indices =
-            Enumerable
+        int[] indices = // Compute the selected indices once for the operations that follow.
+            Enumerable // Compute the selected indices using the operation and inputs below.
                 .Range(0, population.Count)
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Array.Sort(
-            indices,
+            indices, // Pass the selected indices to Sort.
             (left, right) =>
             {
                 double leftObjective =
@@ -284,20 +284,20 @@ internal static class GeneticSelectionUtilities
                 return left.CompareTo(right);
             });
 
-        return indices;
+        return indices; // Return the selected indices to the caller.
     }
 
     public static int SampleWeights(
         IReadOnlyList<double> weights,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Draw the values required by the sampling operation.
-        double total = 0.0;
+        double total = 0.0; // Initialize the running sum before accumulating contributions.
 
         for (int index = 0;
              index < weights.Count;
              index++)
         { // Process the current item selected by the index index.
-            double weight = weights[index];
+            double weight = weights[index]; // Read the configured weight data from the relevant indexed position.
 
             if (!double.IsFinite(weight) || weight < 0.0)
             { // Reject values that fail the numeric validity check before further arithmetic.
@@ -305,7 +305,7 @@ internal static class GeneticSelectionUtilities
                     "Selection weights must be finite and non-negative.");
             } // Keep the validation failure inside the guard condition.
 
-            total += weight;
+            total += weight; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing index.
 
         if (!double.IsFinite(total) || total <= 0.0)
@@ -315,7 +315,7 @@ internal static class GeneticSelectionUtilities
         } // Keep the validation failure inside the guard condition.
 
         double threshold =
-            random.NextDouble() * total;
+            random.NextDouble() * total; // Compute the decision threshold using the operation and inputs below.
 
         double cumulative = 0.0;
         int lastPositive = -1;
@@ -324,9 +324,9 @@ internal static class GeneticSelectionUtilities
              index < weights.Count;
              index++)
         { // Process the current item selected by the index index.
-            double weight = weights[index];
+            double weight = weights[index]; // Read the configured weight data from the relevant indexed position.
 
-            if (weight > 0.0)
+            if (weight > 0.0) // Proceed on this path only with a positive value for the configured weight data.
                 lastPositive = index;
 
             cumulative += weight;

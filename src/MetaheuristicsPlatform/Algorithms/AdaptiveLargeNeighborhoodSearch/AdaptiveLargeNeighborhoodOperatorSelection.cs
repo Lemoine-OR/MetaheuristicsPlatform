@@ -107,7 +107,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         return new Session(
             destroyOperatorCount,
             repairOperatorCount,
-            parameters);
+            parameters); // Pass the method-specific settings to Session.
     } // Finish construction before returning the requested component or value.
 
     private sealed class Session :
@@ -126,7 +126,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             int repairOperatorCount,
             AdaptiveLargeNeighborhoodSearchParameters parameters)
         { // Establish the initial state of Session.
-            _parameters =
+            _parameters = // Update the method-specific settings for the current search step.
                 parameters;
 
             _destroyWeights =
@@ -160,10 +160,10 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         public AdaptiveLargeNeighborhoodOperatorSelection Select(
             IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
             int iteration)
-        {
+        { // Keep the selection criteria and candidate bookkeeping local to this decision.
             ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
-            if (iteration <= 0)
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             int destroyIndex =
@@ -181,7 +181,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 repairIndex,
                 _destroyWeights[destroyIndex],
                 _repairWeights[repairIndex]);
-        }
+        } // Return the selected item or outcome before the caller applies the next update.
 
         public void RecordOutcome(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
@@ -202,8 +202,8 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
 
         public void CompleteIteration(
             int iteration)
-        {
-            if (iteration <= 0)
+        { // Resolve the final state and accounting for this operation.
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             if ((iteration % _parameters.SegmentLength) != 0)
@@ -222,13 +222,13 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 _parameters.ReactionFactor);
 
             SegmentUpdateCount++;
-        }
+        } // Finish publication of this operation's outcome.
 
         public AdaptiveLargeNeighborhoodOperatorSelection GetCurrentSelectionMetrics(
             in AdaptiveLargeNeighborhoodOperatorSelection selection,
             int iteration)
-        {
-            if (iteration <= 0)
+        { // Resolve the requested value from the available inputs and state.
+            if (iteration <= 0) // Handle the case where the current iteration index has no positive value.
                 throw new ArgumentOutOfRangeException(nameof(iteration));
 
             return new AdaptiveLargeNeighborhoodOperatorSelection(
@@ -236,7 +236,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                 selection.RepairIndex,
                 _destroyWeights[selection.DestroyIndex],
                 _repairWeights[selection.RepairIndex]);
-        }
+        } // End the lookup after resolving the requested value or its failure path.
 
         private static double[] CreateUniform(
             int length,
@@ -260,7 +260,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
         { // Keep the intermediate state for Update local to this update.
             for (int i = 0; i < weights.Length; i++) // Visit each element of weights in index order.
             { // Process the current item selected by the i index.
-                weights[i] =
+                weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                     AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(
                         weights[i],
                         scores[i],

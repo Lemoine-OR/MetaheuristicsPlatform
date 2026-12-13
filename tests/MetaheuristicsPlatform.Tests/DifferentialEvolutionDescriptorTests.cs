@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shar
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class DifferentialEvolutionDescriptorTests
+public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for DifferentialEvolutionDescriptorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Descriptor_ClassifiesDeAsEvolutionaryPopulationMethod()
@@ -38,8 +38,8 @@ public sealed class DifferentialEvolutionDescriptorTests
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.
-            reference =>
-                reference.Doi ==
+            reference => // Match scientific reference evidence using the predicate that follows.
+                reference.Doi == // Compare the recorded DOI against the publication identifier expected by this test.
                 "10.1023/A:1008202821328");
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for DifferentialEvolutionDescriptorTests.

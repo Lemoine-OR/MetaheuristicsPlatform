@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Dynamics;
 internal sealed class PsoBoundsCache // Cached array form of immutable continuous bounds for parallel kernels.
 { // Keep the implementation and owned state for PsoBoundsCache within this type.
     internal PsoBoundsCache(
-        IBoundedContinuousSearchSpace searchSpace)
+        IBoundedContinuousSearchSpace searchSpace) // Use the bounds and dimension from the supplied continuous representation.
     { // Establish the initial state of PsoBoundsCache.
         Lower = searchSpace.LowerBounds.ToArray();
         Upper = searchSpace.UpperBounds.ToArray();

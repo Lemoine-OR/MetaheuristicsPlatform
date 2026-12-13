@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class RestartIteratedLocalSearchTests
+public sealed class RestartIteratedLocalSearchTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for RestartIteratedLocalSearchTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void MultiStartRetainsBestSolutionAcrossIndependentStarts()
@@ -15,11 +15,11 @@ public sealed class RestartIteratedLocalSearchTests
             generator,
             new IdentityLocalSearch());
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(5),
             new MultiStartLocalSearchParameters { MaximumStarts = 3 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(5, result.BestSolution);
@@ -36,17 +36,17 @@ public sealed class RestartIteratedLocalSearchTests
             new TwoBasinLocalSearch(),
             new DelegateSolutionPerturbation<int>(
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
-                    solution += 6));
+                    solution += 6)); // Accumulate this contribution in the solution representation.
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(10),
             new IteratedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumIterations = 1,
+                MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                 Acceptance = NeighborhoodAcceptanceKind.ImprovingOnly
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
@@ -64,15 +64,15 @@ public sealed class RestartIteratedLocalSearchTests
                 static (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) =>
                     solution = 0));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(10),
             new IteratedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
-                MaximumIterations = 1,
+                MaximumIterations = 1, // Bound the number of search updates this fixture can run.
                 Acceptance = NeighborhoodAcceptanceKind.Always
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
-            new MaxEvaluationsStoppingCriterion(100),
+            new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.Equal(10, result.BestSolution);
@@ -83,16 +83,16 @@ public sealed class RestartIteratedLocalSearchTests
     public void RestartAndIlsParametersRejectInvalidValues()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new MultiStartLocalSearchParameters { MaximumStarts = 0 }.Validate());
+            new MultiStartLocalSearchParameters { MaximumStarts = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new IteratedLocalSearchParameters { MaximumIterations = 0 }.Validate());
+            new IteratedLocalSearchParameters { MaximumIterations = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             new IteratedLocalSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 Acceptance = (NeighborhoodAcceptanceKind)999
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -154,30 +154,30 @@ public sealed class RestartIteratedLocalSearchTests
         { // Assemble the fixture supplied by Create.
             int index = Math.Min(_index, _values.Length - 1);
             _index++;
-            return _values[index];
+            return _values[index]; // Return the indexed entry from the coordinate values to the caller.
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
     } // End the fixture scope for SequenceGenerator.
 
     private sealed class IdentityLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for IdentityLocalSearch together.
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
             new(
                 currentFitness,
                 acceptedMoves: 0,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));
     } // End the fixture scope for IdentityLocalSearch.
 
     private sealed class TwoBasinLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for TwoBasinLocalSearch together.
         public LocalSearchProcedureResult Improve(
-            ref int solution,
-            double currentFitness,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
+            double currentFitness, // Receive the recorded score of the current candidate before proposing an update.
             OptimizationContext<int> context,
             ISolutionCloner<int> solutionCloner,
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
@@ -186,18 +186,18 @@ public sealed class RestartIteratedLocalSearchTests
             if (solution == localOptimum)
             {
                 return new LocalSearchProcedureResult(
-                    currentFitness,
+                    currentFitness, // Pass the current fitness to LocalSearchProcedureResult.
                     0,
-                    localOptimum: true,
+                    localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                     StoppingDecision.Continue("LocalOptimum"));
             }
 
-            solution = localOptimum;
-            double fitness = context.Evaluate(solution);
+            solution = localOptimum; // Update the solution representation for the current search step.
+            double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
             return new LocalSearchProcedureResult(
-                fitness,
+                fitness, // Pass the fitness data to LocalSearchProcedureResult.
                 1,
-                localOptimum: true,
+                localOptimum: true, // Supply the fixture's local-optimum flag to the returned procedure result.
                 StoppingDecision.Continue("LocalOptimum"));
         }
     } // End the fixture scope for TwoBasinLocalSearch.

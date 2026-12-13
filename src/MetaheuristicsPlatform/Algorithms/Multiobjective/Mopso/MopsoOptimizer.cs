@@ -37,26 +37,26 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         ArgumentNullException.ThrowIfNull(problem); // Require a problem to supply the objective and its optimization direction.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed);
+        IRandomSource random = MultiobjectiveToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream once for the operations that follow.
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int dimension = problem.SearchSpace.Dimension; // Read the representation dimension from the configured search space.
         List<MoCandidate> swarm = MultiobjectiveToolkit.Initialize(problem, parameters.SwarmSize, random, ref evaluations);
-        List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList();
+        List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList(); // Compute the particle's historical best state once for the operations that follow.
         List<MoCandidate> archive = new();
         foreach (MoCandidate candidate in swarm)
             MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
         foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension];
-        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++)
+        for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             for (int i = 0; i < swarm.Count; i++)
             { // Process the current item selected by the i index.
                 MoCandidate leader = MultiobjectiveToolkit.SelectAdaptiveGridLeader(
-                    archive, parameters.GridDivisions, problem.ObjectiveSenses, random);
+                    archive, parameters.GridDivisions, problem.ObjectiveSenses, random); // Use the donor or solution archive when determining the next selection.
                 double[] velocity = swarm[i].Velocity!;
-                for (int coordinate = 0; coordinate < dimension; coordinate++)
+                for (int coordinate = 0; coordinate < dimension; coordinate++) // Index this pass using the number of decision coordinates as its boundary.
                 { // Process the current item selected by the coordinate index.
-                    velocity[coordinate] =
+                    velocity[coordinate] = // Write the indexed entry from the particle velocity data into its indexed slot.
                         parameters.InertiaWeight * velocity[coordinate] +
                         random.NextDouble() * (personalBest[i].Position[coordinate] - swarm[i].Position[coordinate]) +
                         random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]);
@@ -65,20 +65,20 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                 Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate);
                 ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace);
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(
-                    problem, (double[])swarm[i].Position.Clone(), ref evaluations);
+                    problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
                 evaluated.Velocity = velocity;
                 swarm[i] = evaluated;
                 int comparison = ParetoDominance.Compare(
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses);
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5))
-                    personalBest[i] = MultiobjectiveToolkit.Clone(evaluated);
+                    personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
                 MultiobjectiveToolkit.InsertGridArchive(
-                    archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
+                    archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Pass the donor or solution archive to InsertGridArchive.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing iteration.
         return new MultiobjectiveOptimizationResult(
             MultiobjectiveToolkit.ResultFront(archive, problem.ObjectiveSenses),
-            evaluations, parameters.MaximumIterations, seed);
+            evaluations, parameters.MaximumIterations, seed); // Pass the objective-evaluation count to MultiobjectiveOptimizationResult.
     } // End the run after its result or stopping path has been resolved.
     private static void Mutate(
         double[] position,
@@ -111,12 +111,12 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
             if (position[coordinate] < lower[coordinate])
             {
                 position[coordinate] = lower[coordinate];
-                velocity[coordinate] = -velocity[coordinate];
+                velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             }
             else if (position[coordinate] > upper[coordinate])
             {
                 position[coordinate] = upper[coordinate];
-                velocity[coordinate] = -velocity[coordinate];
+                velocity[coordinate] = -velocity[coordinate]; // Write the indexed entry from the particle velocity data into its indexed slot.
             }
         } // Finish the current indexed update before advancing coordinate.
     }

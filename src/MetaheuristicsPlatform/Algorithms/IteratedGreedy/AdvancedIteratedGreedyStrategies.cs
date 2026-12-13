@@ -46,12 +46,12 @@ public sealed class FixedIteratedGreedyDestructionSizePolicy :
     /// <returns>The number of components selected for destruction.</returns>
     public int SelectDestructionSize( // Selects the number of components to remove at the current search step.
         in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         if (context.BaseDestructionSize <= 0)
             throw new InvalidOperationException("The base destruction size must be positive.");
 
         return context.BaseDestructionSize;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up FixedIteratedGreedyDestructionSizePolicy.
 
 /// <summary>
@@ -106,7 +106,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
     /// <returns>The number of components selected for destruction.</returns>
     public int SelectDestructionSize( // Selects the number of components to remove at the current search step.
         in IteratedGreedyDestructionSizeContext context) // Search state used by this operation.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         if (context.ConsecutiveNonImprovingIterations < 0)
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(context),
@@ -123,7 +123,7 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         return (int)Math.Min(
             MaximumDestructionSize,
             requested);
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 } // End the scope of the members that make up StagnationEscalatingIteratedGreedyDestructionSizePolicy.
 
 /// <summary>Improves the partial candidate after destruction and before reconstruction.</summary>
@@ -196,7 +196,7 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
         _improvement(
             ref partialSolution,
             in removedComponents,
-            problem,
-            random,
+            problem, // Pass the problem definition to _improvement.
+            random, // Pass the caller's random stream to _improvement.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 } // End the scope of the members that make up DelegateIteratedGreedyPartialSolutionImprovement.

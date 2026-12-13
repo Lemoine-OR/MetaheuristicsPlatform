@@ -39,7 +39,7 @@ foreach ($relative in @(
     "docs\Build-LargeNeighborhoodSearchDocumentation.ps1",
     "docs\pages\components\large-neighborhood-search-components.md",
     "docs\pages\algorithms\large-neighborhood-search-shaw-1998.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Large Neighborhood Search validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -85,7 +85,7 @@ $references =
 foreach ($doi in @(
     "10.1007/3-540-49481-2_30",
     "10.1007/978-1-4419-1665-5_13"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -122,13 +122,13 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "large-neighborhood-search-shaw-1998"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Large Neighborhood Search validation: public catalog identity is missing or duplicated." # Fail when the result count does not meet the contract.
@@ -152,12 +152,12 @@ if ([int]$components.implementedCount -ne 3 -or
 } # Continue only if this validation guard passes.
 
 $ids =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $components.entries |
         ForEach-Object {
             [string]$_.id
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 foreach ($id in @(
     "lns.destroy.operator",
@@ -166,11 +166,11 @@ foreach ($id in @(
     "lns.destroy.shaw-related-removal",
     "lns.repair.constraint-lds",
     "lns.adaptive.operator-selection"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "Large Neighborhood Search validation: component '$id' is missing." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\large-neighborhood-search-shaw-1998.md"
@@ -187,6 +187,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Large Neighborhood Search validation passed: generic destroy/repair composition, strict acceptance, exact incomplete-cycle accounting and ALNS separation." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

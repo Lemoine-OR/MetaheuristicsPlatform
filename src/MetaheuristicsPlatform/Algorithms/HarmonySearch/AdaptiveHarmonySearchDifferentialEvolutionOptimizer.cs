@@ -6,7 +6,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>Implements Adaptive Harmony Search with Differential Evolution for the platform.</summary>
 /// <remarks>Catalog applicability: Bounded continuous derivative-free minimization.</remarks>
@@ -61,26 +61,26 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
 
         if (problem.Sense != OptimizationSense.Minimize)
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "Published aHSDE learning/improvement equations are implemented for minimization.");
         } // Continue into the operation only when the guard permits it.
 
         if (problem is not ISpanContinuousOptimizationProblem continuousProblem) // Require the bounded continuous span contract before using its representation-specific path.
         { // Stop at the input or state boundary when the preceding guard fails.
-            throw new NotSupportedException(
+            throw new NotSupportedException( // Reject an operation outside the contract supported by this implementation.
                 "aHSDE requires ISpanContinuousOptimizationProblem.");
         } // Continue into the operation only when the guard permits it.
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
         int maximumHms =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 parameters.MinimumHarmonyMemorySize,
                 parameters.MaximumHarmonyMemorySizePerDimension * dimension);
 
         int initialHms = Math.Max(parameters.HarmonyMemorySize, maximumHms);
         double[][] memory = new double[initialHms][];
-        double[] fitness = new double[initialHms];
+        double[] fitness = new double[initialHms]; // Allocate storage for the fitness data before filling its entries.
         for (int i = 0; i < initialHms; i++)
         { // Process the current item selected by the i index.
             memory[i] = new double[dimension];
@@ -89,11 +89,11 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<double[]>(
                 Descriptor,
-                problem,
-                solutionCloner,
-                stoppingCriterion,
-                options,
-                callback,
+                problem, // Pass the problem definition to OptimizationContext<double[]>.
+                solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+                stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+                options, // Pass the configured execution controls to OptimizationContext<double[]>.
+                callback, // Pass the progress observer to OptimizationContext<double[]>.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         HarmonySearchState state =
@@ -114,7 +114,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         for (int i = 0; i < initialHms; i++)
         { // Process the current item selected by the i index.
             searchSpace.Sample(context.Random, memory[i]);
-            fitness[i] = context.Evaluate(memory[i], state);
+            fitness[i] = context.Evaluate(memory[i], state); // Write the indexed entry from the fitness data into its indexed slot.
             RequireFiniteObjective(fitness[i]);
             nfe++;
 
@@ -134,7 +134,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         var successfulPar = new List<double>();
         var successfulF = new List<double>();
         var successfulDelta = new List<double>();
-        double[] candidate = new double[dimension];
+        double[] candidate = new double[dimension]; // Allocate storage for the candidate solution before filling its entries.
 
         for (int improvisation = 1;
              improvisation <= parameters.MaximumImprovisations &&
@@ -148,7 +148,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             double scale = ClampAdaptiveSample(
                 NextGaussian(context.Random, fMean, 0.1));
 
-            int best = FindBestIndex(fitness, activeHms);
+            int best = FindBestIndex(fitness, activeHms); // Compute the best solution retained so far once for the operations that follow.
             int worst = FindWorstIndex(fitness, activeHms);
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -161,22 +161,22 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
                     PitchAdjustmentRate: par,
                     PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth,
-                    MemoryBestFitness: fitness[best],
-                    MemoryWorstFitness: fitness[worst]);
+                    MemoryBestFitness: fitness[best], // Capture the indexed entry from the fitness data in the state snapshot.
+                    MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
             Improvise(
                 memory,
                 activeHms,
-                candidate,
-                best,
+                candidate, // Pass the candidate solution to Improvise.
+                best, // Pass the best solution retained so far to Improvise.
                 parameters.HarmonyMemoryConsiderationRate,
                 par,
                 scale,
                 parameters.PitchAdjustmentBandwidth,
-                searchSpace,
+                searchSpace, // Pass the search-space representation and bounds to Improvise.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            double candidateFitness = context.Evaluate(candidate, state);
+            double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
             RequireFiniteObjective(candidateFitness);
             nfe++;
 
@@ -186,7 +186,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             if (replaced)
             {
                 candidate.AsSpan().CopyTo(memory[worst]);
-                fitness[worst] = candidateFitness;
+                fitness[worst] = candidateFitness; // Write the indexed entry from the fitness data into its indexed slot.
                 successfulPar.Add(par);
                 successfulF.Add(scale);
                 successfulDelta.Add(oldWorst - candidateFitness);
@@ -222,12 +222,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 if (remove != last)
                 {
                     memory[remove] = memory[last];
-                    fitness[remove] = fitness[last];
+                    fitness[remove] = fitness[last]; // Load the indexed entry from the fitness data from the selected buffer position.
                 }
                 activeHms--;
             } // Return to the condition before attempting another pass.
 
-            best = FindBestIndex(fitness, activeHms);
+            best = FindBestIndex(fitness, activeHms); // Update the best solution retained so far for the current search step.
             worst = FindWorstIndex(fitness, activeHms);
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -240,8 +240,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     HarmonyMemoryConsiderationRate: parameters.HarmonyMemoryConsiderationRate,
                     PitchAdjustmentRate: par,
                     PitchAdjustmentBandwidth: parameters.PitchAdjustmentBandwidth,
-                    MemoryBestFitness: fitness[best],
-                    MemoryWorstFitness: fitness[worst]);
+                    MemoryBestFitness: fitness[best], // Capture the indexed entry from the fitness data in the state snapshot.
+                    MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
             context.CompleteIteration(fitness[best], state);
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -267,7 +267,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         double par,
         double scale,
         double bandwidth,
-        IBoundedContinuousSearchSpace searchSpace,
+        IBoundedContinuousSearchSpace searchSpace, // Use the bounds and dimension from the supplied continuous representation.
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     {
         ReadOnlySpan<double> lower = searchSpace.LowerBounds;
@@ -279,13 +279,13 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         { // Process the current item selected by the i index.
             if (random.NextDouble() < hmcr)
             {
-                candidate[i] =
+                candidate[i] = // Load the indexed entry from the candidate solution from the selected buffer position.
                     memory[random.NextInt32(activeHms)][i];
 
                 if (random.NextDouble() < par)
                 {
                     // Zhao et al. (2020), DE/best/2-based pitch adjustment.
-                    candidate[i] =
+                    candidate[i] = // Write the indexed entry from the candidate solution into its indexed slot.
                         memory[bestIndex][i] +
                         scale *
                         ((memory[r[0]][i] - memory[r[1]][i]) +
@@ -295,8 +295,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             }
             else
             { // Handle the complementary case after the preceding condition failed.
-                candidate[i] =
-                    lower[i] +
+                candidate[i] = // Write the indexed entry from the candidate solution into its indexed slot.
+                    lower[i] + // Include the indexed entry from the lower bound as an additive contribution.
                     random.NextDouble() * (upper[i] - lower[i]);
             }
         } // Finish the current indexed update before advancing i.
@@ -307,7 +307,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     private static int[] SelectFourDistinct(
         int count,
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         if (count < 5)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -320,7 +320,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             int value;
             bool duplicate;
             do
-            {
+            { // Attempt the work before checking whether another pass is needed.
                 value = random.NextInt32(count);
                 duplicate = false;
                 for (int j = 0; j < i; j++)
@@ -331,12 +331,12 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                         break;
                     }
                 } // Finish the current indexed update before advancing j.
-            }
+            } // Evaluate the continuation rule after completing this attempt.
             while (duplicate);
             result[i] = value;
         } // Finish the current indexed update before advancing i.
         return result;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 
     private static double NextGaussian(
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
@@ -393,10 +393,10 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int index = 0;
         for (int i = 1; i < count; i++)
         { // Process the current item selected by the i index.
-            if (values[i] < values[index])
-            {
+            if (values[i] < values[index]) // Take the update path when the indexed entry from the coordinate values is below the indexed entry from the coordinate values.
+            { // Take the update path when the indexed entry from the coordinate values is below the indexed entry from the coordinate values.
                 index = i;
-            }
+            } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
         return index;
     }
@@ -406,17 +406,17 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int index = 0;
         for (int i = 1; i < count; i++)
         { // Process the current item selected by the i index.
-            if (values[i] > values[index])
-            {
+            if (values[i] > values[index]) // Take the update path when the indexed entry from the coordinate values exceeds the indexed entry from the coordinate values.
+            { // Take the update path when the indexed entry from the coordinate values exceeds the indexed entry from the coordinate values.
                 index = i;
-            }
+            } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing i.
         return index;
     }
 
     private static void RequireFiniteObjective(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                 "aHSDE requires finite objective values.");

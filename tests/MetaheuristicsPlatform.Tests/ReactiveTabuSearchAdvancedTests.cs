@@ -4,11 +4,11 @@ using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory 
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class ReactiveTabuSearchAdvancedTests
+public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for ReactiveTabuSearchAdvancedTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void RepetitionMemoryTreatsFirstVisitAsNew()
@@ -161,7 +161,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             6.0, // Supply the expected value from the fixture's contract.
             policy.MovingAverageCycleLength, // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -288,28 +288,28 @@ public sealed class ReactiveTabuSearchAdvancedTests
     public void ReactiveParametersRejectInvalidTenureBounds()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new ReactiveTabuSearchParameters
+            () => new ReactiveTabuSearchParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
                 InitialTabuTenure = 5,
                 MinimumTabuTenure = 1,
                 MaximumTabuTenure = 4
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveParametersRejectInvalidFeedbackFactors()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new ReactiveTabuSearchParameters
+            () => new ReactiveTabuSearchParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
                 TenureIncreaseFactor = 1.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
-            () => new ReactiveTabuSearchParameters
+            () => new ReactiveTabuSearchParameters // Defer the invalid call until the assertion can observe its exception.
             { // Supply the configuration values before the constructed object is used.
                 TenureDecreaseFactor = 1.0
-            }.Validate());
+            }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -329,8 +329,8 @@ public sealed class ReactiveTabuSearchAdvancedTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveComponentCatalogResolvesCanonicalTenureId()
     { // Set up the input and exercise the contract under test.
-        TabuSearchComponentDescriptor descriptor =
-            TabuSearchComponentCatalog.GetRequired(
+        TabuSearchComponentDescriptor descriptor = // Compute the implementation descriptor once for the operations that follow.
+            TabuSearchComponentCatalog.GetRequired( // Compute the implementation descriptor using the operation and inputs below.
                 TabuSearchComponentIds.ReactiveTenure);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -357,7 +357,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void ReactiveDescriptorIsAdaptiveMemoryBasedTrajectoryMethod()
     { // Set up the input and exercise the contract under test.
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new CountingMoveOperator(),
                 new NeverTabuMemory<int>());
@@ -381,18 +381,18 @@ public sealed class ReactiveTabuSearchAdvancedTests
         var moveOperator =
             new CountingMoveOperator();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 moveOperator,
                 new NeverTabuMemory<int>());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new QuadraticProblem(target: 2),
                 new ReactiveTabuSearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     DiversificationRepetitionThreshold = 100
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(1),
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -410,18 +410,18 @@ public sealed class ReactiveTabuSearchAdvancedTests
         var moveOperator =
             new CountingMoveOperator();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 moveOperator,
                 new NeverTabuMemory<int>());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new QuadraticProblem(target: 2),
                 new ReactiveTabuSearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     DiversificationRepetitionThreshold = 100
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxEvaluationsStoppingCriterion(2),
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -448,7 +448,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                     }
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new CountingMoveOperator(),
                 new NeverTabuMemory<int>());
@@ -458,7 +458,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             new ReactiveTabuSearchParameters
             { // Supply the configuration values before the constructed object is used.
                 DiversificationRepetitionThreshold = 100
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
             callback: callback, // Forward the observer for the optimization lifecycle.
@@ -476,7 +476,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         var moveOperator =
             new CountingMoveOperator();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             new ReactiveTabuSearchOptimizer<
                 int,
                 StepMove,
@@ -493,13 +493,13 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 deltaEvaluator: null,
                 memoryFactory: _ => new NeverTabuMemory<int>());
 
-        OptimizationResult<int> result =
-            optimizer.Optimize(
+        OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
+            optimizer.Optimize( // Exercise the configured search through its usual entry point.
                 new QuadraticProblem(target: 2),
                 new ReactiveTabuSearchParameters
                 { // Supply the configuration values before the constructed object is used.
                     DiversificationRepetitionThreshold = 100
-                },
+                }, // Keep the completed fixture settings together as one input.
                 new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
                 new MaxIterationsStoppingCriterion(1),
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -525,7 +525,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                     }
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new CountingMoveOperator(),
                 new NeverTabuMemory<int>(),
@@ -538,7 +538,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             { // Supply the configuration values before the constructed object is used.
                 InitialTabuTenure = 1,
                 DiversificationRepetitionThreshold = 100
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(2),
             callback: callback, // Forward the observer for the optimization lifecycle.
@@ -567,7 +567,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                     }
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new CountingMoveOperator(),
                 new NeverTabuMemory<int>(),
@@ -581,7 +581,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                 DiversificationRepetitionThreshold = 1,
                 DiversificationCycleMultiplier = 1.0,
                 MaximumDiversificationMoves = 10
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(3),
             options: new OptimizationOptions { Seed = 123UL },
@@ -611,7 +611,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
                     }
                 });
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 new CountingMoveOperator(),
                 new NeverTabuMemory<int>(),
@@ -624,7 +624,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             { // Supply the configuration values before the constructed object is used.
                 IntensificationAfterIterationsWithoutImprovement = 1,
                 DiversificationRepetitionThreshold = 100
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(1),
             callback: callback, // Forward the observer for the optimization lifecycle.
@@ -638,7 +638,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             finalState.Value.CurrentObjective, // Read the observed result to compare against the expectation.
-            precision: 12);
+            precision: 12); // Use this decimal precision when comparing the expected floating-point values.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -647,7 +647,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
         var moveOperator =
             new CountingMoveOperator();
 
-        var optimizer =
+        var optimizer = // Prepare the concrete optimizer used by this fixture.
             CreateOptimizer(
                 moveOperator,
                 new NeverTabuMemory<int>(),
@@ -660,7 +660,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
             { // Supply the configuration values before the constructed object is used.
                 FrequencyPenaltyWeight = 10.0,
                 DiversificationRepetitionThreshold = 100
-            },
+            }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxIterationsStoppingCriterion(3),
             cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
@@ -751,26 +751,26 @@ public sealed class ReactiveTabuSearchAdvancedTests
         public int LastAppliedDelta { get; private set; }
 
         public int CaptureUndo(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) =>
             solution;
 
         public void Apply(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in StepMove move)
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++;
             LastAppliedDelta = move.Delta;
-            solution += move.Delta;
-        }
+            solution += move.Delta; // Accumulate this contribution in the solution representation.
+        } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
-            ref int solution,
+            ref int solution, // Permit the fixture operation to update the integer solution in place.
             in StepMove move,
             in int undo)
         {
             UndoCount++;
-            solution = undo;
+            solution = undo; // Update the solution representation for the current search step.
         }
     } // End the fixture scope for CountingMoveOperator.
 
@@ -781,12 +781,12 @@ public sealed class ReactiveTabuSearchAdvancedTests
             int>
     { // Keep scenario setup and checks for LineAttributeProvider together.
         public int GetCandidateAttribute(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) =>
-            solution + move.Delta;
+            solution + move.Delta; // Include the solution representation as an additive contribution.
 
         public int GetAttributeToForbid(
-            in int solution,
+            in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) =>
             solution;
     } // End the fixture scope for LineAttributeProvider.
@@ -798,7 +798,7 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         public QuadraticProblem(int target)
         { // Establish the initial state of QuadraticProblem.
-            _target = target;
+            _target = target; // Update the target candidate index for the current search step.
         } // Complete QuadraticProblem construction after its initialization steps.
 
         public OptimizationSense Sense =>
@@ -828,24 +828,24 @@ public sealed class ReactiveTabuSearchAdvancedTests
 
         public QuadraticDeltaEvaluator(int target)
         { // Establish the initial state of QuadraticDeltaEvaluator.
-            _target = target;
+            _target = target; // Update the target candidate index for the current search step.
         } // Complete QuadraticDeltaEvaluator construction after its initialization steps.
 
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
             out double candidateObjective)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             int candidate =
-                solution + move.Delta;
+                solution + move.Delta; // Include the solution representation as an additive contribution.
 
-            candidateObjective =
+            candidateObjective = // Update the proposed candidate objective for the current search step.
                 (candidate - _target) *
                 (double)(candidate - _target);
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDeltaEvaluator.
 
     private sealed class AbsoluteValueDeltaEvaluator :
@@ -854,16 +854,16 @@ public sealed class ReactiveTabuSearchAdvancedTests
             StepMove>
     { // Keep scenario setup and checks for AbsoluteValueDeltaEvaluator together.
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
             out double candidateObjective)
-        {
-            candidateObjective =
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = // Update the proposed candidate objective for the current search step.
                 Math.Abs(solution + move.Delta);
 
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for AbsoluteValueDeltaEvaluator.
 
     private sealed class NeverTabuMemory<T> :

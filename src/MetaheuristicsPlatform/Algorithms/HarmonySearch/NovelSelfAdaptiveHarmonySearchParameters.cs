@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>Defines the settings passed to the Novel Self Adaptive Harmony Search implementation.</summary>
 public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicParameters
@@ -25,13 +25,13 @@ public sealed class NovelSelfAdaptiveHarmonySearchParameters : IMetaheuristicPar
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The rate used to consider harmony memory.</returns>
     public static double GetHarmonyMemoryConsiderationRate(int dimension) // Resolves the dimension-dependent memory consideration rate.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (dimension <= 0) // Reject a representation with no usable decision coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(dimension));
         } // Continue into the operation only when the guard permits it.
         return 1.0 - (1.0 / (dimension + 1.0));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

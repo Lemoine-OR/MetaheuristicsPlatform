@@ -34,7 +34,7 @@ public static class ComprehensiveLearningPsoSchedule // Provides the learning sc
         double initialWeight, // The inertia weight at the beginning of the schedule.
         double finalWeight) // The inertia weight at the end of the schedule.
     {
-        if (maximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(maximumIterations));
+        if (maximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(maximumIterations)); // Handle the case where the iteration limit has no positive value.
         double progress = Math.Clamp((double)completedIterations / maximumIterations, 0.0, 1.0);
         return initialWeight + (finalWeight - initialWeight) * progress;
     }

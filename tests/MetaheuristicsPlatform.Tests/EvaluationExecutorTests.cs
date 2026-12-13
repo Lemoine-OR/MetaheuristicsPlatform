@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationExecutorTests
+public sealed class EvaluationExecutorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationExecutorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void SequentialEvaluation_VisitsEveryCandidateOnce()
@@ -16,11 +16,11 @@ public sealed class EvaluationExecutorTests
                 true,
                 EvaluationCostHint.Light,
                 EvaluationVariabilityHint.Uniform),
-            new EvaluationExecutionOptions
+            new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
-                Mode =
+                Mode = // Select the behavior branch that this fixture is intended to exercise.
                     EvaluationExecutionMode.Sequential
-            },
+            }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             {
                 for (int i = start; i < end; i++)
@@ -48,12 +48,12 @@ public sealed class EvaluationExecutorTests
                 true,
                 EvaluationCostHint.Heavy,
                 EvaluationVariabilityHint.High),
-            new EvaluationExecutionOptions
+            new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
-                Mode =
+                Mode = // Select the behavior branch that this fixture is intended to exercise.
                     EvaluationExecutionMode.Parallel,
                 MaxDegreeOfParallelism = 4
-            },
+            }, // Keep the completed fixture settings together as one input.
             (start, end) =>
             {
                 for (int i = start; i < end; i++)

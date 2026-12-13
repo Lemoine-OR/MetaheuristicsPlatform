@@ -7,23 +7,23 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class GeneralMipFeasibilityPumpOptimizerBenchmarks
+public class GeneralMipFeasibilityPumpOptimizerBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for GeneralMipFeasibilityPumpOptimizerBenchmarks together.
     private readonly BenchmarkDomain _domain = new();
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double Optimize() // Run the configured optimizer as the workload measured by the benchmark.
-    {
-        return new GeneralMipFeasibilityPumpOptimizer()
+    { // Enter the measured operation after fixture setup.
+        return new GeneralMipFeasibilityPumpOptimizer() // Return the best recorded objective to the caller.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 _domain,
                 new GeneralMipFeasibilityPumpParameters(),
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
-                })
+                }) // Keep the completed fixture settings together as one input.
             .BestObjective;
-    }
+    } // Finish the measurement workload after returning its observable result.
 
 
     private sealed class BenchmarkDomain :

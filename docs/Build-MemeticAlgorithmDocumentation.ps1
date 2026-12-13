@@ -19,9 +19,9 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
 
 function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $Path
-    if ($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Path $directory -Force | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $Path,
@@ -43,7 +43,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $cards = # Accumulate rendered cards before composing the page.
     New-Object System.Collections.Generic.List[string]
 
-foreach ($entry in @($catalog.entries)) {
+foreach ($entry in @($catalog.entries)) { # Process the current catalog entry before advancing the input collection.
     $status = [string]$entry.status
 
     $badge =
@@ -76,7 +76,7 @@ $formulaHtml
 "@
 
     $cards.Add($card)
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $page = @"
 <!doctype html>
@@ -126,7 +126,7 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 
 Write-Utf8 `
-    (Join-Path $componentDirectory "memetic-algorithm-components.html") `
+    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> `
     $page
 
 $catalogTarget =
@@ -178,7 +178,7 @@ if (-not $homeHtml.Contains(
             "`n" + $card)
 
     Write-Utf8 $homePath $homeHtml
-}
+} # Complete the actions selected by the expected content check.
 
 $algorithmPath =
     Join-Path $Site "algorithms\memetic-algorithm-moscato-1989.html"
@@ -209,4 +209,4 @@ if (-not $algorithmHtml.Contains(
             $componentLink)
 
     Write-Utf8 $algorithmPath $algorithmHtml
-}
+} # Complete the actions selected by the expected content check.

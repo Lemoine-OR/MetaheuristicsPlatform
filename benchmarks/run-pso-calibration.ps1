@@ -45,13 +45,13 @@ try {
             @("*PsoSocialTopologyCalibrationBenchmarks*")
         }
         "All" {
-            @(
+            @( # Collect these pipeline results as an explicit array, including empty and single-item results.
                 "*PsoParallelCalibrationBenchmarks*",
                 "*PsoParallelCrossoverBenchmarks*",
                 "*PsoParallelShapeSensitivityBenchmarks*",
                 "*PsoObjectiveCostCalibrationBenchmarks*",
                 "*PsoSocialTopologyCalibrationBenchmarks*"
-            )
+            ) # Finish collecting the inputs for the next operation.
         }
     }
 
@@ -73,13 +73,13 @@ try {
 
     $artifactRoot = Join-Path $root "BenchmarkDotNet.Artifacts"
 
-    if (Test-Path $artifactRoot) {
-        Copy-Item `
+    if (Test-Path $artifactRoot) { # Choose this path based on the path existence check.
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
             $artifactRoot `
-            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") `
+            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> `
             -Recurse `
             -Force
-    }
+    } # Complete the actions selected by the path existence check.
 
     $dotnetSdk = (& dotnet --version | Select-Object -First 1).Trim()
 
@@ -95,7 +95,7 @@ try {
 
     $machineInfo |
         Set-Content `
-            (Join-Path $reportRoot "machine-info.txt") `
+            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> `
             -Encoding utf8
 
     Write-Host ""

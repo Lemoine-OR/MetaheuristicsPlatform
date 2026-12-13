@@ -49,15 +49,15 @@ public sealed class OptimizationContext<TSolution>
         IOptimizationCallback<TSolution>? callback = null,
         CancellationToken cancellationToken = default) // Allow callers to request cancellation without requiring a token for normal runs.
     { // Establish the initial state of OptimizationContext.
-        _descriptor = descriptor ?? throw new ArgumentNullException(nameof(descriptor));
-        _problem = problem ?? throw new ArgumentNullException(nameof(problem));
-        _solutionCloner = solutionCloner ?? throw new ArgumentNullException(nameof(solutionCloner));
-        _stoppingCriterion = stoppingCriterion ?? throw new ArgumentNullException(nameof(stoppingCriterion));
-        _options = options ?? new OptimizationOptions();
+        _descriptor = descriptor ?? throw new ArgumentNullException(nameof(descriptor)); // Update the implementation descriptor for the current search step.
+        _problem = problem ?? throw new ArgumentNullException(nameof(problem)); // Update the problem definition for the current search step.
+        _solutionCloner = solutionCloner ?? throw new ArgumentNullException(nameof(solutionCloner)); // Update the solution snapshot policy for the current search step.
+        _stoppingCriterion = stoppingCriterion ?? throw new ArgumentNullException(nameof(stoppingCriterion)); // Update the configured stopping policy for the current search step.
+        _options = options ?? new OptimizationOptions(); // Update the configured execution controls for the current search step.
         _options.Validate();
-        _callback = callback;
-        _cancellationToken = cancellationToken;
-        _bestFitness = _problem.Sense.WorstValue();
+        _callback = callback; // Update the progress observer for the current search step.
+        _cancellationToken = cancellationToken; // Update the caller's cancellation signal for the current search step.
+        _bestFitness = _problem.Sense.WorstValue(); // Update the best objective recorded so far for the current search step.
         Random = _options.RandomSourceFactory.Create(_options.Seed)
             ?? throw new InvalidOperationException("The random-source factory returned null.");
     } // Complete OptimizationContext construction after its initialization steps.
@@ -112,19 +112,19 @@ public sealed class OptimizationContext<TSolution>
     { // Keep the evaluation state and temporary results scoped to this call.
         EnsureRunning();
 
-        double fitness = _problem.Evaluate(solution);
+        double fitness = _problem.Evaluate(solution); // Compute the fitness data once for the operations that follow.
         _evaluations++;
 
         Emit(
             OptimizationCallbackEvents.EvaluationCompleted,
             OptimizationEventKind.EvaluationCompleted,
-            fitness,
+            fitness, // Pass the fitness data to Emit.
             algorithmData);
 
         if (!_hasBestSolution || _problem.Sense.IsBetter(fitness, _bestFitness))
-        {
-            _bestFitness = fitness;
-            _bestSolution = _solutionCloner.Clone(solution);
+        { // Enter the replacement path only for a better objective under the configured sense.
+            _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
+            _bestSolution = _solutionCloner.Clone(solution); // Update the best solution retained so far for the current search step.
             _hasBestSolution = true;
             _lastImprovementIteration = _iteration;
             _lastImprovementEvaluation = _evaluations;
@@ -134,11 +134,11 @@ public sealed class OptimizationContext<TSolution>
             Emit(
                 OptimizationCallbackEvents.BestImproved,
                 OptimizationEventKind.BestImproved,
-                fitness,
+                fitness, // Pass the fitness data to Emit.
                 algorithmData);
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
-        return fitness;
+        return fitness; // Return the fitness data to the caller.
     } // Finish this evaluation path before returning control to the caller.
 
     /// <summary>
@@ -151,8 +151,8 @@ public sealed class OptimizationContext<TSolution>
 
         return !_hasBestSolution ||
             _problem.Sense.IsBetter(
-                fitness,
-                _bestFitness);
+                fitness, // Pass the fitness data to IsBetter.
+                _bestFitness); // Pass the best objective recorded so far to IsBetter.
     }
 
     /// <summary>
@@ -178,7 +178,7 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.EvaluationCompleted,
             OptimizationEventKind.EvaluationCompleted,
-            fitness,
+            fitness, // Pass the fitness data to Emit.
             algorithmData);
     }
 
@@ -198,16 +198,16 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.EvaluationCompleted,
             OptimizationEventKind.EvaluationCompleted,
-            fitness,
+            fitness, // Pass the fitness data to Emit.
             algorithmData);
 
         if (!_hasBestSolution ||
             _problem.Sense.IsBetter(
-                fitness,
-                _bestFitness))
-        {
-            _bestFitness = fitness;
-            _bestSolution =
+                fitness, // Pass the fitness data to IsBetter.
+                _bestFitness)) // Pass the best objective recorded so far to IsBetter.
+        { // Enter the replacement path only for a better objective under the configured sense.
+            _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
+            _bestSolution = // Update the best solution retained so far for the current search step.
                 _solutionCloner.Clone(solution);
             _hasBestSolution = true;
             _lastImprovementIteration =
@@ -221,9 +221,9 @@ public sealed class OptimizationContext<TSolution>
             Emit(
                 OptimizationCallbackEvents.BestImproved,
                 OptimizationEventKind.BestImproved,
-                fitness,
+                fitness, // Pass the fitness data to Emit.
                 algorithmData);
-        }
+        } // Keep the improvement update within the successful comparison branch.
     }
     /// <summary>
     /// Registers an externally evaluated candidate whose solution object is already
@@ -242,16 +242,16 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.EvaluationCompleted,
             OptimizationEventKind.EvaluationCompleted,
-            fitness,
+            fitness, // Pass the fitness data to Emit.
             algorithmData);
 
         if (!_hasBestSolution ||
             _problem.Sense.IsBetter(
-                fitness,
-                _bestFitness))
-        {
-            _bestFitness = fitness;
-            _bestSolution = ownedSnapshot;
+                fitness, // Pass the fitness data to IsBetter.
+                _bestFitness)) // Pass the best objective recorded so far to IsBetter.
+        { // Enter the replacement path only for a better objective under the configured sense.
+            _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
+            _bestSolution = ownedSnapshot; // Update the best solution retained so far for the current search step.
             _hasBestSolution = true;
             _lastImprovementIteration =
                 _iteration;
@@ -264,9 +264,9 @@ public sealed class OptimizationContext<TSolution>
             Emit(
                 OptimizationCallbackEvents.BestImproved,
                 OptimizationEventKind.BestImproved,
-                fitness,
+                fitness, // Pass the fitness data to Emit.
                 algorithmData);
-        }
+        } // Keep the improvement update within the successful comparison branch.
     }
     /// <summary>
     /// Registers an externally computed candidate objective as a probe evaluation without
@@ -285,10 +285,10 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.EvaluationCompleted,
             OptimizationEventKind.EvaluationCompleted,
-            fitness,
+            fitness, // Pass the fitness data to Emit.
             algorithmData);
 
-        return _evaluations;
+        return _evaluations; // Return the objective-evaluation count to the caller.
     }
 
     /// <summary>
@@ -310,12 +310,12 @@ public sealed class OptimizationContext<TSolution>
 
         if (_hasBestSolution &&
             !_problem.Sense.IsBetter(fitness, _bestFitness))
-        {
+        { // Enter the replacement path only for a better objective under the configured sense.
             return;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
-        _bestFitness = fitness;
-        _bestSolution = ownedSnapshot;
+        _bestFitness = fitness; // Update the best objective recorded so far for the current search step.
+        _bestSolution = ownedSnapshot; // Update the best solution retained so far for the current search step.
         _hasBestSolution = true;
         _lastImprovementIteration = _iteration;
         _lastImprovementEvaluation = evaluationIndex;
@@ -325,12 +325,12 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.BestImproved,
             OptimizationEventKind.BestImproved,
-            fitness,
+            fitness, // Pass the fitness data to Emit.
             algorithmData);
     }
     /// <summary>Marks one algorithm iteration as completed.</summary>
     public void CompleteIteration(double? currentFitness = null, object? algorithmState = null) // Marks one algorithm iteration as completed.
-    {
+    { // Resolve the final state and accounting for this operation.
         EnsureRunning();
 
         _iteration++;
@@ -341,10 +341,10 @@ public sealed class OptimizationContext<TSolution>
             Emit(
                 OptimizationCallbackEvents.IterationCompleted,
                 OptimizationEventKind.IterationCompleted,
-                currentFitness,
+                currentFitness, // Pass the current fitness to Emit.
                 algorithmState);
         }
-    }
+    } // Finish publication of this operation's outcome.
 
     /// <summary>
     /// Evaluates cancellation and the configured stopping criterion.
@@ -375,7 +375,7 @@ public sealed class OptimizationContext<TSolution>
 
     /// <summary>Completes the lifecycle and creates the common result.</summary>
     public OptimizationResult<TSolution> Complete(StoppingDecision stopDecision, object? algorithmData = null) // Completes the lifecycle and creates the common result.
-    {
+    { // Resolve the final state and accounting for this operation.
         EnsureRunning();
 
         if (!stopDecision.ShouldStop)
@@ -395,7 +395,7 @@ public sealed class OptimizationContext<TSolution>
         Emit(
             OptimizationCallbackEvents.Completed,
             OptimizationEventKind.Completed,
-            _bestFitness,
+            _bestFitness, // Pass the best objective recorded so far to Emit.
             algorithmData);
 
         return new OptimizationResult<TSolution>
@@ -407,15 +407,15 @@ public sealed class OptimizationContext<TSolution>
             Seed = _options.Seed,
             RandomSourceId = _options.RandomSourceFactory.Id,
             Statistics = new OptimizationRunStatistics(
-                _iteration,
-                _evaluations,
+                _iteration, // Pass the current iteration index to OptimizationRunStatistics.
+                _evaluations, // Pass the objective-evaluation count to OptimizationRunStatistics.
                 _improvementCount,
                 Elapsed,
                 _lastImprovementIteration,
                 _lastImprovementEvaluation,
                 _lastImprovementElapsed)
         };
-    }
+    } // Finish publication of this operation's outcome.
 
     private void Emit(
         OptimizationCallbackEvents requiredFlag,

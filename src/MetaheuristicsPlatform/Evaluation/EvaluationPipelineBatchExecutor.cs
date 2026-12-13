@@ -47,7 +47,7 @@ public static class EvaluationPipelineBatchExecutor
             candidates.Length,
             representationDimension,
             pipeline.EvaluationCharacteristics,
-            executionOptions,
+            executionOptions, // Pass the configured execution controls to ForCandidates.
             (start, end) =>
             {
                 for (int candidateIndex = start;
@@ -59,10 +59,10 @@ public static class EvaluationPipelineBatchExecutor
 
                     EvaluationPipelineResult<TSolution> result =
                         pipeline.Evaluate(
-                            ref candidate,
+                            ref candidate, // Supply the candidate solution to the evaluation operation.
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                    fitness[candidateIndex] =
+                    fitness[candidateIndex] = // Write the indexed entry from the fitness data into its indexed slot.
                         result.Fitness;
                 } // Finish the current indexed update before advancing candidateIndex.
             },

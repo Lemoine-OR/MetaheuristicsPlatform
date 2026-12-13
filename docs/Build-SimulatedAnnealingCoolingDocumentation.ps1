@@ -13,9 +13,9 @@ function Html([string]$value) { # Encode data before inserting it into HTML.
 
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $path
-    if ($directory -and -not (Test-Path -LiteralPath $directory)) {
+    if ($directory -and -not (Test-Path -LiteralPath $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $path, # Supply the already resolved file path to the read operation.
@@ -44,14 +44,14 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null
 
-Copy-Item `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> `
     -LiteralPath $catalogPath `
-    -Destination (Join-Path $Site "sa-cooling-catalog.json") `
+    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> `
     -Force
 
 $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 
-foreach ($entry in $entries) {
+foreach ($entry in $entries) { # Process the current catalog entry before advancing the input collection.
     $status =
         if ([string]$entry.availability -eq "implemented") {
             "implemented"
@@ -61,9 +61,9 @@ foreach ($entry in $entries) {
         }
 
     $doi =
-        if ([string]::IsNullOrWhiteSpace([string]$entry.doi)) {
+        if ([string]::IsNullOrWhiteSpace([string]$entry.doi)) { # Choose this path based on whether the required text is present.
             ""
-        }
+        } # Complete the actions selected by whether the required text is present.
         else {
             "<br><strong>DOI:</strong> <code>$(Html ([string]$entry.doi))</code>"
         }
@@ -101,7 +101,7 @@ $(Html ([string]$entry.reference))$doi
 <span class="id">$(Html ([string]$entry.id))</span>
 </div>
 "@)
-}
+} # Complete the work for the current catalog entry before moving to the next item.
 
 $page = @"
 <!doctype html>

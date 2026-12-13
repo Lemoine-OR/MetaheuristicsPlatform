@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Algorithms.DE.Random;
 
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>
 /// Brest et al. self-adaptive control-parameter policy (jDE).
@@ -132,19 +132,19 @@ public sealed class JdeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < activePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             buffers.SetParent(
-                target,
+                target, // Pass the target candidate index to SetParent.
                 in _initialParameters);
 
             buffers.SetTrial(
-                target,
+                target, // Pass the target candidate index to SetTrial.
                 in _initialParameters);
         } // Finish the current indexed update before advancing target.
     } // End initialization after setting up the initial search state.
@@ -162,20 +162,20 @@ public sealed class JdeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(randomStreams);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < context.ActivePopulationSize;
              target++)
         { // Process the current item selected by the target index.
             DeControlParameters parent =
                 buffers.GetParent(
-                    target);
+                    target); // Pass the target candidate index to GetParent.
 
-            var random =
-                randomStreams.Get(
-                    target);
+            var random = // Compute the caller's random stream once for the operations that follow.
+                randomStreams.Get( // Compute the caller's random stream using the operation and inputs below.
+                    target); // Pass the target candidate index to Get.
 
             // Consume the four paper variables in stable order.
             double rand1 =
@@ -210,8 +210,8 @@ public sealed class JdeParameterAdaptationPolicy :
                     trialCr);
 
             buffers.SetTrial(
-                target,
-                in trial);
+                target, // Pass the target candidate index to SetTrial.
+                in trial); // Pass the proposed trial representation to SetTrial.
         } // Finish the current indexed update before advancing target.
     }
 
@@ -223,11 +223,11 @@ public sealed class JdeParameterAdaptationPolicy :
         in DeGenerationAdaptationContext context, // State of the completed generation.
         DeParameterBuffers buffers, // Control-parameter workspace associated with this run.
         ReadOnlySpan<DeSelectionFeedback> feedback) // Selection feedback for the processed targets.
-    {
+    { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers);
 
         ValidateActivePopulation(
-            buffers,
+            buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize);
 
         if (feedback.Length !=
@@ -238,7 +238,7 @@ public sealed class JdeParameterAdaptationPolicy :
                 nameof(feedback));
         } // Continue into the operation only when the guard permits it.
 
-        for (int target = 0;
+        for (int target = 0; // Process one target candidate per pass of this generation loop.
              target < feedback.Length;
              target++)
         { // Process the current item selected by the target index.
@@ -255,10 +255,10 @@ public sealed class JdeParameterAdaptationPolicy :
             if (item.Accepted)
             {
                 buffers.AcceptTrial(
-                    target);
+                    target); // Pass the target candidate index to AcceptTrial.
             }
         } // Finish the current indexed update before advancing target.
-    }
+    } // Finish publication of this operation's outcome.
 
     private static void ValidateProbability(
         double value,

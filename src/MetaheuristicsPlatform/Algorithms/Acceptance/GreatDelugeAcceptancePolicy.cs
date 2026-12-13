@@ -34,10 +34,10 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
             throw new ArgumentOutOfRangeException(nameof(rainSpeed));
 
         double next = sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => WaterLevel - rainSpeed,
             OptimizationSense.Maximize => WaterLevel + rainSpeed,
-            _ => throw new ArgumentOutOfRangeException(nameof(sense))
+            _ => throw new ArgumentOutOfRangeException(nameof(sense)) // Use this fallback for modes that have no more specific branch.
         };
 
         if (!double.IsFinite(next))
@@ -58,10 +58,10 @@ public sealed class GreatDelugeAcceptancePolicy : ITrajectoryAcceptancePolicy
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         return context.Sense switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => context.CandidateObjective <= WaterLevel,
             OptimizationSense.Maximize => context.CandidateObjective >= WaterLevel,
-            _ => throw new ArgumentOutOfRangeException(nameof(context))
+            _ => throw new ArgumentOutOfRangeException(nameof(context)) // Use this fallback for modes that have no more specific branch.
         };
     }
 } // End the scope of the members that make up GreatDelugeAcceptancePolicy.

@@ -49,7 +49,7 @@ public sealed class PraisRibeiroReactiveAlphaController
         _probabilities = new double[alphaValues.Count];
         _means = new double[alphaValues.Count];
         _counts = new long[alphaValues.Count];
-        _sense = sense;
+        _sense = sense; // Update the objective direction for the current search step.
         _probabilityUpdatePeriod = probabilityUpdatePeriod;
 
         double uniform = 1.0 / alphaValues.Count;
@@ -79,7 +79,7 @@ public sealed class PraisRibeiroReactiveAlphaController
             _probabilities[i] = uniform;
         } // Finish the current indexed update before advancing i.
 
-        _bestObjective = sense.WorstValue();
+        _bestObjective = sense.WorstValue(); // Update the best objective recorded so far for the current search step.
     } // Complete PraisRibeiroReactiveAlphaController construction after its initialization steps.
 
     /// <summary>Number of configured discrete alpha values.</summary>
@@ -99,7 +99,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
     /// <summary>Selects an alpha index from the current discrete probability distribution.</summary>
     public int SelectAlphaIndex(IRandomSource random) // Selects an alpha index from the current discrete probability distribution.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
 
         double u = random.NextDouble();
@@ -116,7 +116,7 @@ public sealed class PraisRibeiroReactiveAlphaController
         } // Finish the current indexed update before advancing i.
 
         return _probabilities.Length - 1;
-    }
+    } // Return the selected item or outcome before the caller applies the next update.
 
     /// <summary>
     /// Records the locally improved objective obtained with one alpha value.
@@ -154,12 +154,12 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         if (!_hasBest ||
             _sense.IsBetter(
-                objective,
-                _bestObjective))
-        {
-            _bestObjective = objective;
+                objective, // Pass the objective value to IsBetter.
+                _bestObjective)) // Pass the best objective recorded so far to IsBetter.
+        { // Enter the replacement path only for a better objective under the configured sense.
+            _bestObjective = objective; // Update the best objective recorded so far for the current search step.
             _hasBest = true;
-        }
+        } // Keep the improvement update within the successful comparison branch.
 
         _observations++;
 

@@ -7,11 +7,11 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 $pagePath = Join-Path $Root "docs\pages\reference-grade\cross-family-composition.md"
 $sourcePath = Join-Path $Root "src\MetaheuristicsPlatform\ReferenceGrade\CrossFamilyCompositionContract.cs"
 
-foreach ($path in @($pagePath,$sourcePath)) {
+foreach ($path in @($pagePath,$sourcePath)) { # Process the current source or artifact path before advancing the input collection.
     if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { # Require the resolved input to exist as a file.
         throw "Reference-grade consolidation file missing: $path" # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Complete the work for the current source or artifact path before moving to the next item.
 
 $page = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Load the rendered page with explicit UTF-8 decoding.
 $source = [System.IO.File]::ReadAllText($sourcePath,[System.Text.Encoding]::UTF8)

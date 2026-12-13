@@ -40,7 +40,7 @@ $required = @(
     "docs\Build-CmaEsDocumentation.ps1",
     "docs\pages\components\cma-es-components.md",
     "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $required) {
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
@@ -114,7 +114,7 @@ foreach ($foundationId in @(
     "cma.step-size.csa",
     "cma.covariance.rank-one",
     "cma.covariance.rank-mu"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $foundation =
         @($entries | Where-Object { [string]$_.id -eq $foundationId })
 
@@ -135,11 +135,11 @@ foreach ($id in @(
     "cma.variant.separable",
     "cma.restart.ipop",
     "cma.restart.bipop"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (@($entries | Where-Object { [string]$_.id -eq $id }).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "CMA-ES validation: catalog identity '$id' is missing or duplicated." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
-}
+} # Complete the work for the current stable identifier before moving to the next item.
 
 $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md"
@@ -171,7 +171,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 foreach ($pageRelative in @(
     "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md",
     "docs\pages\components\cma-es-components.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $text = Read-Utf8 $pageRelative
 
     if ([regex]::IsMatch($text, '\\\([^\r\n]*?\\\)')) { # Check the stated validation precondition.
@@ -183,6 +183,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 }
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

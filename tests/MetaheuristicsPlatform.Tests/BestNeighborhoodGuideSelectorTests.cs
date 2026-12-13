@@ -6,19 +6,19 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class BestNeighborhoodGuideSelectorTests
+public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for BestNeighborhoodGuideSelectorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Minimization_SelectsLowestPersonalBestFitness()
     { // Set up the input and exercise the contract under test.
-        PsoSocialContext context = CreateContext(
+        PsoSocialContext context = CreateContext( // Compute the context carrying run state and services once for the operations that follow.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
             new[] { 5.0, 2.0, 7.0 });
 
         int selected =
             BestNeighborhoodGuideSelector.Select(
                 0,
-                context);
+                context); // Use the context carrying run state and services when determining the next selection.
 
         Assert.Equal(1, selected);
     } // End the scenario after all assertions have been evaluated.
@@ -26,14 +26,14 @@ public sealed class BestNeighborhoodGuideSelectorTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void Maximization_SelectsHighestPersonalBestFitness()
     { // Set up the input and exercise the contract under test.
-        PsoSocialContext context = CreateContext(
+        PsoSocialContext context = CreateContext( // Compute the context carrying run state and services once for the operations that follow.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
             new[] { 5.0, 2.0, 7.0 });
 
         int selected =
             BestNeighborhoodGuideSelector.Select(
                 0,
-                context);
+                context); // Use the context carrying run state and services when determining the next selection.
 
         Assert.Equal(2, selected);
     } // End the scenario after all assertions have been evaluated.
@@ -43,18 +43,18 @@ public sealed class BestNeighborhoodGuideSelectorTests
         double[] fitness)
     { // Assemble the fixture supplied by CreateContext.
         double[][] positions =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 1.0 },
             new[] { 2.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest =
-        {
+        { // Initialize array storage in representation order.
             new[] { 0.0 },
             new[] { 1.0 },
             new[] { 2.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         var topology =
             new FullyConnectedTopology(
@@ -65,14 +65,14 @@ public sealed class BestNeighborhoodGuideSelectorTests
                 new PsoTopologyContext(
                     3,
                     0,
-                    sense),
+                    sense), // Pass the objective direction to PsoTopologyContext.
                 new Xoshiro256StarStarRandomSource(1UL));
 
         return new PsoSocialContext(
-            positions,
-            personalBest,
-            fitness,
+            positions, // Pass the particle coordinates to PsoSocialContext.
+            personalBest, // Pass the particle's historical best state to PsoSocialContext.
+            fitness, // Pass the fitness data to PsoSocialContext.
             graph,
-            sense);
+            sense); // Pass the objective direction to PsoSocialContext.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 } // End the fixture scope for BestNeighborhoodGuideSelectorTests.

@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Execution; // Use the common execution options and 
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class EvaluationExecutionPolicyTests
+public sealed class EvaluationExecutionPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for EvaluationExecutionPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void UnsupportedParallelEvaluation_IsAlwaysSequential()

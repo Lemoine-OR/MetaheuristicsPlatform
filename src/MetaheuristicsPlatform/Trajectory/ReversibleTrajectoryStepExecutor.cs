@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Trajectory.Acceptance;
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Trajectory;
 
@@ -58,17 +58,17 @@ public sealed class ReversibleTrajectoryStepExecutor<
     { // Establish the initial state of ReversibleTrajectoryStepExecutor.
         _moveOperator =
             moveOperator ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(moveOperator));
 
         _objectiveEvaluator =
             objectiveEvaluator ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(objectiveEvaluator));
 
         _acceptancePolicy =
             acceptancePolicy ??
-            throw new ArgumentNullException(
+            throw new ArgumentNullException( // Report the missing input before using it in this operation.
                 nameof(acceptancePolicy));
 
         _deltaEvaluator =
@@ -101,28 +101,28 @@ public sealed class ReversibleTrajectoryStepExecutor<
 
         if (_deltaEvaluator is not null &&
             _deltaEvaluator.TryEvaluateCandidateObjective(
-                in solution,
-                currentObjective,
+                in solution, // Pass the solution representation to TryEvaluateCandidateObjective.
+                currentObjective, // Pass the incumbent objective to TryEvaluateCandidateObjective.
                 in move,
                 out double deltaCandidateObjective))
         {
             var deltaContext =
                 new TrajectoryAcceptanceContext(
-                    sense,
-                    iteration,
-                    currentObjective,
+                    sense, // Pass the objective direction to TrajectoryAcceptanceContext.
+                    iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
+                    currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
                     deltaCandidateObjective,
-                    bestObjective);
+                    bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
                 _acceptancePolicy.ShouldAccept(
                     in deltaContext,
-                    random);
+                    random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
             {
                 _moveOperator.Apply(
-                    ref solution,
+                    ref solution, // Pass the solution representation to the update or repair operation.
                     in move);
             }
 
@@ -132,7 +132,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     UsedDeltaEvaluation: true,
                     MoveApplied: accepted,
                     MoveUndone: false,
-                    PreviousObjective:
+                    PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                         currentObjective,
                     CandidateObjective:
                         deltaCandidateObjective,
@@ -146,11 +146,11 @@ public sealed class ReversibleTrajectoryStepExecutor<
 
         TUndo undo =
             _moveOperator.CaptureUndo(
-                in solution,
+                in solution, // Pass the solution representation to CaptureUndo.
                 in move);
 
         _moveOperator.Apply(
-            ref solution,
+            ref solution, // Pass the solution representation to the update or repair operation.
             in move);
 
         bool keepAppliedMove = false;
@@ -160,22 +160,22 @@ public sealed class ReversibleTrajectoryStepExecutor<
         { // Protect this work with the cleanup that follows.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            double candidateObjective =
-                _objectiveEvaluator(
-                    in solution);
+            double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
+                _objectiveEvaluator( // Compute the proposed candidate objective using the operation and inputs below.
+                    in solution); // Pass the solution representation to _objectiveEvaluator.
 
             var fullContext =
                 new TrajectoryAcceptanceContext(
-                    sense,
-                    iteration,
-                    currentObjective,
-                    candidateObjective,
-                    bestObjective);
+                    sense, // Pass the objective direction to TrajectoryAcceptanceContext.
+                    iteration, // Pass the current iteration index to TrajectoryAcceptanceContext.
+                    currentObjective, // Pass the incumbent objective to TrajectoryAcceptanceContext.
+                    candidateObjective, // Pass the proposed candidate objective to TrajectoryAcceptanceContext.
+                    bestObjective); // Pass the best objective recorded so far to TrajectoryAcceptanceContext.
 
             bool accepted =
                 _acceptancePolicy.ShouldAccept(
                     in fullContext,
-                    random);
+                    random); // Pass the caller's random stream to ShouldAccept.
 
             if (accepted)
             {
@@ -185,7 +185,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
             if (!accepted)
             {
                 _moveOperator.Undo(
-                    ref solution,
+                    ref solution, // Pass the solution representation to Undo.
                     in move,
                     in undo);
 
@@ -198,9 +198,9 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     UsedDeltaEvaluation: false,
                     MoveApplied: true,
                     MoveUndone: !accepted,
-                    PreviousObjective:
+                    PreviousObjective: // Pass the incumbent objective to TrajectoryStepResult.
                         currentObjective,
-                    CandidateObjective:
+                    CandidateObjective: // Pass the proposed candidate objective to TrajectoryStepResult.
                         candidateObjective,
                     ResultingObjective:
                         accepted
@@ -215,7 +215,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 !undoAttempted)
             {
                 _moveOperator.Undo(
-                    ref solution,
+                    ref solution, // Pass the solution representation to Undo.
                     in move,
                     in undo);
             }

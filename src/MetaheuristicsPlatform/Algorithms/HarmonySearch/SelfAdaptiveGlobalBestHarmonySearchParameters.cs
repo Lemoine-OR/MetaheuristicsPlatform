@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Parameters of Self-Adaptive Global-best Harmony Search (SGHS)
@@ -117,7 +117,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     public double GetPitchAdjustmentBandwidth( // Returns the SGHS bandwidth for one coordinate.
         int generation,
         double coordinateSpan)
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate();
 
         if (generation < 1 ||
@@ -125,7 +125,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(generation),
-                generation,
+                generation, // Pass the current generation index to ArgumentOutOfRangeException.
                 $"Generation must be in [1,{MaximumImprovisations}].");
         } // Continue into the operation only when the guard permits it.
 
@@ -161,7 +161,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
                MinimumPitchAdjustmentBandwidth) /
               MaximumImprovisations) *
              (2.0 * generation));
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static void ValidateInRange(
         double value,

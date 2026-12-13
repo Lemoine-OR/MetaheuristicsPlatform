@@ -39,19 +39,19 @@ public sealed class NeighborhoodGraph
 
     /// <summary>Gets the sorted neighborhood of one vertex.</summary>
     public ReadOnlySpan<int> GetNeighbors(int node) // Gets the sorted neighborhood of one vertex.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateNode(node);
         int start = _offsets[node];
         int length = _offsets[node + 1] - start;
         return _neighbors.AsSpan(start, length);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Gets the stored neighbor count, including self when present.</summary>
     public int GetNeighborCount(int node) // Gets the stored neighbor count, including self when present.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ValidateNode(node);
         return _offsets[node + 1] - _offsets[node];
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Returns whether an undirected edge exists.</summary>
     public bool ContainsEdge(int from, int to) // Returns whether an undirected edge exists.

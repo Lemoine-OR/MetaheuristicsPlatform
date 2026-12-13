@@ -35,7 +35,7 @@ foreach ($relative in @(
     "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs",
     "benchmarks\MetaheuristicsPlatform.Benchmarks\FireflyAlgorithmBenchmarks.cs",
     "docs\pages\algorithms\firefly-algorithm-yang-2009.md"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
         throw "Firefly validation: missing '$relative'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
@@ -65,7 +65,7 @@ $references =
 foreach ($doi in @(
     "10.1007/978-3-642-04944-6_14",
     "10.1504/IJBIC.2010.032124"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $references.Contains($doi)) { # Check that this source or generated artifact contains the required marker.
         throw "Firefly validation: DOI '$doi' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -92,13 +92,13 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
                 "firefly-algorithm-yang-2009"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Firefly validation: catalog identity is missing or duplicated." # Fail when the result count does not meet the contract.
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Firefly validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Firefly validation passed: distance-decaying attraction + canonical randomization + exact partial-sweep accounting." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

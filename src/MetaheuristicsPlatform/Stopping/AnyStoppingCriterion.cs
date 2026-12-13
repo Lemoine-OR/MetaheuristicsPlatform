@@ -39,10 +39,10 @@ public sealed class AnyStoppingCriterion : IStoppingCriterion
     { // Keep the evaluation state and temporary results scoped to this call.
         foreach (IStoppingCriterion criterion in _criteria)
         { // Handle the current criterion from the input sequence.
-            StoppingDecision decision = criterion.Evaluate(in state, sense);
+            StoppingDecision decision = criterion.Evaluate(in state, sense); // Compute the checkpoint decision once for the operations that follow.
             if (decision.ShouldStop)
             {
-                return decision;
+                return decision; // Return the checkpoint decision to the caller.
             }
         } // Finish the current criterion before advancing the sequence.
 

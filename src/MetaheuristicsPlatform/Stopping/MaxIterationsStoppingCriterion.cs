@@ -10,7 +10,7 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
     /// <exception cref="ArgumentOutOfRangeException">The iteration limit is zero or negative.</exception>
     public MaxIterationsStoppingCriterion(long maxIterations) // Creates a criterion with a fixed limit for the run.
     { // Establish the initial state of MaxIterationsStoppingCriterion.
-        if (maxIterations <= 0)
+        if (maxIterations <= 0) // Handle the case where the iteration limit has no positive value.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new ArgumentOutOfRangeException(nameof(maxIterations));
         } // Continue into the operation only when the guard permits it.

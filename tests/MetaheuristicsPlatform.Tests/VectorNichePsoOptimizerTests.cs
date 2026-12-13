@@ -1,12 +1,12 @@
 using MetaheuristicsPlatform.Algorithms.Multimodal.VectorNichePso; // Bring the algorithm family under evaluation into scope.
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Multimodal;
+using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vector representations and problem adapters.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class VectorNichePsoOptimizerTests
+public sealed class VectorNichePsoOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for VectorNichePsoOptimizerTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Optimize_ReturnsDistinctOptima_AndFactoryCreatesCanonicalType()
@@ -14,15 +14,15 @@ public sealed class VectorNichePsoOptimizerTests
         ContinuousMultimodalOptimizationProblem problem =
             new(
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
-                    2,
-                    -1.0,
-                    1.0),
+                    2, // Size this bounded fixture to the required number of coordinates.
+                    -1.0, // Apply the same lower endpoint to every decision coordinate.
+                    1.0), // Apply the same upper endpoint to every decision coordinate.
                 OptimizationSense.Minimize, // Treat lower objective values as preferable.
                 static x =>
-                    Math.Sin(3.0 * Math.PI * x[0]) *
-                    Math.Sin(3.0 * Math.PI * x[0]) +
-                    Math.Sin(3.0 * Math.PI * x[1]) *
-                    Math.Sin(3.0 * Math.PI * x[1]));
+                    Math.Sin(3.0 * Math.PI * x[0]) * // Compute the problem definition using the operation and inputs below.
+                    Math.Sin(3.0 * Math.PI * x[0]) + // Compute the problem definition using the operation and inputs below.
+                    Math.Sin(3.0 * Math.PI * x[1]) * // Compute the problem definition using the operation and inputs below.
+                    Math.Sin(3.0 * Math.PI * x[1])); // Compute the problem definition using the operation and inputs below.
 
         MultimodalOptimizationResult result =
             new VectorNichePsoOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
@@ -31,7 +31,7 @@ public sealed class VectorNichePsoOptimizerTests
                 new OptimizationOptions // Configure run-wide controls without changing the optimization method's parameters.
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 55667788UL // Fix the random stream for repeatable execution of this fixture.
-                },
+                }, // Keep the completed fixture settings together as one input.
                 cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
         Assert.NotEmpty(result.Optima); // Require the run to report at least one candidate optimum.
@@ -42,7 +42,7 @@ public sealed class VectorNichePsoOptimizerTests
 
         Assert.IsType<VectorNichePsoOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
             MetaheuristicFactory.Create<VectorNichePsoOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.VectorNichePso));
+                MetaheuristicAlgorithmIds.VectorNichePso)); // Use the stable identifier associated with the concrete type expected by this test.
 
         for (int i = 0; i < result.Optima.Count; i++) // Select the first optimum of each unordered pair.
         for (int j = i + 1; j < result.Optima.Count; j++) // Visit only later optima to avoid duplicate pairs and self-comparison.
@@ -61,7 +61,7 @@ public sealed class VectorNichePsoOptimizerTests
         for (int i = 0; i < first.Count; i++)
         { // Process the current item selected by the i index.
             double delta = first[i] - second[i];
-            sum += delta * delta;
+            sum += delta * delta; // Accumulate this contribution in the running sum.
         } // Finish the current indexed update before advancing i.
 
         return Math.Sqrt(sum);

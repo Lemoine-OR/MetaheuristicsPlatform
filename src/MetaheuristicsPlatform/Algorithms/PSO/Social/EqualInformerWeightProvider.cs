@@ -20,7 +20,7 @@ public sealed class EqualInformerWeightProvider : IInformerWeightProvider
         PsoSocialContext context, // Search state used by this operation.
         ReadOnlySpan<int> informers, // Indices of the particles informing this update.
         Span<double> weights) // Weights used or written by the operation.
-    {
+    { // Resolve the requested value from the available inputs and state.
         ArgumentNullException.ThrowIfNull(context); // Require the run state that accounts for evaluations and progress.
 
         if (weights.Length != informers.Length)
@@ -31,5 +31,5 @@ public sealed class EqualInformerWeightProvider : IInformerWeightProvider
         } // Continue into the operation only when the guard permits it.
 
         weights.Fill(1.0);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up EqualInformerWeightProvider.

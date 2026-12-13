@@ -8,7 +8,7 @@ using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
@@ -17,7 +17,7 @@ namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate
 /// with a bounded evaluation budget and the same exact candidate objective for all methods.
 /// </summary>
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class MissingTrajectoryBenchmarks
+public class MissingTrajectoryBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for MissingTrajectoryBenchmarks together.
     private const int DomainSize = 4096;
     private const int MoveCount = 16;
@@ -33,12 +33,12 @@ public class MissingTrajectoryBenchmarks
     { // Supply the configuration values before the constructed object is used.
         InitialTemperature = 100,
         StopAtMinimumTemperature = false
-    };
+    }; // Keep the completed fixture settings together as one input.
     private readonly ThresholdAcceptingParameters _threshold = new()
     { // Supply the configuration values before the constructed object is used.
         InitialThreshold = 80,
         StopAtMinimumThreshold = false
-    };
+    }; // Keep the completed fixture settings together as one input.
     private readonly GreatDelugeParameters _deluge = new();
     private readonly RecordToRecordTravelParameters _record = new() { Deviation = 80 };
     private readonly LateAcceptanceParameters _late = new() { HistoryLength = 32 };
@@ -126,8 +126,8 @@ public class MissingTrajectoryBenchmarks
         public static double Objective(int solution)
         {
             // The ring wraps both moves and distance. The bounded ripple creates local minima near the target.
-            int distance = Math.Abs(solution - 777);
-            distance = Math.Min(distance, DomainSize - distance);
+            int distance = Math.Abs(solution - 777); // Compute the computed distance once for the operations that follow.
+            distance = Math.Min(distance, DomainSize - distance); // Update the computed distance for the current search step.
             int ripple = ((1031 * solution) % 257) * 32;
             return (distance * distance) + ripple;
         }
@@ -138,10 +138,10 @@ public class MissingTrajectoryBenchmarks
         IEnumeratedNeighborhood<int, int, RingEnumerator>
     { // Keep scenario setup and checks for RingNeighborhood together.
         public bool TrySampleMove(in int solution, IRandomSource random, out int move)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             move = Step(random.NextInt32(MoveCount));
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
 
         public RingEnumerator GetEnumerator(in int solution) => new();
     } // End the fixture scope for RingNeighborhood.
@@ -173,10 +173,10 @@ public class MissingTrajectoryBenchmarks
 
         public bool TryEvaluateCandidateObjective(in int solution, double currentObjective, in int move,
             out double candidateObjective)
-        {
-            candidateObjective = RuggedRingProblem.Objective(Candidate(solution, move));
+        { // Attempt the operation while keeping an explicit outcome for the caller.
+            candidateObjective = RuggedRingProblem.Objective(Candidate(solution, move)); // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for RingMoves.
 
     private sealed class RingTabuAttributes : ITabuAttributeProvider<int, int, int>

@@ -8,13 +8,13 @@ internal static class ReferenceDirectionUtilities
         if (objectives < 2) throw new ArgumentOutOfRangeException(nameof(objectives));
         if (divisions < 1) throw new ArgumentOutOfRangeException(nameof(divisions));
         List<double[]> result = new();
-        int[] current = new int[objectives];
+        int[] current = new int[objectives]; // Allocate storage for the incumbent solution before filling its entries.
         Generate(result, current, 0, divisions, divisions);
         return result.ToArray();
     }
     public static double[][] NormalizeObjectives(
         IReadOnlyList<MoCandidate> candidates,
-        IReadOnlyList<OptimizationSense> senses)
+        IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     {
         int n = candidates.Count;
         int m = senses.Count;
@@ -61,13 +61,13 @@ internal static class ReferenceDirectionUtilities
                 norm += directions[reference][objective] * directions[reference][objective];
             } // Finish the current indexed update before advancing objective.
             double scale = norm <= 0.0 ? 0.0 : dot / norm;
-            double distance = 0.0;
+            double distance = 0.0; // Initialize the computed distance before accumulating contributions.
             for (int objective = 0; objective < point.Length; objective++) // Visit each element of point in index order.
             { // Process the current item selected by the objective index.
                 double delta = point[objective] - scale * directions[reference][objective];
-                distance += delta * delta;
+                distance += delta * delta; // Accumulate this contribution in the computed distance.
             } // Finish the current indexed update before advancing objective.
-            distance = Math.Sqrt(distance);
+            distance = Math.Sqrt(distance); // Update the computed distance for the current search step.
             if (distance < bestDistance)
             {
                 bestDistance = distance;
@@ -85,7 +85,7 @@ internal static class ReferenceDirectionUtilities
     {
         if (index == current.Length - 1)
         {
-            current[index] = remaining;
+            current[index] = remaining; // Write the indexed entry from the incumbent solution into its indexed slot.
             double[] vector = new double[current.Length];
             for (int objective = 0; objective < current.Length; objective++) // Visit each element of current in index order.
                 vector[objective] = current[objective] / (double)divisions;
@@ -94,7 +94,7 @@ internal static class ReferenceDirectionUtilities
         }
         for (int value = 0; value <= remaining; value++)
         { // Process the current item selected by the value index.
-            current[index] = value;
+            current[index] = value; // Write the indexed entry from the incumbent solution into its indexed slot.
             Generate(output, current, index + 1, remaining - value, divisions);
         } // Finish the current indexed update before advancing value.
     }

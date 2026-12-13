@@ -5,7 +5,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
+public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks together.
     private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters =
         new()
@@ -13,18 +13,18 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
             SegmentLength = 100,
             ReactionFactor = 0.1,
             InitialOperatorWeight = 1.0
-        };
+        }; // Keep the completed fixture settings together as one input.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public int AlphaUcbPairSelection()
-    {
+    { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
             new AlphaUcbOperatorPairSelectionStrategy(
                 alpha: 0.05)
                 .CreateSession(
                     8,
                     6,
-                    _parameters);
+                    _parameters); // Use the method-specific settings when building the requested state or component.
 
         var random =
             new Xoshiro256StarStarRandomSource(
@@ -38,7 +38,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
                     random, // Continue sampling from the stream supplied by the caller.
-                    iteration);
+                    iteration); // Use the current iteration index when determining the next selection.
 
             checksum +=
                 selection.DestroyIndex +
@@ -49,21 +49,21 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
                 (iteration % 17) + 1.0);
 
             session.CompleteIteration(
-                iteration);
+                iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
         return checksum;
-    }
+    } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public int PairCoupledSegmentedRouletteSelection()
-    {
+    { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session =
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy()
                 .CreateSession(
                     8,
                     6,
-                    _parameters);
+                    _parameters); // Use the method-specific settings when building the requested state or component.
 
         var random =
             new Xoshiro256StarStarRandomSource(
@@ -77,7 +77,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
             AdaptiveLargeNeighborhoodOperatorSelection selection =
                 session.Select(
                     random, // Continue sampling from the stream supplied by the caller.
-                    iteration);
+                    iteration); // Use the current iteration index when determining the next selection.
 
             checksum +=
                 selection.DestroyIndex +
@@ -88,9 +88,9 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks
                 (iteration % 17) + 1.0);
 
             session.CompleteIteration(
-                iteration);
+                iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
         return checksum;
-    }
+    } // Finish the measurement workload after returning its observable result.
 } // End the fixture scope for AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks.

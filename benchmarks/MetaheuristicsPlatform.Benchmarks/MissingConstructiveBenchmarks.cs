@@ -8,13 +8,13 @@ using MetaheuristicsPlatform.Core; // Share the library's common optimization co
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Benchmarks; // Keep benchmark fixtures separate from the library's API.
 
 /// <summary>End-to-end constructive and population searches on a fixed weighted subset problem.</summary>
 [MemoryDiagnoser] // Record allocations alongside elapsed time to characterize the workload.
-public class MissingConstructiveBenchmarks
+public class MissingConstructiveBenchmarks // Keep the benchmark operation with the reusable inputs that define its workload.
 { // Keep scenario setup and checks for MissingConstructiveBenchmarks together.
     private const int ItemCount = 16;
     private const int SelectionSize = 8;
@@ -53,42 +53,42 @@ public class MissingConstructiveBenchmarks
 
     private readonly GraspParameters _graspParameters = new()
     { // Supply the configuration values before the constructed object is used.
-        MaximumIterations = 12,
+        MaximumIterations = 12, // Bound the number of search updates this fixture can run.
         MaximumConstructionSteps = SelectionSize,
         Alpha = 0.55
-    };
+    }; // Keep the completed fixture settings together as one input.
 
     private readonly ReactiveGraspParameters _reactiveParameters = new()
     { // Supply the configuration values before the constructed object is used.
-        MaximumIterations = 32,
+        MaximumIterations = 32, // Bound the number of search updates this fixture can run.
         MaximumConstructionSteps = SelectionSize,
         AlphaValues = [0.2, 0.6, 1.0],
         ProbabilityUpdatePeriod = 4
-    };
+    }; // Keep the completed fixture settings together as one input.
 
     private readonly GraspPathRelinkingParameters _relinkingParameters = new()
     { // Supply the configuration values before the constructed object is used.
-        MaximumIterations = 12,
+        MaximumIterations = 12, // Bound the number of search updates this fixture can run.
         MaximumConstructionSteps = SelectionSize,
         Alpha = 0.7,
         ElitePoolSize = 5,
         MinimumEliteDistance = 2,
         MaximumPathSteps = SelectionSize
-    };
+    }; // Keep the completed fixture settings together as one input.
 
     private readonly ScatterSearchParameters _scatterParameters = new()
     { // Supply the configuration values before the constructed object is used.
         DiversificationPopulationSize = 24,
         ReferenceSetSize = 8,
         QualityReferenceSetSize = 4,
-        MaximumIterations = 12
-    };
+        MaximumIterations = 12 // Bound the number of search updates this fixture can run.
+    }; // Keep the completed fixture settings together as one input.
 
     private readonly IteratedGreedyParameters _iteratedParameters = new()
     { // Supply the configuration values before the constructed object is used.
         DestructionSize = 3,
-        MaximumIterations = 16
-    };
+        MaximumIterations = 16 // Bound the number of search updates this fixture can run.
+    }; // Keep the completed fixture settings together as one input.
 
     [Benchmark(Description = "grasp-feo-resende-1995")]
     public OptimizationResult<int> Grasp() =>
@@ -115,7 +115,7 @@ public class MissingConstructiveBenchmarks
     private static int RandomSubset(IRandomSource random) => CompleteFromMask(ItemMask, random);
 
     private static int CompleteFromMask(int pool, IRandomSource random)
-    {
+    { // Resolve the final state and accounting for this operation.
         int subset = 0;
         while (BitOperations.PopCount((uint)subset) < SelectionSize)
         { // Perform one pass while the loop condition still permits progress.
@@ -125,7 +125,7 @@ public class MissingConstructiveBenchmarks
         } // Return to the condition before attempting another pass.
 
         return subset;
-    }
+    } // Finish publication of this operation's outcome.
 
     private static int PickBit(int mask, IRandomSource random)
     {

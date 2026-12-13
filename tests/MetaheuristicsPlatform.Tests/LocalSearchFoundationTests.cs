@@ -3,11 +3,11 @@ using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory 
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Neighborhoods;
 using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping contracts.
-using MetaheuristicsPlatform.Trajectory.Moves;
+using MetaheuristicsPlatform.Trajectory.Moves; // Use the platform contracts for proposing, evaluating, and applying moves.
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class LocalSearchFoundationTests
+public sealed class LocalSearchFoundationTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for LocalSearchFoundationTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void BestImprovementLocalSearchReachesLineOptimum()
@@ -15,7 +15,7 @@ public sealed class LocalSearchFoundationTests
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(3),
             new LocalSearchParameters(),
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -32,7 +32,7 @@ public sealed class LocalSearchFoundationTests
         var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(3));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(3),
             new LocalSearchParameters(),
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -48,7 +48,7 @@ public sealed class LocalSearchFoundationTests
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>(
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(2),
             new LocalSearchParameters { MaximumAcceptedMoves = 1 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -64,7 +64,7 @@ public sealed class LocalSearchFoundationTests
         var optimizer = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, TwoStepEnumerator>(
             Initial(0), new TwoStepNeighborhood(), new StepMoveOperator(), new QuadraticDelta(2));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(2),
             new LocalSearchParameters { MaximumAcceptedMoves = 1 },
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -117,7 +117,7 @@ public sealed class LocalSearchFoundationTests
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), moveOperator, new QuadraticDelta(2));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(2),
             new LocalSearchParameters(),
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -136,7 +136,7 @@ public sealed class LocalSearchFoundationTests
         var optimizer = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new PeakDelta(2));
 
-        OptimizationResult<int> result = optimizer.Optimize(
+        OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new PeakProblem(2),
             new LocalSearchParameters(),
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
@@ -151,7 +151,7 @@ public sealed class LocalSearchFoundationTests
     public void LocalSearchParametersRejectNonPositiveLimit()
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new LocalSearchParameters { MaximumAcceptedMoves = 0 }.Validate());
+            new LocalSearchParameters { MaximumAcceptedMoves = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -185,7 +185,7 @@ public sealed class LocalSearchFoundationTests
     public void LocalSearchDescriptorsRemainDistinct()
     { // Set up the input and exercise the contract under test.
         var best = new BestImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
-            Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1));
+            Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1)); // Compute the best solution retained so far using the operation and inputs below.
         var first = new FirstImprovementLocalSearchOptimizer<int, StepMove, int, LineEnumerator>(
             Initial(0), new LineNeighborhood(), new StepMoveOperator(), new QuadraticDelta(1));
 
@@ -276,15 +276,15 @@ public sealed class LocalSearchFoundationTests
         public int CaptureUndo(in int solution, in StepMove move) => solution;
 
         public void Apply(ref int solution, in StepMove move)
-        {
+        { // Apply the proposed operation to the supplied candidate or state.
             ApplyCount++;
-            solution += move.Delta;
-        }
+            solution += move.Delta; // Accumulate this contribution in the solution representation.
+        } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in StepMove move, in int undo)
         {
             UndoCount++;
-            solution = undo;
+            solution = undo; // Update the solution representation for the current search step.
         }
     } // End the fixture scope for StepMoveOperator.
 
@@ -294,15 +294,15 @@ public sealed class LocalSearchFoundationTests
         public QuadraticDelta(int target) => _target = target;
 
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
             out double candidateObjective)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             int x = solution + move.Delta;
-            candidateObjective = (x - _target) * (double)(x - _target);
+            candidateObjective = (x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for QuadraticDelta.
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
@@ -329,14 +329,14 @@ public sealed class LocalSearchFoundationTests
         public PeakDelta(int target) => _target = target;
 
         public bool TryEvaluateCandidateObjective(
-            in int solution,
-            double currentObjective,
+            in int solution, // Read the integer fixture state without replacing it.
+            double currentObjective, // Receive the objective already associated with the incumbent solution.
             in StepMove move,
             out double candidateObjective)
-        {
+        { // Attempt the operation while keeping an explicit outcome for the caller.
             int x = solution + move.Delta;
-            candidateObjective = -(x - _target) * (double)(x - _target);
+            candidateObjective = -(x - _target) * (double)(x - _target); // Update the proposed candidate objective for the current search step.
             return true;
-        }
+        } // Return the outcome after resolving the method's success and failure paths.
     } // End the fixture scope for PeakDelta.
 } // End the fixture scope for LocalSearchFoundationTests.

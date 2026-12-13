@@ -36,27 +36,27 @@ internal static class ScientificCanonicalPsoRunner
 
         IBoundedContinuousSearchSpace searchSpace = continuousProblem.SearchSpace;
         int dimension = searchSpace.Dimension;
-        double[] lower = searchSpace.LowerBounds.ToArray();
-        double[] upper = searchSpace.UpperBounds.ToArray();
+        double[] lower = searchSpace.LowerBounds.ToArray(); // Compute the lower bound once for the operations that follow.
+        double[] upper = searchSpace.UpperBounds.ToArray(); // Compute the upper bound once for the operations that follow.
 
-        double[][] positions = CreateMatrix(swarmSize, dimension);
-        double[][] velocities = CreateMatrix(swarmSize, dimension);
-        double[][] personalBest = CreateMatrix(swarmSize, dimension);
+        double[][] positions = CreateMatrix(swarmSize, dimension); // Compute the particle coordinates once for the operations that follow.
+        double[][] velocities = CreateMatrix(swarmSize, dimension); // Compute the particle velocity data once for the operations that follow.
+        double[][] personalBest = CreateMatrix(swarmSize, dimension); // Compute the particle's historical best state once for the operations that follow.
         double[] personalBestFitness = new double[swarmSize];
 
         var context = new OptimizationContext<double[]>(
-            descriptor,
-            problem,
-            solutionCloner,
-            stoppingCriterion,
-            options,
-            callback,
+            descriptor, // Pass the implementation descriptor to OptimizationContext<double[]>.
+            problem, // Pass the problem definition to OptimizationContext<double[]>.
+            solutionCloner, // Pass the solution snapshot policy to OptimizationContext<double[]>.
+            stoppingCriterion, // Pass the configured stopping policy to OptimizationContext<double[]>.
+            options, // Pass the configured execution controls to OptimizationContext<double[]>.
+            callback, // Pass the progress observer to OptimizationContext<double[]>.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         var state = new ScientificCanonicalPsoState(0, variant, swarmSize, null);
         context.Start(state); // Publish the initial state before advancing the search.
 
-        for (int particle = 0; particle < swarmSize; particle++)
+        for (int particle = 0; particle < swarmSize; particle++) // Index this pass using the number of particles in the swarm as its boundary.
         { // Process the current item selected by the particle index.
             searchSpace.Sample(context.Random, positions[particle]);
 
@@ -66,12 +66,12 @@ internal static class ScientificCanonicalPsoRunner
                     (upper[d] - lower[d]) *
                     initialVelocityRangeFraction;
 
-                velocities[particle][d] =
+                velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                     (2.0 * context.Random.NextDouble() - 1.0) *
                     maxVelocity;
             } // Finish the current indexed update before advancing d.
 
-            double fitness = context.Evaluate(positions[particle], state);
+            double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
             RequireFinite(fitness);
             personalBestFitness[particle] = fitness;
             Array.Copy(positions[particle], personalBest[particle], dimension);
@@ -81,9 +81,9 @@ internal static class ScientificCanonicalPsoRunner
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
         } // Finish the current indexed update before advancing particle.
 
-        double[] globalBest = new double[dimension];
+        double[] globalBest = new double[dimension]; // Allocate storage for the global best solution before filling its entries.
 
-        for (int iteration = 1; iteration <= maximumIterations; iteration++)
+        for (int iteration = 1; iteration <= maximumIterations; iteration++) // Index this pass using the iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -93,13 +93,13 @@ internal static class ScientificCanonicalPsoRunner
             PsoVelocityCoefficients coefficients =
                 dynamics.GetCoefficients(iteration - 1L);
 
-            state = new ScientificCanonicalPsoState(
+            state = new ScientificCanonicalPsoState( // Update the current algorithm state for the current search step.
                 iteration - 1,
                 variant,
-                swarmSize,
+                swarmSize, // Capture the number of particles in the swarm in the state snapshot.
                 personalBestFitness[bestIndex]);
 
-            for (int particle = 0; particle < swarmSize; particle++)
+            for (int particle = 0; particle < swarmSize; particle++) // Index this pass using the number of particles in the swarm as its boundary.
             { // Process the current item selected by the particle index.
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                 { // Process the current item selected by the d index.
@@ -111,25 +111,25 @@ internal static class ScientificCanonicalPsoRunner
                             context.Random.NextDouble() *
                             (globalBest[d] - positions[particle][d]);
 
-                    velocities[particle][d] =
+                    velocities[particle][d] = // Write the indexed entry from the indexed entry from the particle velocity data into its indexed slot.
                         coefficients.PreviousVelocityMultiplier *
-                            velocities[particle][d] +
+                            velocities[particle][d] + // Use the indexed entry from the indexed entry from the particle velocity data in the multiplicative term.
                         coefficients.AttractionMultiplier *
                             attraction;
 
-                    positions[particle][d] += velocities[particle][d];
+                    positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
 
                 searchSpace.Clamp(positions[particle]);
 
-                double fitness = context.Evaluate(positions[particle], state);
+                double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
                 RequireFinite(fitness);
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle]))
-                {
+                { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness;
                     Array.Copy(positions[particle], personalBest[particle], dimension);
-                }
+                } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -137,10 +137,10 @@ internal static class ScientificCanonicalPsoRunner
             } // Finish the current indexed update before advancing particle.
 
             bestIndex = BestIndex(personalBestFitness, problem.Sense);
-            state = new ScientificCanonicalPsoState(
-                iteration,
+            state = new ScientificCanonicalPsoState( // Update the current algorithm state for the current search step.
+                iteration, // Capture the current iteration index in the state snapshot.
                 variant,
-                swarmSize,
+                swarmSize, // Capture the number of particles in the swarm in the state snapshot.
                 personalBestFitness[bestIndex]);
 
             context.CompleteIteration(personalBestFitness[bestIndex], state);
@@ -167,16 +167,16 @@ internal static class ScientificCanonicalPsoRunner
 
     private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
     {
-        int best = 0;
+        int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++)
             if (sense.IsBetter(values[i], values[best]))
-                best = i;
-        return best;
+                best = i; // Update the best solution retained so far for the current search step.
+        return best; // Return the best solution retained so far to the caller.
     }
 
     private static void RequireFinite(double value)
     {
-        if (!double.IsFinite(value))
+        if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
             throw new InvalidOperationException("Scientific PSO variants require finite objective values.");
     }
 } // End the scope of the members that make up ScientificCanonicalPsoRunner.

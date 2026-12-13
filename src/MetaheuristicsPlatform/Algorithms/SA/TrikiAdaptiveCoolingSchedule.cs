@@ -45,7 +45,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
     /// <returns>The temperature proposed for the next annealing level.</returns>
     public double GetNextTemperature( // Computes the next temperature proposed by this cooling law.
         in SimulatedAnnealingCoolingContext context) // Temperature and transition statistics available when the cooling level ends.
-    {
+    { // Resolve the requested value from the available inputs and state.
         if (context.LevelObjectiveSamples < 2)
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -81,5 +81,5 @@ public sealed class TrikiAdaptiveCoolingSchedule :
         return
             context.CurrentTemperature *
             factor;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up TrikiAdaptiveCoolingSchedule.

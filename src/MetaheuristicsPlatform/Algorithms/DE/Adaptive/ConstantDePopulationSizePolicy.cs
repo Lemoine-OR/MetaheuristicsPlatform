@@ -1,4 +1,4 @@
-namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
+namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differential evolution variants with their parameter policies.
 
 /// <summary>Keeps the differential-evolution population budget constant.</summary>
 public sealed class ConstantDePopulationSizePolicy :
@@ -13,12 +13,12 @@ public sealed class ConstantDePopulationSizePolicy :
     /// <returns>The target number of active candidates.</returns>
     public int GetTargetPopulationSize( // Selects the target population size for the supplied run state.
         in DePopulationSizeContext context) // Run state available to the population-size schedule.
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate(
-            in context);
+            in context); // Pass the context carrying run state and services to Validate.
 
         return context.InitialPopulationSize;
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 
     private static void Validate(
         in DePopulationSizeContext context)

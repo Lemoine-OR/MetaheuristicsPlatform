@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Trajectory;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class TrajectoryStatisticsAccumulatorTests
+public sealed class TrajectoryStatisticsAccumulatorTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for TrajectoryStatisticsAccumulatorTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void StatisticsSeparateEvaluationAndTransitionKinds()

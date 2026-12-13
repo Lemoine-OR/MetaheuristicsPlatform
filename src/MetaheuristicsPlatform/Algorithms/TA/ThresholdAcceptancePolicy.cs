@@ -22,7 +22,7 @@ public sealed class ThresholdAcceptancePolicy :
         double threshold) // Acceptance threshold used when the policy starts.
     { // Establish the initial state of ThresholdAcceptancePolicy.
         SetThreshold(
-            threshold);
+            threshold); // Pass the decision threshold to SetThreshold.
     } // Complete ThresholdAcceptancePolicy construction after its initialization steps.
 
     /// <summary>Current non-negative acceptance threshold.</summary>
@@ -59,7 +59,7 @@ public sealed class ThresholdAcceptancePolicy :
 
         double degradation =
             TrajectoryObjectiveComparison.ComputeDegradation(
-                context.Sense,
+                context.Sense, // Pass the configured optimization direction to ComputeDegradation.
                 context.CurrentObjective,
                 context.CandidateObjective);
 

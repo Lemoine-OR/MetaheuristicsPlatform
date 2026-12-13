@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Graphs;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class NeighborhoodGraphTests
+public sealed class NeighborhoodGraphTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for NeighborhoodGraphTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void Builder_CreatesSortedSymmetricNeighborhoods()

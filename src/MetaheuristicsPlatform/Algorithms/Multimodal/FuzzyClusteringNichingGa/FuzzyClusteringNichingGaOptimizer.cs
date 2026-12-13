@@ -1,7 +1,7 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
-using MetaheuristicsPlatform.Multimodal;
+using MetaheuristicsPlatform.Multimodal; // Use the shared result contract for searches reporting multiple optima.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
 namespace MetaheuristicsPlatform.Algorithms.Multimodal.FuzzyClusteringNichingGa;
@@ -19,7 +19,7 @@ public sealed class FuzzyClusteringNichingGaOptimizer :
             Name = "Fuzzy-Clustering Niching Genetic Algorithm",
             Acronym = "FCN-GA",
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
-            Families = MetaheuristicFamily.Evolutionary,
+            Families = MetaheuristicFamily.Evolutionary, // Classify the algorithm by its use of evolutionary search mechanisms.
             Mechanisms = MetaheuristicMechanism.EvolutionaryOperators | MetaheuristicMechanism.Adaptive,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
@@ -47,25 +47,25 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
     parameters.Validate(); // Reject inconsistent search settings before using them.
 
     IRandomSource random = // Resolve the random source used by the operations that follow.
-        MultimodalToolkit.CreateRandom(
-            options,
+        MultimodalToolkit.CreateRandom( // Compute the caller's random stream using the operation and inputs below.
+            options, // Use the configured execution controls when building the requested state or component.
             out ulong seed);
 
     int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
 
-    List<MultimodalCandidate> population =
-        MultimodalToolkit.Initialize(
-            problem,
-            parameters.PopulationSize,
-            random,
-            ref evaluations);
+    List<MultimodalCandidate> population = // Compute the parent population once for the operations that follow.
+        MultimodalToolkit.Initialize( // Compute the parent population using the operation and inputs below.
+            problem, // Provide the objective and representation used to prepare the algorithm state.
+            parameters.PopulationSize, // Use the configured population size when building the requested state or component.
+            random, // Use the caller's random stream when building the requested state or component.
+            ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
     double mutationProbability =
         parameters.MutationProbability < 0.0
             ? 1.0 / problem.SearchSpace.Dimension
             : parameters.MutationProbability;
 
-    for (int generation = 0;
+    for (int generation = 0; // Index this pass using the configured generation limit as its boundary.
          generation < parameters.MaximumGenerations;
          generation++)
     { // Process the current item selected by the generation index.
@@ -90,23 +90,23 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                 MultimodalToolkit.SbxChild(
                     first.Position,
                     second.Position,
-                    problem.SearchSpace,
-                    random,
+                    problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                    random, // Pass the caller's random stream to SbxChild.
                     parameters.CrossoverProbability,
                     parameters.DistributionIndex);
 
             MultimodalToolkit.PolynomialMutate(
                 child,
-                problem.SearchSpace,
-                random,
+                problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
+                random, // Pass the caller's random stream to PolynomialMutate.
                 mutationProbability,
                 parameters.DistributionIndex);
 
             offspring.Add(
                 MultimodalToolkit.Evaluate(
-                    problem,
+                    problem, // Supply the problem definition to the evaluation operation.
                     child,
-                    ref evaluations));
+                    ref evaluations)); // Supply the objective-evaluation count to the evaluation operation.
         } // Return to the condition before attempting another pass.
 
         List<MultimodalCandidate> union =
@@ -115,36 +115,36 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
         union.AddRange(population);
         union.AddRange(offspring);
 
-        population =
+        population = // Update the parent population for the current search step.
             SelectByFuzzyClusters(union, parameters.PopulationSize, parameters.ClusterCount, parameters.Fuzziness, problem.Sense);
     } // Finish the current indexed update before advancing generation.
 
     return new MultimodalOptimizationResult(
         MultimodalToolkit.ExtractDistinctOptima(
-            population,
+            population, // Pass the parent population to ExtractDistinctOptima.
             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
             parameters.NicheRadius,
             parameters.MaximumOptima),
-        evaluations,
-        parameters.MaximumGenerations,
-        seed);
+        evaluations, // Pass the objective-evaluation count to MultimodalOptimizationResult.
+        parameters.MaximumGenerations, // Pass the configured generation limit to MultimodalOptimizationResult.
+        seed); // Pass the seed controlling the stochastic sequence to MultimodalOptimizationResult.
 } // End the run after its result or stopping path has been resolved.
 
     private static List<MultimodalCandidate> SelectByFuzzyClusters(
         IReadOnlyList<MultimodalCandidate> population,
-        int populationSize,
+        int populationSize, // Use the number of active candidates rather than the allocated population capacity.
         int clusterCount,
         double fuzziness,
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
-    {
+    { // Keep the selection criteria and candidate bookkeeping local to this decision.
         int k =
-            Math.Min(
+            Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                 clusterCount,
                 population.Count);
 
         int[] assignment =
             FuzzyClusterAssignment(
-                population,
+                population, // Pass the parent population to FuzzyClusterAssignment.
                 k,
                 fuzziness);
 
@@ -152,7 +152,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             new(populationSize);
 
         int perCluster =
-            Math.Max(
+            Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
                 1,
                 populationSize / k);
 
@@ -164,14 +164,14 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     .OrderBy(candidate =>
                         MultimodalToolkit.Key(
                             candidate.Objective,
-                            sense))
+                            sense)) // Pass the objective direction to Key.
                     .Take(perCluster));
 
         foreach (MultimodalCandidate candidate in
             population.OrderBy(item =>
                 MultimodalToolkit.Key(
                     item.Objective,
-                    sense)))
+                    sense))) // Pass the objective direction to Key.
         { // Handle the current candidate from the input sequence.
             if (selected.Count >= populationSize)
                 break;
@@ -182,8 +182,8 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
         return selected
             .Take(populationSize)
-            .ToList();
-    }
+            .ToList(); // Materialize the sequence for stable indexed access or local changes.
+    } // Return the selected item or outcome before the caller applies the next update.
 
     private static int[] FuzzyClusterAssignment(
         IReadOnlyList<MultimodalCandidate> population,
@@ -208,21 +208,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                         new double[center.Length])
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-            double[] weights =
-                new double[clusterCount];
+            double[] weights = // Allocate storage for the configured weight data before filling its entries.
+                new double[clusterCount]; // Allocate the array that will hold the configured weight data.
 
             for (int i = 0; i < population.Count; i++)
             { // Process the current item selected by the i index.
                 double[] memberships =
                     new double[clusterCount];
 
-                double sum = 0.0;
+                double sum = 0.0; // Initialize the running sum before accumulating contributions.
 
                 for (int c = 0; c < clusterCount; c++)
                 { // Process the current item selected by the c index.
-                    double distance =
-                        Math.Max(
-                            MultimodalToolkit.Distance(
+                    double distance = // Compute the computed distance once for the operations that follow.
+                        Math.Max( // Choose the larger operand, preserving the lower bound encoded by the comparison.
+                            MultimodalToolkit.Distance( // Compute the computed distance using the operation and inputs below.
                                 population[i].Position,
                                 centers[c]),
                             1e-12);
@@ -232,10 +232,10 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                             1.0 / distance,
                             2.0 / (fuzziness - 1.0));
 
-                    sum += memberships[c];
+                    sum += memberships[c]; // Accumulate this contribution in the running sum.
                 } // Finish the current indexed update before advancing c.
 
-                int best = 0;
+                int best = 0; // Initialize the best solution retained so far before accumulating contributions.
                 double bestMembership = -1.0;
 
                 for (int c = 0; c < clusterCount; c++)
@@ -246,21 +246,21 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     if (membership > bestMembership)
                     {
                         bestMembership = membership;
-                        best = c;
+                        best = c; // Update the best solution retained so far for the current search step.
                     }
 
-                    double weight =
-                        Math.Pow(
+                    double weight = // Compute the configured weight data once for the operations that follow.
+                        Math.Pow( // Compute the configured weight data using the operation and inputs below.
                             membership,
                             fuzziness);
 
-                    weights[c] += weight;
+                    weights[c] += weight; // Accumulate this contribution in the indexed entry from the configured weight data.
 
                     for (int d = 0;
                          d < weighted[c].Length;
                          d++)
                         weighted[c][d] +=
-                            weight *
+                            weight * // Use the configured weight data in the multiplicative term.
                             population[i].Position[d];
                 } // Finish the current indexed update before advancing c.
 
@@ -268,13 +268,13 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
             } // Finish the current indexed update before advancing i.
 
             for (int c = 0; c < clusterCount; c++)
-                if (weights[c] > 0.0)
+                if (weights[c] > 0.0) // Proceed on this path only with a positive value for the indexed entry from the configured weight data.
                     for (int d = 0;
                          d < centers[c].Length;
                          d++)
                         centers[c][d] =
                             weighted[c][d] /
-                            weights[c];
+                            weights[c]; // Use the indexed entry from the configured weight data as the normalization divisor.
         } // Finish the current indexed update before advancing iteration.
 
         return assignment;

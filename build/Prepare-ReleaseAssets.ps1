@@ -13,13 +13,13 @@ function Resolve-NativeExecutable(
     [string]$CommandName
 ) {
     $commandObjects =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-Command `
                 -Name $CommandName `
                 -CommandType Application `
                 -All `
                 -ErrorAction Stop
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     $resolvedPaths =
         New-Object System.Collections.Generic.List[string]
@@ -28,21 +28,21 @@ function Resolve-NativeExecutable(
         $candidatePath =
             [string]$commandObject.Path
 
-        if ([string]::IsNullOrWhiteSpace($candidatePath)) {
+        if ([string]::IsNullOrWhiteSpace($candidatePath)) { # Choose this path based on whether the required text is present.
             $candidatePath =
                 [string]$commandObject.Source
-        }
+        } # Complete the actions selected by whether the required text is present.
 
-        if ([string]::IsNullOrWhiteSpace($candidatePath)) {
+        if ([string]::IsNullOrWhiteSpace($candidatePath)) { # Choose this path based on whether the required text is present.
             continue
-        }
+        } # Complete the actions selected by whether the required text is present.
 
         $fullPath =
             [System.IO.Path]::GetFullPath($candidatePath)
 
-        if (-not [System.IO.File]::Exists($fullPath)) {
+        if (-not [System.IO.File]::Exists($fullPath)) { # Choose this path based on the path existence check.
             continue
-        }
+        } # Complete the actions selected by the path existence check.
 
         if ($resolvedPaths -notcontains $fullPath) {
             [void]$resolvedPaths.Add($fullPath)
@@ -155,9 +155,9 @@ $tag =
 $release =
     Join-Path $rootFull "Documentation\release"
 
-if (Test-Path $release) {
+if (Test-Path $release) { # Choose this path based on the path existence check.
     Remove-Item $release -Recurse -Force
-}
+} # Complete the actions selected by the path existence check.
 
 New-Item -ItemType Directory -Force -Path $release | Out-Null
 
@@ -175,21 +175,21 @@ $documentationZip =
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip"
 
 Compress-Archive `
-    -Path (Join-Path $binaryRoot "*") `
+    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> `
     -DestinationPath $binaryZip `
     -Force
 
 Compress-Archive `
-    -Path (Join-Path $rootFull "Documentation\site\*") `
+    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> `
     -DestinationPath $documentationZip `
     -Force
 
 $files =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         Get-ChildItem $release -File
-    )
+    ) # Finish collecting the inputs for the next operation.
 
-foreach ($file in $files) {
+foreach ($file in $files) { # Process the current file before advancing the input collection.
     $hash =
         (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
 
@@ -197,13 +197,13 @@ foreach ($file in $files) {
         Set-Content `
             -Path "$($file.FullName).sha256" `
             -Encoding utf8
-}
+} # Complete the work for the current file before moving to the next item.
 
-if ([string]::IsNullOrWhiteSpace($CommitId)) {
+if ([string]::IsNullOrWhiteSpace($CommitId)) { # Choose this path based on whether the required text is present.
     $commit =
         Resolve-RepositoryCommit `
             -RepositoryRoot $rootFull
-}
+} # Complete the actions selected by whether the required text is present.
 else {
     if (-not [regex]::IsMatch(
             $CommitId,
@@ -224,4 +224,4 @@ else {
     Tag = $tag
     CommitId = $commit
     Prerelease = $releaseVersion.Contains("-")
-}
+} # Finish the mapping of field names to values before publishing this record or option set.

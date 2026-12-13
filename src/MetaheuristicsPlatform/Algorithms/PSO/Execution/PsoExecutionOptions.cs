@@ -63,7 +63,7 @@ public sealed class PsoExecutionOptions
         }
 
         return Mode switch
-        {
+        { // Choose an outcome according to the incoming mode or category.
             PsoExecutionMode.Sequential => false,
             PsoExecutionMode.Parallel => true,
             PsoExecutionMode.Auto =>
@@ -71,10 +71,10 @@ public sealed class PsoExecutionOptions
                     ? (long)particleCount * dimension >=
                         MinimumParallelWork
                     : PsoAutoExecutionPolicy.ShouldParallelize(
-                        particleCount,
-                        dimension,
+                        particleCount, // Pass the number of particles in the swarm to ShouldParallelize.
+                        dimension, // Pass the number of decision coordinates to ShouldParallelize.
                         Environment.ProcessorCount),
-            _ => throw new ArgumentOutOfRangeException()
+            _ => throw new ArgumentOutOfRangeException() // Use this fallback for modes that have no more specific branch.
         };
     }
 } // End the scope of the members that make up PsoExecutionOptions.

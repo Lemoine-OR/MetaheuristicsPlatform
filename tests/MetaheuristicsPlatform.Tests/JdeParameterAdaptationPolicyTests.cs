@@ -4,7 +4,7 @@ using MetaheuristicsPlatform.Random; // Use the platform abstraction for control
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class JdeParameterAdaptationPolicyTests
+public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for JdeParameterAdaptationPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultsMatchCanonicalJdeSettings()
@@ -40,43 +40,43 @@ public sealed class JdeParameterAdaptationPolicyTests
 
         var buffers =
             new DeParameterBuffers(
-                populationSize);
+                populationSize); // Pass the active population size to DeParameterBuffers.
 
         var policy =
             new JdeParameterAdaptationPolicy();
 
         policy.Initialize(
-            buffers,
-            populationSize);
+            buffers, // Use the search workspace when building the requested state or component.
+            populationSize); // Use the active population size when building the requested state or component.
 
         var streams =
             new DeTargetRandomStreams(
-                populationSize,
+                populationSize, // Pass the active population size to DeTargetRandomStreams.
                 20260814UL,
                 Xoshiro256StarStarRandomSourceFactory.Instance);
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new DeGenerationAdaptationContext(
                 Generation: 1,
-                ActivePopulationSize: populationSize,
-                FunctionEvaluations: populationSize,
+                ActivePopulationSize: populationSize, // Carry the active population size across the search step boundary.
+                FunctionEvaluations: populationSize, // Carry the active population size across the search step boundary.
                 MaximumFunctionEvaluations: null);
 
         policy.PrepareGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             streams);
 
         bool observedChangedF = false;
         bool observedChangedCr = false;
 
-        for (int target = 0;
+        for (int target = 0; // Index this pass using the active population size as its boundary.
              target < populationSize;
              target++)
         { // Process the current item selected by the target index.
-            DeControlParameters trial =
-                buffers.GetTrial(
-                    target);
+            DeControlParameters trial = // Compute the proposed trial representation once for the operations that follow.
+                buffers.GetTrial( // Compute the proposed trial representation using the operation and inputs below.
+                    target); // Pass the target candidate index to GetTrial.
 
             Assert.InRange( // Check that the measured value satisfies the fixture's permitted interval.
                 trial.DifferentialWeight,
@@ -112,7 +112,7 @@ public sealed class JdeParameterAdaptationPolicyTests
             new JdeParameterAdaptationPolicy();
 
         policy.Initialize(
-            buffers,
+            buffers, // Use the search workspace when building the requested state or component.
             activePopulationSize: 2);
 
         var acceptedTrial =
@@ -155,11 +155,11 @@ public sealed class JdeParameterAdaptationPolicyTests
                     ParentFitness: 10.0,
                     TrialFitness: 11.0,
                     Improvement: 0.0)
-            };
+            }; // Complete the ordered fixture data before the next operation.
 
         policy.CompleteGeneration(
-            in context,
-            buffers,
+            in context, // Carry the context carrying run state and services across the search step boundary.
+            buffers, // Pass the storage that separates current candidates from generation work.
             feedback);
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

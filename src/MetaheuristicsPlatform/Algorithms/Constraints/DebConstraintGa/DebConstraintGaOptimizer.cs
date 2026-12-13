@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Catalog; // Use the common identifiers and factory metadata.
 using MetaheuristicsPlatform.Classification; // Use the metadata vocabulary shared by the algorithm catalog.
-using MetaheuristicsPlatform.Constraints;
+using MetaheuristicsPlatform.Constraints; // Use the constraint evaluation contracts shared by optimization methods.
 using MetaheuristicsPlatform.Core; // Share the library's common optimization contracts.
 using MetaheuristicsPlatform.Random; // Use the platform abstraction for controlled stochastic draws.
 
@@ -27,13 +27,13 @@ public sealed class DebConstraintGaOptimizer : IConstrainedOptimizer<DebConstrai
 public ConstrainedOptimizationResult Optimize(IContinuousConstrainedOptimizationProblem problem, DebConstraintGaParameters parameters, OptimizationOptions? options=null, CancellationToken cancellationToken=default) // Runs this optimizer for the supplied problem and algorithm configuration.
 { // Enter the optimization pipeline for the supplied problem and controls.
     ArgumentNullException.ThrowIfNull(problem);ArgumentNullException.ThrowIfNull(parameters);parameters.Validate();
-    IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0;
-    List<ConstrainedCandidate> population=ConstraintToolkit.Initialize(problem,parameters.PopulationSize,random,ref evaluations);
+    IRandomSource random=ConstraintToolkit.CreateRandom(options,out ulong seed);int evaluations=0; // Compute the caller's random stream once for the operations that follow.
+    List<ConstrainedCandidate> population=ConstraintToolkit.Initialize(problem,parameters.PopulationSize,random,ref evaluations); // Compute the parent population once for the operations that follow.
     double mutationProbability=parameters.MutationProbability<0.0?1.0/problem.SearchSpace.Dimension:parameters.MutationProbability;
-    for(int generation=0;generation<parameters.MaximumGenerations;generation++){cancellationToken.ThrowIfCancellationRequested();List<ConstrainedCandidate> offspring=new(parameters.PopulationSize);while(offspring.Count<parameters.PopulationSize){
+    for(int generation=0;generation<parameters.MaximumGenerations;generation++){cancellationToken.ThrowIfCancellationRequested();List<ConstrainedCandidate> offspring=new(parameters.PopulationSize);while(offspring.Count<parameters.PopulationSize){ // Index this pass using the configured generation limit as its boundary.
         ConstrainedCandidate first=ConstraintToolkit.Tournament(population,random,(left,right)=>ConstraintToolkit.DebCompare(left,right,problem.Sense));ConstrainedCandidate second=ConstraintToolkit.Tournament(population,random,(left,right)=>ConstraintToolkit.DebCompare(left,right,problem.Sense));
         double[] child=ConstraintToolkit.SbxChild(first.Position,second.Position,problem.SearchSpace,random,parameters.CrossoverProbability,parameters.DistributionIndex);ConstraintToolkit.PolynomialMutate(child,problem.SearchSpace,random,mutationProbability,parameters.DistributionIndex);offspring.Add(ConstraintToolkit.Evaluate(problem,child,ref evaluations));}
-        population=ConstraintToolkit.Select(population.Concat(offspring),parameters.PopulationSize,(left,right)=>{int order=ConstraintToolkit.DebCompare(left,right,problem.Sense);return order!=0?order:ConstraintToolkit.DebCompare(left,right,problem.Sense);});}
-    ConstrainedCandidate best=ConstraintToolkit.BestByDeb(population,problem.Sense);return new ConstrainedOptimizationResult(ConstraintToolkit.ToPoint(best),evaluations,parameters.MaximumGenerations,seed);
+        population=ConstraintToolkit.Select(population.Concat(offspring),parameters.PopulationSize,(left,right)=>{int order=ConstraintToolkit.DebCompare(left,right,problem.Sense);return order!=0?order:ConstraintToolkit.DebCompare(left,right,problem.Sense);});} // Update the parent population for the current search step.
+    ConstrainedCandidate best=ConstraintToolkit.BestByDeb(population,problem.Sense);return new ConstrainedOptimizationResult(ConstraintToolkit.ToPoint(best),evaluations,parameters.MaximumGenerations,seed); // Compute the best solution retained so far once for the operations that follow.
 } // End the run after its result or stopping path has been resolved.
 } // End the scope of the members that make up DebConstraintGaOptimizer.

@@ -19,7 +19,7 @@ foreach ($requiredPath in @(
     $catalogPath, # Supply the path to the catalog used by this check.
     $pagePath, # Select the rendered page whose content is read by this call.
     $sourcePath
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) { # Require this source artifact to exist as a file.
         throw "Scientific contract missing required file '$requiredPath'." # Report the specific required path that was absent.
     } # Continue only after the required path has been found.
@@ -32,12 +32,12 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         $catalog.algorithms |
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq "bat-algorithm-yang-2010"
         } # Finish matching the requested catalog identity.
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if ($entry.Count -ne 1) { # Require exactly one matching catalog entry to avoid an ambiguous association.
     throw "Scientific contract expected exactly one structured catalog entry for bat-algorithm-yang-2010." # Fail when the result count does not meet the contract.

@@ -2,7 +2,7 @@ using MetaheuristicsPlatform.Algorithms.PSO.Execution; // Bring the algorithm fa
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class PsoAutoExecutionPolicyTests
+public sealed class PsoAutoExecutionPolicyTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for PsoAutoExecutionPolicyTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void CalibratedPolicy_MatchesMeasuredCrossoverOnSixteenProcessors()

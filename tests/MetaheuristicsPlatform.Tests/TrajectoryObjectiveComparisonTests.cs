@@ -3,7 +3,7 @@ using MetaheuristicsPlatform.Trajectory;
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class TrajectoryObjectiveComparisonTests
+public sealed class TrajectoryObjectiveComparisonTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for TrajectoryObjectiveComparisonTests together.
     [Theory] // Run the scenario for each supplied input case.
     [InlineData(
@@ -45,8 +45,8 @@ public sealed class TrajectoryObjectiveComparisonTests
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             TrajectoryObjectiveComparison.Classify( // Read the observed result to compare against the expectation.
-                sense,
-                candidate,
-                current));
+                sense, // Pass the objective direction to Classify.
+                candidate, // Pass the candidate solution to Classify.
+                current)); // Pass the incumbent solution to Classify.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for TrajectoryObjectiveComparisonTests.

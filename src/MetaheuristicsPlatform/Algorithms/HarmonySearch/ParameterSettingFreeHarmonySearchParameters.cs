@@ -1,6 +1,6 @@
 using MetaheuristicsPlatform.Parameters; // Share common constraints for optimizer settings.
 
-namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
+namespace MetaheuristicsPlatform.Algorithms.HarmonySearch; // Group the methods built around harmony-memory improvisation.
 
 /// <summary>
 /// Parameters of Parameter-Setting-Free Harmony Search (PSF-HS)
@@ -72,7 +72,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     /// <summary>Resolves the number of improvisations used during rehearsal.</summary>
     /// <returns>The rehearsal length.</returns>
     public int GetRehearsalImprovisations() // Resolves the number of improvisations used during rehearsal.
-    {
+    { // Resolve the requested value from the available inputs and state.
         Validate();
 
         long requested =
@@ -82,5 +82,5 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
         return (int)Math.Min(
             requested,
             MaximumImprovisations);
-    }
+    } // End the lookup after resolving the requested value or its failure path.
 } // End the scope of the members that make up ParameterSettingFreeHarmonySearchParameters.

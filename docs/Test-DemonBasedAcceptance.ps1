@@ -82,7 +82,7 @@ if([string]$demon[0].formulaMode -ne "math") { # Check the stated validation pre
 foreach($deferredId in @(
     "acceptance.demon.credit-reset-ils",
     "acceptance.demon.zimmermann-salamon-1992"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     $d=@($catalog.entries|Where-Object { [string]$_.id -eq $deferredId })
     if($d.Count -ne 1 -or [string]$d[0].status -ne "reviewed-deferred") { # Check the number of matching entries before using the result.
         throw "Demon-Based Acceptance validation: '$deferredId' must remain separately reviewed/deferred." # Fail when the result count does not meet the contract.

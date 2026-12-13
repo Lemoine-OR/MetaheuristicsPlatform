@@ -6,13 +6,13 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous; // Share bounded real-vect
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class NsgaIIOptimizerTests
+public sealed class NsgaIIOptimizerTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for NsgaIIOptimizerTests together.
 
     [Fact] // Run this scenario once with its fixed fixture.
     public void ParetoDominance_RespectsMixedObjectiveSenses()
     { // Set up the input and exercise the contract under test.
-        OptimizationSense[] senses =
+        OptimizationSense[] senses = // Allocate storage for the directions for the objective coordinates before filling its entries.
             new[] { OptimizationSense.Minimize, OptimizationSense.Maximize };
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -20,23 +20,23 @@ public sealed class NsgaIIOptimizerTests
             ParetoDominance.Compare( // Read the observed result to compare against the expectation.
                 new double[] { 1.0, 5.0 },
                 new double[] { 2.0, 4.0 },
-                senses));
+                senses)); // Interpret each objective coordinate in its own optimization direction.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
             ParetoDominance.Compare( // Read the observed result to compare against the expectation.
                 new double[] { 1.0, 4.0 },
                 new double[] { 2.0, 5.0 },
-                senses));
+                senses)); // Interpret each objective coordinate in its own optimization direction.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
-    public void Optimize_ReturnsNondominatedFront_AndFactoryCreatesCanonicalType()
+    public void Optimize_ReturnsNondominatedFront_AndFactoryCreatesCanonicalType() // Check both that the reported front is nondominated and that the factory resolves the variant.
     { // Set up the input and exercise the contract under test.
-        ContinuousMultiobjectiveOptimizationProblem problem = CreateProblem();
+        ContinuousMultiobjectiveOptimizationProblem problem = CreateProblem(); // Compute the problem definition once for the operations that follow.
         NsgaIIParameters parameters = new() { MaximumGenerations = 5 };
 
-        MultiobjectiveOptimizationResult result =
+        MultiobjectiveOptimizationResult result = // Retain the front and objective-call accounting returned by the run.
             new NsgaIIOptimizer().Optimize( // Run the concrete implementation with the scenario configured below.
                 problem, // Supply the objective, search space, and optimization sense for this run.
                 parameters, // Apply the method-specific configuration selected by the caller.
@@ -48,33 +48,33 @@ public sealed class NsgaIIOptimizerTests
 
         Assert.IsType<NsgaIIOptimizer>( // Verify that the returned instance has the expected concrete implementation type.
             MetaheuristicFactory.Create<NsgaIIOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
-                MetaheuristicAlgorithmIds.NsgaII));
+                MetaheuristicAlgorithmIds.NsgaII)); // Use the stable identifier associated with the concrete type expected by this test.
 
         foreach (MultiobjectivePoint first in result.ParetoFront) // Select the front member whose nondominance is checked.
         foreach (MultiobjectivePoint second in result.ParetoFront) // Compare it with every other reported front member.
         { // Handle the current second from the input sequence.
             if (ReferenceEquals(first, second)) // Recognize comparisons of a front member with itself.
-                continue;
+                continue; // Skip self-comparison because it adds no information about the candidate pair.
 
-            Assert.NotEqual(
-                -1,
-                ParetoDominance.Compare(
-                    second.Objectives,
-                    first.Objectives,
-                    problem.ObjectiveSenses));
+            Assert.NotEqual( // Require that the candidate being checked is not dominated by the other reported point.
+                -1, // Treat the left-dominates result as evidence that the asserted front contains a dominated point.
+                ParetoDominance.Compare( // Use the library's dominance relation instead of duplicating it in the test.
+                    second.Objectives, // Put the potential dominator on the left side of the comparison.
+                    first.Objectives, // Put the point whose nondominance is checked on the right.
+                    problem.ObjectiveSenses)); // Compare each objective using the same direction as the optimization problem.
         } // Finish the current second before advancing the sequence.
     } // End the scenario after all assertions have been evaluated.
 
     private static ContinuousMultiobjectiveOptimizationProblem CreateProblem()
     { // Assemble the fixture supplied by CreateProblem.
-        return new ContinuousMultiobjectiveOptimizationProblem(
-            BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0),
+        return new ContinuousMultiobjectiveOptimizationProblem( // Combine the bounded representation, objective directions, and evaluator in one fixture.
+            BoundedContinuousSearchSpace.Uniform(4, 0.0, 1.0), // Use four decision coordinates in the unit interval.
             new[] { OptimizationSense.Minimize, OptimizationSense.Minimize },
-            static (ReadOnlySpan<double> x, Span<double> f) =>
-            {
-                f[0] = x[0];
+            static (ReadOnlySpan<double> x, Span<double> f) => // Read the decision vector and write objective values directly into the caller's buffer.
+            { // Evaluate both objective slots directly from the decision vector.
+                f[0] = x[0]; // Use the first coordinate as the first objective in this trade-off fixture.
                 double g = 1.0 + 9.0 * (x[1] + x[2] + x[3]) / 3.0;
-                f[1] = g * (1.0 - Math.Sqrt(x[0] / g));
-            });
+                f[1] = g * (1.0 - Math.Sqrt(x[0] / g)); // Use the scaled square-root curve to define the second objective trade-off.
+            }); // Finish the evaluator after filling both objective slots.
     } // Keep fixture construction outside the assertions so the test can focus on the outcome.
 } // End the fixture scope for NsgaIIOptimizerTests.

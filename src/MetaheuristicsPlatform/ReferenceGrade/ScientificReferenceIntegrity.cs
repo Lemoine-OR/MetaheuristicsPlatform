@@ -51,7 +51,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
     /// <returns>The fingerprint of the reference set.</returns>
     public static string ComputeReferenceSetFingerprint( // Derives a fingerprint from the scientific reference set.
         IEnumerable<LockedScientificReference> references) // The scientific references included in the fingerprint.
-    {
+    { // Perform this calculation using local intermediate values.
         ArgumentNullException.ThrowIfNull(references);
         LockedScientificReference[] items = references.ToArray();
         if (items.Length == 0)
@@ -88,5 +88,5 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                     Encoding.UTF8.GetBytes(
                         string.Join("\n", canonical))))
             .ToLowerInvariant();
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up ScientificReferenceIntegrity.

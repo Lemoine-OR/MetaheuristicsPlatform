@@ -4,18 +4,18 @@ using MetaheuristicsPlatform.Stopping; // Use the common checkpoint and stopping
 
 namespace MetaheuristicsPlatform.Tests; // Keep verification fixtures in the test assembly's namespace.
 
-public sealed class CoreArchitectureConformanceTests
+public sealed class CoreArchitectureConformanceTests // Group the scenarios that exercise this feature or implementation.
 { // Keep scenario setup and checks for CoreArchitectureConformanceTests together.
     [Fact] // Run this scenario once with its fixed fixture.
     public void SingleSolutionSearch_UsesCommonContext()
     { // Set up the input and exercise the contract under test.
-        MetaheuristicDescriptor descriptor = Descriptor(
+        MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "single-probe",
             MetaheuristicSolutionModel.SingleSolution,
             MetaheuristicFamily.TrajectoryBased,
             MetaheuristicMechanism.Trajectory);
 
-        var context = NewContext(descriptor);
+        var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
         context.Start();
 
         double current = 8.0;
@@ -32,7 +32,7 @@ public sealed class CoreArchitectureConformanceTests
                 return;
             } // Keep the early return scoped to a positive stop decision.
 
-            current -= 1.0;
+            current -= 1.0; // Deduct this contribution from the incumbent solution.
             context.Evaluate(current);
             context.CompleteIteration(current);
         } // Return to the condition before attempting another pass.
@@ -41,21 +41,21 @@ public sealed class CoreArchitectureConformanceTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void PopulationBasedSearch_UsesSameCommonContext()
     { // Set up the input and exercise the contract under test.
-        MetaheuristicDescriptor descriptor = Descriptor(
+        MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "population-probe",
             MetaheuristicSolutionModel.Population,
             MetaheuristicFamily.Evolutionary,
             MetaheuristicMechanism.EvolutionaryOperators);
 
-        var context = NewContext(descriptor);
+        var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
         context.Start();
 
         double[][] populations =
-        {
+        { // Initialize array storage in representation order.
             new[] { 10.0, 8.0, 12.0 },
             new[] { 7.0, 6.0, 9.0 },
             new[] { 5.0, 4.0, 8.0 }
-        };
+        }; // Complete the ordered fixture data before the next operation.
 
         foreach (double[] population in populations)
         { // Handle the current population from the input sequence.
@@ -79,13 +79,13 @@ public sealed class CoreArchitectureConformanceTests
     [Fact] // Run this scenario once with its fixed fixture.
     public void NeighborhoodBasedSearch_UsesSameCommonContext()
     { // Set up the input and exercise the contract under test.
-        MetaheuristicDescriptor descriptor = Descriptor(
+        MetaheuristicDescriptor descriptor = Descriptor( // Compute the implementation descriptor once for the operations that follow.
             "neighborhood-probe",
             MetaheuristicSolutionModel.SingleSolution,
             MetaheuristicFamily.LocalSearch | MetaheuristicFamily.TrajectoryBased,
             MetaheuristicMechanism.Neighborhood | MetaheuristicMechanism.Trajectory);
 
-        var context = NewContext(descriptor);
+        var context = NewContext(descriptor); // Compute the context carrying run state and services once for the operations that follow.
         context.Start();
 
         double current = 10.0;
@@ -99,7 +99,7 @@ public sealed class CoreArchitectureConformanceTests
             double leftFitness = context.Evaluate(left);
             double rightFitness = context.Evaluate(right);
 
-            current = leftFitness <= rightFitness ? left : right;
+            current = leftFitness <= rightFitness ? left : right; // Update the incumbent solution for the current search step.
             context.CompleteIteration(current);
         } // Finish the current indexed update before advancing iteration.
 
@@ -133,7 +133,7 @@ public sealed class CoreArchitectureConformanceTests
             Mechanisms = mechanism,
             SearchSpaces = SearchSpaceKind.Continuous, // Advertise support for continuous decision variables.
             IsStochastic = false
-        };
+        }; // Keep the completed fixture settings together as one input.
 
     private sealed class ScalarProblem : IOptimizationProblem<double>
     { // Keep scenario setup and checks for ScalarProblem together.

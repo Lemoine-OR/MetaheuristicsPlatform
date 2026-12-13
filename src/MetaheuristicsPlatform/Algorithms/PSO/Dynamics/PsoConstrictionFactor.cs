@@ -12,7 +12,7 @@ public static class PsoConstrictionFactor
     public static double Compute(
         double phi,
         double kappa = 1.0)
-    {
+    { // Perform this calculation using local intermediate values.
         if (!double.IsFinite(phi) ||
             phi <= 4.0)
         { // Reject values that fail the numeric validity check before further arithmetic.
@@ -40,5 +40,5 @@ public static class PsoConstrictionFactor
                 2.0 -
                 phi -
                 discriminant);
-    }
+    } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up PsoConstrictionFactor.

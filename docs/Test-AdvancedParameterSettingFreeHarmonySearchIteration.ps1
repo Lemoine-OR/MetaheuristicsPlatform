@@ -54,7 +54,7 @@ foreach ($forbidden in @(
     "TargetObjective",
     "LossStart",
     "LossObjective"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if ($optimizer.Contains($forbidden) -or
         $parameters.Contains($forbidden)) {
         throw "Iteration APSF-HS validation: forbidden cross-scheme marker '$forbidden' detected." # Report the missing marker so the affected input can be identified.
@@ -72,7 +72,7 @@ foreach ($testMarker in @(
     "MaximizationIsSupported",
     "SameSeedProducesSameResult",
     "FactoryCreatesSevenDistinctHarmonySearchIdentities"
-)) {
+)) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Iteration APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -87,7 +87,7 @@ $ids = @(
     "novel-global-harmony-search-zou-gao-wu-li-2010",
     "parameter-setting-free-harmony-search-geem-sim-2010",
     "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) {
     if (@($catalog.algorithms | Where-Object { [string]$_.id -eq $identity }).Count -ne 1) { # Check the number of matching entries before using the result.
@@ -125,6 +125,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host `
+Write-Host <# Emit the validation or build status after its checks complete. #> `
     "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

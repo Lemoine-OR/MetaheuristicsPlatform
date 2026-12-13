@@ -13,9 +13,9 @@ function Html([string]$value) { # Encode data before inserting it into HTML.
 
 function Write-Utf8([string]$path, [string]$content) { # Define the text writer shared by the generated artifacts.
     $directory = Split-Path -Parent $path
-    if ($directory -and -not (Test-Path $directory)) {
+    if ($directory -and -not (Test-Path $directory)) { # Choose this path based on the path existence check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null
-    }
+    } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $path, # Supply the already resolved file path to the read operation.
@@ -146,9 +146,9 @@ $projectVersion = (([System.IO.File]::ReadAllText((Join-Path $Root "version.json
 $site =
     Join-Path $Root "Documentation\site"
 
-if (Test-Path $site) {
+if (Test-Path $site) { # Choose this path based on the path existence check.
     Remove-Item $site -Recurse -Force
-}
+} # Complete the actions selected by the path existence check.
 
 New-Item -ItemType Directory -Force -Path $site | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $site "assets") | Out-Null
@@ -162,7 +162,7 @@ Copy-Item (Join-Path $Root "docs\assets\algorithms-icon.svg") (Join-Path $site "
 Copy-Item (Join-Path $Root "docs\algorithm-catalog.json") (Join-Path $site "algorithm-catalog.json") -Force
 
 $familyCards = New-Object System.Collections.Generic.List[string]
-foreach ($family in @($catalog.families)) {
+foreach ($family in @($catalog.families)) { # Process the current scientific family before advancing the input collection.
     $count = @(
         $catalog.algorithms |
         Where-Object {
@@ -173,14 +173,14 @@ foreach ($family in @($catalog.families)) {
     ).Count
     $familyCards.Add(
         "<div class='family'><h3><a href='families/$($family.id).html'>$(Html $family.name)</a></h3><div class='meta'>$(Html $family.description)<br><strong>$count public method(s)</strong></div></div>")
-}
+} # Complete the work for the current scientific family before moving to the next item.
 
 $algorithmCards = New-Object System.Collections.Generic.List[string]
-foreach ($algorithm in @($catalog.algorithms)) {
+foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
     $composition = if ($algorithm.requiresComposition) { "<span class='badge'>composition</span>" } else { "" }
     $algorithmCards.Add(
         "<div class='card'><h3><a href='algorithms/$($algorithm.id).html'>$(Html $algorithm.name)</a>$composition</h3><div class='meta'>$(Html $algorithm.family)<br>$(Html $algorithm.time)<br>$(Html $algorithm.space)</div><span class='id'>$(Html $algorithm.id)</span></div>")
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $homeBody = @"
 <section class="hero"><div class="wrap">
@@ -196,7 +196,7 @@ $homeBody = @"
 
 Write-Utf8 (Join-Path $site "index.html") (PageShell "Home" $homeBody "")
 
-foreach ($family in @($catalog.families)) {
+foreach ($family in @($catalog.families)) { # Process the current scientific family before advancing the input collection.
     # MULTI-FAMILY-ITEMS
     $items = @(
         $catalog.algorithms |
@@ -205,23 +205,23 @@ foreach ($family in @($catalog.families)) {
             ($_.PSObject.Properties.Name -contains "additionalCategories" -and
              @($_.additionalCategories) -contains $family.id)
         }
-    )
+    ) # Finish collecting the inputs for the next operation.
     $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 
-    foreach ($algorithm in $items) {
+    foreach ($algorithm in $items) { # Process the current algorithm descriptor before advancing the input collection.
         $cards.Add(
             "<div class='card'><h3><a href='../algorithms/$($algorithm.id).html'>$(Html $algorithm.name)</a></h3><div class='meta'>$(Html $algorithm.time)<br>$(Html $algorithm.applicability)</div><span class='id'>$(Html $algorithm.id)</span></div>")
-    }
+    } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-    if ($cards.Count -eq 0) {
+    if ($cards.Count -eq 0) { # Choose this path based on the number of matches.
         $cards.Add("<div class='card'><h3>Foundation ready</h3><div class='meta'>No public algorithm is assigned to this family yet.</div></div>")
-    }
+    } # Complete the actions selected by the number of matches.
 
     $body = "<h1>$(Html $family.name)</h1><p>$(Html $family.description)</p><div class='grid'>$($cards -join "`n")</div>"
     Write-Utf8 (Join-Path $site "families\$($family.id).html") (PageShell $family.name $body "../")
-}
+} # Complete the work for the current scientific family before moving to the next item.
 
-foreach ($algorithm in @($catalog.algorithms)) {
+foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
     $apiExample =
         Get-MarkdownApiExample ([string]$algorithm.page)
 
@@ -273,26 +273,26 @@ foreach ($algorithm in @($catalog.algorithms)) {
 "@
 
     Write-Utf8 (Join-Path $site "algorithms\$($algorithm.id).html") (PageShell $algorithm.name $body "../")
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $doxygen =
     Get-Command doxygen -ErrorAction SilentlyContinue
 
-if ($null -eq $doxygen) {
+if ($null -eq $doxygen) { # Choose this path based on whether the optional input is available.
     if (-not $SkipDoxygenIfUnavailable) { # Check the stated validation precondition.
         throw "Doxygen is not installed. Run tools/Install-Doxygen.ps1 or pass -SkipDoxygenIfUnavailable." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     New-Item -ItemType Directory -Force -Path (Join-Path $site "api") | Out-Null
     Write-Utf8 (Join-Path $site "api\index.html") (PageShell "API unavailable" "<h1>Generated API</h1><p>Doxygen was not available during this local build.</p>" "../")
-}
+} # Complete the actions selected by whether the optional input is available.
 else {
     $doxygenBuildLog =
         Join-Path $Root "Documentation\doxygen-build.log"
 
-    if (Test-Path -LiteralPath $doxygenBuildLog) {
+    if (Test-Path -LiteralPath $doxygenBuildLog) { # Choose this path based on the path existence check.
         Remove-Item -LiteralPath $doxygenBuildLog -Force
-    }
+    } # Complete the actions selected by the path existence check.
 
     $doxygenOutput = @()
 
@@ -318,12 +318,12 @@ else {
         [System.Text.UTF8Encoding]::new($false))
 
     $doxygenDiagnostics =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             $doxygenText |
             Where-Object {
                 $_ -match '(?i)(^|:\s)(warning|error):'
             }
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if ($doxygenExitCode -ne 0) { # Check the stated validation precondition.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -368,7 +368,7 @@ else {
 $allHtmlPages = Get-ChildItem -LiteralPath $site -Recurse -Filter "*.html" -File
 foreach ($htmlPage in $allHtmlPages) {
     $htmlText = [System.IO.File]::ReadAllText($htmlPage.FullName, [System.Text.Encoding]::UTF8)
-    if (-not $htmlText.Contains('metaheuristicsplatform-favicon.svg')) {
+    if (-not $htmlText.Contains('metaheuristicsplatform-favicon.svg')) { # Choose this path based on the expected content check.
         $relativeFile = $htmlPage.FullName.Substring($site.Length).TrimStart('\','/')
         $depth = ([regex]::Matches($relativeFile, '[\\/]').Count)
         $prefix = ""
@@ -376,7 +376,7 @@ foreach ($htmlPage in $allHtmlPages) {
         $iconTag = '<link rel="icon" type="image/svg+xml" href="' + $prefix + 'assets/metaheuristicsplatform-favicon.svg">'
         $htmlText = $htmlText.Replace('</head>', $iconTag + "`n</head>")
         Write-Utf8 $htmlPage.FullName $htmlText
-    }
+    } # Complete the actions selected by the expected content check.
 }
 
 & (Join-Path $Root "docs\Test-RenderedPortalQuality.ps1") -Root $Root -Site $site

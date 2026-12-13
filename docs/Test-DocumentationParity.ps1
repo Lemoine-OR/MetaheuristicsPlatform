@@ -224,11 +224,11 @@ $requiredFields = @(
     "id","name","class","category","kind","family","time","space",
     "applicability","sourcePath","publication","doi","implementation",
     "page","problem","update","assumptions","convergence","factoryMode"
-)
+) # Finish collecting the inputs for the next operation.
 
 $ids = @{}
 
-foreach ($algorithm in $algorithms) {
+foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
     foreach ($field in $requiredFields) {
         $value = $algorithm.$field
 
@@ -271,7 +271,7 @@ foreach ($algorithm in $algorithms) {
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
         $algorithm.id,
         $algorithm.doi
-    )
+    ) # Finish collecting the inputs for the next operation.
 
     foreach ($marker in $requiredPageMarkers) { # Visit each required marker and report it precisely if absent.
         if (-not $page.Contains([string]$marker)) { # Check that this source or generated artifact contains the required marker.
@@ -285,9 +285,9 @@ foreach ($algorithm in $algorithms) {
     if (-not (Test-Path $sourcePath)) { # Check that the required path exists before accessing it.
         throw "Documentation parity: catalog source path does not exist: '$($algorithm.sourcePath)'." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
-foreach ($family in $families) {
+foreach ($family in $families) { # Process the current scientific family before advancing the input collection.
     $familyPath =
         Join-Path $Root "docs\pages\families\$($family.id).md"
 
@@ -311,7 +311,7 @@ foreach ($family in $families) {
                 "Documentation parity: family page '$($family.id)' contains multiple @subpage directives on one line.")
         } # Continue only if this validation guard passes.
     }
-}
+} # Complete the work for the current scientific family before moving to the next item.
 
 $requiredRepoFiles = @(
     "README.md",
@@ -686,7 +686,7 @@ $requiredRepoFiles = @(
     "tools\Test-ReleaseWorkflowTopology.ps1",
     "tools\Configure-GitHubRepository.ps1",
     "tools\Get-BuildTarget.ps1"
-)
+) # Finish collecting the inputs for the next operation.
 
 foreach ($relative in $requiredRepoFiles) {
     if (-not (Test-Path (Join-Path $Root $relative))) { # Check that the required path exists before accessing it.
@@ -697,11 +697,11 @@ foreach ($relative in $requiredRepoFiles) {
 $readme =
     [System.IO.File]::ReadAllText((Join-Path $Root "README.md"), [System.Text.Encoding]::UTF8)
 
-foreach ($algorithm in $algorithms) {
+foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
     if (-not $readme.Contains($algorithm.id)) { # Check that this source or generated artifact contains the required marker.
         throw "Documentation parity: README panel missing stable ID '$($algorithm.id)'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 
 $idsSourcePath =
@@ -714,11 +714,11 @@ if (-not (Test-Path $idsSourcePath)) { # Check that the required path exists bef
 $idsSource =
     [System.IO.File]::ReadAllText($idsSourcePath, [System.Text.Encoding]::UTF8)
 
-foreach ($algorithm in $algorithms) {
+foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
     if (-not $idsSource.Contains('"' + $algorithm.id + '"')) { # Check that this source or generated artifact contains the required marker.
         throw "Documentation parity: stable ID '$($algorithm.id)' is not declared in MetaheuristicAlgorithmIds." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
-}
+} # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $version = # Read the repository version associated with the documentation.
     [System.IO.File]::ReadAllText((Join-Path $Root "version.json"), [System.Text.Encoding]::UTF8) |
@@ -747,11 +747,11 @@ $citationText =
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 $citationVersionMatches =
-    @(
+    @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         [regex]::Matches(
             $citationText,
             '(?m)^version:[ \t]*"?([^"\r\n]+)"?[ \t]*\r?$')
-    )
+    ) # Finish collecting the inputs for the next operation.
 
 if (@($citationVersionMatches).Length -ne 1) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -878,12 +878,12 @@ Write-Host "Documentation parity validation passed: $($algorithms.Count) algorit
 $testRoot =
     Join-Path $Root "tests"
 
-if (Test-Path -LiteralPath $testRoot -PathType Container) {
+if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path based on the path existence check.
     $xunit2031Pattern =
         '(?s)Assert\.Single\s*\(\s*[^;]{0,1200}?\.Where\s*\('
 
     $xunit2031Violations =
-        @(
+        @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             Get-ChildItem `
                 -LiteralPath $testRoot `
                 -Recurse `
@@ -899,7 +899,7 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) {
                     $source,
                     $xunit2031Pattern)
             }
-        )
+        ) # Finish collecting the inputs for the next operation.
 
     if ($xunit2031Violations.Count -gt 0) { # Check the number of matching entries before using the result.
         throw ( # Fail when the result count does not meet the contract.
@@ -909,4 +909,4 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) {
             (($xunit2031Violations |
                 ForEach-Object { $_.FullName }) -join "; "))
     } # Continue only with the expected number of matches.
-}
+} # Complete the actions selected by the path existence check.
