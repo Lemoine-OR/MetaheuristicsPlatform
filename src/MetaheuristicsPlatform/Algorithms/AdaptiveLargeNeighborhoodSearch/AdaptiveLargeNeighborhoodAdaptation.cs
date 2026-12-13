@@ -2,8 +2,13 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
+/// <summary>Tracks scores and weights for adaptive destroy and repair selection.</summary>
 public static class AdaptiveLargeNeighborhoodAdaptation
 {
+    /// <summary>Samples an index using the supplied weights.</summary>
+    /// <param name="weights">Weights used or written by the operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The index selected by weighted sampling.</returns>
     public static int SelectIndex(IReadOnlyList<double> weights, IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(weights);

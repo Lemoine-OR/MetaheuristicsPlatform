@@ -5,8 +5,11 @@ namespace MetaheuristicsPlatform.Algorithms.HarmonySearch;
 /// </summary>
 public enum ParameterSettingFreeHarmonySearchOperationType
 {
+    /// <summary>Chooses a coordinate using the random sampling operation.</summary>
     RandomSelection = 0,
+    /// <summary>Selects a value from harmony memory.</summary>
     MemoryConsideration = 1,
+    /// <summary>Uses the pitch adjustment operation.</summary>
     PitchAdjustment = 2
 }
 
@@ -15,8 +18,11 @@ public enum ParameterSettingFreeHarmonySearchOperationType
 /// </summary>
 public enum ParameterSettingFreeHarmonySearchStage
 {
+    /// <summary>Collects tuning information using randomized choices.</summary>
     RandomTuning = 0,
+    /// <summary>Collects or uses rehearsal information before performance.</summary>
     Rehearsal = 1,
+    /// <summary>Uses the performance stage of the configured search schedule.</summary>
     Performance = 2
 }
 

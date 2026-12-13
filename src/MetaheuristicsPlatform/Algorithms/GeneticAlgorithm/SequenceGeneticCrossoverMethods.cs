@@ -7,6 +7,12 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm;
 public sealed class OnePointGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
 {
+    /// <summary>Combines two parent representations using the configured crossover.</summary>
+    /// <param name="firstParent">First parent supplied to crossover.</param>
+    /// <param name="secondParent">Second parent supplied to crossover.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The offspring produced by crossover.</returns>
     public GeneticOffspringPair<T[]> Crossover(
         T[] firstParent,
         T[] secondParent,
@@ -56,6 +62,12 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
 public sealed class TwoPointGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]>
 {
+    /// <summary>Combines two parent representations using the configured crossover.</summary>
+    /// <param name="firstParent">First parent supplied to crossover.</param>
+    /// <param name="secondParent">Second parent supplied to crossover.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The offspring produced by crossover.</returns>
     public GeneticOffspringPair<T[]> Crossover(
         T[] firstParent,
         T[] secondParent,
@@ -115,6 +127,12 @@ public sealed class UniformGeneticCrossoverMethod<T> :
 
     public double ExchangeProbability { get; }
 
+    /// <summary>Combines two parent representations using the configured crossover.</summary>
+    /// <param name="firstParent">First parent supplied to crossover.</param>
+    /// <param name="secondParent">Second parent supplied to crossover.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The offspring produced by crossover.</returns>
     public GeneticOffspringPair<T[]> Crossover(
         T[] firstParent,
         T[] secondParent,

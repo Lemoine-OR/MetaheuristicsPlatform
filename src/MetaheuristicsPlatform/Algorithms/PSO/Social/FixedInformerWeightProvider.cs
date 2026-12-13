@@ -18,6 +18,11 @@ public sealed class FixedInformerWeightProvider : IInformerWeightProvider
             throw new ArgumentNullException(nameof(weight));
     }
 
+    /// <summary>Writes weights for the selected informers into caller-supplied storage.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="informers">Indices of the particles informing this update.</param>
+    /// <param name="weights">Weights used or written by the operation.</param>
     public void GetWeights(
         int particle,
         PsoSocialContext context,

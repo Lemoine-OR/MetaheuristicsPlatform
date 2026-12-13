@@ -25,6 +25,10 @@ public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
             throw new ArgumentNullException(nameof(policy));
     }
 
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     public bool ShouldAccept(
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random)

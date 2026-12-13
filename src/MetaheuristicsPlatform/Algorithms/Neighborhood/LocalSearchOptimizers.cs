@@ -7,6 +7,11 @@ using MetaheuristicsPlatform.Trajectory.Moves;
 
 namespace MetaheuristicsPlatform.Algorithms.Neighborhood;
 
+/// <summary>Shares trajectory execution and progress accounting between move-based local search optimizers.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <typeparam name="TMove">Representation of a proposed move.</typeparam>
+/// <typeparam name="TUndo">Undo token produced when applying a move.</typeparam>
+/// <typeparam name="TEnumerator">Value-type cursor over proposed moves.</typeparam>
 public abstract class LocalSearchOptimizerBase<
     TSolution,
     TMove,

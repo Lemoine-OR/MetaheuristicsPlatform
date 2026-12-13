@@ -1,5 +1,7 @@
 namespace MetaheuristicsPlatform.Evaluation.Delegates;
 
+/// <summary>Adapts a caller&apos;s repair operation to the evaluation pipeline.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionRepair<TSolution> :
     ISolutionRepair<TSolution>
 {

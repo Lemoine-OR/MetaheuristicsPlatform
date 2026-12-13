@@ -31,6 +31,7 @@ public sealed record ReferenceParameterDescriptor(
     }
 }
 
+/// <summary>Stores parameter schemas keyed by stable algorithm identifiers.</summary>
 public sealed class ParameterSchemaRegistry
 {
     private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas =

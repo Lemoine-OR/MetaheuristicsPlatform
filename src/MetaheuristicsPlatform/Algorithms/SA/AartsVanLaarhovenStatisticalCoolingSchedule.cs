@@ -11,6 +11,9 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class AartsVanLaarhovenStatisticalCoolingSchedule :
     ISimulatedAnnealingStatisticalCoolingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="delta">Parameter controlling the magnitude of the statistical temperature update.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public AartsVanLaarhovenStatisticalCoolingSchedule(
         double delta = 0.1)
     {

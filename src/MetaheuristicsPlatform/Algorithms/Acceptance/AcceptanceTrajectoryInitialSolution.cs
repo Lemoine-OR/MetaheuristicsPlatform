@@ -6,6 +6,10 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance;
 /// <summary>Creates the starting solution for stochastic acceptance-based trajectories.</summary>
 public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
 {
+    /// <summary>Produces a starting solution for the supplied problem.</summary>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The starting solution.</returns>
     TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random);
 }
 
@@ -24,6 +28,10 @@ public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSoluti
         _factory = factory ?? throw new ArgumentNullException(nameof(factory));
     }
 
+    /// <summary>Produces a starting solution for the supplied problem.</summary>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The starting solution.</returns>
     public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random)
     {
         ArgumentNullException.ThrowIfNull(problem);

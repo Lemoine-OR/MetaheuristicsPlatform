@@ -81,12 +81,15 @@ public sealed class JadeParameterAdaptationPolicy :
     public DeParameterAdaptationKind Kind =>
         DeParameterAdaptationKind.CurrentSuccessMean;
 
+    /// <summary>Mean differential weight recorded for the current population or memory.</summary>
     public double MeanDifferentialWeight { get; private set; }
 
+    /// <summary>Mean crossover probability recorded for the current population or memory.</summary>
     public double MeanCrossoverProbability { get; private set; }
 
     public double AdaptationRate { get; }
 
+    /// <summary>Scale of the configured sampling distribution.</summary>
     public double DistributionScale { get; }
 
     /// <summary>Initializes adaptation for a new run.</summary>

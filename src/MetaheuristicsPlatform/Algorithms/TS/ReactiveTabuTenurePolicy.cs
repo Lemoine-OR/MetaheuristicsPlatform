@@ -26,6 +26,18 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
     private long _lastDecreaseIteration;
     private int _repetitionsSinceDiversification;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="initialTenure">Tenure used when the reactive policy starts.</param>
+    /// <param name="minimumTenure">Lower bound on the configured tabu tenure.</param>
+    /// <param name="maximumTenure">Upper bound on the configured tabu tenure.</param>
+    /// <param name="increaseFactor">Multiplier used when the policy increases tenure.</param>
+    /// <param name="decreaseFactor">Multiplier used when the policy reduces tenure.</param>
+    /// <param name="decreaseAfterIterationsWithoutRepetition">Number of non-repeating iterations required before reducing tenure.</param>
+    /// <param name="cycleMovingAverageAlpha">Weight given to the latest observation in the cycle-length estimate.</param>
+    /// <param name="diversificationRepetitionThreshold">Repetition threshold that can trigger diversification.</param>
+    /// <param name="diversificationCycleMultiplier">Multiplier that converts cycle length into a diversification budget.</param>
+    /// <param name="maximumDiversificationMoves">Upper bound on the number of moves in one diversification phase.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ReactiveTabuTenurePolicy(
         int initialTenure = 1,
         int minimumTenure = 1,
@@ -113,10 +125,13 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
             maximumDiversificationMoves;
     }
 
+    /// <summary>Tabu tenure currently used by the policy.</summary>
     public int CurrentTenure { get; private set; }
 
+    /// <summary>Moving estimate of the length of repetition cycles.</summary>
     public double MovingAverageCycleLength { get; private set; }
 
+    /// <summary>Number of previously visited configurations detected by the policy.</summary>
     public long RepetitionsObserved { get; private set; }
 
     public ReactiveTabuReaction Observe(

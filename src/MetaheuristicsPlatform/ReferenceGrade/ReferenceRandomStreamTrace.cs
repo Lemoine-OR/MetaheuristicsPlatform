@@ -13,10 +13,13 @@ public sealed record ReferenceRandomStreamEntry(
     int Ordinal,
     ulong DerivedSeed);
 
+/// <summary>Records the derivation of named random streams from a common seed.</summary>
 public sealed class ReferenceRandomStreamTrace
 {
     private readonly List<ReferenceRandomStreamEntry> _entries = new();
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="masterSeed">Seed from which the named random streams are derived.</param>
     public ReferenceRandomStreamTrace(ulong masterSeed)
     {
         MasterSeed = masterSeed;

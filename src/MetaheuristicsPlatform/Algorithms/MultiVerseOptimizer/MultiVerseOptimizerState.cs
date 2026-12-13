@@ -2,7 +2,9 @@ namespace MetaheuristicsPlatform.Algorithms.MultiVerseOptimizer;
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum MultiVerseOptimizerPhase {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization=0, WhiteHoleAndWormhole=1,
+    Initialization=0,
+        /// <summary>Processes white-hole exchange and wormhole motion.</summary>
+        WhiteHoleAndWormhole=1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration=2 }
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>

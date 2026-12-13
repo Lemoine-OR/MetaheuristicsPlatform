@@ -6,6 +6,10 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 /// <summary>Owned solution plus objective value used by Scatter Search.</summary>
 public sealed class ScatterSearchReferencePoint<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="solution">Solution represented by this entry.</param>
+    /// <param name="objective">Objective value associated with the solution.</param>
+    /// <param name="isNew">Whether the point is marked as new for subset generation.</param>
     public ScatterSearchReferencePoint(
         TSolution solution,
         double objective,
@@ -16,7 +20,9 @@ public sealed class ScatterSearchReferencePoint<TSolution>
         IsNew = isNew;
     }
 
+    /// <summary>Solution represented by this entry.</summary>
     public TSolution Solution { get; set; }
+    /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; set; }
     public bool IsNew { get; set; }
 }
@@ -24,6 +30,9 @@ public sealed class ScatterSearchReferencePoint<TSolution>
 /// <summary>Subset of reference points supplied to the solution-combination method.</summary>
 public sealed class ScatterSearchSubset<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="members">Reference points grouped into the subset.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ScatterSearchSubset(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> members)
     {
@@ -37,6 +46,7 @@ public sealed class ScatterSearchSubset<TSolution>
         Members = members;
     }
 
+    /// <summary>Entries represented by this set.</summary>
     public IReadOnlyList<ScatterSearchReferencePoint<TSolution>> Members { get; }
 }
 
@@ -46,6 +56,10 @@ public sealed class ScatterSearchSubset<TSolution>
 /// </summary>
 public interface IScatterSearchDiversificationGenerationMethod<TSolution>
 {
+    /// <summary>Produces candidates for the supplied problem.</summary>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidates produced by the generation procedure.</returns>
     TSolution Generate(
         IOptimizationProblem<TSolution> problem,
         IRandomSource random);
@@ -56,6 +70,11 @@ public interface IScatterSearchDiversificationGenerationMethod<TSolution>
 /// </summary>
 public interface IScatterSearchImprovementMethod<TSolution>
 {
+    /// <summary>Applies local improvement to the supplied solution.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     void Improve(
         ref TSolution solution,
         IOptimizationProblem<TSolution> problem,
@@ -69,6 +88,10 @@ public interface IScatterSearchImprovementMethod<TSolution>
 /// </summary>
 public interface IScatterSearchDistance<TSolution>
 {
+    /// <summary>Measures separation between two candidate solutions.</summary>
+    /// <param name="left">First solution to compare.</param>
+    /// <param name="right">Second solution to compare.</param>
+    /// <returns>The distance reported by the configured measure.</returns>
     double Distance(
         in TSolution left,
         in TSolution right);
@@ -80,6 +103,14 @@ public interface IScatterSearchDistance<TSolution>
 /// </summary>
 public interface IScatterSearchReferenceSetUpdateMethod<TSolution>
 {
+    /// <summary>Builds an initial reference set from the supplied population.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="population">Population from which candidates may be selected.</param>
+    /// <param name="referenceSetSize">Requested total size of the reference set.</param>
+    /// <param name="qualityReferenceSetSize">Requested number of quality-tier entries.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
     void Initialize(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> population,
@@ -89,6 +120,13 @@ public interface IScatterSearchReferenceSetUpdateMethod<TSolution>
         OptimizationSense sense,
         ISolutionCloner<TSolution> solutionCloner);
 
+    /// <summary>Attempts to incorporate the candidate into the reference set.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="candidate">Candidate considered by the operation.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
+    /// <returns>True when the reference set is updated.</returns>
     bool TryUpdate(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         ScatterSearchReferencePoint<TSolution> candidate,
@@ -102,6 +140,9 @@ public interface IScatterSearchReferenceSetUpdateMethod<TSolution>
 /// </summary>
 public interface IScatterSearchSubsetGenerationMethod<TSolution>
 {
+    /// <summary>Generates subsets from the current reference set.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <returns>The subsets selected for combination.</returns>
     IReadOnlyList<ScatterSearchSubset<TSolution>> Generate(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet);
 }
@@ -111,36 +152,68 @@ public interface IScatterSearchSubsetGenerationMethod<TSolution>
 /// </summary>
 public interface IScatterSearchSolutionCombinationMethod<TSolution>
 {
+    /// <summary>Combines members of a reference subset into candidate solutions.</summary>
+    /// <param name="subset">Subset of reference points selected for combination.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidates produced by the combination.</returns>
     IEnumerable<TSolution> Combine(
         ScatterSearchSubset<TSolution> subset,
         IOptimizationProblem<TSolution> problem,
         IRandomSource random);
 }
 
+/// <summary>Produces diverse starting candidates for scatter search.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
+/// <returns>The diversified starting candidates.</returns>
 public delegate TSolution ScatterSearchDiversificationDelegate<TSolution>(
     IOptimizationProblem<TSolution> problem,
     IRandomSource random);
 
+/// <summary>Applies local improvement to a scatter-search candidate.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <param name="solution">Solution passed to the operation.</param>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
+/// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
 public delegate void ScatterSearchImprovementDelegate<TSolution>(
     ref TSolution solution,
     IOptimizationProblem<TSolution> problem,
     IRandomSource random,
     CancellationToken cancellationToken);
 
+/// <summary>Measures separation between two scatter-search candidates.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <param name="left">First solution to compare.</param>
+/// <param name="right">Second solution to compare.</param>
+/// <returns>The measured distance between the candidates.</returns>
 public delegate double ScatterSearchDistanceDelegate<TSolution>(
     in TSolution left,
     in TSolution right);
 
+/// <summary>Combines reference points into new candidates.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <param name="subset">Subset of reference points selected for combination.</param>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
+/// <returns>The candidate solutions produced by combination.</returns>
 public delegate IEnumerable<TSolution> ScatterSearchCombinationDelegate<TSolution>(
     ScatterSearchSubset<TSolution> subset,
     IOptimizationProblem<TSolution> problem,
     IRandomSource random);
 
+/// <summary>Adapts a caller&apos;s diversification delegate to scatter-search initialization.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSolution> :
     IScatterSearchDiversificationGenerationMethod<TSolution>
 {
     private readonly ScatterSearchDiversificationDelegate<TSolution> _generator;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="generator">Delegate that produces diversified starting solutions.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchDiversificationGenerationMethod(
         ScatterSearchDiversificationDelegate<TSolution> generator)
     {
@@ -149,12 +222,18 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
             throw new ArgumentNullException(nameof(generator));
     }
 
+    /// <summary>Produces candidates for the supplied problem.</summary>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidates produced by the generation procedure.</returns>
     public TSolution Generate(
         IOptimizationProblem<TSolution> problem,
         IRandomSource random) =>
         _generator(problem, random);
 }
 
+/// <summary>Adapts a caller&apos;s improvement delegate to the scatter-search improvement step.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
     IScatterSearchImprovementMethod<TSolution>
 {
@@ -171,6 +250,11 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
             throw new ArgumentNullException(nameof(improvement));
     }
 
+    /// <summary>Applies local improvement to the supplied solution.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     public void Improve(
         ref TSolution solution,
         IOptimizationProblem<TSolution> problem,
@@ -183,6 +267,8 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
             cancellationToken);
 }
 
+/// <summary>Adapts a caller&apos;s distance function to the scatter-search distance contract.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchDistance<TSolution> :
     IScatterSearchDistance<TSolution>
 {
@@ -199,17 +285,26 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
             throw new ArgumentNullException(nameof(distance));
     }
 
+    /// <summary>Measures separation between two candidate solutions.</summary>
+    /// <param name="left">First solution to compare.</param>
+    /// <param name="right">Second solution to compare.</param>
+    /// <returns>The distance reported by the configured measure.</returns>
     public double Distance(
         in TSolution left,
         in TSolution right) =>
         _distance(in left, in right);
 }
 
+/// <summary>Adapts a caller&apos;s combination delegate to the scatter-search combination step.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
     IScatterSearchSolutionCombinationMethod<TSolution>
 {
     private readonly ScatterSearchCombinationDelegate<TSolution> _combination;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="combination">Procedure used to combine selected reference points.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateScatterSearchSolutionCombinationMethod(
         ScatterSearchCombinationDelegate<TSolution> combination)
     {
@@ -218,6 +313,11 @@ public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
             throw new ArgumentNullException(nameof(combination));
     }
 
+    /// <summary>Combines members of a reference subset into candidate solutions.</summary>
+    /// <param name="subset">Subset of reference points selected for combination.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidates produced by the combination.</returns>
     public IEnumerable<TSolution> Combine(
         ScatterSearchSubset<TSolution> subset,
         IOptimizationProblem<TSolution> problem,

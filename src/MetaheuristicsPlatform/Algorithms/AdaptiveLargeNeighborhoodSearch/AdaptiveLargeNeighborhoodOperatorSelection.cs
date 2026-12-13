@@ -14,8 +14,14 @@ public readonly record struct AdaptiveLargeNeighborhoodOperatorSelection(
 /// </summary>
 public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 {
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; }
 
+    /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
+    /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
+    /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
+    /// <returns>The session used to select operator pairs during the run.</returns>
     IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
         int destroyOperatorCount,
         int repairOperatorCount,
@@ -27,8 +33,10 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 /// </summary>
 public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
 {
+    /// <summary>Identifier of the selection or adaptation strategy.</summary>
     string StrategyId { get; }
 
+    /// <summary>Number of recorded segment-level updates.</summary>
     long SegmentUpdateCount { get; }
 
     AdaptiveLargeNeighborhoodOperatorSelection Select(
@@ -53,6 +61,7 @@ public interface IAdaptiveLargeNeighborhoodOperatorSelectionSession
 public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 {
+    /// <summary>Shared instance exposed by the component.</summary>
     public static IndependentSegmentedRouletteOperatorSelectionStrategy Instance { get; } =
         new();
 
@@ -64,6 +73,11 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     public string Id =>
         "alns.selection.roulette-independent";
 
+    /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
+    /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
+    /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
+    /// <returns>The session used to select operator pairs during the run.</returns>
     public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
         int destroyOperatorCount,
         int repairOperatorCount,

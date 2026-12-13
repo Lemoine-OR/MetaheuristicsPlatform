@@ -62,13 +62,18 @@ public sealed class LShadeSuccessHistoryMemory
             initialValue);
     }
 
+    /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
 
     public int Position { get; private set; }
 
+    /// <summary>Differential weights stored for the current targets.</summary>
     public ReadOnlySpan<double> DifferentialWeights =>
         _differentialWeights;
 
+    /// <summary>Reads the differential weight associated with a stored index.</summary>
+    /// <param name="index">Index of the entry to read.</param>
+    /// <returns>The differential weight associated with the index.</returns>
     public double GetDifferentialWeight(
         int index)
     {
@@ -85,6 +90,9 @@ public sealed class LShadeSuccessHistoryMemory
         return _terminalCrossover[index];
     }
 
+    /// <summary>Reads the crossover probability associated with a stored index.</summary>
+    /// <param name="index">Index of the entry to read.</param>
+    /// <returns>The crossover probability associated with the index.</returns>
     public double GetCrossoverProbability(
         int index)
     {

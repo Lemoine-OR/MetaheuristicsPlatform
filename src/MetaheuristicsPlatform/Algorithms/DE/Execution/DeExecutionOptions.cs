@@ -6,12 +6,15 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 /// </summary>
 public sealed class DeExecutionOptions
 {
+    /// <summary>Mode selected for this component.</summary>
     public DeExecutionMode Mode { get; init; } =
         DeExecutionMode.Auto;
 
+    /// <summary>Maximum concurrency requested for parallel work.</summary>
     public int MaxDegreeOfParallelism { get; init; } =
         -1;
 
+    /// <summary>Number of coarse ranges requested for each worker.</summary>
     public int RangesPerWorker { get; init; } =
         4;
 

@@ -3,10 +3,17 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
+/// <summary>Creates the starting point of a tabu trajectory.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+/// <param name="random">Run-owned random source available to the operation.</param>
+/// <returns>The initial solution of the trajectory.</returns>
 public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>(
     IOptimizationProblem<TSolution> problem,
     IRandomSource random);
 
+/// <summary>Adapts a caller&apos;s initialization function to the tabu trajectory.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     ITabuSearchInitialSolutionGenerator<TSolution>
 {

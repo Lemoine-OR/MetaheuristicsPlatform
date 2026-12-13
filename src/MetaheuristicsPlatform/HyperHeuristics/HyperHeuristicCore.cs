@@ -4,13 +4,16 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.HyperHeuristics;
 
+/// <summary>Represents a domain-owned solution used by the hyper-heuristic.</summary>
 public interface IHyperHeuristicSolution
 {
     IHyperHeuristicSolution Clone();
 }
 
+/// <summary>Defines a domain operation that can be selected by a hyper-heuristic.</summary>
 public interface ILowLevelHeuristic
 {
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; }
 
     void Apply(
@@ -18,15 +21,23 @@ public interface ILowLevelHeuristic
         IRandomSource random);
 }
 
+/// <summary>Supplies candidates, evaluation, and low-level heuristics to a hyper-heuristic run.</summary>
 public interface IHyperHeuristicDomain
 {
+    /// <summary>Direction in which objective values are compared.</summary>
     OptimizationSense Sense { get; }
 
     IReadOnlyList<ILowLevelHeuristic> Heuristics { get; }
 
+    /// <summary>Creates the domain&apos;s initial candidate.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The initial candidate.</returns>
     IHyperHeuristicSolution CreateInitial(
         IRandomSource random);
 
+    /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <returns>The result of evaluating the solution.</returns>
     double Evaluate(
         IHyperHeuristicSolution solution);
 
@@ -34,8 +45,17 @@ public interface IHyperHeuristicDomain
         IHyperHeuristicSolution solution);
 }
 
+/// <summary>Stores the selected solution and accounting for a hyper-heuristic run.</summary>
 public sealed class HyperHeuristicOptimizationResult
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="bestSolution">Best candidate retained by the run.</param>
+    /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
+    /// <param name="heuristicTrace">Low-level heuristic selections recorded during the run.</param>
+    /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
+    /// <param name="iterations">Number of completed iterations recorded by the run.</param>
+    /// <param name="seed">Random seed recorded for the run.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public HyperHeuristicOptimizationResult(
         IHyperHeuristicSolution bestSolution,
         double bestObjective,
@@ -58,11 +78,16 @@ public sealed class HyperHeuristicOptimizationResult
     public IHyperHeuristicSolution BestSolution { get; }
     public double BestObjective { get; }
     public IReadOnlyList<string> HeuristicTrace { get; }
+    /// <summary>Number of objective evaluations recorded by the run.</summary>
     public int Evaluations { get; }
+    /// <summary>Number of iterations recorded by the run.</summary>
     public int Iterations { get; }
+    /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; }
 }
 
+/// <summary>Defines the execution contract for a hyper-heuristic.</summary>
+/// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IHyperHeuristicOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {

@@ -36,8 +36,10 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
             totalAccelerationCoefficient;
     }
 
+    /// <summary>Total acceleration distributed across informers.</summary>
     public double TotalAccelerationCoefficient { get; }
 
+    /// <summary>Metadata used to identify and classify the implementation.</summary>
     public PsoInfluenceDescriptor Descriptor { get; } = new()
     {
         Id = "fips-equal-informer",
@@ -53,6 +55,11 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         }
     };
 
+    /// <summary>Writes the social attraction contribution for a particle into caller-supplied storage.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="destination">Caller-owned buffer receiving the computed values.</param>
     public void ComputeAttraction(
         int particle,
         PsoSocialContext context,

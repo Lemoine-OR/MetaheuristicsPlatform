@@ -6,6 +6,11 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public readonly struct ReactiveTabuTenureContext
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="iteration">Search iteration associated with the observation.</param>
+    /// <param name="repetition">Repetition information available for the current configuration.</param>
+    /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
+    /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
     public ReactiveTabuTenureContext(
         long iteration,
         in TabuSearchRepetitionObservation repetition,

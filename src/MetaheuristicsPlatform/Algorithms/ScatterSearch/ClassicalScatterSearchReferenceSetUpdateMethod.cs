@@ -10,6 +10,9 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
     IScatterSearchReferenceSetUpdateMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public ClassicalScatterSearchReferenceSetUpdateMethod(
         double duplicateDistanceTolerance = 0.0)
     {
@@ -24,8 +27,17 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
             duplicateDistanceTolerance;
     }
 
+    /// <summary>Distance tolerance used to detect duplicate solutions.</summary>
     public double DuplicateDistanceTolerance { get; }
 
+    /// <summary>Builds an initial reference set from the supplied population.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="population">Population from which candidates may be selected.</param>
+    /// <param name="referenceSetSize">Requested total size of the reference set.</param>
+    /// <param name="qualityReferenceSetSize">Requested number of quality-tier entries.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
     public void Initialize(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> population,
@@ -159,6 +171,13 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         }
     }
 
+    /// <summary>Attempts to incorporate the candidate into the reference set.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="candidate">Candidate considered by the operation.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
+    /// <returns>True when the reference set is updated.</returns>
     public bool TryUpdate(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         ScatterSearchReferencePoint<TSolution> candidate,

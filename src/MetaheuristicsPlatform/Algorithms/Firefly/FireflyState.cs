@@ -5,6 +5,7 @@ public enum FireflyPhase
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0,
+    /// <summary>Processes moves driven by attraction between fireflies.</summary>
     AttractionMoves = 1,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration = 2

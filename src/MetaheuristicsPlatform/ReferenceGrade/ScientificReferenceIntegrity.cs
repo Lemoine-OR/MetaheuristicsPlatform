@@ -13,6 +13,7 @@ public sealed record LockedScientificReference(
     string PrimaryIdentifier,
     string Citation);
 
+/// <summary>Normalizes and checks the identifiers used by locked scientific references.</summary>
 public static class ScientificReferenceIntegrity
 {
     private static readonly Regex DoiPattern =
@@ -20,6 +21,9 @@ public static class ScientificReferenceIntegrity
             @"^10\.\d{4,9}/\S+$",
             RegexOptions.CultureInvariant | RegexOptions.Compiled);
 
+    /// <summary>Normalizes a DOI for comparison and reference validation.</summary>
+    /// <param name="value">Value supplied to the operation.</param>
+    /// <returns>The normalized DOI.</returns>
     public static string NormalizeDoi(string value)
     {
         if (string.IsNullOrWhiteSpace(value))

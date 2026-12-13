@@ -5,6 +5,12 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public readonly struct TabuAspirationContext
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="iteration">Search iteration associated with the observation.</param>
+    /// <param name="evaluationIndex">Evaluation counter associated with this decision.</param>
+    /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
+    /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
+    /// <param name="candidateObjective">Objective of the proposal evaluated by the decision.</param>
     public TabuAspirationContext(
         long iteration,
         long evaluationIndex,

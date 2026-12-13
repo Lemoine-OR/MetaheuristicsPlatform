@@ -3,6 +3,7 @@ using MetaheuristicsPlatform.Core;
 
 namespace MetaheuristicsPlatform.Trajectory;
 
+/// <summary>Compares trajectory objective values and classifies proposed transitions.</summary>
 public static class TrajectoryObjectiveComparison
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

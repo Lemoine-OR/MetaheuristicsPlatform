@@ -67,7 +67,9 @@ public sealed class PsoSwarmBuffers
             double.NaN);
     }
 
+    /// <summary>Number of particles represented by the swarm.</summary>
     public int SwarmSize { get; }
+    /// <summary>Number of coordinates per solution.</summary>
     public int Dimension { get; }
 
     /// <summary>
@@ -90,6 +92,9 @@ public sealed class PsoSwarmBuffers
     public double[] PersonalBestFitness =>
         _personalBestFitness;
 
+    /// <summary>Obtains the current position of a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>The coordinates of the particle&apos;s current position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<double> GetPosition(int particle) =>
         _positions.AsSpan(
@@ -102,6 +107,9 @@ public sealed class PsoSwarmBuffers
             Offset(particle),
             Dimension);
 
+    /// <summary>Obtains the personal-best position recorded for a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>Coordinates of the particle&apos;s best-known position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Span<double> GetPersonalBestPosition(
         int particle) =>

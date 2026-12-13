@@ -46,6 +46,9 @@ public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
 {
     private readonly double _q;
 
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="q">Numerator used in the inverse-objective deposit.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public PositiveInverseObjectiveAntSystemDepositPolicy(double q = 1.0)
     {
         if (!double.IsFinite(q) || q <= 0.0)

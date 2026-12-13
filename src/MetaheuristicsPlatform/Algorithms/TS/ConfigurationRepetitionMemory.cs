@@ -25,6 +25,7 @@ public sealed class ConfigurationRepetitionMemory
         _entries = new Dictionary<ulong, Entry>(initialCapacity);
     }
 
+    /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _entries.Count;
 
     public TabuSearchRepetitionObservation Observe(

@@ -4,18 +4,27 @@ using MetaheuristicsPlatform.Random;
 
 namespace MetaheuristicsPlatform.Matheuristics;
 
+/// <summary>Specifies the domain category of a subproblem variable.</summary>
 public enum MatheuristicVariableKind
 {
+    /// <summary>Allows real-valued values within the variable bounds.</summary>
     Continuous = 0,
+    /// <summary>Restricts the variable to integer values.</summary>
     Integer = 1,
+    /// <summary>Restricts the variable to zero or one.</summary>
     Binary = 2
 }
 
+/// <summary>Specifies the objective used by an exact or relaxation subproblem.</summary>
 public enum MatheuristicSolveMode
 {
+    /// <summary>Solves the subproblem using the original objective.</summary>
     OriginalObjective = 0,
+    /// <summary>Solves the subproblem using distance to the target.</summary>
     DistanceToTarget = 1,
+    /// <summary>Combines target distance and the original objective using weights.</summary>
     WeightedDistanceAndObjective = 2,
+    /// <summary>Uses proximity to the reference point as the subproblem objective.</summary>
     ProximityToReference = 3
 }
 
@@ -24,6 +33,7 @@ public enum MatheuristicSolveMode
 /// <param name="Upper">Upper bound for the variable.</param>
 public readonly record struct MatheuristicVariableBound(double Lower, double Upper);
 
+/// <summary>Stores coordinates and solver information for a matheuristic point.</summary>
 public sealed class MatheuristicPoint
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -53,27 +63,38 @@ public sealed class MatheuristicPoint
                 : reducedCosts.ToArray();
     }
 
+    /// <summary>Coordinate values carried by the point or subproblem record.</summary>
     public IReadOnlyList<double> Values { get; }
+    /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; }
     public bool IsIntegerFeasible { get; }
+    /// <summary>Reduced costs reported by the solver, when available.</summary>
     public IReadOnlyList<double> ReducedCosts { get; }
 }
 
+/// <summary>Describes the domain and restrictions supplied to an exact-repair solve.</summary>
 public sealed class ExactRepairRequest
 {
+    /// <summary>Mode selected for this component.</summary>
     public MatheuristicSolveMode Mode { get; init; } = MatheuristicSolveMode.OriginalObjective;
     public IReadOnlyDictionary<int, double> FixedValues { get; init; } = new Dictionary<int, double>();
     public IReadOnlyDictionary<int, MatheuristicVariableBound> Bounds { get; init; } = new Dictionary<int, MatheuristicVariableBound>();
     public IReadOnlyCollection<int>? AllowedActiveIndices { get; init; }
+    /// <summary>Target coordinates supplied to the subproblem.</summary>
     public IReadOnlyList<double>? TargetValues { get; init; }
+    /// <summary>Reference coordinates supplied to the subproblem.</summary>
     public IReadOnlyList<double>? ReferenceValues { get; init; }
     public int? HammingRadius { get; init; }
     public double? DistanceLimit { get; init; }
+    /// <summary>Objective threshold supplied to the subproblem.</summary>
     public double? ObjectiveCutoff { get; init; }
+    /// <summary>Weight of the original objective in the subproblem objective.</summary>
     public double OriginalObjectiveWeight { get; init; }
+    /// <summary>Node limit supplied to the exact subproblem solve.</summary>
     public int NodeLimit { get; init; } = 1000;
 }
 
+/// <summary>Records the outcome of an exact or relaxation solve.</summary>
 public sealed class MatheuristicSolveResult
 {
     private MatheuristicSolveResult(bool hasSolution, MatheuristicPoint? point, int exploredNodes)
@@ -97,28 +118,54 @@ public sealed class MatheuristicSolveResult
     }
 }
 
+/// <summary>Supplies problem data and solver operations needed by an exact-repair matheuristic.</summary>
 public interface IExactRepairMatheuristicDomain
 {
+    /// <summary>Direction in which objective values are compared.</summary>
     OptimizationSense Sense { get; }
+    /// <summary>Domain classification of the problem variables.</summary>
     IReadOnlyList<MatheuristicVariableKind> VariableKinds { get; }
 
+    /// <summary>Creates the domain&apos;s initial candidate.</summary>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The initial candidate.</returns>
     MatheuristicPoint CreateInitial(IRandomSource random);
 
     double Evaluate(IReadOnlyList<double> values);
 
+    /// <summary>Checks whether the supplied coordinates satisfy the problem&apos;s integrality requirements.</summary>
+    /// <param name="values">Coordinate values to check against the domain.</param>
+    /// <returns>True when the integer feasibility check passes.</returns>
     bool IsIntegerFeasible(IReadOnlyList<double> values);
 
+    /// <summary>Submits a relaxation request to the configured solver.</summary>
+    /// <param name="request">Subproblem request supplied to the solver.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
+    /// <returns>The outcome of the relaxation solve.</returns>
     MatheuristicSolveResult SolveRelaxation(
         ExactRepairRequest request,
         CancellationToken cancellationToken);
 
+    /// <summary>Submits an exact subproblem request to the configured solver.</summary>
+    /// <param name="request">Subproblem request supplied to the solver.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
+    /// <returns>The outcome of the exact solve.</returns>
     MatheuristicSolveResult SolveExact(
         ExactRepairRequest request,
         CancellationToken cancellationToken);
 }
 
+/// <summary>Stores the selected solution and solve trace from an exact-repair run.</summary>
 public sealed class MatheuristicOptimizationResult
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="best">Best point recorded for the optimization run.</param>
+    /// <param name="exactRepairTrace">Trace of solver-assisted repair operations.</param>
+    /// <param name="exactSolves">Number of exact subproblem solves.</param>
+    /// <param name="relaxationSolves">Number of relaxation solves.</param>
+    /// <param name="iterations">Number of completed iterations recorded by the run.</param>
+    /// <param name="seed">Random seed recorded for the run.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MatheuristicOptimizationResult(
         MatheuristicPoint best,
         IReadOnlyList<string> exactRepairTrace,
@@ -144,15 +191,21 @@ public sealed class MatheuristicOptimizationResult
         Seed = seed;
     }
 
+    /// <summary>Best point recorded for the run.</summary>
     public MatheuristicPoint Best { get; }
     public double BestObjective => Best.Objective;
     public IReadOnlyList<string> ExactRepairTrace { get; }
     public int ExactSolves { get; }
+    /// <summary>Number of relaxation solves recorded by the run.</summary>
     public int RelaxationSolves { get; }
+    /// <summary>Number of iterations recorded by the run.</summary>
     public int Iterations { get; }
+    /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; }
 }
 
+/// <summary>Defines the execution contract for an optimizer that uses exact repair.</summary>
+/// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IExactRepairMatheuristicOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {

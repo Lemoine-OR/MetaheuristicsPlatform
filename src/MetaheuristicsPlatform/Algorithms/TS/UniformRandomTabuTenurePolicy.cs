@@ -35,7 +35,9 @@ public sealed class UniformRandomTabuTenurePolicy : ITabuTenurePolicy
         MaximumTenure = maximumTenure;
     }
 
+    /// <summary>Lower bound on the tabu tenure.</summary>
     public int MinimumTenure { get; }
+    /// <summary>Upper bound on the tabu tenure.</summary>
     public int MaximumTenure { get; }
 
     /// <summary>Selects the tenure for a tabu registration.</summary>

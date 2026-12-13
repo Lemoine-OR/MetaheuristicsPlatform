@@ -10,7 +10,9 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 /// </summary>
 public enum ScatterSearchReferenceSetRefreshMode
 {
+    /// <summary>Uses a snapshot of the reference set for an entire round.</summary>
     RoundSnapshot = 0,
+    /// <summary>Makes reference-set changes visible to subsequent selections immediately.</summary>
     DynamicImmediate = 1
 }
 
@@ -20,6 +22,14 @@ public enum ScatterSearchReferenceSetRefreshMode
 /// </summary>
 public interface IScatterSearchReferenceSetRebuildingMethod<TSolution>
 {
+    /// <summary>Attempts to rebuild the reference set using a diversified population.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="diversifiedPopulation">Diversified candidates considered during rebuilding.</param>
+    /// <param name="qualityReferenceSetSize">Requested number of quality-tier entries.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
+    /// <returns>True when the reference set was rebuilt.</returns>
     bool TryRebuild(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> diversifiedPopulation,
@@ -37,6 +47,11 @@ public interface IScatterSearchReferenceSetRebuildingMethod<TSolution>
 public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
     IScatterSearchReferenceSetUpdateMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="qualityTierSize">Number of reference-set positions reserved for quality-ranked points.</param>
+    /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
+    /// <param name="minimumQualityDistance">Minimum separation requested between quality-tier points.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TwoTierScatterSearchReferenceSetUpdateMethod(
         int qualityTierSize,
         double duplicateDistanceTolerance = 0.0,
@@ -64,10 +79,21 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         MinimumQualityDistance = minimumQualityDistance;
     }
 
+    /// <summary>Configured number of slots in the reference set&apos;s quality tier.</summary>
     public int QualityTierSize { get; }
+    /// <summary>Distance tolerance used to detect duplicate solutions.</summary>
     public double DuplicateDistanceTolerance { get; }
+    /// <summary>Minimum separation requested between quality-tier points.</summary>
     public double MinimumQualityDistance { get; }
 
+    /// <summary>Builds an initial reference set from the supplied population.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="population">Population from which candidates may be selected.</param>
+    /// <param name="referenceSetSize">Requested total size of the reference set.</param>
+    /// <param name="qualityReferenceSetSize">Requested number of quality-tier entries.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
     public void Initialize(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> population,
@@ -205,6 +231,13 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         }
     }
 
+    /// <summary>Attempts to incorporate the candidate into the reference set.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="candidate">Candidate considered by the operation.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
+    /// <returns>True when the reference set is updated.</returns>
     public bool TryUpdate(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         ScatterSearchReferencePoint<TSolution> candidate,
@@ -456,6 +489,9 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
 public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
     IScatterSearchReferenceSetRebuildingMethod<TSolution>
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="duplicateDistanceTolerance">Distance tolerance used to identify duplicate solutions.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public MaxMinScatterSearchReferenceSetRebuildingMethod(
         double duplicateDistanceTolerance = 0.0)
     {
@@ -469,8 +505,17 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
         DuplicateDistanceTolerance = duplicateDistanceTolerance;
     }
 
+    /// <summary>Distance tolerance used to detect duplicate solutions.</summary>
     public double DuplicateDistanceTolerance { get; }
 
+    /// <summary>Attempts to rebuild the reference set using a diversified population.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <param name="diversifiedPopulation">Diversified candidates considered during rebuilding.</param>
+    /// <param name="qualityReferenceSetSize">Requested number of quality-tier entries.</param>
+    /// <param name="distance">Distance component used to compare solutions.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
+    /// <returns>True when the reference set was rebuilt.</returns>
     public bool TryRebuild(
         IList<ScatterSearchReferencePoint<TSolution>> referenceSet,
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> diversifiedPopulation,
@@ -670,6 +715,9 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         OptimizationSense sense) =>
         _sense = sense;
 
+    /// <summary>Generates subsets from the current reference set.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <returns>The subsets selected for combination.</returns>
     public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet)
     {

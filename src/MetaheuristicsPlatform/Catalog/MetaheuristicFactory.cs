@@ -512,6 +512,7 @@ public static class MetaheuristicFactory
             "MetaheuristicsPlatform.Algorithms.Matheuristics.KernelPump.KernelPumpMatheuristicOptimizer");
     }
 
+    /// <summary>Identifiers currently registered in the factory.</summary>
     public static IReadOnlyCollection<string> RegisteredIds =>
         Registrations.Keys
             .OrderBy(static id => id, StringComparer.Ordinal)

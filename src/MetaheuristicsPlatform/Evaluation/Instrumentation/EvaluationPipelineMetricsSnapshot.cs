@@ -24,12 +24,14 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
             : (double)CacheHitCount /
               (CacheHitCount + CacheMissCount);
 
+    /// <summary>Accumulated duration of the recorded operations.</summary>
     public TimeSpan TotalTime =>
         FromStopwatchTicks(TotalTicks);
 
     public TimeSpan DecodeTime =>
         FromStopwatchTicks(DecodeTicks);
 
+    /// <summary>Accumulated time attributed to repair operations.</summary>
     public TimeSpan RepairTime =>
         FromStopwatchTicks(RepairTicks);
 

@@ -4,6 +4,7 @@ using MetaheuristicsPlatform.Trajectory;
 
 namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch;
 
+/// <summary>Applies temperature-dependent acceptance to large-neighborhood proposals with geometric cooling.</summary>
 public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy :
     ILargeNeighborhoodAcceptancePolicy
 {
@@ -35,6 +36,10 @@ public sealed class GeometricSimulatedAnnealingLargeNeighborhoodAcceptancePolicy
         return InitialTemperature * Math.Pow(CoolingRate, iteration - 1);
     }
 
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     public bool ShouldAccept(
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random)

@@ -57,13 +57,16 @@ public sealed class DePopulationBuffers
                 populationSize);
     }
 
+    /// <summary>Number of candidates represented by this component.</summary>
     public int PopulationSize { get; }
 
+    /// <summary>Number of coordinates per solution.</summary>
     public int Dimension { get; }
 
     public Span<double> Fitness =>
         _fitness;
 
+    /// <summary>Objective values stored for the trial candidates.</summary>
     public Span<double> TrialFitness =>
         _trialFitness;
 
@@ -78,6 +81,9 @@ public sealed class DePopulationBuffers
         return _fitness[target];
     }
 
+    /// <summary>Records the objective evaluation for a target.</summary>
+    /// <param name="target">Index of the target whose state is updated.</param>
+    /// <param name="value">Value supplied to the operation.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SetFitness(
         int target,
@@ -95,6 +101,9 @@ public sealed class DePopulationBuffers
         return _trialFitness[target];
     }
 
+    /// <summary>Records the objective evaluation for a trial target.</summary>
+    /// <param name="target">Index of the target whose state is updated.</param>
+    /// <param name="value">Value supplied to the operation.</param>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void SetTrialFitness(
         int target,

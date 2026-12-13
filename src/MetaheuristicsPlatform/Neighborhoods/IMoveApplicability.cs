@@ -6,6 +6,10 @@ namespace MetaheuristicsPlatform.Neighborhoods;
 /// </summary>
 public interface IMoveApplicability<TSolution, TMove>
 {
+    /// <summary>Checks whether the given move can be applied to the supplied solution.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="move">Move proposed for the solution.</param>
+    /// <returns>True when the move is applicable.</returns>
     bool IsApplicable(
         in TSolution solution,
         in TMove move);

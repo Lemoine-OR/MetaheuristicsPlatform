@@ -21,6 +21,9 @@ public readonly record struct IteratedGreedyDestructionSizeContext(
 /// </summary>
 public interface IIteratedGreedyDestructionSizePolicy
 {
+    /// <summary>Selects the number of components to remove at the current search step.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The number of components selected for destruction.</returns>
     int SelectDestructionSize(
         in IteratedGreedyDestructionSizeContext context);
 }
@@ -31,12 +34,16 @@ public interface IIteratedGreedyDestructionSizePolicy
 public sealed class FixedIteratedGreedyDestructionSizePolicy :
     IIteratedGreedyDestructionSizePolicy
 {
+    /// <summary>Shared instance exposed by the component.</summary>
     public static FixedIteratedGreedyDestructionSizePolicy Instance { get; } = new();
 
     private FixedIteratedGreedyDestructionSizePolicy()
     {
     }
 
+    /// <summary>Selects the number of components to remove at the current search step.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The number of components selected for destruction.</returns>
     public int SelectDestructionSize(
         in IteratedGreedyDestructionSizeContext context)
     {
@@ -85,11 +92,17 @@ public sealed class StagnationEscalatingIteratedGreedyDestructionSizePolicy :
         Increment = increment;
     }
 
+    /// <summary>Lower bound on the number of components selected for destruction.</summary>
     public int MinimumDestructionSize { get; }
+    /// <summary>Upper bound on the number of components selected for destruction.</summary>
     public int MaximumDestructionSize { get; }
+    /// <summary>Number of non-improving steps considered by the stagnation rule.</summary>
     public int StagnationWindow { get; }
     public int Increment { get; }
 
+    /// <summary>Selects the number of components to remove at the current search step.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The number of components selected for destruction.</returns>
     public int SelectDestructionSize(
         in IteratedGreedyDestructionSizeContext context)
     {
@@ -128,6 +141,12 @@ public delegate void IteratedGreedyPartialSolutionImprovementDelegate<TSolution,
 /// </summary>
 public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
 {
+    /// <summary>Improves a partial solution before reconstruction.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="removedComponents">Components removed during the preceding destruction.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     void Improve(
         ref TSolution partialSolution,
         in TRemoved removedComponents,
@@ -153,6 +172,12 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
             throw new ArgumentNullException(nameof(improvement));
     }
 
+    /// <summary>Improves a partial solution before reconstruction.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="removedComponents">Components removed during the preceding destruction.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <param name="cancellationToken">Token the operation may observe for cancellation.</param>
     public void Improve(
         ref TSolution partialSolution,
         in TRemoved removedComponents,

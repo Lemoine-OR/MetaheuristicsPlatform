@@ -5,6 +5,30 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public readonly struct ReactiveTabuSearchState
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
+    /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
+    /// <param name="movesExamined">Number of neighborhood proposals examined.</param>
+    /// <param name="applicableMoves">Number of proposals that were applicable.</param>
+    /// <param name="candidateEvaluations">Number of evaluations attributed to candidate proposals.</param>
+    /// <param name="deltaEvaluations">Number of candidate evaluations attributed to the delta path.</param>
+    /// <param name="fullEvaluations">Number of candidate evaluations attributed to the full evaluation path.</param>
+    /// <param name="tabuRejections">Number of proposals rejected by tabu memory.</param>
+    /// <param name="aspirationOverrides">Number of tabu restrictions overridden by aspiration.</param>
+    /// <param name="selectedMoves">Number of moves selected to advance the trajectory.</param>
+    /// <param name="activeTabuAttributes">Number of attributes currently restricted by tabu memory.</param>
+    /// <param name="currentTabuTenure">Tenure currently used to register moves as tabu.</param>
+    /// <param name="trackedConfigurations">Number of configurations tracked by the repetition memory.</param>
+    /// <param name="repeatedConfigurations">Number of repeated configurations observed.</param>
+    /// <param name="lastCycleLength">Most recent length reported for a repetition cycle.</param>
+    /// <param name="movingAverageCycleLength">Moving estimate of the length of repetition cycles.</param>
+    /// <param name="tenureChanges">Number of changes recorded for tabu tenure.</param>
+    /// <param name="frequencyTrackedAttributes">Number of attributes retained by frequency memory.</param>
+    /// <param name="intensificationRestarts">Number of restarts attributed to intensification.</param>
+    /// <param name="diversificationPhases">Number of diversification phases recorded.</param>
+    /// <param name="diversificationMoves">Number of diversification moves requested or recorded in the associated state.</param>
+    /// <param name="diversificationMovesRemaining">Number of diversification moves still scheduled.</param>
+    /// <param name="iterationsSinceBestImprovement">Number of steps elapsed since the last best-so-far improvement.</param>
     public ReactiveTabuSearchState(
         double currentObjective,
         double bestObjective,
@@ -63,6 +87,7 @@ public readonly struct ReactiveTabuSearchState
     public long MovesExamined { get; }
     /// <summary>Number of examined moves that were applicable.</summary>
     public long ApplicableMoves { get; }
+    /// <summary>Number of evaluations attributed to candidate proposals.</summary>
     public long CandidateEvaluations { get; }
     /// <summary>Number of evaluations attributed to the delta path.</summary>
     public long DeltaEvaluations { get; }
@@ -77,14 +102,19 @@ public readonly struct ReactiveTabuSearchState
     /// <summary>Number of attributes currently restricted by tabu memory.</summary>
     public int ActiveTabuAttributes { get; }
     public int CurrentTabuTenure { get; }
+    /// <summary>Number of configurations tracked by the repetition memory.</summary>
     public int TrackedConfigurations { get; }
+    /// <summary>Number of repeated configurations observed.</summary>
     public long RepeatedConfigurations { get; }
     public long LastCycleLength { get; }
+    /// <summary>Moving estimate of the length of repetition cycles.</summary>
     public double MovingAverageCycleLength { get; }
+    /// <summary>Number of changes recorded for the tabu tenure.</summary>
     public long TenureChanges { get; }
     public int FrequencyTrackedAttributes { get; }
     public long IntensificationRestarts { get; }
     public long DiversificationPhases { get; }
+    /// <summary>Number of moves associated with a diversification phase.</summary>
     public long DiversificationMoves { get; }
     public int DiversificationMovesRemaining { get; }
     public long IterationsSinceBestImprovement { get; }

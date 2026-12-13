@@ -3,7 +3,9 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic;
 /// <summary>Inheritance semantics after individual local learning.</summary>
 public enum MemeticLearningMode
 {
+    /// <summary>Writes the local improvement back into the candidate representation.</summary>
     Lamarckian = 0,
+    /// <summary>Uses the improved evaluation while preserving the original candidate representation.</summary>
     Baldwinian = 1
 }
 
@@ -21,12 +23,18 @@ public readonly record struct MemeticLearningDecision(
     bool InheritImprovedPhenotype,
     double SelectionObjective);
 
+/// <summary>Defines how a local improvement is incorporated into the candidate and its evaluation.</summary>
 public interface IMemeticLearningPolicy
 {
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     string Id { get; }
 
+    /// <summary>Mode selected for this component.</summary>
     MemeticLearningMode Mode { get; }
 
+    /// <summary>Computes the policy decision for the supplied state.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The decision selected by the policy.</returns>
     MemeticLearningDecision Decide(
         in MemeticLearningContext context);
 }
@@ -37,12 +45,17 @@ public interface IMemeticLearningPolicy
 public sealed class LamarckianMemeticLearningPolicy :
     IMemeticLearningPolicy
 {
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id =>
         MemeticAlgorithmComponentIds.LamarckianLearning;
 
+    /// <summary>Mode selected for this component.</summary>
     public MemeticLearningMode Mode =>
         MemeticLearningMode.Lamarckian;
 
+    /// <summary>Computes the policy decision for the supplied state.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The decision selected by the policy.</returns>
     public MemeticLearningDecision Decide(
         in MemeticLearningContext context) =>
         new(
@@ -57,12 +70,17 @@ public sealed class LamarckianMemeticLearningPolicy :
 public sealed class BaldwinianMemeticLearningPolicy :
     IMemeticLearningPolicy
 {
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id =>
         MemeticAlgorithmComponentIds.BaldwinianLearning;
 
+    /// <summary>Mode selected for this component.</summary>
     public MemeticLearningMode Mode =>
         MemeticLearningMode.Baldwinian;
 
+    /// <summary>Computes the policy decision for the supplied state.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The decision selected by the policy.</returns>
     public MemeticLearningDecision Decide(
         in MemeticLearningContext context) =>
         new(

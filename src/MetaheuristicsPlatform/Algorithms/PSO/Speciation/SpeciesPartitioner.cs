@@ -3,6 +3,7 @@ using MetaheuristicsPlatform.Core;
 
 namespace MetaheuristicsPlatform.Algorithms.PSO.Speciation;
 
+/// <summary>Groups particles into species using a distance rule and representative fitness.</summary>
 public static class SpeciesPartitioner
 {
     public static int[] AssignSpeciesSeeds(

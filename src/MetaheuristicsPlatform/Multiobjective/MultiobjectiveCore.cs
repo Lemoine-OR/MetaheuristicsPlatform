@@ -5,18 +5,29 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous;
 
 namespace MetaheuristicsPlatform.Multiobjective;
 
+/// <summary>Writes the objective vector of a continuous candidate.</summary>
+/// <param name="solution">Solution passed to the operation.</param>
+/// <param name="objectives">Caller-owned buffer receiving the objective values.</param>
 public delegate void ContinuousMultiobjectiveEvaluator(
     ReadOnlySpan<double> solution,
     Span<double> objectives);
 
+/// <summary>Supplies the bounded search space and objective vector for continuous multiobjective search.</summary>
 public interface IContinuousMultiobjectiveOptimizationProblem
 {
+    /// <summary>Domain and coordinate dimensions of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; }
+    /// <summary>Number of objectives evaluated per candidate.</summary>
     int ObjectiveCount { get; }
+    /// <summary>Direction in which each objective is compared.</summary>
     IReadOnlyList<OptimizationSense> ObjectiveSenses { get; }
+    /// <summary>Evaluates the candidate and writes its objective values into caller-supplied storage.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="objectives">Caller-owned buffer receiving the objective values.</param>
     void Evaluate(ReadOnlySpan<double> solution, Span<double> objectives);
 }
 
+/// <summary>Wraps the objective-vector evaluator and bounds of a continuous multiobjective problem.</summary>
 public sealed class ContinuousMultiobjectiveOptimizationProblem :
     IContinuousMultiobjectiveOptimizationProblem
 {
@@ -47,10 +58,16 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
         _evaluator = evaluator;
     }
 
+    /// <summary>Domain and coordinate dimensions of the problem.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }
+    /// <summary>Number of objectives evaluated per candidate.</summary>
     public int ObjectiveCount => _senses.Length;
+    /// <summary>Direction in which each objective is compared.</summary>
     public IReadOnlyList<OptimizationSense> ObjectiveSenses => _senses;
 
+    /// <summary>Evaluates the candidate and writes its objective values into caller-supplied storage.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="objectives">Caller-owned buffer receiving the objective values.</param>
     public void Evaluate(ReadOnlySpan<double> solution, Span<double> objectives)
     {
         if (solution.Length != SearchSpace.Dimension)
@@ -72,8 +89,13 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
     }
 }
 
+/// <summary>Stores the decision coordinates and objective vector of a multiobjective candidate.</summary>
 public sealed class MultiobjectivePoint
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="solution">Solution represented by this entry.</param>
+    /// <param name="objectives">Objective values associated with the candidate.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultiobjectivePoint(double[] solution, double[] objectives)
     {
         ArgumentNullException.ThrowIfNull(solution);
@@ -82,12 +104,21 @@ public sealed class MultiobjectivePoint
         Objectives = (double[])objectives.Clone();
     }
 
+    /// <summary>Solution represented by this entry.</summary>
     public double[] Solution { get; }
+    /// <summary>Objective values associated with the candidate.</summary>
     public double[] Objectives { get; }
 }
 
+/// <summary>Stores the reported Pareto front and run accounting.</summary>
 public sealed class MultiobjectiveOptimizationResult
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="paretoFront">Collection of solutions reported on the resulting Pareto front.</param>
+    /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
+    /// <param name="iterations">Number of completed iterations recorded by the run.</param>
+    /// <param name="seed">Random seed recorded for the run.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultiobjectiveOptimizationResult(
         IReadOnlyList<MultiobjectivePoint> paretoFront,
         int evaluations,
@@ -101,12 +132,18 @@ public sealed class MultiobjectiveOptimizationResult
         Seed = seed;
     }
 
+    /// <summary>Set of objective vectors or solutions reported on the resulting Pareto front.</summary>
     public IReadOnlyList<MultiobjectivePoint> ParetoFront { get; }
+    /// <summary>Number of objective evaluations recorded by the run.</summary>
     public int Evaluations { get; }
+    /// <summary>Number of iterations recorded by the run.</summary>
     public int Iterations { get; }
+    /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; }
 }
 
+/// <summary>Defines the execution contract for a multiobjective optimizer.</summary>
+/// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IMultiobjectiveOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {
@@ -123,6 +160,7 @@ public interface IMultiobjectiveOptimizer<in TParameters>
         CancellationToken cancellationToken = default);
 }
 
+/// <summary>Compares objective vectors using their configured optimization directions.</summary>
 public static class ParetoDominance
 {
     public static int Compare(

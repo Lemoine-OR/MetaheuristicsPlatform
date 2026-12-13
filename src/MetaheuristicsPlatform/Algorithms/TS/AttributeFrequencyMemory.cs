@@ -31,6 +31,7 @@ public sealed class AttributeFrequencyMemory<TAttribute>
             comparer);
     }
 
+    /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _frequency.Count;
 
     public long GetFrequency(in TAttribute attribute) =>

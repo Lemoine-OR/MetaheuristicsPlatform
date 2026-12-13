@@ -7,6 +7,9 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch;
 public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
     IScatterSearchSubsetGenerationMethod<TSolution>
 {
+    /// <summary>Generates subsets from the current reference set.</summary>
+    /// <param name="referenceSet">Reference set used or updated by the operation.</param>
+    /// <returns>The subsets selected for combination.</returns>
     public IReadOnlyList<ScatterSearchSubset<TSolution>> Generate(
         IReadOnlyList<ScatterSearchReferencePoint<TSolution>> referenceSet)
     {

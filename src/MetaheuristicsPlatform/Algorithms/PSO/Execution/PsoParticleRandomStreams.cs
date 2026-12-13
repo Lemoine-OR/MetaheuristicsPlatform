@@ -52,8 +52,10 @@ public sealed class PsoParticleRandomStreams
         }
     }
 
+    /// <summary>Seed from which independent streams are derived.</summary>
     public ulong RootSeed { get; }
     public string FactoryId { get; }
+    /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _streams.Length;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

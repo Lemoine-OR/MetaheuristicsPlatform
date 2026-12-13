@@ -227,6 +227,7 @@ public sealed class PsoSocialContext
         }
     }
 
+    /// <summary>Number of particles represented by the swarm.</summary>
     public int SwarmSize { get; }
     /// <summary>Number of coordinates in the candidate representation.</summary>
     public int Dimension { get; }
@@ -249,6 +250,9 @@ public sealed class PsoSocialContext
     /// <summary>Direction used to compare objective values.</summary>
     public OptimizationSense Sense { get; }
 
+    /// <summary>Obtains the current position of a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>The coordinates of the particle&apos;s current position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ReadOnlySpan<double> GetPosition(
         int particle) =>
@@ -256,6 +260,9 @@ public sealed class PsoSocialContext
             Offset(particle),
             Dimension);
 
+    /// <summary>Obtains the personal-best position recorded for a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>Coordinates of the particle&apos;s best-known position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ReadOnlySpan<double>
         GetPersonalBestPosition(
@@ -264,6 +271,9 @@ public sealed class PsoSocialContext
             Offset(particle),
             Dimension);
 
+    /// <summary>Obtains the personal-best fitness recorded for a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>Fitness of the particle&apos;s best-known position.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public double GetPersonalBestFitness(
         int particle)

@@ -12,6 +12,11 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
     public string Id =>
         "alns.advanced.selection.pair-coupled-segmented-roulette";
 
+    /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
+    /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
+    /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
+    /// <returns>The session used to select operator pairs during the run.</returns>
     public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
         int destroyOperatorCount,
         int repairOperatorCount,
@@ -183,6 +188,10 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 public sealed class AlphaUcbOperatorPairSelectionStrategy :
     IAdaptiveLargeNeighborhoodOperatorSelectionStrategy
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
+    /// <param name="initialAverageReward">Initial estimate of an operator pair&apos;s mean reward.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public AlphaUcbOperatorPairSelectionStrategy(
         double alpha = 0.05,
         double initialAverageReward = 1.0)
@@ -215,6 +224,11 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
     public double InitialAverageReward { get; }
 
+    /// <summary>Creates a run-local session for adaptive destroy and repair selection.</summary>
+    /// <param name="destroyOperatorCount">Number of destroy operators available to the session.</param>
+    /// <param name="repairOperatorCount">Number of repair operators available to the session.</param>
+    /// <param name="parameters">Settings supplied to the session.</param>
+    /// <returns>The session used to select operator pairs during the run.</returns>
     public IAdaptiveLargeNeighborhoodOperatorSelectionSession CreateSession(
         int destroyOperatorCount,
         int repairOperatorCount,

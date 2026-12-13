@@ -44,11 +44,15 @@ public sealed class LinearInertiaDynamics :
 
     public double InitialWeight { get; }
     public double FinalWeight { get; }
+    /// <summary>Number of iterations available for the parameter transition.</summary>
     public long TransitionIterations { get; }
 
     /// <summary>Gets the component identifier reported as <c>linear-inertia</c>.</summary>
     public string Id => "linear-inertia";
 
+    /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <returns>The coefficients to use for this iteration.</returns>
     public PsoVelocityCoefficients GetCoefficients(
         long iteration)
     {

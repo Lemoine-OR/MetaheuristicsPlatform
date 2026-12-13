@@ -1,13 +1,21 @@
 namespace MetaheuristicsPlatform.ReferenceGrade;
 
+/// <summary>Identifies the responsibility of an algorithm component in a composition.</summary>
 public enum ReferenceCompositionRole
 {
+    /// <summary>Assigns the main search role to a composition node.</summary>
     PrimarySearch = 0,
+    /// <summary>Assigns the construction role to a composition node.</summary>
     Construction = 1,
+    /// <summary>Assigns the improvement role to a composition node.</summary>
     Improvement = 2,
+    /// <summary>Assigns the acceptance role to a composition node.</summary>
     Acceptance = 3,
+    /// <summary>Assigns the selection role to a composition node.</summary>
     Selection = 4,
+    /// <summary>Assigns the repair role to a composition node.</summary>
     Repair = 5,
+    /// <summary>Assigns the exact repair role to a composition node.</summary>
     ExactRepair = 6
 }
 
@@ -27,8 +35,13 @@ public sealed record ReferenceCompositionEdge(
     string FromNodeId,
     string ToNodeId);
 
+/// <summary>Describes a directed composition of registered algorithms and component roles.</summary>
 public sealed class CrossFamilyCompositionContract
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="nodes">Nodes of the composition graph.</param>
+    /// <param name="edges">Directed connections between the composition nodes.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public CrossFamilyCompositionContract(
         IEnumerable<ReferenceCompositionNode> nodes,
         IEnumerable<ReferenceCompositionEdge> edges)
@@ -41,6 +54,7 @@ public sealed class CrossFamilyCompositionContract
         ValidateAcyclic();
     }
 
+    /// <summary>Nodes recorded in the composition.</summary>
     public IReadOnlyList<ReferenceCompositionNode> Nodes { get; }
     public IReadOnlyList<ReferenceCompositionEdge> Edges { get; }
 

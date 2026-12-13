@@ -12,6 +12,9 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class LundyMeesCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="beta">Coefficient controlling the temperature decrement in Lundy–Mees cooling.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public LundyMeesCoolingSchedule(
         double beta)
     {

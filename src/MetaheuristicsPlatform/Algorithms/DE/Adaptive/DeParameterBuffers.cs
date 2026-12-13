@@ -44,17 +44,22 @@ public sealed class DeParameterBuffers
                 capacity);
     }
 
+    /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity { get; }
 
+    /// <summary>Differential weights stored for the parent population.</summary>
     public Span<double> ParentDifferentialWeights =>
         _parentF;
 
+    /// <summary>Crossover probabilities stored for the parent population.</summary>
     public Span<double> ParentCrossoverProbabilities =>
         _parentCr;
 
+    /// <summary>Differential weights assigned to trial candidates.</summary>
     public Span<double> TrialDifferentialWeights =>
         _trialF;
 
+    /// <summary>Crossover probabilities assigned to trial candidates.</summary>
     public Span<double> TrialCrossoverProbabilities =>
         _trialCr;
 

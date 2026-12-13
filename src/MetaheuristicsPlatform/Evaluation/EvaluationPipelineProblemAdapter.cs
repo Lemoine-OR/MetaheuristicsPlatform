@@ -47,6 +47,9 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         EvaluationCharacteristics =>
         _pipeline.EvaluationCharacteristics;
 
+    /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <returns>The result of evaluating the solution.</returns>
     public double Evaluate(TCandidate solution)
     {
         TCandidate candidate = solution;

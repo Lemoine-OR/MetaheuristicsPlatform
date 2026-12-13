@@ -57,12 +57,15 @@ public sealed class ShadeParameterAdaptationPolicy :
     public DeParameterAdaptationKind Kind =>
         DeParameterAdaptationKind.SuccessHistory;
 
+    /// <summary>Number of entries in the adaptation memory.</summary>
     public int MemorySize =>
         _memory.Capacity;
 
+    /// <summary>Current index in the adaptation memory.</summary>
     public int MemoryPosition =>
         _memory.Position;
 
+    /// <summary>Scale of the configured sampling distribution.</summary>
     public double DistributionScale { get; }
 
     public ShadeSuccessHistoryMemory Memory =>

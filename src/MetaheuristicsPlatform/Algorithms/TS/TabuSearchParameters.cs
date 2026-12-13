@@ -2,15 +2,21 @@ using MetaheuristicsPlatform.Parameters;
 
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
+/// <summary>Selects how tabu tenure is determined when using a built-in policy.</summary>
 public enum TabuTenurePolicyKind
 {
+    /// <summary>Uses a constant tenure for tabu registrations.</summary>
     Fixed = 0,
+    /// <summary>Samples the tenure from a uniform range.</summary>
     UniformRandom = 1
 }
 
+/// <summary>Selects the default rule for overriding tabu restrictions.</summary>
 public enum TabuAspirationCriterionKind
 {
+    /// <summary>Allows a tabu proposal to override its restriction when it improves the best recorded objective.</summary>
     BestSoFar = 0,
+    /// <summary>Applies tabu restrictions without an aspiration override.</summary>
     None = 1
 }
 

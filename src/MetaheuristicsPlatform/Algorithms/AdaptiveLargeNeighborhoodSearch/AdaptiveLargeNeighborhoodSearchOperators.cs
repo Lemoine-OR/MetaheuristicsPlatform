@@ -19,7 +19,9 @@ public sealed class AdaptiveLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
     }
 
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id { get; }
+    /// <summary>Operation invoked by the component.</summary>
     public ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> Operator { get; }
 }
 
@@ -40,6 +42,8 @@ public sealed class AdaptiveLargeNeighborhoodRepairOperator<TSolution,TRemoved>
         Operator = @operator ?? throw new ArgumentNullException(nameof(@operator));
     }
 
+    /// <summary>Identifier exposed by the component for lookup and reporting.</summary>
     public string Id { get; }
+    /// <summary>Operation invoked by the component.</summary>
     public ILargeNeighborhoodRepairOperator<TSolution,TRemoved> Operator { get; }
 }

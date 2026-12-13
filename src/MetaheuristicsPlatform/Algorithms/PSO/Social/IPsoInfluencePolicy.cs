@@ -8,6 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social;
 /// </summary>
 public interface IPsoInfluencePolicy
 {
+    /// <summary>Metadata used to identify and classify the implementation.</summary>
     PsoInfluenceDescriptor Descriptor { get; }
 
     /// <summary>

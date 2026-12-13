@@ -1,5 +1,6 @@
 namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive;
 
+/// <summary>Keeps the differential-evolution population budget constant.</summary>
 public sealed class ConstantDePopulationSizePolicy :
     IDePopulationSizePolicy
 {

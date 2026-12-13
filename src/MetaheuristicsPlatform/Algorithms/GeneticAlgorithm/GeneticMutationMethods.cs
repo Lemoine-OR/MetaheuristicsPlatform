@@ -19,8 +19,14 @@ public sealed class BitFlipGeneticMutationMethod :
         PerBitProbability = perBitProbability;
     }
 
+    /// <summary>Probability of attempting mutation at each bit.</summary>
     public double PerBitProbability { get; }
 
+    /// <summary>Applies the candidate mutation used by the genetic search.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidate produced by mutation.</returns>
     public bool[] Mutate(
         bool[] solution,
         IOptimizationProblem<bool[]> problem,
@@ -114,8 +120,14 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
         PerGeneProbability = perGeneProbability;
     }
 
+    /// <summary>Probability of attempting mutation at each gene.</summary>
     public double PerGeneProbability { get; }
 
+    /// <summary>Applies the candidate mutation used by the genetic search.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidate produced by mutation.</returns>
     public int[] Mutate(
         int[] solution,
         IOptimizationProblem<int[]> problem,
@@ -172,6 +184,11 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
 public sealed class SwapGeneticMutationMethod<T> :
     IGeneticMutationMethod<T[]>
 {
+    /// <summary>Applies the candidate mutation used by the genetic search.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidate produced by mutation.</returns>
     public T[] Mutate(
         T[] solution,
         IOptimizationProblem<T[]> problem,
@@ -200,6 +217,11 @@ public sealed class SwapGeneticMutationMethod<T> :
 public sealed class InversionGeneticMutationMethod<T> :
     IGeneticMutationMethod<T[]>
 {
+    /// <summary>Applies the candidate mutation used by the genetic search.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidate produced by mutation.</returns>
     public T[] Mutate(
         T[] solution,
         IOptimizationProblem<T[]> problem,
@@ -269,9 +291,16 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         PerGeneProbability = perGeneProbability;
     }
 
+    /// <summary>Spread of the sampling distribution.</summary>
     public double StandardDeviation { get; }
+    /// <summary>Probability of attempting mutation at each gene.</summary>
     public double PerGeneProbability { get; }
 
+    /// <summary>Applies the candidate mutation used by the genetic search.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidate produced by mutation.</returns>
     public double[] Mutate(
         double[] solution,
         IOptimizationProblem<double[]> problem,
@@ -345,9 +374,16 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         PerGeneProbability = perGeneProbability;
     }
 
+    /// <summary>Index governing the spread of the variation distribution.</summary>
     public double DistributionIndex { get; }
+    /// <summary>Probability of attempting mutation at each gene.</summary>
     public double PerGeneProbability { get; }
 
+    /// <summary>Applies the candidate mutation used by the genetic search.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The candidate produced by mutation.</returns>
     public double[] Mutate(
         double[] solution,
         IOptimizationProblem<double[]> problem,

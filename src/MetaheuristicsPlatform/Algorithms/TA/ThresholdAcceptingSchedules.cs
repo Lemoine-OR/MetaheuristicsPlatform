@@ -3,8 +3,11 @@ namespace MetaheuristicsPlatform.Algorithms.TA;
 /// <summary>Built-in monotone Threshold Accepting threshold schedules.</summary>
 public enum ThresholdAcceptingScheduleKind
 {
+    /// <summary>Updates the threshold using a linear schedule.</summary>
     Linear = 0,
+    /// <summary>Updates the threshold using a geometric schedule.</summary>
     Geometric = 1,
+    /// <summary>Uses a caller-supplied sequence of thresholds.</summary>
     Explicit = 2
 }
 
@@ -19,6 +22,9 @@ public readonly record struct ThresholdAcceptingScheduleContext(
 /// <summary>Produces the threshold for the next trajectory level.</summary>
 public interface IThresholdAcceptingSchedule
 {
+    /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The proposed acceptance threshold.</returns>
     double GetNextThreshold(
         in ThresholdAcceptingScheduleContext context);
 }
@@ -48,6 +54,9 @@ public sealed class LinearThresholdSchedule :
 
     public double Decrement { get; }
 
+    /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The proposed acceptance threshold.</returns>
     public double GetNextThreshold(
         in ThresholdAcceptingScheduleContext context) =>
         Math.Max(
@@ -62,6 +71,9 @@ public sealed class LinearThresholdSchedule :
 public sealed class GeometricThresholdSchedule :
     IThresholdAcceptingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="alpha">Coefficient supplied to the policy&apos;s update rule.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public GeometricThresholdSchedule(
         double alpha)
     {
@@ -79,6 +91,9 @@ public sealed class GeometricThresholdSchedule :
 
     public double Alpha { get; }
 
+    /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The proposed acceptance threshold.</returns>
     public double GetNextThreshold(
         in ThresholdAcceptingScheduleContext context) =>
         context.CurrentThreshold *
@@ -147,6 +162,9 @@ public sealed class ExplicitThresholdSchedule :
         }
     }
 
+    /// <summary>Proposes the acceptance threshold for the next search stage.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <returns>The proposed acceptance threshold.</returns>
     public double GetNextThreshold(
         in ThresholdAcceptingScheduleContext context)
     {

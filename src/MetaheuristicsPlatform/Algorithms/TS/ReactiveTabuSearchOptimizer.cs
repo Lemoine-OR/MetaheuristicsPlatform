@@ -58,6 +58,16 @@ public sealed class ReactiveTabuSearchOptimizer<
     private readonly Func<int, ITabuMemory<TAttribute>>
         _memoryFactory;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
+    /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
+    /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
+    /// <param name="attributeProvider">Maps proposed moves to attributes used by tabu memory.</param>
+    /// <param name="signatureProvider">Computes repetition keys for visited configurations.</param>
+    /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
+    /// <param name="moveApplicability">Optional predicate that determines whether a move can be applied.</param>
+    /// <param name="memoryFactory">Factory used to obtain run-local tabu memory.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ReactiveTabuSearchOptimizer(
         ITabuSearchInitialSolutionGenerator<TSolution> initialSolutionGenerator,
         IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> neighborhood,

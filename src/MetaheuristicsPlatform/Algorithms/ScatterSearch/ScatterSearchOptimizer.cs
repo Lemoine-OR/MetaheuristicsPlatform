@@ -21,6 +21,11 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     private readonly IScatterSearchDistance<TSolution> _distance;
     private readonly IScatterSearchReferenceSetRebuildingMethod<TSolution>? _referenceSetRebuilding;
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="diversification">Procedure used to produce diversified solutions.</param>
+    /// <param name="combination">Procedure used to combine selected reference points.</param>
+    /// <param name="distance">Distance function or component used to compare solutions.</param>
+    /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
     public ScatterSearchOptimizer(
         IScatterSearchDiversificationGenerationMethod<TSolution> diversification,
         IScatterSearchSolutionCombinationMethod<TSolution> combination,
@@ -36,6 +41,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="diversification">Procedure used to produce diversified solutions.</param>
+    /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
+    /// <param name="referenceSetUpdate">Policy used to incorporate candidates into the reference set.</param>
+    /// <param name="subsetGeneration">Procedure used to select subsets for solution combination.</param>
+    /// <param name="combination">Procedure used to combine selected reference points.</param>
+    /// <param name="distance">Distance function or component used to compare solutions.</param>
     public ScatterSearchOptimizer(
         IScatterSearchDiversificationGenerationMethod<TSolution> diversification,
         IScatterSearchImprovementMethod<TSolution>? improvement,
@@ -54,6 +66,15 @@ public sealed class ScatterSearchOptimizer<TSolution> :
     {
     }
 
+    /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
+    /// <param name="diversification">Procedure used to produce diversified solutions.</param>
+    /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
+    /// <param name="referenceSetUpdate">Policy used to incorporate candidates into the reference set.</param>
+    /// <param name="subsetGeneration">Procedure used to select subsets for solution combination.</param>
+    /// <param name="combination">Procedure used to combine selected reference points.</param>
+    /// <param name="distance">Distance function or component used to compare solutions.</param>
+    /// <param name="referenceSetRebuilding">Optional procedure used to rebuild the reference set.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ScatterSearchOptimizer(
         IScatterSearchDiversificationGenerationMethod<TSolution> diversification,
         IScatterSearchImprovementMethod<TSolution>? improvement,

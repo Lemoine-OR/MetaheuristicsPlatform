@@ -25,6 +25,7 @@ public sealed class HubAndSpokeTopology : IPsoTopology
     }
 
     public int HubIndex { get; }
+    /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }
 
     /// <summary>Gets scientific and structural topology metadata.</summary>

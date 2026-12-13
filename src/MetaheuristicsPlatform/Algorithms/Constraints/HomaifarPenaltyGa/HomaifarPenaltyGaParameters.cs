@@ -15,7 +15,9 @@ public sealed class HomaifarPenaltyGaParameters : IMetaheuristicParameters
     public double MutationProbability { get; init; } = -1.0; // Supply the probability used by the mutation decision.
     /// <summary>Distribution index controlling the spread of simulated-binary or polynomial variation.</summary>
     public double DistributionIndex { get; init; } = 20.0;
+    /// <summary>Upper bounds separating the configured violation levels.</summary>
     public IReadOnlyList<IReadOnlyList<double>> ViolationLevelUpperBounds { get; init; } = Array.Empty<IReadOnlyList<double>>();
+    /// <summary>Coefficients used to scale constraint penalties.</summary>
     public IReadOnlyList<IReadOnlyList<double>> PenaltyCoefficients { get; init; } = Array.Empty<IReadOnlyList<double>>();
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.

@@ -6,6 +6,10 @@ namespace MetaheuristicsPlatform.Algorithms.TA;
 /// <summary>Creates the starting solution of a Threshold Accepting trajectory.</summary>
 public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
 {
+    /// <summary>Produces a starting solution for the supplied problem.</summary>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The starting solution.</returns>
     TSolution Create(
         IOptimizationProblem<TSolution> problem,
         IRandomSource random);
@@ -33,6 +37,10 @@ public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution
             factory ?? throw new ArgumentNullException(nameof(factory));
     }
 
+    /// <summary>Produces a starting solution for the supplied problem.</summary>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The starting solution.</returns>
     public TSolution Create(
         IOptimizationProblem<TSolution> problem,
         IRandomSource random)

@@ -47,8 +47,10 @@ public sealed class EliteSolutionPool<TSolution>
         _fitness = new double[capacity];
     }
 
+    /// <summary>Number of entries the storage can hold.</summary>
     public int Capacity => _solutions.Length;
 
+    /// <summary>Number of entries currently represented by the component.</summary>
     public int Count => _count;
 
     /// <summary>

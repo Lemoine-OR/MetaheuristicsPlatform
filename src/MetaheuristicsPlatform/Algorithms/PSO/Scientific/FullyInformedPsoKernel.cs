@@ -1,5 +1,6 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.Scientific;
 
+/// <summary>Provides operations for computing fully informed particle influences.</summary>
 public static class FullyInformedPsoKernel
 {
     public static double CoefficientPerInformer(

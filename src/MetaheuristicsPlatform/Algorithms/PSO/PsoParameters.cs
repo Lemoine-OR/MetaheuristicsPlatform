@@ -19,6 +19,7 @@ public sealed class PsoParameters :
     /// <summary>Gets the configured number of particles in the swarm.</summary>
     public int SwarmSize { get; init; } = 40; // Expose the particle count used when the swarm is initialized.
 
+    /// <summary>Topology used to determine particle neighborhoods.</summary>
     public IPsoTopology Topology { get; init; } =
         new FullyConnectedTopology();
 
@@ -27,6 +28,7 @@ public sealed class PsoParameters :
             cognitiveCoefficient: 2.05,
             socialCoefficient: 2.05);
 
+    /// <summary>Policy used to compute velocity coefficients.</summary>
     public IPsoVelocityDynamics VelocityDynamics { get; init; } =
         new ClercKennedyConstrictionDynamics(
             phi: 4.10);

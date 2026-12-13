@@ -26,6 +26,9 @@ public sealed class ConstantInertiaDynamics :
     /// <summary>Gets the component identifier reported as <c>constant-inertia</c>.</summary>
     public string Id => "constant-inertia";
 
+    /// <summary>Obtains the velocity-update coefficients for a search iteration.</summary>
+    /// <param name="iteration">Search iteration at which this operation is invoked.</param>
+    /// <returns>The coefficients to use for this iteration.</returns>
     public PsoVelocityCoefficients GetCoefficients(
         long iteration) =>
         new(

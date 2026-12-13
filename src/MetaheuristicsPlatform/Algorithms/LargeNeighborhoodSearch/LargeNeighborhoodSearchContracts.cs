@@ -9,6 +9,12 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch;
 /// </summary>
 public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 {
+    /// <summary>Removes selected components as part of the destruction phase.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="destructionSize">Number of components requested for removal.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The result of the destruction operation.</returns>
     TRemoved Destroy(
         ref TSolution partialSolution,
         int destructionSize,
@@ -21,6 +27,11 @@ public interface ILargeNeighborhoodDestroyOperator<TSolution,TRemoved>
 /// </summary>
 public interface ILargeNeighborhoodRepairOperator<TSolution,TRemoved>
 {
+    /// <summary>Repairs the candidate after its destruction step.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="removedComponents">Components removed during the preceding destruction.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
     void Repair(
         ref TSolution partialSolution,
         in TRemoved removedComponents,
@@ -52,6 +63,12 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
             throw new ArgumentNullException(nameof(destroy));
     }
 
+    /// <summary>Removes selected components as part of the destruction phase.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="destructionSize">Number of components requested for removal.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The result of the destruction operation.</returns>
     public TRemoved Destroy(
         ref TSolution partialSolution,
         int destructionSize,
@@ -88,6 +105,11 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
             throw new ArgumentNullException(nameof(repair));
     }
 
+    /// <summary>Repairs the candidate after its destruction step.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="removedComponents">Components removed during the preceding destruction.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
     public void Repair(
         ref TSolution partialSolution,
         in TRemoved removedComponents,
@@ -113,6 +135,10 @@ public readonly record struct LargeNeighborhoodAcceptanceContext(
 /// </summary>
 public interface ILargeNeighborhoodAcceptancePolicy
 {
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     bool ShouldAccept(
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random);
@@ -125,6 +151,7 @@ public interface ILargeNeighborhoodAcceptancePolicy
 public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
     ILargeNeighborhoodAcceptancePolicy
 {
+    /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyLargeNeighborhoodAcceptancePolicy Instance { get; } =
         new();
 
@@ -132,6 +159,10 @@ public sealed class ImprovingOnlyLargeNeighborhoodAcceptancePolicy :
     {
     }
 
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     public bool ShouldAccept(
         in LargeNeighborhoodAcceptanceContext context,
         IRandomSource random)

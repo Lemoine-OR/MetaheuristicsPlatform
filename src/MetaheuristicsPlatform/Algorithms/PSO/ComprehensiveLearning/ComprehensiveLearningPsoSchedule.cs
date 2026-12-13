@@ -1,5 +1,6 @@
 namespace MetaheuristicsPlatform.Algorithms.PSO.ComprehensiveLearning;
 
+/// <summary>Provides the learning schedule used to configure comprehensive-learning particle updates.</summary>
 public static class ComprehensiveLearningPsoSchedule
 {
     public static double LearningProbability(int particleIndex, int swarmSize)

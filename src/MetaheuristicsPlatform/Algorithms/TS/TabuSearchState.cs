@@ -5,6 +5,22 @@ namespace MetaheuristicsPlatform.Algorithms.TS;
 /// </summary>
 public readonly struct TabuSearchState
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="currentObjective">Objective of the solution occupied at the checkpoint.</param>
+    /// <param name="bestObjective">Best objective observed by the run at this checkpoint.</param>
+    /// <param name="movesExamined">Number of neighborhood proposals examined.</param>
+    /// <param name="applicableMoves">Number of proposals that were applicable.</param>
+    /// <param name="candidateEvaluations">Number of evaluations attributed to candidate proposals.</param>
+    /// <param name="deltaEvaluations">Number of candidate evaluations attributed to the delta path.</param>
+    /// <param name="fullEvaluations">Number of candidate evaluations attributed to the full evaluation path.</param>
+    /// <param name="tabuRejections">Number of proposals rejected by tabu memory.</param>
+    /// <param name="aspirationOverrides">Number of tabu restrictions overridden by aspiration.</param>
+    /// <param name="selectedMoves">Number of moves selected to advance the trajectory.</param>
+    /// <param name="improvingMoves">Number of selected moves classified as improving.</param>
+    /// <param name="equalMoves">Number of selected moves with equal objective.</param>
+    /// <param name="worseningMoves">Number of selected moves classified as worsening.</param>
+    /// <param name="activeTabuAttributes">Number of attributes currently restricted by tabu memory.</param>
+    /// <param name="lastTabuTenure">Most recent tenure used to register a tabu restriction.</param>
     public TabuSearchState(
         double currentObjective,
         double bestObjective,
@@ -47,6 +63,7 @@ public readonly struct TabuSearchState
     public long MovesExamined { get; }
     /// <summary>Number of examined moves that were applicable.</summary>
     public long ApplicableMoves { get; }
+    /// <summary>Number of evaluations attributed to candidate proposals.</summary>
     public long CandidateEvaluations { get; }
     /// <summary>Number of evaluations attributed to the delta path.</summary>
     public long DeltaEvaluations { get; }

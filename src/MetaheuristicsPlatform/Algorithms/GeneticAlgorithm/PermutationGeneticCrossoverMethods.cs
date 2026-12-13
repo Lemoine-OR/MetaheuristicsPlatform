@@ -19,6 +19,12 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
             comparer ?? EqualityComparer<T>.Default;
     }
 
+    /// <summary>Combines two parent representations using the configured crossover.</summary>
+    /// <param name="firstParent">First parent supplied to crossover.</param>
+    /// <param name="secondParent">Second parent supplied to crossover.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The offspring produced by crossover.</returns>
     public GeneticOffspringPair<T[]> Crossover(
         T[] firstParent,
         T[] secondParent,
@@ -136,6 +142,12 @@ public sealed class OrderGeneticCrossoverMethod<T> :
             comparer ?? EqualityComparer<T>.Default;
     }
 
+    /// <summary>Combines two parent representations using the configured crossover.</summary>
+    /// <param name="firstParent">First parent supplied to crossover.</param>
+    /// <param name="secondParent">Second parent supplied to crossover.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The offspring produced by crossover.</returns>
     public GeneticOffspringPair<T[]> Crossover(
         T[] firstParent,
         T[] secondParent,

@@ -5,16 +5,26 @@ using MetaheuristicsPlatform.SearchSpaces.Continuous;
 
 namespace MetaheuristicsPlatform.Multimodal;
 
+/// <summary>Evaluates a bounded candidate during a search for distinct optima.</summary>
+/// <param name="solution">Solution passed to the operation.</param>
+/// <returns>The objective value of the candidate.</returns>
 public delegate double ContinuousMultimodalEvaluator(
     ReadOnlySpan<double> solution);
 
+/// <summary>Supplies objective evaluation and bounds for a search that retains distinct optima.</summary>
 public interface IContinuousMultimodalOptimizationProblem
 {
+    /// <summary>Domain and coordinate dimensions of the problem.</summary>
     IBoundedContinuousSearchSpace SearchSpace { get; }
+    /// <summary>Direction in which objective values are compared.</summary>
     OptimizationSense Sense { get; }
+    /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <returns>The result of evaluating the solution.</returns>
     double Evaluate(ReadOnlySpan<double> solution);
 }
 
+/// <summary>Wraps a continuous bounded objective for multimodal optimization.</summary>
 public sealed class ContinuousMultimodalOptimizationProblem :
     IContinuousMultimodalOptimizationProblem
 {
@@ -37,9 +47,14 @@ public sealed class ContinuousMultimodalOptimizationProblem :
         _evaluator = evaluator;
     }
 
+    /// <summary>Domain and coordinate dimensions of the problem.</summary>
     public IBoundedContinuousSearchSpace SearchSpace { get; }
+    /// <summary>Direction in which objective values are compared.</summary>
     public OptimizationSense Sense { get; }
 
+    /// <summary>Evaluates the supplied solution using the configured objective or evaluator.</summary>
+    /// <param name="solution">Solution passed to the operation.</param>
+    /// <returns>The result of evaluating the solution.</returns>
     public double Evaluate(ReadOnlySpan<double> solution)
     {
         if (solution.Length != SearchSpace.Dimension)
@@ -57,6 +72,7 @@ public sealed class ContinuousMultimodalOptimizationProblem :
     }
 }
 
+/// <summary>Pairs a candidate solution with its objective value in a multimodal result.</summary>
 public sealed class MultimodalPoint
 {
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -70,12 +86,21 @@ public sealed class MultimodalPoint
         Objective = objective;
     }
 
+    /// <summary>Solution represented by this entry.</summary>
     public double[] Solution { get; }
+    /// <summary>Objective value associated with this entry.</summary>
     public double Objective { get; }
 }
 
+/// <summary>Stores the optima and run accounting produced by a multimodal search.</summary>
 public sealed class MultimodalOptimizationResult
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="optima">Collection of distinct optima found by the search.</param>
+    /// <param name="evaluations">Number of objective evaluations recorded by the run.</param>
+    /// <param name="iterations">Number of completed iterations recorded by the run.</param>
+    /// <param name="seed">Random seed recorded for the run.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public MultimodalOptimizationResult(
         IReadOnlyList<MultimodalPoint> optima,
         int evaluations,
@@ -89,12 +114,18 @@ public sealed class MultimodalOptimizationResult
         Seed = seed;
     }
 
+    /// <summary>Distinct optima reported by the search.</summary>
     public IReadOnlyList<MultimodalPoint> Optima { get; }
+    /// <summary>Number of objective evaluations recorded by the run.</summary>
     public int Evaluations { get; }
+    /// <summary>Number of iterations recorded by the run.</summary>
     public int Iterations { get; }
+    /// <summary>Random seed recorded for the run.</summary>
     public ulong Seed { get; }
 }
 
+/// <summary>Defines the execution contract for a multimodal optimizer.</summary>
+/// <typeparam name="TParameters">Algorithm-specific settings used by the optimizer.</typeparam>
 public interface IMultimodalOptimizer<in TParameters>
     where TParameters : IMetaheuristicParameters
 {

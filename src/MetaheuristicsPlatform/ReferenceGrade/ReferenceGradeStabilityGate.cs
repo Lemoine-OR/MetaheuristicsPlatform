@@ -30,6 +30,7 @@ public sealed record ReferenceGradeGateReport(
     string ReproducibilityFingerprint,
     string ReferenceFingerprint);
 
+/// <summary>Runs consistency checks over scientific provenance, reproducibility, and reference records.</summary>
 public static class ReferenceGradeStabilityGate
 {
     public static ReferenceGradeGateReport Evaluate(

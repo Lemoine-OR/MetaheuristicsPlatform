@@ -36,6 +36,13 @@ public sealed class ClonedTrajectoryStepExecutor<
         TSolution,
         TMove>? _deltaEvaluator;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="moveOperator">Operator responsible for applying a proposed move.</param>
+    /// <param name="solutionCloner">Component used to retain independent solution snapshots.</param>
+    /// <param name="objectiveEvaluator">Component used to evaluate a candidate objective.</param>
+    /// <param name="acceptancePolicy">Policy that decides whether to retain a proposed transition.</param>
+    /// <param name="deltaEvaluator">Optional evaluator for objective changes attributable to a move.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public ClonedTrajectoryStepExecutor(
         IMoveOperator<TSolution, TMove>
             moveOperator,

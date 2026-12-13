@@ -13,6 +13,10 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class IngberVeryFastCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="dimension">Number of coordinates per solution or archived vector.</param>
+    /// <param name="c">Positive coefficient controlling the rate of the very-fast temperature decrease.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public IngberVeryFastCoolingSchedule(
         int dimension,
         double c)
@@ -34,6 +38,7 @@ public sealed class IngberVeryFastCoolingSchedule :
         C = c;
     }
 
+    /// <summary>Number of coordinates per solution.</summary>
     public int Dimension { get; }
 
     public double C { get; }

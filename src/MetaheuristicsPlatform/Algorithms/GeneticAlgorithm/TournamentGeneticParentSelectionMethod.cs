@@ -21,8 +21,14 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
         TournamentSize = tournamentSize;
     }
 
+    /// <summary>Number of competitors compared in a tournament.</summary>
     public int TournamentSize { get; }
 
+    /// <summary>Selects a parent from the current genetic population.</summary>
+    /// <param name="population">Population from which candidates may be selected.</param>
+    /// <param name="sense">Direction in which objective values are compared.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The selected parent.</returns>
     public int SelectParent(
         IReadOnlyList<GeneticPopulationMember<TSolution>> population,
         OptimizationSense sense,

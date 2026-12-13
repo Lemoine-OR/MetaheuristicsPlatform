@@ -13,6 +13,7 @@ public sealed class EvaluationLatencyHistogramSnapshot
 
     public IReadOnlyList<long> Buckets { get; }
 
+    /// <summary>Total number of observations recorded by the component.</summary>
     public long TotalObservations
     {
         get

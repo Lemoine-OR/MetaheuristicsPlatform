@@ -18,6 +18,7 @@ public sealed class FixedTabuTenurePolicy : ITabuTenurePolicy
         Tenure = tenure;
     }
 
+    /// <summary>Duration of the tabu restriction in iterations.</summary>
     public int Tenure { get; }
 
     /// <summary>Selects the tenure for a tabu registration.</summary>

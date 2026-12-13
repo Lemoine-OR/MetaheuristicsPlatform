@@ -5,9 +5,13 @@ public enum ArtificialBeeColonyPhase
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0,
+    /// <summary>Explores neighbors of the food sources assigned to employed bees.</summary>
     EmployedBees = 1,
+    /// <summary>Allocates trials to food sources chosen by onlookers.</summary>
     OnlookerBees = 2,
+    /// <summary>Replaces abandoned food sources during the scout phase.</summary>
     Scout = 3,
+    /// <summary>Reports the state after the colony cycle finishes.</summary>
     CompletedCycle = 4
 }
 

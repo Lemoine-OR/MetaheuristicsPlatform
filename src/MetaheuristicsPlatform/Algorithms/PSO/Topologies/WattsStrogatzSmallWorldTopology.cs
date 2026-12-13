@@ -40,8 +40,11 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         IncludeSelf = includeSelf;
     }
 
+    /// <summary>Configured number of entries considered in the neighborhood.</summary>
     public int NeighborhoodSize { get; }
+    /// <summary>Probability of rewiring an eligible topology edge.</summary>
     public double RewiringProbability { get; }
+    /// <summary>Whether particles can appear in their own neighborhoods.</summary>
     public bool IncludeSelf { get; }
 
     /// <summary>Gets scientific and structural topology metadata.</summary>

@@ -1,5 +1,9 @@
 namespace MetaheuristicsPlatform.Algorithms.TS;
 
+/// <summary>Computes a stable signature for a visited configuration.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
+/// <param name="solution">Solution passed to the operation.</param>
+/// <returns>The configuration signature.</returns>
 public delegate ulong TabuSearchSolutionSignatureFactory<TSolution>(
     in TSolution solution);
 

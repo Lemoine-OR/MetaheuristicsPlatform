@@ -15,6 +15,9 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class TrikiAdaptiveCoolingSchedule :
     ISimulatedAnnealingStatisticalCoolingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="targetMeanObjectiveDecrease">Target mean objective decrease used by the adaptive cooling law.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TrikiAdaptiveCoolingSchedule(
         double targetMeanObjectiveDecrease)
     {
@@ -30,6 +33,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
             targetMeanObjectiveDecrease;
     }
 
+    /// <summary>Target mean objective decrease used by the cooling law.</summary>
     public double TargetMeanObjectiveDecrease { get; }
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

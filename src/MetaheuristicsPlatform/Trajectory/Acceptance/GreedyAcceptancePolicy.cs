@@ -8,6 +8,8 @@ namespace MetaheuristicsPlatform.Trajectory.Acceptance;
 public sealed class GreedyAcceptancePolicy :
     ITrajectoryAcceptancePolicy
 {
+    /// <summary>Creates the policy with the supplied configuration.</summary>
+    /// <param name="acceptEqual">Whether objective ties are accepted by the greedy policy.</param>
     public GreedyAcceptancePolicy(
         bool acceptEqual = false)
     {

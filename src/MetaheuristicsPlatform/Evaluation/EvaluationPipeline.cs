@@ -16,6 +16,16 @@ public sealed class EvaluationPipeline<TCandidate, TSolution> :
     private readonly ILamarckianFeedback<TCandidate, TSolution>? _feedback;
     private readonly IEvaluationPipelineMetricsSink? _metricsSink;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="decoder">Component that maps an encoded candidate to its problem solution.</param>
+    /// <param name="evaluator">Component that computes the problem objective.</param>
+    /// <param name="evaluationCharacteristics">Scheduling and concurrency properties of the evaluation.</param>
+    /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
+    /// <param name="improver">Optional local improvement stage of the evaluation pipeline.</param>
+    /// <param name="feedbackMode">Controls whether an improved solution is written back to the candidate.</param>
+    /// <param name="feedback">Operator used to project improvements into the candidate representation.</param>
+    /// <param name="metricsSink">Optional receiver of evaluation measurements.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public EvaluationPipeline(
         ISolutionDecoder<TCandidate, TSolution> decoder,
         ISolutionEvaluator<TSolution> evaluator,

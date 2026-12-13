@@ -12,6 +12,9 @@ namespace MetaheuristicsPlatform.Algorithms.SA;
 public sealed class HuangStatisticalCoolingSchedule :
     ISimulatedAnnealingStatisticalCoolingSchedule
 {
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="lambda">Configured scale parameter of the Huang cooling law.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public HuangStatisticalCoolingSchedule(
         double lambda = 0.6)
     {

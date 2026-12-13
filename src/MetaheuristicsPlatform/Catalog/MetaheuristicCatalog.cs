@@ -1,5 +1,6 @@
 namespace MetaheuristicsPlatform.Catalog;
 
+/// <summary>Lists known algorithm identities and their implementation metadata.</summary>
 public static class MetaheuristicCatalog
 {
     private static readonly MetaheuristicCatalogEntry[] Entries =
@@ -2172,6 +2173,10 @@ new(
     public static IReadOnlyList<MetaheuristicCatalogEntry> All =>
         Entries;
 
+    /// <summary>Attempts to retrieve a catalog entry by its stable identifier.</summary>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <param name="entry">Catalog entry returned on a successful lookup.</param>
+    /// <returns>True when the identifier is present.</returns>
     public static bool TryGet(
         string id,
         out MetaheuristicCatalogEntry? entry)
@@ -2183,6 +2188,9 @@ new(
             out entry);
     }
 
+    /// <summary>Looks up a required registration by its identifier.</summary>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <returns>The entry registered under the supplied identifier.</returns>
     public static MetaheuristicCatalogEntry GetRequired(
         string id)
     {

@@ -25,6 +25,8 @@ public sealed class EvaluationPipelineMetrics :
     private readonly long[] _totalLatencyBuckets =
         new long[HistogramBucketCount];
 
+    /// <summary>Records measurements associated with a completed evaluation.</summary>
+    /// <param name="measurement">Measurements captured for one evaluation.</param>
     public void RecordEvaluation(
         in EvaluationPipelineMeasurement measurement)
     {
@@ -81,10 +83,12 @@ public sealed class EvaluationPipelineMetrics :
             ref _totalLatencyBuckets[bucket]);
     }
 
+    /// <summary>Records a request that reused an evaluation cache entry.</summary>
     public void RecordCacheHit() =>
         Interlocked.Increment(
             ref _cacheHitCount);
 
+    /// <summary>Records a request that required new cached evaluation work.</summary>
     public void RecordCacheMiss() =>
         Interlocked.Increment(
             ref _cacheMissCount);

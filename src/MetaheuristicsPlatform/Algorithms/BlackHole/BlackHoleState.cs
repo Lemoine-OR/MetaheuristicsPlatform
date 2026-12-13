@@ -2,7 +2,11 @@ namespace MetaheuristicsPlatform.Algorithms.BlackHole;
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum BlackHolePhase {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization=0, Attraction=1, EventHorizon=2,
+    Initialization=0,
+        /// <summary>Moves candidates toward the black hole.</summary>
+        Attraction=1,
+        /// <summary>Replaces stars that enter the event horizon.</summary>
+        EventHorizon=2,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration=3 }
 /// <summary>Snapshot of the associated algorithm at a search checkpoint.</summary>

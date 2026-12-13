@@ -2,7 +2,13 @@ namespace MetaheuristicsPlatform.Algorithms.ImperialistCompetitiveAlgorithm;
 /// <summary>Identifies the algorithm phase reported by a search checkpoint.</summary>
 public enum ImperialistCompetitiveAlgorithmPhase {
     /// <summary>Initializes the search state before the main search loop.</summary>
-    Initialization=0, Assimilation=1, Revolution=2, Competition=3,
+    Initialization=0,
+        /// <summary>Moves colonies toward the imperialist.</summary>
+        Assimilation=1,
+        /// <summary>Applies the revolution operator to colonies.</summary>
+        Revolution=2,
+        /// <summary>Redistributes colonies through imperialist competition.</summary>
+        Competition=3,
     /// <summary>Publishes the state after the current iteration has completed.</summary>
     CompletedIteration=4 }
 /// <summary>Captures observables reported at an algorithm checkpoint.</summary>

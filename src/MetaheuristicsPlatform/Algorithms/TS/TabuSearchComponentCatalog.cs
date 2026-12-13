@@ -118,6 +118,10 @@ public static class TabuSearchComponentCatalog
     public static IReadOnlyList<TabuSearchComponentDescriptor> All =>
         Entries;
 
+    /// <summary>Attempts to retrieve a descriptor by its registered identifier.</summary>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <param name="descriptor">Descriptor returned on a successful lookup.</param>
+    /// <returns>True when the identifier is present.</returns>
     public static bool TryGet(
         string id,
         out TabuSearchComponentDescriptor? descriptor)
@@ -129,6 +133,9 @@ public static class TabuSearchComponentCatalog
             out descriptor);
     }
 
+    /// <summary>Looks up a required registration by its identifier.</summary>
+    /// <param name="id">Stable identifier to look up.</param>
+    /// <returns>The entry registered under the supplied identifier.</returns>
     public static TabuSearchComponentDescriptor GetRequired(
         string id)
     {

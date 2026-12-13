@@ -1,5 +1,6 @@
 namespace MetaheuristicsPlatform.Algorithms.DE.Execution;
 
+/// <summary>Dispatches independent differential-evolution target ranges.</summary>
 public static class DeRangeExecutor
 {
     public static void ForTargets(

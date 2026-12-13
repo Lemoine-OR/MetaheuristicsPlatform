@@ -6,9 +6,11 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution;
 /// </summary>
 public sealed class PsoExecutionOptions
 {
+    /// <summary>Mode selected for this component.</summary>
     public PsoExecutionMode Mode { get; init; } =
         PsoExecutionMode.Auto;
 
+    /// <summary>Maximum concurrency requested for parallel work.</summary>
     public int MaxDegreeOfParallelism { get; init; } =
         -1;
 
@@ -18,6 +20,7 @@ public sealed class PsoExecutionOptions
     /// </summary>
     public int MinimumParallelWork { get; init; } = 0;
 
+    /// <summary>Number of coarse ranges requested for each worker.</summary>
     public int RangesPerWorker { get; init; } = 4;
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>

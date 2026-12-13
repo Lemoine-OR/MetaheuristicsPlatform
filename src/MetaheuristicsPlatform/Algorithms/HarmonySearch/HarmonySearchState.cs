@@ -5,7 +5,9 @@ public enum HarmonySearchPhase
 {
     /// <summary>Initializes the search state before the main search loop.</summary>
     Initialization = 0,
+    /// <summary>Constructs a candidate harmony.</summary>
     Improvisation = 1,
+    /// <summary>Reports the state after one harmony has been improvised.</summary>
     CompletedImprovisation = 2
 }
 

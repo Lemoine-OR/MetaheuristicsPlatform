@@ -9,6 +9,12 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy;
 /// </summary>
 public interface IIteratedGreedyDestruction<TSolution,TRemoved>
 {
+    /// <summary>Removes selected components as part of the destruction phase.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="destructionSize">Number of components requested for removal.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The result of the destruction operation.</returns>
     TRemoved Destroy(
         ref TSolution partialSolution,
         int destructionSize,
@@ -22,6 +28,11 @@ public interface IIteratedGreedyDestruction<TSolution,TRemoved>
 /// </summary>
 public interface IIteratedGreedyConstruction<TSolution,TRemoved>
 {
+    /// <summary>Reconstructs a full solution after destruction.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="removedComponents">Components removed during the preceding destruction.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
     void Reconstruct(
         ref TSolution partialSolution,
         in TRemoved removedComponents,
@@ -56,6 +67,12 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
         _destruction = destruction ?? throw new ArgumentNullException(nameof(destruction));
     }
 
+    /// <summary>Removes selected components as part of the destruction phase.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="destructionSize">Number of components requested for removal.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>The result of the destruction operation.</returns>
     public TRemoved Destroy(
         ref TSolution partialSolution,
         int destructionSize,
@@ -79,6 +96,11 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
         _construction = construction ?? throw new ArgumentNullException(nameof(construction));
     }
 
+    /// <summary>Reconstructs a full solution after destruction.</summary>
+    /// <param name="partialSolution">Partial solution passed to the operation.</param>
+    /// <param name="removedComponents">Components removed during the preceding destruction.</param>
+    /// <param name="problem">Problem supplying the objective and any domain-specific constraints.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
     public void Reconstruct(
         ref TSolution partialSolution,
         in TRemoved removedComponents,

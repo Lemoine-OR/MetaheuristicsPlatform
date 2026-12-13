@@ -23,6 +23,10 @@ public readonly record struct IteratedGreedyAcceptanceContext(
 /// <summary>Acceptance policy for a complete Iterated Greedy candidate.</summary>
 public interface IIteratedGreedyAcceptancePolicy
 {
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     bool ShouldAccept(
         in IteratedGreedyAcceptanceContext context,
         IRandomSource random);
@@ -32,12 +36,17 @@ public interface IIteratedGreedyAcceptancePolicy
 public sealed class ImprovingOnlyIteratedGreedyAcceptancePolicy :
     IIteratedGreedyAcceptancePolicy
 {
+    /// <summary>Shared instance exposed by the component.</summary>
     public static ImprovingOnlyIteratedGreedyAcceptancePolicy Instance { get; } = new();
 
     private ImprovingOnlyIteratedGreedyAcceptancePolicy()
     {
     }
 
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ShouldAccept(
         in IteratedGreedyAcceptanceContext context,
@@ -72,8 +81,13 @@ public sealed class ConstantTemperatureIteratedGreedyAcceptancePolicy :
         Temperature = temperature;
     }
 
+    /// <summary>Effective temperature used by the acceptance policy.</summary>
     public double Temperature { get; }
 
+    /// <summary>Decides whether to retain the proposed transition.</summary>
+    /// <param name="context">Search state used by this operation.</param>
+    /// <param name="random">Run-owned random source available to the operation.</param>
+    /// <returns>True when the policy accepts the transition.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public bool ShouldAccept(
         in IteratedGreedyAcceptanceContext context,

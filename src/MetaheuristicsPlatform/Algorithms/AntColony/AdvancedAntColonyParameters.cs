@@ -54,7 +54,9 @@ public sealed class AntColonySystemParameters : IMetaheuristicParameters
 /// <summary>Best source used by the MMAS selective global update.</summary>
 public enum MaxMinAntSystemBestSource
 {
+    /// <summary>Uses the best candidate from the current iteration.</summary>
     IterationBest = 0,
+    /// <summary>Uses the best candidate recorded across the run.</summary>
     BestSoFar = 1
 }
 

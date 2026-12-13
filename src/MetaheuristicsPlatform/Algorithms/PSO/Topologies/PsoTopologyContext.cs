@@ -57,6 +57,7 @@ public sealed class PsoTopologyContext
         }
     }
 
+    /// <summary>Number of particles represented by the swarm.</summary>
     public int SwarmSize { get; }
     /// <summary>Iteration index recorded at the checkpoint.</summary>
     public long Iteration { get; }
@@ -79,6 +80,9 @@ public sealed class PsoTopologyContext
         return _currentFitness[particle];
     }
 
+    /// <summary>Obtains the personal-best fitness recorded for a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>Fitness of the particle&apos;s best-known position.</returns>
     public double GetPersonalBestFitness(int particle)
     {
         ValidateParticle(particle);
@@ -91,6 +95,9 @@ public sealed class PsoTopologyContext
         return _personalBestFitness[particle];
     }
 
+    /// <summary>Obtains the current position of a particle.</summary>
+    /// <param name="particle">Index of the particle being processed.</param>
+    /// <returns>The coordinates of the particle&apos;s current position.</returns>
     public ReadOnlySpan<double> GetPosition(int particle)
     {
         ValidateParticle(particle);

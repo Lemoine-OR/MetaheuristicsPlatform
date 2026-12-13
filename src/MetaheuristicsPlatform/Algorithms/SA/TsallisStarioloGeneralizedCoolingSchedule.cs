@@ -19,6 +19,9 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     private const double LogarithmicLimitTolerance =
         1e-10;
 
+    /// <summary>Initializes the component with the supplied settings.</summary>
+    /// <param name="visitingQ">Generalized visiting coefficient used to compute temperature.</param>
+    /// <exception cref="ArgumentOutOfRangeException">A supplied value is outside the range accepted by the component.</exception>
     public TsallisStarioloGeneralizedCoolingSchedule(
         double visitingQ)
     {
@@ -35,6 +38,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
             visitingQ;
     }
 
+    /// <summary>Generalized visiting coefficient used by the cooling law.</summary>
     public double VisitingQ { get; }
 
     /// <summary>Gets the stable identifier of the cooling schedule.</summary>

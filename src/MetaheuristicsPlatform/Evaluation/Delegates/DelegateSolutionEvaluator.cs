@@ -1,10 +1,15 @@
 namespace MetaheuristicsPlatform.Evaluation.Delegates;
 
+/// <summary>Adapts a caller&apos;s objective function to the evaluation pipeline.</summary>
+/// <typeparam name="TSolution">Solution representation used by the search.</typeparam>
 public sealed class DelegateSolutionEvaluator<TSolution> :
     ISolutionEvaluator<TSolution>
 {
     private readonly SolutionEvaluatorDelegate<TSolution> _evaluate;
 
+    /// <summary>Creates an adapter around a caller-supplied callback.</summary>
+    /// <param name="evaluate">Delegate that supplies the candidate objective.</param>
+    /// <exception cref="ArgumentNullException">A required argument is null.</exception>
     public DelegateSolutionEvaluator(
         SolutionEvaluatorDelegate<TSolution> evaluate)
     {
