@@ -85,8 +85,8 @@ public sealed class JadeParameters :
         ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
             EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
-        VariationExecution.Validate();
-        EvaluationExecution.Validate();
+        VariationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
+        EvaluationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         _ = CreateAdaptationPolicy(); // Replace the  with the value returned by CreateAdaptationPolicy.
     } // Return normally once the applicable validation checks have passed.

@@ -9,16 +9,16 @@ public sealed class BenchmarkProtocolTests // Group the scenarios that exercise 
     { // Set up the input and exercise the contract under test.
         var protocol = new BenchmarkProtocol( // Keep the protocol local to the operation that uses it below.
             "protocol-v1", "dataset-sha", new ulong[] { 1, 2, 3 }, 1, 5, TimeSpan.FromSeconds(30)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
-        protocol.Validate();
+        protocol.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         var result = new BenchmarkResultEnvelope( // Keep the result local to the operation that uses it below.
             protocol.ProtocolId, // Read the protocol id value for BenchmarkResultEnvelope.
             "algorithm-id", // Supply this fixed value at argument 2 of BenchmarkResultEnvelope.
             "0.169.0", // Supply this fixed value at argument 3 of BenchmarkResultEnvelope.
             1UL, // Supply this fixed value at argument 4 of BenchmarkResultEnvelope.
-            new[] { new BenchmarkMetric("objective", 12.5, "cost") },
+            new[] { new BenchmarkMetric("objective", 12.5, "cost") }, // Supply the ordered entries as one input to the enclosing operation.
             "manifest-sha"); // Supply this fixed value at argument 6 of BenchmarkResultEnvelope.
-        result.Validate();
+        result.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         Assert.Equal(5, protocol.MeasuredRuns); // Compare the observed result with the fixture's expectation.
         Assert.Single(result.Metrics); // Check the expected observation from this scenario.

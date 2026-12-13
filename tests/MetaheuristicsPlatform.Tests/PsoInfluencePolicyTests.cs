@@ -20,13 +20,13 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         double[] first = new double[2]; // Keep the first local to the operation that uses it below.
         double[] second = new double[2]; // Keep the second local to the operation that uses it below.
 
-        policy.ComputeAttraction(
+        policy.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(123UL), // Construct the value consumed as input 3 to ComputeAttraction.
             first); // Supply first as input 4 to ComputeAttraction.
 
-        policy.ComputeAttraction(
+        policy.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(123UL), // Construct the value consumed as input 3 to ComputeAttraction.
@@ -40,16 +40,16 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0 },
-            new[] { 0.0 },
-            new[] { 0.0 }
+            new[] { 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 0.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 0.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 1.0 },
-            new[] { 2.0 },
-            new[] { 3.0 }
+            new[] { 1.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 2.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 3.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[] fitness = { 3.0, 2.0, 1.0 }; // Keep the fitness local to the operation that uses it below.
@@ -80,7 +80,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         double[] attraction = new double[1]; // Keep the attraction local to the operation that uses it below.
 
-        fips.ComputeAttraction(
+        fips.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new ConstantHalfRandomSource(), // Construct the value consumed as input 3 to ComputeAttraction.
@@ -95,20 +95,20 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0 },
-            new[] { 0.0 },
-            new[] { 0.0 },
-            new[] { 0.0 },
-            new[] { 0.0 }
+            new[] { 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 0.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 0.0 }, // Set entry 2 in the ordered data supplied by this initializer.
+            new[] { 0.0 }, // Set entry 3 in the ordered data supplied by this initializer.
+            new[] { 0.0 } // Set entry 4 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 1.0 },
-            new[] { 2.0 },
-            new[] { 1000.0 },
-            new[] { 1000.0 },
-            new[] { 5.0 }
+            new[] { 1.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 2.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 1000.0 }, // Set entry 2 in the ordered data supplied by this initializer.
+            new[] { 1000.0 }, // Set entry 3 in the ordered data supplied by this initializer.
+            new[] { 5.0 } // Set entry 4 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[] fitness = { 1, 2, 3, 4, 5 }; // Keep the fitness local to the operation that uses it below.
@@ -139,7 +139,7 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
 
         double[] attraction = new double[1]; // Keep the attraction local to the operation that uses it below.
 
-        fips.ComputeAttraction(
+        fips.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new ConstantHalfRandomSource(), // Construct the value consumed as input 3 to ComputeAttraction.
@@ -167,13 +167,13 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         double[] first = new double[2]; // Keep the first local to the operation that uses it below.
         double[] second = new double[2]; // Keep the second local to the operation that uses it below.
 
-        fips.ComputeAttraction(
+        fips.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
             1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(99UL), // Construct the value consumed as input 3 to ComputeAttraction.
             first); // Supply first as input 4 to ComputeAttraction.
 
-        weighted.ComputeAttraction(
+        weighted.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
             1, // Use this fixed numeric input at argument 1 of ComputeAttraction.
             context, // Pass the context carrying run state and services to ComputeAttraction.
             new Xoshiro256StarStarRandomSource(99UL), // Construct the value consumed as input 3 to ComputeAttraction.
@@ -186,16 +186,16 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
     { // Assemble the fixture supplied by CreateFullyConnectedContext.
         double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0, 0.0 },
-            new[] { 1.0, 1.0 },
-            new[] { 2.0, 2.0 }
+            new[] { 0.0, 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 1.0, 1.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 2.0, 2.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.5, -0.5 },
-            new[] { 0.0, 0.0 },
-            new[] { -1.0, 1.0 }
+            new[] { 0.5, -0.5 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 0.0, 0.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { -1.0, 1.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[] fitness = // Keep the fitness local to the operation that uses it below.
@@ -230,12 +230,12 @@ public sealed class PsoInfluencePolicyTests // Group the scenarios that exercise
         public ulong Seed => 0UL; // Expose the seed through this member.
 
         public ulong NextUInt64() =>
-            0x8000000000000000UL;
+            0x8000000000000000UL; // Produce the result of NextUInt64 from this expression.
 
         public double NextDouble() => 0.5;
 
         public int NextInt32(int exclusiveMax) =>
-            exclusiveMax <= 0
+            exclusiveMax <= 0 // Produce the result of NextInt32 from this expression.
                 ? throw new ArgumentOutOfRangeException(nameof(exclusiveMax)) // Use this value when the preceding condition holds.
                 : exclusiveMax / 2; // Use this alternative when the preceding condition fails.
 

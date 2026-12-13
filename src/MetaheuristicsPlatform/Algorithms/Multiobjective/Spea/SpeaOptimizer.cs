@@ -27,7 +27,7 @@ public sealed class SpeaOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    SpeaReferences.ZitzlerThiele1999
+                    SpeaReferences.ZitzlerThiele1999 // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -88,7 +88,7 @@ public sealed class SpeaOptimizer :
                     parameters.ArchiveSize, // Use the configured archive size for this operation.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            AssignStrengthFitness(
+            AssignStrengthFitness( // Perform the assign strength fitness operation before continuing with this path.
                 union, // Supply union as input 1 to AssignStrengthFitness.
                 archive, // Supply the donor or solution archive to the evaluation operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
@@ -125,7 +125,7 @@ public sealed class SpeaOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -178,7 +178,7 @@ public sealed class SpeaOptimizer :
                         elite.Objectives, // Use elite's objectives as an input to Compare.
                         candidate.Objectives, // Use candidate's objectives as an input to Compare.
                         senses) < 0) // Interpret each objective coordinate in its own optimization direction.
-                    dominated++;
+                    dominated++; // Advance the dominated after processing the current value.
 
             strength[elite] = // Store this step's value in the selected entry of strength.
                 dominated / // Use the dominated as the numerator.

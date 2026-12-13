@@ -19,11 +19,11 @@ public sealed record ScientificProvenanceRecord(
     /// <summary>Checks the scientific provenance record for consistency.</summary>
     public void Validate() // Checks the scientific provenance record for consistency.
     { // Check the preconditions handled by Validate.
-        Require(StableId, nameof(StableId));
-        Require(LibraryVersion, nameof(LibraryVersion));
-        Require(PrimaryIdentifier, nameof(PrimaryIdentifier));
-        Require(ReproductionMode, nameof(ReproductionMode));
-        Require(AdaptationBoundary, nameof(AdaptationBoundary));
+        Require(StableId, nameof(StableId)); // Enforce the constraint checked by Require before using the value below.
+        Require(LibraryVersion, nameof(LibraryVersion)); // Enforce the constraint checked by Require before using the value below.
+        Require(PrimaryIdentifier, nameof(PrimaryIdentifier)); // Enforce the constraint checked by Require before using the value below.
+        Require(ReproductionMode, nameof(ReproductionMode)); // Enforce the constraint checked by Require before using the value below.
+        Require(AdaptationBoundary, nameof(AdaptationBoundary)); // Enforce the constraint checked by Require before using the value below.
 
         if (AdaptationBoundary.Trim().Length < 20) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.
@@ -35,7 +35,7 @@ public sealed record ScientificProvenanceRecord(
     /// <returns>The fingerprint of the provenance record.</returns>
     public string ComputeFingerprint() // Derives a fingerprint from the scientific provenance fields.
     { // Perform this calculation using local intermediate values.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         string canonical = // Keep the canonical local to the operation that uses it below.
             string.Join( // Compute canonical from the inputs supplied in the following call.
@@ -49,7 +49,7 @@ public sealed record ScientificProvenanceRecord(
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
                 SHA256.HashData( // Use the value computed by HashData as an input to ToHexString.
                     Encoding.UTF8.GetBytes(canonical))) // Use the value computed by GetBytes as an input to HashData.
-            .ToLowerInvariant();
+            .ToLowerInvariant(); // Read or invoke the to lower invariant member on the value produced above.
     } // Complete the calculation before returning to the surrounding algorithm.
 
     private static void Require(

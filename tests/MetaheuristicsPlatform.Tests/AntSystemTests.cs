@@ -28,7 +28,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultParametersAreValid() // Verify the scenario for default parameters are valid.
     { // Set up the input and exercise the contract under test.
-        new AntSystemParameters().Validate();
+        new AntSystemParameters().Validate(); // Check the preconditions enforced by Validate before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -226,7 +226,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         AntSystemOptimizer<int, int, int, ThreeCandidateEnumerator> configured = // Keep the configured local to the operation that uses it below.
             CreateOptimizer(); // Use the result of CreateOptimizer as the configured for subsequent work.
 
-        MetaheuristicFactory.Register(
+        MetaheuristicFactory.Register( // Perform the register operation before continuing with this path.
             MetaheuristicAlgorithmIds.AntSystem, // Use MetaheuristicAlgorithmIds's ant system as an input to Register.
             () => configured, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
@@ -257,7 +257,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
     { // Keep scenario setup and checks for MaximizeProblem together.
         public OptimizationSense Sense => OptimizationSense.Maximize; // Define the fixture objective so larger values are preferred.
 
-        public double Evaluate(int solution) => solution;
+        public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MaximizeProblem.
 
     private struct ThreeCandidateEnumerator :
@@ -267,7 +267,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
 
         public bool MoveNext(out int component)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
 
             if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
@@ -300,7 +300,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            solution >= 10;
+            solution >= 10; // Produce the result of IsComplete from this expression.
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -311,13 +311,13 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            (solution * 10) + component;
+            (solution * 10) + component; // Produce the result of GetPheromoneKey from this expression.
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            1.0 / (1.0 + Math.Abs(10 - (solution + component)));
+            1.0 / (1.0 + Math.Abs(10 - (solution + component))); // Produce the result of EvaluateHeuristic from this expression.
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -336,7 +336,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            solution > 0;
+            solution > 0; // Produce the result of IsComplete from this expression.
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -347,13 +347,13 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            component;
+            component; // Produce the result of GetPheromoneKey from this expression.
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            0.0;
+            0.0; // Produce the result of EvaluateHeuristic from this expression.
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -372,7 +372,7 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            false;
+            false; // Produce the result of IsComplete from this expression.
 
         public EmptyCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -383,13 +383,13 @@ public sealed class AntSystemTests // Group the scenarios that exercise this fea
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            component;
+            component; // Produce the result of GetPheromoneKey from this expression.
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            1.0;
+            1.0; // Produce the result of EvaluateHeuristic from this expression.
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.

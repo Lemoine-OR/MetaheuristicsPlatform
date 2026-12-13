@@ -111,7 +111,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionTests // Group the
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static AdaptiveHarmonySearchDifferentialEvolutionParameters CreateShortParameters() => // Construct the short parameters consumed by the caller.
-        new AdaptiveHarmonySearchDifferentialEvolutionParameters { HarmonyMemorySize = 90, MaximumImprovisations = 1, MaximumHarmonyMemorySizePerDimension = 5, MaximumFunctionEvaluationsPerDimension = 100 };
+        new AdaptiveHarmonySearchDifferentialEvolutionParameters { HarmonyMemorySize = 90, MaximumImprovisations = 1, MaximumHarmonyMemorySizePerDimension = 5, MaximumFunctionEvaluationsPerDimension = 100 }; // Produce the result of CreateShortParameters from this expression.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.

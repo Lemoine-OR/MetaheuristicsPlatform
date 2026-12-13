@@ -40,11 +40,11 @@ public static class PsoRangeExecutor
                 dimension)) // Pass the number of decision coordinates to ShouldParallelize.
         { // Apply the case selected by the size of the inputs or current state.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            action(0, particleCount);
+            action(0, particleCount); // Perform the action operation before continuing with this path.
             return; // Exit this path before performing the remaining work of the operation.
         } // Finish processing the size-dependent case.
 
-        ForParticlesParallel(particleCount, options, action, cancellationToken);
+        ForParticlesParallel(particleCount, options, action, cancellationToken); // Perform the for particles parallel operation before continuing with this path.
     } // Return control to the caller after ForParticles completes.
 
     // Create the range closure only after the caller has selected parallel execution.
@@ -86,13 +86,13 @@ public static class PsoRangeExecutor
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 CancellationToken = // Set the constructed object's cancellation token before using it.
-                    cancellationToken,
+                    cancellationToken, // Use this value for the cancellation token update.
                 MaxDegreeOfParallelism = // Set the constructed object's max degree of parallelism before using it.
-                    options.MaxDegreeOfParallelism
+                    options.MaxDegreeOfParallelism // Use this value for the max degree of parallelism update.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         // Integer range IDs avoid Partitioner<Tuple<int,int>> and per-range Tuple objects.
-        Parallel.For(
+        Parallel.For( // Perform the for operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of For.
             actualRangeCount, // Use the current actual range count for For.
             parallelOptions, // Supply parallelOptions as input 3 to For.
@@ -107,7 +107,7 @@ public static class PsoRangeExecutor
                         particleCount, // Pass the number of particles in the swarm to Min.
                         start + rangeSize); // Compare against this second value before choosing the min.
 
-                action(start, end);
+                action(start, end); // Perform the action operation before continuing with this path.
             }); // Finish supplying the callback before returning from the enclosing call.
     } // Return control to the caller after ForParticlesParallel completes.
 
@@ -124,7 +124,7 @@ public static class PsoRangeExecutor
              particle < endExclusive; // Keep this pass within the range ending at endExclusive.
              particle++) // Advance the index of the particle being processed after accounting for the current item.
         { // Process the current item selected by the particle index.
-            particleAction(particle);
+            particleAction(particle); // Perform the particle action operation before continuing with this path.
         } // Finish the current indexed update before advancing particle.
     } // Return control to the caller after Sequential completes.
 } // End the scope of the members that make up PsoRangeExecutor.

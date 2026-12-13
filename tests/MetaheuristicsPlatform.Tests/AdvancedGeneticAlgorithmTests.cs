@@ -11,25 +11,25 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            GeneticAlgorithmComponentIds.TournamentSelection,
-            GeneticAlgorithmComponentIds.TruncationSelection,
-            GeneticAlgorithmComponentIds.LinearRankingSelection,
-            GeneticAlgorithmComponentIds.ExponentialRankingSelection,
-            GeneticAlgorithmComponentIds.ExplicitFitnessProportionateSelection,
-            GeneticAlgorithmComponentIds.OnePointCrossover,
-            GeneticAlgorithmComponentIds.TwoPointCrossover,
-            GeneticAlgorithmComponentIds.UniformCrossover,
-            GeneticAlgorithmComponentIds.PartiallyMappedCrossover,
-            GeneticAlgorithmComponentIds.OrderCrossover,
-            GeneticAlgorithmComponentIds.BoundedSimulatedBinaryCrossover,
-            GeneticAlgorithmComponentIds.BitFlipMutation,
-            GeneticAlgorithmComponentIds.IntegerRandomResetMutation,
-            GeneticAlgorithmComponentIds.SwapMutation,
-            GeneticAlgorithmComponentIds.InversionMutation,
-            GeneticAlgorithmComponentIds.BoundedGaussianMutation,
-            GeneticAlgorithmComponentIds.BoundedPolynomialMutation,
-            GeneticAlgorithmComponentIds.GenerationalElitistReplacement,
-            GeneticAlgorithmComponentIds.SteadyStateReplacement
+            GeneticAlgorithmComponentIds.TournamentSelection, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.TruncationSelection, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.LinearRankingSelection, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.ExponentialRankingSelection, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.ExplicitFitnessProportionateSelection, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.OnePointCrossover, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.TwoPointCrossover, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.UniformCrossover, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.PartiallyMappedCrossover, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.OrderCrossover, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.BoundedSimulatedBinaryCrossover, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.BitFlipMutation, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.IntegerRandomResetMutation, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.SwapMutation, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.InversionMutation, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.BoundedGaussianMutation, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.BoundedPolynomialMutation, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.GenerationalElitistReplacement, // Include this entry in the order expected by the collection's consumer.
+            GeneticAlgorithmComponentIds.SteadyStateReplacement // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal(ids.Length, ids.Distinct().Count()); // Compare the observed result with the fixture's expectation.
@@ -150,8 +150,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
-                [1, 2, 3, 4],
-                [9, 8, 7, 6],
+                [1, 2, 3, 4], // Supply the ordered entries as one input to the enclosing operation.
+                [9, 8, 7, 6], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource(ints: [1])); // Construct the value consumed as input 4 to Crossover.
 
@@ -166,8 +166,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
-                [1, 2, 3, 4, 5],
-                [9, 8, 7, 6, 0],
+                [1, 2, 3, 4, 5], // Supply the ordered entries as one input to the enclosing operation.
+                [9, 8, 7, 6, 0], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource(ints: [1, 2])); // Construct the value consumed as input 4 to Crossover.
 
@@ -183,8 +183,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
-                [1, 2, 3],
-                [4, 5, 6],
+                [1, 2, 3], // Supply the ordered entries as one input to the enclosing operation.
+                [4, 5, 6], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource(doubles: [0.9, 0.9, 0.9])); // Construct the value consumed as input 4 to Crossover.
 
@@ -200,8 +200,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         GeneticOffspringPair<int[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
-                [1, 2],
-                [3, 4],
+                [1, 2], // Supply the ordered entries as one input to the enclosing operation.
+                [3, 4], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource(doubles: [0.0, 0.0])); // Construct the value consumed as input 4 to Crossover.
 
@@ -216,8 +216,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
-                [1, 2],
-                [1],
+                [1, 2], // Supply the ordered entries as one input to the enclosing operation.
+                [1], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource())); // Construct the value consumed as input 4 to Crossover.
     } // End the scenario after all assertions have been evaluated.
@@ -251,8 +251,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
-                [1, 1, 2],
-                [1, 2, 3],
+                [1, 1, 2], // Supply the ordered entries as one input to the enclosing operation.
+                [1, 2, 3], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource())); // Construct the value consumed as input 4 to Crossover.
     } // End the scenario after all assertions have been evaluated.
@@ -265,8 +265,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             method.Crossover(
-                [1, 2, 3],
-                [1, 2, 4],
+                [1, 2, 3], // Supply the ordered entries as one input to the enclosing operation.
+                [1, 2, 4], // Supply the ordered entries as one input to the enclosing operation.
                 new ArrayProblem<int>(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource())); // Construct the value consumed as input 4 to Crossover.
     } // End the scenario after all assertions have been evaluated.
@@ -297,15 +297,15 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new BoundedSimulatedBinaryGeneticCrossoverMethod( // Construct the value used for method before invoking its consumers.
-                [-1.0, -1.0],
-                [1.0, 1.0],
+                [-1.0, -1.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0, 1.0], // Supply the ordered entries as one input to the enclosing operation.
                 distributionIndex: 10.0, // Set the distribution index input explicitly for BoundedSimulatedBinaryGeneticCrossoverMethod.
                 perVariableCrossoverProbability: 1.0); // Set the per variable crossover probability input explicitly for BoundedSimulatedBinaryGeneticCrossoverMethod.
 
         GeneticOffspringPair<double[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
-                [-0.9, -0.2],
-                [0.9, 0.8],
+                [-0.9, -0.2], // Supply the ordered entries as one input to the enclosing operation.
+                [0.9, 0.8], // Supply the ordered entries as one input to the enclosing operation.
                 new DoubleArrayProblem(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource( // Construct the value consumed as input 4 to Crossover.
                     doubles: [0.0, 0.25, 0.75, 0.0, 0.5, 0.25])); // Set the doubles input explicitly for ScriptedRandomSource.
@@ -319,14 +319,14 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new BoundedSimulatedBinaryGeneticCrossoverMethod( // Construct the value used for method before invoking its consumers.
-                [0.0],
-                [1.0],
+                [0.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0], // Supply the ordered entries as one input to the enclosing operation.
                 perVariableCrossoverProbability: 1.0); // Set the per variable crossover probability input explicitly for BoundedSimulatedBinaryGeneticCrossoverMethod.
 
         GeneticOffspringPair<double[]> pair = // Keep the pair local to the operation that uses it below.
             method.Crossover( // Compute pair from the inputs supplied in the following call.
-                [0.25],
-                [0.25],
+                [0.25], // Supply the ordered entries as one input to the enclosing operation.
+                [0.25], // Supply the ordered entries as one input to the enclosing operation.
                 new DoubleArrayProblem(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource(doubles: [0.0])); // Construct the value consumed as input 4 to Crossover.
 
@@ -339,13 +339,13 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new BoundedSimulatedBinaryGeneticCrossoverMethod( // Construct the value used for method before invoking its consumers.
-                [0.0],
-                [1.0]);
+                [0.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0]); // Supply the ordered entries as one input to the enclosing operation.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             method.Crossover(
-                [-0.1],
-                [0.5],
+                [-0.1], // Supply the ordered entries as one input to the enclosing operation.
+                [0.5], // Supply the ordered entries as one input to the enclosing operation.
                 new DoubleArrayProblem(), // Construct the value consumed as input 3 to Crossover.
                 new ScriptedRandomSource())); // Construct the value consumed as input 4 to Crossover.
     } // End the scenario after all assertions have been evaluated.
@@ -358,7 +358,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         bool[] solution = [false, false, true, true]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new BoolArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource( // Construct the value consumed as input 3 to Mutate.
@@ -372,13 +372,13 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new IntegerRandomResetGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
-                [0, 10],
-                [3, 13],
+                [0, 10], // Supply the ordered entries as one input to the enclosing operation.
+                [3, 13], // Supply the ordered entries as one input to the enclosing operation.
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for IntegerRandomResetGeneticMutationMethod.
 
         int[] solution = [1, 11]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new IntArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource( // Construct the value consumed as input 3 to Mutate.
@@ -396,8 +396,8 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
             new IntegerRandomResetGeneticMutationMethod(
-                [int.MinValue],
-                [int.MaxValue],
+                [int.MinValue], // Supply the ordered entries as one input to the enclosing operation.
+                [int.MaxValue], // Supply the ordered entries as one input to the enclosing operation.
                 perGeneProbability: 1.0)); // Set the per gene probability input explicitly for IntegerRandomResetGeneticMutationMethod.
     } // End the scenario after all assertions have been evaluated.
 
@@ -409,7 +409,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int[] solution = [1, 2, 3, 4]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new IntArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource(ints: [1, 1])); // Construct the value consumed as input 3 to Mutate.
@@ -425,7 +425,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
         int[] solution = [1, 2, 3, 4, 5]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new IntArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource(ints: [1, 2])); // Construct the value consumed as input 3 to Mutate.
@@ -439,14 +439,14 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new BoundedGaussianGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
-                [0.0],
-                [1.0],
+                [0.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0], // Supply the ordered entries as one input to the enclosing operation.
                 standardDeviation: 100.0, // Set the standard deviation input explicitly for BoundedGaussianGeneticMutationMethod.
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for BoundedGaussianGeneticMutationMethod.
 
         double[] solution = [0.5]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new DoubleArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource( // Construct the value consumed as input 3 to Mutate.
@@ -460,14 +460,14 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new BoundedPolynomialGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
-                [0.0, -2.0],
-                [1.0, 2.0],
+                [0.0, -2.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0, 2.0], // Supply the ordered entries as one input to the enclosing operation.
                 distributionIndex: 20.0, // Set the distribution index input explicitly for BoundedPolynomialGeneticMutationMethod.
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for BoundedPolynomialGeneticMutationMethod.
 
         double[] solution = [0.5, 0.0]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new DoubleArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource( // Construct the value consumed as input 3 to Mutate.
@@ -482,13 +482,13 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var method = // Keep the method local to the operation that uses it below.
             new BoundedPolynomialGeneticMutationMethod( // Construct the value used for method before invoking its consumers.
-                [0.0],
-                [1.0],
+                [0.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0], // Supply the ordered entries as one input to the enclosing operation.
                 perGeneProbability: 0.0); // Set the per gene probability input explicitly for BoundedPolynomialGeneticMutationMethod.
 
         double[] solution = [0.25]; // Keep the solution local to the operation that uses it below.
 
-        method.Mutate(
+        method.Mutate( // Perform the mutate operation before continuing with this path.
             solution, // Pass the solution representation to Mutate.
             new DoubleArrayProblem(), // Construct the value consumed as input 2 to Mutate.
             new ScriptedRandomSource(doubles: [0.0])); // Construct the value consumed as input 3 to Mutate.
@@ -501,14 +501,14 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         var gaussian = // Keep the gaussian local to the operation that uses it below.
             new BoundedGaussianGeneticMutationMethod( // Construct the value used for gaussian before invoking its consumers.
-                [0.0],
-                [1.0],
+                [0.0], // Supply the ordered entries as one input to the enclosing operation.
+                [1.0], // Supply the ordered entries as one input to the enclosing operation.
                 standardDeviation: 1.0, // Set the standard deviation input explicitly for BoundedGaussianGeneticMutationMethod.
                 perGeneProbability: 1.0); // Set the per gene probability input explicitly for BoundedGaussianGeneticMutationMethod.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
             gaussian.Mutate(
-                [2.0],
+                [2.0], // Supply the ordered entries as one input to the enclosing operation.
                 new DoubleArrayProblem(), // Construct the value consumed as input 2 to Mutate.
                 new ScriptedRandomSource())); // Construct the value consumed as input 3 to Mutate.
     } // End the scenario after all assertions have been evaluated.
@@ -550,7 +550,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
 
     private static GeneticPopulationMember<int>[] Population(
         params double[] objectives) => // Use the objective coordinates supplied by the caller.
-        objectives
+        objectives // Produce the result of Population from this expression.
             .Select( // Project each input entry to the form consumed by the next stage.
                 (objective, index) => // Supply a callback that the enclosing operation invokes with its current input.
                     new GeneticPopulationMember<int>(
@@ -564,28 +564,28 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(T[] solution) => 0.0;
+        public double Evaluate(T[] solution) => 0.0; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for ArrayProblem.
 
     private sealed class IntArrayProblem :
         IOptimizationProblem<int[]> // Provide the IOptimizationProblem<int[]> contract through this implementation.
     { // Keep scenario setup and checks for IntArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int[] solution) => solution.Sum();
+        public double Evaluate(int[] solution) => solution.Sum(); // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for IntArrayProblem.
 
     private sealed class BoolArrayProblem :
         IOptimizationProblem<bool[]> // Provide the IOptimizationProblem<bool[]> contract through this implementation.
     { // Keep scenario setup and checks for BoolArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(bool[] solution) => solution.Count(value => value);
+        public double Evaluate(bool[] solution) => solution.Count(value => value); // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for BoolArrayProblem.
 
     private sealed class DoubleArrayProblem :
         IOptimizationProblem<double[]> // Provide the IOptimizationProblem<double[]> contract through this implementation.
     { // Keep scenario setup and checks for DoubleArrayProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(double[] solution) => solution.Sum();
+        public double Evaluate(double[] solution) => solution.Sum(); // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for DoubleArrayProblem.
 
     private sealed class ScriptedRandomSource :
@@ -607,7 +607,7 @@ public sealed class AdvancedGeneticAlgorithmTests // Group the scenarios that ex
         public ulong Seed => 0UL; // Expose the seed through this member.
 
         public ulong NextUInt64() =>
-            (ulong)NextInt32(int.MaxValue);
+            (ulong)NextInt32(int.MaxValue); // Produce the result of NextUInt64 from this expression.
 
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.

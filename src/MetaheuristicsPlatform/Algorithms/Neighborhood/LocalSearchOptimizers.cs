@@ -19,12 +19,12 @@ public abstract class LocalSearchOptimizerBase<
     TEnumerator> : IMetaheuristic<TSolution, LocalSearchParameters> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for LocalSearchOptimizerBase within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
-    private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
-    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
-    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator;
-    private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability;
-    private readonly LocalSearchSelectionPolicy _selectionPolicy;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
+    private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood; // Keep the neighborhood as state owned by this type.
+    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator; // Keep the move operator as state owned by this type.
+    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator; // Keep the delta evaluator as state owned by this type.
+    private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability; // Keep the move applicability as state owned by this type.
+    private readonly LocalSearchSelectionPolicy _selectionPolicy; // Keep the selection policy as state owned by this type.
 
     /// <summary>Initializes the neighborhood, move, and selection services shared by local search.</summary>
     /// <param name="initialGenerator">The factory for generating the initial candidate.</param>

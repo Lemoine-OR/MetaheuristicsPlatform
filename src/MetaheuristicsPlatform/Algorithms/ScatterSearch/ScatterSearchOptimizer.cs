@@ -13,13 +13,13 @@ namespace MetaheuristicsPlatform.Algorithms.ScatterSearch; // Keep the following
 public sealed class ScatterSearchOptimizer<TSolution> :
     IMetaheuristic<TSolution,ScatterSearchParameters> // Provide the IMetaheuristic<TSolution,ScatterSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for ScatterSearchOptimizer within this type.
-    private readonly IScatterSearchDiversificationGenerationMethod<TSolution> _diversification;
-    private readonly IScatterSearchImprovementMethod<TSolution>? _improvement;
-    private readonly IScatterSearchReferenceSetUpdateMethod<TSolution> _referenceSetUpdate;
-    private readonly IScatterSearchSubsetGenerationMethod<TSolution> _subsetGeneration;
-    private readonly IScatterSearchSolutionCombinationMethod<TSolution> _combination;
-    private readonly IScatterSearchDistance<TSolution> _distance;
-    private readonly IScatterSearchReferenceSetRebuildingMethod<TSolution>? _referenceSetRebuilding;
+    private readonly IScatterSearchDiversificationGenerationMethod<TSolution> _diversification; // Keep the diversification as state owned by this type.
+    private readonly IScatterSearchImprovementMethod<TSolution>? _improvement; // Keep the improvement as state owned by this type.
+    private readonly IScatterSearchReferenceSetUpdateMethod<TSolution> _referenceSetUpdate; // Keep the reference set update as state owned by this type.
+    private readonly IScatterSearchSubsetGenerationMethod<TSolution> _subsetGeneration; // Keep the subset generation as state owned by this type.
+    private readonly IScatterSearchSolutionCombinationMethod<TSolution> _combination; // Keep the combination as state owned by this type.
+    private readonly IScatterSearchDistance<TSolution> _distance; // Keep the distance as state owned by this type.
+    private readonly IScatterSearchReferenceSetRebuildingMethod<TSolution>? _referenceSetRebuilding; // Keep the reference set rebuilding as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="diversification">Procedure used to produce diversified solutions.</param>
@@ -34,8 +34,8 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         : this(
             diversification,
             improvement,
-            new ClassicalScatterSearchReferenceSetUpdateMethod<TSolution>(),
-            new PairwiseNewScatterSearchSubsetGenerationMethod<TSolution>(),
+            new ClassicalScatterSearchReferenceSetUpdateMethod<TSolution>(), // Construct the value consumed as argument 3.
+            new PairwiseNewScatterSearchSubsetGenerationMethod<TSolution>(), // Construct the value consumed as argument 4.
             combination,
             distance)
     { // Establish the initial state of ScatterSearchOptimizer.
@@ -62,7 +62,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             subsetGeneration,
             combination,
             distance,
-            referenceSetRebuilding: null)
+            referenceSetRebuilding: null) // Supply no value for argument 7 on this path.
     { // Establish the initial state of ScatterSearchOptimizer.
     } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
@@ -89,7 +89,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             throw new ArgumentNullException(nameof(diversification)); // Supply the fallback when the preferred value is unavailable.
 
         _improvement = // Set the improvement for later work on this path.
-            improvement;
+            improvement; // Use this value for the improvement update.
 
         _referenceSetUpdate = // Set the reference set update for later work on this path.
             referenceSetUpdate ?? // Compute the next reference set update from the following expression.
@@ -108,7 +108,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
             throw new ArgumentNullException(nameof(distance)); // Supply the fallback when the preferred value is unavailable.
 
         _referenceSetRebuilding = // Set the reference set rebuilding for later work on this path.
-            referenceSetRebuilding;
+            referenceSetRebuilding; // Use this value for the reference set rebuilding update.
     } // Complete ScatterSearchOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -133,9 +133,9 @@ public sealed class ScatterSearchOptimizer<TSolution> :
         IsStochastic = false, // Set the constructed object's is stochastic before using it.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
-            ScatterSearchReferences.MartiLagunaGlover2006,
-            ScatterSearchReferences.LagunaMarti2003,
-            ScatterSearchReferences.GloverLagunaMarti2004
+            ScatterSearchReferences.MartiLagunaGlover2006, // Include this entry in the order expected by the collection's consumer.
+            ScatterSearchReferences.LagunaMarti2003, // Include this entry in the order expected by the collection's consumer.
+            ScatterSearchReferences.GloverLagunaMarti2004 // Include this entry in the order expected by the collection's consumer.
         ] // Complete the sequence before passing its elements to the next operation.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -213,13 +213,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
             if (_improvement is not null)
             { // Use the optional input only after verifying that it was supplied.
-                _improvement.Improve(
+                _improvement.Improve( // Perform the improve operation before continuing with this path.
                     ref solution, // Pass the solution representation to Improve.
                     problem, // Pass the problem definition to Improve.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                improvementInvocations++;
+                improvementInvocations++; // Advance the improvement invocations after processing the current value.
             } // Rejoin the common path after processing the available optional input.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
@@ -227,7 +227,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     solution, // Supply the solution representation to the evaluation operation.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            diversificationEvaluated++;
+            diversificationEvaluated++; // Advance the diversification evaluated after processing the current value.
 
             population.Add( // Retain the supplied entry in the destination collection.
                 new ScatterSearchReferencePoint<TSolution>( // Construct the value consumed as input 1 to Add.
@@ -236,7 +236,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                     isNew: true)); // Set the is new input explicitly for ScatterSearchReferencePoint<TSolution>.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new ScatterSearchState(
+                new ScatterSearchState( // Use this value for the state update.
                     0, // Supply this fixed value at argument 1 of ScatterSearchState.
                     diversificationEvaluated, // Carry the computed diversification evaluated into ScatterSearchState.
                     0, // Supply this fixed value at argument 3 of ScatterSearchState.
@@ -292,7 +292,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                 _subsetGeneration.Generate(referenceSet); // Use the result of Generate as the subsets for subsequent work.
 
             subsetsGenerated += // Accumulate this contribution in the subsets generated.
-                subsets.Count;
+                subsets.Count; // Use this value for the subsets generated update.
 
             foreach (ScatterSearchReferencePoint<TSolution> point in referenceSet) // Process each point from the supplied sequence.
                 point.IsNew = false; // Update the is new on the existing instance.
@@ -343,13 +343,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
                     if (_improvement is not null)
                     { // Use the optional input only after verifying that it was supplied.
-                        _improvement.Improve(
+                        _improvement.Improve( // Perform the improve operation before continuing with this path.
                             ref candidate, // Pass the candidate solution to Improve.
                             problem, // Pass the problem definition to Improve.
                             context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                        improvementInvocations++;
+                        improvementInvocations++; // Advance the improvement invocations after processing the current value.
                     } // Rejoin the common path after processing the available optional input.
 
                     state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
@@ -367,7 +367,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             candidate, // Evaluate the proposed candidate through the run's accounting context.
                             state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                    combinedEvaluated++;
+                    combinedEvaluated++; // Advance the combined evaluated after processing the current value.
 
                     var candidatePoint = // Keep the candidate point local to the operation that uses it below.
                         new ScatterSearchReferencePoint<TSolution>( // Construct the value used for candidate point before invoking its consumers.
@@ -382,7 +382,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             solutionCloner)) // Pass the solution snapshot policy to TryUpdate.
                     { // Keep the work that depends on this condition within the guarded path.
-                        referenceSetUpdates++;
+                        referenceSetUpdates++; // Advance the reference set updates after processing the current value.
 
                         if (parameters.ReferenceSetRefreshMode == // Apply the case that requires these values to match.
                             ScatterSearchReferenceSetRefreshMode.DynamicImmediate) // Compare the preceding value against this reference.
@@ -460,13 +460,13 @@ public sealed class ScatterSearchOptimizer<TSolution> :
 
                         if (_improvement is not null)
                         { // Use the optional input only after verifying that it was supplied.
-                            _improvement.Improve(
+                            _improvement.Improve( // Perform the improve operation before continuing with this path.
                                 ref rebuildSolution, // Allow Improve to update rebuildSolution in the caller's storage.
                                 problem, // Pass the problem definition to Improve.
                                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                            improvementInvocations++;
+                            improvementInvocations++; // Advance the improvement invocations after processing the current value.
                         } // Rejoin the common path after processing the available optional input.
 
                         double rebuildObjective = // Keep the rebuild objective local to the operation that uses it below.
@@ -474,7 +474,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                                 rebuildSolution, // Supply rebuildSolution as input 1 to Evaluate.
                                 state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                        diversificationEvaluated++;
+                        diversificationEvaluated++; // Advance the diversification evaluated after processing the current value.
 
                         rebuildPopulation.Add( // Retain the supplied entry in the destination collection.
                             new ScatterSearchReferencePoint<TSolution>( // Construct the value consumed as input 1 to Add.
@@ -507,7 +507,7 @@ public sealed class ScatterSearchOptimizer<TSolution> :
                             problem.Sense, // Carry the problem's minimize or maximize direction into this operation.
                             solutionCloner)) // Pass the solution snapshot policy to TryRebuild.
                     { // Keep the work that depends on this condition within the guarded path.
-                        referenceSetRebuilds++;
+                        referenceSetRebuilds++; // Advance the reference set rebuilds after processing the current value.
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Rejoin the enclosing operation after handling this condition.

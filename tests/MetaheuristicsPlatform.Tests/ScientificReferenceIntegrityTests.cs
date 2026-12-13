@@ -13,7 +13,7 @@ public sealed class ScientificReferenceIntegrityTests // Group the scenarios tha
 
         var refs = new[] // Keep the refs local to the operation that uses it below.
         { // List the values in the order expected by the receiving operation.
-            new LockedScientificReference("lb", "10.1007/s10107-003-0395-5", "Fischetti and Lodi (2003).")
+            new LockedScientificReference("lb", "10.1007/s10107-003-0395-5", "Fischetti and Lodi (2003).") // Set entry 0 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         string first = ScientificReferenceIntegrity.ComputeReferenceSetFingerprint(refs); // Keep the first local to the operation that uses it below.

@@ -12,19 +12,19 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// </remarks>
 public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
 { // Keep the implementation and owned state for ReactiveTabuTenurePolicy within this type.
-    private readonly int _minimumTenure;
-    private readonly int _maximumTenure;
-    private readonly double _increaseFactor;
-    private readonly double _decreaseFactor;
-    private readonly int _decreaseAfterIterationsWithoutRepetition;
-    private readonly double _cycleMovingAverageAlpha;
-    private readonly int _diversificationRepetitionThreshold;
-    private readonly double _diversificationCycleMultiplier;
-    private readonly int _maximumDiversificationMoves;
+    private readonly int _minimumTenure; // Keep the minimum tenure as state owned by this type.
+    private readonly int _maximumTenure; // Keep the maximum tenure as state owned by this type.
+    private readonly double _increaseFactor; // Keep the increase factor as state owned by this type.
+    private readonly double _decreaseFactor; // Keep the decrease factor as state owned by this type.
+    private readonly int _decreaseAfterIterationsWithoutRepetition; // Keep the decrease after iterations without repetition as state owned by this type.
+    private readonly double _cycleMovingAverageAlpha; // Keep the cycle moving average alpha as state owned by this type.
+    private readonly int _diversificationRepetitionThreshold; // Keep the diversification repetition threshold as state owned by this type.
+    private readonly double _diversificationCycleMultiplier; // Keep the diversification cycle multiplier as state owned by this type.
+    private readonly int _maximumDiversificationMoves; // Keep the maximum diversification moves as state owned by this type.
 
-    private long _lastRepetitionIteration = -1;
-    private long _lastDecreaseIteration;
-    private int _repetitionsSinceDiversification;
+    private long _lastRepetitionIteration = -1; // Keep the last repetition iteration as state owned by this type.
+    private long _lastDecreaseIteration; // Keep the last decrease iteration as state owned by this type.
+    private int _repetitionsSinceDiversification; // Keep the repetitions since diversification as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialTenure">Tenure used when the reactive policy starts.</param>
@@ -115,14 +115,14 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
         _increaseFactor = increaseFactor; // Set the increase factor for later work on this path.
         _decreaseFactor = decreaseFactor; // Set the decrease factor for later work on this path.
         _decreaseAfterIterationsWithoutRepetition = // Set the decrease after iterations without repetition for later work on this path.
-            decreaseAfterIterationsWithoutRepetition;
+            decreaseAfterIterationsWithoutRepetition; // Use this value for the decrease after iterations without repetition update.
         _cycleMovingAverageAlpha = cycleMovingAverageAlpha; // Set the cycle moving average alpha for later work on this path.
         _diversificationRepetitionThreshold = // Set the diversification repetition threshold for later work on this path.
-            diversificationRepetitionThreshold;
+            diversificationRepetitionThreshold; // Use this value for the diversification repetition threshold update.
         _diversificationCycleMultiplier = // Set the diversification cycle multiplier for later work on this path.
-            diversificationCycleMultiplier;
+            diversificationCycleMultiplier; // Use this value for the diversification cycle multiplier update.
         _maximumDiversificationMoves = // Set the maximum diversification moves for later work on this path.
-            maximumDiversificationMoves;
+            maximumDiversificationMoves; // Use this value for the maximum diversification moves update.
     } // Complete ReactiveTabuTenurePolicy construction after its initialization steps.
 
     /// <summary>Tabu tenure currently used by the policy.</summary>
@@ -144,8 +144,8 @@ public sealed class ReactiveTabuTenurePolicy : IReactiveTabuTenurePolicy
 
         if (context.Repetition.IsRepetition)
         { // Keep the work that requires this condition separate from its alternative.
-            RepetitionsObserved++;
-            _repetitionsSinceDiversification++;
+            RepetitionsObserved++; // Advance the repetitions observed after processing the current value.
+            _repetitionsSinceDiversification++; // Advance the repetitions since diversification after processing the current value.
             _lastRepetitionIteration = context.Iteration; // Set the last repetition iteration for later work on this path.
 
             double cycleLength = context.Repetition.CycleLength; // Keep the cycle length local to the operation that uses it below.

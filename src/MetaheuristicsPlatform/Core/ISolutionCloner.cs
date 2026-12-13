@@ -26,7 +26,7 @@ public sealed class ImmutableSolutionCloner<TSolution> : ISolutionCloner<TSoluti
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public sealed class DelegateSolutionCloner<TSolution> : ISolutionCloner<TSolution>
 { // Keep the implementation and owned state for DelegateSolutionCloner within this type.
-    private readonly Func<TSolution, TSolution> _clone;
+    private readonly Func<TSolution, TSolution> _clone; // Keep the clone as state owned by this type.
 
     /// <summary>Initializes the cloner.</summary>
     public DelegateSolutionCloner(Func<TSolution, TSolution> clone) // Initializes the cloner.

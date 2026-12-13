@@ -53,7 +53,7 @@ internal static class PsoNeighborhoodGuideCache
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             context.SwarmSize, // Use context's swarm size as an input to ForParticles.
             context.Dimension, // Pass the number of decision coordinates to ForParticles.
             execution, // Supply execution as input 3 to ForParticles.
@@ -68,7 +68,7 @@ internal static class PsoNeighborhoodGuideCache
                             particle, // Use the index of the particle being processed when determining the next selection.
                             context); // Use the context carrying run state and services when determining the next selection.
                 } // Finish the current indexed update before advancing particle.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after Fill completes.
 } // End the scope of the members that make up PsoNeighborhoodGuideCache.

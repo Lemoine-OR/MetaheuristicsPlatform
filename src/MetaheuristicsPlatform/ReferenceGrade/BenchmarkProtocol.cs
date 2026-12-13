@@ -88,6 +88,6 @@ public sealed record BenchmarkResultEnvelope(
                 nameof(Metrics)); // Use the value computed by nameof as an input to ArgumentException.
 
         foreach (BenchmarkMetric metric in Metrics) // Process each metric from the supplied sequence.
-            metric.Validate();
+            metric.Validate(); // Check the preconditions enforced by Validate before continuing.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up BenchmarkResultEnvelope.

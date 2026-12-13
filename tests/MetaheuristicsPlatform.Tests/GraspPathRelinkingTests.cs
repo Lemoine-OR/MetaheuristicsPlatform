@@ -66,10 +66,10 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 2 to int.
                 int, // Bind GreedyForwardPathRelinkingProcedure's generic slot 3 to int.
                 OneMoveEnumerator>( // Bind GreedyForwardPathRelinkingProcedure's generic slot 4 to OneMoveEnumerator.
-                new InvalidAwayNeighborhood(),
-                new IntDistance(),
-                new IntMoveOperator(),
-                new IntDeltaEvaluator());
+                new InvalidAwayNeighborhood(), // Construct the value consumed as argument 1.
+                new IntDistance(), // Construct the value consumed as argument 2.
+                new IntMoveOperator(), // Construct the value consumed as argument 3.
+                new IntDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         var context = // Prepare the state object that carries this operation's inputs and bookkeeping.
             new OptimizationContext<int>( // Construct the value used for the context carrying run state and services before invoking its consumers.
@@ -161,19 +161,19 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void ParametersRejectInvalidEliteAndPathLimits() // Verify the scenario for parameters reject invalid elite and path limits.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 ElitePoolSize = 0 // Set the constructed object's elite pool size before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MinimumEliteDistance = 0 // Set the constructed object's minimum elite distance before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumPathSteps = 0 // Set the constructed object's maximum path steps before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -510,7 +510,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
 
         for (int i = 0; i < pool.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            pool.GetAt(i, out int solution, out _);
+            pool.GetAt(i, out int solution, out _); // Perform the get at operation before continuing with this path.
             values.Add(solution); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing i.
 
@@ -573,9 +573,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 int, // Bind AdvancedPathRelinkingProcedure's generic slot 2 to int.
                 int, // Bind AdvancedPathRelinkingProcedure's generic slot 3 to int.
                 TowardGuideMoveEnumerator>( // Bind AdvancedPathRelinkingProcedure's generic slot 4 to TowardGuideMoveEnumerator.
-                    new IntTowardGuideNeighborhood(),
-                    new IntDistance(),
-                    new IntMoveOperator());
+                    new IntTowardGuideNeighborhood(), // Construct the value consumed as argument 1.
+                    new IntDistance(), // Construct the value consumed as argument 2.
+                    new IntMoveOperator()); // Construct the value consumed as argument 3.
 
         var evolutionary = // Keep the evolutionary local to the operation that uses it below.
             new EvolutionaryPathRelinkingProcedure<int>( // Construct the value used for evolutionary before invoking its consumers.
@@ -616,9 +616,9 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                     int, // Bind AdvancedPathRelinkingProcedure's generic slot 2 to int.
                     int, // Bind AdvancedPathRelinkingProcedure's generic slot 3 to int.
                     TowardGuideMoveEnumerator>( // Bind AdvancedPathRelinkingProcedure's generic slot 4 to TowardGuideMoveEnumerator.
-                        new IntTowardGuideNeighborhood(),
-                        new IntDistance(),
-                        new IntMoveOperator()),
+                        new IntTowardGuideNeighborhood(), // Construct the value consumed as argument 1.
+                        new IntDistance(), // Construct the value consumed as argument 2.
+                        new IntMoveOperator()), // Construct the value consumed as argument 3.
                 new IntDistance()); // Construct the value consumed as input 4 to GraspPathRelinkingOptimizer<int>.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
@@ -657,25 +657,25 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
     public void EvolutionaryParametersRejectInvalidGenerationAndPathLimits() // Verify the scenario for evolutionary parameters reject invalid generation and path limits.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumEvolutionaryGenerations = 0 // Set the constructed object's maximum evolutionary generations before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumEvolutionaryPathSteps = 0 // Set the constructed object's maximum evolutionary path steps before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 EvolutionaryPathFraction = 0.0 // Set the constructed object's evolutionary path fraction before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GraspPathRelinkingParameters
+            new GraspPathRelinkingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 EvolutionaryPathRelinkingAlpha = 1.01 // Set the constructed object's evolutionary path relinking alpha before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -778,7 +778,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             in int current, // Use the incumbent solution supplied by the caller.
             in int guiding, // Receive the guiding through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new(current, guiding);
+            new(current, guiding); // Produce the result of GetEnumerator from this expression.
     } // End the fixture scope for IntTowardGuideNeighborhood.
 
     private struct TowardGuideMoveEnumerator :
@@ -808,7 +808,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                 return false; // Report the negative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
-            _index++;
+            _index++; // Advance the index after processing the current value.
             move = // Set the move for later work on this path.
                 _direction * _index; // Compute the next move from the following expression.
             return true; // Report the affirmative outcome for this path.
@@ -825,7 +825,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
             in int current, // Use the incumbent solution supplied by the caller.
             in int guiding, // Receive the guiding through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            new(+1);
+            new(+1); // Produce the result of GetEnumerator from this expression.
     } // End the fixture scope for InvalidAwayNeighborhood.
 
     private struct OneMoveEnumerator :
@@ -860,7 +860,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
             in int move) => // Receive the move through the int contract.
-            solution;
+            solution; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -915,7 +915,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
                     _index, // Use this as the first value in the min comparison.
                     _values.Length - 1)]; // Compare against this second value before choosing the min.
 
-            _index++;
+            _index++; // Advance the index after processing the current value.
 
             return new GraspConstructionResult<int>( // Package this path's result using GraspConstructionResult<int>.
                 value, // Supply value as input 1 to GraspConstructionResult<int>.
@@ -958,7 +958,7 @@ public sealed class GraspPathRelinkingTests // Group the scenarios that exercise
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
-            inclusiveMin;
+            inclusiveMin; // Produce the result of NextInt32 from this expression.
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear(); // Discard the previous contents before this storage is reused.

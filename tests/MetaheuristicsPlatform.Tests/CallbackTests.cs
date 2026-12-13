@@ -21,7 +21,7 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
 
         var trace = new ConvergenceTraceCallback<double>( // Keep the trace local to the operation that uses it below.
             OptimizationCallbackEvents.BestImproved |
-            OptimizationCallbackEvents.Completed);
+            OptimizationCallbackEvents.Completed); // Combine the enabled bits from both operands.
 
         var context = new OptimizationContext<double>( // Keep the context local to the operation that uses it below.
             descriptor, // Pass the implementation descriptor to OptimizationContext<double>.
@@ -33,10 +33,10 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
         context.Start(); // Publish the start of the run before its search steps proceed.
         context.Evaluate(5.0); // Evaluate this input using the supplied objective contract.
         context.Evaluate(3.0); // Evaluate this input using the supplied objective contract.
-        context.CompleteIteration();
+        context.CompleteIteration(); // Perform the complete iteration operation before continuing with this path.
 
         StoppingDecision decision = context.EvaluateStopping(); // Compute the checkpoint decision once for the operations that follow.
-        context.Complete(decision);
+        context.Complete(decision); // Perform the complete operation before continuing with this path.
 
         IReadOnlyList<ConvergencePoint> points = trace.GetSnapshot(); // Keep the points local to the operation that uses it below.
 
@@ -50,6 +50,6 @@ public sealed class CallbackTests // Group the scenarios that exercise this feat
     private sealed class ScalarProblem : IOptimizationProblem<double>
     { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(double solution) => solution;
+        public double Evaluate(double solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for ScalarProblem.
 } // End the fixture scope for CallbackTests.

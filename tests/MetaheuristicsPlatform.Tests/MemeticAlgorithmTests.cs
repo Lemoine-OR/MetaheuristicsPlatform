@@ -44,7 +44,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
     [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultParametersAreValid() // Verify the scenario for default parameters are valid.
     { // Set up the input and exercise the contract under test.
-        new MemeticAlgorithmParameters().Validate();
+        new MemeticAlgorithmParameters().Validate(); // Check the preconditions enforced by Validate before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -224,7 +224,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
                 new WorseningLocalSearch()); // Construct the value consumed as input 1 to CreateOptimizer.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            Run(
+            Run( // Execute the configured operation with the inputs provided here.
                 optimizer, // Supply optimizer as input 1 to Run.
                 generations: 1, // Set the generations input explicitly for Run.
                 populationSize: 2)); // Set the population size input explicitly for Run.
@@ -259,7 +259,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             CreateOptimizer( // Compute optimizer from the inputs supplied in the following call.
                 new SingleStepImprover()); // Construct the value consumed as input 1 to CreateOptimizer.
 
-        MetaheuristicFactory.Register(
+        MetaheuristicFactory.Register( // Perform the register operation before continuing with this path.
             MetaheuristicAlgorithmIds.MemeticAlgorithm, // Use MetaheuristicAlgorithmIds's memetic algorithm as an input to Register.
             () => optimizer, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
@@ -293,7 +293,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             new MemeticAlgorithmParameters // Construct the value consumed as input 2 to Optimize.
             { // Supply the configuration values before the constructed object is used.
                 GeneticAlgorithm = // Set the constructed object's genetic algorithm before using it.
-                    new GeneticAlgorithmParameters
+                    new GeneticAlgorithmParameters // Use this value for the genetic algorithm update.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = 2, // Fix the initial population size for this scenario.
                         MaximumGenerations = 2, // Bound the number of generations used by this verification workload.
@@ -330,7 +330,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm = // Set the constructed object's genetic algorithm before using it.
-                new GeneticAlgorithmParameters
+                new GeneticAlgorithmParameters // Use this value for the genetic algorithm update.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = populationSize, // Fix the initial population size for this scenario.
                     MaximumGenerations = generations, // Bound the number of generations used by this verification workload.
@@ -391,7 +391,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int solution) => // Use the solution representation supplied by the caller.
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for LinearProblem.
@@ -410,7 +410,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
                     ? 10 // Use this value when the preceding condition holds.
                     : 20 + _index; // Use this alternative when the preceding condition fails.
 
-            _index++;
+            _index++; // Advance the index after processing the current value.
 
             return result; // Pass the resulting result back to the caller.
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
@@ -432,7 +432,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             IReadOnlyList<GeneticPopulationMember<int>> population, // Use the parent population supplied by the caller.
             OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            0;
+            0; // Produce the result of SelectParent from this expression.
     } // End the fixture scope for FirstParentSelection.
 
     private sealed class RecordingCrossover :
@@ -461,7 +461,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            solution;
+            solution; // Produce the result of Mutate from this expression.
     } // End the fixture scope for NoOpMutation.
 
     private sealed class RandomStepMutation :
@@ -497,7 +497,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            Calls++;
+            Calls++; // Advance the calls after processing the current value.
             solution -= _step; // Deduct this contribution from the solution representation.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
@@ -543,9 +543,9 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int[] solution) => // Use the solution representation supplied by the caller.
-            solution[0];
+            solution[0]; // Produce the result of Evaluate from this expression.
     } // End the fixture scope for ArrayProblem.
 
     private sealed class ArrayInitializer :
@@ -572,7 +572,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             IReadOnlyList<GeneticPopulationMember<int[]>> population, // Use the parent population supplied by the caller.
             OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            0;
+            0; // Produce the result of SelectParent from this expression.
     } // End the fixture scope for FixedArrayParentSelection.
 
     private sealed class RecordingArrayCrossover :
@@ -602,7 +602,7 @@ public sealed class MemeticAlgorithmTests // Group the scenarios that exercise t
             int[] solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int[]> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            solution;
+            solution; // Produce the result of Mutate from this expression.
     } // End the fixture scope for NoOpArrayMutation.
 
     private sealed class ArrayImprover :

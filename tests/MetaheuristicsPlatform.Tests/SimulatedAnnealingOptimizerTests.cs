@@ -74,7 +74,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
     { // Set up the input and exercise the contract under test.
         var descriptor = // Keep the descriptor local to the operation that uses it below.
             CreateOptimizer() // Compute the implementation descriptor using the operation and inputs below.
-                .Descriptor;
+                .Descriptor; // Read or invoke the descriptor member on the value produced above.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "SA", // Supply the expected value from the fixture's contract.
@@ -101,7 +101,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
 
     private static OptimizationResult<IntSolution>
         Run(ulong seed) =>
-        CreateOptimizer()
+        CreateOptimizer() // Produce the result of Run from this expression.
             .Optimize( // Measure or verify the production search with the configured fixture.
                 new QuadraticProblem(), // Construct the value consumed as input 1 to Optimize.
                 new SimulatedAnnealingParameters // Construct the value consumed as input 2 to Optimize.
@@ -144,7 +144,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             IntSolution solution) => // Use the solution representation supplied by the caller.
             (double)solution.Value * // Use this value as a factor in the product.
             solution.Value; // Use this value as a factor in the product.
@@ -180,14 +180,14 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) => // Receive the move through the AddMove contract.
-            solution.Value;
+            solution.Value; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     solution.Value + // Include this value in the accumulated sum.
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
@@ -198,7 +198,7 @@ public sealed class SimulatedAnnealingOptimizerTests // Group the scenarios that
             in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     undo); // Supply undo as input 1 to IntSolution.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.

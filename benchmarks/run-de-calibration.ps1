@@ -11,26 +11,26 @@ param( # Allow callers to select the inputs used by the documentation script.
 $ErrorActionPreference = "Stop" # Stop the script when a command reports an error instead of proceeding with incomplete output.
 
 $root = # Resolve the root for the file operation that follows.
-    Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
-        -Parent <# Supply the parent option for this command. #> <# Supply the parent option for this command. #> `
+    Split-Path <# Separate the requested part of the path for the next file operation. #> `
+        -Parent <# Supply the parent option for this command. #> `
         $PSScriptRoot # Pass the psscript root value to this command.
 
 $project = # Set the project for the operations that follow.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $PSScriptRoot <# Pass the psscript root value to this command. #> <# Pass the psscript root value to this command. #> `
-        "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj"
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $PSScriptRoot <# Pass the psscript root value to this command. #> `
+        "MetaheuristicsPlatform.Benchmarks\MetaheuristicsPlatform.Benchmarks.csproj" # Supply this input to Join-Path before the downstream operation.
 
 $timestamp = # Set the timestamp for the operations that follow.
     Get-Date -Format "yyyyMMdd-HHmmss" # Compute the value assigned to the timestamp.
 
 $report = # Set the report for the operations that follow.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $PSScriptRoot <# Pass the psscript root value to this command. #> <# Pass the psscript root value to this command. #> `
-        "Reports\DeCalibration\$timestamp"
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $PSScriptRoot <# Pass the psscript root value to this command. #> `
+        "Reports\DeCalibration\$timestamp" # Supply this input to Join-Path before the downstream operation.
 
-New-Item <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> `
-    -ItemType Directory <# Supply the item type option for this command. #> <# Supply the item type option for this command. #> `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
+New-Item <# Prepare the requested file or directory before consumers access it. #> `
+    -ItemType Directory <# Supply the item type option for this command. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $report | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
@@ -50,9 +50,9 @@ $filters = # Set the filters for the operations that follow.
 
         "All" {
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-                "*DeVariationCrossoverBenchmarks*",
-                "*DeVariationShapeSensitivityBenchmarks*",
-                "*DeEndToEndCalibrationBenchmarks*"
+                "*DeVariationCrossoverBenchmarks*", # Keep this text entry in the order expected by its consumer.
+                "*DeVariationShapeSensitivityBenchmarks*", # Keep this text entry in the order expected by its consumer.
+                "*DeEndToEndCalibrationBenchmarks*" # Keep this text entry in the order expected by its consumer.
             ) # Finish collecting the inputs for the next operation.
         } # Finish producing the outcome of this selected case.
     }
@@ -61,11 +61,11 @@ Push-Location $root # Use the selected checkout as the base for relative paths i
 
 try { # Keep this operation under the cleanup that follows.
     foreach ($filter in $filters) { # Handle each entry in the supplied collection before moving to the next one.
-        dotnet run <# Invoke dotnet with the inputs selected on this path. #> <# Invoke dotnet with the inputs selected on this path. #> `
-            -c Release <# Supply the c option for this command. #> <# Supply the c option for this command. #> `
-            --project $project `
-            -- <# Supply the - option for this command. #> <# Supply the - option for this command. #> `
-            --filter $filter
+        dotnet run <# Invoke dotnet with the inputs selected on this path. #> `
+            -c Release <# Supply the c option for this command. #> `
+            --project $project <# Supply this input to dotnet before the downstream operation. #> `
+            -- <# Supply the - option for this command. #> `
+            --filter $filter # Supply this input to dotnet before the downstream operation.
 
         if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
             throw "BenchmarkDotNet failed for filter $filter." # Propagate the failing external command as an error.
@@ -73,20 +73,20 @@ try { # Keep this operation under the cleanup that follows.
     } # Finish the per-entry work before advancing the enumeration.
 
     $artifacts = # Set the artifacts for the operations that follow.
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-            $root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
-            "BenchmarkDotNet.Artifacts\results"
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+            $root <# Pass the root value to this command. #> `
+            "BenchmarkDotNet.Artifacts\results" # Supply this input to Join-Path before the downstream operation.
 
     if (Test-Path $artifacts) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-            -Destination $report <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
-            -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+            -Path (Join-Path $artifacts "*De*") <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+            -Destination $report <# Place the output in this explicit destination. #> `
+            -Force <# Allow this operation to proceed when the expected destination already exists. #> `
             -ErrorAction SilentlyContinue # Supply the error action option for this command.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
-        (Join-Path $report "machine.txt"),
+        (Join-Path $report "machine.txt"), # Pass this argument to WriteAllText as part of the current transformation.
         @"
 Date: $(Get-Date -Format o)
 Suite: $Suite

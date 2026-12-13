@@ -63,10 +63,10 @@ internal static class HypervolumeUtilities
                 for (int row = 0; row <= i; row++) // Process the indexed range using row to select the current entry.
                 { // Process the current item selected by the row index.
                     slice[row] = new double[dimensions - 1]; // Store this step's value in the selected entry of slice.
-                    Array.Copy(ordered[row], slice[row], dimensions - 1);
+                    Array.Copy(ordered[row], slice[row], dimensions - 1); // Perform the copy operation before continuing with this path.
                 } // Finish the current indexed update before advancing row.
                 double[] subReference = new double[dimensions - 1]; // Keep the sub reference local to the operation that uses it below.
-                Array.Copy(reference, subReference, dimensions - 1);
+                Array.Copy(reference, subReference, dimensions - 1); // Perform the copy operation before continuing with this path.
                 volume += Recursive(slice, subReference, dimensions - 1) * height; // Accumulate this contribution in the volume.
                 bound = value; // Set the bound for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.

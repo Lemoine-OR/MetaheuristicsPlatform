@@ -19,8 +19,8 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $path, # Supply the already resolved file path to the read operation.
-        $content,
-        (New-Object System.Text.UTF8Encoding($false)))
+        $content, # Pass this argument to WriteAllText as part of the current transformation.
+        (New-Object System.Text.UTF8Encoding($false))) # Pass this argument to WriteAllText as part of the current transformation.
 } # Finish writing the generated text before continuing with downstream checks.
 
 $catalogPath = # Resolve the catalog path before reading its records.
@@ -44,9 +44,9 @@ $componentDirectory = # Resolve the destination for generated component document
     Join-Path $Site "components" # Place component pages under the generated site root.
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "sa-cooling-catalog.json") <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
@@ -56,7 +56,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         if ([string]$entry.availability -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             "reviewed composite"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -64,7 +64,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         if ([string]::IsNullOrWhiteSpace([string]$entry.doi)) { # Choose this path based on whether the required text is present.
             ""
         } # Complete the actions selected by whether the required text is present.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             "<br><strong>DOI:</strong> <code>$(Html ([string]$entry.doi))</code>"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -75,13 +75,13 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         switch ($formulaMode) { # Compute the value assigned to the formula block.
             "math" {
                 '<div class="math">\[' + # Supply this markup fragment to the generated document.
-                (Html ([string]$entry.formula)) +
-                '\]</div>'
+                (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
+                '\]</div>' # Add this contribution to the accumulated value or output.
             } # Finish producing the outcome of this selected case.
 
             "prose" {
                 '<div class="formula-note"><strong>Scientific model:</strong> ' + # Supply this markup fragment to the generated document.
-                (Html ([string]$entry.formula)) +
+                (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
                 '</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
@@ -178,7 +178,7 @@ if (-not $homeContent.Contains("</main>")) { # Check that this source or generat
 $homeContent = # Hold the home page text while updating its navigation.
     $homeContent.Replace( # Compute the value assigned to the home content.
         "</main>", # Supply this markup fragment to the generated document.
-        $homeSection + "`n</main>")
+        $homeSection + "`n</main>") # Pass this argument to Replace as part of the current transformation.
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
 
 $saPath = # Resolve the sa path for the file operation that follows.
@@ -206,7 +206,7 @@ if (-not $saPage.Contains("</main>")) { # Check that this source or generated ar
 $saPage = # Retain the sa page for rendering or validation.
     $saPage.Replace( # Compute the value assigned to the sa page.
         "</main>", # Supply this markup fragment to the generated document.
-        $saSection + "`n</main>")
+        $saSection + "`n</main>") # Pass this argument to Replace as part of the current transformation.
 Write-Utf8 $saPath $saPage # Write the prepared text using the agreed UTF-8 encoding.
 
 Write-Host ( # Emit the operation status to the runner log.

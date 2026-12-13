@@ -54,12 +54,12 @@ public sealed class RandomConnectedTopology : IPsoTopology
         var builder = new UndirectedGraphBuilder(n); // Keep the builder local to the operation that uses it below.
 
         int[] order = Enumerable.Range(0, n).ToArray(); // Keep the order local to the operation that uses it below.
-        Shuffle(order, random);
+        Shuffle(order, random); // Perform the shuffle operation before continuing with this path.
 
         for (int i = 1; i < n; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             int parent = order[random.NextInt32(i)]; // Keep the parent local to the operation that uses it below.
-            builder.AddEdge(order[i], parent);
+            builder.AddEdge(order[i], parent); // Perform the add edge operation before continuing with this path.
         } // Finish the current indexed update before advancing i.
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -68,12 +68,12 @@ public sealed class RandomConnectedTopology : IPsoTopology
             { // Process the current item selected by the j index.
                 if (random.NextDouble() < ExtraEdgeProbability) // Enter this case when the value reaches the lower side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.
-                    builder.AddEdge(i, j);
+                    builder.AddEdge(i, j); // Perform the add edge operation before continuing with this path.
                 } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 

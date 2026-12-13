@@ -26,7 +26,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
     public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -50,16 +50,16 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
                 supportsParallelEvaluation: true); // Set the supports parallel evaluation input explicitly for ContinuousOptimizationProblem.
 
         _optimizer = // Set the optimizer for later work on this path.
-            new ParticleSwarmOptimizer();
+            new ParticleSwarmOptimizer(); // Use this value for the optimizer update.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> SequentialCanonical() =>
-        Run(PsoExecutionMode.Sequential);
+        Run(PsoExecutionMode.Sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> ParallelCanonical() =>
-        Run(PsoExecutionMode.Parallel);
+        Run(PsoExecutionMode.Parallel); // Execute the configured operation with the inputs provided here.
 
     private OptimizationResult<double[]> Run(
         PsoExecutionMode mode) // Receive the mode through the PsoExecutionMode contract.
@@ -69,16 +69,16 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = SwarmSize, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
-                    new RingTopology(),
+                    new RingTopology(), // Use this value for the topology update.
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
-                    new CanonicalBestInfluencePolicy(
+                    new CanonicalBestInfluencePolicy( // Use this value for the influence policy update.
                         2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                         2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                    new ClercKennedyConstrictionDynamics(
+                    new ClercKennedyConstrictionDynamics( // Use this value for the velocity dynamics update.
                         4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 Execution = // Select the execution policy used by this test or benchmark.
-                    new PsoExecutionOptions
+                    new PsoExecutionOptions // Use this value for the execution update.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                         MinimumParallelWork = 0 // Set the constructed object's minimum parallel work before using it.
@@ -94,7 +94,7 @@ public class PsoOptimizerBenchmarks // Keep the benchmark operation with the reu
             { // Supply the configuration values before the constructed object is used.
                 Seed = 123UL, // Fix the random stream for repeatable execution of this fixture.
                 CallbackEvents = // Set the constructed object's callback events before using it.
-                    MetaheuristicsPlatform.Callbacks
+                    MetaheuristicsPlatform.Callbacks // Use this value for the callback events update.
                         .OptimizationCallbackEvents.None // Run the configured optimizer against the supplied problem.
             }); // Complete the initialized argument before invoking the surrounding operation.
     } // End Run after resolving its result or failure path.

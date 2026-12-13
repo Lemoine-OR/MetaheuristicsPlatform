@@ -35,7 +35,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                HarmonySearchReferences.OmranMahdavi2008
+                HarmonySearchReferences.OmranMahdavi2008 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -146,7 +146,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            if (initializationStop.ShouldStop)
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop, // Supply initializationStop as input 1 to Complete.
@@ -178,7 +178,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new GlobalBestHarmonySearchState(
+                new GlobalBestHarmonySearchState( // Use this value for the state update.
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for GlobalBestHarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for GlobalBestHarmonySearchState.
@@ -193,7 +193,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[currentWorst]);
 
-            ImproviseHarmony(
+            ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
                 harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
                 bestIndex, // Use the current best index for ImproviseHarmony.
                 improvisedHarmony, // Supply improvisedHarmony as input 3 to ImproviseHarmony.
@@ -240,7 +240,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new GlobalBestHarmonySearchState(
+                new GlobalBestHarmonySearchState( // Use this value for the state update.
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for GlobalBestHarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for GlobalBestHarmonySearchState.
@@ -278,7 +278,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void ImproviseHarmony(
+    private static void ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
         double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         int bestIndex, // Use the caller's best index to scope this operation.
         Span<double> destination, // Receive the destination through the Span<double> contract.
@@ -354,11 +354,11 @@ public sealed class GlobalBestHarmonySearchOptimizer :
         // With heterogeneous variable bounds that copied value can be infeasible for
         // the destination coordinate. Clamp is the platform's explicit bounded-domain
         // repair policy; it is not attributed to the original GHS pitch equation.
-        searchSpace.Clamp(
+        searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
             destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
-    private static int FindBestIndex(
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
@@ -377,7 +377,7 @@ public sealed class GlobalBestHarmonySearchOptimizer :
         return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.

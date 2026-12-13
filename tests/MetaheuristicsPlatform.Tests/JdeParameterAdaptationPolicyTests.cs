@@ -62,7 +62,7 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
                 FunctionEvaluations: populationSize, // Carry the active population size across the search step boundary.
                 MaximumFunctionEvaluations: null); // Supply the objective-call accounting for this operation or result.
 
-        policy.PrepareGeneration(
+        policy.PrepareGeneration( // Perform the prepare generation operation before continuing with this path.
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
             streams); // Supply streams as input 3 to PrepareGeneration.
@@ -157,7 +157,7 @@ public sealed class JdeParameterAdaptationPolicyTests // Group the scenarios tha
                     Improvement: 0.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
-        policy.CompleteGeneration(
+        policy.CompleteGeneration( // Perform the complete generation operation before continuing with this path.
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
             feedback); // Supply feedback as input 3 to CompleteGeneration.

@@ -28,23 +28,23 @@ public sealed class JadeOptimizer :
         { // Supply the configuration values before the constructed object is used.
             Id = "jade-2009", // Set the id for later work on this path.
             Name = // Set the constructed object's name before using it.
-                "JADE: Adaptive Differential Evolution With Optional External Archive",
+                "JADE: Adaptive Differential Evolution With Optional External Archive", // Use this value for the name update.
             Acronym = "JADE", // Set the constructed object's acronym before using it.
             SolutionModel = // Set the constructed object's solution model before using it.
-                MetaheuristicSolutionModel.Population,
+                MetaheuristicSolutionModel.Population, // Use this value for the solution model update.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Evolutionary,
+                MetaheuristicFamily.Evolutionary, // Use this value for the families update.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
-                SearchSpaceKind.Continuous,
+                SearchSpaceKind.Continuous, // Use this value for the search spaces update.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    DeAdaptiveReferences.ZhangSanderson2009
+                    DeAdaptiveReferences.ZhangSanderson2009 // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -90,7 +90,7 @@ public sealed class JadeOptimizer :
             options ?? // Provide the initial value for the runtime options.
             new OptimizationOptions(); // Supply the fallback when the preferred value is unavailable.
 
-        runtimeOptions.Validate();
+        runtimeOptions.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         int populationSize = // Keep the population size local to the operation that uses it below.
             parameters.PopulationSize; // Read the current population size into the local population size.
@@ -192,7 +192,7 @@ public sealed class JadeOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         functionEvaluations += // Charge the completed batch against the method's objective-evaluation counter.
-            populationSize;
+            populationSize; // Use this value for the function evaluations update.
 
         CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
             context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
@@ -254,7 +254,7 @@ public sealed class JadeOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             functionEvaluations += // Charge the completed batch against the method's objective-evaluation counter.
-                populationSize;
+                populationSize; // Use this value for the function evaluations update.
 
             CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
                 context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
@@ -292,7 +292,7 @@ public sealed class JadeOptimizer :
                 feedback); // Supply feedback as input 3 to CompleteGeneration.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new JadeIterationState(
+                new JadeIterationState( // Use this value for the state update.
                     populationSize, // Capture the active population size in the state snapshot.
                     dimension, // Capture the number of decision coordinates in the state snapshot.
                     successes, // Carry the computed successes into JadeIterationState.
@@ -338,7 +338,7 @@ public sealed class JadeOptimizer :
                         randomStreams.Get(target), // Use the value computed by Get as an input to Sample.
                         buffers.GetVector(target)); // Use the value computed by GetVector as an input to Sample.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End initialization after setting up the initial search state.
 
@@ -349,7 +349,7 @@ public sealed class JadeOptimizer :
         bool useTrialPopulation, // Receive the use trial population through the bool contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             buffers.PopulationSize, // Pass the configured population size to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             problem.EvaluationCharacteristics, // Use problem's evaluation characteristics as an input to ForCandidates.
@@ -370,18 +370,18 @@ public sealed class JadeOptimizer :
 
                     if (useTrialPopulation) // Use the use trial population flag to select this path.
                     { // Keep the work that requires this condition separate from its alternative.
-                        buffers.SetTrialFitness(
+                        buffers.SetTrialFitness( // Perform the set trial fitness operation before continuing with this path.
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
                     } // Finish the selected case before the common continuation.
                     else // Select the alternative path when the preceding guard does not hold.
                     { // Handle the complementary case after the preceding condition failed.
-                        buffers.SetFitness(
+                        buffers.SetFitness( // Write the objective into the fitness slot paired with this candidate.
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
                     } // Finish the alternative path before continuing.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
@@ -407,13 +407,13 @@ public sealed class JadeOptimizer :
                         : buffers.GetVectorReadOnly(target)) // Use this alternative when the preceding condition fails.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-                context.RegisterOwnedExternalEvaluationSnapshot(
+                context.RegisterOwnedExternalEvaluationSnapshot( // Perform the register owned external evaluation snapshot operation before continuing with this path.
                     snapshot, // Supply snapshot as input 1 to RegisterOwnedExternalEvaluationSnapshot.
                     value); // Supply value as input 2 to RegisterOwnedExternalEvaluationSnapshot.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                context.RegisterExternalEvaluation(
+                context.RegisterExternalEvaluation( // Update run accounting for an objective that was evaluated outside the context's own evaluator.
                     value); // Supply value as input 1 to RegisterExternalEvaluation.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing target.
@@ -474,7 +474,7 @@ public sealed class JadeOptimizer :
                     bool r2FromArchive;
                     int r2Index;
 
-                    SelectR2(
+                    SelectR2( // Perform the select r2 operation before continuing with this path.
                         random, // Continue sampling from the stream supplied by the caller.
                         buffers.PopulationSize, // Use the configured population size when determining the next selection.
                         archive?.Count ?? 0,
@@ -549,7 +549,7 @@ public sealed class JadeOptimizer :
                                 parameters.BoundaryHandling); // Use the configured boundary handling for this operation.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after BuildTrialPopulation completes.
 
@@ -732,7 +732,7 @@ public sealed class JadeOptimizer :
 
                     if (strictlyBetter) // Use the strictly better flag to select this path.
                     { // Keep the work that depends on this condition within the guarded path.
-                        localSuccesses++;
+                        localSuccesses++; // Advance the local successes after processing the current value.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing target.
 
@@ -742,7 +742,7 @@ public sealed class JadeOptimizer :
                         ref successCount, // Allow Add to update successCount in the caller's storage.
                         localSuccesses); // Supply localSuccesses as input 2 to Add.
                 } // Rejoin the enclosing operation after handling this condition.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return successCount; // Pass the resulting success count back to the caller.
@@ -793,15 +793,15 @@ public sealed class JadeOptimizer :
                     } // Process only entries that survive this filter.
 
                     buffers
-                        .GetTrialVectorReadOnly(target)
-                        .CopyTo(
+                        .GetTrialVectorReadOnly(target) // Read or invoke the get trial vector read only member on the value produced above.
+                        .CopyTo( // Read or invoke the copy to member on the value produced above.
                             buffers.GetVector(target)); // Write the copied values into this destination while preserving source order.
 
-                    buffers.SetFitness(
+                    buffers.SetFitness( // Write the objective into the fitness slot paired with this candidate.
                         target, // Supply the target candidate index to the evaluation operation.
                         buffers.GetTrialFitness(target)); // Use the value computed by GetTrialFitness as an input to SetFitness.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after CommitSelectedTrials completes.
 } // End the scope of the members that make up JadeOptimizer.

@@ -35,9 +35,9 @@ public sealed class SpeciesBasedPsoScientificTests // Group the scenarios that e
     { // Set up the input and exercise the contract under test.
         double[][] positions = // Keep the positions local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            [0.0, 0.0],
-            [0.1, 0.0],
-            [3.0, 3.0]
+            [0.0, 0.0], // Include this entry in the order expected by the collection's consumer.
+            [0.1, 0.0], // Include this entry in the order expected by the collection's consumer.
+            [3.0, 3.0] // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
         double[] fitness = [0.0, 1.0, 2.0]; // Keep the fitness local to the operation that uses it below.
 

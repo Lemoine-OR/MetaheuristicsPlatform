@@ -138,20 +138,20 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                     DifferentialWeight = 0.7, // Set the constructed object's differential weight before using it.
                     CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
                     MutationStrategy = // Set the constructed object's mutation strategy before using it.
-                        DeMutationStrategy.Rand1,
+                        DeMutationStrategy.Rand1, // Use this value for the mutation strategy update.
                     CrossoverStrategy = // Set the constructed object's crossover strategy before using it.
-                        DeCrossoverStrategy.Binomial,
+                        DeCrossoverStrategy.Binomial, // Use this value for the crossover strategy update.
                     VariationExecution = // Set the constructed object's variation execution before using it.
                         new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                DeExecutionMode.Sequential
+                                DeExecutionMode.Sequential // Use this value for the mode update.
                         }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                         new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                EvaluationExecutionMode.Sequential
+                                EvaluationExecutionMode.Sequential // Use this value for the mode update.
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -160,7 +160,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 { // Supply the configuration values before the constructed object is used.
                     Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                     RandomSourceFactory = // Set the constructed object's random source factory before using it.
-                        Xoshiro256StarStarRandomSourceFactory.Instance
+                        Xoshiro256StarStarRandomSourceFactory.Instance // Use this value for the random source factory update.
                 }, // Keep the completed fixture settings together as one input.
                 cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                     TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -193,7 +193,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
              target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            problem.SearchSpace.Sample(
+            problem.SearchSpace.Sample( // Perform the sample operation before continuing with this path.
                 streams.Get(target), // Use the value computed by Get as an input to Sample.
                 candidate); // Use the candidate solution when determining the next selection.
 
@@ -204,7 +204,7 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
             if (fitness < best) // Take the update path when the fitness data is below the best solution retained so far.
             { // Take the update path when the fitness data is below the best solution retained so far.
                 best = // Update the best solution retained so far for the current search step.
-                    fitness;
+                    fitness; // Use this value for the best update.
             } // Finish this branch before rejoining the enclosing control flow.
         } // Finish the current indexed update before advancing target.
 
@@ -234,19 +234,19 @@ public sealed class DifferentialEvolutionOptimizerTests // Group the scenarios t
                 MutationStrategy = mutation, // Set the constructed object's mutation strategy before using it.
                 CrossoverStrategy = crossover, // Set the constructed object's crossover strategy before using it.
                 BoundaryHandling = // Set the constructed object's boundary handling before using it.
-                    DeBoundaryHandling.Reflect,
+                    DeBoundaryHandling.Reflect, // Use this value for the boundary handling update.
                 VariationExecution = // Set the constructed object's variation execution before using it.
                     new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = // Select the behavior branch that this fixture is intended to exercise.
-                            variationMode,
+                            variationMode, // Use this value for the mode update.
                         MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
                     }, // Finish setting the selected fields before passing the constructed object onward.
                 EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                     new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = // Select the behavior branch that this fixture is intended to exercise.
-                            evaluationMode,
+                            evaluationMode, // Use this value for the mode update.
                         MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
                     } // Finish setting the selected fields before passing the constructed object onward.
             }, // Keep the completed fixture settings together as one input.

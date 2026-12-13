@@ -97,10 +97,10 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
             referenceSet, // Supply referenceSet as input 1 to Initialize.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                Point(0),
-                Point(1),
-                Point(10),
-                Point(20)
+                Point(0), // Set entry 0 in the ordered data supplied by this initializer.
+                Point(1), // Set entry 1 in the ordered data supplied by this initializer.
+                Point(10), // Set entry 2 in the ordered data supplied by this initializer.
+                Point(20) // Set entry 3 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             referenceSetSize: 3, // Set the reference set size input explicitly for Initialize.
             qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for Initialize.
@@ -121,7 +121,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
 
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             Enumerable // Use the result of ToArray as the reference set for subsequent work.
-                .Range(0, 6)
+                .Range(0, 6) // Read or invoke the range member on the value produced above.
                 .Select(Point) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -145,10 +145,10 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                Point(0),
-                Point(1),
-                Point(10),
-                Point(20)
+                Point(0), // Set entry 0 in the ordered data supplied by this initializer.
+                Point(1), // Set entry 1 in the ordered data supplied by this initializer.
+                Point(10), // Set entry 2 in the ordered data supplied by this initializer.
+                Point(20) // Set entry 3 in the ordered data supplied by this initializer.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         bool rebuilt = // Keep the rebuilt local to the operation that uses it below.
@@ -156,9 +156,9 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 referenceSet, // Supply referenceSet as input 1 to TryRebuild.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    Point(50),
-                    Point(100),
-                    Point(200)
+                    Point(50), // Set entry 0 in the ordered data supplied by this initializer.
+                    Point(100), // Set entry 1 in the ordered data supplied by this initializer.
+                    Point(200) // Set entry 2 in the ordered data supplied by this initializer.
                 }, // Complete the ordered fixture data before the next operation.
                 qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for TryRebuild.
                 new AbsoluteDistance(), // Construct the value consumed as input 4 to TryRebuild.
@@ -190,7 +190,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                             .Select(static point => point.Solution) // Project each input entry to the form consumed by the next stage.
                             .ToArray()); // Materialize the sequence for subsequent use as an array.
 
-                    combinationCall++;
+                    combinationCall++; // Advance the combination call after processing the current value.
 
                     return combinationCall == 1 // Choose the caller-visible result according to the condition below.
                         ? new[] { -1 } // Use this value when the preceding condition holds.
@@ -216,7 +216,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 QualityReferenceSetSize = 2, // Set the constructed object's quality reference set size before using it.
                 MaximumIterations = 5, // Bound the number of search updates this fixture can run.
                 ReferenceSetRefreshMode = // Set the constructed object's reference set refresh mode before using it.
-                    ScatterSearchReferenceSetRefreshMode.DynamicImmediate
+                    ScatterSearchReferenceSetRefreshMode.DynamicImmediate // Use this value for the reference set refresh mode update.
             }, // Keep the completed fixture settings together as one input.
             new ImmutableSolutionCloner<int>(), // Use value semantics for the integer fixture without copying mutable state.
             new MaxEvaluationsStoppingCriterion(100), // Cap the fixture's objective evaluations at one hundred.
@@ -264,10 +264,10 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                Point(50),
-                Point(0),
-                Point(100),
-                Point(10)
+                Point(50), // Set entry 0 in the ordered data supplied by this initializer.
+                Point(0), // Set entry 1 in the ordered data supplied by this initializer.
+                Point(100), // Set entry 2 in the ordered data supplied by this initializer.
+                Point(10) // Set entry 3 in the ordered data supplied by this initializer.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         bool rebuilt = // Keep the rebuilt local to the operation that uses it below.
@@ -275,9 +275,9 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
                 referenceSet, // Supply referenceSet as input 1 to TryRebuild.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    Point(200),
-                    Point(300),
-                    Point(400)
+                    Point(200), // Set entry 0 in the ordered data supplied by this initializer.
+                    Point(300), // Set entry 1 in the ordered data supplied by this initializer.
+                    Point(400) // Set entry 2 in the ordered data supplied by this initializer.
                 }, // Complete the ordered fixture data before the next operation.
                 qualityReferenceSetSize: 2, // Set the quality reference set size input explicitly for TryRebuild.
                 new AbsoluteDistance(), // Construct the value consumed as input 4 to TryRebuild.
@@ -332,7 +332,7 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int solution) => // Use the solution representation supplied by the caller.
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
@@ -345,11 +345,11 @@ public sealed class AdvancedScatterSearchTests // Group the scenarios that exerc
         public QueueDiversification(
             params int[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
-                new Queue<int>(values);
+                new Queue<int>(values); // Use this value for the values update.
 
         public int Generate(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            _values.Dequeue();
+            _values.Dequeue(); // Produce the result of Generate from this expression.
     } // End the fixture scope for QueueDiversification.
 } // End the fixture scope for AdvancedScatterSearchTests.

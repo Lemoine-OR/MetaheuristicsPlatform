@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Evaluation.Caching; // Keep the following types
 public sealed class DelegateEvaluationSnapshotCloner<T> :
     IEvaluationSnapshotCloner<T> // Provide the IEvaluationSnapshotCloner<T> contract through this implementation.
 { // Keep the implementation and owned state for DelegateEvaluationSnapshotCloner within this type.
-    private readonly Func<T, T> _clone;
+    private readonly Func<T, T> _clone; // Keep the clone as state owned by this type.
 
     /// <summary>Stores the function used to capture snapshots.</summary>
     /// <param name="clone">Function responsible for isolating mutable state.</param>
@@ -23,5 +23,5 @@ public sealed class DelegateEvaluationSnapshotCloner<T> :
     /// <param name="value">Value passed to the snapshot function.</param>
     /// <returns>The snapshot function's result.</returns>
     public T Clone(T value) => // Captures a snapshot through the configured function.
-        _clone(value);
+        _clone(value); // Produce the result of Clone from this expression.
 } // End the scope of the members that make up DelegateEvaluationSnapshotCloner.

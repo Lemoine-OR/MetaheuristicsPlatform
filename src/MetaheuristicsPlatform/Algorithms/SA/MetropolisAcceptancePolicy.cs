@@ -61,7 +61,7 @@ public sealed class MetropolisAcceptancePolicy :
         } // Keep the validation failure inside the guard condition.
 
         Temperature = // Set the temperature for later work on this path.
-            temperature;
+            temperature; // Use this value for the temperature update.
     } // Return control to the caller after SetTemperature completes.
 
     /// <summary>Accepts a non-worsening transition or samples the Metropolis rule for a worsening one.</summary>
@@ -148,7 +148,7 @@ public sealed class MetropolisAcceptancePolicy :
         // The zero-loss endpoint is exactly one and needs no exponential evaluation.
         if (degradation == 0.0) // Apply the case that requires these values to match.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 1.0;
+            return 1.0; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         return // Return the result produced by Exp directly to the caller.

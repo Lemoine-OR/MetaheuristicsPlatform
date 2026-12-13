@@ -14,8 +14,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 public sealed class GraspOptimizer<TSolution> :
     IMetaheuristic<TSolution, GraspParameters> // Provide the IMetaheuristic<TSolution, GraspParameters> contract through this implementation.
 { // Keep the implementation and owned state for GraspOptimizer within this type.
-    private readonly IGraspConstructionProcedure<TSolution> _construction;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
+    private readonly IGraspConstructionProcedure<TSolution> _construction; // Keep the construction as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates a canonical GRASP composition.</summary>
     public GraspOptimizer( // Creates a canonical GRASP composition.
@@ -51,8 +51,8 @@ public sealed class GraspOptimizer<TSolution> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
-            GraspReferences.FeoResende1989,
-            GraspReferences.FeoResende1995
+            GraspReferences.FeoResende1989, // Include this entry in the order expected by the collection's consumer.
+            GraspReferences.FeoResende1995 // Include this entry in the order expected by the collection's consumer.
         ] // Complete the sequence before passing its elements to the next operation.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -113,9 +113,9 @@ public sealed class GraspOptimizer<TSolution> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalConstructionSteps += // Accumulate this contribution in the total construction steps.
-                constructionResult.ConstructionSteps;
+                constructionResult.ConstructionSteps; // Use this value for the total construction steps update.
             totalGreedyScoreEvaluations += // Accumulate this contribution in the total greedy score evaluations.
-                constructionResult.GreedyScoreEvaluations;
+                constructionResult.GreedyScoreEvaluations; // Use this value for the total greedy score evaluations update.
 
             state = new GraspState( // Update the current algorithm state for the current search step.
                 outerIteration - 1, // Pass the difference of these values to GraspState.
@@ -149,7 +149,7 @@ public sealed class GraspOptimizer<TSolution> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalAcceptedLocalMoves += // Accumulate this contribution in the total accepted local moves.
-                localResult.AcceptedMoves;
+                localResult.AcceptedMoves; // Use this value for the total accepted local moves update.
 
             state = new GraspState( // Update the current algorithm state for the current search step.
                 outerIteration, // Carry the computed outer iteration into GraspState.
@@ -158,7 +158,7 @@ public sealed class GraspOptimizer<TSolution> :
                 totalAcceptedLocalMoves, // Carry the computed total accepted local moves into GraspState.
                 parameters.Alpha); // Use the configured alpha for this operation.
 
-            if (localResult.StoppingDecision.ShouldStop)
+            if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     localResult.StoppingDecision, // Use localResult's stopping decision as an input to Complete.

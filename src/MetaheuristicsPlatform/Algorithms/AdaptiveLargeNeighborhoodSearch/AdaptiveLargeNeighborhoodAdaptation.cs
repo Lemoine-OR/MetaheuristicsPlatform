@@ -95,6 +95,6 @@ public static class AdaptiveLargeNeighborhoodAdaptation // Tracks scores and wei
         if (isNewGlobalBest) return parameters.GlobalBestReward; // Use the is new global best flag to select this path.
         if (accepted && improvesCurrent) return parameters.ImprovingReward; // Require all the stated predicates before taking this branch.
         if (accepted) return parameters.AcceptedReward; // Use the accepted flag to select this path.
-        return 0.0;
+        return 0.0; // Report the fixed numeric outcome for this case.
     } // End DetermineReward after resolving its result or failure path.
 } // End the scope of the members that make up AdaptiveLargeNeighborhoodAdaptation.

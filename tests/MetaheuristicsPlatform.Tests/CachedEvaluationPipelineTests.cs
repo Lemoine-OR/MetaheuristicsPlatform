@@ -17,11 +17,11 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for inner before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     { // Keep the callback's work scoped to the current invocation.
-                        Interlocked.Increment(
+                        Interlocked.Increment( // Account for this event atomically across concurrent workers.
                             ref evaluations); // Pass the objective-evaluation count to Increment.
 
                         return solution.Value; // Expose the resulting value to the caller.
@@ -51,10 +51,10 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                 int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
                 inner,
-                new DelegateEvaluationCacheKeySelector<int, int>(
+                new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                     static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
                 cache,
-                new DelegateEvaluationSnapshotCloner<MutableSolution>(
+                new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(
                             solution.Value))); // Read the value value for MutableSolution.
@@ -93,11 +93,11 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for inner before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     { // Keep the callback's work scoped to the current invocation.
-                        Interlocked.Increment(
+                        Interlocked.Increment( // Account for this event atomically across concurrent workers.
                             ref evaluations); // Pass the objective-evaluation count to Increment.
 
                         return solution.Value; // Expose the resulting value to the caller.
@@ -123,7 +123,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
-                                solution.Value;
+                                solution.Value; // Use this value for the candidate update.
                         }));
 
         var cached = // Keep the cached local to the operation that uses it below.
@@ -132,16 +132,16 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                 int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
                 inner,
-                new DelegateEvaluationCacheKeySelector<int, int>(
+                new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                     static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
-                new ConcurrentEvaluationCache<
+                new ConcurrentEvaluationCache< // Construct the value consumed as argument 3.
                     int, // Bind ConcurrentEvaluationCache's generic slot 1 to int.
                     EvaluationCacheEntry<int, MutableSolution>>(), // Bind ConcurrentEvaluationCache's generic slot 2 to EvaluationCacheEntry<int, MutableSolution>.
-                new DelegateEvaluationSnapshotCloner<MutableSolution>(
+                new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(
                             solution.Value)), // Read the value value for MutableSolution.
-                new ImmutableEvaluationSnapshotCloner<int>());
+                new ImmutableEvaluationSnapshotCloner<int>()); // Construct the value consumed as argument 5.
 
         int firstCandidate = 10; // Keep the first candidate local to the operation that uses it below.
 
@@ -173,7 +173,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for inner before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
@@ -185,12 +185,12 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                 MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                 int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
                 inner,
-                new DelegateEvaluationCacheKeySelector<int, int>(
+                new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                     static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
-                new ConcurrentEvaluationCache<
+                new ConcurrentEvaluationCache< // Construct the value consumed as argument 3.
                     int, // Bind ConcurrentEvaluationCache's generic slot 1 to int.
                     EvaluationCacheEntry<int, MutableSolution>>(), // Bind ConcurrentEvaluationCache's generic slot 2 to EvaluationCacheEntry<int, MutableSolution>.
-                new DelegateEvaluationSnapshotCloner<MutableSolution>(
+                new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                     static solution => // Supply a callback that the enclosing operation invokes with its current input.
                         new MutableSolution(
                             solution.Value)), // Read the value value for MutableSolution.
@@ -224,7 +224,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for inner before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
@@ -242,7 +242,7 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
-                                solution.Value;
+                                solution.Value; // Use this value for the candidate update.
                         }));
 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
@@ -252,12 +252,12 @@ public sealed class CachedEvaluationPipelineTests // Group the scenarios that ex
                     MutableSolution, // Bind CachedEvaluationPipeline's generic slot 2 to MutableSolution.
                     int>( // Bind CachedEvaluationPipeline's generic slot 3 to int.
                     inner,
-                    new DelegateEvaluationCacheKeySelector<int, int>(
+                    new DelegateEvaluationCacheKeySelector<int, int>( // Construct the value consumed as argument 2.
                         static candidate => candidate), // Provide the callback that supplies this argument's behavior when invoked.
-                    new ConcurrentEvaluationCache<
+                    new ConcurrentEvaluationCache< // Construct the value consumed as argument 3.
                         int, // Bind ConcurrentEvaluationCache's generic slot 1 to int.
                         EvaluationCacheEntry<int, MutableSolution>>(), // Bind ConcurrentEvaluationCache's generic slot 2 to EvaluationCacheEntry<int, MutableSolution>.
-                    new DelegateEvaluationSnapshotCloner<MutableSolution>(
+                    new DelegateEvaluationSnapshotCloner<MutableSolution>( // Construct the value consumed as argument 4.
                         static solution => // Supply a callback that the enclosing operation invokes with its current input.
                             new MutableSolution(
                                 solution.Value)))); // Read the value value for MutableSolution.

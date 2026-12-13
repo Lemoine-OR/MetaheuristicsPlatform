@@ -49,8 +49,8 @@ public sealed class CanonicalBestInfluencePolicy : IPsoInfluencePolicy
         IsPublishedExactStructure = true, // Set the constructed object's is published exact structure before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            PsoSocialReferences.KennedyEberhart1995,
-            PsoSocialReferences.ClercKennedy2002
+            PsoSocialReferences.KennedyEberhart1995, // Set entry 0 in the ordered data supplied by this initializer.
+            PsoSocialReferences.ClercKennedy2002 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 

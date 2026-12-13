@@ -9,7 +9,7 @@ $catalogPath = # Resolve the catalog path before reading its records.
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath, # Supply the path to the catalog used by this check.
-        [System.Text.Encoding]::UTF8) |
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
@@ -17,7 +17,7 @@ $entry = # Select the catalog entry associated with this documentation target.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "two-arch2-wang-jiao-yao-2015"
+                "two-arch2-wang-jiao-yao-2015" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -30,7 +30,7 @@ if ([string]$entry[0].doi -ne "10.1109/TEVC.2014.2350987") { # Check the stated 
 } # Continue only if this validation guard passes.
 
 if (-not ([string]$entry[0].problem).Contains("ParetoMin") -or
-    -not ([string]$entry[0].update).Contains('\begin{aligned}')) {
+    -not ([string]$entry[0].update).Contains('\begin{aligned}')) { # Allow this alternative to satisfy the check.
     throw "Scientific contract: native Pareto/aligned mathematics missing for two-arch2-wang-jiao-yao-2015." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 

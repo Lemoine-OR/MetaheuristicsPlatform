@@ -55,31 +55,31 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\improved-harmony-search-mahdavi-fesanghary-damangir-2007.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.ImprovedHarmonySearch",
-    "HarmonySearchReferences.MahdaviFesangharyDamangir2007",
-    "MinimumPitchAdjustmentRate",
-    "MaximumPitchAdjustmentRate",
-    "MinimumPitchAdjustmentBandwidth",
-    "MaximumPitchAdjustmentBandwidth",
-    "GetPitchAdjustmentRate(",
-    "GetPitchAdjustmentBandwidth(",
-    "MaximumImprovedHarmonySearchImprovisations",
-    "FindWorstIndex("
+    "MetaheuristicAlgorithmIds.ImprovedHarmonySearch", # Keep this text entry in the order expected by its consumer.
+    "HarmonySearchReferences.MahdaviFesangharyDamangir2007", # Keep this text entry in the order expected by its consumer.
+    "MinimumPitchAdjustmentRate", # Keep this text entry in the order expected by its consumer.
+    "MaximumPitchAdjustmentRate", # Keep this text entry in the order expected by its consumer.
+    "MinimumPitchAdjustmentBandwidth", # Keep this text entry in the order expected by its consumer.
+    "MaximumPitchAdjustmentBandwidth", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentRate(", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentBandwidth(", # Keep this text entry in the order expected by its consumer.
+    "MaximumImprovedHarmonySearchImprovisations", # Keep this text entry in the order expected by its consumer.
+    "FindWorstIndex(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
 
         throw "Improved Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($formulaMarker in @(
-    "MinimumPitchAdjustmentRate +",
-    "MaximumPitchAdjustmentRate -",
-    "Math.Exp(",
-    "Math.Log(",
-    "MinimumPitchAdjustmentBandwidth /",
-    "MaximumPitchAdjustmentBandwidth"
+    "MinimumPitchAdjustmentRate +", # Keep this text entry in the order expected by its consumer.
+    "MaximumPitchAdjustmentRate -", # Keep this text entry in the order expected by its consumer.
+    "Math.Exp(", # Keep this text entry in the order expected by its consumer.
+    "Math.Log(", # Keep this text entry in the order expected by its consumer.
+    "MinimumPitchAdjustmentBandwidth /", # Keep this text entry in the order expected by its consumer.
+    "MaximumPitchAdjustmentBandwidth" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $parameters.Contains($formulaMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Improved Harmony Search validation: schedule marker '$formulaMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -87,12 +87,12 @@ foreach ($formulaMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
-    "DynamicSchedulesMatchPublishedEquations",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "MaximizationUsesObjectiveSenseSymmetrically",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesImprovedHarmonySearchAndCanonicalHsRemainsDistinct"
+    "DynamicSchedulesMatchPublishedEquations", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "MaximizationUsesObjectiveSenseSymmetrically", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesImprovedHarmonySearchAndCanonicalHsRemainsDistinct" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Improved Harmony Search validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -108,7 +108,7 @@ $ihs = # Set the ihs for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "improved-harmony-search-mahdavi-fesanghary-damangir-2007"
+                "improved-harmony-search-mahdavi-fesanghary-damangir-2007" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -133,7 +133,7 @@ $canonical = # Set the canonical for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "harmony-search-geem-kim-loganathan-2001"
+                "harmony-search-geem-kim-loganathan-2001" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -146,7 +146,7 @@ $ghs = # Set the ghs for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "global-best-harmony-search-omran-mahdavi-2008"
+                "global-best-harmony-search-omran-mahdavi-2008" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -182,18 +182,18 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1016/j.amc.2006.11.033", # Provide the recorded publication DOI for the current documentation entry.
-    "PAR_{\min}",
-    "PAR_{\max}",
-    "bw_{\min}",
-    "bw_{\max}",
-    "fixed HMCR",
-    "GHS is a separate public identity since v0.57.0"
+    "PAR_{\min}", # Keep this text entry in the order expected by its consumer.
+    "PAR_{\max}", # Keep this text entry in the order expected by its consumer.
+    "bw_{\min}", # Keep this text entry in the order expected by its consumer.
+    "bw_{\max}", # Keep this text entry in the order expected by its consumer.
+    "fixed HMCR", # Keep this text entry in the order expected by its consumer.
+    "GHS is a separate public identity since v0.57.0" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Improved Harmony Search validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Improved Harmony Search validation passed: Mahdavi-Fesanghary-Damangir 2007 PAR/bw schedules executable; HS and GHS remain separate identities." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Improved Harmony Search validation passed: Mahdavi-Fesanghary-Damangir 2007 PAR/bw schedules executable; HS and GHS remain separate identities." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -10,8 +10,8 @@ namespace MetaheuristicsPlatform.Algorithms.GeneticAlgorithm; // Keep the follow
 public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
     IGeneticCrossoverMethod<double[]> // Provide the IGeneticCrossoverMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedSimulatedBinaryGeneticCrossoverMethod within this type.
-    private readonly double[] _lowerBounds;
-    private readonly double[] _upperBounds;
+    private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
+    private readonly double[] _upperBounds; // Keep the upper bounds as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="lowerBounds">Lower bounds for the candidate coordinates.</param>
@@ -64,7 +64,7 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
 
         DistributionIndex = distributionIndex; // Set the distribution index for later work on this path.
         PerVariableCrossoverProbability = // Set the per variable crossover probability for later work on this path.
-            perVariableCrossoverProbability;
+            perVariableCrossoverProbability; // Use this value for the per variable crossover probability update.
     } // Complete BoundedSimulatedBinaryGeneticCrossoverMethod construction after its initialization steps.
 
     /// <summary>Index governing the spread of the variation distribution.</summary>
@@ -95,8 +95,8 @@ public sealed class BoundedSimulatedBinaryGeneticCrossoverMethod :
                 "SBX parents and bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateInsideBounds(firstParent);
-        ValidateInsideBounds(secondParent);
+        ValidateInsideBounds(firstParent); // Check the preconditions enforced by ValidateInsideBounds before continuing.
+        ValidateInsideBounds(secondParent); // Check the preconditions enforced by ValidateInsideBounds before continuing.
 
         double[] firstChild = (double[])firstParent.Clone(); // Keep the first child local to the operation that uses it below.
         double[] secondChild = (double[])secondParent.Clone(); // Keep the second child local to the operation that uses it below.

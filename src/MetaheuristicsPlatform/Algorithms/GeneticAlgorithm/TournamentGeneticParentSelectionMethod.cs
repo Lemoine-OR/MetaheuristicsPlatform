@@ -59,7 +59,7 @@ public sealed class TournamentGeneticParentSelectionMethod<TSolution> :
                     population[bestIndex].Objective)) // Read the objective value for IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.
                 bestIndex = // Set the best index for later work on this path.
-                    challengerIndex;
+                    challengerIndex; // Use this value for the best index update.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing draw.
 

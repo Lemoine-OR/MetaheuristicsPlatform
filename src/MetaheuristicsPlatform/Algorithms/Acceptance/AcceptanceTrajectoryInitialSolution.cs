@@ -17,7 +17,7 @@ public interface IAcceptanceTrajectoryInitialSolutionGenerator<TSolution>
 public sealed class DelegateAcceptanceTrajectoryInitialSolutionGenerator<TSolution> :
     IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> // Provide the IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateAcceptanceTrajectoryInitialSolutionGenerator within this type.
-    private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory;
+    private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory; // Keep the factory as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="factory">Callback or factory used to create the requested run component.</param>

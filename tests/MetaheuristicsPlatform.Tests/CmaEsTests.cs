@@ -29,7 +29,7 @@ public sealed class CmaEsTests // Group the scenarios that exercise this feature
     [Fact] // Run this scenario once with its fixed fixture.
     public void DefaultParametersAreValid() // Verify the scenario for default parameters are valid.
     { // Set up the input and exercise the contract under test.
-        new CmaEsParameters().Validate();
+        new CmaEsParameters().Validate(); // Check the preconditions enforced by Validate before continuing.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

@@ -51,8 +51,8 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
         IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            PsoTopologyReferences.KennedyMendes2002,
-            PsoTopologyReferences.MendesKennedyNeves2004
+            PsoTopologyReferences.KennedyMendes2002, // Set entry 0 in the ordered data supplied by this initializer.
+            PsoTopologyReferences.MendesKennedyNeves2004 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -74,25 +74,25 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
             { // Process the current item selected by the column index.
                 int node = Index(row, column, columns); // Keep the node local to the operation that uses it below.
 
-                builder.AddEdge(
+                builder.AddEdge( // Perform the add edge operation before continuing with this path.
                     node, // Supply node as input 1 to AddEdge.
                     Index(Mod(row - 1, rows), column, columns)); // Use the value computed by Index as an input to AddEdge.
 
-                builder.AddEdge(
+                builder.AddEdge( // Perform the add edge operation before continuing with this path.
                     node, // Supply node as input 1 to AddEdge.
                     Index(Mod(row + 1, rows), column, columns)); // Use the value computed by Index as an input to AddEdge.
 
-                builder.AddEdge(
+                builder.AddEdge( // Perform the add edge operation before continuing with this path.
                     node, // Supply node as input 1 to AddEdge.
                     Index(row, Mod(column - 1, columns), columns)); // Use the value computed by Index as an input to AddEdge.
 
-                builder.AddEdge(
+                builder.AddEdge( // Perform the add edge operation before continuing with this path.
                     node, // Supply node as input 1 to AddEdge.
                     Index(row, Mod(column + 1, columns), columns)); // Use the value computed by Index as an input to AddEdge.
             } // Finish the current indexed update before advancing column.
         } // Finish the current indexed update before advancing row.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 
@@ -135,14 +135,14 @@ public sealed class ToroidalVonNeumannTopology : IPsoTopology
 
         while (rows > 1 && swarmSize % rows != 0) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            rows--;
+            rows--; // Reduce the rows after the current step.
         } // Return to the condition before attempting another pass.
 
         return (rows, swarmSize / rows);
     } // End the lookup after resolving the requested value or its failure path.
 
     private static int Index(int row, int column, int columns) =>
-        (row * columns) + column;
+        (row * columns) + column; // Produce the result of Index from this expression.
 
     private static int Mod(int value, int modulus)
     { // Prepare the local state needed to produce the result of Mod.

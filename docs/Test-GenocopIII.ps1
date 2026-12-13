@@ -20,7 +20,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "genocop-iii-michalewicz-nazhiyath-1995",
+        "genocop-iii-michalewicz-nazhiyath-1995", # Keep this text entry in the order expected by its consumer.
         "10.1109/ICEC.1995.487460" # Provide the recorded publication DOI for the current documentation entry.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for genocop-iii-michalewicz-nazhiyath-1995: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.

@@ -47,12 +47,12 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.01, // Supply the expected value from the fixture's contract.
             SelfAdaptiveGlobalBestHarmonySearchParameters // Read the observed result to compare against the expectation.
-                .HarmonyMemoryConsiderationRateStandardDeviation,
+                .HarmonyMemoryConsiderationRateStandardDeviation, // Read or invoke the harmony memory consideration rate standard deviation member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.05, // Supply the expected value from the fixture's contract.
             SelfAdaptiveGlobalBestHarmonySearchParameters // Read the observed result to compare against the expectation.
-                .PitchAdjustmentRateStandardDeviation,
+                .PitchAdjustmentRateStandardDeviation, // Read or invoke the pitch adjustment rate standard deviation member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
@@ -285,10 +285,10 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchTests // Group the scenar
 
         string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            canonical.Descriptor.Id,
-            improved.Descriptor.Id,
-            globalBest.Descriptor.Id,
-            selfAdaptive.Descriptor.Id
+            canonical.Descriptor.Id, // Include this entry in the order expected by the collection's consumer.
+            improved.Descriptor.Id, // Include this entry in the order expected by the collection's consumer.
+            globalBest.Descriptor.Id, // Include this entry in the order expected by the collection's consumer.
+            selfAdaptive.Descriptor.Id // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

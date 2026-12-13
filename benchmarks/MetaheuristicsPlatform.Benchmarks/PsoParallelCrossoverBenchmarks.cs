@@ -32,7 +32,7 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
         _optimizer = new ParticleSwarmOptimizer(); // Set the optimizer for later work on this path.
 
         _problem = // Update the problem definition for the current search step.
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -65,11 +65,11 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> Sequential() =>
-        Run(_sequential);
+        Run(_sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> Parallel() =>
-        Run(_parallel);
+        Run(_parallel); // Execute the configured operation with the inputs provided here.
 
     private PsoParameters Create(PsoExecutionMode mode) => // Construct the  consumed by the caller.
         new() // Construct the target-typed value before applying the settings below.
@@ -77,9 +77,9 @@ public class PsoParallelCrossoverBenchmarks // Keep the benchmark operation with
             SwarmSize = SwarmSize, // Set the constructed object's swarm size before using it.
             Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
             InfluencePolicy = // Set the constructed object's influence policy before using it.
-                new CanonicalBestInfluencePolicy(2.05, 2.05),
+                new CanonicalBestInfluencePolicy(2.05, 2.05), // Use this value for the influence policy update.
             VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                new ClercKennedyConstrictionDynamics(4.10),
+                new ClercKennedyConstrictionDynamics(4.10), // Use this value for the velocity dynamics update.
             BoundaryHandling = PsoBoundaryHandling.Clamp, // Set the constructed object's boundary handling before using it.
             VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
             EnableParallelObjectiveEvaluation = true, // Set the constructed object's enable parallel objective evaluation before using it.

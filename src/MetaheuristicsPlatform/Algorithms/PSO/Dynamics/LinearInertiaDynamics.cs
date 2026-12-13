@@ -39,7 +39,7 @@ public sealed class LinearInertiaDynamics :
         InitialWeight = initialWeight; // Set the initial weight for later work on this path.
         FinalWeight = finalWeight; // Set the final weight for later work on this path.
         TransitionIterations = // Set the transition iterations for later work on this path.
-            transitionIterations;
+            transitionIterations; // Use this value for the transition iterations update.
     } // Complete LinearInertiaDynamics construction after its initialization steps.
 
     /// <summary>The inertia weight at the beginning of the linear schedule.</summary>

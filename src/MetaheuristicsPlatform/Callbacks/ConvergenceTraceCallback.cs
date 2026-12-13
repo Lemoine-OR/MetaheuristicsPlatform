@@ -6,9 +6,9 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// </summary>
 public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<TSolution>
 { // Keep the implementation and owned state for ConvergenceTraceCallback within this type.
-    private readonly List<ConvergencePoint> _points = [];
-    private readonly object _gate = new();
-    private readonly int? _maxPoints;
+    private readonly List<ConvergencePoint> _points = []; // Keep the points as state owned by this type.
+    private readonly object _gate = new(); // Keep the gate as state owned by this type.
+    private readonly int? _maxPoints; // Keep the max points as state owned by this type.
 
     /// <summary>
     /// Initializes a recorder.
@@ -19,7 +19,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
         OptimizationCallbackEvents events = // Events to record.
             OptimizationCallbackEvents.BestImproved | // Events to record.
             OptimizationCallbackEvents.IterationCompleted | // Events to record.
-            OptimizationCallbackEvents.Completed,
+            OptimizationCallbackEvents.Completed, // Combine the enabled bits from both operands.
         int? maxPoints = null) // Optional hard cap on stored points.
     { // Establish the initial state of ConvergenceTraceCallback.
         if (maxPoints.HasValue && maxPoints.Value <= 0) // Reject the invalid input or state before the remaining operation can use it.
@@ -37,7 +37,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
     /// <summary>Gets a snapshot of recorded convergence points.</summary>
     public IReadOnlyList<ConvergencePoint> GetSnapshot() // Gets a snapshot of recorded convergence points.
     { // Resolve the requested value from the available inputs and state.
-        lock (_gate)
+        lock (_gate) // Serialize the protected state access on the selected synchronization object.
         { // Keep the critical section under the acquired lock.
             return _points.ToArray(); // Return the result produced by ToArray directly to the caller.
         } // Release exclusive access after the protected work.
@@ -51,7 +51,7 @@ public sealed class ConvergenceTraceCallback<TSolution> : IOptimizationCallback<
             return; // Exit this path before performing the remaining work of the operation.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        lock (_gate)
+        lock (_gate) // Serialize the protected state access on the selected synchronization object.
         { // Keep the critical section under the acquired lock.
             if (_maxPoints.HasValue && _points.Count >= _maxPoints.Value) // Require all the stated predicates before taking this branch.
             { // Apply the case selected by the size of the inputs or current state.

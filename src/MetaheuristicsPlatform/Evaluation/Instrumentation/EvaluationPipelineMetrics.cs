@@ -6,23 +6,23 @@ namespace MetaheuristicsPlatform.Evaluation.Instrumentation; // Keep the followi
 public sealed class EvaluationPipelineMetrics :
     IEvaluationPipelineMetricsSink // Provide the IEvaluationPipelineMetricsSink contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipelineMetrics within this type.
-    private const int HistogramBucketCount = 64;
+    private const int HistogramBucketCount = 64; // Keep the histogram bucket count as state owned by this type.
 
-    private long _evaluationCount;
-    private long _repairCount;
-    private long _improvementCount;
-    private long _feedbackCount;
-    private long _cacheHitCount;
-    private long _cacheMissCount;
+    private long _evaluationCount; // Keep the evaluation count as state owned by this type.
+    private long _repairCount; // Keep the repair count as state owned by this type.
+    private long _improvementCount; // Keep the improvement count as state owned by this type.
+    private long _feedbackCount; // Keep the feedback count as state owned by this type.
+    private long _cacheHitCount; // Keep the cache hit count as state owned by this type.
+    private long _cacheMissCount; // Keep the cache miss count as state owned by this type.
 
-    private long _decodeTicks;
-    private long _repairTicks;
-    private long _improveTicks;
-    private long _evaluateTicks;
-    private long _feedbackTicks;
-    private long _totalTicks;
+    private long _decodeTicks; // Keep the decode ticks as state owned by this type.
+    private long _repairTicks; // Keep the repair ticks as state owned by this type.
+    private long _improveTicks; // Keep the improve ticks as state owned by this type.
+    private long _evaluateTicks; // Keep the evaluate ticks as state owned by this type.
+    private long _feedbackTicks; // Keep the feedback ticks as state owned by this type.
+    private long _totalTicks; // Keep the total ticks as state owned by this type.
 
-    private readonly long[] _totalLatencyBuckets =
+    private readonly long[] _totalLatencyBuckets = // Keep the total latency buckets as state owned by this type.
         new long[HistogramBucketCount]; // Reserve the ordered storage for total latency buckets before its entries are used.
 
     /// <summary>Records measurements associated with a completed evaluation.</summary>
@@ -30,24 +30,24 @@ public sealed class EvaluationPipelineMetrics :
     public void RecordEvaluation( // Records measurements associated with a completed evaluation.
         in EvaluationPipelineMeasurement measurement) // Measurements captured for one evaluation.
     { // Limit intermediate state for RecordEvaluation to the current operation.
-        Interlocked.Increment(
+        Interlocked.Increment( // Account for this event atomically across concurrent workers.
             ref _evaluationCount); // Allow Increment to update _evaluationCount in the caller's storage.
 
         if (measurement.WasRepaired)
         { // Keep the work that depends on this condition within the guarded path.
-            Interlocked.Increment(
+            Interlocked.Increment( // Account for this event atomically across concurrent workers.
                 ref _repairCount); // Allow Increment to update _repairCount in the caller's storage.
         } // Rejoin the enclosing operation after handling this condition.
 
         if (measurement.WasImproved)
         { // Keep the work that depends on this condition within the guarded path.
-            Interlocked.Increment(
+            Interlocked.Increment( // Account for this event atomically across concurrent workers.
                 ref _improvementCount); // Allow Increment to update _improvementCount in the caller's storage.
         } // Rejoin the enclosing operation after handling this condition.
 
         if (measurement.FeedbackApplied)
         { // Keep the work that depends on this condition within the guarded path.
-            Interlocked.Increment(
+            Interlocked.Increment( // Account for this event atomically across concurrent workers.
                 ref _feedbackCount); // Allow Increment to update _feedbackCount in the caller's storage.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -79,18 +79,18 @@ public sealed class EvaluationPipelineMetrics :
             GetHistogramBucket( // Compute bucket from the inputs supplied in the following call.
                 measurement.TotalTicks); // Use measurement's total ticks as an input to GetHistogramBucket.
 
-        Interlocked.Increment(
+        Interlocked.Increment( // Account for this event atomically across concurrent workers.
             ref _totalLatencyBuckets[bucket]); // Pass the selected entry from _totalLatencyBuckets to Increment.
     } // Return control to the caller after RecordEvaluation completes.
 
     /// <summary>Records a request that reused an evaluation cache entry.</summary>
     public void RecordCacheHit() => // Records a request that reused an evaluation cache entry.
-        Interlocked.Increment(
+        Interlocked.Increment( // Account for this event atomically across concurrent workers.
             ref _cacheHitCount); // Allow Increment to update _cacheHitCount in the caller's storage.
 
     /// <summary>Records a request that required new cached evaluation work.</summary>
     public void RecordCacheMiss() => // Records a request that required new cached evaluation work.
-        Interlocked.Increment(
+        Interlocked.Increment( // Account for this event atomically across concurrent workers.
             ref _cacheMissCount); // Allow Increment to update _cacheMissCount in the caller's storage.
 
     /// <summary>Collects the current evaluation counters and elapsed times.</summary>
@@ -146,51 +146,51 @@ public sealed class EvaluationPipelineMetrics :
     /// <summary>Clears the accumulated instrumentation counters and timing data.</summary>
     public void Reset() // Clears the accumulated instrumentation counters and timing data.
     { // Remove prior operation state before it can affect subsequent work.
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _evaluationCount, // Allow Exchange to update _evaluationCount in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _repairCount, // Allow Exchange to update _repairCount in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _improvementCount, // Allow Exchange to update _improvementCount in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _feedbackCount, // Allow Exchange to update _feedbackCount in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _cacheHitCount, // Allow Exchange to update _cacheHitCount in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _cacheMissCount, // Allow Exchange to update _cacheMissCount in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _decodeTicks, // Allow Exchange to update _decodeTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _repairTicks, // Allow Exchange to update _repairTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _improveTicks, // Allow Exchange to update _improveTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _evaluateTicks, // Allow Exchange to update _evaluateTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _feedbackTicks, // Allow Exchange to update _feedbackTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
-        Interlocked.Exchange(
+        Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
             ref _totalTicks, // Allow Exchange to update _totalTicks in the caller's storage.
             0); // Use this fixed numeric input at argument 2 of Exchange.
 
@@ -198,7 +198,7 @@ public sealed class EvaluationPipelineMetrics :
              i < _totalLatencyBuckets.Length; // Keep this pass within the range ending at _totalLatencyBuckets.Length.
              i++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the i index.
-            Interlocked.Exchange(
+            Interlocked.Exchange( // Replace the shared value atomically so concurrent workers cannot observe a partial update.
                 ref _totalLatencyBuckets[i], // Pass the selected entry from _totalLatencyBuckets to Exchange.
                 0); // Use this fixed numeric input at argument 2 of Exchange.
         } // Finish the current indexed update before advancing i.

@@ -7,8 +7,8 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 /// </summary>
 public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
 { // Keep the implementation and owned state for BoundedContinuousSearchSpace within this type.
-    private readonly double[] _lowerBounds;
-    private readonly double[] _upperBounds;
+    private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
+    private readonly double[] _upperBounds; // Keep the upper bounds as state owned by this type.
 
     /// <summary>
     /// Initializes a bounded continuous search space from component-wise bounds.
@@ -103,7 +103,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     public void Sample(IRandomSource random, Span<double> destination)
     { // Draw the values required by the sampling operation.
         ArgumentNullException.ThrowIfNull(random); // Require the caller's random source for stochastic choices.
-        ValidateDimension(destination.Length, nameof(destination));
+        ValidateDimension(destination.Length, nameof(destination)); // Check the preconditions enforced by ValidateDimension before continuing.
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.
@@ -138,7 +138,7 @@ public sealed class BoundedContinuousSearchSpace : IBoundedContinuousSearchSpace
     /// <inheritdoc />
     public void Clamp(Span<double> position)
     { // Limit intermediate state for Clamp to the current operation.
-        ValidateDimension(position.Length, nameof(position));
+        ValidateDimension(position.Length, nameof(position)); // Check the preconditions enforced by ValidateDimension before continuing.
 
         for (int i = 0; i < _lowerBounds.Length; i++) // Visit each element of _lowerBounds in index order.
         { // Process the current item selected by the i index.

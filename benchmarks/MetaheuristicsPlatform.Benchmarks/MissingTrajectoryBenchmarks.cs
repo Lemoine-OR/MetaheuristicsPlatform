@@ -55,49 +55,49 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
 
     [Benchmark(Description = "simulated-annealing-metropolis")]
     public OptimizationResult<int> SimulatedAnnealing() =>
-        Run(new SimulatedAnnealingOptimizer<int, int, int>(
+        Run(new SimulatedAnnealingOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateSimulatedAnnealingInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to SimulatedAnnealingOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _annealing); // Supply _neighborhood as input 2 to SimulatedAnnealingOptimizer<int, int, int>.
 
     [Benchmark(Description = "threshold-accepting-dueck-scheuer-1990")]
     public OptimizationResult<int> ThresholdAccepting() =>
-        Run(new ThresholdAcceptingOptimizer<int, int, int>(
+        Run(new ThresholdAcceptingOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateThresholdAcceptingInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to ThresholdAcceptingOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _threshold); // Supply _neighborhood as input 2 to ThresholdAcceptingOptimizer<int, int, int>.
 
     [Benchmark(Description = "great-deluge-dueck-1993")]
     public OptimizationResult<int> GreatDeluge() =>
-        Run(new GreatDelugeOptimizer<int, int, int>(
+        Run(new GreatDelugeOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to GreatDelugeOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _deluge); // Supply _neighborhood as input 2 to GreatDelugeOptimizer<int, int, int>.
 
     [Benchmark(Description = "record-to-record-travel-dueck-1993")]
     public OptimizationResult<int> RecordToRecordTravel() =>
-        Run(new RecordToRecordTravelOptimizer<int, int, int>(
+        Run(new RecordToRecordTravelOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to RecordToRecordTravelOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _record); // Supply _neighborhood as input 2 to RecordToRecordTravelOptimizer<int, int, int>.
 
     [Benchmark(Description = "late-acceptance-hill-climbing-burke-bykov-2017")]
     public OptimizationResult<int> LateAcceptanceHillClimbing() =>
-        Run(new LateAcceptanceHillClimbingOptimizer<int, int, int>(
+        Run(new LateAcceptanceHillClimbingOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to LateAcceptanceHillClimbingOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _late); // Supply _neighborhood as input 2 to LateAcceptanceHillClimbingOptimizer<int, int, int>.
 
     [Benchmark(Description = "demon-based-acceptance-talbi-2009")]
     public OptimizationResult<int> DemonBasedAcceptance() =>
-        Run(new DemonBasedAcceptanceOptimizer<int, int, int>(
+        Run(new DemonBasedAcceptanceOptimizer<int, int, int>( // Execute the configured operation with the inputs provided here.
             new DelegateAcceptanceTrajectoryInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to DemonBasedAcceptanceOptimizer<int, int, int>.
             _neighborhood, _moves, _moves), _demon); // Supply _neighborhood as input 2 to DemonBasedAcceptanceOptimizer<int, int, int>.
 
     [Benchmark(Description = "tabu-search-glover")]
     public OptimizationResult<int> TabuSearch() =>
-        Run(new TabuSearchOptimizer<int, int, int, int, RingEnumerator>(
+        Run(new TabuSearchOptimizer<int, int, int, int, RingEnumerator>( // Execute the configured operation with the inputs provided here.
             new DelegateTabuSearchInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to TabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             _neighborhood, _moves, _attributes, _moves), _tabu); // Supply _neighborhood as input 2 to TabuSearchOptimizer<int, int, int, int, RingEnumerator>.
 
     [Benchmark(Description = "reactive-tabu-search-battiti-tecchiolli-1994")]
     public OptimizationResult<int> ReactiveTabuSearch() =>
-        Run(new ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>(
+        Run(new ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>( // Execute the configured operation with the inputs provided here.
             new DelegateTabuSearchInitialSolutionGenerator<int>(Initial), // Construct the value consumed as input 1 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             _neighborhood, _moves, _attributes, // Supply _neighborhood as input 2 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
             new DelegateTabuSearchSolutionSignatureProvider<int>(static (in int position) => (ulong)position), // Construct the value consumed as input 5 to ReactiveTabuSearchOptimizer<int, int, int, int, RingEnumerator>.
@@ -121,7 +121,7 @@ public class MissingTrajectoryBenchmarks // Keep the benchmark operation with th
     { // Keep scenario setup and checks for RuggedRingProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(int solution) => Objective(solution);
+        public double Evaluate(int solution) => Objective(solution); // Compute the objective or decision for the state supplied by the caller.
 
         public static double Objective(int solution)
         { // Prepare the local state needed to produce the result of Objective.

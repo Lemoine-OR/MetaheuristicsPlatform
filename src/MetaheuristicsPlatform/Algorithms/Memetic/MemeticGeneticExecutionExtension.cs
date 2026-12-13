@@ -12,16 +12,16 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types
 internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     IGeneticAlgorithmExecutionExtension<TSolution> // Provide the IGeneticAlgorithmExecutionExtension<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for MemeticGeneticExecutionExtension within this type.
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
-    private readonly IMemeticLocalSearchPolicy _localSearchPolicy;
-    private readonly IMemeticLearningPolicy _learningPolicy;
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
+    private readonly IMemeticLocalSearchPolicy _localSearchPolicy; // Keep the local search policy as state owned by this type.
+    private readonly IMemeticLearningPolicy _learningPolicy; // Keep the learning policy as state owned by this type.
 
-    private long _localSearchInvocations;
-    private long _successfulLocalSearches;
-    private long _acceptedLocalSearchMoves;
-    private double _cumulativeLocalSearchGain;
-    private int _consecutiveNonImprovingGenerations;
-    private double _lastLocalSearchProbability;
+    private long _localSearchInvocations; // Keep the local search invocations as state owned by this type.
+    private long _successfulLocalSearches; // Keep the successful local searches as state owned by this type.
+    private long _acceptedLocalSearchMoves; // Keep the accepted local search moves as state owned by this type.
+    private double _cumulativeLocalSearchGain; // Keep the cumulative local search gain as state owned by this type.
+    private int _consecutiveNonImprovingGenerations; // Keep the consecutive non improving generations as state owned by this type.
+    private double _lastLocalSearchProbability; // Keep the last local search probability as state owned by this type.
 
     public MemeticGeneticExecutionExtension(
         ILocalSearchProcedure<TSolution> localSearch, // Receive the local search through the ILocalSearchProcedure<TSolution> contract.
@@ -53,7 +53,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
     public object CreateAlgorithmState( // Construct the algorithm state consumed by the caller.
         in GeneticAlgorithmState state) => // Use the current algorithm state supplied by the caller.
-        new MemeticAlgorithmState(
+        new MemeticAlgorithmState( // Produce the result of CreateAlgorithmState from this expression.
             state.Generation, // Read the generation value for MemeticAlgorithmState.
             state.PopulationCount, // Read the population count value for MemeticAlgorithmState.
             state.OffspringEvaluated, // Read the offspring evaluated value for MemeticAlgorithmState.
@@ -157,7 +157,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
             } // Keep the validation failure inside the guard condition.
 
             _lastLocalSearchProbability = // Set the last local search probability for later work on this path.
-                localSearchDecision.Probability;
+                localSearchDecision.Probability; // Use this value for the last local search probability update.
 
             if (!localSearchDecision.Apply) // Handle the case rejected by the predicate.
                 continue; // Leave this entry out of the remaining work for the current pass.
@@ -174,9 +174,9 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            _localSearchInvocations++;
+            _localSearchInvocations++; // Advance the local search invocations after processing the current value.
             _acceptedLocalSearchMoves += // Accumulate this contribution in the accepted local search moves.
-                localResult.AcceptedMoves;
+                localResult.AcceptedMoves; // Use this value for the accepted local search moves update.
 
             if (context.Problem.Sense.IsBetter( // Reject the invalid input or state before the remaining operation can use it.
                     member.Objective, // Use member's objective as an input to IsBetter.
@@ -193,7 +193,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
 
             if (improved) // Use the improved flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                _successfulLocalSearches++;
+                _successfulLocalSearches++; // Advance the successful local searches after processing the current value.
 
                 if (double.IsFinite(member.Objective) && // Require all the stated predicates before taking this branch.
                     double.IsFinite(localResult.Fitness)) // Require this additional condition before taking the guarded path.
@@ -232,7 +232,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                         : member.Solution, // Use this alternative when the preceding condition fails.
                     learningDecision.SelectionObjective); // Read the selection objective value for GeneticPopulationMember<TSolution>.
 
-            if (localResult.StoppingDecision.ShouldStop)
+            if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
             { // Honor the current stop decision before attempting more search work.
                 return localResult.StoppingDecision; // Expose the resulting stopping decision to the caller.
             } // Keep the termination handling within the positive stop branch.
@@ -258,7 +258,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         } // Finish the selected case before the common continuation.
         else // Select the alternative path when the preceding guard does not hold.
         { // Handle the complementary case after the preceding condition failed.
-            _consecutiveNonImprovingGenerations++;
+            _consecutiveNonImprovingGenerations++; // Advance the consecutive non improving generations after processing the current value.
         } // Finish the alternative path before continuing.
     } // Finish publication of this operation's outcome.
 
@@ -269,7 +269,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
     { // Prepare the local state needed to produce the result of BuildOffspringRanks.
         int[] indices = // Compute the selected indices once for the operations that follow.
             Enumerable // Compute the selected indices using the operation and inputs below.
-                .Range(
+                .Range( // Read or invoke the range member on the value produced above.
                     firstOffspringIndex, // Use the current first offspring index for Range.
                     population.Count - // Use this value as the starting value of the difference.
                     firstOffspringIndex) // Subtract the first offspring index from the first term.
@@ -313,7 +313,7 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
                     best)) // Pass the best solution retained so far to IsBetter.
             { // Enter the replacement path only for a better objective under the configured sense.
                 best = // Update the best solution retained so far for the current search step.
-                    population[index].Objective;
+                    population[index].Objective; // Use this value for the best update.
             } // Keep the improvement update within the successful comparison branch.
         } // Finish the current indexed update before advancing index.
 
@@ -326,11 +326,11 @@ internal sealed class MemeticGeneticExecutionExtension<TSolution> :
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareObjectives after resolving its result or failure path.
 } // End the scope of the members that make up MemeticGeneticExecutionExtension.

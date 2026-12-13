@@ -63,8 +63,8 @@ public sealed class DifferentialEvolutionParameters :
         } // Keep the validation failure inside the guard condition.
 
         if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            CrossoverProbability < 0.0 ||
-            CrossoverProbability > 1.0)
+            CrossoverProbability < 0.0 || // Include this endpoint in the check that crossover probability stays in the unit interval.
+            CrossoverProbability > 1.0) // Include this endpoint in the check that crossover probability stays in the unit interval.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability), // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -88,8 +88,8 @@ public sealed class DifferentialEvolutionParameters :
         ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
             EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
-        VariationExecution.Validate();
-        EvaluationExecution.Validate();
+        VariationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
+        EvaluationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Identifies the population required to supply a target and the strategy&apos;s distinct donors.</summary>
@@ -97,7 +97,7 @@ public sealed class DifferentialEvolutionParameters :
     /// <returns>The minimum feasible population size.</returns>
     public static int MinimumPopulationSizeFor( // Identifies the population required to supply a target and the strategy's distinct donors.
         DeMutationStrategy strategy) => // The donor strategy for differential mutation.
-        strategy switch
+        strategy switch // Produce the result of MinimumPopulationSizeFor from this expression.
         { // Choose an outcome according to the incoming mode or category.
             DeMutationStrategy.Rand1 => 4, // Supply the result associated with this explicit selector value.
             DeMutationStrategy.Best1 => 4, // Supply the result associated with this explicit selector value.

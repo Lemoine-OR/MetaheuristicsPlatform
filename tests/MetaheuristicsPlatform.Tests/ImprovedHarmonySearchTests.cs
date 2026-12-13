@@ -194,7 +194,7 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ImprovedHarmonySearchParameters
+                new ImprovedHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     MinimumPitchAdjustmentRate = 0.9, // Set the constructed object's minimum pitch adjustment rate before using it.
                     MaximumPitchAdjustmentRate = 0.1 // Set the constructed object's maximum pitch adjustment rate before using it.
@@ -202,14 +202,14 @@ public sealed class ImprovedHarmonySearchTests // Group the scenarios that exerc
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ImprovedHarmonySearchParameters
+                new ImprovedHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     MinimumPitchAdjustmentBandwidth = 0.0 // Set the constructed object's minimum pitch adjustment bandwidth before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ImprovedHarmonySearchParameters
+                new ImprovedHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     MinimumPitchAdjustmentBandwidth = 2.0, // Set the constructed object's minimum pitch adjustment bandwidth before using it.
                     MaximumPitchAdjustmentBandwidth = 1.0 // Set the constructed object's maximum pitch adjustment bandwidth before using it.

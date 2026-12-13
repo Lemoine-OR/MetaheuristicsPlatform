@@ -14,8 +14,8 @@ public sealed class ExpirationTabuMemory<TAttribute> :
     ITabuMemory<TAttribute> // Provide the ITabuMemory<TAttribute> contract through this implementation.
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ExpirationTabuMemory within this type.
-    private readonly Dictionary<TAttribute, long> _tabuUntil;
-    private readonly PriorityQueue<ExpirationEntry, long> _expirations;
+    private readonly Dictionary<TAttribute, long> _tabuUntil; // Keep the tabu until as state owned by this type.
+    private readonly PriorityQueue<ExpirationEntry, long> _expirations; // Keep the expirations as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>
@@ -46,7 +46,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
                    out long expiration) && // Receive the expiration produced by TryPeek in this scope.
                expiration < iteration)
         { // Perform one pass while the loop condition still permits progress.
-            _expirations.Dequeue();
+            _expirations.Dequeue(); // Perform the dequeue operation before continuing with this path.
 
             if (_tabuUntil.TryGetValue(entry.Attribute, out long current) && // Require all the stated predicates before taking this branch.
                 current == entry.TabuUntilIteration)
@@ -91,7 +91,7 @@ public sealed class ExpirationTabuMemory<TAttribute> :
         } // Continue into the operation only when the guard permits it.
 
         _tabuUntil[attribute] = tabuUntilIteration; // Store this step's value in the selected entry of _tabuUntil.
-        _expirations.Enqueue(
+        _expirations.Enqueue( // Perform the enqueue operation before continuing with this path.
             new ExpirationEntry(attribute, tabuUntilIteration), // Construct the value consumed as input 1 to Enqueue.
             tabuUntilIteration); // Supply tabuUntilIteration as input 2 to Enqueue.
     } // Return control to the caller after Register completes.

@@ -18,10 +18,10 @@ public sealed class AntColonySystemOptimizer<
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntColonySystemOptimizer within this type.
-    private readonly AntSystemConstructionEngine<
+    private readonly AntSystemConstructionEngine< // Keep the construction as state owned by this type.
         TSolution,TComponent,TPheromoneKey,TEnumerator> _construction; // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
-    private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
-    private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer;
+    private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy; // Keep the deposit policy as state owned by this type.
+    private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer; // Keep the pheromone key comparer as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="constructionModel">Problem-specific model used to construct candidate solutions.</param>
@@ -35,7 +35,7 @@ public sealed class AntColonySystemOptimizer<
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of AntColonySystemOptimizer.
         _construction = // Set the construction for later work on this path.
-            new AntSystemConstructionEngine<
+            new AntSystemConstructionEngine< // Use this value for the construction update.
                 TSolution,TComponent,TPheromoneKey,TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
                 constructionModel ??
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
@@ -163,11 +163,11 @@ public sealed class AntColonySystemOptimizer<
                                 double updated = // Keep the updated local to the operation that uses it below.
                                     (1.0 - parameters.LocalUpdateRate) * current + // Provide the initial value for the updated.
                                     parameters.LocalUpdateRate * parameters.InitialPheromone; // Add this contribution to the preceding terms.
-                                pheromones.Set(key, updated);
-                                localUpdates++;
+                                pheromones.Set(key, updated); // Perform the set operation before continuing with this path.
+                                localUpdates++; // Advance the local updates after processing the current value.
                             }); // Finish supplying the callback before returning from the enclosing call.
 
-                antsConstructed++;
+                antsConstructed++; // Advance the ants constructed after processing the current value.
                 constructionSteps += construction.ConstructionSteps; // Accumulate this contribution in the construction steps.
                 transitionEvaluations += construction.TransitionEvaluations; // Accumulate this contribution in the transition evaluations.
 
@@ -237,8 +237,8 @@ public sealed class AntColonySystemOptimizer<
                 double updated = // Keep the updated local to the operation that uses it below.
                     (1.0 - parameters.GlobalEvaporationRate) * current + // Provide the initial value for the updated.
                     parameters.GlobalEvaporationRate * delta; // Add this contribution to the preceding terms.
-                pheromones.Set(key, updated);
-                globalUpdates++;
+                pheromones.Set(key, updated); // Perform the set operation before continuing with this path.
+                globalUpdates++; // Advance the global updates after processing the current value.
             } // Finish the current key before advancing the sequence.
 
             nonImproving = // Set the non improving for later work on this path.
@@ -258,7 +258,7 @@ public sealed class AntColonySystemOptimizer<
                 nonImproving, // Carry the computed non improving into AdvancedAntColonyState.
                 iterationBest); // Carry the computed iteration best into AdvancedAntColonyState.
 
-            context.CompleteIteration(iterationBest, state);
+            context.CompleteIteration(iterationBest, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = // Keep the iteration stop local to the operation that uses it below.
                 context.EvaluateStopping(state); // Check the configured stopping policy against the current run snapshot.

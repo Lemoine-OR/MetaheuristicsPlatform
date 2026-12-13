@@ -227,7 +227,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int solution) => // Use the solution representation supplied by the caller.
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
@@ -244,7 +244,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            _value;
+            _value; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitial.
 
     private sealed class RecordingDestruction :
@@ -266,7 +266,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
                 destructionSize); // Use the current destruction size for Add.
 
             partialSolution -= // Remove this contribution from the partial solution.
-                destructionSize;
+                destructionSize; // Use this value for the partial solution update.
 
             return // Pass the resulting destruction size back to the caller.
                 destructionSize; // Compute the value returned to the caller at this exit point.
@@ -340,7 +340,7 @@ public sealed class AdvancedIteratedGreedyTests // Group the scenarios that exer
         { // Limit intermediate state for Improve to the current operation.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
             _trace.Add("partial-improve"); // Retain the supplied entry in the destination collection.
-            partialSolution--;
+            partialSolution--; // Reduce the partial solution after the current step.
         } // Return control to the caller after Improve completes.
     } // End the fixture scope for TracePartialImprovement.
 

@@ -29,8 +29,8 @@ public readonly record struct EvolutionaryPathRelinkingResult<TSolution>(
 /// </remarks>
 public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
 { // Keep the implementation and owned state for EvolutionaryPathRelinkingProcedure within this type.
-    private readonly IPathRelinkingProcedure<TSolution> _pathRelinking;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
+    private readonly IPathRelinkingProcedure<TSolution> _pathRelinking; // Keep the path relinking as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates a generational evolutionary path-relinking procedure.</summary>
     public EvolutionaryPathRelinkingProcedure( // Creates a generational evolutionary path-relinking procedure.
@@ -70,7 +70,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             throw new ArgumentOutOfRangeException(nameof(maximumPathSteps)); // Stop this path and report the exception instead of returning a partial result.
         } // Continue into the operation only when the guard permits it.
 
-        pathRelinkingOptions.Validate();
+        pathRelinkingOptions.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (!pathRelinkingOptions.IsCanonicalGreedyForward && // Reject the invalid input or state before the remaining operation can use it.
             _pathRelinking is not IAdvancedPathRelinkingProcedure<TSolution>) // Require this additional condition before taking the guarded path.
@@ -154,7 +154,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                  firstIndex < populationCount - 1; // Keep this pass within the range ending at populationCount - 1.
                  firstIndex++) // Advance the first index before processing the next candidate.
             { // Process the current item selected by the firstIndex index.
-                population.GetAt(
+                population.GetAt( // Perform the get at operation before continuing with this path.
                     firstIndex, // Use the current first index for GetAt.
                     out TSolution first, // Receive the first produced by GetAt in this scope.
                     out double firstFitness); // Receive the first fitness produced by GetAt in this scope.
@@ -165,12 +165,12 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                 { // Process the current item selected by the secondIndex index.
                     cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-                    population.GetAt(
+                    population.GetAt( // Perform the get at operation before continuing with this path.
                         secondIndex, // Use the current second index for GetAt.
                         out TSolution second, // Receive the second produced by GetAt in this scope.
                         out double secondFitness); // Receive the second fitness produced by GetAt in this scope.
 
-                    pairRelinkings++;
+                    pairRelinkings++; // Advance the pair relinkings after processing the current value.
 
                     PathRelinkingProcedureResult<TSolution> relinkingResult;
 
@@ -203,9 +203,9 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     } // Finish the alternative path before continuing.
 
                     pathSteps += // Accumulate this contribution in the path steps.
-                        relinkingResult.PathSteps;
+                        relinkingResult.PathSteps; // Use this value for the path steps update.
                     candidateEvaluations += // Accumulate this contribution in the number of candidate objective calls.
-                        relinkingResult.CandidateEvaluations;
+                        relinkingResult.CandidateEvaluations; // Use this value for the candidate evaluations update.
 
                     if (relinkingResult.StoppingDecision.ShouldStop)
                     { // Honor the current stop decision before attempting more search work.
@@ -237,11 +237,11 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
                         offspringFitness = // Set the offspring fitness for later work on this path.
-                            localResult.Fitness;
+                            localResult.Fitness; // Use this value for the offspring fitness update.
                         acceptedLocalMoves += // Accumulate this contribution in the accepted local moves.
-                            localResult.AcceptedMoves;
+                            localResult.AcceptedMoves; // Use this value for the accepted local moves update.
 
-                        if (localResult.StoppingDecision.ShouldStop)
+                        if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
                         { // Honor the current stop decision before attempting more search work.
                             return new EvolutionaryPathRelinkingResult<TSolution>( // Package this path's result using EvolutionaryPathRelinkingResult<TSolution>.
                                 bestSolution, // Pass the best solution retained so far to EvolutionaryPathRelinkingResult<TSolution>.
@@ -263,7 +263,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                         bestSolution = // Update the best solution retained so far for the current search step.
                             solutionCloner.Clone(offspring); // Capture a copy for use independently of subsequent updates.
                         bestFitness = // Update the best objective recorded so far for the current search step.
-                            offspringFitness;
+                            offspringFitness; // Use this value for the best fitness update.
                     } // Keep the improvement update within the successful comparison branch.
 
                     if (nextPopulation.TryAddEvolutionary( // Use the predicate's outcome to decide whether to enter the guarded work.
@@ -271,7 +271,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                             offspringFitness, // Supply offspringFitness as input 2 to TryAddEvolutionary.
                             out _)) // Supply _ as input 3 to TryAddEvolutionary.
                     { // Keep the work that depends on this condition within the guarded path.
-                        elitePoolUpdates++;
+                        elitePoolUpdates++; // Advance the elite pool updates after processing the current value.
                     } // Rejoin the enclosing operation after handling this condition.
 
                     StoppingDecision stop = // Retain the stopping outcome for the current checkpoint.
@@ -309,7 +309,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
                     "EvolutionaryPathRelinkingNoAdmissibleOffspring"); // Supply the literal text used by CreateResult on this path.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            generationsCompleted++;
+            generationsCompleted++; // Advance the generations completed after processing the current value.
 
             if (!context.Problem.Sense.IsBetter( // Handle the case rejected by the predicate.
                     nextGenerationBest, // Supply nextGenerationBest as input 1 to IsBetter.
@@ -328,7 +328,7 @@ public sealed class EvolutionaryPathRelinkingProcedure<TSolution>
             } // Keep the improvement update within the successful comparison branch.
 
             population = // Update the parent population for the current search step.
-                nextPopulation;
+                nextPopulation; // Use this value for the population update.
         } // Finish the current indexed update before advancing generation.
 
         return CreateResult( // Return the result of the operation configured by the following arguments.

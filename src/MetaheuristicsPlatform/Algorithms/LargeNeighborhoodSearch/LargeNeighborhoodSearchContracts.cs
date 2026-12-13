@@ -50,7 +50,7 @@ public delegate TRemoved LargeNeighborhoodDestroyDelegate<TSolution,TRemoved>(
 public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved> :
     ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> // Provide the ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLargeNeighborhoodDestroyOperator within this type.
-    private readonly LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> _destroy;
+    private readonly LargeNeighborhoodDestroyDelegate<TSolution,TRemoved> _destroy; // Keep the destroy as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="destroy">Operator used to remove parts of a candidate solution.</param>
@@ -74,7 +74,7 @@ public sealed class DelegateLargeNeighborhoodDestroyOperator<TSolution,TRemoved>
         int destructionSize, // Number of components requested for removal.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _destroy(
+        _destroy( // Produce the result of Destroy from this expression.
             ref partialSolution, // Allow _destroy to update partialSolution in the caller's storage.
             destructionSize, // Use the current destruction size for _destroy.
             problem, // Pass the problem definition to _destroy.
@@ -92,7 +92,7 @@ public delegate void LargeNeighborhoodRepairDelegate<TSolution,TRemoved>(
 public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> :
     ILargeNeighborhoodRepairOperator<TSolution,TRemoved> // Provide the ILargeNeighborhoodRepairOperator<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLargeNeighborhoodRepairOperator within this type.
-    private readonly LargeNeighborhoodRepairDelegate<TSolution,TRemoved> _repair;
+    private readonly LargeNeighborhoodRepairDelegate<TSolution,TRemoved> _repair; // Keep the repair as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="repair">Operator that repairs or reconstructs a candidate.</param>
@@ -115,7 +115,7 @@ public sealed class DelegateLargeNeighborhoodRepairOperator<TSolution,TRemoved> 
         in TRemoved removedComponents, // Components removed during the preceding destruction.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _repair(
+        _repair( // Produce the result of Repair from this expression.
             ref partialSolution, // Allow _repair to update partialSolution in the caller's storage.
             in removedComponents, // Pass removedComponents by read-only reference to _repair.
             problem, // Pass the problem definition to _repair.

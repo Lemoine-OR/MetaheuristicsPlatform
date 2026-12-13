@@ -22,7 +22,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
             ids.Length, // Supply the expected value from the fixture's contract.
             ids.Distinct( // Read the observed result to compare against the expectation.
                     StringComparer.Ordinal) // Use StringComparer's ordinal as an input to Distinct.
-                .Count());
+                .Count()); // Read or invoke the count member on the value produced above.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -50,7 +50,7 @@ public sealed class MetaheuristicCatalogTests // Group the scenarios that exerci
     [Fact] // Run this scenario once with its fixed fixture.
     public void CompositionAlgorithmCanUseStableFactoryId() // Verify the scenario for composition algorithm can use stable factory id.
     { // Set up the input and exercise the contract under test.
-        MetaheuristicFactory.Register(
+        MetaheuristicFactory.Register( // Perform the register operation before continuing with this path.
             MetaheuristicAlgorithmIds.SimulatedAnnealing, // Use MetaheuristicAlgorithmIds's simulated annealing as an input to Register.
             static () => // Supply a callback that the enclosing operation invokes with its current input.
                 new DummyAlgorithm(),

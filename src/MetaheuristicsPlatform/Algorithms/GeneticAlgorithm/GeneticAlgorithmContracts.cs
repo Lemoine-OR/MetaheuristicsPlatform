@@ -147,7 +147,7 @@ public delegate TSolution GeneticMutationDelegate<TSolution>(
 public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     IGeneticPopulationInitializer<TSolution> // Provide the IGeneticPopulationInitializer<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticPopulationInitializer within this type.
-    private readonly GeneticPopulationInitializerDelegate<TSolution> _initializer;
+    private readonly GeneticPopulationInitializerDelegate<TSolution> _initializer; // Keep the initializer as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="initializer">Component or callback that supplies the initial population.</param>
@@ -167,7 +167,7 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
     public TSolution Create( // Produces a starting solution for the supplied problem.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _initializer(problem, random);
+        _initializer(problem, random); // Produce the result of Create from this expression.
 } // End the scope of the members that make up DelegateGeneticPopulationInitializer.
 
 /// <summary>Adapts a caller&apos;s selection delegate to the genetic parent-selection interface.</summary>
@@ -175,7 +175,7 @@ public sealed class DelegateGeneticPopulationInitializer<TSolution> :
 public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticParentSelectionMethod within this type.
-    private readonly GeneticParentSelectionDelegate<TSolution> _selection;
+    private readonly GeneticParentSelectionDelegate<TSolution> _selection; // Keep the selection as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="selection">Callback used to select a parent.</param>
@@ -197,7 +197,7 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
         IReadOnlyList<GeneticPopulationMember<TSolution>> population, // Population from which candidates may be selected.
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _selection(population, sense, random);
+        _selection(population, sense, random); // Produce the result of SelectParent from this expression.
 } // End the scope of the members that make up DelegateGeneticParentSelectionMethod.
 
 /// <summary>Adapts a caller&apos;s crossover delegate to the genetic crossover interface.</summary>
@@ -205,7 +205,7 @@ public sealed class DelegateGeneticParentSelectionMethod<TSolution> :
 public sealed class DelegateGeneticCrossoverMethod<TSolution> :
     IGeneticCrossoverMethod<TSolution> // Provide the IGeneticCrossoverMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticCrossoverMethod within this type.
-    private readonly GeneticCrossoverDelegate<TSolution> _crossover;
+    private readonly GeneticCrossoverDelegate<TSolution> _crossover; // Keep the crossover as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="crossover">Component or callback that combines parent solutions.</param>
@@ -229,7 +229,7 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
         TSolution secondParent, // Second parent supplied to crossover.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _crossover(
+        _crossover( // Produce the result of Crossover from this expression.
             firstParent, // Supply firstParent as input 1 to _crossover.
             secondParent, // Supply secondParent as input 2 to _crossover.
             problem, // Pass the problem definition to _crossover.
@@ -241,7 +241,7 @@ public sealed class DelegateGeneticCrossoverMethod<TSolution> :
 public sealed class DelegateGeneticMutationMethod<TSolution> :
     IGeneticMutationMethod<TSolution> // Provide the IGeneticMutationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateGeneticMutationMethod within this type.
-    private readonly GeneticMutationDelegate<TSolution> _mutation;
+    private readonly GeneticMutationDelegate<TSolution> _mutation; // Keep the mutation as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="mutation">Component or callback that generates a variation of a solution.</param>
@@ -263,7 +263,7 @@ public sealed class DelegateGeneticMutationMethod<TSolution> :
         TSolution solution, // Solution passed to the operation.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _mutation(
+        _mutation( // Produce the result of Mutate from this expression.
             solution, // Pass the solution representation to _mutation.
             problem, // Pass the problem definition to _mutation.
             random); // Pass the caller's random stream to _mutation.

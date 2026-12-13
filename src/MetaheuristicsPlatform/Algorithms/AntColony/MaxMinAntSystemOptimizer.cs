@@ -18,10 +18,10 @@ public sealed class MaxMinAntSystemOptimizer<
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for MaxMinAntSystemOptimizer within this type.
-    private readonly AntSystemConstructionEngine<
+    private readonly AntSystemConstructionEngine< // Keep the construction as state owned by this type.
         TSolution,TComponent,TPheromoneKey,TEnumerator> _construction; // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
-    private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
-    private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer;
+    private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy; // Keep the deposit policy as state owned by this type.
+    private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer; // Keep the pheromone key comparer as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="constructionModel">Problem-specific model used to construct candidate solutions.</param>
@@ -35,7 +35,7 @@ public sealed class MaxMinAntSystemOptimizer<
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of MaxMinAntSystemOptimizer.
         _construction = // Set the construction for later work on this path.
-            new AntSystemConstructionEngine<
+            new AntSystemConstructionEngine< // Use this value for the construction update.
                 TSolution,TComponent,TPheromoneKey,TEnumerator>( // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
                 constructionModel ??
                 throw new ArgumentNullException(nameof(constructionModel))); // Supply the fallback when the preferred value is unavailable.
@@ -158,7 +158,7 @@ public sealed class MaxMinAntSystemOptimizer<
                         parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                antsConstructed++;
+                antsConstructed++; // Advance the ants constructed after processing the current value.
                 constructionSteps += construction.ConstructionSteps; // Accumulate this contribution in the construction steps.
                 transitionEvaluations += construction.TransitionEvaluations; // Accumulate this contribution in the transition evaluations.
 
@@ -216,7 +216,7 @@ public sealed class MaxMinAntSystemOptimizer<
                     "MMAS completed a colony without a valid best solution."); // Supply this fixed value at argument 1 of InvalidOperationException.
             } // Continue into the operation only when the guard permits it.
 
-            pheromones.Evaporate();
+            pheromones.Evaporate(); // Perform the evaporate operation before continuing with this path.
 
             TSolution reinforcementSolution;
             IReadOnlyList<TPheromoneKey> reinforcementPath;
@@ -252,8 +252,8 @@ public sealed class MaxMinAntSystemOptimizer<
 
             foreach (TPheromoneKey key in reinforcementPath) // Process each key from the supplied sequence.
             { // Handle the current key from the input sequence.
-                pheromones.Deposit(key, deposit);
-                globalUpdates++;
+                pheromones.Deposit(key, deposit); // Perform the deposit operation before continuing with this path.
+                globalUpdates++; // Advance the global updates after processing the current value.
             } // Finish the current key before advancing the sequence.
 
             nonImproving = // Set the non improving for later work on this path.
@@ -265,7 +265,7 @@ public sealed class MaxMinAntSystemOptimizer<
                 nonImproving >= parameters.RestartAfterNonImprovingIterations)
             { // Keep the work that depends on this condition within the guarded path.
                 pheromones.Reset(); // Prepare state through Reset before consuming it.
-                restarts++;
+                restarts++; // Advance the restarts after processing the current value.
                 nonImproving = 0; // Set the non improving for later work on this path.
             } // Rejoin the enclosing operation after handling this condition.
 

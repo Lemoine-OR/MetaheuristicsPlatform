@@ -26,7 +26,7 @@ public sealed class SpeciesConservingGaOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    SpeciesConservingGaOptimizerReferences.Primary
+                    SpeciesConservingGaOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -95,7 +95,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-            MultimodalToolkit.PolynomialMutate(
+            MultimodalToolkit.PolynomialMutate( // Perform the polynomial mutate operation before continuing with this path.
                 child, // Supply child as input 1 to PolynomialMutate.
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.

@@ -37,19 +37,19 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             Name = "Self-Adaptive Differential Evolution", // Set the constructed object's name before using it.
             Acronym = "jDE", // Set the constructed object's acronym before using it.
             SolutionModel = // Set the constructed object's solution model before using it.
-                MetaheuristicSolutionModel.Population,
+                MetaheuristicSolutionModel.Population, // Use this value for the solution model update.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Evolutionary,
+                MetaheuristicFamily.Evolutionary, // Use this value for the families update.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
-                SearchSpaceKind.Continuous,
+                SearchSpaceKind.Continuous, // Use this value for the search spaces update.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    DeAdaptiveReferences.BrestEtAl2006
+                    DeAdaptiveReferences.BrestEtAl2006 // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -95,7 +95,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             options ?? // Provide the initial value for the runtime options.
             new OptimizationOptions(); // Supply the fallback when the preferred value is unavailable.
 
-        runtimeOptions.Validate();
+        runtimeOptions.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         int populationSize = // Keep the population size local to the operation that uses it below.
             parameters.PopulationSize; // Read the current population size into the local population size.
@@ -165,7 +165,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         functionEvaluations += // Charge the completed batch against the method's objective-evaluation counter.
-            populationSize;
+            populationSize; // Use this value for the function evaluations update.
 
         CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
             context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
@@ -219,7 +219,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             functionEvaluations += // Charge the completed batch against the method's objective-evaluation counter.
-                populationSize;
+                populationSize; // Use this value for the function evaluations update.
 
             CommitPopulationEvaluations( // Publish the evaluated fitness values to shared run accounting.
                 context, // Pass the context carrying run state and services to CommitPopulationEvaluations.
@@ -282,10 +282,10 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                     target); // Pass the target candidate index to GetParent.
 
             sumF += // Accumulate this contribution in the sum f.
-                values.DifferentialWeight;
+                values.DifferentialWeight; // Use this value for the sum f update.
 
             sumCr += // Accumulate this contribution in the sum cr.
-                values.CrossoverProbability;
+                values.CrossoverProbability; // Use this value for the sum cr update.
         } // Finish the current indexed update before advancing target.
 
         return new JdeIterationState( // Package this path's result using JdeIterationState.
@@ -317,7 +317,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         randomStreams.Get(target), // Use the value computed by Get as an input to Sample.
                         buffers.GetVector(target)); // Use the value computed by GetVector as an input to Sample.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End initialization after setting up the initial search state.
 
@@ -328,7 +328,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
         bool useTrialPopulation, // Receive the use trial population through the bool contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             buffers.PopulationSize, // Pass the configured population size to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             problem.EvaluationCharacteristics, // Use problem's evaluation characteristics as an input to ForCandidates.
@@ -350,18 +350,18 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
 
                     if (useTrialPopulation) // Use the use trial population flag to select this path.
                     { // Keep the work that requires this condition separate from its alternative.
-                        buffers.SetTrialFitness(
+                        buffers.SetTrialFitness( // Perform the set trial fitness operation before continuing with this path.
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
                     } // Finish the selected case before the common continuation.
                     else // Select the alternative path when the preceding guard does not hold.
                     { // Handle the complementary case after the preceding condition failed.
-                        buffers.SetFitness(
+                        buffers.SetFitness( // Write the objective into the fitness slot paired with this candidate.
                             target, // Supply the target candidate index to the evaluation operation.
                             fitness); // Supply the fitness data to the evaluation operation.
                     } // Finish the alternative path before continuing.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
@@ -387,13 +387,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         : buffers.GetVectorReadOnly(target)) // Use this alternative when the preceding condition fails.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-                context.RegisterOwnedExternalEvaluationSnapshot(
+                context.RegisterOwnedExternalEvaluationSnapshot( // Perform the register owned external evaluation snapshot operation before continuing with this path.
                     snapshot, // Supply snapshot as input 1 to RegisterOwnedExternalEvaluationSnapshot.
                     value); // Supply value as input 2 to RegisterOwnedExternalEvaluationSnapshot.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                context.RegisterExternalEvaluation(
+                context.RegisterExternalEvaluation( // Update run accounting for an objective that was evaluated outside the context's own evaluator.
                     value); // Supply value as input 1 to RegisterExternalEvaluation.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing target.
@@ -427,7 +427,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         randomStreams.Get( // Compute the caller's random stream using the operation and inputs below.
                             target); // Pass the target candidate index to Get.
 
-                    DeDistinctIndexSampler.Sample3(
+                    DeDistinctIndexSampler.Sample3( // Perform the sample3 operation before continuing with this path.
                         random, // Continue sampling from the stream supplied by the caller.
                         buffers.PopulationSize, // Use the configured population size when determining the next selection.
                         target, // Use the target candidate index when determining the next selection.
@@ -463,12 +463,12 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         double value = // Keep the value local to the operation that uses it below.
                             fromMutant // Resolve value using the condition that selects the appropriate value.
                                 ? buffers // Use this value when the preceding condition holds.
-                                        .GetVectorReadOnly(r1)[d] +
+                                        .GetVectorReadOnly(r1)[d] + // Read or invoke the get vector read only member on the value produced above.
                                     control.DifferentialWeight * // Use this value as a factor in the product.
                                     (buffers // Use this value as a factor in the product.
-                                            .GetVectorReadOnly(r2)[d] -
+                                            .GetVectorReadOnly(r2)[d] - // Read or invoke the get vector read only member on the value produced above.
                                      buffers // Subtract this value from the first term.
-                                            .GetVectorReadOnly(r3)[d])
+                                            .GetVectorReadOnly(r3)[d]) // Read or invoke the get vector read only member on the value produced above.
                                 : current[d]; // Use this alternative when the preceding condition fails.
 
                         trial[d] = // Write the indexed entry from the proposed trial representation into its indexed slot.
@@ -479,7 +479,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                                 parameters.BoundaryHandling); // Use the configured boundary handling for this operation.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the current indexed update before advancing target.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after BuildTrialPopulation completes.
 
@@ -598,15 +598,15 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                     } // Process only entries that survive this filter.
 
                     buffers
-                        .GetTrialVectorReadOnly(target)
-                        .CopyTo(
+                        .GetTrialVectorReadOnly(target) // Read or invoke the get trial vector read only member on the value produced above.
+                        .CopyTo( // Read or invoke the copy to member on the value produced above.
                             buffers.GetVector(target)); // Write the copied values into this destination while preserving source order.
 
-                    buffers.SetFitness(
+                    buffers.SetFitness( // Write the objective into the fitness slot paired with this candidate.
                         target, // Supply the target candidate index to the evaluation operation.
                         trialFitness); // Supply the proposed fitness to the evaluation operation.
 
-                    localAccepted++;
+                    localAccepted++; // Advance the local accepted after processing the current value.
                 } // Finish the current indexed update before advancing target.
 
                 if (localAccepted != 0) // Handle the case where the compared values differ.
@@ -615,7 +615,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizer :
                         ref accepted, // Allow Add to update accepted in the caller's storage.
                         localAccepted); // Supply localAccepted as input 2 to Add.
                 } // Rejoin the enclosing operation after handling this condition.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
         return accepted; // Pass the resulting accepted back to the caller.

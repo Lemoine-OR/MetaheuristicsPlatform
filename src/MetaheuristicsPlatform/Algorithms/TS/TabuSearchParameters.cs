@@ -93,7 +93,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     /// <summary>Resolves the policy used to determine how long a tabu registration lasts.</summary>
     /// <returns>The tenure policy for the search.</returns>
     public ITabuTenurePolicy CreateTenurePolicy() => // Resolves the policy used to determine how long a tabu registration lasts.
-        CustomTenurePolicy ??
+        CustomTenurePolicy ?? // Produce the result of CreateTenurePolicy from this expression.
         (TenurePolicyKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
             TabuTenurePolicyKind.Fixed => // Resolve the result for this explicit selection case.
@@ -108,7 +108,7 @@ public sealed class TabuSearchParameters : IMetaheuristicParameters
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
     /// <returns>The aspiration criterion for the search.</returns>
     public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
-        CustomAspirationCriterion ??
+        CustomAspirationCriterion ?? // Produce the result of CreateAspirationCriterion from this expression.
         (AspirationCriterionKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
             TabuAspirationCriterionKind.BestSoFar => // Resolve the result for this explicit selection case.

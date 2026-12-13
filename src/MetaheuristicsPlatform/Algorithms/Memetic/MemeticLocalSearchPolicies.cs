@@ -59,7 +59,7 @@ public sealed class EveryOffspringMemeticLocalSearchPolicy :
     public MemeticLocalSearchDecision Decide( // Computes the policy decision from the current state and run-owned random source.
         in MemeticLocalSearchCandidateContext context, // Search state used by this operation.
         IRandomSource random) => // Run-owned random source available to the operation.
-        new(true, 1.0);
+        new(true, 1.0); // Produce the result of Decide from this expression.
 } // End the scope of the members that make up EveryOffspringMemeticLocalSearchPolicy.
 
 /// <summary>

@@ -11,7 +11,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 public sealed class AttributeFrequencyMemory<TAttribute>
     where TAttribute : notnull // Require TAttribute to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AttributeFrequencyMemory within this type.
-    private readonly Dictionary<TAttribute, long> _frequency;
+    private readonly Dictionary<TAttribute, long> _frequency; // Keep the frequency as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>

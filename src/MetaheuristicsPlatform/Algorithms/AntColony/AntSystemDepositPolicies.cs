@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 public sealed class ConstantAntSystemDepositPolicy<TSolution> :
     IAntSystemDepositPolicy<TSolution> // Provide the IAntSystemDepositPolicy<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ConstantAntSystemDepositPolicy within this type.
-    private readonly double _deposit;
+    private readonly double _deposit; // Keep the deposit as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="deposit">Constant pheromone amount supplied by the policy.</param>
@@ -34,7 +34,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
         int antIndex, // Use the caller's ant index to scope this operation.
         int antCount, // Use the caller's ant count to scope this operation.
         IOptimizationProblem<TSolution> problem) => // Use the problem definition supplied by the caller.
-        _deposit;
+        _deposit; // Produce the result of GetDeposit from this expression.
 } // End the scope of the members that make up ConstantAntSystemDepositPolicy.
 
 /// <summary>
@@ -44,7 +44,7 @@ public sealed class ConstantAntSystemDepositPolicy<TSolution> :
 public sealed class PositiveInverseObjectiveAntSystemDepositPolicy<TSolution> :
     IAntSystemDepositPolicy<TSolution> // Provide the IAntSystemDepositPolicy<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for PositiveInverseObjectiveAntSystemDepositPolicy within this type.
-    private readonly double _q;
+    private readonly double _q; // Keep the q as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="q">Numerator used in the inverse-objective deposit.</param>

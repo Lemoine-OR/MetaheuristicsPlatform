@@ -25,7 +25,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
-                                new ValueSolution(
+                                new ValueSolution( // Use this value for the solution update.
                                     solution.Value + 2); // Pass the sum of these contributions to ValueSolution.
 
                             return true; // Report the affirmative outcome for this path.
@@ -37,7 +37,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
-                                new ValueSolution(
+                                new ValueSolution( // Use this value for the solution update.
                                     solution.Value * 3); // Use the scaled result as input 1 to ValueSolution.
 
                             return true; // Report the affirmative outcome for this path.
@@ -66,7 +66,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
             static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 solution = // Update the solution representation for the current search step.
-                    new ValueSolution(
+                    new ValueSolution( // Use this value for the solution update.
                         solution.Value + 1); // Pass the sum of these contributions to ValueSolution.
 
                 return true; // Report the affirmative outcome for this path.
@@ -97,7 +97,7 @@ public sealed class EvaluationPipelineValueTypeTests // Group the scenarios that
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             solution = // Update the solution representation for the current search step.
-                                new ReferenceSolution(
+                                new ReferenceSolution( // Use this value for the solution update.
                                     solution.Value + 10); // Pass the sum of these contributions to ReferenceSolution.
 
                             return true; // Report the affirmative outcome for this path.

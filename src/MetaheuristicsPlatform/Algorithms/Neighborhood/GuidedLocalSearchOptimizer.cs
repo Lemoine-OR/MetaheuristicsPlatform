@@ -25,20 +25,20 @@ public sealed class GuidedLocalSearchOptimizer<
     where TFeature : notnull // Require TFeature to satisfy the operations used by this generic implementation.
     where TFeatureEnumerator : struct, IGuidedLocalSearchFeatureEnumerator<TFeature> // Require TFeatureEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for GuidedLocalSearchOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
-    private readonly IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> _neighborhood;
-    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
-    private readonly IGuidedLocalSearchFeatureModel<
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
+    private readonly IEnumeratedNeighborhood<TSolution, TMove, TMoveEnumerator> _neighborhood; // Keep the neighborhood as state owned by this type.
+    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator; // Keep the move operator as state owned by this type.
+    private readonly IGuidedLocalSearchFeatureModel< // Keep the feature model as state owned by this type.
         TSolution, // Bind IGuidedLocalSearchFeatureModel's generic slot 1 to TSolution.
         TFeature, // Bind IGuidedLocalSearchFeatureModel's generic slot 2 to TFeature.
         TFeatureEnumerator> _featureModel; // Bind IGuidedLocalSearchFeatureModel's generic slot 3 to TFeatureEnumerator.
-    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _objectiveDeltaEvaluator;
-    private readonly IGuidedLocalSearchPenaltyDeltaEvaluator<
+    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _objectiveDeltaEvaluator; // Keep the objective delta evaluator as state owned by this type.
+    private readonly IGuidedLocalSearchPenaltyDeltaEvaluator< // Keep the penalty delta evaluator as state owned by this type.
         TSolution, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 1 to TSolution.
         TMove, // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 2 to TMove.
         TFeature>? _penaltyDeltaEvaluator; // Bind IGuidedLocalSearchPenaltyDeltaEvaluator's generic slot 3 to TFeature.
-    private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability;
-    private readonly IEqualityComparer<TFeature>? _featureComparer;
+    private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability; // Keep the move applicability as state owned by this type.
+    private readonly IEqualityComparer<TFeature>? _featureComparer; // Keep the feature comparer as state owned by this type.
 
     /// <summary>Creates a canonical generic Guided Local Search optimizer.</summary>
     public GuidedLocalSearchOptimizer( // Creates a canonical generic Guided Local Search optimizer.
@@ -91,8 +91,8 @@ public sealed class GuidedLocalSearchOptimizer<
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            GuidedLocalSearchReferences.TsangVoudouris1997,
-            GuidedLocalSearchReferences.VoudourisTsang1999
+            GuidedLocalSearchReferences.TsangVoudouris1997, // Set entry 0 in the ordered data supplied by this initializer.
+            GuidedLocalSearchReferences.VoudourisTsang1999 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -359,19 +359,19 @@ public sealed class GuidedLocalSearchOptimizer<
                     _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
                     TSolution snapshot;
-                    try
+                    try // Run the operation under its associated recovery or cleanup policy.
                     { // Protect this work with the cleanup that follows.
                         snapshot = solutionCloner.Clone(solution); // Replace the snapshot with the value returned by Clone.
                     } // Leave the protected operation through its cleanup path.
-                    finally
+                    finally // Run this cleanup on both normal exit and exceptional exit.
                     { // Enter the cleanup path on both normal and exceptional exit.
-                        _moveOperator.Undo(
+                        _moveOperator.Undo( // Perform the undo operation before continuing with this path.
                             ref solution, // Pass the solution representation to Undo.
                             in move, // Pass the existing move by read-only reference without copying its representation.
                             in snapshotUndo); // Pass snapshotUndo by read-only reference to Undo.
                     } // Complete cleanup before control leaves the protected operation.
 
-                    context.PromoteOwnedExternalProbeSnapshot(
+                    context.PromoteOwnedExternalProbeSnapshot( // Perform the promote owned external probe snapshot operation before continuing with this path.
                         snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                         candidateObjective, // Pass the proposed candidate objective to PromoteOwnedExternalProbeSnapshot.
                         evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.
@@ -446,7 +446,7 @@ public sealed class GuidedLocalSearchOptimizer<
             currentObjective = selectedObjective; // Update the incumbent objective for the current search step.
             currentPenaltySum = selectedPenaltySum; // Set the current penalty sum for later work on this path.
             acceptedMoves++; // Advance the accepted-move count after accounting for the current item.
-            acceptedInPhase++;
+            acceptedInPhase++; // Advance the accepted in phase after processing the current value.
 
             var state = CreateState( // Compute the current algorithm state once for the operations that follow.
                 penaltyUpdates, // Carry the computed penalty updates into CreateState.
@@ -520,7 +520,7 @@ public sealed class GuidedLocalSearchOptimizer<
             _moveOperator.CaptureUndo(in solution, in move); // Use the result of CaptureUndo as the undo for subsequent work.
         _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
-        try
+        try // Run the operation under its associated recovery or cleanup policy.
         { // Protect this work with the cleanup that follows.
             if (!hasObjective) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
@@ -535,9 +535,9 @@ public sealed class GuidedLocalSearchOptimizer<
 
             return (candidateObjective, candidatePenaltySum);
         } // Leave the protected operation through its cleanup path.
-        finally
+        finally // Run this cleanup on both normal exit and exceptional exit.
         { // Enter the cleanup path on both normal and exceptional exit.
-            _moveOperator.Undo(
+            _moveOperator.Undo( // Perform the undo operation before continuing with this path.
                 ref solution, // Pass the solution representation to Undo.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 in undo); // Pass undo by read-only reference to Undo.

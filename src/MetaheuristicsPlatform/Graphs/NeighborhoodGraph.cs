@@ -6,8 +6,8 @@ namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the Meta
 /// </summary>
 public sealed class NeighborhoodGraph
 { // Keep the implementation and owned state for NeighborhoodGraph within this type.
-    private readonly int[] _offsets;
-    private readonly int[] _neighbors;
+    private readonly int[] _offsets; // Keep the offsets as state owned by this type.
+    private readonly int[] _neighbors; // Keep the neighbors as state owned by this type.
 
     internal NeighborhoodGraph(
         int nodeCount, // Use the caller's node count to scope this operation.
@@ -40,7 +40,7 @@ public sealed class NeighborhoodGraph
     /// <summary>Gets the sorted neighborhood of one vertex.</summary>
     public ReadOnlySpan<int> GetNeighbors(int node) // Gets the sorted neighborhood of one vertex.
     { // Resolve the requested value from the available inputs and state.
-        ValidateNode(node);
+        ValidateNode(node); // Check the preconditions enforced by ValidateNode before continuing.
         int start = _offsets[node]; // Keep the start local to the operation that uses it below.
         int length = _offsets[node + 1] - start; // Keep the length local to the operation that uses it below.
         return _neighbors.AsSpan(start, length); // Return the result produced by AsSpan directly to the caller.
@@ -49,15 +49,15 @@ public sealed class NeighborhoodGraph
     /// <summary>Gets the stored neighbor count, including self when present.</summary>
     public int GetNeighborCount(int node) // Gets the stored neighbor count, including self when present.
     { // Resolve the requested value from the available inputs and state.
-        ValidateNode(node);
+        ValidateNode(node); // Check the preconditions enforced by ValidateNode before continuing.
         return _offsets[node + 1] - _offsets[node]; // Return the computed value without retaining local intermediate state.
     } // End the lookup after resolving the requested value or its failure path.
 
     /// <summary>Returns whether an undirected edge exists.</summary>
     public bool ContainsEdge(int from, int to) // Returns whether an undirected edge exists.
     { // Prepare the local state needed to produce the result of ContainsEdge.
-        ValidateNode(from);
-        ValidateNode(to);
+        ValidateNode(from); // Check the preconditions enforced by ValidateNode before continuing.
+        ValidateNode(to); // Check the preconditions enforced by ValidateNode before continuing.
 
         ReadOnlySpan<int> neighbors = GetNeighbors(from); // Keep the neighbors local to the operation that uses it below.
         int low = 0; // Keep the low local to the operation that uses it below.

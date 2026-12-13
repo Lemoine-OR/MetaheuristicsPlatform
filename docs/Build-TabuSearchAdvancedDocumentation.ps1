@@ -20,8 +20,8 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $path, # Supply the already resolved file path to the read operation.
-        $content,
-        (New-Object System.Text.UTF8Encoding($false)))
+        $content, # Pass this argument to WriteAllText as part of the current transformation.
+        (New-Object System.Text.UTF8Encoding($false))) # Pass this argument to WriteAllText as part of the current transformation.
 } # Finish writing the generated text before continuing with downstream checks.
 
 function Get-OptionalPropertyString(
@@ -63,9 +63,9 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "ts-memory-control-catalog.json") <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -76,7 +76,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         if ([string]$entry.availability -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             "reviewed composite"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -87,7 +87,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         if ([string]::IsNullOrWhiteSpace($doiValue)) { # Choose this path based on whether the required text is present.
             ""
         } # Complete the actions selected by whether the required text is present.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             "<br><strong>DOI:</strong> <code>$(Html $doiValue)</code>"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -98,13 +98,13 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         switch ($formulaMode) { # Compute the value assigned to the formula block.
             "math" {
                 '<div class="math">\[' + # Supply this markup fragment to the generated document.
-                (Html ([string]$entry.formula)) +
-                '\]</div>'
+                (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
+                '\]</div>' # Add this contribution to the accumulated value or output.
             } # Finish producing the outcome of this selected case.
 
             "prose" {
                 '<div class="formula-note"><strong>Scientific model:</strong> ' + # Supply this markup fragment to the generated document.
-                (Html ([string]$entry.formula)) +
+                (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
                 '</div>' # Supply this markup fragment to the generated document.
             } # Finish producing the outcome of this selected case.
 
@@ -211,10 +211,10 @@ if ($homeContent.Contains($componentsGridMarker)) { # Choose this path based on 
 
     $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Insert( # Compute the value assigned to the home content.
-            $insertAt,
-            "`n" + $homeSection)
+            $insertAt, # Pass this argument to Insert as part of the current transformation.
+            "`n" + $homeSection) # Pass this argument to Insert as part of the current transformation.
 } # Complete the actions selected by the expected content check.
-else {
+else { # Use the fallback path when none of the preceding conditions holds.
     if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced documentation: unable to inject component panel." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -229,7 +229,7 @@ $homeSection
     $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Replace( # Compute the value assigned to the home content.
             "</main>", # Supply this markup fragment to the generated document.
-            $newComponents + "`n</main>")
+            $newComponents + "`n</main>") # Pass this argument to Replace as part of the current transformation.
 } # Finish the condition-dependent work before resuming the surrounding operation.
 
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
@@ -263,7 +263,7 @@ foreach ($algorithmPageName in @(
     $algorithmContent = # Retain the algorithm content for rendering or validation.
         $algorithmContent.Replace( # Compute the value assigned to the algorithm content.
             "</main>", # Supply this markup fragment to the generated document.
-            $section + "`n</main>")
+            $section + "`n</main>") # Pass this argument to Replace as part of the current transformation.
 
     Write-Utf8 $algorithmPath $algorithmContent # Write the prepared text using the agreed UTF-8 encoding.
 } # Finish the per-entry work before advancing the enumeration.

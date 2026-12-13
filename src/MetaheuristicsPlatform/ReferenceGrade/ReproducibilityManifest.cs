@@ -24,19 +24,19 @@ public sealed record ReproducibilityManifest(
     /// <summary>Checks that the reproducibility manifest contains consistent run metadata.</summary>
     public void Validate() // Checks that the reproducibility manifest contains consistent run metadata.
     { // Check the preconditions handled by Validate.
-        Require(AlgorithmId, nameof(AlgorithmId));
-        Require(LibraryVersion, nameof(LibraryVersion));
-        Require(ParameterFingerprint, nameof(ParameterFingerprint));
-        Require(DatasetFingerprint, nameof(DatasetFingerprint));
-        Require(ProvenanceFingerprint, nameof(ProvenanceFingerprint));
-        Require(RuntimeId, nameof(RuntimeId));
+        Require(AlgorithmId, nameof(AlgorithmId)); // Enforce the constraint checked by Require before using the value below.
+        Require(LibraryVersion, nameof(LibraryVersion)); // Enforce the constraint checked by Require before using the value below.
+        Require(ParameterFingerprint, nameof(ParameterFingerprint)); // Enforce the constraint checked by Require before using the value below.
+        Require(DatasetFingerprint, nameof(DatasetFingerprint)); // Enforce the constraint checked by Require before using the value below.
+        Require(ProvenanceFingerprint, nameof(ProvenanceFingerprint)); // Enforce the constraint checked by Require before using the value below.
+        Require(RuntimeId, nameof(RuntimeId)); // Enforce the constraint checked by Require before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
     /// <summary>Derives a fingerprint from the manifest&apos;s canonical representation.</summary>
     /// <returns>The fingerprint of the reproducibility manifest.</returns>
     public string CanonicalFingerprint() // Derives a fingerprint from the manifest's canonical representation.
     { // Prepare the local state needed to produce the result of CanonicalFingerprint.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         var canonical = new SortedDictionary<string, string>(StringComparer.Ordinal) // Keep the canonical local to the operation that uses it below.
         { // Supply the configuration values before the constructed object is used.
@@ -54,7 +54,7 @@ public sealed record ReproducibilityManifest(
 
         return Convert.ToHexString( // Return the result of the operation configured by the following arguments.
                 SHA256.HashData(payload)) // Use the value computed by HashData as an input to ToHexString.
-            .ToLowerInvariant();
+            .ToLowerInvariant(); // Read or invoke the to lower invariant member on the value produced above.
     } // End CanonicalFingerprint after resolving its result or failure path.
 
     private static void Require(string value, string name)

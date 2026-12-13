@@ -56,7 +56,7 @@ public static class EvaluationExecutor
         if (!parallel) // Handle the case rejected by the predicate.
         { // Keep the work that depends on this condition within the guarded path.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            action(0, candidateCount);
+            action(0, candidateCount); // Perform the action operation before continuing with this path.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -64,9 +64,9 @@ public static class EvaluationExecutor
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 CancellationToken = // Set the constructed object's cancellation token before using it.
-                    cancellationToken,
+                    cancellationToken, // Use this value for the cancellation token update.
                 MaxDegreeOfParallelism = // Set the constructed object's max degree of parallelism before using it.
-                    options.MaxDegreeOfParallelism
+                    options.MaxDegreeOfParallelism // Use this value for the max degree of parallelism update.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         bool fineGrained = // Keep the fine grained local to the operation that uses it below.
@@ -80,7 +80,7 @@ public static class EvaluationExecutor
         { // Keep the work that depends on this condition within the guarded path.
             // Heavy/heterogeneous work: scheduling overhead is dominated by
             // evaluation cost; one-candidate work items improve load balance.
-            Parallel.For(
+            Parallel.For( // Perform the for operation before continuing with this path.
                 0, // Use this fixed numeric input at argument 1 of For.
                 candidateCount, // Use the current candidate count for For.
                 parallelOptions, // Supply parallelOptions as input 3 to For.
@@ -122,7 +122,7 @@ public static class EvaluationExecutor
                 rangeSize - 1) / // Include the range size in the accumulated sum.
             rangeSize; // Use this denominator to scale the numerator.
 
-        Parallel.For(
+        Parallel.For( // Perform the for operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of For.
             actualRangeCount, // Use the current actual range count for For.
             parallelOptions, // Supply parallelOptions as input 3 to For.
@@ -137,7 +137,7 @@ public static class EvaluationExecutor
                         candidateCount, // Use this as the first value in the min comparison.
                         start + rangeSize); // Compare against this second value before choosing the min.
 
-                action(start, end);
+                action(start, end); // Perform the action operation before continuing with this path.
             }); // Finish supplying the callback before returning from the enclosing call.
     } // Return control to the caller after ForCandidates completes.
 } // End the scope of the members that make up EvaluationExecutor.

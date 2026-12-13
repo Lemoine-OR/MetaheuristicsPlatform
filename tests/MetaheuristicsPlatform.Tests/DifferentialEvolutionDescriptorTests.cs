@@ -10,7 +10,7 @@ public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios 
     { // Set up the input and exercise the contract under test.
         var descriptor = // Keep the descriptor local to the operation that uses it below.
             new DifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
-                .Descriptor;
+                .Descriptor; // Read or invoke the descriptor member on the value produced above.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicSolutionModel.Population, // Supply the expected value from the fixture's contract.
@@ -34,7 +34,7 @@ public sealed class DifferentialEvolutionDescriptorTests // Group the scenarios 
     { // Set up the input and exercise the contract under test.
         var descriptor = // Keep the descriptor local to the operation that uses it below.
             new DifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
-                .Descriptor;
+                .Descriptor; // Read or invoke the descriptor member on the value produced above.
 
         Assert.Contains( // Require the collection or text to contain the expected evidence.
             descriptor.References, // Supply the value or collection used by this containment assertion.

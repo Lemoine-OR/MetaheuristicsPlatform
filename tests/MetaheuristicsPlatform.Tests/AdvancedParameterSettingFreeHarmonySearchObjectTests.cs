@@ -73,7 +73,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectTests // Grou
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             AdvancedParameterSettingFreeHarmonySearchObjectParameters // Read the observed result to compare against the expectation.
-                .GetPitchAdjustmentRate(
+                .GetPitchAdjustmentRate( // Read or invoke the get pitch adjustment rate member on the value produced above.
                     hmcr, // Supply hmcr as input 1 to GetPitchAdjustmentRate.
                     32), // Use this fixed numeric input at argument 2 of GetPitchAdjustmentRate.
             12); // Use this fixed numeric input at argument 3 of Equal.

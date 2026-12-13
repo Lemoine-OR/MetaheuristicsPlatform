@@ -64,7 +64,7 @@ public static class OptimizationSenseExtensions
     /// <returns>Positive infinity for minimization or negative infinity for maximization.</returns>
     /// <exception cref="ArgumentOutOfRangeException">The sense is unsupported.</exception>
     public static double WorstValue(this OptimizationSense sense) => // Gets the worst possible initial best value for the specified sense.
-        sense switch
+        sense switch // Produce the result of WorstValue from this expression.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => double.PositiveInfinity, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => double.NegativeInfinity, // Supply the result associated with this explicit selector value.

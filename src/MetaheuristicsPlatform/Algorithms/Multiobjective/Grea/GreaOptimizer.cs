@@ -68,7 +68,7 @@ public sealed class GreaOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            AssignGridFitness(
+            AssignGridFitness( // Perform the assign grid fitness operation before continuing with this path.
                 population, // Supply the parent population to the evaluation operation.
                 parameters.GridDivisions, // Use the configured grid divisions for this operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
@@ -100,7 +100,7 @@ public sealed class GreaOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -197,7 +197,7 @@ public sealed class GreaOptimizer :
                     population[i], // Pass the selected entry from population to NormalizeObjectives.
                     population, // Pass the parent population to NormalizeObjectives.
                     senses) // Pass the directions for the objective coordinates to NormalizeObjectives.
-                .Sum();
+                .Sum(); // Read or invoke the sum member on the value produced above.
 
             population[i].Fitness = // Update the fitness on the existing instance.
                 gridRanks[i] + // Include this value in the accumulated sum.
@@ -220,11 +220,11 @@ public sealed class GreaOptimizer :
                 .Select(MultiobjectiveToolkit.Clone) // Project each input entry to the form consumed by the next stage.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
-        MultiobjectiveToolkit.SortFronts(
+        MultiobjectiveToolkit.SortFronts( // Perform the sort fronts operation before continuing with this path.
             working, // Supply working as input 1 to SortFronts.
             senses); // Pass the directions for the objective coordinates to SortFronts.
 
-        AssignGridFitness(
+        AssignGridFitness( // Perform the assign grid fitness operation before continuing with this path.
             working, // Supply working as input 1 to AssignGridFitness.
             divisions, // Supply divisions as input 2 to AssignGridFitness.
             senses); // Supply the directions for the objective coordinates to the evaluation operation.

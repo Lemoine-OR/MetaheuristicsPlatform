@@ -9,7 +9,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         int[] visits = new int[100]; // Keep the visits local to the operation that uses it below.
 
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             100, // Use this fixed numeric input at argument 1 of ForCandidates.
             10, // Use this fixed numeric input at argument 2 of ForCandidates.
             new EvaluationCharacteristics( // Construct the value consumed as input 3 to ForCandidates.
@@ -19,7 +19,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                    EvaluationExecutionMode.Sequential
+                    EvaluationExecutionMode.Sequential // Use this value for the mode update.
             }, // Keep the completed fixture settings together as one input.
             (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
@@ -41,7 +41,7 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
     { // Set up the input and exercise the contract under test.
         int[] visits = new int[100]; // Keep the visits local to the operation that uses it below.
 
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             100, // Use this fixed numeric input at argument 1 of ForCandidates.
             1, // Use this fixed numeric input at argument 2 of ForCandidates.
             new EvaluationCharacteristics( // Construct the value consumed as input 3 to ForCandidates.
@@ -51,14 +51,14 @@ public sealed class EvaluationExecutorTests // Group the scenarios that exercise
             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                    EvaluationExecutionMode.Parallel,
+                    EvaluationExecutionMode.Parallel, // Use this value for the mode update.
                 MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
             (start, end) => // Supply a callback that the enclosing operation invokes with its current input.
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++) // Process the indexed range using i to select the current entry.
                 { // Process the current item selected by the i index.
-                    Interlocked.Increment(
+                    Interlocked.Increment( // Account for this event atomically across concurrent workers.
                         ref visits[i]); // Pass the selected entry from visits to Increment.
                 } // Finish the current indexed update before advancing i.
             }, // Finish the fixture input before running or checking the operation.

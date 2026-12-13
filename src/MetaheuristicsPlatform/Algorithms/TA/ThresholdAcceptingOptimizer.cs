@@ -29,19 +29,19 @@ public sealed class ThresholdAcceptingOptimizer<
         TSolution, // Bind IMetaheuristic's generic slot 1 to TSolution.
         ThresholdAcceptingParameters> // Bind IMetaheuristic's generic slot 2 to ThresholdAcceptingParameters.
 { // Keep the implementation and owned state for ThresholdAcceptingOptimizer within this type.
-    private readonly IThresholdAcceptingInitialSolutionGenerator<TSolution>
+    private readonly IThresholdAcceptingInitialSolutionGenerator<TSolution> // Keep the initial solution generator as state owned by this type.
         _initialSolutionGenerator;
 
-    private readonly IStochasticNeighborhood<
+    private readonly IStochasticNeighborhood< // Keep the neighborhood as state owned by this type.
         TSolution, // Bind IStochasticNeighborhood's generic slot 1 to TSolution.
         TMove> _neighborhood; // Bind IStochasticNeighborhood's generic slot 2 to TMove.
 
-    private readonly IReversibleMoveOperator<
+    private readonly IReversibleMoveOperator< // Keep the move operator as state owned by this type.
         TSolution, // Bind IReversibleMoveOperator's generic slot 1 to TSolution.
         TMove, // Bind IReversibleMoveOperator's generic slot 2 to TMove.
         TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
-    private readonly IMoveObjectiveDeltaEvaluator<
+    private readonly IMoveObjectiveDeltaEvaluator< // Keep the delta evaluator as state owned by this type.
         TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
         TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
@@ -80,7 +80,7 @@ public sealed class ThresholdAcceptingOptimizer<
                 nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator = // Set the delta evaluator for later work on this path.
-            deltaEvaluator;
+            deltaEvaluator; // Use this value for the delta evaluator update.
     } // Complete ThresholdAcceptingOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -88,13 +88,13 @@ public sealed class ThresholdAcceptingOptimizer<
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = // Set the id for later work on this path.
-                "threshold-accepting-dueck-scheuer-1990",
+                "threshold-accepting-dueck-scheuer-1990", // Use this value for the id update.
             Name = // Set the constructed object's name before using it.
-                "Threshold Accepting",
+                "Threshold Accepting", // Use this value for the name update.
             Acronym = // Set the constructed object's acronym before using it.
-                "TA",
+                "TA", // Use this value for the acronym update.
             SolutionModel = // Set the constructed object's solution model before using it.
-                MetaheuristicSolutionModel.SingleSolution,
+                MetaheuristicSolutionModel.SingleSolution, // Use this value for the solution model update.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased | // Compute the next families from the following expression.
                 MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
@@ -109,11 +109,11 @@ public sealed class ThresholdAcceptingOptimizer<
                 SearchSpaceKind.Combinatorial | // Include this representation in the descriptor's supported-space mask.
                 SearchSpaceKind.Mixed, // Include mixed variable representations in the supported-space mask.
             IsStochastic = // Set the constructed object's is stochastic before using it.
-                true,
+                true, // Use this value for the is stochastic update.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                ThresholdAcceptingReferences.DueckScheuer1990,
-                ThresholdAcceptingReferences.WinkerFang1997
+                ThresholdAcceptingReferences.DueckScheuer1990, // Include this entry in the order expected by the collection's consumer.
+                ThresholdAcceptingReferences.WinkerFang1997 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -274,7 +274,7 @@ public sealed class ThresholdAcceptingOptimizer<
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     out TMove move)) // Receive the move produced by TrySampleMove in this scope.
             { // Keep the work that depends on this condition within the guarded path.
-                consecutiveSamplingFailures++;
+                consecutiveSamplingFailures++; // Advance the consecutive sampling failures after processing the current value.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState( // Use the result of CreateState to refresh the state.
@@ -315,7 +315,7 @@ public sealed class ThresholdAcceptingOptimizer<
             consecutiveSamplingFailures = 0; // Set the consecutive sampling failures for later work on this path.
             transitionIndex++; // Advance the transition index before processing the next candidate.
 
-            acceptancePolicy.SetThreshold(
+            acceptancePolicy.SetThreshold( // Perform the set threshold operation before continuing with this path.
                 threshold); // Pass the decision threshold to SetThreshold.
 
             TrajectoryStepResult step = // Compute the size of the proposed update once for the operations that follow.
@@ -329,24 +329,24 @@ public sealed class ThresholdAcceptingOptimizer<
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
+            TrajectoryStepEvaluationAccounting.RegisterVisitedStep( // Perform the register visited step operation before continuing with this path.
                 context, // Pass the context carrying run state and services to RegisterVisitedStep.
                 solutionCloner, // Pass the solution snapshot policy to RegisterVisitedStep.
                 in solution, // Pass the solution representation to RegisterVisitedStep.
                 in step); // Pass the size of the proposed update to RegisterVisitedStep.
 
             currentObjective = // Update the incumbent objective for the current search step.
-                step.ResultingObjective;
+                step.ResultingObjective; // Use this value for the current objective update.
 
             statistics.Record( // Run Record at this point so subsequent work observes the recorded state.
                 in step); // Pass the size of the proposed update to Record.
 
-            transitionsInLevel++;
+            transitionsInLevel++; // Advance the transitions in level after processing the current value.
 
             if (transitionsInLevel >= // Enter this case when the value reaches the upper side of the comparison boundary.
                 parameters.TransitionsPerThresholdLevel) // Use this value on the right side of the range comparison.
             { // Keep the work that depends on this condition within the guarded path.
-                thresholdLevel++;
+                thresholdLevel++; // Advance the threshold level after processing the current value.
 
                 var scheduleContext = // Keep the schedule context local to the operation that uses it below.
                     new ThresholdAcceptingScheduleContext( // Construct the value used for schedule context before invoking its consumers.

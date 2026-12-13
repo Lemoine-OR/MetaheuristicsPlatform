@@ -68,7 +68,7 @@ public sealed class KneaOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            AssignKneeFitness(
+            AssignKneeFitness( // Perform the assign knee fitness operation before continuing with this path.
                 population, // Supply the parent population to the evaluation operation.
                 parameters.KneeNeighbors, // Use the configured knee neighbors for this operation.
                 parameters.KneePreference, // Use the configured knee preference for this operation.
@@ -101,7 +101,7 @@ public sealed class KneaOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -163,7 +163,7 @@ public sealed class KneaOptimizer :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
-            AssignKneeFitness(
+            AssignKneeFitness( // Perform the assign knee fitness operation before continuing with this path.
                 front, // Supply front as input 1 to AssignKneeFitness.
                 neighbors, // Supply neighbors as input 2 to AssignKneeFitness.
                 preference, // Supply preference as input 3 to AssignKneeFitness.
@@ -172,7 +172,7 @@ public sealed class KneaOptimizer :
             selected.AddRange( // Append the supplied group of entries in one operation.
                 front // Use the value computed by Take as an input to AddRange.
                     .OrderBy(candidate => candidate.Fitness) // Apply the stated ordering key to the sequence.
-                    .ThenByDescending(candidate => candidate.Crowding)
+                    .ThenByDescending(candidate => candidate.Crowding) // Read or invoke the then by descending member on the value produced above.
                     .Take(size - selected.Count)); // Restrict the sequence to the requested number of leading entries.
 
             break;
@@ -189,7 +189,7 @@ public sealed class KneaOptimizer :
         double preference, // Receive the preference through the double contract.
         IReadOnlyList<OptimizationSense> senses) // Carry one optimization direction per objective coordinate.
     { // Limit intermediate state for AssignKneeFitness to the current operation.
-        MultiobjectiveToolkit.SortFronts(
+        MultiobjectiveToolkit.SortFronts( // Perform the sort fronts operation before continuing with this path.
             candidates, // Supply candidates as input 1 to SortFronts.
             senses); // Pass the directions for the objective coordinates to SortFronts.
 

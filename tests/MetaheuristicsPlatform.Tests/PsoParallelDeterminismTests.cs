@@ -40,7 +40,7 @@ public sealed class PsoParallelDeterminismTests // Group the scenarios that exer
         double[] result = // Keep the result local to the operation that uses it below.
             new double[swarmSize]; // Reserve the ordered storage for result before its entries are used.
 
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             swarmSize, // Pass the number of particles in the swarm to ForParticles.
             dimension, // Pass the number of decision coordinates to ForParticles.
             new PsoExecutionOptions // Construct the value consumed as input 3 to ForParticles.

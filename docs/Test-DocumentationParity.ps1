@@ -221,9 +221,9 @@ if ($algorithms.Count -lt 155) { # Check the number of matching entries before u
 } # Continue only with the expected number of matches.
 
 $requiredFields = @( # Set the required fields for the operations that follow.
-    "id","name","class","category","kind","family","time","space",
-    "applicability","sourcePath","publication","doi","implementation",
-    "page","problem","update","assumptions","convergence","factoryMode"
+    "id","name","class","category","kind","family","time","space", # Keep this text entry in the order expected by its consumer.
+    "applicability","sourcePath","publication","doi","implementation", # Keep this text entry in the order expected by its consumer.
+    "page","problem","update","assumptions","convergence","factoryMode" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 $ids = @{} # Set the ids for the operations that follow.
@@ -297,13 +297,13 @@ foreach ($family in $families) { # Process the current scientific family before 
 
     $familyLines = # Set the family lines for the operations that follow.
         [System.IO.File]::ReadAllLines( # Compute the value assigned to the family lines.
-            $familyPath,
+            $familyPath, # Pass this argument to ReadAllLines as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     foreach ($familyLine in $familyLines) { # Handle each entry in the supplied collection before moving to the next one.
         $subpageCount = # Keep the count for the later report or validation condition.
             [regex]::Matches( # Compute the value assigned to the subpage count.
-                [string]$familyLine,
+                [string]$familyLine, # Pass this argument to Matches as part of the current transformation.
                 [regex]::Escape("@subpage")).Count # Run the Escape operation using the supplied arguments.
 
         if ($subpageCount -gt 1) { # Check the stated validation precondition.
@@ -318,8 +318,8 @@ $requiredRepoFiles = @( # Collect the required repo files for the next processin
     "CHANGELOG.md", # Identify the source or generated artifact consumed by this operation.
     "version.json", # Identify the source or generated artifact consumed by this operation.
     "API-STABILITY.md", # Identify the source or generated artifact consumed by this operation.
-    "CITATION.cff",
-    "docs\Doxyfile",
+    "CITATION.cff", # Keep this text entry in the order expected by its consumer.
+    "docs\Doxyfile", # Keep this text entry in the order expected by its consumer.
     "docs\mainpage.md", # Identify the source or generated artifact consumed by this operation.
     "docs\build-documentation.ps1", # Identify the source or generated artifact consumed by this operation.
     "docs\Test-DocumentationLinks.ps1", # Identify the source or generated artifact consumed by this operation.
@@ -670,13 +670,13 @@ $requiredRepoFiles = @( # Collect the required repo files for the next processin
     "docs\grasp-catalog.json", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\algorithms\grasp-feo-resende-1995.md", # Identify the source or generated artifact consumed by this operation.
     "docs\pages\families\constructive-methods.md", # Identify the source or generated artifact consumed by this operation.
-    "docs\doxygen-custom.css",
-    "docs\assets\algorithms-icon.svg",
-    "docs\assets\metaheuristicsplatform-logo.svg",
-    "docs\assets\metaheuristicsplatform-favicon.svg",
-    ".github\workflows\build.yml",
-    ".github\workflows\documentation.yml",
-    ".github\workflows\release.yml",
+    "docs\doxygen-custom.css", # Keep this text entry in the order expected by its consumer.
+    "docs\assets\algorithms-icon.svg", # Keep this text entry in the order expected by its consumer.
+    "docs\assets\metaheuristicsplatform-logo.svg", # Keep this text entry in the order expected by its consumer.
+    "docs\assets\metaheuristicsplatform-favicon.svg", # Keep this text entry in the order expected by its consumer.
+    ".github\workflows\build.yml", # Keep this text entry in the order expected by its consumer.
+    ".github\workflows\documentation.yml", # Keep this text entry in the order expected by its consumer.
+    ".github\workflows\release.yml", # Keep this text entry in the order expected by its consumer.
     "build\Build-Validated.ps1", # Identify the source or generated artifact consumed by this operation.
     "build\Build-All.ps1", # Identify the source or generated artifact consumed by this operation.
     "build\Prepare-ReleaseAssets.ps1", # Identify the source or generated artifact consumed by this operation.
@@ -729,9 +729,9 @@ $currentVersion = # Set the current version for the operations that follow.
     [string]$version.version # Compute the value assigned to the current version.
 
 if ([string]::IsNullOrWhiteSpace($currentVersion) -or
-    -not [regex]::IsMatch(
-        $currentVersion,
-        '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')) {
+    -not [regex]::IsMatch( # Allow this alternative to satisfy the check.
+        $currentVersion, # Pass this argument to IsMatch as part of the current transformation.
+        '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$')) { # Pass this argument to IsMatch as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: version.json contains an invalid semantic version '{0}'." -f
@@ -743,14 +743,14 @@ $citationPath = # Resolve the citation path for the file operation that follows.
 
 $citationText = # Retain the citation text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $citationPath,
+        $citationPath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 $citationVersionMatches = # Set the citation version matches for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
         [regex]::Matches( # Run the Matches operation using the supplied arguments.
-            $citationText,
-            '(?m)^version:[ \t]*"?([^"\r\n]+)"?[ \t]*\r?$')
+            $citationText, # Pass this argument to Matches as part of the current transformation.
+            '(?m)^version:[ \t]*"?([^"\r\n]+)"?[ \t]*\r?$') # Pass this argument to Matches as part of the current transformation.
     ) # Finish collecting the inputs for the next operation.
 
 if (@($citationVersionMatches).Length -ne 1) { # Check the stated validation precondition.
@@ -763,9 +763,9 @@ $citationVersion = # Set the citation version for the operations that follow.
     ([string]$citationVersionMatches[0].Groups[1].Value).Trim() # Compute the value assigned to the citation version.
 
 if (-not [string]::Equals(
-        $citationVersion,
-        $currentVersion,
-        [System.StringComparison]::Ordinal)) {
+        $citationVersion, # Pass this argument to Equals as part of the current transformation.
+        $currentVersion, # Pass this argument to Equals as part of the current transformation.
+        [System.StringComparison]::Ordinal)) { # Pass this argument to Equals as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CITATION.cff version '{0}' does not match version.json '{1}'." -f
@@ -775,17 +775,17 @@ if (-not [string]::Equals(
 
 $changelogVersionMarker = # Set the changelog version marker for the operations that follow.
     "## [" + # Compute the value assigned to the changelog version marker.
-    $currentVersion +
-    "]"
+    $currentVersion + # Add this contribution to the accumulated value or output.
+    "]" # Add this contribution to the accumulated value or output.
 
 $changelogText = # Retain the changelog text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "CHANGELOG.md"),
+        (Join-Path $Root "CHANGELOG.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($changelogText.IndexOf(
-        $changelogVersionMarker,
-        [System.StringComparison]::Ordinal) -lt 0) {
+        $changelogVersionMarker, # Pass this argument to IndexOf as part of the current transformation.
+        [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: CHANGELOG.md does not contain the current version marker '{0}'." -f
@@ -794,16 +794,16 @@ if ($changelogText.IndexOf(
 
 $apiVersionMarker = # Set the api version marker for the operations that follow.
     "## v" + # Compute the value assigned to the api version marker.
-    $currentVersion
+    $currentVersion # Add this contribution to the accumulated value or output.
 
 $apiStabilityText = # Retain the api stability text for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "API-STABILITY.md"),
+        (Join-Path $Root "API-STABILITY.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($apiStabilityText.IndexOf(
-        $apiVersionMarker,
-        [System.StringComparison]::Ordinal) -lt 0) {
+        $apiVersionMarker, # Pass this argument to IndexOf as part of the current transformation.
+        [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Documentation parity: API-STABILITY.md does not contain the current version marker '{0}'." -f
@@ -884,28 +884,28 @@ if (Test-Path -LiteralPath $testRoot -PathType Container) { # Choose this path b
 
     $xunit2031Violations = # Set the xunit2031 violations for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-                -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $testRoot <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Recurse <# Include nested directories when locating inputs. #> `
+                -File <# Consider only regular files in this enumeration. #> `
                 -Filter "*.cs" | # Limit the enumerated inputs to files matching this filter.
             Where-Object { # Keep only the entries matching the following predicate.
                 $source = # Keep the current input text available for the checks or transformations below.
                     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-                        $_.FullName,
+                        $_.FullName, # Pass this argument to ReadAllText as part of the current transformation.
                         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
                 [regex]::IsMatch( # Run the IsMatch operation using the supplied arguments.
-                    $source,
-                    $xunit2031Pattern)
+                    $source, # Pass this argument to IsMatch as part of the current transformation.
+                    $xunit2031Pattern) # Pass this argument to IsMatch as part of the current transformation.
             }
         ) # Finish collecting the inputs for the next operation.
 
     if ($xunit2031Violations.Count -gt 0) { # Check the number of matching entries before using the result.
         throw ( # Fail when the result count does not meet the contract.
             "Documentation parity: xUnit2031 safety violation(s): {0}. " +
-            "Replace Assert.Single(collection.Where(predicate)) with " +
-            "Assert.Single(collection, predicate)." -f
+            "Replace Assert.Single(collection.Where(predicate)) with " + # Add this contribution to the accumulated value or output.
+            "Assert.Single(collection, predicate)." -f # Add this contribution to the accumulated value or output.
             (($xunit2031Violations | # Pass the selected output into the pipeline ending in ForEach-Object.
                 ForEach-Object { $_.FullName }) -join "; ")) # Apply the following mapping to each pipeline input.
     } # Continue only with the expected number of matches.

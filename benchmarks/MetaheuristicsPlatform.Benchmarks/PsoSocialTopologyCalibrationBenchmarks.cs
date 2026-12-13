@@ -59,7 +59,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> CanonicalFullyConnected() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new FullyConnectedTopology(), // Construct the value consumed as input 2 to Run.
             new CanonicalBestInfluencePolicy( // Construct the value consumed as input 3 to Run.
@@ -68,7 +68,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> CanonicalRing() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new RingTopology(), // Construct the value consumed as input 2 to Run.
             new CanonicalBestInfluencePolicy( // Construct the value consumed as input 3 to Run.
@@ -77,21 +77,21 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> FipsFullyConnected() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new FullyConnectedTopology(), // Construct the value consumed as input 2 to Run.
             new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> FipsRing() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             128, // Seed this independent run with the chosen repeatable starting state.
             new RingTopology(), // Construct the value consumed as input 2 to Run.
             new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> DClusterFips() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             110, // Seed this independent run with the chosen repeatable starting state.
             new DClusterTopology(clusterSize: 10), // Construct the value consumed as input 2 to Run.
             new FullyInformedInfluencePolicy(4.10)); // Construct the value consumed as input 3 to Run.
@@ -107,7 +107,7 @@ public class PsoSocialTopologyCalibrationBenchmarks // Keep the benchmark operat
             Topology = topology, // Set the constructed object's topology before using it.
             InfluencePolicy = influence, // Set the constructed object's influence policy before using it.
             VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                new ClercKennedyConstrictionDynamics(4.10),
+                new ClercKennedyConstrictionDynamics(4.10), // Use this value for the velocity dynamics update.
             Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.
             { // Supply the configuration values before the constructed object is used.
                 Mode = PsoExecutionMode.Parallel, // Select the behavior branch that this fixture is intended to exercise.

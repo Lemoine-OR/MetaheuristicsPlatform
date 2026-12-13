@@ -21,18 +21,18 @@ $homepage = "https://lemoine-or.github.io/MetaheuristicsPlatform/" # Retain the 
 if ($LASTEXITCODE -ne 0) { throw "Unable to update repository description/homepage." }
 
 $topicArgs = @( # Set the topic args for the operations that follow.
-    "api", "--method", "PUT", "repos/$Repository/topics",
-    "-H", "Accept: application/vnd.github+json",
-    "-f", "names[]=csharp",
-    "-f", "names[]=dotnet",
-    "-f", "names[]=metaheuristics",
-    "-f", "names[]=optimization",
-    "-f", "names[]=operations-research",
-    "-f", "names[]=particle-swarm-optimization",
-    "-f", "names[]=differential-evolution",
-    "-f", "names[]=simulated-annealing",
-    "-f", "names[]=tabu-search",
-    "-f", "names[]=local-search"
+    "api", "--method", "PUT", "repos/$Repository/topics", # Keep this text entry in the order expected by its consumer.
+    "-H", "Accept: application/vnd.github+json", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=csharp", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=dotnet", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=metaheuristics", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=optimization", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=operations-research", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=particle-swarm-optimization", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=differential-evolution", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=simulated-annealing", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=tabu-search", # Keep this text entry in the order expected by its consumer.
+    "-f", "names[]=local-search" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 & gh @topicArgs | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Unable to update repository topics." }

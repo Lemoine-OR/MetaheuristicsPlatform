@@ -19,7 +19,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         int index = // Keep the index local to the operation that uses it below.
             AdaptiveLargeNeighborhoodAdaptation.SelectIndex( // Compute index from the inputs supplied in the following call.
-                new[] { 1.0, 3.0 },
+                new[] { 1.0, 3.0 }, // Supply the ordered entries as one input to the enclosing operation.
                 random); // Continue sampling from the stream supplied by the caller.
 
         Assert.Equal(1, index); // Compare the observed result with the fixture's expectation.
@@ -210,16 +210,16 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                     new ConstantInitial(10), // Construct the value consumed as input 1 to AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
                     new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
-                        new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                        new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                             "same", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                             destroy), // Supply destroy as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                        new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                        new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 1 in the ordered data supplied by this initializer.
                             "same", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                             destroy) // Supply destroy as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     }, // Complete the ordered fixture data before the next operation.
                     new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
-                        new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
+                        new AdaptiveLargeNeighborhoodRepairOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                             "repair", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                             repair) // Supply repair as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     }, // Complete the ordered fixture data before the next operation.
@@ -245,7 +245,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                 new CountingDestroy(), // Construct the value consumed as input 1 to CreateOptimizer.
                 new ImprovingRepair()); // Construct the value consumed as input 2 to CreateOptimizer.
 
-        MetaheuristicFactory.Register(
+        MetaheuristicFactory.Register( // Perform the register operation before continuing with this path.
             MetaheuristicAlgorithmIds.AdaptiveLargeNeighborhoodSearch, // Use MetaheuristicAlgorithmIds's adaptive large neighborhood search as an input to Register.
             () => configured, // Provide the callback that supplies this argument's behavior when invoked.
             replace: true); // Set the replace input explicitly for Register.
@@ -265,13 +265,13 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             new ConstantInitial(10), // Construct the value consumed as input 1 to the enclosing constructor.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                     "destroy", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     destroy) // Supply destroy as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
             }, // Complete the ordered fixture data before the next operation.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
+                new AdaptiveLargeNeighborhoodRepairOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                     "repair", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     repair) // Supply repair as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
             }, // Complete the ordered fixture data before the next operation.
@@ -284,19 +284,19 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
                 new ConstantInitial(20), // Construct the value consumed as input 1 to AdaptiveLargeNeighborhoodSearchOptimizer<int,int>.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                    new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                         "d1", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                         new RandomDestroy(0)), // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                    new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                    new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 1 in the ordered data supplied by this initializer.
                         "d2", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                         new RandomDestroy(1)) // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                 }, // Complete the ordered fixture data before the next operation.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
+                    new AdaptiveLargeNeighborhoodRepairOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                         "r1", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                         new RandomRepair(0)), // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
-                    new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
+                    new AdaptiveLargeNeighborhoodRepairOperator<int,int>( // Set entry 1 in the ordered data supplied by this initializer.
                         "r2", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                         new RandomRepair(1)) // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                 }, // Complete the ordered fixture data before the next operation.
@@ -341,7 +341,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            _value;
+            _value; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitial.
 
     private sealed class CountingDestroy :
@@ -355,7 +355,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Prepare the local state needed to produce the result of Destroy.
-            Calls++;
+            Calls++; // Advance the calls after processing the current value.
             partialSolution -= destructionSize; // Remove this contribution from the partial solution.
             return destructionSize; // Pass the resulting destruction size back to the caller.
         } // End Destroy after resolving its result or failure path.
@@ -372,7 +372,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         { // Apply the proposed operation to the supplied candidate or state.
-            Calls++;
+            Calls++; // Advance the calls after processing the current value.
             partialSolution += removedComponents - 1; // Accumulate this contribution in the partial solution.
         } // End the update before the surrounding search consumes the resulting state.
     } // End the fixture scope for ImprovingRepair.
@@ -448,7 +448,7 @@ public sealed class AdaptiveLargeNeighborhoodSearchTests // Group the scenarios 
 
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            NextDoubleCalls++;
+            NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return _nextDouble; // Pass the resulting next double back to the caller.
         } // End NextDouble after resolving its result or failure path.
 

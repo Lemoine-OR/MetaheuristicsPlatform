@@ -36,7 +36,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                HarmonySearchReferences.ZouGaoWuLi2010NovelGlobal
+                HarmonySearchReferences.ZouGaoWuLi2010NovelGlobal // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -149,7 +149,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            if (initializationStop.ShouldStop)
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop, // Supply initializationStop as input 1 to Complete.
@@ -177,7 +177,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new NovelGlobalHarmonySearchState(
+                new NovelGlobalHarmonySearchState( // Use this value for the state update.
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for NovelGlobalHarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for NovelGlobalHarmonySearchState.
@@ -239,7 +239,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new NovelGlobalHarmonySearchState(
+                new NovelGlobalHarmonySearchState( // Use this value for the state update.
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for NovelGlobalHarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for NovelGlobalHarmonySearchState.
@@ -283,7 +283,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int ImproviseHarmony(
+    private static int ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
         ReadOnlySpan<double> bestHarmony, // Receive the best harmony through the ReadOnlySpan<double> contract.
         ReadOnlySpan<double> worstHarmony, // Receive the worst harmony through the ReadOnlySpan<double> contract.
         Span<double> destination, // Receive the destination through the Span<double> contract.
@@ -316,12 +316,12 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
             if (reflectedBest > upper) // Enter this case when the value reaches the upper side of the comparison boundary.
             { // Keep the work that requires this condition separate from its alternative.
                 reflectedBest = // Set the reflected best for later work on this path.
-                    upper;
+                    upper; // Use this value for the reflected best update.
             } // Finish the selected case before the common continuation.
             else if (reflectedBest < lower)
             { // Keep the work that depends on this condition within the guarded path.
                 reflectedBest = // Set the reflected best for later work on this path.
-                    lower;
+                    lower; // Use this value for the reflected best update.
             } // Rejoin the enclosing operation after handling this condition.
 
             double value = // Keep the value local to the operation that uses it below.
@@ -338,7 +338,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
                     (random.NextDouble() * // Include this value in the accumulated sum.
                      (upper - lower)); // Use this value as a factor in the product.
 
-                mutatedCoordinates++;
+                mutatedCoordinates++; // Advance the mutated coordinates after processing the current value.
             } // Rejoin the enclosing operation after handling this condition.
 
             if (!double.IsFinite(value)) // Guard against NaN or infinite values before subsequent numerical work.
@@ -354,7 +354,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         return mutatedCoordinates; // Pass the resulting mutated coordinates back to the caller.
     } // End ImproviseHarmony after resolving its result or failure path.
 
-    private static int FindBestIndex(
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
@@ -373,7 +373,7 @@ public sealed class NovelGlobalHarmonySearchOptimizer :
         return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.

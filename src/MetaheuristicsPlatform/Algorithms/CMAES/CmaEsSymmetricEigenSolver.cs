@@ -120,7 +120,7 @@ internal static class CmaEsSymmetricEigenSolver
                     for (int r = 0, rowOffset = 0; // Index this pass using the number of decision coordinates as its boundary.
                          r < dimension; // Keep this pass within the range ending at dimension.
                          r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
-                    {
+                    { // Enter the local work for Decompose.
                         if (r == p || r == q) // Take this branch when any of the stated alternatives holds.
                         { // Exclude the current entry from the rest of this iteration.
                             continue; // Leave this entry out of the remaining work for the current pass.
@@ -141,12 +141,12 @@ internal static class CmaEsSymmetricEigenSolver
                         a[pOffset + r] = rotatedP; // Store this step's value in the selected entry of a.
                         a[rq] = rotatedQ; // Store this step's value in the selected entry of a.
                         a[qOffset + r] = rotatedQ; // Store this step's value in the selected entry of a.
-                    }
+                    } // Finish the local work before continuing Decompose.
 
                     for (int r = 0, rowOffset = 0; // Index this pass using the number of decision coordinates as its boundary.
                          r < dimension; // Keep this pass within the range ending at dimension.
                          r++, rowOffset += dimension) // Advance the traversal index only after processing the current entry.
-                    {
+                    { // Enter the local work for Decompose.
                         int rp = rowOffset + p; // Keep the rp local to the operation that uses it below.
                         int rq = rowOffset + q; // Keep the rq local to the operation that uses it below.
                         double vrp = eigenvectors[rp]; // Keep the vrp local to the operation that uses it below.
@@ -154,7 +154,7 @@ internal static class CmaEsSymmetricEigenSolver
 
                         eigenvectors[rp] = (c * vrp) - (s * vrq); // Store this step's value in the selected entry of eigenvectors.
                         eigenvectors[rq] = (s * vrp) + (c * vrq); // Store this step's value in the selected entry of eigenvectors.
-                    }
+                    } // Finish the local work before continuing Decompose.
                 } // Finish the current indexed update before advancing q.
             } // Finish the current indexed update before advancing p.
 

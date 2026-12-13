@@ -15,13 +15,13 @@ function Write-Utf8([string]$Path,[string]$Content) { # Define the text writer s
     $directory = Split-Path -Parent $Path # Resolve the directory for the file operation that follows.
 
     if ($directory -and
-        -not (Test-Path -LiteralPath $directory)) {
+        -not (Test-Path -LiteralPath $directory)) { # Require this condition in addition to the preceding check.
         New-Item -ItemType Directory -Force -Path $directory | Out-Null # Prepare the requested file or directory before consumers access it.
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
-        $Path,
-        $Content,
+        $Path, # Pass this argument to WriteAllText as part of the current transformation.
+        $Content, # Pass this argument to WriteAllText as part of the current transformation.
         [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 } # Finish writing the generated text before continuing with downstream checks.
 
@@ -35,7 +35,7 @@ if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath, # Supply the path to the catalog used by this check.
-        [System.Text.Encoding]::UTF8) |
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $componentDirectory = # Resolve the destination for generated component documentation.
@@ -43,9 +43,9 @@ $componentDirectory = # Resolve the destination for generated component document
 
 New-Item -ItemType Directory -Force -Path $componentDirectory | Out-Null # Prepare the requested file or directory before consumers access it.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "advanced-adaptive-large-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "advanced-adaptive-large-neighborhood-search-catalog.json") <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -55,12 +55,12 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
     $formulaBlock = # Set the formula block for the operations that follow.
         if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' + # Supply this markup fragment to the generated document.
-            (Html ([string]$entry.formula)) +
-            '\]</div>'
+            (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
+            '\]</div>' # Add this contribution to the accumulated value or output.
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             '<div class="formula-note">' + # Supply this markup fragment to the generated document.
-            (Html ([string]$entry.formula)) +
+            (Html ([string]$entry.formula)) + # Add this contribution to the accumulated value or output.
             '</div>' # Supply this markup fragment to the generated document.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -114,8 +114,8 @@ $($cards -join "`n")
 </body></html>
 "@
 
-Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
-    (Join-Path $componentDirectory "advanced-adaptive-large-neighborhood-search-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $componentDirectory "advanced-adaptive-large-neighborhood-search-components.html") <# Resolve the path from the specified base and child location. #> `
     $page # Pass the page value to this command.
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
@@ -127,7 +127,7 @@ if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path ex
 
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $homePath,
+        $homePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $homeContent.Contains(
@@ -159,8 +159,8 @@ if (-not $homeContent.Contains(
 
     $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Insert( # Compute the value assigned to the home content.
-            $insertAt,
-            "`n" + $card)
+            $insertAt, # Pass this argument to Insert as part of the current transformation.
+            "`n" + $card) # Pass this argument to Insert as part of the current transformation.
 } # Complete the actions selected by the expected content check.
 
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.

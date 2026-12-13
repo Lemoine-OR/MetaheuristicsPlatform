@@ -22,7 +22,7 @@ public class MipAdaptiveLargeNeighborhoodSearchOptimizerBenchmarks // Keep the b
                 { // Supply the configuration values before the constructed object is used.
                     Seed = 123456UL // Fix the random stream for repeatable execution of this fixture.
                 }) // Keep the completed fixture settings together as one input.
-            .BestObjective;
+            .BestObjective; // Read or invoke the best objective member on the value produced above.
     } // Finish the measurement workload after returning its observable result.
 
 

@@ -31,10 +31,10 @@ public sealed class SpeciesBasedPsoParameters : IMetaheuristicParameters
             SpeciesRadiusFraction > 1.0)
             throw new ArgumentOutOfRangeException(nameof(SpeciesRadiusFraction)); // Stop this path and report the exception instead of returning a partial result.
 
-        RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight));
-        RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient));
-        RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient));
-        RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
+        RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
+        RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
+        RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
+        RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequireFiniteNonNegative(double value, string name)

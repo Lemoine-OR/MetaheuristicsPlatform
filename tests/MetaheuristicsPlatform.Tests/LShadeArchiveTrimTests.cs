@@ -15,8 +15,8 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
-                .Instance
-                .Create(123UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(123UL); // Read or invoke the create member on the value produced above.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
              i < 10; // Keep this pass within the range ending at 10.
@@ -25,8 +25,8 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
             double[] vector = // Keep the vector local to the operation that uses it below.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    (double)i,
-                    (double)(-i)
+                    (double)i, // Set entry 0 in the ordered data supplied by this initializer.
+                    (double)(-i) // Set entry 1 in the ordered data supplied by this initializer.
                 }; // Complete the ordered fixture data before the next operation.
 
             archive.Add( // Retain the supplied entry in the destination collection.
@@ -34,7 +34,7 @@ public sealed class LShadeArchiveTrimTests // Group the scenarios that exercise 
                 random); // Pass the caller's random stream to Add.
         } // Finish the current indexed update before advancing i.
 
-        archive.TrimToCount(
+        archive.TrimToCount( // Perform the trim to count operation before continuing with this path.
             maxCount: 4, // Set the max count input explicitly for TrimToCount.
             random); // Pass the caller's random stream to TrimToCount.
 

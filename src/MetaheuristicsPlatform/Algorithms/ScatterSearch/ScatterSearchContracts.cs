@@ -210,7 +210,7 @@ public delegate IEnumerable<TSolution> ScatterSearchCombinationDelegate<TSolutio
 public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSolution> :
     IScatterSearchDiversificationGenerationMethod<TSolution> // Provide the IScatterSearchDiversificationGenerationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchDiversificationGenerationMethod within this type.
-    private readonly ScatterSearchDiversificationDelegate<TSolution> _generator;
+    private readonly ScatterSearchDiversificationDelegate<TSolution> _generator; // Keep the generator as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="generator">Delegate that produces diversified starting solutions.</param>
@@ -230,7 +230,7 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
     public TSolution Generate( // Produces candidates for the supplied problem.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _generator(problem, random);
+        _generator(problem, random); // Produce the result of Generate from this expression.
 } // End the scope of the members that make up DelegateScatterSearchDiversificationGenerationMethod.
 
 /// <summary>Adapts a caller&apos;s improvement delegate to the scatter-search improvement step.</summary>
@@ -238,7 +238,7 @@ public sealed class DelegateScatterSearchDiversificationGenerationMethod<TSoluti
 public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
     IScatterSearchImprovementMethod<TSolution> // Provide the IScatterSearchImprovementMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchImprovementMethod within this type.
-    private readonly ScatterSearchImprovementDelegate<TSolution> _improvement;
+    private readonly ScatterSearchImprovementDelegate<TSolution> _improvement; // Keep the improvement as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
@@ -261,7 +261,7 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken) => // Token the operation may observe for cancellation.
-        _improvement(
+        _improvement( // Produce the result of Improve from this expression.
             ref solution, // Pass the solution representation to _improvement.
             problem, // Pass the problem definition to _improvement.
             random, // Pass the caller's random stream to _improvement.
@@ -273,7 +273,7 @@ public sealed class DelegateScatterSearchImprovementMethod<TSolution> :
 public sealed class DelegateScatterSearchDistance<TSolution> :
     IScatterSearchDistance<TSolution> // Provide the IScatterSearchDistance<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchDistance within this type.
-    private readonly ScatterSearchDistanceDelegate<TSolution> _distance;
+    private readonly ScatterSearchDistanceDelegate<TSolution> _distance; // Keep the distance as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="distance">Distance function or component used to compare solutions.</param>
@@ -293,7 +293,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
     public double Distance( // Measures separation between two candidate solutions.
         in TSolution left, // First solution to compare.
         in TSolution right) => // Second solution to compare.
-        _distance(in left, in right);
+        _distance(in left, in right); // Produce the result of Distance from this expression.
 } // End the scope of the members that make up DelegateScatterSearchDistance.
 
 /// <summary>Adapts a caller&apos;s combination delegate to the scatter-search combination step.</summary>
@@ -301,7 +301,7 @@ public sealed class DelegateScatterSearchDistance<TSolution> :
 public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
     IScatterSearchSolutionCombinationMethod<TSolution> // Provide the IScatterSearchSolutionCombinationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateScatterSearchSolutionCombinationMethod within this type.
-    private readonly ScatterSearchCombinationDelegate<TSolution> _combination;
+    private readonly ScatterSearchCombinationDelegate<TSolution> _combination; // Keep the combination as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="combination">Procedure used to combine selected reference points.</param>
@@ -323,5 +323,5 @@ public sealed class DelegateScatterSearchSolutionCombinationMethod<TSolution> :
         ScatterSearchSubset<TSolution> subset, // Subset of reference points selected for combination.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _combination(subset, problem, random);
+        _combination(subset, problem, random); // Produce the result of Combine from this expression.
 } // End the scope of the members that make up DelegateScatterSearchSolutionCombinationMethod.

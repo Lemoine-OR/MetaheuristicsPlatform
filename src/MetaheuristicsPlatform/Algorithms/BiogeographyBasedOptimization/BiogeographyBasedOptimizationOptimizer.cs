@@ -82,7 +82,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, population[i]);
+            searchSpace.Sample(context.Random, population[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(population[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
@@ -172,7 +172,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                         population[i][d] = // Load the indexed entry from the indexed entry from the parent population from the selected buffer position.
                             sourcePopulation[source][d]; // Read the selected indexed value into the selected buffer entry.
 
-                        migrationEvents++;
+                        migrationEvents++; // Advance the migration events after processing the current value.
                     } // Rejoin the enclosing operation after handling this condition.
 
                     double mutationRate = // Keep the mutation rate local to the operation that uses it below.
@@ -188,11 +188,11 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
                         population[i][d] = // Load the indexed entry from the indexed entry from the parent population from the selected buffer position.
                             mutationScratch[d]; // Read the selected indexed value into the selected buffer entry.
 
-                        mutationEvents++;
+                        mutationEvents++; // Advance the mutation events after processing the current value.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(population[i].AsSpan());
+                searchSpace.Clamp(population[i].AsSpan()); // Perform the clamp operation before continuing with this path.
 
                 objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     context.Evaluate( // Evaluate through the shared context so the run accounts for the objective call.
@@ -215,7 +215,7 @@ public sealed class BiogeographyBasedOptimizationOptimizer :
             } // Finish the current indexed update before advancing i.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new BiogeographyBasedOptimizationState(
+                new BiogeographyBasedOptimizationState( // Use this value for the state update.
                     iteration, // Capture the current iteration index in the state snapshot.
                     BiogeographyBasedOptimizationPhase.CompletedIteration, // Read the completed iteration value for BiogeographyBasedOptimizationState.
                     n, // Carry the computed n into BiogeographyBasedOptimizationState.

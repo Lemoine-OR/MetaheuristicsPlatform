@@ -14,7 +14,7 @@ public sealed class ConstantDePopulationSizePolicy :
     public int GetTargetPopulationSize( // Selects the target population size for the supplied run state.
         in DePopulationSizeContext context) // Run state available to the population-size schedule.
     { // Resolve the requested value from the available inputs and state.
-        Validate(
+        Validate( // Check the preconditions enforced by Validate before continuing.
             in context); // Pass the context carrying run state and services to Validate.
 
         return context.InitialPopulationSize; // Expose the resulting initial population size to the caller.

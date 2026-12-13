@@ -34,7 +34,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                HarmonySearchReferences.MahdaviFesangharyDamangir2007
+                HarmonySearchReferences.MahdaviFesangharyDamangir2007 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -147,7 +147,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            if (initializationStop.ShouldStop)
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop, // Supply initializationStop as input 1 to Complete.
@@ -178,7 +178,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new HarmonySearchState(
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for HarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for HarmonySearchState.
@@ -197,7 +197,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[currentWorst]);
 
-            ImproviseHarmony(
+            ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
                 harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
                 improvisedHarmony, // Supply improvisedHarmony as input 2 to ImproviseHarmony.
                 parameters.HarmonyMemoryConsiderationRate, // Use the configured harmony memory consideration rate for this operation.
@@ -244,7 +244,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new HarmonySearchState(
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for HarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for HarmonySearchState.
@@ -284,7 +284,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void ImproviseHarmony(
+    private static void ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
         double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         Span<double> destination, // Receive the destination through the Span<double> contract.
         double harmonyMemoryConsiderationRate, // Receive the harmony memory consideration rate through the double contract.
@@ -362,11 +362,11 @@ public sealed class ImprovedHarmonySearchOptimizer :
                 value;
         } // Finish the current indexed update before advancing coordinate.
 
-        searchSpace.Clamp(
+        searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
             destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
-    private static int FindBestIndex(
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
@@ -385,7 +385,7 @@ public sealed class ImprovedHarmonySearchOptimizer :
         return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.

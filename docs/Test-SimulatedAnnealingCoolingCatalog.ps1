@@ -24,17 +24,17 @@ if ($entries.Count -lt 13) { # Check the number of matching entries before using
 } # Continue only with the expected number of matches.
 
 $requiredFields = @( # Set the required fields for the operations that follow.
-    "id",
-    "name",
-    "availability",
-    "scope",
-    "formula",
-    "parameters",
-    "asymptotic",
-    "assumptions",
-    "convergence",
-    "reference",
-    "source"
+    "id", # Keep this text entry in the order expected by its consumer.
+    "name", # Keep this text entry in the order expected by its consumer.
+    "availability", # Keep this text entry in the order expected by its consumer.
+    "scope", # Keep this text entry in the order expected by its consumer.
+    "formula", # Keep this text entry in the order expected by its consumer.
+    "parameters", # Keep this text entry in the order expected by its consumer.
+    "asymptotic", # Keep this text entry in the order expected by its consumer.
+    "assumptions", # Keep this text entry in the order expected by its consumer.
+    "convergence", # Keep this text entry in the order expected by its consumer.
+    "reference", # Keep this text entry in the order expected by its consumer.
+    "source" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 $ids = @{} # Set the ids for the operations that follow.
@@ -67,8 +67,8 @@ $coolingDocumentationBuilderSource = # Set the cooling documentation builder sou
     Get-Content -LiteralPath $coolingDocumentationBuilderPath -Raw -Encoding UTF8 # Load the specified input for the parsing or validation that follows.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
-        $coolingDocumentationBuilderSource,
-        '(?im)\$home\b')) {
+        $coolingDocumentationBuilderSource, # Pass this argument to IsMatch as part of the current transformation.
+        '(?im)\$home\b')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "SA cooling catalog validation: documentation builder must not use PowerShell automatic variable name HOME (case-insensitive)." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -117,7 +117,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
 
     $doi = [string]$entry.doi # Set the doi for the operations that follow.
     if (-not [string]::IsNullOrWhiteSpace($doi) -and
-        -not $page.Contains($doi)) {
+        -not $page.Contains($doi)) { # Require this condition in addition to the preceding check.
         throw "SA cooling catalog validation: scientific page is missing DOI '$doi' for '$id'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
@@ -198,9 +198,9 @@ if (-not $parametersSource.Contains("CustomCoolingSchedule")) { # Check that thi
 } # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ISimulatedAnnealingStatisticalCoolingSchedule",
-    "SimulatedAnnealingLevelStatisticsAccumulator",
-    "LevelObjectiveVariance"
+    "ISimulatedAnnealingStatisticalCoolingSchedule", # Keep this text entry in the order expected by its consumer.
+    "SimulatedAnnealingLevelStatisticsAccumulator", # Keep this text entry in the order expected by its consumer.
+    "LevelObjectiveVariance" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizerSource.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "SA cooling catalog validation: optimizer integration marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -216,17 +216,17 @@ $version = # Read the repository version associated with the documentation.
 
 $versionText = [string]$version.version # Retain the version text for rendering or validation.
 $versionMatch = [System.Text.RegularExpressions.Regex]::Match( # Set the version match for the operations that follow.
-    $versionText,
-    '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
+    $versionText, # Pass this argument to Match as part of the current transformation.
+    '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)') # Pass this argument to Match as part of the current transformation.
 
 if (-not $versionMatch.Success) { # Check the repository version against the guard used by this validator.
     throw "SA cooling catalog validation: version.json contains unsupported version '$versionText'." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
 $repositoryVersion = [System.Version]::new( # Set the repository version for the operations that follow.
-    [int]$versionMatch.Groups['major'].Value,
-    [int]$versionMatch.Groups['minor'].Value,
-    [int]$versionMatch.Groups['patch'].Value)
+    [int]$versionMatch.Groups['major'].Value, # Pass this argument to new as part of the current transformation.
+    [int]$versionMatch.Groups['minor'].Value, # Pass this argument to new as part of the current transformation.
+    [int]$versionMatch.Groups['patch'].Value) # Pass this argument to new as part of the current transformation.
 $minimumSupportedVersion = [System.Version]::new(0, 20, 0) # Set the minimum supported version for the operations that follow.
 
 if ($repositoryVersion -lt $minimumSupportedVersion) { # Check the stated validation precondition.

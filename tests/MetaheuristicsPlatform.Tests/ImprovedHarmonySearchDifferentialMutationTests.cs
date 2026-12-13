@@ -89,7 +89,7 @@ public sealed class ImprovedHarmonySearchDifferentialMutationTests // Group the 
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static ImprovedHarmonySearchDifferentialMutationParameters CreateShortParameters() => // Construct the short parameters consumed by the caller.
-        new ImprovedHarmonySearchDifferentialMutationParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
+        new ImprovedHarmonySearchDifferentialMutationParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 }; // Produce the result of CreateShortParameters from this expression.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.

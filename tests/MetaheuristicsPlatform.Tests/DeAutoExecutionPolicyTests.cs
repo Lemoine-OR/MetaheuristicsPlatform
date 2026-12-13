@@ -65,7 +65,7 @@ public sealed class DeAutoExecutionPolicyTests // Group the scenarios that exerc
             new DeExecutionOptions // Construct the value used for the configured execution controls before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                    DeExecutionMode.Auto,
+                    DeExecutionMode.Auto, // Use this value for the mode update.
                 MinimumParallelWork = 1 // Set the constructed object's minimum parallel work before using it.
             }; // Keep the completed fixture settings together as one input.
 

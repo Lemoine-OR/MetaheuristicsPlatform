@@ -37,7 +37,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int solution) => // Use the solution representation supplied by the caller.
             Math.Abs( // Use the magnitude so the sign does not affect this quantity.
                 solution); // Pass the solution representation to Abs.
@@ -49,7 +49,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            1000;
+            1000; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitial.
 
     private sealed class SyntheticDestroy :
@@ -66,7 +66,7 @@ public class LargeNeighborhoodSearchBenchmarks // Keep the benchmark operation w
                 random.NextInt32(0, 5); // Draw an integer from the current random source.
 
             partialSolution -= // Remove this contribution from the partial solution.
-                removed;
+                removed; // Use this value for the partial solution update.
 
             return removed; // Pass the resulting removed back to the caller.
         } // End Destroy after resolving its result or failure path.

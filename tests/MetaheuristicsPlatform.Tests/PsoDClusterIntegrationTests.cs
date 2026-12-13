@@ -42,19 +42,19 @@ public sealed class PsoDClusterIntegrationTests // Group the scenarios that exer
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 20, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
-                    new DClusterTopology(
+                    new DClusterTopology( // Use this value for the topology update.
                         clusterSize: 4), // Set the cluster size input explicitly for DClusterTopology.
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
-                    new FullyInformedInfluencePolicy(
+                    new FullyInformedInfluencePolicy( // Use this value for the influence policy update.
                         4.10), // Supply this fixed value at argument 1 of FullyInformedInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                    new ClercKennedyConstrictionDynamics(
+                    new ClercKennedyConstrictionDynamics( // Use this value for the velocity dynamics update.
                         4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 Execution = // Select the execution policy used by this test or benchmark.
-                    new PsoExecutionOptions
+                    new PsoExecutionOptions // Use this value for the execution update.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = // Select the behavior branch that this fixture is intended to exercise.
-                            PsoExecutionMode.Sequential
+                            PsoExecutionMode.Sequential // Use this value for the mode update.
                     } // Finish setting the selected fields before passing the constructed object onward.
             }; // Keep the completed fixture settings together as one input.
 

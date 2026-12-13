@@ -21,7 +21,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
                 VariabilityHint: EvaluationVariabilityHint.Uniform); // Set the variability hint input explicitly for EvaluationCharacteristics.
 
         _plain = // Set the plain for later work on this path.
-            new EvaluationPipeline<int, Box>(
+            new EvaluationPipeline<int, Box>( // Use this value for the plain update.
                 new DelegateSolutionDecoder<int, Box>( // Construct the value consumed as input 1 to EvaluationPipeline<int, Box>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new Box(candidate)),
@@ -31,7 +31,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
                 characteristics); // Supply characteristics as input 3 to EvaluationPipeline<int, Box>.
 
         _instrumented = // Set the instrumented for later work on this path.
-            new EvaluationPipeline<int, Box>(
+            new EvaluationPipeline<int, Box>( // Use this value for the instrumented update.
                 new DelegateSolutionDecoder<int, Box>( // Construct the value consumed as input 1 to EvaluationPipeline<int, Box>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new Box(candidate)),
@@ -51,7 +51,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
         return _plain // Expose the resulting fitness to the caller.
             .Evaluate( // Evaluate this input using the supplied objective contract.
                 ref candidate) // Supply the candidate solution to the evaluation operation.
-            .Fitness;
+            .Fitness; // Read or invoke the fitness member on the value produced above.
     } // Finish the measurement workload after returning its observable result.
 
     [Benchmark] // Include this operation in the benchmark workload.
@@ -62,7 +62,7 @@ public class EvaluationPipelineOverheadBenchmarks // Keep the benchmark operatio
         return _instrumented // Expose the resulting fitness to the caller.
             .Evaluate( // Evaluate this input using the supplied objective contract.
                 ref candidate) // Supply the candidate solution to the evaluation operation.
-            .Fitness;
+            .Fitness; // Read or invoke the fitness member on the value produced above.
     } // Finish the measurement workload after returning its observable result.
 
     private sealed class Box

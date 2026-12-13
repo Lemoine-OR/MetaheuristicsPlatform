@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Random; // Keep the following typ
 /// </summary>
 public sealed class DeTargetRandomStreams
 { // Keep the implementation and owned state for DeTargetRandomStreams within this type.
-    private readonly IRandomSource[] _streams;
+    private readonly IRandomSource[] _streams; // Keep the streams as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="populationSize">Number of candidates for which the component is configured.</param>
@@ -31,7 +31,7 @@ public sealed class DeTargetRandomStreams
         ArgumentNullException.ThrowIfNull(factory); // Apply the ThrowIfNull guard before using the current inputs.
 
         _streams = // Set the streams for later work on this path.
-            new IRandomSource[
+            new IRandomSource[ // Use this value for the streams update.
                 populationSize]; // Use this size when allocating the corresponding dimension of the array.
 
         for (int target = 0; // Index this pass using the active population size as its boundary.
@@ -57,5 +57,5 @@ public sealed class DeTargetRandomStreams
     /// <returns>The target&apos;s random source.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Retrieves the random stream reserved for a target.
     public IRandomSource Get(int target) =>
-        _streams[target];
+        _streams[target]; // Produce the result of Get from this expression.
 } // End the scope of the members that make up DeTargetRandomStreams.

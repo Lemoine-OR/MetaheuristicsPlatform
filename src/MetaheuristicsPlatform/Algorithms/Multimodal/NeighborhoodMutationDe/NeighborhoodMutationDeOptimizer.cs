@@ -26,7 +26,7 @@ public sealed class NeighborhoodMutationDeOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    NeighborhoodMutationDeOptimizerReferences.Primary
+                    NeighborhoodMutationDeOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 

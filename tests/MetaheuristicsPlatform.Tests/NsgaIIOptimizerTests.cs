@@ -18,15 +18,15 @@ public sealed class NsgaIIOptimizerTests // Group the scenarios that exercise th
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             -1, // Supply the expected value from the fixture's contract.
             ParetoDominance.Compare( // Read the observed result to compare against the expectation.
-                new double[] { 1.0, 5.0 },
-                new double[] { 2.0, 4.0 },
+                new double[] { 1.0, 5.0 }, // Supply the ordered entries as one input to the enclosing operation.
+                new double[] { 2.0, 4.0 }, // Supply the ordered entries as one input to the enclosing operation.
                 senses)); // Interpret each objective coordinate in its own optimization direction.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0, // Supply the expected value from the fixture's contract.
             ParetoDominance.Compare( // Read the observed result to compare against the expectation.
-                new double[] { 1.0, 4.0 },
-                new double[] { 2.0, 5.0 },
+                new double[] { 1.0, 4.0 }, // Supply the ordered entries as one input to the enclosing operation.
+                new double[] { 2.0, 5.0 }, // Supply the ordered entries as one input to the enclosing operation.
                 senses)); // Interpret each objective coordinate in its own optimization direction.
     } // End the scenario after all assertions have been evaluated.
 

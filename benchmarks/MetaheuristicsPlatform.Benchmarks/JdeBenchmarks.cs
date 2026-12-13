@@ -24,7 +24,7 @@ public class JdeBenchmarks // Keep the benchmark operation with the reusable inp
     public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -62,15 +62,15 @@ public class JdeBenchmarks // Keep the benchmark operation with the reusable inp
                     new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
-                            PopulationSize,
+                            PopulationSize, // Use this value for the population size update.
                         DifferentialWeight = 0.5, // Set the constructed object's differential weight before using it.
                         CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
                         MutationStrategy = // Set the constructed object's mutation strategy before using it.
-                            DeMutationStrategy.Rand1,
+                            DeMutationStrategy.Rand1, // Use this value for the mutation strategy update.
                         CrossoverStrategy = // Set the constructed object's crossover strategy before using it.
-                            DeCrossoverStrategy.Binomial,
+                            DeCrossoverStrategy.Binomial, // Use this value for the crossover strategy update.
                         BoundaryHandling = // Set the constructed object's boundary handling before using it.
-                            DeBoundaryHandling.Clamp
+                            DeBoundaryHandling.Clamp // Use this value for the boundary handling update.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
@@ -92,7 +92,7 @@ public class JdeBenchmarks // Keep the benchmark operation with the reusable inp
                     new JdeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
-                            PopulationSize
+                            PopulationSize // Use this value for the population size update.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.

@@ -71,7 +71,7 @@ public delegate void IteratedGreedyConstructionDelegate<TSolution,TRemoved>(
 public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
     IIteratedGreedyDestruction<TSolution,TRemoved> // Provide the IIteratedGreedyDestruction<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyDestruction within this type.
-    private readonly IteratedGreedyDestructionDelegate<TSolution,TRemoved> _destruction;
+    private readonly IteratedGreedyDestructionDelegate<TSolution,TRemoved> _destruction; // Keep the destruction as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="destruction">Procedure that removes selected components from a solution.</param>
@@ -93,14 +93,14 @@ public sealed class DelegateIteratedGreedyDestruction<TSolution,TRemoved> :
         int destructionSize, // Number of components requested for removal.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _destruction(ref partialSolution, destructionSize, problem, random);
+        _destruction(ref partialSolution, destructionSize, problem, random); // Produce the result of Destroy from this expression.
 } // End the scope of the members that make up DelegateIteratedGreedyDestruction.
 
 /// <summary>Delegate-backed Iterated Greedy reconstruction operator.</summary>
 public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
     IIteratedGreedyConstruction<TSolution,TRemoved> // Provide the IIteratedGreedyConstruction<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyConstruction within this type.
-    private readonly IteratedGreedyConstructionDelegate<TSolution,TRemoved> _construction;
+    private readonly IteratedGreedyConstructionDelegate<TSolution,TRemoved> _construction; // Keep the construction as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="construction">Construction method used to assemble a solution.</param>
@@ -121,5 +121,5 @@ public sealed class DelegateIteratedGreedyConstruction<TSolution,TRemoved> :
         in TRemoved removedComponents, // Components removed during the preceding destruction.
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) => // Run-owned random source available to the operation.
-        _construction(ref partialSolution, in removedComponents, problem, random);
+        _construction(ref partialSolution, in removedComponents, problem, random); // Produce the result of Reconstruct from this expression.
 } // End the scope of the members that make up DelegateIteratedGreedyConstruction.

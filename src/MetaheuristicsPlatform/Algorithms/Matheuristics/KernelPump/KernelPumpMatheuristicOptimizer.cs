@@ -36,7 +36,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    KernelPumpMatheuristicOptimizerReferences.Primary
+                    KernelPumpMatheuristicOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -55,7 +55,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        ExactRepairToolkit.ValidateDomain(domain);
+        ExactRepairToolkit.ValidateDomain(domain); // Check the domain before requesting any exact repair operations.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -94,7 +94,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
 
         foreach (int[] bucket in buckets) // Process each bucket from the supplied sequence.
         { // Handle the current bucket from the input sequence.
-            kernel.UnionWith(bucket);
+            kernel.UnionWith(bucket); // Perform the union with operation before continuing with this path.
 
             MatheuristicPoint currentRelaxation = // Keep the current relaxation local to the operation that uses it below.
                 relaxation; // Keep relaxation as the initial current relaxation for this operation.
@@ -217,7 +217,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
             kernel = new HashSet<int>(); // Set the kernel for later work on this path.
             return new List<int[]> // Package this path's result using List<int[]>.
             { // Supply the configuration values before the constructed object is used.
-                Array.Empty<int>()
+                Array.Empty<int>() // Set entry 0 in the ordered data supplied by this initializer.
             }; // Complete the initialized value before exposing it to subsequent work.
         } // Finish processing the size-dependent case.
 
@@ -229,7 +229,7 @@ public sealed class KernelPumpMatheuristicOptimizer :
                     (double)(bucketCount + 1))); // Use this denominator to scale the numerator.
 
         kernel = // Set the kernel for later work on this path.
-            new HashSet<int>(
+            new HashSet<int>( // Use this value for the kernel update.
                 ranked.Take(bucketSize)); // Use the value computed by Take as an input to HashSet<int>.
 
         List<int[]> buckets = new(); // Keep the buckets local to the operation that uses it below.

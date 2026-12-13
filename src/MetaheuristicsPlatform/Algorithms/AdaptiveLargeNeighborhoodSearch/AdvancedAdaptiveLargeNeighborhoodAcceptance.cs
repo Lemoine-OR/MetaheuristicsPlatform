@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.AdaptiveLargeNeighborhoodSearch; // 
 public sealed class TrajectoryAcceptanceLargeNeighborhoodAdapter :
     ILargeNeighborhoodAcceptancePolicy // Provide the ILargeNeighborhoodAcceptancePolicy contract through this implementation.
 { // Keep the implementation and owned state for TrajectoryAcceptanceLargeNeighborhoodAdapter within this type.
-    private readonly ITrajectoryAcceptancePolicy _policy;
+    private readonly ITrajectoryAcceptancePolicy _policy; // Keep the policy as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="policy">Underlying policy delegated to by the adapter.</param>
@@ -58,7 +58,7 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience c
     /// <returns>The threshold acceptance policy.</returns>
     public static ILargeNeighborhoodAcceptancePolicy Threshold( // Creates a policy that bounds deterioration relative to the incumbent.
         double threshold) => // The permitted deterioration relative to the incumbent objective.
-        new TrajectoryAcceptanceLargeNeighborhoodAdapter(
+        new TrajectoryAcceptanceLargeNeighborhoodAdapter( // Produce the result of Threshold from this expression.
             new ThresholdAcceptancePolicy( // Construct the value consumed as input 1 to TrajectoryAcceptanceLargeNeighborhoodAdapter.
                 threshold)); // Pass the decision threshold to ThresholdAcceptancePolicy.
 
@@ -67,7 +67,7 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience c
     /// <returns>The record-to-record acceptance policy.</returns>
     public static ILargeNeighborhoodAcceptancePolicy RecordToRecordTravel( // Creates a policy that bounds deterioration relative to the record.
         double deviation) => // The permitted deterioration relative to the best recorded objective.
-        new TrajectoryAcceptanceLargeNeighborhoodAdapter(
+        new TrajectoryAcceptanceLargeNeighborhoodAdapter( // Produce the result of RecordToRecordTravel from this expression.
             new RecordToRecordTravelAcceptancePolicy( // Construct the value consumed as input 1 to TrajectoryAcceptanceLargeNeighborhoodAdapter.
                 deviation)); // Supply deviation as input 1 to RecordToRecordTravelAcceptancePolicy.
 
@@ -76,6 +76,6 @@ public static class AdvancedAdaptiveLargeNeighborhoodAcceptance // Convenience c
     /// <returns>The adapted policy.</returns>
     public static ILargeNeighborhoodAcceptancePolicy FromTrajectoryPolicy( // Adapts a trajectory acceptance policy to large neighborhood search.
         ITrajectoryAcceptancePolicy policy) => // The trajectory acceptance policy to adapt.
-        new TrajectoryAcceptanceLargeNeighborhoodAdapter(
+        new TrajectoryAcceptanceLargeNeighborhoodAdapter( // Produce the result of FromTrajectoryPolicy from this expression.
             policy); // Supply policy as input 1 to TrajectoryAcceptanceLargeNeighborhoodAdapter.
 } // End the scope of the members that make up AdvancedAdaptiveLargeNeighborhoodAcceptance.

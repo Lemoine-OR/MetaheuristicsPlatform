@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.Multiobjective.Ibea; // Keep the fol
 /// <remarks>Catalog applicability: Bounded continuous native multiobjective Pareto optimization</remarks>
 public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
 { // Keep the implementation and owned state for IbeaOptimizer within this type.
-    private const int MaximumCachedPopulation = 256;
+    private const int MaximumCachedPopulation = 256; // Keep the maximum cached population as state owned by this type.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
     public MetaheuristicDescriptor Descriptor { get; } = new() // Expose the metadata used to identify the optimizer in catalog and run results.
@@ -46,14 +46,14 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
+            AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa); // Perform the assign fitness operation before continuing with this path.
             List<MoCandidate> children = new(parameters.PopulationSize); // Keep the children local to the operation that uses it below.
             while (children.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate a = IndicatorTournament(population, random); // Keep the a local to the operation that uses it below.
                 MoCandidate b = IndicatorTournament(population, random); // Keep the b local to the operation that uses it below.
                 double[] child = MultiobjectiveToolkit.SbxChild(a.Position, b.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
-                MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
+                MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex); // Perform the polynomial mutate operation before continuing with this path.
                 problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
                 children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
             } // Return to the condition before attempting another pass.
@@ -61,17 +61,17 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
             if (problem is ContinuousMultiobjectiveOptimizationProblem standardProblem && // Require all the stated predicates before taking this branch.
                 population.Count <= MaximumCachedPopulation)
             { // Apply the case selected by the size of the inputs or current state.
-                TrimWithCachedContributions(
+                TrimWithCachedContributions( // Perform the trim with cached contributions operation before continuing with this path.
                     population, parameters.PopulationSize, standardProblem.ObjectiveSenses, parameters.Kappa); // Pass the parent population to TrimWithCachedContributions.
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
             while (population.Count > parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
-                AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa);
+                AssignFitness(population, problem.ObjectiveSenses, parameters.Kappa); // Perform the assign fitness operation before continuing with this path.
                 int worst = Enumerable.Range(0, population.Count) // Keep the worst local to the operation that uses it below.
-                    .OrderByDescending(index => population[index].Fitness)
-                    .First();
+                    .OrderByDescending(index => population[index].Fitness) // Read or invoke the order by descending member on the value produced above.
+                    .First(); // Read or invoke the first member on the value produced above.
                 population.RemoveAt(worst); // Exclude the selected entry from the collection before later consumers inspect it.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing generation.
@@ -103,7 +103,7 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
     { // Limit intermediate state for TrimWithCachedContributions to the current operation.
         int count = population.Count; // Keep the count local to the operation that uses it below.
         double[] contributions = ArrayPool<double>.Shared.Rent(count * count); // Keep the contributions local to the operation that uses it below.
-        try
+        try // Run the operation under its associated recovery or cleanup policy.
         { // Protect this work with the cleanup that follows.
             Span<int> survivors = stackalloc int[count]; // Keep the survivors local to the operation that uses it below.
             for (int i = 0; i < count; i++) // Process the indexed range using i to select the current entry.
@@ -145,9 +145,9 @@ public sealed class IbeaOptimizer : IMultiobjectiveOptimizer<IbeaParameters>
                 survivors = survivors[..^1]; // Refresh the survivors from the selected indexed value.
             } // Return to the condition before attempting another pass.
         } // Leave the protected operation through its cleanup path.
-        finally
+        finally // Run this cleanup on both normal exit and exceptional exit.
         { // Enter the cleanup path on both normal and exceptional exit.
-            ArrayPool<double>.Shared.Return(contributions);
+            ArrayPool<double>.Shared.Return(contributions); // Perform the return operation before continuing with this path.
         } // Complete cleanup before control leaves the protected operation.
     } // Return control to the caller after TrimWithCachedContributions completes.
 

@@ -61,24 +61,24 @@ function Assert-TeXContent(
     Assert-BalancedBraces -Id $Id -Field $Field -Formula $Formula # Invoke Assert-BalancedBraces with the inputs selected on this path.
 
     foreach ($rule in @(
-        '(?i)\bmin\s+f\s*\(',
-        '(?i)(?<!\\)\bx\s+in\s+x\b',
-        '(?i)\bShake\b',
-        '(?i)\bcompute\b',
-        '(?i)\baccept\s+strict\b',
-        '(?i)\breset\s+k\b',
-        '(?i)\botherwise\s+increment\b',
-        '(?i)\bargbest\b',
-        '(?i)\brequire\b',
-        '(?i)(?<!\\)\bsum_j\b',
-        '(?i)(?<!\\)\bc_min\b',
-        '(?i)(?<!\\)\bc_max\b',
-        '(?i)(?<!\\)\balpha\b',
-        '(?i)(?<!\\)\bbeta\b',
-        '(?i)(?<!\\)\blambda\b',
-        '(?i)(?<!\\)\brho\b',
-        '(?i)(?<!\\)\bln\s*\(',
-        '(?i)(?<!\\)\bexp\s*\('
+        '(?i)\bmin\s+f\s*\(', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bx\s+in\s+x\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\bShake\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\bcompute\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\baccept\s+strict\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\breset\s+k\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\botherwise\s+increment\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\bargbest\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)\brequire\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bsum_j\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bc_min\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bc_max\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\balpha\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bbeta\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\blambda\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\brho\b', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bln\s*\(', # Keep this text entry in the order expected by its consumer.
+        '(?i)(?<!\\)\bexp\s*\(' # Keep this text entry in the order expected by its consumer.
     )) { # Finish collecting the input list before processing its entries.
         if ([regex]::IsMatch($Formula, $rule)) { # Check the stated validation precondition.
             throw "Scientific formula quality: '$Id/$Field' contains pseudo-mathematics: $Formula" # Stop before proceeding with invalid or incomplete inputs.
@@ -90,16 +90,16 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
     $text = Read-Utf8 $RelativePage # Retain the text for rendering or validation.
 
     $section = [regex]::Match( # Set the section for the operations that follow.
-        $text,
-        '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
+        $text, # Pass this argument to Match as part of the current transformation.
+        '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)') # Pass this argument to Match as part of the current transformation.
 
     if (-not $section.Success) { # Check the stated validation precondition.
         throw "Scientific formula quality: '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     $code = [regex]::Match( # Set the code for the operations that follow.
-        $section.Groups["body"].Value,
-        '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
+        $section.Groups["body"].Value, # Pass this argument to Match as part of the current transformation.
+        '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$') # Pass this argument to Match as part of the current transformation.
 
     if (-not $code.Success) { # Check the stated validation precondition.
         throw "Scientific formula quality: '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
@@ -119,14 +119,14 @@ if ($algorithms.Count -lt 44) { # Check the number of matching entries before us
 } # Continue only with the expected number of matches.
 
 foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor before advancing the input collection.
-    Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
-        -Id ([string]$algorithm.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
-        -Field "problem" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+    Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+        -Id ([string]$algorithm.id) <# Supply the id option for this command. #> `
+        -Field "problem" <# Supply the field option for this command. #> `
         -Formula ([string]$algorithm.problem) # Supply the formula option for this command.
 
-    Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
-        -Id ([string]$algorithm.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
-        -Field "update" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+    Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+        -Id ([string]$algorithm.id) <# Supply the id option for this command. #> `
+        -Field "update" <# Supply the field option for this command. #> `
         -Formula ([string]$algorithm.update) # Supply the formula option for this command.
 
     if (-not ([string]$algorithm.update).Contains('\begin{aligned}')) { # Check that this source or generated artifact contains the required marker.
@@ -175,9 +175,9 @@ foreach ($catalogRelative in @(
 
         switch ($mode) {
             "math" {
-                Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
-                    -Id ([string]$entry.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
-                    -Field "formula" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+                Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+                    -Id ([string]$entry.id) <# Supply the id option for this command. #> `
+                    -Field "formula" <# Supply the field option for this command. #> `
                     -Formula $formula # Supply the formula option for this command.
                 $componentMathCount++
             } # Finish producing the outcome of this selected case.
@@ -209,7 +209,7 @@ $pathRelinkingCatalog = # Set the path relinking catalog for the operations that
 
 $pathRelinkingEntries = # Collect the path relinking entries for the next processing step.
     @($pathRelinkingCatalog.implemented) + # Compute the value assigned to the path relinking entries.
-    @($pathRelinkingCatalog.reviewedDeferred)
+    @($pathRelinkingCatalog.reviewedDeferred) # Add this contribution to the accumulated value or output.
 
 foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry before advancing the input collection.
     $mode = [string]$entry.formulaMode # Set the mode for the operations that follow.
@@ -217,9 +217,9 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
 
     switch ($mode) {
         "math" {
-            Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
-                -Id ([string]$entry.id) <# Supply the id option for this command. #> <# Supply the id option for this command. #> `
-                -Field "formula" <# Supply the field option for this command. #> <# Supply the field option for this command. #> `
+            Assert-TeXContent <# Invoke Assert-TeXContent with the inputs selected on this path. #> `
+                -Id ([string]$entry.id) <# Supply the id option for this command. #> `
+                -Field "formula" <# Supply the field option for this command. #> `
                 -Formula $formula # Supply the formula option for this command.
             $componentMathCount++
         } # Finish producing the outcome of this selected case.
@@ -246,13 +246,13 @@ foreach ($entry in $pathRelinkingEntries) { # Process the current catalog entry 
 $builder = Read-Utf8 "docs\build-documentation.ps1" # Set the builder for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    'Get-MarkdownApiExample',
-    'Get-DoxygenPageFile',
-    'Html ([string]$algorithm.problem)',
-    'Html ([string]$algorithm.update)',
-    '$apiExampleHtml',
-    'science-link',
-    'mathjax@3.2.2/es5/tex-chtml.js'
+    'Get-MarkdownApiExample', # Keep this text entry in the order expected by its consumer.
+    'Get-DoxygenPageFile', # Keep this text entry in the order expected by its consumer.
+    'Html ([string]$algorithm.problem)', # Keep this text entry in the order expected by its consumer.
+    'Html ([string]$algorithm.update)', # Keep this text entry in the order expected by its consumer.
+    '$apiExampleHtml', # Keep this text entry in the order expected by its consumer.
+    'science-link', # Keep this text entry in the order expected by its consumer.
+    'mathjax@3.2.2/es5/tex-chtml.js' # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $builder.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: documentation builder is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -261,8 +261,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $implementationCount = # Keep the count for the later report or validation condition.
     [regex]::Matches( # Compute the value assigned to the implementation count.
-        $builder,
-        '\$algorithm\.implementation').Count
+        $builder, # Pass this argument to Matches as part of the current transformation.
+        '\$algorithm\.implementation').Count # Pass this argument to Matches as part of the current transformation.
 
 if ($implementationCount -ne 1) { # Check the stated validation precondition.
     throw "Scientific formula quality: portal builder must render the catalog implementation summary exactly once; found $implementationCount occurrences." # Stop before proceeding with invalid or incomplete inputs.
@@ -286,9 +286,9 @@ foreach ($specialBuilder in @(
     $specialSource = Read-Utf8 $specialBuilder # Set the special source for the operations that follow.
 
     foreach ($marker in @( # Check the required documentation markers one at a time.
-        'formulaMode',
-        'formula-note',
-        'mathjax@3.2.2/es5/tex-chtml.js'
+        'formulaMode', # Keep this text entry in the order expected by its consumer.
+        'formula-note', # Keep this text entry in the order expected by its consumer.
+        'mathjax@3.2.2/es5/tex-chtml.js' # Keep this text entry in the order expected by its consumer.
     )) {
         if (-not $specialSource.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
             throw "Scientific formula quality: '$specialBuilder' is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -299,9 +299,9 @@ foreach ($specialBuilder in @(
 $doxyfile = Read-Utf8 "docs\Doxyfile" # Set the doxyfile for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    'MATHJAX_VERSION        = MathJax_3',
-    'MATHJAX_FORMAT         = chtml',
-    'MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3.2.2'
+    'MATHJAX_VERSION        = MathJax_3', # Keep this text entry in the order expected by its consumer.
+    'MATHJAX_FORMAT         = chtml', # Keep this text entry in the order expected by its consumer.
+    'MATHJAX_RELPATH        = https://cdn.jsdelivr.net/npm/mathjax@3.2.2' # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $doxyfile.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Scientific formula quality: Doxyfile is missing pinned MathJax marker '$marker'." # Report the missing marker so the affected input can be identified.

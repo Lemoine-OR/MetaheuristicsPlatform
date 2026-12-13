@@ -268,7 +268,7 @@ internal static class AdvancedCmaEsKernel
 
                 if (mode == AdvancedCmaEsMode.ActiveFullCovariance) // Apply the case that requires these values to match.
                 { // Keep the work that requires this condition separate from its alternative.
-                    CmaEsSymmetricEigenSolver.Transform(
+                    CmaEsSymmetricEigenSolver.Transform( // Perform the transform operation before continuing with this path.
                         eigenvectors, // Supply eigenvectors as input 1 to Transform.
                         axisScales, // Supply axisScales as input 2 to Transform.
                         z, // Supply z as input 3 to Transform.
@@ -294,7 +294,7 @@ internal static class AdvancedCmaEsKernel
                         (sigma * transformed[i]); // Include this value in the accumulated sum.
                 } // Finish the current indexed update before advancing i.
 
-                continuousProblem.SearchSpace.Clamp(
+                continuousProblem.SearchSpace.Clamp( // Perform the clamp operation before continuing with this path.
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
@@ -309,7 +309,7 @@ internal static class AdvancedCmaEsKernel
                 } // Finish the current indexed update before advancing i.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    new CmaEsState(
+                    new CmaEsState( // Use this value for the state update.
                         Generation: generation - 1, // Set the generation input explicitly for CmaEsState.
                         PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
                         ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
@@ -481,7 +481,7 @@ internal static class AdvancedCmaEsKernel
                         eigenvectors, // Supply eigenvectors as input 4 to Decompose.
                         axisScales); // Supply axisScales as input 5 to Decompose.
 
-                CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite(
+                CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite( // Perform the reconstruct positive definite operation before continuing with this path.
                     eigenvectors, // Supply eigenvectors as input 1 to ReconstructPositiveDefinite.
                     axisScales, // Supply axisScales as input 2 to ReconstructPositiveDefinite.
                     covariance); // Supply covariance as input 3 to ReconstructPositiveDefinite.
@@ -525,7 +525,7 @@ internal static class AdvancedCmaEsKernel
             } // Keep the validation failure inside the guard condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new CmaEsState(
+                new CmaEsState( // Use this value for the state update.
                     Generation: generation, // Capture the current generation index in the state snapshot.
                     PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
                     ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
@@ -1057,14 +1057,14 @@ internal static class AdvancedCmaEsKernel
     { // Prepare the local state needed to produce the result of CompareFitness.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
         } // Keep the improvement update within the successful comparison branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
         } // Keep the improvement update within the successful comparison branch.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareFitness after resolving its result or failure path.
 } // End the scope of the members that make up AdvancedCmaEsKernel.

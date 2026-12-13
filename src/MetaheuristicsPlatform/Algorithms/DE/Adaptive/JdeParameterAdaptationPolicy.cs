@@ -25,7 +25,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 public sealed class JdeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for JdeParameterAdaptationPolicy within this type.
-    private readonly DeControlParameters _initialParameters;
+    private readonly DeControlParameters _initialParameters; // Keep the initial parameters as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="initialDifferentialWeight">Initial differential weight stored for the targets.</param>
@@ -44,11 +44,11 @@ public sealed class JdeParameterAdaptationPolicy :
         double crossoverAdaptationProbability = 0.1) // Probability of updating a target's crossover setting.
     { // Establish the initial state of JdeParameterAdaptationPolicy.
         _initialParameters = // Set the initial parameters for later work on this path.
-            new DeControlParameters(
+            new DeControlParameters( // Use this value for the initial parameters update.
                 initialDifferentialWeight, // Supply initialDifferentialWeight as input 1 to DeControlParameters.
                 initialCrossoverProbability); // Supply initialCrossoverProbability as input 2 to DeControlParameters.
 
-        _initialParameters.Validate();
+        _initialParameters.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (!double.IsFinite( // Reject the invalid input or state before the remaining operation can use it.
                 differentialWeightLowerBound) || // Supply differentialWeightLowerBound as input 1 to IsFinite.
@@ -77,25 +77,25 @@ public sealed class JdeParameterAdaptationPolicy :
                 "The maximum generated differential weight must not exceed 2."); // Supply this fixed value at argument 2 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             differentialWeightAdaptationProbability, // Supply differentialWeightAdaptationProbability as input 1 to ValidateProbability.
             nameof(differentialWeightAdaptationProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             crossoverAdaptationProbability, // Supply crossoverAdaptationProbability as input 1 to ValidateProbability.
             nameof(crossoverAdaptationProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
         DifferentialWeightLowerBound = // Set the differential weight lower bound for later work on this path.
-            differentialWeightLowerBound;
+            differentialWeightLowerBound; // Use this value for the differential weight lower bound update.
 
         DifferentialWeightRange = // Set the differential weight range for later work on this path.
-            differentialWeightRange;
+            differentialWeightRange; // Use this value for the differential weight range update.
 
         DifferentialWeightAdaptationProbability = // Set the differential weight adaptation probability for later work on this path.
-            differentialWeightAdaptationProbability;
+            differentialWeightAdaptationProbability; // Use this value for the differential weight adaptation probability update.
 
         CrossoverAdaptationProbability = // Set the crossover adaptation probability for later work on this path.
-            crossoverAdaptationProbability;
+            crossoverAdaptationProbability; // Use this value for the crossover adaptation probability update.
     } // Complete JdeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
@@ -131,7 +131,7 @@ public sealed class JdeParameterAdaptationPolicy :
     { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
@@ -139,7 +139,7 @@ public sealed class JdeParameterAdaptationPolicy :
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            buffers.SetParent(
+            buffers.SetParent( // Perform the set parent operation before continuing with this path.
                 target, // Pass the target candidate index to SetParent.
                 in _initialParameters); // Pass _initialParameters by read-only reference to SetParent.
 
@@ -161,7 +161,7 @@ public sealed class JdeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -226,7 +226,7 @@ public sealed class JdeParameterAdaptationPolicy :
     { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -254,7 +254,7 @@ public sealed class JdeParameterAdaptationPolicy :
 
             if (item.Accepted)
             { // Keep the work that depends on this condition within the guarded path.
-                buffers.AcceptTrial(
+                buffers.AcceptTrial( // Perform the accept trial operation before continuing with this path.
                     target); // Pass the target candidate index to AcceptTrial.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing target.

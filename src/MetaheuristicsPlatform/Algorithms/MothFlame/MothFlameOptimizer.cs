@@ -97,7 +97,7 @@ public sealed class MothFlameOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, moths[i]);
+            searchSpace.Sample(context.Random, moths[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(moths[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
@@ -166,7 +166,7 @@ public sealed class MothFlameOptimizer :
                         flames[flameIndex][d]; // Include this value in the accumulated sum.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(nextMoths[i]);
+                searchSpace.Clamp(nextMoths[i]); // Perform the clamp operation before continuing with this path.
 
                 objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     context.Evaluate(nextMoths[i], state); // Use the result of Evaluate to refresh the selected buffer entry.
@@ -178,7 +178,7 @@ public sealed class MothFlameOptimizer :
                     return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.
             } // Finish the current indexed update before advancing i.
 
-            MergeAndSelectFlames(
+            MergeAndSelectFlames( // Perform the merge and select flames operation before continuing with this path.
                 nextMoths, // Supply nextMoths as input 1 to MergeAndSelectFlames.
                 objectives, // Use the objective coordinates when determining the next selection.
                 flames, // Supply flames as input 3 to MergeAndSelectFlames.
@@ -238,7 +238,7 @@ public sealed class MothFlameOptimizer :
         for (int rank = 0; rank < order.Length; rank++) // Visit each element of order in index order.
         { // Process the current item selected by the rank index.
             int source = order[rank]; // Keep the source local to the operation that uses it below.
-            Array.Copy(moths[source], flames[rank], dimension);
+            Array.Copy(moths[source], flames[rank], dimension); // Perform the copy operation before continuing with this path.
             flameObjectives[rank] = objectives[source]; // Store this step's value in the selected entry of flameObjectives.
         } // Finish the current indexed update before advancing rank.
     } // End initialization after setting up the initial search state.
@@ -257,9 +257,9 @@ public sealed class MothFlameOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            Array.Copy(moths[i], merged[i], dimension);
+            Array.Copy(moths[i], merged[i], dimension); // Perform the copy operation before continuing with this path.
             mergedObjectives[i] = objectives[i]; // Store this step's value in the selected entry of mergedObjectives.
-            Array.Copy(flames[i], merged[n + i], dimension);
+            Array.Copy(flames[i], merged[n + i], dimension); // Perform the copy operation before continuing with this path.
             mergedObjectives[n + i] = flameObjectives[i]; // Store this step's value in the selected entry of mergedObjectives.
         } // Finish the current indexed update before advancing i.
 
@@ -268,7 +268,7 @@ public sealed class MothFlameOptimizer :
         for (int rank = 0; rank < n; rank++) // Process the indexed range using rank to select the current entry.
         { // Process the current item selected by the rank index.
             int source = order[rank]; // Keep the source local to the operation that uses it below.
-            Array.Copy(merged[source], flames[rank], dimension);
+            Array.Copy(merged[source], flames[rank], dimension); // Perform the copy operation before continuing with this path.
             flameObjectives[rank] = mergedObjectives[source]; // Store this step's value in the selected entry of flameObjectives.
         } // Finish the current indexed update before advancing rank.
     } // Return control to the caller after MergeAndSelectFlames completes.

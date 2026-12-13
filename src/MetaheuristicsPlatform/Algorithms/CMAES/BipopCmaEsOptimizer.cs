@@ -31,9 +31,9 @@ public sealed class BipopCmaEsOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                CmaEsReferences.Hansen2009Bipop,
-                CmaEsReferences.AugerHansen2005,
-                CmaEsReferences.HansenOstermeier2001
+                CmaEsReferences.Hansen2009Bipop, // Include this entry in the order expected by the collection's consumer.
+                CmaEsReferences.AugerHansen2005, // Include this entry in the order expected by the collection's consumer.
+                CmaEsReferences.HansenOstermeier2001 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 

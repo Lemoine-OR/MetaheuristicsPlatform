@@ -21,7 +21,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 public sealed class ShadeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for ShadeParameterAdaptationPolicy within this type.
-    private readonly ShadeSuccessHistoryMemory _memory;
+    private readonly ShadeSuccessHistoryMemory _memory; // Keep the memory as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="memorySize">Number of entries in the adaptation memory.</param>
@@ -41,12 +41,12 @@ public sealed class ShadeParameterAdaptationPolicy :
         } // Keep the validation failure inside the guard condition.
 
         _memory = // Set the memory for later work on this path.
-            new ShadeSuccessHistoryMemory(
+            new ShadeSuccessHistoryMemory( // Use this value for the memory update.
                 memorySize, // Use the current memory size for ShadeSuccessHistoryMemory.
                 initialMemoryValue); // Supply initialMemoryValue as input 2 to ShadeSuccessHistoryMemory.
 
         DistributionScale = // Set the distribution scale for later work on this path.
-            distributionScale;
+            distributionScale; // Use this value for the distribution scale update.
     } // Complete ShadeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
@@ -81,7 +81,7 @@ public sealed class ShadeParameterAdaptationPolicy :
     { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
@@ -94,7 +94,7 @@ public sealed class ShadeParameterAdaptationPolicy :
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            buffers.SetParent(
+            buffers.SetParent( // Perform the set parent operation before continuing with this path.
                 target, // Pass the target candidate index to SetParent.
                 in initial); // Pass initial by read-only reference to SetParent.
 
@@ -116,7 +116,7 @@ public sealed class ShadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -189,7 +189,7 @@ public sealed class ShadeParameterAdaptationPolicy :
     { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -232,7 +232,7 @@ public sealed class ShadeParameterAdaptationPolicy :
             } // Keep the validation failure inside the guard condition.
 
             totalImprovement += // Accumulate this contribution in the total improvement.
-                item.Improvement;
+                item.Improvement; // Use this value for the total improvement update.
 
             successCount++; // Advance the success count before processing the next candidate.
         } // Finish the current indexed update before advancing target.

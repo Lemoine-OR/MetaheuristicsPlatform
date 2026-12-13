@@ -131,7 +131,7 @@ internal static class MultiobjectiveAdvancedToolkit
                         new List<MoCandidate>
                         { // Supply the configuration values before the constructed object is used.
                             MultiobjectiveToolkit.Clone(candidate) // Capture a copy for use independently of subsequent updates.
-                        })
+                        }) // Finish supplying this expression's values before proceeding to its consumer.
                 .ToList(); // Materialize the sequence for stable indexed access or local changes.
 
         while (clusters.Count > size) // Recheck the continuation condition before performing another pass.
@@ -185,7 +185,7 @@ internal static class MultiobjectiveAdvancedToolkit
                                         other, // Supply other as input 2 to ObjectiveDistance.
                                         candidates, // Supply candidates as input 3 to ObjectiveDistance.
                                         senses))) // Use the directions for the objective coordinates as an input to the comparison.
-                    .First();
+                    .First(); // Read or invoke the first member on the value produced above.
 
             representatives.Add( // Retain the supplied entry in the destination collection.
                 MultiobjectiveToolkit.Clone( // Capture a copy for use independently of subsequent updates.
@@ -470,7 +470,7 @@ internal static class MultiobjectiveAdvancedToolkit
                     pivot = row; // Set the pivot for later work on this path.
 
             if (Math.Abs(work[pivot, column]) <= 1e-15) // Enter this case when the value reaches the lower side of the comparison boundary.
-                return 0.0;
+                return 0.0; // Report the fixed numeric outcome for this case.
 
             if (pivot != column) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
@@ -487,7 +487,7 @@ internal static class MultiobjectiveAdvancedToolkit
                 } // Finish the current indexed update before advancing j.
 
                 determinant = // Set the determinant for later work on this path.
-                    -determinant;
+                    -determinant; // Use this value for the determinant update.
             } // Rejoin the enclosing operation after handling this condition.
 
             double diagonal = // Keep the diagonal local to the operation that uses it below.
@@ -585,7 +585,7 @@ internal static class MultiobjectiveAdvancedToolkit
                         population, // Use the parent population as an input to the comparison.
                         senses); // Use the directions for the objective coordinates as an input to the comparison.
 
-                count++;
+                count++; // Advance the count after processing the current value.
             } // Finish the current b before advancing the sequence.
 
         return total / // Return the computed value without retaining local intermediate state.

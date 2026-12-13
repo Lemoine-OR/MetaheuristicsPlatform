@@ -23,7 +23,7 @@ try { # Keep this operation under the cleanup that follows.
         $errors = $null # Set the errors for the operations that follow.
         $lines = [IO.File]::ReadAllLines((Join-Path $root $path)) # Set the lines for the operations that follow.
         [void][System.Management.Automation.Language.Parser]::ParseFile(
-            (Join-Path $root $path), [ref]$tokens, [ref]$errors)
+            (Join-Path $root $path), [ref]$tokens, [ref]$errors) # Pass this argument to ParseFile as part of the current transformation.
         if ($errors.Count -ne 0) { # Check the number of matching entries before using the result.
             throw "Could not parse '$path': $($errors[0].Message)" # Fail when the result count does not meet the contract.
         } # Continue only with the expected number of matches.
@@ -45,7 +45,7 @@ try { # Keep this operation under the cleanup that follows.
                         [void]$comments.Add($line)
                     } # Return to the common path after the condition-dependent work.
                 } # Return to the common path after the condition-dependent work.
-                else {
+                else { # Use the fallback path when none of the preceding conditions holds.
                     [void]$code.Add($line)
                 } # Finish the condition-dependent work before resuming the surrounding operation.
             }

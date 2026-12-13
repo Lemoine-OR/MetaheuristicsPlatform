@@ -80,16 +80,16 @@ public sealed class PsoAdaptiveExecutionIntegrationTests // Group the scenarios 
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 80, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
-                    new FullyConnectedTopology(),
+                    new FullyConnectedTopology(), // Use this value for the topology update.
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
-                    new CanonicalBestInfluencePolicy(
+                    new CanonicalBestInfluencePolicy( // Use this value for the influence policy update.
                         2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                         2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                    new ClercKennedyConstrictionDynamics(
+                    new ClercKennedyConstrictionDynamics( // Use this value for the velocity dynamics update.
                         4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 MovementExecution = // Set the constructed object's movement execution before using it.
-                    new PsoExecutionOptions
+                    new PsoExecutionOptions // Use this value for the movement execution update.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = movementMode // Select the behavior branch that this fixture is intended to exercise.
                     }, // Finish setting the selected fields before passing the constructed object onward.

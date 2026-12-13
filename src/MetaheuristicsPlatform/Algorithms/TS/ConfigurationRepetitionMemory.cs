@@ -10,7 +10,7 @@ namespace MetaheuristicsPlatform.Algorithms.TS; // Keep tabu search policies and
 /// </remarks>
 public sealed class ConfigurationRepetitionMemory
 { // Keep the implementation and owned state for ConfigurationRepetitionMemory within this type.
-    private readonly Dictionary<ulong, Entry> _entries;
+    private readonly Dictionary<ulong, Entry> _entries; // Keep the entries as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="initialCapacity">Initial storage capacity requested for the component.</param>

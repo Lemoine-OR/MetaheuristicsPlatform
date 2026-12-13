@@ -80,7 +80,7 @@ public sealed class BigBangBigCrunchOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, population[i]);
+            searchSpace.Sample(context.Random, population[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(population[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -93,7 +93,7 @@ public sealed class BigBangBigCrunchOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
-            Array.Copy(population[bestIndex], representative, dimension);
+            Array.Copy(population[bestIndex], representative, dimension); // Perform the copy operation before continuing with this path.
             double radiusFactor = parameters.Alpha / iteration; // Keep the radius factor local to the operation that uses it below.
 
             state = new BigBangBigCrunchState( // Update the current algorithm state for the current search step.
@@ -116,9 +116,9 @@ public sealed class BigBangBigCrunchOptimizer :
                         z * radiusFactor * (upper[d] - lower[d]); // Add this contribution to the preceding terms.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(nextPopulation[i]);
+                searchSpace.Clamp(nextPopulation[i]); // Perform the clamp operation before continuing with this path.
                 nextObjectives[i] = context.Evaluate(nextPopulation[i], state); // Store this step's value in the selected entry of nextObjectives.
-                RequireFinite(nextObjectives[i]);
+                RequireFinite(nextObjectives[i]); // Enforce the constraint checked by RequireFinite before using the value below.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -136,7 +136,7 @@ public sealed class BigBangBigCrunchOptimizer :
                 radiusFactor, // Carry the computed radius factor into BigBangBigCrunchState.
                 objectives[currentBest]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            context.CompleteIteration(state.RepresentativeFitness, state);
+            context.CompleteIteration(state.RepresentativeFitness, state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
@@ -156,7 +156,7 @@ public sealed class BigBangBigCrunchOptimizer :
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

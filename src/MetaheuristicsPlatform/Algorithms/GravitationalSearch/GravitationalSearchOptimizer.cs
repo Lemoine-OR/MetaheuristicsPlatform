@@ -84,7 +84,7 @@ public sealed class GravitationalSearchOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, positions[i]);
+            searchSpace.Sample(context.Random, positions[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(positions[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -107,7 +107,7 @@ public sealed class GravitationalSearchOptimizer :
                 1, // Supply the smallest value admitted by the projection.
                 n); // Supply the largest value admitted by the projection.
 
-            ComputeNormalizedMasses(objectives, problem.Sense, masses);
+            ComputeNormalizedMasses(objectives, problem.Sense, masses); // Perform the compute normalized masses operation before continuing with this path.
             int[] massOrder = RankMassesDescending(masses); // Keep the mass order local to the operation that uses it below.
 
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
@@ -157,9 +157,9 @@ public sealed class GravitationalSearchOptimizer :
                         positions[i][d] + nextVelocities[i][d]; // Include the indexed entry from the indexed entry from the particle coordinates as an additive contribution.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(nextPositions[i]);
+                searchSpace.Clamp(nextPositions[i]); // Perform the clamp operation before continuing with this path.
                 nextObjectives[i] = context.Evaluate(nextPositions[i], state); // Store this step's value in the selected entry of nextObjectives.
-                RequireFinite(nextObjectives[i]);
+                RequireFinite(nextObjectives[i]); // Enforce the constraint checked by RequireFinite before using the value below.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
                 if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -178,7 +178,7 @@ public sealed class GravitationalSearchOptimizer :
                 gravity, // Carry the computed gravity into GravitationalSearchState.
                 BestObjective(objectives, problem.Sense)); // Use the value computed by BestObjective as an input to GravitationalSearchState.
 
-            context.CompleteIteration(state.BestFitness, state);
+            context.CompleteIteration(state.BestFitness, state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.

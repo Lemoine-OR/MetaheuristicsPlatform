@@ -121,7 +121,7 @@ public sealed class MatheuristicSolveResult // Records the outcome of an exact o
     /// <param name="exploredNodes">The number of explored solver nodes associated with the outcome.</param>
     /// <returns>The unsuccessful solve result with its search effort.</returns>
     public static MatheuristicSolveResult NoSolution(int exploredNodes = 0) => // Builds an exact-repair outcome without a feasible point.
-        new(false, null, exploredNodes);
+        new(false, null, exploredNodes); // Produce the result of NoSolution from this expression.
 
     /// <summary>Builds an exact-repair outcome with a feasible point.</summary>
     /// <param name="point">The feasible point obtained by the solver.</param>
@@ -197,7 +197,7 @@ public sealed class MatheuristicOptimizationResult // Stores the selected soluti
         ArgumentNullException.ThrowIfNull(exactRepairTrace); // Apply the ThrowIfNull guard before using the current inputs.
 
         Best = // Set the best for later work on this path.
-            new MatheuristicPoint(
+            new MatheuristicPoint( // Use this value for the best update.
                 best.Values, // Read the values value for MatheuristicPoint.
                 best.Objective, // Read the objective value for MatheuristicPoint.
                 best.IsIntegerFeasible, // Read the is integer feasible value for MatheuristicPoint.
@@ -249,7 +249,7 @@ internal static class ExactRepairToolkit
     public static IRandomSource CreateRandom(OptimizationOptions? options, out ulong seed) // Construct the random consumed by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
-        options.Validate();
+        options.Validate(); // Check the preconditions enforced by Validate before continuing.
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
@@ -270,7 +270,7 @@ internal static class ExactRepairToolkit
         IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
     { // Prepare the state consumed by the first search update.
         MatheuristicPoint initial = domain.CreateInitial(random); // Keep the initial local to the operation that uses it below.
-        ValidatePoint(domain, initial, requireIntegerFeasible: true);
+        ValidatePoint(domain, initial, requireIntegerFeasible: true); // Check the preconditions enforced by ValidatePoint before continuing.
         return initial; // Pass the resulting initial back to the caller.
     } // End initialization after setting up the initial search state.
 
@@ -281,12 +281,12 @@ internal static class ExactRepairToolkit
         ref int relaxationSolves) // Receive the relaxation solves through the int contract.
     { // Prepare the local state needed to produce the result of SolveRelaxation.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-        ValidateRequest(domain, request);
+        ValidateRequest(domain, request); // Check the preconditions enforced by ValidateRequest before continuing.
 
         MatheuristicSolveResult result = // Keep the result local to the operation that uses it below.
             domain.SolveRelaxation(request, cancellationToken); // Use the result of SolveRelaxation as the result for subsequent work.
 
-        relaxationSolves++;
+        relaxationSolves++; // Advance the relaxation solves after processing the current value.
 
         if (result.HasSolution)
         { // Keep the work that depends on this condition within the guarded path.
@@ -294,7 +294,7 @@ internal static class ExactRepairToolkit
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Relaxation solver reported a solution without a point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-            ValidatePoint(domain, result.Point, requireIntegerFeasible: false);
+            ValidatePoint(domain, result.Point, requireIntegerFeasible: false); // Check the preconditions enforced by ValidatePoint before continuing.
 
             if (result.Point.ReducedCosts.Count != 0 && // Reject the invalid input or state before the remaining operation can use it.
                 result.Point.ReducedCosts.Count != domain.VariableKinds.Count)
@@ -312,12 +312,12 @@ internal static class ExactRepairToolkit
         ref int exactSolves) // Receive the exact solves through the int contract.
     { // Prepare the local state needed to produce the result of SolveExact.
         cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-        ValidateRequest(domain, request);
+        ValidateRequest(domain, request); // Check the preconditions enforced by ValidateRequest before continuing.
 
         MatheuristicSolveResult result = // Keep the result local to the operation that uses it below.
             domain.SolveExact(request, cancellationToken); // Use the result of SolveExact as the result for subsequent work.
 
-        exactSolves++;
+        exactSolves++; // Advance the exact solves after processing the current value.
 
         if (result.HasSolution)
         { // Keep the work that depends on this condition within the guarded path.
@@ -325,7 +325,7 @@ internal static class ExactRepairToolkit
                 throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                     "Exact solver reported a solution without a point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
-            ValidatePoint(domain, result.Point, requireIntegerFeasible: true);
+            ValidatePoint(domain, result.Point, requireIntegerFeasible: true); // Check the preconditions enforced by ValidatePoint before continuing.
         } // Rejoin the enclosing operation after handling this condition.
 
         return result; // Pass the resulting result back to the caller.
@@ -368,7 +368,7 @@ internal static class ExactRepairToolkit
         MatheuristicPoint candidate, // Use the candidate solution supplied by the caller.
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense) => // Interpret objective comparisons using the caller's direction.
-        sense == OptimizationSense.Minimize
+        sense == OptimizationSense.Minimize // Produce the result of Better from this expression.
             ? candidate.Objective < incumbent.Objective // Use this value when the preceding condition holds.
             : candidate.Objective > incumbent.Objective; // Use this alternative when the preceding condition fails.
 
@@ -376,7 +376,7 @@ internal static class ExactRepairToolkit
         MatheuristicPoint incumbent, // Use the incumbent solution supplied by the caller.
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double amount) => // Receive the amount through the double contract.
-        sense == OptimizationSense.Minimize
+        sense == OptimizationSense.Minimize // Produce the result of ImprovementCutoff from this expression.
             ? incumbent.Objective - amount // Use this value when the preceding condition holds.
             : incumbent.Objective + amount; // Use this alternative when the preceding condition fails.
 
@@ -421,14 +421,14 @@ internal static class ExactRepairToolkit
     } // End HammingDistance after resolving its result or failure path.
 
     public static int[] BinaryIndices(IExactRepairMatheuristicDomain domain) =>
-        Enumerable.Range(0, domain.VariableKinds.Count)
+        Enumerable.Range(0, domain.VariableKinds.Count) // Produce the result of BinaryIndices from this expression.
             .Where(index => domain.VariableKinds[index] == MatheuristicVariableKind.Binary) // Keep only entries that satisfy the specified predicate.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
     public static int[] ActiveBinaryIndices(
         IExactRepairMatheuristicDomain domain, // Receive the domain through the IExactRepairMatheuristicDomain contract.
         MatheuristicPoint point) => // Receive the point through the MatheuristicPoint contract.
-        BinaryIndices(domain)
+        BinaryIndices(domain) // Produce the result of ActiveBinaryIndices from this expression.
             .Where(index => point.Values[index] >= 0.5) // Keep only entries that satisfy the specified predicate.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 

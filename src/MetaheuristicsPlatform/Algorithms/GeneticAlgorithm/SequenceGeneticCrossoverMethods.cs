@@ -19,7 +19,7 @@ public sealed class OnePointGeneticCrossoverMethod<T> :
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
-        ValidateParents(firstParent, secondParent, random);
+        ValidateParents(firstParent, secondParent, random); // Check the preconditions enforced by ValidateParents before continuing.
 
         T[] firstChild = (T[])firstParent.Clone(); // Keep the first child local to the operation that uses it below.
         T[] secondChild = (T[])secondParent.Clone(); // Keep the second child local to the operation that uses it below.
@@ -74,7 +74,7 @@ public sealed class TwoPointGeneticCrossoverMethod<T> :
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
-        OnePointGeneticCrossoverMethod<T>.ValidateParents(
+        OnePointGeneticCrossoverMethod<T>.ValidateParents( // Check the preconditions enforced by ValidateParents before continuing.
             firstParent, // Supply firstParent as input 1 to ValidateParents.
             secondParent, // Supply secondParent as input 2 to ValidateParents.
             random); // Pass the caller's random stream to ValidateParents.
@@ -140,7 +140,7 @@ public sealed class UniformGeneticCrossoverMethod<T> :
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
-        OnePointGeneticCrossoverMethod<T>.ValidateParents(
+        OnePointGeneticCrossoverMethod<T>.ValidateParents( // Check the preconditions enforced by ValidateParents before continuing.
             firstParent, // Supply firstParent as input 1 to ValidateParents.
             secondParent, // Supply secondParent as input 2 to ValidateParents.
             random); // Pass the caller's random stream to ValidateParents.

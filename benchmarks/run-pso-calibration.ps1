@@ -46,11 +46,11 @@ try { # Keep this operation under the cleanup that follows.
         } # Finish producing the outcome of this selected case.
         "All" {
             @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-                "*PsoParallelCalibrationBenchmarks*",
-                "*PsoParallelCrossoverBenchmarks*",
-                "*PsoParallelShapeSensitivityBenchmarks*",
-                "*PsoObjectiveCostCalibrationBenchmarks*",
-                "*PsoSocialTopologyCalibrationBenchmarks*"
+                "*PsoParallelCalibrationBenchmarks*", # Keep this text entry in the order expected by its consumer.
+                "*PsoParallelCrossoverBenchmarks*", # Keep this text entry in the order expected by its consumer.
+                "*PsoParallelShapeSensitivityBenchmarks*", # Keep this text entry in the order expected by its consumer.
+                "*PsoObjectiveCostCalibrationBenchmarks*", # Keep this text entry in the order expected by its consumer.
+                "*PsoSocialTopologyCalibrationBenchmarks*" # Keep this text entry in the order expected by its consumer.
             ) # Finish collecting the inputs for the next operation.
         } # Finish producing the outcome of this selected case.
     }
@@ -60,11 +60,11 @@ try { # Keep this operation under the cleanup that follows.
         Write-Host "=== BENCHMARK $filter ===" -ForegroundColor Cyan # Emit the operation status to the runner log.
 
         & dotnet run `
-            -c Release <# Supply the c option for this command. #> <# Supply the c option for this command. #> `
-            --no-build `
-            --project $project `
-            -- <# Supply the - option for this command. #> <# Supply the - option for this command. #> `
-            --filter $filter
+            -c Release <# Supply the c option for this command. #> `
+            --no-build <# Supply this input to dotnet before the downstream operation. #> `
+            --project $project <# Supply this input to dotnet before the downstream operation. #> `
+            -- <# Supply the - option for this command. #> `
+            --filter $filter # Supply this input to dotnet before the downstream operation.
 
         if ($LASTEXITCODE -ne 0) { # Check the external command status before using its output.
             throw "BenchmarkDotNet failed for filter $filter." # Propagate the failing external command as an error.
@@ -74,10 +74,10 @@ try { # Keep this operation under the cleanup that follows.
     $artifactRoot = Join-Path $root "BenchmarkDotNet.Artifacts" # Resolve the artifact root for the file operation that follows.
 
     if (Test-Path $artifactRoot) { # Choose this path based on the path existence check.
-        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-            $artifactRoot <# Pass the artifact root value to this command. #> <# Pass the artifact root value to this command. #> `
-            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
+        Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+            $artifactRoot <# Pass the artifact root value to this command. #> `
+            (Join-Path $reportRoot "BenchmarkDotNet.Artifacts") <# Resolve the path from the specified base and child location. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
             -Force # Allow this operation to proceed when the expected destination already exists.
     } # Complete the actions selected by the path existence check.
 
@@ -94,8 +94,8 @@ try { # Keep this operation under the cleanup that follows.
     $machineInfo += "Architecture: $env:PROCESSOR_ARCHITECTURE" # Accumulate this contribution in the machine info.
 
     $machineInfo | # Pass the selected output into the pipeline ending in Set-Content.
-        Set-Content <# Write the prepared text as the destination content. #> <# Write the prepared text as the destination content. #> <# Write the prepared text as the destination content. #> `
-            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+        Set-Content <# Write the prepared text as the destination content. #> `
+            (Join-Path $reportRoot "machine-info.txt") <# Resolve the path from the specified base and child location. #> `
             -Encoding utf8 # Use the selected text encoding for this transfer.
 
     Write-Host "" # Emit the operation status to the runner log.

@@ -90,8 +90,8 @@ public sealed class ShadeParameters :
         ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
             EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
-        VariationExecution.Validate();
-        EvaluationExecution.Validate();
+        VariationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
+        EvaluationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         _ = // Replace the  with the value returned by CreateAdaptationPolicy.
             CreateAdaptationPolicy(); // Use the result of CreateAdaptationPolicy to refresh the .

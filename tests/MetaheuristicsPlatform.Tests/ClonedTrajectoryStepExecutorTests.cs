@@ -17,7 +17,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             new ClonedTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution, // Bind ClonedTrajectoryStepExecutor's generic slot 1 to IntSolution.
                 AddMove>( // Bind ClonedTrajectoryStepExecutor's generic slot 2 to AddMove.
-                new AddMoveOperator(),
+                new AddMoveOperator(), // Construct the value consumed as argument 1.
                 ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                 { // Keep the callback's work scoped to the current invocation.
@@ -27,8 +27,8 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
-                new GreedyAcceptancePolicy(),
-                new AddMoveDeltaEvaluator());
+                new GreedyAcceptancePolicy(), // Construct the value consumed as argument 4.
+                new AddMoveDeltaEvaluator()); // Construct the value consumed as argument 5.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
@@ -69,14 +69,14 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             new ClonedTrajectoryStepExecutor< // Construct the value used for executor before invoking its consumers.
                 IntSolution, // Bind ClonedTrajectoryStepExecutor's generic slot 1 to IntSolution.
                 AddMove>( // Bind ClonedTrajectoryStepExecutor's generic slot 2 to AddMove.
-                new AddMoveOperator(),
+                new AddMoveOperator(), // Construct the value consumed as argument 1.
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution,
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
-                new GreedyAcceptancePolicy());
+                new GreedyAcceptancePolicy()); // Construct the value consumed as argument 4.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
@@ -107,9 +107,9 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
     } // End the scenario after all assertions have been evaluated.
 
     private static IRandomSource CreateRandom() => // Construct the random consumed by the caller.
-        Xoshiro256StarStarRandomSourceFactory
-            .Instance
-            .Create(456UL);
+        Xoshiro256StarStarRandomSourceFactory // Produce the result of CreateRandom from this expression.
+            .Instance // Read or invoke the instance member on the value produced above.
+            .Create(456UL); // Read or invoke the create member on the value produced above.
 
     private readonly record struct IntSolution(
         int Value); // Receive the value through the int contract.
@@ -127,7 +127,7 @@ public sealed class ClonedTrajectoryStepExecutorTests // Group the scenarios tha
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     solution.Value + // Include this value in the accumulated sum.
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.

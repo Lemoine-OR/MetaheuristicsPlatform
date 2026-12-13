@@ -48,12 +48,12 @@ $acs = # Set the acs for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntColonySystemOptimizer.cs" # Compute the value assigned to the acs.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.AntColonySystem",
-    "ExploitationProbability",
-    "LocalUpdateRate",
-    "GlobalEvaporationRate",
-    "selectedKeyUpdate",
-    "bestPath"
+    "MetaheuristicAlgorithmIds.AntColonySystem", # Keep this text entry in the order expected by its consumer.
+    "ExploitationProbability", # Keep this text entry in the order expected by its consumer.
+    "LocalUpdateRate", # Keep this text entry in the order expected by its consumer.
+    "GlobalEvaporationRate", # Keep this text entry in the order expected by its consumer.
+    "selectedKeyUpdate", # Keep this text entry in the order expected by its consumer.
+    "bestPath" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $acs.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: ACS is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -64,12 +64,12 @@ $mmas = # Set the mmas for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\MaxMinAntSystemOptimizer.cs" # Compute the value assigned to the mmas.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.MaxMinAntSystem",
-    "MinimumPheromone",
-    "MaximumPheromone",
-    "BestSource",
-    "RestartAfterNonImprovingIterations",
-    "pheromones.Evaporate()"
+    "MetaheuristicAlgorithmIds.MaxMinAntSystem", # Keep this text entry in the order expected by its consumer.
+    "MinimumPheromone", # Keep this text entry in the order expected by its consumer.
+    "MaximumPheromone", # Keep this text entry in the order expected by its consumer.
+    "BestSource", # Keep this text entry in the order expected by its consumer.
+    "RestartAfterNonImprovingIterations", # Keep this text entry in the order expected by its consumer.
+    "pheromones.Evaporate()" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $mmas.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: MMAS is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -80,11 +80,11 @@ $engine = # Set the engine for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs" # Compute the value assigned to the engine.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "exploitationProbability",
-    "Gumbel-max",
-    "selectedKeyUpdate",
-    "Math.Log(tau)",
-    "Math.Log(eta)"
+    "exploitationProbability", # Keep this text entry in the order expected by its consumer.
+    "Gumbel-max", # Keep this text entry in the order expected by its consumer.
+    "selectedKeyUpdate", # Keep this text entry in the order expected by its consumer.
+    "Math.Log(tau)", # Keep this text entry in the order expected by its consumer.
+    "Math.Log(eta)" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $engine.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: shared construction engine is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -95,11 +95,11 @@ $memory = # Set the memory for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs" # Compute the value assigned to the memory.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "minimum",
-    "maximum",
-    "public void Set",
-    "public void Reset",
-    "Evaporate()"
+    "minimum", # Keep this text entry in the order expected by its consumer.
+    "maximum", # Keep this text entry in the order expected by its consumer.
+    "public void Set", # Keep this text entry in the order expected by its consumer.
+    "public void Reset", # Keep this text entry in the order expected by its consumer.
+    "Evaporate()" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: shared pheromone memory is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -110,10 +110,10 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAntColonyTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "AcsUsesExactlyOneObjectiveEvaluationPerConstructedAnt",
-    "MmasBudgetStopsInsideColonyWithoutOvershoot",
-    "SameSeedProducesSameAcsResult",
-    "StableIdsSupportTypedFactoryRegistration"
+    "AcsUsesExactlyOneObjectiveEvaluationPerConstructedAnt", # Keep this text entry in the order expected by its consumer.
+    "MmasBudgetStopsInsideColonyWithoutOvershoot", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameAcsResult", # Keep this text entry in the order expected by its consumer.
+    "StableIdsSupportTypedFactoryRegistration" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ACO validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -155,6 +155,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Advanced ACO validation passed: ACS + MMAS public algorithms, shared construction engine/memory, 8 executable mechanisms, 2 reviewed/deferred variants." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

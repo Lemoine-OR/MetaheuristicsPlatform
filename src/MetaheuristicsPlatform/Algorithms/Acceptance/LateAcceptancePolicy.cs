@@ -17,8 +17,8 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 /// </remarks>
 public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
 { // Keep the implementation and owned state for LateAcceptancePolicy within this type.
-    private readonly double[] _history;
-    private int _index;
+    private readonly double[] _history; // Keep the history as state owned by this type.
+    private int _index; // Keep the index as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="historyLength">Number of objective values kept in the acceptance history.</param>
@@ -84,7 +84,7 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
             _history[_index] = resultingObjective; // Store this step's value in the selected entry of _history.
         } // Keep the improvement update within the successful comparison branch.
 
-        _index++;
+        _index++; // Advance the index after processing the current value.
         if (_index == _history.Length) // Apply the case that requires these values to match.
             _index = 0; // Set the index for later work on this path.
     } // Finish publication of this operation's outcome.
@@ -94,6 +94,6 @@ public sealed class LateAcceptancePolicy : ITrajectoryAcceptancePolicy
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double candidate, // Use the candidate solution supplied by the caller.
         double current) => // Use the incumbent solution supplied by the caller.
-        TrajectoryObjectiveComparison.IsBetter(sense, candidate, current) ||
+        TrajectoryObjectiveComparison.IsBetter(sense, candidate, current) || // Produce the result of IsNoWorse from this expression.
         TrajectoryObjectiveComparison.IsEqual(candidate, current); // Allow this alternative condition to satisfy the check.
 } // End the scope of the members that make up LateAcceptancePolicy.

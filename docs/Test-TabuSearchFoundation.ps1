@@ -31,8 +31,8 @@ $version = # Read the repository version associated with the documentation.
 $versionText = [string]$version.version # Retain the version text for rendering or validation.
 $versionMatch = # Set the version match for the operations that follow.
     [System.Text.RegularExpressions.Regex]::Match( # Compute the value assigned to the version match.
-        $versionText,
-        '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
+        $versionText, # Pass this argument to Match as part of the current transformation.
+        '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)') # Pass this argument to Match as part of the current transformation.
 
 if (-not $versionMatch.Success) { # Check the repository version against the guard used by this validator.
     throw "Tabu Search foundation: version.json contains unsupported version '$versionText'." # Report that the repository version does not meet the validation requirement.
@@ -40,9 +40,9 @@ if (-not $versionMatch.Success) { # Check the repository version against the gua
 
 $repositoryVersion = # Set the repository version for the operations that follow.
     [System.Version]::new( # Compute the value assigned to the repository version.
-        [int]$versionMatch.Groups['major'].Value,
-        [int]$versionMatch.Groups['minor'].Value,
-        [int]$versionMatch.Groups['patch'].Value)
+        [int]$versionMatch.Groups['major'].Value, # Pass this argument to new as part of the current transformation.
+        [int]$versionMatch.Groups['minor'].Value, # Pass this argument to new as part of the current transformation.
+        [int]$versionMatch.Groups['patch'].Value) # Pass this argument to new as part of the current transformation.
 
 $minimumSupportedVersion = # Set the minimum supported version for the operations that follow.
     [System.Version]::new(0, 21, 0) # Compute the value assigned to the minimum supported version.
@@ -57,14 +57,14 @@ $optimizer = # Set the optimizer for the operations that follow.
     ) -Raw
 
 $optimizerMarkers = @( # Collect the optimizer markers for the next processing step.
-    "IEnumeratedNeighborhood",
-    "IReversibleMoveOperator",
-    "IMoveObjectiveDeltaEvaluator",
-    "ITabuAttributeProvider",
-    "RegisterExternalProbeEvaluation",
-    "PromoteOwnedExternalProbeSnapshot",
-    "NoAdmissibleMove",
-    "tabu-search-glover"
+    "IEnumeratedNeighborhood", # Keep this text entry in the order expected by its consumer.
+    "IReversibleMoveOperator", # Keep this text entry in the order expected by its consumer.
+    "IMoveObjectiveDeltaEvaluator", # Keep this text entry in the order expected by its consumer.
+    "ITabuAttributeProvider", # Keep this text entry in the order expected by its consumer.
+    "RegisterExternalProbeEvaluation", # Keep this text entry in the order expected by its consumer.
+    "PromoteOwnedExternalProbeSnapshot", # Keep this text entry in the order expected by its consumer.
+    "NoAdmissibleMove", # Keep this text entry in the order expected by its consumer.
+    "tabu-search-glover" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($marker in $optimizerMarkers) { # Visit each required marker and report it precisely if absent.
@@ -74,8 +74,8 @@ foreach ($marker in $optimizerMarkers) { # Visit each required marker and report
 } # Finish checking this marker before advancing the required list.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
-        $optimizer,
-        '(?s)\?\?\s*static\s+')) {
+        $optimizer, # Pass this argument to IsMatch as part of the current transformation.
+        '(?s)\?\?\s*static\s+')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Tabu Search foundation: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -85,8 +85,8 @@ $context = # Retain the context for rendering or validation.
     ) -Raw
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "RegisterExternalProbeEvaluation",
-    "PromoteOwnedExternalProbeSnapshot"
+    "RegisterExternalProbeEvaluation", # Keep this text entry in the order expected by its consumer.
+    "PromoteOwnedExternalProbeSnapshot" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $context.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search foundation: OptimizationContext missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -137,9 +137,9 @@ $memory = # Set the memory for the operations that follow.
     ) -Raw
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "PriorityQueue<ExpirationEntry, long>",
-    "TryPeek",
-    "TabuUntilIteration"
+    "PriorityQueue<ExpirationEntry, long>", # Keep this text entry in the order expected by its consumer.
+    "TryPeek", # Keep this text entry in the order expected by its consumer.
+    "TabuUntilIteration" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search foundation: expiration memory missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -182,7 +182,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1287/ijoc.1.3.190", # Provide the recorded publication DOI for the current documentation entry.
     "10.1287/ijoc.2.1.4", # Provide the recorded publication DOI for the current documentation entry.
     "10.1287/ijoc.6.2.126", # Provide the recorded publication DOI for the current documentation entry.
-    "implemented separately in v0.22"
+    "implemented separately in v0.22" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Tabu Search foundation: documentation page missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -206,13 +206,13 @@ $foundationTests = # Set the foundation tests for the operations that follow.
 
 $optimizeCallCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the optimize call count.
-        $foundationTests,
-        'optimizer\.Optimize\(').Count
+        $foundationTests, # Pass this argument to Matches as part of the current transformation.
+        'optimizer\.Optimize\(').Count # Pass this argument to Matches as part of the current transformation.
 
 $testCancellationTokenCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the test cancellation token count.
-        $foundationTests,
-        'TestContext\.Current\.CancellationToken').Count
+        $foundationTests, # Pass this argument to Matches as part of the current transformation.
+        'TestContext\.Current\.CancellationToken').Count # Pass this argument to Matches as part of the current transformation.
 
 if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
     throw "Tabu Search foundation: no optimizer integration tests were found." # Stop before proceeding with invalid or incomplete inputs.
@@ -221,7 +221,7 @@ if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
 if ($optimizeCallCount -ne $testCancellationTokenCount) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Tabu Search foundation: every optimizer integration test must pass " +
-        "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).")
+        "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).") # Add this contribution to the accumulated value or output.
 } # Continue only if this validation guard passes.
 
 Write-Host "Tabu Search foundation validation passed." -ForegroundColor Green # Emit the operation status to the runner log.

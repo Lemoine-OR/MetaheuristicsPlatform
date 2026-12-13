@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
     ILamarckianFeedback<TCandidate, TSolution> // Provide the ILamarckianFeedback<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateLamarckianFeedback within this type.
-    private readonly LamarckianFeedbackDelegate<TCandidate, TSolution> _apply;
+    private readonly LamarckianFeedbackDelegate<TCandidate, TSolution> _apply; // Keep the apply as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="apply">Delegate that writes the improvement back into the candidate.</param>
@@ -28,7 +28,7 @@ public sealed class DelegateLamarckianFeedback<TCandidate, TSolution> :
         TSolution improvedSolution, // Improved decoded solution to project.
         ref TCandidate candidate, // Candidate that receives the projected state.
         CancellationToken cancellationToken = default) => // Token the feedback operator can observe.
-        _apply(
+        _apply( // Produce the result of Apply from this expression.
             improvedSolution, // Supply improvedSolution as input 1 to _apply.
             ref candidate, // Pass the candidate solution to _apply.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.

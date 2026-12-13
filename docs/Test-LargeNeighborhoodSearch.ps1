@@ -49,15 +49,15 @@ $source = # Keep the current input text available for the checks or transformati
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "solutionCloner.Clone(",
-    "_destroy.Destroy(",
-    "_repair.Repair(",
-    "context.Evaluate(",
-    "context.EvaluateStopping(",
-    "_acceptance.ShouldAccept(",
-    "context.CompleteIteration(",
-    "incomplete and is not counted",
-    "MaximumLargeNeighborhoodSearchIterations"
+    "solutionCloner.Clone(", # Keep this text entry in the order expected by its consumer.
+    "_destroy.Destroy(", # Keep this text entry in the order expected by its consumer.
+    "_repair.Repair(", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
+    "_acceptance.ShouldAccept(", # Keep this text entry in the order expected by its consumer.
+    "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
+    "incomplete and is not counted", # Keep this text entry in the order expected by its consumer.
+    "MaximumLargeNeighborhoodSearchIterations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -68,11 +68,11 @@ $contracts = # Set the contracts for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\LargeNeighborhoodSearch\LargeNeighborhoodSearchContracts.cs" # Compute the value assigned to the contracts.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ILargeNeighborhoodDestroyOperator",
-    "ILargeNeighborhoodRepairOperator",
-    "ILargeNeighborhoodAcceptancePolicy",
-    "ImprovingOnlyLargeNeighborhoodAcceptancePolicy",
-    "context.Sense.IsBetter("
+    "ILargeNeighborhoodDestroyOperator", # Keep this text entry in the order expected by its consumer.
+    "ILargeNeighborhoodRepairOperator", # Keep this text entry in the order expected by its consumer.
+    "ILargeNeighborhoodAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
+    "ImprovingOnlyLargeNeighborhoodAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
+    "context.Sense.IsBetter(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $contracts.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: contract marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -95,18 +95,18 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\LargeNeighborhoodSearchTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "DestroyPrecedesRepairAndImprovingCandidateIsAccepted",
-    "PartialSolutionIsNeverEvaluated",
-    "EvaluationBudgetStopsBeforeIncompleteCycleIsCounted",
-    "WorseningCandidateIsRejectedWithoutLosingBestSoFar",
-    "SameSeedProducesSameDestroyRepairTrajectory",
-    "StableIdCatalogAndTypedFactoryRegistrationAreAvailable",
-    "private sealed class CountingRandomSource : IRandomSource",
-    "public ulong Seed",
-    "public ulong NextUInt64()",
-    "public double NextDouble()",
-    "public int NextInt32(",
-    "public void Fill("
+    "DestroyPrecedesRepairAndImprovingCandidateIsAccepted", # Keep this text entry in the order expected by its consumer.
+    "PartialSolutionIsNeverEvaluated", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetStopsBeforeIncompleteCycleIsCounted", # Keep this text entry in the order expected by its consumer.
+    "WorseningCandidateIsRejectedWithoutLosingBestSoFar", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameDestroyRepairTrajectory", # Keep this text entry in the order expected by its consumer.
+    "StableIdCatalogAndTypedFactoryRegistrationAreAvailable", # Keep this text entry in the order expected by its consumer.
+    "private sealed class CountingRandomSource : IRandomSource", # Keep this text entry in the order expected by its consumer.
+    "public ulong Seed", # Keep this text entry in the order expected by its consumer.
+    "public ulong NextUInt64()", # Keep this text entry in the order expected by its consumer.
+    "public double NextDouble()", # Keep this text entry in the order expected by its consumer.
+    "public int NextInt32(", # Keep this text entry in the order expected by its consumer.
+    "public void Fill(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Large Neighborhood Search validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -126,7 +126,7 @@ $entry = # Select the catalog entry associated with this documentation target.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "large-neighborhood-search-shaw-1998"
+                "large-neighborhood-search-shaw-1998" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -147,7 +147,7 @@ $components = # Set the components for the operations that follow.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([int]$components.implementedCount -ne 3 -or
-    [int]$components.reviewedDeferredCount -ne 3) {
+    [int]$components.reviewedDeferredCount -ne 3) { # Allow this alternative to satisfy the check.
     throw "Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -160,12 +160,12 @@ $ids = # Set the ids for the operations that follow.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($id in @(
-    "lns.destroy.operator",
-    "lns.repair.operator",
-    "lns.acceptance.improving-only",
-    "lns.destroy.shaw-related-removal",
-    "lns.repair.constraint-lds",
-    "lns.adaptive.operator-selection"
+    "lns.destroy.operator", # Keep this text entry in the order expected by its consumer.
+    "lns.repair.operator", # Keep this text entry in the order expected by its consumer.
+    "lns.acceptance.improving-only", # Keep this text entry in the order expected by its consumer.
+    "lns.destroy.shaw-related-removal", # Keep this text entry in the order expected by its consumer.
+    "lns.repair.constraint-lds", # Keep this text entry in the order expected by its consumer.
+    "lns.adaptive.operator-selection" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "Large Neighborhood Search validation: component '$id' is missing." # Stop before proceeding with invalid or incomplete inputs.
@@ -176,17 +176,17 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\large-neighborhood-search-shaw-1998.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "destroy",
-    "repair",
+    "destroy", # Keep this text entry in the order expected by its consumer.
+    "repair", # Keep this text entry in the order expected by its consumer.
     "10.1007/3-540-49481-2_30", # Provide the recorded publication DOI for the current documentation entry.
     "10.1287/trsc.1050.0135", # Provide the recorded publication DOI for the current documentation entry.
-    "\begin{aligned}"
+    "\begin{aligned}" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Large Neighborhood Search validation: scientific-page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Large Neighborhood Search validation passed: generic destroy/repair composition, strict acceptance, exact incomplete-cycle accounting and ALNS separation." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Large Neighborhood Search validation passed: generic destroy/repair composition, strict acceptance, exact incomplete-cycle accounting and ALNS separation." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

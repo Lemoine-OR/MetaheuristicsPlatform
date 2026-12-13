@@ -15,23 +15,23 @@ $page=Read-Utf8File "docs\\pages\\algorithms\\novel-self-adaptive-harmony-search
 $science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "novel-self-adaptive-harmony-search-luo-2013",
+    "novel-self-adaptive-harmony-search-luo-2013", # Keep this text entry in the order expected by its consumer.
     "10.1155/2013/653749", # Provide the recorded publication DOI for the current documentation entry.
-    "NovelSelfAdaptiveHarmonySearchOptimizer",
-    "1.0 - (1.0 / (dimension + 1.0))",
-    "0.0001",
-    "ReportedPitchAdjustmentRate => 0.0",
-    "fstd"
+    "NovelSelfAdaptiveHarmonySearchOptimizer", # Keep this text entry in the order expected by its consumer.
+    "1.0 - (1.0 / (dimension + 1.0))", # Keep this text entry in the order expected by its consumer.
+    "0.0001", # Keep this text entry in the order expected by its consumer.
+    "ReportedPitchAdjustmentRate => 0.0", # Keep this text entry in the order expected by its consumer.
+    "fstd" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "NSHS validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "HmcrIsDimensionDerived",
-    "ParIsRemoved",
-    "MaximizationIsRejected",
-    "FactoryCreatesScientificIdentity"
+    "HmcrIsDimensionDerived", # Keep this text entry in the order expected by its consumer.
+    "ParIsRemoved", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsRejected", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesScientificIdentity" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "NSHS validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.

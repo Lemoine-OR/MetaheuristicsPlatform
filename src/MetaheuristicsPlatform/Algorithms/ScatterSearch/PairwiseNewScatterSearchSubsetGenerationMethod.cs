@@ -32,8 +32,8 @@ public sealed class PairwiseNewScatterSearchSubsetGenerationMethod<TSolution> :
                     new ScatterSearchSubset<TSolution>( // Construct the value consumed as input 1 to Add.
                         new[] // Build the sequence from the typed elements supplied below.
                         { // List the values in the order expected by the receiving operation.
-                            referenceSet[i],
-                            referenceSet[j]
+                            referenceSet[i], // Set entry 0 in the ordered data supplied by this initializer.
+                            referenceSet[j] // Set entry 1 in the ordered data supplied by this initializer.
                         }));
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.

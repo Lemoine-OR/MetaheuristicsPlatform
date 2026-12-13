@@ -52,20 +52,20 @@ $optimizer = # Set the optimizer for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsOptimizer.cs" # Compute the value assigned to the optimizer.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.CmaEs",
-    "ISpanContinuousOptimizationProblem",
-    "BuildPositiveWeights",
-    "muEffective",
-    "pSigma",
-    "pC",
-    "cSigma",
-    "cMu",
-    "CmaEsSymmetricEigenSolver.Decompose",
-    "CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite",
-    "CMA-ES requires finite objective values.",
-    "context.Evaluate(",
-    "context.EvaluateStopping",
-    "MaximumCmaEsGenerations"
+    "MetaheuristicAlgorithmIds.CmaEs", # Keep this text entry in the order expected by its consumer.
+    "ISpanContinuousOptimizationProblem", # Keep this text entry in the order expected by its consumer.
+    "BuildPositiveWeights", # Keep this text entry in the order expected by its consumer.
+    "muEffective", # Keep this text entry in the order expected by its consumer.
+    "pSigma", # Keep this text entry in the order expected by its consumer.
+    "pC", # Keep this text entry in the order expected by its consumer.
+    "cSigma", # Keep this text entry in the order expected by its consumer.
+    "cMu", # Keep this text entry in the order expected by its consumer.
+    "CmaEsSymmetricEigenSolver.Decompose", # Keep this text entry in the order expected by its consumer.
+    "CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite", # Keep this text entry in the order expected by its consumer.
+    "CMA-ES requires finite objective values.", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping", # Keep this text entry in the order expected by its consumer.
+    "MaximumCmaEsGenerations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "CMA-ES validation: optimizer is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -76,10 +76,10 @@ $eigen = # Set the eigen for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\CmaEsSymmetricEigenSolver.cs" # Compute the value assigned to the eigen.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "Jacobi",
-    "ApplyInverseSquareRoot",
-    "minimumEigenvalue",
-    "axisScales"
+    "Jacobi", # Keep this text entry in the order expected by its consumer.
+    "ApplyInverseSquareRoot", # Keep this text entry in the order expected by its consumer.
+    "minimumEigenvalue", # Keep this text entry in the order expected by its consumer.
+    "axisScales" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $eigen.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "CMA-ES validation: eigensolver is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -90,11 +90,11 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\CmaEsTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "CompleteGenerationsUseExactlyLambdaEvaluations",
-    "EvaluationBudgetStopsInsideGenerationWithoutOvershoot",
-    "SameSeedProducesSameResult",
-    "CanonicalIdIsRegisteredByFactory",
-    "InitialMeanMustBelongToBoundedSearchSpace"
+    "CompleteGenerationsUseExactlyLambdaEvaluations", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetStopsInsideGenerationWithoutOvershoot", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "CanonicalIdIsRegisteredByFactory", # Keep this text entry in the order expected by its consumer.
+    "InitialMeanMustBelongToBoundedSearchSpace" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "CMA-ES validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -108,33 +108,33 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 $entries = @($catalog.entries) # Collect the entries for the next processing step.
 
 foreach ($foundationId in @(
-    "cma.sampling.multivariate-normal",
-    "cma.recombination.logarithmic-positive",
-    "cma.path.cumulation",
-    "cma.step-size.csa",
-    "cma.covariance.rank-one",
-    "cma.covariance.rank-mu"
+    "cma.sampling.multivariate-normal", # Keep this text entry in the order expected by its consumer.
+    "cma.recombination.logarithmic-positive", # Keep this text entry in the order expected by its consumer.
+    "cma.path.cumulation", # Keep this text entry in the order expected by its consumer.
+    "cma.step-size.csa", # Keep this text entry in the order expected by its consumer.
+    "cma.covariance.rank-one", # Keep this text entry in the order expected by its consumer.
+    "cma.covariance.rank-mu" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $foundation = # Set the foundation for the operations that follow.
         @($entries | Where-Object { [string]$_.id -eq $foundationId }) # Compute the value assigned to the foundation.
 
     if ($foundation.Count -ne 1 -or
-        [string]$foundation[0].status -ne "implemented") {
+        [string]$foundation[0].status -ne "implemented") { # Allow this alternative to satisfy the check.
         throw "CMA-ES validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($id in @(
-    "cma.sampling.multivariate-normal",
-    "cma.recombination.logarithmic-positive",
-    "cma.path.cumulation",
-    "cma.step-size.csa",
-    "cma.covariance.rank-one",
-    "cma.covariance.rank-mu",
-    "cma.covariance.active",
-    "cma.variant.separable",
-    "cma.restart.ipop",
-    "cma.restart.bipop"
+    "cma.sampling.multivariate-normal", # Keep this text entry in the order expected by its consumer.
+    "cma.recombination.logarithmic-positive", # Keep this text entry in the order expected by its consumer.
+    "cma.path.cumulation", # Keep this text entry in the order expected by its consumer.
+    "cma.step-size.csa", # Keep this text entry in the order expected by its consumer.
+    "cma.covariance.rank-one", # Keep this text entry in the order expected by its consumer.
+    "cma.covariance.rank-mu", # Keep this text entry in the order expected by its consumer.
+    "cma.covariance.active", # Keep this text entry in the order expected by its consumer.
+    "cma.variant.separable", # Keep this text entry in the order expected by its consumer.
+    "cma.restart.ipop", # Keep this text entry in the order expected by its consumer.
+    "cma.restart.bipop" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (@($entries | Where-Object { [string]$_.id -eq $id }).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "CMA-ES validation: catalog identity '$id' is missing or duplicated." # Fail when the result count does not meet the contract.
@@ -145,7 +145,7 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\cma-es-hansen-ostermeier-2001.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "@page cma_es_hansen_ostermeier_2001",
+    "@page cma_es_hansen_ostermeier_2001", # Keep this text entry in the order expected by its consumer.
     "## General description", # Require an overview of the algorithm.
     "## Technical specifications", # Require the implementation's technical details as a distinct section.
     "## Complexity", # Require an account of computational cost.
@@ -183,6 +183,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "CMA-ES validation passed: canonical full covariance + positive logarithmic recombination + CSA + rank-one/rank-mu adaptation + stable v0.46 foundation identities." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

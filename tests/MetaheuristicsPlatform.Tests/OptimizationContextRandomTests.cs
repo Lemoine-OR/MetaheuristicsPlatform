@@ -40,6 +40,6 @@ public sealed class OptimizationContextRandomTests // Group the scenarios that e
     private sealed class ScalarProblem : IOptimizationProblem<double>
     { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(double solution) => solution;
+        public double Evaluate(double solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for ScalarProblem.
 } // End the fixture scope for OptimizationContextRandomTests.

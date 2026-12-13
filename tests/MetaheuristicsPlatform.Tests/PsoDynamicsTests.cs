@@ -46,19 +46,19 @@ public sealed class PsoDynamicsTests // Group the scenarios that exercise this f
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.9, // Supply the expected value from the fixture's contract.
             dynamics.GetCoefficients(0) // Read the observed result to compare against the expectation.
-                .PreviousVelocityMultiplier,
+                .PreviousVelocityMultiplier, // Read or invoke the previous velocity multiplier member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.65, // Supply the expected value from the fixture's contract.
             dynamics.GetCoefficients(50) // Read the observed result to compare against the expectation.
-                .PreviousVelocityMultiplier,
+                .PreviousVelocityMultiplier, // Read or invoke the previous velocity multiplier member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.4, // Supply the expected value from the fixture's contract.
             dynamics.GetCoefficients(200) // Read the observed result to compare against the expectation.
-                .PreviousVelocityMultiplier,
+                .PreviousVelocityMultiplier, // Read or invoke the previous velocity multiplier member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for PsoDynamicsTests.

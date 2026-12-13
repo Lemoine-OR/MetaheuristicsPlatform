@@ -84,7 +84,7 @@ public sealed class StandardPso2007Optimizer :
 
         for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
         { // Process the current item selected by the particle index.
-            searchSpace.Sample(context.Random, positions[particle]);
+            searchSpace.Sample(context.Random, positions[particle]); // Perform the sample operation before continuing with this path.
 
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
@@ -95,15 +95,15 @@ public sealed class StandardPso2007Optimizer :
             } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
-            RequireFinite(fitness);
+            RequireFinite(fitness); // Exclude nonfinite scores before they enter selection and accounting.
             personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
-            Array.Copy(positions[particle], personalBest[particle], dimension);
+            Array.Copy(positions[particle], personalBest[particle], dimension); // Take a coordinate snapshot when the current position replaces this particle's historical best.
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-            if (stop.ShouldStop) return context.Complete(stop, state);
+            if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
         } // Finish the current indexed update before advancing particle.
 
-        RandomizeInformerGraph(informs, parameters.ExpectedInformerCount, context);
+        RandomizeInformerGraph(informs, parameters.ExpectedInformerCount, context); // Perform the randomize informer graph operation before continuing with this path.
         double previousGlobalBest = personalBestFitness[BestIndex(personalBestFitness, problem.Sense)]; // Keep the previous global best local to the operation that uses it below.
 
         for (int iteration = 1; iteration <= parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
@@ -139,32 +139,32 @@ public sealed class StandardPso2007Optimizer :
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(positions[particle]);
+                searchSpace.Clamp(positions[particle]); // Perform the clamp operation before continuing with this path.
 
                 double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
-                RequireFinite(fitness);
+                RequireFinite(fitness); // Exclude nonfinite scores before they enter selection and accounting.
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
-                    Array.Copy(positions[particle], personalBest[particle], dimension);
+                    Array.Copy(positions[particle], personalBest[particle], dimension); // Take a coordinate snapshot when the current position replaces this particle's historical best.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-                if (stop.ShouldStop) return context.Complete(stop, state);
+                if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
             } // Finish the current indexed update before advancing particle.
 
             globalBestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the global best index before downstream comparisons or updates.
             globalBestFitness = personalBestFitness[globalBestIndex]; // Refresh the global best fitness from the selected indexed value.
 
             if (!problem.Sense.IsBetter(globalBestFitness, previousGlobalBest)) // Handle the case rejected by the predicate.
-                RandomizeInformerGraph(informs, parameters.ExpectedInformerCount, context);
+                RandomizeInformerGraph(informs, parameters.ExpectedInformerCount, context); // Perform the randomize informer graph operation before continuing with this path.
 
             previousGlobalBest = globalBestFitness; // Set the previous global best for later work on this path.
 
             state = new StandardPso2007State( // Update the current algorithm state for the current search step.
                 iteration, n, parameters.ExpectedInformerCount, globalBestFitness); // Capture the current iteration index in the state snapshot.
-            context.CompleteIteration(globalBestFitness, state);
+            context.CompleteIteration(globalBestFitness, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
@@ -256,7 +256,7 @@ public sealed class StandardPso2007Optimizer :
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

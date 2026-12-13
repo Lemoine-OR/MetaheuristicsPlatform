@@ -30,9 +30,9 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
         context.Start(); // Publish the start of the run before its search steps proceed.
         TimeSpan runningElapsed = context.State.Elapsed; // Keep the running elapsed local to the operation that uses it below.
         context.Evaluate(5.0); // Evaluate this input using the supplied objective contract.
-        context.CompleteIteration();
+        context.CompleteIteration(); // Perform the complete iteration operation before continuing with this path.
         context.Evaluate(3.0); // Evaluate this input using the supplied objective contract.
-        context.CompleteIteration();
+        context.CompleteIteration(); // Perform the complete iteration operation before continuing with this path.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
         OptimizationResult<double> result = context.Complete(stop); // Keep the result local to the operation that uses it below.
@@ -90,6 +90,6 @@ public sealed class OptimizationContextTests // Group the scenarios that exercis
             } // Finish reading the property value.
         } // Close the access contract before the next type member.
 
-        public double Evaluate(double solution) => solution;
+        public double Evaluate(double solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for ScalarProblem.
 } // End the fixture scope for OptimizationContextTests.

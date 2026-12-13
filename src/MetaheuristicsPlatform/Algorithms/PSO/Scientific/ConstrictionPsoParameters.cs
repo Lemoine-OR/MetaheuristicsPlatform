@@ -26,9 +26,9 @@ public sealed class ConstrictionPsoParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
-        RequirePositive(CognitiveCoefficient, nameof(CognitiveCoefficient));
-        RequirePositive(SocialCoefficient, nameof(SocialCoefficient));
-        RequirePositive(Kappa, nameof(Kappa));
+        RequirePositive(CognitiveCoefficient, nameof(CognitiveCoefficient)); // Enforce the constraint checked by RequirePositive before using the value below.
+        RequirePositive(SocialCoefficient, nameof(SocialCoefficient)); // Enforce the constraint checked by RequirePositive before using the value below.
+        RequirePositive(Kappa, nameof(Kappa)); // Enforce the constraint checked by RequirePositive before using the value below.
         if (!(Phi > 4.0)) throw new ArgumentOutOfRangeException(nameof(Phi)); // Reject the invalid input or state before the remaining operation can use it.
         if (!double.IsFinite(InitialVelocityRangeFraction) || InitialVelocityRangeFraction < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(InitialVelocityRangeFraction)); // Stop this path and report the exception instead of returning a partial result.

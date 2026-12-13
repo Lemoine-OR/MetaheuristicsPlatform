@@ -19,20 +19,20 @@ public sealed class ClonedTrajectoryStepExecutor<
     TSolution, // Keep the implementation generic over TSolution.
     TMove> // Keep the implementation generic over TMove.
 { // Keep the implementation and owned state for ClonedTrajectoryStepExecutor within this type.
-    private readonly IMoveOperator<
+    private readonly IMoveOperator< // Keep the move operator as state owned by this type.
         TSolution, // Bind IMoveOperator's generic slot 1 to TSolution.
         TMove> _moveOperator; // Bind IMoveOperator's generic slot 2 to TMove.
 
-    private readonly TrajectorySolutionCloner<TSolution>
+    private readonly TrajectorySolutionCloner<TSolution> // Keep the solution cloner as state owned by this type.
         _solutionCloner;
 
-    private readonly TrajectoryObjectiveEvaluator<TSolution>
+    private readonly TrajectoryObjectiveEvaluator<TSolution> // Keep the objective evaluator as state owned by this type.
         _objectiveEvaluator;
 
-    private readonly ITrajectoryAcceptancePolicy
+    private readonly ITrajectoryAcceptancePolicy // Keep the acceptance policy as state owned by this type.
         _acceptancePolicy;
 
-    private readonly IMoveObjectiveDeltaEvaluator<
+    private readonly IMoveObjectiveDeltaEvaluator< // Keep the delta evaluator as state owned by this type.
         TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
         TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
@@ -77,7 +77,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                 nameof(acceptancePolicy)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator = // Set the delta evaluator for later work on this path.
-            deltaEvaluator;
+            deltaEvaluator; // Use this value for the delta evaluator update.
     } // Complete ClonedTrajectoryStepExecutor construction after its initialization steps.
 
     /// <summary>Evaluates a proposed trajectory move and applies the configured acceptance logic.</summary>
@@ -135,7 +135,7 @@ public sealed class ClonedTrajectoryStepExecutor<
                     in move); // Pass move by read-only reference to Apply.
 
                 solution = // Update the solution representation for the current search step.
-                    acceptedCandidate;
+                    acceptedCandidate; // Use this value for the solution update.
             } // Rejoin the enclosing operation after handling this condition.
 
             return // Package this path's result using TrajectoryStepResult.
@@ -186,7 +186,7 @@ public sealed class ClonedTrajectoryStepExecutor<
         if (fullAccepted) // Use the full accepted flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
             solution = // Update the solution representation for the current search step.
-                candidate;
+                candidate; // Use this value for the solution update.
         } // Rejoin the enclosing operation after handling this condition.
 
         return // Package this path's result using TrajectoryStepResult.

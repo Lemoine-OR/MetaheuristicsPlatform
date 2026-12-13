@@ -9,12 +9,12 @@ namespace MetaheuristicsPlatform.Evaluation; // Keep the following types in the 
 public sealed class EvaluationPipeline<TCandidate, TSolution> :
     IEvaluationPipeline<TCandidate, TSolution> // Provide the IEvaluationPipeline<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipeline within this type.
-    private readonly ISolutionDecoder<TCandidate, TSolution> _decoder;
-    private readonly ISolutionEvaluator<TSolution> _evaluator;
-    private readonly ISolutionRepair<TSolution>? _repair;
-    private readonly ISolutionImprover<TSolution>? _improver;
-    private readonly ILamarckianFeedback<TCandidate, TSolution>? _feedback;
-    private readonly IEvaluationPipelineMetricsSink? _metricsSink;
+    private readonly ISolutionDecoder<TCandidate, TSolution> _decoder; // Keep the decoder as state owned by this type.
+    private readonly ISolutionEvaluator<TSolution> _evaluator; // Keep the evaluator as state owned by this type.
+    private readonly ISolutionRepair<TSolution>? _repair; // Keep the repair as state owned by this type.
+    private readonly ISolutionImprover<TSolution>? _improver; // Keep the improver as state owned by this type.
+    private readonly ILamarckianFeedback<TCandidate, TSolution>? _feedback; // Keep the feedback as state owned by this type.
+    private readonly IEvaluationPipelineMetricsSink? _metricsSink; // Keep the metrics sink as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="decoder">Component that maps an encoded candidate to its problem solution.</param>

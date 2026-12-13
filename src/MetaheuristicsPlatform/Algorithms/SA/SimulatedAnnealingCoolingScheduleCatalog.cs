@@ -7,12 +7,12 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 /// </summary>
 public static class SimulatedAnnealingCoolingScheduleCatalog
 { // Keep the implementation and owned state for SimulatedAnnealingCoolingScheduleCatalog within this type.
-    private static readonly ReadOnlyCollection<
+    private static readonly ReadOnlyCollection< // Keep the entries as state owned by this type.
         SimulatedAnnealingCoolingScheduleDescriptor> Entries = // Bind ReadOnlyCollection's generic slot 1 to SimulatedAnnealingCoolingScheduleDescriptor.
         Array.AsReadOnly( // Compute entries from the inputs supplied in the following call.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 0 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.Geometric, // Read the geometric value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Geometric cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.Geometric, // Read the geometric value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -24,7 +24,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Practical multiplicative baseline T_(k+1)=alpha T_k; no general Hajek-style convergence theorem is claimed for a fixed alpha."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 1 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.LundyMees1986, // Read the lundy mees1986 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Lundy-Mees cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.LundyMees, // Read the lundy mees value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -36,7 +36,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Published rational recurrence T_(k+1)=T_k/(1+beta T_k)."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 2 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.Linear, // Read the linear value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Linear cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.Linear, // Read the linear value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -48,7 +48,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Classical finite-length additive cooling T_(k+1)=max(0,T_k-beta); no logarithmic asymptotic guarantee is claimed."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 3 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.Hajek1988, // Read the hajek1988 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Hajek logarithmic cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.HajekLogarithmic, // Read the hajek logarithmic value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -60,7 +60,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Normalized member of the c/log(1+t) family used in Hajek's necessary-and-sufficient convergence analysis."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 4 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.SzuHartley1987, // Read the szu hartley1987 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Szu-Hartley fast Cauchy cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.SzuHartleyFastCauchy, // Read the szu hartley fast cauchy value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -72,7 +72,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements the inverse-linear temperature law only; full FSA also requires the Cauchy visiting distribution."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 5 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.Ingber1989, // Read the ingber1989 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Ingber very-fast cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.IngberVeryFast, // Read the ingber very fast value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -84,7 +84,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements T_k=T_0 exp(-c k^(1/D)); full VFSR/ASA includes generating-temperature adaptation and re-annealing."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 6 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.TsallisStariolo1996, // Read the tsallis stariolo1996 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Tsallis-Stariolo generalized cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.TsallisStarioloGeneralized, // Read the tsallis stariolo generalized value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -96,7 +96,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements the GSA visiting-temperature law; full GSA also changes visiting and acceptance distributions."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 7 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.AartsVanLaarhoven1985, // Read the aarts van laarhoven1985 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Aarts-van Laarhoven statistical cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical, // Read the aarts van laarhoven statistical value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -108,7 +108,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Temperature decrement adapts to the empirical objective standard deviation at the current level."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 8 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.HuangEtAl1986, // Read the huang et al1986 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Huang-Romeo-Sangiovanni statistical cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.HuangStatistical, // Read the huang statistical value for SimulatedAnnealingCoolingScheduleDescriptor.
@@ -120,7 +120,7 @@ public static class SimulatedAnnealingCoolingScheduleCatalog
                     scientificScope: // Set the scientific scope input explicitly for SimulatedAnnealingCoolingScheduleDescriptor.
                         "Implements the adaptive temperature decrement; the complete 1986 schedule also adapts Markov-chain length and detects freezing."),
 
-                new SimulatedAnnealingCoolingScheduleDescriptor(
+                new SimulatedAnnealingCoolingScheduleDescriptor( // Set entry 9 in the ordered data supplied by this initializer.
                     SimulatedAnnealingCoolingScheduleIds.TrikiEtAl2005, // Read the triki et al2005 value for SimulatedAnnealingCoolingScheduleDescriptor.
                     "Triki-Collette-Siarry adaptive cooling", // Supply this fixed value at argument 2 of SimulatedAnnealingCoolingScheduleDescriptor.
                     SimulatedAnnealingCoolingScheduleKind.TrikiAdaptive, // Read the triki adaptive value for SimulatedAnnealingCoolingScheduleDescriptor.

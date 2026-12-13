@@ -19,7 +19,7 @@ public interface IThresholdAcceptingInitialSolutionGenerator<TSolution>
 public sealed class DelegateThresholdAcceptingInitialSolutionGenerator<TSolution> :
     IThresholdAcceptingInitialSolutionGenerator<TSolution> // Provide the IThresholdAcceptingInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateThresholdAcceptingInitialSolutionGenerator within this type.
-    private readonly Func<
+    private readonly Func< // Keep the factory as state owned by this type.
         IOptimizationProblem<TSolution>, // Bind Func's generic slot 1 to IOptimizationProblem<TSolution>.
         IRandomSource, // Bind Func's generic slot 2 to IRandomSource.
         TSolution> _factory; // Bind Func's generic slot 3 to TSolution.

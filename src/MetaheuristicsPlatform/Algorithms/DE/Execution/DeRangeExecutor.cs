@@ -36,7 +36,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                 dimension)) // Pass the number of decision coordinates to ShouldParallelize.
         { // Keep the work that depends on this condition within the guarded path.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            action(0, populationSize);
+            action(0, populationSize); // Perform the action operation before continuing with this path.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -72,12 +72,12 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
             new ParallelOptions // Construct the value used for parallel options before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
                 CancellationToken = // Set the constructed object's cancellation token before using it.
-                    cancellationToken,
+                    cancellationToken, // Use this value for the cancellation token update.
                 MaxDegreeOfParallelism = // Set the constructed object's max degree of parallelism before using it.
-                    options.MaxDegreeOfParallelism
+                    options.MaxDegreeOfParallelism // Use this value for the max degree of parallelism update.
             }; // Complete the initialized value before exposing it to subsequent work.
 
-        Parallel.For(
+        Parallel.For( // Perform the for operation before continuing with this path.
             0, // Use this fixed numeric input at argument 1 of For.
             rangeCount, // Use the current range count for For.
             parallelOptions, // Supply parallelOptions as input 3 to For.
@@ -92,7 +92,7 @@ public static class DeRangeExecutor // Dispatches independent differential-evolu
                         populationSize, // Pass the active population size to Min.
                         start + rangeSize); // Compare against this second value before choosing the min.
 
-                action(start, end);
+                action(start, end); // Perform the action operation before continuing with this path.
             }); // Finish supplying the callback before returning from the enclosing call.
     } // Return control to the caller after ForTargets completes.
 } // End the scope of the members that make up DeRangeExecutor.

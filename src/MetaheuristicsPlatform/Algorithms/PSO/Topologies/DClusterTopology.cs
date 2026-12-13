@@ -109,7 +109,7 @@ public sealed class DClusterTopology : IPsoTopology
                     cluster * ClusterSize, // Use the scaled result as input 1 to AsSpan.
                     ClusterSize); // Use the current cluster size for AsSpan.
 
-            builder.AddClique(members);
+            builder.AddClique(members); // Perform the add clique operation before continuing with this path.
         } // Finish the current indexed update before advancing cluster.
 
         // The first ranked cluster is the central (worst) cluster.
@@ -123,12 +123,12 @@ public sealed class DClusterTopology : IPsoTopology
             int outerWorstParticle = // Keep the outer worst particle local to the operation that uses it below.
                 ranked[outer * ClusterSize]; // Provide the initial value for the outer worst particle.
 
-            builder.AddEdge(
+            builder.AddEdge( // Perform the add edge operation before continuing with this path.
                 centralParticle, // Supply centralParticle as input 1 to AddEdge.
                 outerWorstParticle); // Supply outerWorstParticle as input 2 to AddEdge.
         } // Finish the current indexed update before advancing outer.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(
+        PsoTopologyUtilities.AddOptionalSelfLoops( // Perform the add optional self loops operation before continuing with this path.
             builder, // Supply builder as input 1 to AddOptionalSelfLoops.
             IncludeSelf); // Supply IncludeSelf as input 2 to AddOptionalSelfLoops.
 

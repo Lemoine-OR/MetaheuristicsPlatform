@@ -36,7 +36,7 @@ public sealed class CmsaMatheuristicOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    CmsaMatheuristicOptimizerReferences.Primary
+                    CmsaMatheuristicOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -55,7 +55,7 @@ public sealed class CmsaMatheuristicOptimizer :
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        ExactRepairToolkit.ValidateDomain(domain);
+        ExactRepairToolkit.ValidateDomain(domain); // Check the domain before requesting any exact repair operations.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -70,7 +70,7 @@ public sealed class CmsaMatheuristicOptimizer :
 
         int iteration;
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
-        {
+        { // Enter the local work for Optimize.
             HashSet<int> components = new(); // Keep the components local to the operation that uses it below.
 
             foreach (int existing in ages.Keys) // Process each existing from the supplied sequence.
@@ -129,7 +129,7 @@ public sealed class CmsaMatheuristicOptimizer :
                 used, // Carry the computed used into UpdateComponentAges.
                 ages, // Carry the computed ages into UpdateComponentAges.
                 parameters.MaximumAge); // Use the configured maximum age for this operation.
-        }
+        } // Finish the local work before continuing Optimize.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.

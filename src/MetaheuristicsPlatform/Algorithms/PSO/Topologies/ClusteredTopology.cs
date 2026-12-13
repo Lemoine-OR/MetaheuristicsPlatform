@@ -76,7 +76,7 @@ public sealed class ClusteredTopology : IPsoTopology
 
         foreach (int[] cluster in clusters) // Process each cluster from the supplied sequence.
         { // Handle the current cluster from the input sequence.
-            builder.AddClique(cluster);
+            builder.AddClique(cluster); // Perform the add clique operation before continuing with this path.
         } // Finish the current cluster before advancing the sequence.
 
         if (clusters.Count > 1) // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -90,14 +90,14 @@ public sealed class ClusteredTopology : IPsoTopology
 
                 for (int gateway = 0; gateway < gatewayCount; gateway++) // Process the indexed range using gateway to select the current entry.
                 { // Process the current item selected by the gateway index.
-                    builder.AddEdge(
+                    builder.AddEdge( // Perform the add edge operation before continuing with this path.
                         clusters[cluster][gateway], // Pass the selected entry from clusters[cluster] to AddEdge.
                         clusters[next][gateway]); // Pass the selected entry from clusters[next] to AddEdge.
                 } // Finish the current indexed update before advancing gateway.
             } // Finish the current indexed update before advancing cluster.
         } // Finish processing the size-dependent case.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 

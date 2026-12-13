@@ -26,7 +26,7 @@ if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expe
 
 $pageText = [System.IO.File]::ReadAllText($pagePath,[System.Text.Encoding]::UTF8) # Retain the page text for rendering or validation.
 if (-not $pageText.Contains("## API example") -or
-    -not $pageText.Contains("10.1109/TEVC.2013.2281535")) {
+    -not $pageText.Contains("10.1109/TEVC.2013.2281535")) { # Allow this alternative to satisfy the check.
     throw "Scientific contract: page contract incomplete for nsga-iii-deb-jain-2014." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 

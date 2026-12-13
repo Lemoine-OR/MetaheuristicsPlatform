@@ -15,7 +15,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
-                new[] { 0.1, 0.5, 0.9 },
+                new[] { 0.1, 0.5, 0.9 }, // Supply the ordered entries as one input to the enclosing operation.
                 probabilityUpdatePeriod: 10, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
@@ -30,12 +30,12 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
-                new[] { 0.1, 0.9 },
+                new[] { 0.1, 0.9 }, // Supply the ordered entries as one input to the enclosing operation.
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
-        controller.Observe(0, 10.0);
-        controller.Observe(1, 20.0);
+        controller.Observe(0, 10.0); // Perform the observe operation before continuing with this path.
+        controller.Observe(1, 20.0); // Perform the observe operation before continuing with this path.
 
         Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12); // Compare the observed result with the fixture's expectation.
@@ -47,12 +47,12 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
-                new[] { 0.1, 0.9 },
+                new[] { 0.1, 0.9 }, // Supply the ordered entries as one input to the enclosing operation.
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Maximize); // Read the maximize value for PraisRibeiroReactiveAlphaController.
 
-        controller.Observe(0, 20.0);
-        controller.Observe(1, 10.0);
+        controller.Observe(0, 20.0); // Perform the observe operation before continuing with this path.
+        controller.Observe(1, 10.0); // Perform the observe operation before continuing with this path.
 
         Assert.Equal(2.0 / 3.0, controller.GetProbability(0), 12); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1.0 / 3.0, controller.GetProbability(1), 12); // Compare the observed result with the fixture's expectation.
@@ -64,16 +64,16 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
-                new[] { 0.1, 0.9 },
+                new[] { 0.1, 0.9 }, // Supply the ordered entries as one input to the enclosing operation.
                 probabilityUpdatePeriod: 1, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
-        controller.Observe(0, 10.0);
+        controller.Observe(0, 10.0); // Perform the observe operation before continuing with this path.
 
         Assert.Equal(0, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
         Assert.Equal(1, controller.DistinctObserved); // Compare the observed result with the fixture's expectation.
 
-        controller.Observe(1, 20.0);
+        controller.Observe(1, 20.0); // Perform the observe operation before continuing with this path.
 
         Assert.Equal(1, controller.ProbabilityUpdates); // Compare the observed result with the fixture's expectation.
         Assert.Equal(2, controller.DistinctObserved); // Compare the observed result with the fixture's expectation.
@@ -84,11 +84,11 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
-                new[] { 0.1, 0.9 },
+                new[] { 0.1, 0.9 }, // Supply the ordered entries as one input to the enclosing operation.
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
-        controller.Observe(0, 10.0);
+        controller.Observe(0, 10.0); // Perform the observe operation before continuing with this path.
 
         InvalidOperationException exception = // Keep the exception local to the operation that uses it below.
             Assert.Throws<InvalidOperationException>( // Compute exception from the inputs supplied in the following call.
@@ -105,12 +105,12 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var controller = // Keep the controller local to the operation that uses it below.
             new PraisRibeiroReactiveAlphaController( // Construct the value used for controller before invoking its consumers.
-                new[] { 0.1, 0.9 },
+                new[] { 0.1, 0.9 }, // Supply the ordered entries as one input to the enclosing operation.
                 probabilityUpdatePeriod: 2, // Set the probability update period input explicitly for PraisRibeiroReactiveAlphaController.
                 OptimizationSense.Minimize); // Read the minimize value for PraisRibeiroReactiveAlphaController.
 
-        controller.Observe(0, 10.0);
-        controller.Observe(1, 20.0);
+        controller.Observe(0, 10.0); // Perform the observe operation before continuing with this path.
+        controller.Observe(1, 20.0); // Perform the observe operation before continuing with this path.
 
         int selected = // Keep the selected local to the operation that uses it below.
             controller.SelectAlphaIndex( // Compute selected from the inputs supplied in the following call.
@@ -124,25 +124,25 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
     public void ReactiveParametersRejectInvalidAlphaSets() // Verify the scenario for reactive parameters reject invalid alpha sets.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new ReactiveGraspParameters
+            new ReactiveGraspParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = Array.Empty<double>() // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentException>(() => // Check how the operation rejects this invalid input or state.
-            new ReactiveGraspParameters
+            new ReactiveGraspParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { 0.2, 0.2 } // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ReactiveGraspParameters
+            new ReactiveGraspParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 AlphaValues = new[] { -0.1, 0.5 } // Set the constructed object's alpha values before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ReactiveGraspParameters
+            new ReactiveGraspParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 ProbabilityUpdatePeriod = 0 // Set the constructed object's probability update period before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -295,7 +295,7 @@ public sealed class ReactiveGraspTests // Group the scenarios that exercise this
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
-            inclusiveMin;
+            inclusiveMin; // Produce the result of NextInt32 from this expression.
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear(); // Discard the previous contents before this storage is reused.

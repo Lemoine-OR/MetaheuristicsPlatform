@@ -51,7 +51,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
 
         Nodes = nodes.ToArray(); // Replace the nodes with the value returned by ToArray.
         Edges = edges.ToArray(); // Replace the edges with the value returned by ToArray.
-        ValidateAcyclic();
+        ValidateAcyclic(); // Check the preconditions enforced by ValidateAcyclic before continuing.
     } // Complete CrossFamilyCompositionContract construction after its initialization steps.
 
     /// <summary>Nodes recorded in the composition.</summary>
@@ -90,7 +90,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
         HashSet<string> visited = new(StringComparer.Ordinal); // Keep the visited local to the operation that uses it below.
 
         foreach (string id in ids) // Process each id from the supplied sequence.
-            Visit(id, graph, visiting, visited);
+            Visit(id, graph, visiting, visited); // Perform the visit operation before continuing with this path.
     } // Return normally once the applicable validation checks have passed.
 
     private static void Visit(
@@ -106,7 +106,7 @@ public sealed class CrossFamilyCompositionContract // Describes a directed compo
                 "Cross-family composition must be acyclic."); // Supply this fixed value at argument 1 of ArgumentException.
 
         foreach (string next in graph[id]) // Process each next from the supplied sequence.
-            Visit(next, graph, visiting, visited);
+            Visit(next, graph, visiting, visited); // Perform the visit operation before continuing with this path.
 
         visiting.Remove(id); // Exclude the selected entry from the collection before later consumers inspect it.
         visited.Add(id); // Retain the supplied entry in the destination collection.

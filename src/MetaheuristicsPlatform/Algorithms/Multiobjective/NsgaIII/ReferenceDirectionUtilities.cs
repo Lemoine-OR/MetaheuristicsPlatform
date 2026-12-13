@@ -9,7 +9,7 @@ internal static class ReferenceDirectionUtilities
         if (divisions < 1) throw new ArgumentOutOfRangeException(nameof(divisions)); // Reject the invalid input or state before the remaining operation can use it.
         List<double[]> result = new(); // Keep the result local to the operation that uses it below.
         int[] current = new int[objectives]; // Allocate storage for the incumbent solution before filling its entries.
-        Generate(result, current, 0, divisions, divisions);
+        Generate(result, current, 0, divisions, divisions); // Perform the generate operation before continuing with this path.
         return result.ToArray(); // Return the result produced by ToArray directly to the caller.
     } // End DasDennis after resolving its result or failure path.
     public static double[][] NormalizeObjectives(
@@ -95,7 +95,7 @@ internal static class ReferenceDirectionUtilities
         for (int value = 0; value <= remaining; value++) // Process the indexed range using value to select the current entry.
         { // Process the current item selected by the value index.
             current[index] = value; // Write the indexed entry from the incumbent solution into its indexed slot.
-            Generate(output, current, index + 1, remaining - value, divisions);
+            Generate(output, current, index + 1, remaining - value, divisions); // Perform the generate operation before continuing with this path.
         } // Finish the current indexed update before advancing value.
     } // Return control to the caller after Generate completes.
 } // End the scope of the members that make up ReferenceDirectionUtilities.

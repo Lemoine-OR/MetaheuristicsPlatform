@@ -15,8 +15,8 @@ namespace MetaheuristicsPlatform.Algorithms.Memetic; // Keep the following types
 public sealed class MemeticAlgorithmOptimizer<TSolution> :
     IMetaheuristic<TSolution,MemeticAlgorithmParameters> // Provide the IMetaheuristic<TSolution,MemeticAlgorithmParameters> contract through this implementation.
 { // Keep the implementation and owned state for MemeticAlgorithmOptimizer within this type.
-    private readonly MemeticGeneticExecutionExtension<TSolution> _memeticExtension;
-    private readonly GenerationalGeneticAlgorithmOptimizer<TSolution> _engine;
+    private readonly MemeticGeneticExecutionExtension<TSolution> _memeticExtension; // Keep the memetic extension as state owned by this type.
+    private readonly GenerationalGeneticAlgorithmOptimizer<TSolution> _engine; // Keep the engine as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initializer">Component or callback that supplies the initial population.</param>
@@ -36,7 +36,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         int tournamentSize = 2) // Number of candidates compared in a selection tournament.
         : this(
             initializer,
-            new TournamentGeneticParentSelectionMethod<TSolution>(
+            new TournamentGeneticParentSelectionMethod<TSolution>( // Construct the value consumed as argument 2.
                 tournamentSize), // Use the current tournament size for TournamentGeneticParentSelectionMethod<TSolution>.
             crossover,
             mutation,
@@ -64,7 +64,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         IMemeticLearningPolicy? learningPolicy = null) // Policy that controls how local improvements are written back.
     { // Establish the initial state of MemeticAlgorithmOptimizer.
         _memeticExtension = // Set the memetic extension for later work on this path.
-            new MemeticGeneticExecutionExtension<TSolution>(
+            new MemeticGeneticExecutionExtension<TSolution>( // Use this value for the memetic extension update.
                 localSearch, // Supply localSearch as input 1 to MemeticGeneticExecutionExtension<TSolution>.
                 localSearchPolicy ??
                     new EveryOffspringMemeticLocalSearchPolicy(), // Supply the fallback when the preferred value is unavailable.
@@ -72,7 +72,7 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
                     new LamarckianMemeticLearningPolicy()); // Supply the fallback when the preferred value is unavailable.
 
         _engine = // Set the engine for later work on this path.
-            new GenerationalGeneticAlgorithmOptimizer<TSolution>(
+            new GenerationalGeneticAlgorithmOptimizer<TSolution>( // Use this value for the engine update.
                 initializer, // Supply initializer as input 1 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
                 parentSelection, // Supply parentSelection as input 2 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
                 crossover, // Supply crossover as input 3 to GenerationalGeneticAlgorithmOptimizer<TSolution>.
@@ -106,8 +106,8 @@ public sealed class MemeticAlgorithmOptimizer<TSolution> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
-            MemeticAlgorithmReferences.Moscato1989,
-            MemeticAlgorithmReferences.KrasnogorSmith2005
+            MemeticAlgorithmReferences.Moscato1989, // Include this entry in the order expected by the collection's consumer.
+            MemeticAlgorithmReferences.KrasnogorSmith2005 // Include this entry in the order expected by the collection's consumer.
         ] // Complete the sequence before passing its elements to the next operation.
     }; // Complete the initialized value before exposing it to subsequent work.
 

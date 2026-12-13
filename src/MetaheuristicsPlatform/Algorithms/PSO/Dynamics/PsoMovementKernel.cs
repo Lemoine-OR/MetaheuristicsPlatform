@@ -73,7 +73,7 @@ internal static class PsoMovementKernel
                     particle * buffers.Dimension, // Use the index of the particle being processed in the multiplicative term.
                     buffers.Dimension); // Pass the number of decision coordinates to AsSpan.
 
-            influencePolicy.ComputeAttraction(
+            influencePolicy.ComputeAttraction( // Perform the compute attraction operation before continuing with this path.
                 particle, // Pass the index of the particle being processed to ComputeAttraction.
                 socialContext, // Supply socialContext as input 2 to ComputeAttraction.
                 randomStreams.Get(particle), // Use the value computed by Get as an input to ComputeAttraction.
@@ -345,7 +345,7 @@ internal static class PsoMovementKernel
                 return; // Leave the operation without executing the remaining statements.
 
             case PsoBoundaryHandling.Reflect:
-                Reflect(
+                Reflect( // Perform the reflect operation before continuing with this path.
                     ref position, // Allow Reflect to update position in the caller's storage.
                     ref velocity, // Pass the particle velocity data to Reflect.
                     lower, // Pass the lower bound to Reflect.
@@ -378,7 +378,7 @@ internal static class PsoMovementKernel
 
         double shifted = // Keep the shifted local to the operation that uses it below.
             (position - lower) % // Provide the initial value for the shifted.
-            period;
+            period; // Use this divisor to determine the remainder.
 
         if (shifted < 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Keep the work that depends on this condition within the guarded path.

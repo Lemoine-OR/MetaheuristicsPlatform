@@ -21,14 +21,14 @@ public sealed class AntSystemOptimizer<
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemOptimizer within this type.
-    private readonly AntSystemConstructionEngine<
+    private readonly AntSystemConstructionEngine< // Keep the construction as state owned by this type.
         TSolution, // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
         TComponent, // Bind AntSystemConstructionEngine's generic slot 2 to TComponent.
         TPheromoneKey, // Bind AntSystemConstructionEngine's generic slot 3 to TPheromoneKey.
         TEnumerator> _construction; // Bind AntSystemConstructionEngine's generic slot 4 to TEnumerator.
 
-    private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy;
-    private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer;
+    private readonly IAntSystemDepositPolicy<TSolution> _depositPolicy; // Keep the deposit policy as state owned by this type.
+    private readonly IEqualityComparer<TPheromoneKey>? _pheromoneKeyComparer; // Keep the pheromone key comparer as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="constructionModel">Problem-specific model used to construct candidate solutions.</param>
@@ -45,7 +45,7 @@ public sealed class AntSystemOptimizer<
         IEqualityComparer<TPheromoneKey>? pheromoneKeyComparer = null) // Optional equality comparer for pheromone keys.
     { // Establish the initial state of AntSystemOptimizer.
         _construction = // Set the construction for later work on this path.
-            new AntSystemConstructionEngine<
+            new AntSystemConstructionEngine< // Use this value for the construction update.
                 TSolution, // Bind AntSystemConstructionEngine's generic slot 1 to TSolution.
                 TComponent, // Bind AntSystemConstructionEngine's generic slot 2 to TComponent.
                 TPheromoneKey, // Bind AntSystemConstructionEngine's generic slot 3 to TPheromoneKey.
@@ -83,7 +83,7 @@ public sealed class AntSystemOptimizer<
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
-            AntSystemReferences.DorigoManiezzoColorni1996
+            AntSystemReferences.DorigoManiezzoColorni1996 // Include this entry in the order expected by the collection's consumer.
         ] // Complete the sequence before passing its elements to the next operation.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -178,12 +178,12 @@ public sealed class AntSystemOptimizer<
                         parameters.MaximumConstructionSteps, // Use the configured maximum construction steps for this operation.
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                antsConstructed++;
+                antsConstructed++; // Advance the ants constructed after processing the current value.
                 constructionSteps += construction.ConstructionSteps; // Accumulate this contribution in the construction steps.
                 transitionEvaluations += construction.TransitionEvaluations; // Accumulate this contribution in the transition evaluations.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    new AntSystemState(
+                    new AntSystemState( // Use this value for the state update.
                         iteration - 1, // Pass the difference of these values to AntSystemState.
                         antsConstructed, // Carry the computed ants constructed into AntSystemState.
                         constructionSteps, // Carry the computed construction steps into AntSystemState.
@@ -207,7 +207,7 @@ public sealed class AntSystemOptimizer<
                 } // Keep the improvement update within the successful comparison branch.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    new AntSystemState(
+                    new AntSystemState( // Use this value for the state update.
                         iteration - 1, // Pass the difference of these values to AntSystemState.
                         antsConstructed, // Carry the computed ants constructed into AntSystemState.
                         constructionSteps, // Carry the computed construction steps into AntSystemState.
@@ -232,7 +232,7 @@ public sealed class AntSystemOptimizer<
                 } // Keep the early return scoped to a positive stop decision.
             } // Finish the current indexed update before advancing ant.
 
-            pheromones.Evaporate();
+            pheromones.Evaporate(); // Perform the evaporate operation before continuing with this path.
 
             for (int ant = 0; // Process the indexed range using ant to select the current entry.
                  ant < colony.Count; // Keep this pass within the range ending at colony.Count.
@@ -258,13 +258,13 @@ public sealed class AntSystemOptimizer<
 
                 foreach (TPheromoneKey key in completed.PheromoneKeys) // Process each key from the supplied sequence.
                 { // Handle the current key from the input sequence.
-                    pheromones.Deposit(key, deposit);
-                    depositApplications++;
+                    pheromones.Deposit(key, deposit); // Perform the deposit operation before continuing with this path.
+                    depositApplications++; // Advance the deposit applications after processing the current value.
                 } // Finish the current key before advancing the sequence.
             } // Finish the current indexed update before advancing ant.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new AntSystemState(
+                new AntSystemState( // Use this value for the state update.
                     iteration, // Capture the current iteration index in the state snapshot.
                     antsConstructed, // Carry the computed ants constructed into AntSystemState.
                     constructionSteps, // Carry the computed construction steps into AntSystemState.

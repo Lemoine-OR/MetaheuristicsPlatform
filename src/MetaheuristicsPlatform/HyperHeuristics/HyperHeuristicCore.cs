@@ -137,7 +137,7 @@ internal static class HyperHeuristicToolkit
         out ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
-        options.Validate();
+        options.Validate(); // Check the preconditions enforced by Validate before continuing.
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
@@ -206,7 +206,7 @@ internal static class HyperHeuristicToolkit
             ref evaluations); // Supply the objective-evaluation count to the evaluation operation.
     } // End CloneAndApply after resolving its result or failure path.
 
-    public static HyperHeuristicCandidate Evaluate(
+    public static HyperHeuristicCandidate Evaluate( // Compute the objective or decision for the state supplied by the caller.
         IHyperHeuristicDomain domain, // Receive the domain through the IHyperHeuristicDomain contract.
         IHyperHeuristicSolution solution, // Use the solution representation supplied by the caller.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.

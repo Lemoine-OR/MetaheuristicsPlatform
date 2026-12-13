@@ -11,18 +11,18 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// </summary>
 public sealed class PraisRibeiroReactiveAlphaController
 { // Keep the implementation and owned state for PraisRibeiroReactiveAlphaController within this type.
-    private readonly double[] _alphas;
-    private readonly double[] _probabilities;
-    private readonly double[] _means;
-    private readonly long[] _counts;
-    private readonly OptimizationSense _sense;
-    private readonly int _probabilityUpdatePeriod;
+    private readonly double[] _alphas; // Keep the alphas as state owned by this type.
+    private readonly double[] _probabilities; // Keep the probabilities as state owned by this type.
+    private readonly double[] _means; // Keep the means as state owned by this type.
+    private readonly long[] _counts; // Keep the counts as state owned by this type.
+    private readonly OptimizationSense _sense; // Keep the sense as state owned by this type.
+    private readonly int _probabilityUpdatePeriod; // Keep the probability update period as state owned by this type.
 
-    private long _observations;
-    private int _distinctObserved;
-    private int _probabilityUpdates;
-    private bool _hasBest;
-    private double _bestObjective;
+    private long _observations; // Keep the observations as state owned by this type.
+    private int _distinctObserved; // Keep the distinct observed as state owned by this type.
+    private int _probabilityUpdates; // Keep the probability updates as state owned by this type.
+    private bool _hasBest; // Keep the has best as state owned by this type.
+    private double _bestObjective; // Keep the best objective as state owned by this type.
 
     /// <summary>Creates one isolated controller for an optimization run.</summary>
     public PraisRibeiroReactiveAlphaController( // Creates one isolated controller for an optimization run.
@@ -143,7 +143,7 @@ public sealed class PraisRibeiroReactiveAlphaController
 
         if (count == 1) // Apply the case that requires these values to match.
         { // Keep the work that requires this condition separate from its alternative.
-            _distinctObserved++;
+            _distinctObserved++; // Advance the distinct observed after processing the current value.
             _means[alphaIndex] = objective; // Store this step's value in the selected entry of _means.
         } // Finish the selected case before the common continuation.
         else // Select the alternative path when the preceding guard does not hold.
@@ -161,12 +161,12 @@ public sealed class PraisRibeiroReactiveAlphaController
             _hasBest = true; // Set the has best for later work on this path.
         } // Keep the improvement update within the successful comparison branch.
 
-        _observations++;
+        _observations++; // Advance the observations after processing the current value.
 
         if ((_observations % _probabilityUpdatePeriod) == 0 && // Require all the stated predicates before taking this branch.
             _distinctObserved == _alphas.Length)
         { // Apply the case selected by the size of the inputs or current state.
-            RecomputeProbabilities();
+            RecomputeProbabilities(); // Perform the recompute probabilities operation before continuing with this path.
         } // Finish processing the size-dependent case.
     } // Return control to the caller after Observe completes.
 
@@ -224,6 +224,6 @@ public sealed class PraisRibeiroReactiveAlphaController
             _probabilities[i] *= inverse; // Scale the selected entry of _probabilities in place.
         } // Finish the current indexed update before advancing i.
 
-        _probabilityUpdates++;
+        _probabilityUpdates++; // Advance the probability updates after processing the current value.
     } // Return control to the caller after RecomputeProbabilities completes.
 } // End the scope of the members that make up PraisRibeiroReactiveAlphaController.

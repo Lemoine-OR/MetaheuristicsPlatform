@@ -23,9 +23,9 @@ public sealed class OptimizationOptions
     /// <summary>Gets or initializes which callback events may be emitted.</summary>
     public OptimizationCallbackEvents CallbackEvents { get; init; } = // Expose the callback events through this member.
         OptimizationCallbackEvents.Started |
-        OptimizationCallbackEvents.BestImproved |
-        OptimizationCallbackEvents.IterationCompleted |
-        OptimizationCallbackEvents.Completed;
+        OptimizationCallbackEvents.BestImproved | // Combine the enabled bits from both operands.
+        OptimizationCallbackEvents.IterationCompleted | // Combine the enabled bits from both operands.
+        OptimizationCallbackEvents.Completed; // Combine the enabled bits from both operands.
 
     /// <summary>
     /// Gets or initializes the iteration callback frequency. A value of 1 emits every completed iteration.

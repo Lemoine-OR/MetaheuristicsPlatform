@@ -21,7 +21,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new AlphaUcbOperatorPairSelectionStrategy( // Compute session from the inputs supplied in the following call.
                 alpha: 0.05) // Set the alpha input explicitly for AlphaUcbOperatorPairSelectionStrategy.
-                .CreateSession(
+                .CreateSession( // Read or invoke the create session member on the value produced above.
                     8, // Use this fixed numeric input at argument 1 of CreateSession.
                     6, // Use this fixed numeric input at argument 2 of CreateSession.
                     _parameters); // Use the method-specific settings when building the requested state or component.
@@ -48,7 +48,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                 in selection, // Pass selection by read-only reference to RecordOutcome.
                 (iteration % 17) + 1.0); // Pass the sum of these contributions to RecordOutcome.
 
-            session.CompleteIteration(
+            session.CompleteIteration( // Perform the complete iteration operation before continuing with this path.
                 iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
@@ -60,7 +60,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
     { // Enter the measured operation after fixture setup.
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy() // Use the result of CreateSession as the session for subsequent work.
-                .CreateSession(
+                .CreateSession( // Read or invoke the create session member on the value produced above.
                     8, // Use this fixed numeric input at argument 1 of CreateSession.
                     6, // Use this fixed numeric input at argument 2 of CreateSession.
                     _parameters); // Use the method-specific settings when building the requested state or component.
@@ -87,7 +87,7 @@ public class AdvancedAdaptiveLargeNeighborhoodSearchBenchmarks // Keep the bench
                 in selection, // Pass selection by read-only reference to RecordOutcome.
                 (iteration % 17) + 1.0); // Pass the sum of these contributions to RecordOutcome.
 
-            session.CompleteIteration(
+            session.CompleteIteration( // Perform the complete iteration operation before continuing with this path.
                 iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 

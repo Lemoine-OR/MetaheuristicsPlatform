@@ -65,7 +65,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
         { // Handle the current neighbor from the input sequence.
             if (neighbor != node) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                degree++;
+                degree++; // Advance the degree after processing the current value.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current neighbor before advancing the sequence.
 
@@ -86,9 +86,9 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            components++;
+            components++; // Advance the components after processing the current value.
             visited[start] = true; // Store this step's value in the selected entry of visited.
-            queue.Enqueue(start);
+            queue.Enqueue(start); // Perform the enqueue operation before continuing with this path.
 
             while (queue.Count > 0) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
@@ -102,7 +102,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                     } // Process only entries that survive this filter.
 
                     visited[neighbor] = true; // Store this step's value in the selected entry of visited.
-                    queue.Enqueue(neighbor);
+                    queue.Enqueue(neighbor); // Perform the enqueue operation before continuing with this path.
                 } // Finish the current neighbor before advancing the sequence.
             } // Return to the condition before attempting another pass.
         } // Finish the current indexed update before advancing start.
@@ -126,7 +126,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
             Array.Fill(distances, -1); // Initialize the selected region with a uniform value.
             distances[source] = 0; // Store this step's value in the selected entry of distances.
             queue.Clear(); // Discard the previous contents before this storage is reused.
-            queue.Enqueue(source);
+            queue.Enqueue(source); // Perform the enqueue operation before continuing with this path.
 
             while (queue.Count > 0) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
@@ -141,7 +141,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                     } // Process only entries that survive this filter.
 
                     distances[neighbor] = nextDistance; // Store this step's value in the selected entry of distances.
-                    queue.Enqueue(neighbor);
+                    queue.Enqueue(neighbor); // Perform the enqueue operation before continuing with this path.
                 } // Finish the current neighbor before advancing the sequence.
             } // Return to the condition before attempting another pass.
 
@@ -197,7 +197,7 @@ public static class GraphMetricsCalculator // Computes diagnostic structural met
                         structuralNeighbors[i], // Pass the selected entry from structuralNeighbors to ContainsEdge.
                         structuralNeighbors[j])) // Pass the selected entry from structuralNeighbors to ContainsEdge.
                     { // Keep the work that depends on this condition within the guarded path.
-                        connectedPairs++;
+                        connectedPairs++; // Advance the connected pairs after processing the current value.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current indexed update before advancing j.
             } // Finish the current indexed update before advancing i.

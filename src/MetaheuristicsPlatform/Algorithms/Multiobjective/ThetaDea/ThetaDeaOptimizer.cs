@@ -74,7 +74,7 @@ public sealed class ThetaDeaOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            AssignThetaFitness(
+            AssignThetaFitness( // Perform the assign theta fitness operation before continuing with this path.
                 population, // Supply the parent population to the evaluation operation.
                 references, // Supply references as input 2 to AssignThetaFitness.
                 parameters.Theta, // Use the configured theta for this operation.
@@ -107,7 +107,7 @@ public sealed class ThetaDeaOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -129,7 +129,7 @@ public sealed class ThetaDeaOptimizer :
             union.AddRange(population); // Append the supplied group of entries in one operation.
             union.AddRange(offspring); // Append the supplied group of entries in one operation.
 
-            AssignThetaFitness(
+            AssignThetaFitness( // Perform the assign theta fitness operation before continuing with this path.
                 union, // Supply union as input 1 to AssignThetaFitness.
                 references, // Supply references as input 2 to AssignThetaFitness.
                 parameters.Theta, // Use the configured theta for this operation.
@@ -208,7 +208,7 @@ public sealed class ThetaDeaOptimizer :
                     pbi[index] / // Use this value as the numerator.
                     (1.0 + pbi[index]); // Use this denominator to scale the numerator.
 
-                rank++;
+                rank++; // Advance the rank after processing the current value.
             } // Finish the current index before advancing the sequence.
         } // Finish the current cluster before advancing the sequence.
     } // Return control to the caller after AssignThetaFitness completes.

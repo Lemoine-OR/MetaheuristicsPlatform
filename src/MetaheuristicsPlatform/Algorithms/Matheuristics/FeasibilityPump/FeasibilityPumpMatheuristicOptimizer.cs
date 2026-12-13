@@ -36,7 +36,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    FeasibilityPumpMatheuristicOptimizerReferences.Primary
+                    FeasibilityPumpMatheuristicOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -55,7 +55,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        ExactRepairToolkit.ValidateDomain(domain);
+        ExactRepairToolkit.ValidateDomain(domain); // Check the domain before requesting any exact repair operations.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -87,7 +87,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
         int iteration;
         for (iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
-        {
+        { // Enter the local work for Optimize.
             MatheuristicPoint rounded = // Keep the rounded local to the operation that uses it below.
                 ExactRepairToolkit.RoundRelaxation( // Compute rounded from the inputs supplied in the following call.
                     domain, // Supply domain as input 1 to RoundRelaxation.
@@ -111,7 +111,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
 
             if (previousTarget is not null && // Require all the stated predicates before taking this branch.
                 SameVector(previousTarget, target)) // Require this additional condition before taking the guarded path.
-                PerturbBinaryTarget(
+                PerturbBinaryTarget( // Perform the perturb binary target operation before continuing with this path.
                     domain, // Supply domain as input 1 to PerturbBinaryTarget.
                     target, // Pass the target candidate index to PerturbBinaryTarget.
                     random); // Pass the caller's random stream to PerturbBinaryTarget.
@@ -139,7 +139,7 @@ public sealed class FeasibilityPumpMatheuristicOptimizer :
                     "Feasibility Pump projection returned no point."); // Supply this fixed value at argument 1 of InvalidOperationException.
 
             previousTarget = target; // Set the previous target for later work on this path.
-        }
+        } // Finish the local work before continuing Optimize.
 
         return ExactRepairToolkit.Result( // Return the result of the operation configured by the following arguments.
             best, // Pass the best solution retained so far to Result.

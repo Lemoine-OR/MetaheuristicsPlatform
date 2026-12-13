@@ -28,9 +28,9 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     public double PitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.001; // Expose the pitch adjustment bandwidth fraction of range through this member.
 
     /// <summary>The fixed memory consideration rate used during rehearsal.</summary>
-    public const double RehearsalHarmonyMemoryConsiderationRate = 0.5;
+    public const double RehearsalHarmonyMemoryConsiderationRate = 0.5; // Keep the rehearsal harmony memory consideration rate as state owned by this type.
     /// <summary>The fixed pitch adjustment rate used during rehearsal.</summary>
-    public const double RehearsalPitchAdjustmentRate = 0.5;
+    public const double RehearsalPitchAdjustmentRate = 0.5; // Keep the rehearsal pitch adjustment rate as state owned by this type.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -73,7 +73,7 @@ public sealed class ParameterSettingFreeHarmonySearchParameters :
     /// <returns>The rehearsal length.</returns>
     public int GetRehearsalImprovisations() // Resolves the number of improvisations used during rehearsal.
     { // Resolve the requested value from the available inputs and state.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         long requested = // Keep the requested local to the operation that uses it below.
             (long)HarmonyMemorySize * // Use this value as a factor in the product.

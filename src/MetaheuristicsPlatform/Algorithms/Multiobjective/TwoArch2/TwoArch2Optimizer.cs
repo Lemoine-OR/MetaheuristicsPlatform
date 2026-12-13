@@ -90,7 +90,7 @@ public sealed class TwoArch2Optimizer :
             mating.AddRange(convergenceArchive); // Append the supplied group of entries in one operation.
             mating.AddRange(diversityArchive); // Append the supplied group of entries in one operation.
 
-            MultiobjectiveToolkit.SortFronts(
+            MultiobjectiveToolkit.SortFronts( // Perform the sort fronts operation before continuing with this path.
                 mating, // Supply mating as input 1 to SortFronts.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -119,7 +119,7 @@ public sealed class TwoArch2Optimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -208,14 +208,14 @@ public sealed class TwoArch2Optimizer :
 
             int remove = // Keep the remove local to the operation that uses it below.
                 Enumerable.Range(0, working.Count) // Use the result of First as the remove for subsequent work.
-                    .OrderByDescending(
+                    .OrderByDescending( // Read or invoke the order by descending member on the value produced above.
                         index => // Supply a callback that the enclosing operation invokes with its current input.
                             MultiobjectiveAdvancedToolkit.RelativeObjectives(
                                 working[index], // Pass the selected entry from working to RelativeObjectives.
                                 ideal, // Supply ideal as input 2 to RelativeObjectives.
                                 senses) // Pass the directions for the objective coordinates to RelativeObjectives.
-                            .Sum())
-                    .First();
+                            .Sum()) // Read or invoke the sum member on the value produced above.
+                    .First(); // Read or invoke the first member on the value produced above.
 
             working.RemoveAt(remove); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Return to the condition before attempting another pass.
@@ -300,7 +300,7 @@ public sealed class TwoArch2Optimizer :
                             pool[i], // Pass the selected entry from pool to NormalizeObjectives.
                             candidates, // Supply candidates as input 2 to NormalizeObjectives.
                             senses) // Pass the directions for the objective coordinates to NormalizeObjectives.
-                        .Sum();
+                        .Sum(); // Read or invoke the sum member on the value produced above.
 
                 if (nearest > bestDistance) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.

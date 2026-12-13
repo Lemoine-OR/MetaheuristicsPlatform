@@ -223,19 +223,19 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             new AartsVanLaarhovenStatisticalCoolingSchedule() // Read the observed result to compare against the expectation.
-                .GetNextTemperature(
+                .GetNextTemperature( // Read or invoke the get next temperature member on the value produced above.
                     in context)); // Pass the context carrying run state and services to GetNextTemperature.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             new HuangStatisticalCoolingSchedule() // Read the observed result to compare against the expectation.
-                .GetNextTemperature(
+                .GetNextTemperature( // Read or invoke the get next temperature member on the value produced above.
                     in context)); // Pass the context carrying run state and services to GetNextTemperature.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             new TrikiAdaptiveCoolingSchedule(0.01) // Read the observed result to compare against the expectation.
-                .GetNextTemperature(
+                .GetNextTemperature( // Read or invoke the get next temperature member on the value produced above.
                     in context)); // Pass the context carrying run state and services to GetNextTemperature.
     } // End the scenario after all assertions have been evaluated.
 
@@ -254,16 +254,16 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             10, // Supply the expected value from the fixture's contract.
             catalog.Select( // Read the observed result to compare against the expectation.
                     entry => entry.Id) // Provide the callback that supplies this argument's behavior when invoked.
-                .Distinct(
+                .Distinct( // Read or invoke the distinct member on the value produced above.
                     StringComparer.Ordinal) // Use StringComparer's ordinal as an input to Distinct.
-                .Count());
+                .Count()); // Read or invoke the count member on the value produced above.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             10, // Supply the expected value from the fixture's contract.
             catalog.Select( // Read the observed result to compare against the expectation.
                     entry => entry.Kind) // Provide the callback that supplies this argument's behavior when invoked.
-                .Distinct()
-                .Count());
+                .Distinct() // Read or invoke the distinct member on the value produced above.
+                .Count()); // Read or invoke the count member on the value produced above.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -337,12 +337,12 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 IntSolution, // Bind SimulatedAnnealingOptimizer's generic slot 1 to IntSolution.
                 AddMove, // Bind SimulatedAnnealingOptimizer's generic slot 2 to AddMove.
                 int>( // Bind SimulatedAnnealingOptimizer's generic slot 3 to int.
-                new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>(
+                new DelegateSimulatedAnnealingInitialSolutionGenerator<IntSolution>( // Construct the value consumed as argument 1.
                     static (_, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         new IntSolution(4)),
-                new TowardZeroNeighborhood(),
-                new AddMoveOperator(),
-                new QuadraticDeltaEvaluator());
+                new TowardZeroNeighborhood(), // Construct the value consumed as argument 2.
+                new AddMoveOperator(), // Construct the value consumed as argument 3.
+                new QuadraticDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         _ = // Replace the  with the value returned by Optimize.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -395,7 +395,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 MinimumTemperature = 1e-9, // Set the constructed object's minimum temperature before using it.
                 TransitionsPerTemperatureLevel = 1, // Set the constructed object's transitions per temperature level before using it.
                 CoolingSchedule = // Set the constructed object's cooling schedule before using it.
-                    SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical
+                    SimulatedAnnealingCoolingScheduleKind.AartsVanLaarhovenStatistical // Use this value for the cooling schedule update.
             }; // Keep the completed fixture settings together as one input.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
@@ -455,7 +455,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             IntSolution solution) => // Use the solution representation supplied by the caller.
             (double)solution.Value * // Use this value as a factor in the product.
             solution.Value; // Use this value as a factor in the product.
@@ -492,14 +492,14 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) => // Receive the move through the AddMove contract.
-            solution.Value;
+            solution.Value; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
             in AddMove move) // Receive the move through the AddMove contract.
         { // Apply the proposed operation to the supplied candidate or state.
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     solution.Value + // Include this value in the accumulated sum.
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
@@ -510,7 +510,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
             in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     undo); // Supply undo as input 1 to IntSolution.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for AddMoveOperator.
@@ -580,7 +580,7 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
         CreateStatisticalContext(
             double currentTemperature, // Receive the current temperature through the double contract.
             double variance) => // Receive the variance through the double contract.
-        new SimulatedAnnealingCoolingContext(
+        new SimulatedAnnealingCoolingContext( // Produce the result of CreateStatisticalContext from this expression.
             CompletedTemperatureLevels: // Set the completed temperature levels input explicitly for SimulatedAnnealingCoolingContext.
                 1,
             AttemptedTransitions: // Set the attempted transitions input explicitly for SimulatedAnnealingCoolingContext.
@@ -593,14 +593,14 @@ public sealed class SimulatedAnnealingScientificCoolingScheduleTests // Group th
                 currentTemperature)
         { // Supply the configuration values before the constructed object is used.
             LevelAttemptedTransitions = // Set the constructed object's level attempted transitions before using it.
-                100,
+                100, // Use this value for the level attempted transitions update.
             LevelAcceptedTransitions = // Set the constructed object's level accepted transitions before using it.
-                50,
+                50, // Use this value for the level accepted transitions update.
             LevelObjectiveSamples = // Set the constructed object's level objective samples before using it.
-                100,
+                100, // Use this value for the level objective samples update.
             LevelObjectiveMean = // Set the constructed object's level objective mean before using it.
-                42.0,
+                42.0, // Use this value for the level objective mean update.
             LevelObjectiveVariance = // Set the constructed object's level objective variance before using it.
-                variance
+                variance // Use this value for the level objective variance update.
         }; // Keep the completed fixture settings together as one input.
 } // End the fixture scope for SimulatedAnnealingScientificCoolingScheduleTests.

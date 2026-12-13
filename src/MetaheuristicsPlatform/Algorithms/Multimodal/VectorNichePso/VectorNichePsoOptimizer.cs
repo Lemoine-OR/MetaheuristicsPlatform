@@ -26,7 +26,7 @@ public sealed class VectorNichePsoOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    VectorNichePsoOptimizerReferences.Primary
+                    VectorNichePsoOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -114,9 +114,9 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     problem.Sense)) // Carry the problem's minimize or maximize direction into this operation.
             { // Keep the work that depends on this condition within the guarded path.
                 swarm[i].PersonalBestObjective = // Update the personal best objective on the existing instance.
-                    swarm[i].Objective;
+                    swarm[i].Objective; // Use this value for the personal best objective update.
 
-                Array.Copy(
+                Array.Copy( // Perform the copy operation before continuing with this path.
                     swarm[i].Position, // Read the position value for Copy.
                     swarm[i].PersonalBest, // Read the personal best value for Copy.
                     swarm[i].Position.Length); // Read the length value for Copy.

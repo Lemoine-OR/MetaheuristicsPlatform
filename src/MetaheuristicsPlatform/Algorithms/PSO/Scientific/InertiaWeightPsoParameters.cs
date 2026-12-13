@@ -23,10 +23,10 @@ public sealed class InertiaWeightPsoParameters : IMetaheuristicParameters
     { // Check the preconditions handled by Validate.
         if (SwarmSize <= 0) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
-        RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight));
-        RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient));
-        RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient));
-        RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
+        RequireFiniteNonNegative(InertiaWeight, nameof(InertiaWeight)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
+        RequireFiniteNonNegative(CognitiveCoefficient, nameof(CognitiveCoefficient)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
+        RequireFiniteNonNegative(SocialCoefficient, nameof(SocialCoefficient)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
+        RequireFiniteNonNegative(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction)); // Enforce the constraint checked by RequireFiniteNonNegative before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequireFiniteNonNegative(double value, string name)

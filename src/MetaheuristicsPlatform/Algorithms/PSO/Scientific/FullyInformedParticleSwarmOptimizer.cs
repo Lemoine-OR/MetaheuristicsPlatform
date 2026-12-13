@@ -79,7 +79,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
 
         for (int particle = 0; particle < n; particle++) // Process the particle at the current swarm index.
         { // Process the current item selected by the particle index.
-            searchSpace.Sample(context.Random, positions[particle]);
+            searchSpace.Sample(context.Random, positions[particle]); // Perform the sample operation before continuing with this path.
             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
             { // Process the current item selected by the d index.
                 double maxVelocity = // Keep the max velocity local to the operation that uses it below.
@@ -89,12 +89,12 @@ public sealed class FullyInformedParticleSwarmOptimizer :
             } // Finish the current indexed update before advancing d.
 
             double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
-            RequireFinite(fitness);
+            RequireFinite(fitness); // Exclude nonfinite scores before they enter selection and accounting.
             personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
-            Array.Copy(positions[particle], personalBest[particle], dimension);
+            Array.Copy(positions[particle], personalBest[particle], dimension); // Take a coordinate snapshot when the current position replaces this particle's historical best.
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-            if (stop.ShouldStop) return context.Complete(stop, state);
+            if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
         } // Finish the current indexed update before advancing particle.
 
         var dynamics = new ClercKennedyConstrictionDynamics( // Keep the dynamics local to the operation that uses it below.
@@ -141,23 +141,23 @@ public sealed class FullyInformedParticleSwarmOptimizer :
                     positions[particle][d] += velocities[particle][d]; // Accumulate this contribution in the indexed entry from the indexed entry from the particle coordinates.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(positions[particle]);
+                searchSpace.Clamp(positions[particle]); // Perform the clamp operation before continuing with this path.
                 double fitness = context.Evaluate(positions[particle], state); // Compute the fitness data once for the operations that follow.
-                RequireFinite(fitness);
+                RequireFinite(fitness); // Exclude nonfinite scores before they enter selection and accounting.
 
                 if (problem.Sense.IsBetter(fitness, personalBestFitness[particle])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     personalBestFitness[particle] = fitness; // Store this step's value in the selected entry of personalBestFitness.
-                    Array.Copy(positions[particle], personalBest[particle], dimension);
+                    Array.Copy(positions[particle], personalBest[particle], dimension); // Take a coordinate snapshot when the current position replaces this particle's historical best.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-                if (stop.ShouldStop) return context.Complete(stop, state);
+                if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
             } // Finish the current indexed update before advancing particle.
 
             bestIndex = BestIndex(personalBestFitness, problem.Sense); // Refresh the best index before downstream comparisons or updates.
             state = new FullyInformedPsoState(iteration, n, personalBestFitness[bestIndex]); // Update the current algorithm state for the current search step.
-            context.CompleteIteration(personalBestFitness[bestIndex], state);
+            context.CompleteIteration(personalBestFitness[bestIndex], state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
@@ -175,7 +175,7 @@ public sealed class FullyInformedParticleSwarmOptimizer :
         return result; // Pass the resulting result back to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

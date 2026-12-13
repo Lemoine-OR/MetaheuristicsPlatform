@@ -138,11 +138,11 @@ public sealed class LShadeParameters :
         ArgumentNullException.ThrowIfNull( // Apply the ThrowIfNull guard before using the current inputs.
             EvaluationExecution); // Supply EvaluationExecution as input 1 to ThrowIfNull.
 
-        VariationExecution.Validate();
-        EvaluationExecution.Validate();
+        VariationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
+        EvaluationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         _ = // Set the  for later work on this path.
-            new LShadeParameterAdaptationPolicy(
+            new LShadeParameterAdaptationPolicy( // Use this value for the  update.
                 MemorySize, // Use the current memory size for LShadeParameterAdaptationPolicy.
                 InitialMemoryValue, // Supply InitialMemoryValue as input 2 to LShadeParameterAdaptationPolicy.
                 DistributionScale); // Supply DistributionScale as input 3 to LShadeParameterAdaptationPolicy.

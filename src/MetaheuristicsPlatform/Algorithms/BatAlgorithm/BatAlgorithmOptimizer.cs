@@ -169,7 +169,7 @@ public sealed class BatAlgorithmOptimizer :
                 loudness.Average(); // Use the result of Average as the mean loudness for subsequent work.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new BatAlgorithmState(
+                new BatAlgorithmState( // Use this value for the state update.
                     iteration - 1, // Pass the difference of these values to BatAlgorithmState.
                     BatAlgorithmPhase.Search, // Read the search value for BatAlgorithmState.
                     n, // Carry the computed n into BatAlgorithmState.
@@ -220,7 +220,7 @@ public sealed class BatAlgorithmOptimizer :
                     } // Finish the current indexed update before advancing d.
                 } // Rejoin the enclosing operation after handling this condition.
 
-                searchSpace.Clamp(
+                searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
@@ -228,7 +228,7 @@ public sealed class BatAlgorithmOptimizer :
                         candidate, // Evaluate the proposed candidate through the run's accounting context.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                RequireFinite(candidateObjective);
+                RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
 
                 bool improvesGlobalBest = // Keep the improves global best local to the operation that uses it below.
                     problem.Sense.IsBetter( // Compute improves global best from the inputs supplied in the following call.
@@ -239,7 +239,7 @@ public sealed class BatAlgorithmOptimizer :
                         loudness[i] && // Use this value on the right side of the range comparison.
                     improvesGlobalBest) // Require this additional condition before taking the guarded path.
                 { // Keep the work that depends on this condition within the guarded path.
-                    Array.Copy(
+                    Array.Copy( // Perform the copy operation before continuing with this path.
                         candidate, // Pass the candidate solution to Copy.
                         positions[i], // Pass the selected entry from positions to Copy.
                         dimension); // Pass the number of decision coordinates to Copy.
@@ -248,7 +248,7 @@ public sealed class BatAlgorithmOptimizer :
                         candidateObjective;
 
                     bestObjective = // Update the best objective recorded so far for the current search step.
-                        candidateObjective;
+                        candidateObjective; // Use this value for the best objective update.
 
                     loudness[i] *= // Scale the selected entry of loudness in place.
                         parameters.LoudnessDecay;
@@ -266,7 +266,7 @@ public sealed class BatAlgorithmOptimizer :
                 } // Rejoin the enclosing operation after handling this condition.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    state with
+                    state with // Produce the next snapshot by overriding selected fields of the current state.
                     {
                         AcceptedMoves = acceptedMoves, // Set the constructed object's accepted moves before using it.
                         MeanLoudness = loudness.Average() // Set the constructed object's mean loudness before using it.
@@ -285,7 +285,7 @@ public sealed class BatAlgorithmOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new BatAlgorithmState(
+                new BatAlgorithmState( // Use this value for the state update.
                     iteration, // Capture the current iteration index in the state snapshot.
                     BatAlgorithmPhase.CompletedIteration, // Read the completed iteration value for BatAlgorithmState.
                     n, // Carry the computed n into BatAlgorithmState.
@@ -311,7 +311,7 @@ public sealed class BatAlgorithmOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static int BestIndex(
+    private static int BestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestIndex.

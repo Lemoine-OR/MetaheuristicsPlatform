@@ -16,7 +16,7 @@ internal sealed class AntSystemConstructionEngine<
     where TPheromoneKey : notnull // Require TPheromoneKey to satisfy the operations used by this generic implementation.
     where TEnumerator : struct, IAntColonyCandidateEnumerator<TComponent> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemConstructionEngine within this type.
-    private readonly IAntColonyConstructionModel<
+    private readonly IAntColonyConstructionModel< // Keep the model as state owned by this type.
         TSolution, // Bind IAntColonyConstructionModel's generic slot 1 to TSolution.
         TComponent, // Bind IAntColonyConstructionModel's generic slot 2 to TComponent.
         TPheromoneKey, // Bind IAntColonyConstructionModel's generic slot 3 to TPheromoneKey.
@@ -121,7 +121,7 @@ internal sealed class AntSystemConstructionEngine<
                 components.Add(component); // Retain the supplied entry in the destination collection.
                 keys.Add(key); // Retain the supplied entry in the destination collection.
                 logWeights.Add(logWeight); // Retain the supplied entry in the destination collection.
-                transitionEvaluations++;
+                transitionEvaluations++; // Advance the transition evaluations after processing the current value.
             } // Return to the condition before attempting another pass.
 
             if (components.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
@@ -191,7 +191,7 @@ internal sealed class AntSystemConstructionEngine<
 
             path.Add(selectedKey); // Retain the supplied entry in the destination collection.
             selectedKeyUpdate?.Invoke(selectedKey);
-            steps++;
+            steps++; // Advance the steps after processing the current value.
         } // Return to the condition before attempting another pass.
 
         return new AntColonyConstructionResult<TSolution, TPheromoneKey>( // Package this path's result using AntColonyConstructionResult<TSolution, TPheromoneKey>.

@@ -8,9 +8,9 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Topologies; // Keep the followin
 /// </summary>
 public sealed class PsoTopologyContext
 { // Keep the implementation and owned state for PsoTopologyContext within this type.
-    private readonly double[] _currentFitness;
-    private readonly double[] _personalBestFitness;
-    private readonly IReadOnlyList<double[]>? _positions;
+    private readonly double[] _currentFitness; // Keep the current fitness as state owned by this type.
+    private readonly double[] _personalBestFitness; // Keep the personal best fitness as state owned by this type.
+    private readonly IReadOnlyList<double[]>? _positions; // Keep the positions as state owned by this type.
 
     /// <summary>Initializes a topology context.</summary>
     public PsoTopologyContext( // Initializes a topology context.
@@ -76,7 +76,7 @@ public sealed class PsoTopologyContext
     /// <returns>The current fitness for the requested index.</returns>
     public double GetCurrentFitness(int particle) // Reads the objective at the current position of a particle.
     { // Resolve the requested value from the available inputs and state.
-        ValidateParticle(particle);
+        ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
         if (!HasCurrentFitness) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -91,7 +91,7 @@ public sealed class PsoTopologyContext
     /// <returns>Fitness of the particle&apos;s best-known position.</returns>
     public double GetPersonalBestFitness(int particle) // Obtains the personal-best fitness recorded for a particle.
     { // Resolve the requested value from the available inputs and state.
-        ValidateParticle(particle);
+        ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
         if (!HasPersonalBestFitness) // Reject the invalid input or state before the remaining operation can use it.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -106,7 +106,7 @@ public sealed class PsoTopologyContext
     /// <returns>The coordinates of the particle&apos;s current position.</returns>
     public ReadOnlySpan<double> GetPosition(int particle) // Obtains the current position of a particle.
     { // Resolve the requested value from the available inputs and state.
-        ValidateParticle(particle);
+        ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
         if (_positions is null) // Handle missing the particle coordinates.
         { // Stop at the input or state boundary when the preceding guard fails.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.

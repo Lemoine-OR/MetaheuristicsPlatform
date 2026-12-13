@@ -5,10 +5,10 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// <summary>Parameters for Reactive GRASP following Prais and Ribeiro.</summary>
 public sealed class ReactiveGraspParameters : IMetaheuristicParameters
 { // Keep the implementation and owned state for ReactiveGraspParameters within this type.
-    private double[] _alphaValues =
+    private double[] _alphaValues = // Keep the alpha values as state owned by this type.
     [ // Provide the following sequence in the order expected by its consumer.
-        0.0, 0.1, 0.2, 0.3, 0.4,
-        0.5, 0.6, 0.7, 0.8, 0.9, 1.0
+        0.0, 0.1, 0.2, 0.3, 0.4, // Include this entry in the order expected by the collection's consumer.
+        0.5, 0.6, 0.7, 0.8, 0.9, 1.0 // Include this entry in the order expected by the collection's consumer.
     ]; // Complete the sequence of values supplied as this input.
 
     /// <summary>Maximum number of complete construction + local-search iterations.</summary>

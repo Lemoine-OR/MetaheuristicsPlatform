@@ -50,7 +50,7 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
             { // Process the current item selected by the i index.
                 if(i==bh) continue; double r=context.Random.NextDouble(); // Apply the case that requires these values to match.
                 for(int d=0;d<dimension;d++) stars[i][d]=stars[i][d]+r*(stars[bh][d]-stars[i][d]); // Index this pass using the number of decision coordinates as its boundary.
-                searchSpace.Clamp(stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]);
+                searchSpace.Clamp(stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); // Perform the clamp operation before continuing with this path.
                 if(f[i]<f[bh]) Swap(stars,f,i,bh); // Enter this case when the value reaches the lower side of the comparison boundary.
                 var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); // Compute the checkpoint decision once for the operations that follow.
             } // Finish the current indexed update before advancing i.
@@ -59,7 +59,7 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
             for(int i=0;i<n;i++) // Process the indexed range using i to select the current entry.
             { // Process the current item selected by the i index.
                 if(i==bh) continue; if(Distance(stars[i],stars[bh])>=radius) continue; // Apply the case that requires these values to match.
-                searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); if(f[i]<f[bh]) Swap(stars,f,i,bh);
+                searchSpace.Sample(context.Random,stars[i]); f[i]=context.Evaluate(stars[i],state); RequirePositive(f[i]); if(f[i]<f[bh]) Swap(stars,f,i,bh); // Perform the sample operation before continuing with this path.
                 var stop=context.EvaluateStopping(state); if(stop.ShouldStop) return context.Complete(stop,state); // Compute the checkpoint decision once for the operations that follow.
             } // Finish the current indexed update before advancing i.
             state=new BlackHoleState(iteration,BlackHolePhase.CompletedIteration,n,f[bh],radius); context.CompleteIteration(state.BlackHoleFitness,state); var itStop=context.EvaluateStopping(state); if(itStop.ShouldStop) return context.Complete(itStop,state); // Update the current algorithm state for the current search step.
@@ -67,7 +67,7 @@ public sealed class BlackHoleOptimizer : IMetaheuristic<double[], BlackHoleParam
         return context.Complete(StoppingDecision.Stop("MaximumBlackHoleIterations","The configured Black Hole iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
     private static double Distance(double[] a,double[] b){double s=0;for(int d=0;d<a.Length;d++){double q=a[d]-b[d];s+=q*q;}return Math.Sqrt(s);}
-    private static int BestIndex(ReadOnlySpan<double> f){int b=0;for(int i=1;i<f.Length;i++)if(f[i]<f[b])b=i;return b;}
+    private static int BestIndex(ReadOnlySpan<double> f){int b=0;for(int i=1;i<f.Length;i++)if(f[i]<f[b])b=i;return b;} // Locate the candidate with the best score under the requested objective direction.
     private static void Swap(double[][] x,double[] f,int a,int b){(x[a],x[b])=(x[b],x[a]);(f[a],f[b])=(f[b],f[a]);}
     private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
     private static void RequirePositive(double value){if(!double.IsFinite(value)||value<=0.0)throw new InvalidOperationException("Canonical Black Hole Algorithm requires strictly positive finite objective values.");}

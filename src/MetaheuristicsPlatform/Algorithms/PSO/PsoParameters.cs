@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO; // Keep the following types in 
 public sealed class PsoParameters :
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for PsoParameters within this type.
-    private PsoExecutionOptions _movementExecution =
+    private PsoExecutionOptions _movementExecution = // Keep the movement execution as state owned by this type.
         new(); // Construct the value used for movement execution before invoking its consumers.
 
     /// <summary>Gets the configured number of particles in the swarm.</summary>
@@ -117,7 +117,7 @@ public sealed class PsoParameters :
                 nameof(VelocityLimitRangeFraction)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        MovementExecution.Validate();
-        EvaluationExecution.Validate();
+        MovementExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
+        EvaluationExecution.Validate(); // Check the preconditions enforced by Validate before continuing.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up PsoParameters.

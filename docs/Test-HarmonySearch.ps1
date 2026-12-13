@@ -61,18 +61,18 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\harmony-search-geem-kim-loganathan-2001.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.HarmonySearch",
-    "MetaheuristicFamily.Other",
-    "MetaheuristicMechanism.MemoryBased",
-    "HarmonyMemoryConsiderationRate",
-    "PitchAdjustmentRate",
-    "PitchAdjustmentBandwidth",
-    "FindWorstIndex",
-    "ReplacedWorstHarmony",
-    "MaximumHarmonySearchImprovisations"
+    "MetaheuristicAlgorithmIds.HarmonySearch", # Keep this text entry in the order expected by its consumer.
+    "MetaheuristicFamily.Other", # Keep this text entry in the order expected by its consumer.
+    "MetaheuristicMechanism.MemoryBased", # Keep this text entry in the order expected by its consumer.
+    "HarmonyMemoryConsiderationRate", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentRate", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentBandwidth", # Keep this text entry in the order expected by its consumer.
+    "FindWorstIndex", # Keep this text entry in the order expected by its consumer.
+    "ReplacedWorstHarmony", # Keep this text entry in the order expected by its consumer.
+    "MaximumHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
 
         throw "Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -89,9 +89,9 @@ foreach ($doi in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 if (-not $tests.Contains("SameSeedProducesSameResult") -or
-    -not $tests.Contains("MaximizationUsesObjectiveSenseSymmetrically") -or
-    -not $tests.Contains("EvaluationBudgetMayStopDuringHarmonyMemoryInitialization") -or
-    -not $tests.Contains("FactoryCreatesHarmonySearch")) {
+    -not $tests.Contains("MaximizationUsesObjectiveSenseSymmetrically") -or # Allow this alternative to satisfy the check.
+    -not $tests.Contains("EvaluationBudgetMayStopDuringHarmonyMemoryInitialization") -or # Allow this alternative to satisfy the check.
+    -not $tests.Contains("FactoryCreatesHarmonySearch")) { # Allow this alternative to satisfy the check.
 
     throw "Harmony Search validation: focused regression tests are incomplete." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -105,7 +105,7 @@ $matchItems = # Set the match items for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-            "harmony-search-geem-kim-loganathan-2001"
+            "harmony-search-geem-kim-loganathan-2001" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -138,7 +138,7 @@ if ($page.Contains('\\f') -or
 
     throw ( # Report the missing marker so the affected input can be identified.
         "Harmony Search validation: scientific page contains doubled Doxygen/TeX " +
-        "command escaping. PowerShell here-strings preserve backslashes literally.")
+        "command escaping. PowerShell here-strings preserve backslashes literally.") # Add this contribution to the accumulated value or output.
 } # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
@@ -159,15 +159,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "10.1177/003754970107600201", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.amc.2006.11.033", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.amc.2007.09.004", # Provide the recorded publication DOI for the current documentation entry.
-    "absolute bandwidth",
-    "separate public identity since v0.56.0",
-    "separate public identity since v0.57.0"
+    "absolute bandwidth", # Keep this text entry in the order expected by its consumer.
+    "separate public identity since v0.56.0", # Keep this text entry in the order expected by its consumer.
+    "separate public identity since v0.57.0" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Harmony Search validation: algorithm page is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Harmony Search validation passed: canonical 2001 HS unchanged; IHS 2007 and GHS 2008 remain separate public identities." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Harmony Search validation passed: canonical 2001 HS unchanged; IHS 2007 and GHS 2008 remain separate public identities." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

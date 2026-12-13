@@ -97,21 +97,21 @@ public sealed class ContinuousCrossEntropyTests // Group the scenarios that exer
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ContinuousCrossEntropyParameters
+                new ContinuousCrossEntropyParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     SampleCount = 1 // Set the constructed object's sample count before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ContinuousCrossEntropyParameters
+                new ContinuousCrossEntropyParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     EliteFraction = 1.0 // Set the constructed object's elite fraction before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ContinuousCrossEntropyParameters
+                new ContinuousCrossEntropyParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     StandardDeviationSmoothingBase = 1.0 // Set the constructed object's standard deviation smoothing base before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.

@@ -29,10 +29,10 @@ public sealed class MaxEvaluationsStoppingCriterion : IStoppingCriterion
     /// <param name="sense">Optimization direction. No objective comparison is needed.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the recorded evaluation count reaches the limit.
-        EvaluateEvaluations(state.Evaluations);
+        EvaluateEvaluations(state.Evaluations); // Produce the result of Evaluate from this expression.
 
     internal StoppingDecision EvaluateEvaluations(long evaluations) =>
-        evaluations >= MaxEvaluations
+        evaluations >= MaxEvaluations // Produce the result of EvaluateEvaluations from this expression.
             ? StoppingDecision.Stop(Name, $"Maximum number of evaluations ({MaxEvaluations}) reached.") // Use this value when the preceding condition holds.
             : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
 } // End the scope of the members that make up MaxEvaluationsStoppingCriterion.

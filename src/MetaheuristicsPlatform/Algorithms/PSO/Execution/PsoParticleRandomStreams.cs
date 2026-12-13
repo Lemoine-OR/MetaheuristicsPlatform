@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Execution; // Keep the following
 /// </summary>
 public sealed class PsoParticleRandomStreams
 { // Keep the implementation and owned state for PsoParticleRandomStreams within this type.
-    private readonly IRandomSource[] _streams;
+    private readonly IRandomSource[] _streams; // Keep the streams as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="swarmSize">Number of particles for which the component is configured.</param>
@@ -34,7 +34,7 @@ public sealed class PsoParticleRandomStreams
         FactoryId = factory.Id; // Set the factory id for later work on this path.
 
         _streams = // Set the streams for later work on this path.
-            new IRandomSource[swarmSize];
+            new IRandomSource[swarmSize]; // Use this value for the streams update.
 
         for (int particle = 0; // Index this pass using the number of particles in the swarm as its boundary.
              particle < swarmSize; // Keep this pass within the range ending at swarmSize.

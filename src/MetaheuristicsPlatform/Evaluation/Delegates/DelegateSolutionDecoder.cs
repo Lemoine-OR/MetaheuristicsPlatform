@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     ISolutionDecoder<TCandidate, TSolution> // Provide the ISolutionDecoder<TCandidate, TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionDecoder within this type.
-    private readonly SolutionDecoderDelegate<TCandidate, TSolution> _decode;
+    private readonly SolutionDecoderDelegate<TCandidate, TSolution> _decode; // Keep the decode as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="decode">Delegate that maps a candidate into a solution.</param>
@@ -27,7 +27,7 @@ public sealed class DelegateSolutionDecoder<TCandidate, TSolution> :
     public TSolution Decode( // Converts a candidate into a solution accepted by later evaluation stages.
         TCandidate candidate, // Search representation to decode.
         CancellationToken cancellationToken = default) => // Token the decoding operation can observe.
-        _decode(
+        _decode( // Produce the result of Decode from this expression.
             candidate, // Pass the candidate solution to _decode.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 } // End the scope of the members that make up DelegateSolutionDecoder.

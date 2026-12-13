@@ -62,7 +62,7 @@ public sealed class FitnessRankInformerWeightProvider : IInformerWeightProvider
                        context)) // Pass the context carrying run state and services to ComesBefore.
             { // Perform one pass while the loop condition still permits progress.
                 order[j + 1] = order[j]; // Store this step's value in the selected entry of order.
-                j--;
+                j--; // Reduce the j after the current step.
             } // Return to the condition before attempting another pass.
 
             order[j + 1] = key; // Store this step's value in the selected entry of order.

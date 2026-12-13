@@ -17,5 +17,5 @@ public sealed class NoTabuAspirationCriterion : ITabuAspirationCriterion
     public bool IsAspirational( // Determines whether this candidate may override its tabu status.
         in TabuAspirationContext context, // Candidate and trajectory state available to the aspiration rule.
         OptimizationSense sense) => // Optimization direction used for objective comparisons.
-        false;
+        false; // Produce the result of IsAspirational from this expression.
 } // End the scope of the members that make up NoTabuAspirationCriterion.

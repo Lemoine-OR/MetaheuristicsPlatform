@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// </summary>
 public sealed class DelegateOptimizationCallback<TSolution> : IOptimizationCallback<TSolution>
 { // Keep the implementation and owned state for DelegateOptimizationCallback within this type.
-    private readonly OptimizationEventHandler<TSolution> _handler;
+    private readonly OptimizationEventHandler<TSolution> _handler; // Keep the handler as state owned by this type.
 
     /// <summary>Initializes a delegate callback.</summary>
     public DelegateOptimizationCallback( // Initializes a delegate callback.
@@ -21,5 +21,5 @@ public sealed class DelegateOptimizationCallback<TSolution> : IOptimizationCallb
 
     /// <inheritdoc />
     public void OnEvent(in OptimizationEvent<TSolution> optimizationEvent) =>
-        _handler(in optimizationEvent);
+        _handler(in optimizationEvent); // Produce the result of OnEvent from this expression.
 } // End the scope of the members that make up DelegateOptimizationCallback.

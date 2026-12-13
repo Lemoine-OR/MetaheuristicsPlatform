@@ -48,7 +48,7 @@ public sealed class HuangStatisticalCoolingSchedule :
 
         if (sigma == 0.0) // Apply the case that requires these values to match.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 0.0;
+            return 0.0; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         return // Return the computed value without retaining local intermediate state.

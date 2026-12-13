@@ -10,7 +10,7 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
     IOptimizationProblem<TCandidate>, // Provide the IOptimizationProblem<TCandidate> contract through this implementation.
     IEvaluationCharacteristicsProvider // Provide the IEvaluationCharacteristicsProvider contract through this implementation.
 { // Keep the implementation and owned state for EvaluationPipelineProblemAdapter within this type.
-    private readonly IEvaluationPipeline<TCandidate, TSolution> _pipeline;
+    private readonly IEvaluationPipeline<TCandidate, TSolution> _pipeline; // Keep the pipeline as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="sense">Direction in which objective values are compared.</param>
@@ -57,6 +57,6 @@ public sealed class EvaluationPipelineProblemAdapter<TCandidate, TSolution> :
         return _pipeline // Expose the resulting fitness to the caller.
             .Evaluate( // Evaluate this input using the supplied objective contract.
                 ref candidate) // Supply the candidate solution to the evaluation operation.
-            .Fitness;
+            .Fitness; // Read or invoke the fitness member on the value produced above.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up EvaluationPipelineProblemAdapter.

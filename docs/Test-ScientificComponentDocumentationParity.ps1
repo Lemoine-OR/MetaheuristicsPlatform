@@ -55,16 +55,16 @@ $ids = # Set the ids for the operations that follow.
     @($entries | ForEach-Object { [string]$_.id }) # Compute the value assigned to the ids.
 
 $expectedIds = @( # Set the expected ids for the operations that follow.
-    "fully-connected",
-    "ring",
-    "hub-and-spoke",
-    "toroidal-von-neumann",
-    "random-connected",
-    "clustered-general",
-    "small-world-watts-strogatz",
-    "scale-free-barabasi-albert",
-    "dcluster-exact",
-    "custom-graph"
+    "fully-connected", # Keep this text entry in the order expected by its consumer.
+    "ring", # Keep this text entry in the order expected by its consumer.
+    "hub-and-spoke", # Keep this text entry in the order expected by its consumer.
+    "toroidal-von-neumann", # Keep this text entry in the order expected by its consumer.
+    "random-connected", # Keep this text entry in the order expected by its consumer.
+    "clustered-general", # Keep this text entry in the order expected by its consumer.
+    "small-world-watts-strogatz", # Keep this text entry in the order expected by its consumer.
+    "scale-free-barabasi-albert", # Keep this text entry in the order expected by its consumer.
+    "dcluster-exact", # Keep this text entry in the order expected by its consumer.
+    "custom-graph" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($id in $expectedIds) { # Process the current stable identifier before advancing the input collection.
@@ -84,7 +84,7 @@ $parameterDefaults = # Set the parameter defaults for the operations that follow
     @($entries | Where-Object { [bool]$_.isPsoParameterDefault }) # Compute the value assigned to the parameter defaults.
 
 if ($parameterDefaults.Count -ne 1 -or
-    [string]$parameterDefaults[0].id -ne "fully-connected") {
+    [string]$parameterDefaults[0].id -ne "fully-connected") { # Allow this alternative to satisfy the check.
     throw "PSO topology documentation: Fully Connected must be the unique PsoParameters default." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
@@ -96,7 +96,7 @@ if ($dcluster.Count -ne 1) { # Check the number of matching entries before using
 } # Continue only with the expected number of matches.
 
 if ([string]$dcluster[0].dynamics -ne "FitnessDynamic" -or
-    [string]$dcluster[0].requiredData -ne "CurrentFitness") {
+    [string]$dcluster[0].requiredData -ne "CurrentFitness") { # Allow this alternative to satisfy the check.
     throw "PSO topology documentation: DCluster dynamic metadata is incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -120,14 +120,14 @@ $topologySources = @{ # Set the topology sources for the operations that follow.
 foreach ($id in $topologySources.Keys) { # Process the current stable identifier before advancing the input collection.
     $relative = # Set the relative for the operations that follow.
         "src\MetaheuristicsPlatform\Algorithms\PSO\Topologies\" + # Compute the value assigned to the relative.
-        $topologySources[$id]
+        $topologySources[$id] # Add this contribution to the accumulated value or output.
 
     Require-Contains $relative @( # Invoke Require-Contains with the inputs selected on this path.
         '"' + $id + '"' # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 } # Complete the work for the current stable identifier before moving to the next item.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\PSO\Topologies\DClusterTopology.cs" @( # Resolve this input relative to the repository before testing its content.
         "FitnessDynamic", # Require this specific source or documentation marker in the checked file.
         "CurrentFitness", # Require this specific source or documentation marker in the checked file.
@@ -136,7 +136,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1007/s11047-014-9465-2" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\PSO\ParticleSwarmOptimizer.cs" @( # Resolve this input relative to the repository before testing its content.
         "implicitFullyConnectedCanonical", # Require this specific source or documentation marker in the checked file.
         "EnsureGraph", # Require this specific source or documentation marker in the checked file.
@@ -144,7 +144,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "graphHolder.Graph = null" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\pso-communication-topologies.md" @( # Resolve this input relative to the repository before testing its content.
         "@page pso_communication_topologies", # Require this specific source or documentation marker in the checked file.
         "fully-connected", # Require this specific source or documentation marker in the checked file.
@@ -161,7 +161,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1007/s11047-014-9465-2" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-PsoTopologyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "PSO Communication Topology Catalog", # Require this specific source or documentation marker in the checked file.
         "pso-topology-catalog.json", # Require this specific source or documentation marker in the checked file.
@@ -169,14 +169,14 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "particle-swarm.html" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedVariableNeighborhoodDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Variable Neighborhood Search Variants", # Require this specific source or documentation marker in the checked file.
         "advanced-variable-neighborhood-search-variants.html", # Require this specific source or documentation marker in the checked file.
         "Scientific components" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-ThresholdAcceptingScheduleDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Threshold Accepting Schedules", # Require this specific source or documentation marker in the checked file.
         "threshold-accepting-schedules.html", # Require this specific source or documentation marker in the checked file.
@@ -185,7 +185,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AcceptanceBasedTrajectoryDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Acceptance-Based Trajectory Methods", # Require this specific source or documentation marker in the checked file.
         "acceptance-based-trajectory-methods.html", # Require this specific source or documentation marker in the checked file.
@@ -194,7 +194,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-PathRelinkingStrategyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Path Relinking Strategies", # Require this specific source or documentation marker in the checked file.
         "path-relinking-strategies.html", # Require this specific source or documentation marker in the checked file.
@@ -203,7 +203,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\build-documentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Build-PsoTopologyDocumentation.ps1", # Require this specific source or documentation marker in the checked file.
         "Build-AdvancedVariableNeighborhoodDocumentation.ps1", # Require this specific source or documentation marker in the checked file.
@@ -221,7 +221,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "Build-CmaEsDocumentation.ps1" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\mainpage.md" @( # Resolve this input relative to the repository before testing its content.
         "@subpage pso_communication_topologies", # Require this specific source or documentation marker in the checked file.
         "@subpage advanced_variable_neighborhood_search_variants", # Require this specific source or documentation marker in the checked file.
@@ -239,18 +239,18 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "@subpage cma_es_components" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\algorithms\particle-swarm.md" @( # Resolve this input relative to the repository before testing its content.
         "## Implemented communication topologies", # Require the named section in the checked documentation.
         "@subpage pso_communication_topologies" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-variable-neighborhood-search-variants.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_variable_neighborhood_search_variants" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedIteratedGreedyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Iterated Greedy Strategies", # Require this specific source or documentation marker in the checked file.
         "advanced-iterated-greedy-strategies.html", # Require this specific source or documentation marker in the checked file.
@@ -259,7 +259,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-LargeNeighborhoodSearchDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Large Neighborhood Search Components", # Require this specific source or documentation marker in the checked file.
         "large-neighborhood-search-components.html", # Require this specific source or documentation marker in the checked file.
@@ -268,7 +268,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\large-neighborhood-search-components.md" @( # Resolve this input relative to the repository before testing its content.
         "@page large_neighborhood_search_components", # Require this specific source or documentation marker in the checked file.
         "lns.destroy.operator", # Require the stable component key used by discovery and documentation.
@@ -278,7 +278,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1287/trsc.1050.0135" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdaptiveLargeNeighborhoodSearchDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Adaptive Large Neighborhood Search Components", # Require this specific source or documentation marker in the checked file.
         "adaptive-large-neighborhood-search-components.html", # Require this specific source or documentation marker in the checked file.
@@ -287,7 +287,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\adaptive-large-neighborhood-search-components.md" @( # Resolve this input relative to the repository before testing its content.
         "@page adaptive_large_neighborhood_search_components", # Require this specific source or documentation marker in the checked file.
         "alns.selection.roulette-independent", # Require the stable component key used by discovery and documentation.
@@ -298,7 +298,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1007/s10732-018-9377-x" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedAdaptiveLargeNeighborhoodSearchDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Adaptive Large Neighborhood Search Components", # Require this specific source or documentation marker in the checked file.
         "advanced-adaptive-large-neighborhood-search-components.html", # Require this specific source or documentation marker in the checked file.
@@ -307,7 +307,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-adaptive-large-neighborhood-search-components.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_adaptive_large_neighborhood_search_components", # Require this specific source or documentation marker in the checked file.
         "Pair-coupled segmented roulette", # Require this specific source or documentation marker in the checked file.
@@ -317,7 +317,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1007/s10732-018-9377-x" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedScatterSearchDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Scatter Search Strategies", # Require this specific source or documentation marker in the checked file.
         "advanced-scatter-search-strategies.html", # Require this specific source or documentation marker in the checked file.
@@ -326,7 +326,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-scatter-search-strategies.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_scatter_search_strategies", # Require this specific source or documentation marker in the checked file.
         "ss.refset.update.dynamic-refresh", # Require the stable component key used by discovery and documentation.
@@ -335,7 +335,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "ss.subsets.glover-types-1-4" # Require the stable component key used by discovery and documentation.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedGeneticAlgorithmDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Genetic Algorithm Operators", # Require this specific source or documentation marker in the checked file.
         "advanced-genetic-algorithm-operators.html", # Require this specific source or documentation marker in the checked file.
@@ -345,7 +345,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-genetic-algorithm-operators.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_genetic_algorithm_operators", # Require this specific source or documentation marker in the checked file.
         "ga.selection.linear-ranking", # Require the stable component key used by discovery and documentation.
@@ -353,7 +353,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "ga.mutation.polynomial-bounded", # Require the stable component key used by discovery and documentation.
         "ga.replacement.steady-state" # Require the stable component key used by discovery and documentation.
     ) # Finish the markers required for this file before moving to the next check.
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-MemeticAlgorithmDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Memetic Algorithm Components", # Require this specific source or documentation marker in the checked file.
         "memetic-algorithm-components.html", # Require this specific source or documentation marker in the checked file.
@@ -363,7 +363,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\memetic-algorithm-components.md" @( # Resolve this input relative to the repository before testing its content.
         "@page memetic_algorithm_components", # Require this specific source or documentation marker in the checked file.
         "ma.local-search.adaptive-stagnation", # Require the stable component key used by discovery and documentation.
@@ -371,7 +371,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "ma.learning.baldwinian", # Require the stable component key used by discovery and documentation.
         "10.1109/TEVC.2005.850260" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-AdvancedAntColonyDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "Advanced Ant Colony Optimization", # Require this specific source or documentation marker in the checked file.
         "advanced-ant-colony-optimization.html", # Require this specific source or documentation marker in the checked file.
@@ -380,7 +380,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-ant-colony-optimization.md" @( # Resolve this input relative to the repository before testing its content.
         "@page advanced_ant_colony_optimization", # Require this specific source or documentation marker in the checked file.
         "aco.transition.acs-pseudo-random-proportional", # Require the stable component key used by discovery and documentation.
@@ -389,7 +389,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "10.1109/4235.585892", # Require the recorded publication DOI to remain present.
         "10.1016/S0167-739X(00)00043-1" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\Build-CmaEsDocumentation.ps1" @( # Resolve this input relative to the repository before testing its content.
         "CMA-ES Components", # Require this specific source or documentation marker in the checked file.
         "cma-es-components.html", # Require this specific source or documentation marker in the checked file.
@@ -399,7 +399,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "mathjax@3.2.2/es5/tex-chtml.js" # Require the expected MathJax renderer in the generated page.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\cma-es-components.md" @( # Resolve this input relative to the repository before testing its content.
         "@page cma_es_components", # Require this specific source or documentation marker in the checked file.
         "cma.sampling.multivariate-normal", # Require the stable component key used by discovery and documentation.
@@ -422,7 +422,7 @@ $readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
     "## Scientific components", # Use this heading to identify and organize the associated documentation section.
-    "PSO Communication Topology Catalog",
+    "PSO Communication Topology Catalog", # Keep this text entry in the order expected by its consumer.
     "components/pso-communication-topologies.html", # Identify the source or generated artifact consumed by this operation.
     "components/simulated-annealing-cooling-schedules.html", # Identify the source or generated artifact consumed by this operation.
     "components/threshold-accepting-schedules.html", # Identify the source or generated artifact consumed by this operation.
@@ -461,6 +461,6 @@ foreach ($heading in @(
     } # Continue only after the expected content has been found.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Scientific component documentation parity passed: PSO/VNS/Threshold-Accepting/Dueck-Acceptance/Path-Relinking/Advanced-IG/Advanced-SS/Advanced-GA/Memetic/Advanced-ACO/CMA-ES component builders wired." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Scientific component documentation parity passed: PSO/VNS/Threshold-Accepting/Dueck-Acceptance/Path-Relinking/Advanced-IG/Advanced-SS/Advanced-GA/Memetic/Advanced-ACO/CMA-ES component builders wired." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

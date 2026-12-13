@@ -37,7 +37,7 @@ public sealed class GraphBasedHyperHeuristicOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    GraphBasedHyperHeuristicOptimizerReferences.Primary
+                    GraphBasedHyperHeuristicOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -56,7 +56,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        HyperHeuristicToolkit.ValidateDomain(domain);
+        HyperHeuristicToolkit.ValidateDomain(domain); // Check that the supplied domain can support low-level operator selection.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             HyperHeuristicToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -64,7 +64,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         int evaluations = 0; // Start local evaluation accounting before this operation makes any objective calls.
         int count = domain.Heuristics.Count; // Keep the count local to the operation that uses it below.
         int[] permutation = Enumerable.Range(0, count).ToArray(); // Keep the permutation local to the operation that uses it below.
-        Shuffle(permutation, random);
+        Shuffle(permutation, random); // Perform the shuffle operation before continuing with this path.
         SequenceEvaluation best = // Compute the best solution retained so far once for the operations that follow.
             EvaluateHeuristicPermutation(domain, permutation, random, ref evaluations); // Compute the best solution retained so far using the operation and inputs below.
         SequenceEvaluation current = best; // Keep the current local to the operation that uses it below.

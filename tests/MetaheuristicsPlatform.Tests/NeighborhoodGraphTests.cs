@@ -8,10 +8,10 @@ public sealed class NeighborhoodGraphTests // Group the scenarios that exercise 
     public void Builder_CreatesSortedSymmetricNeighborhoods() // Verify the scenario for builder creates sorted symmetric neighborhoods.
     { // Set up the input and exercise the contract under test.
         var builder = new UndirectedGraphBuilder(4); // Keep the builder local to the operation that uses it below.
-        builder.AddEdge(0, 3);
-        builder.AddEdge(0, 1);
-        builder.AddEdge(0, 1);
-        builder.AddEdge(2, 2);
+        builder.AddEdge(0, 3); // Perform the add edge operation before continuing with this path.
+        builder.AddEdge(0, 1); // Perform the add edge operation before continuing with this path.
+        builder.AddEdge(0, 1); // Perform the add edge operation before continuing with this path.
+        builder.AddEdge(2, 2); // Perform the add edge operation before continuing with this path.
 
         NeighborhoodGraph graph = builder.Build(); // Keep the graph local to the operation that uses it below.
 

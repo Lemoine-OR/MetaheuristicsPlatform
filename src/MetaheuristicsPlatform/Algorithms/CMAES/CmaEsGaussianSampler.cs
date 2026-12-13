@@ -8,8 +8,8 @@ namespace MetaheuristicsPlatform.Algorithms.CMAES; // Keep the following types i
 /// </summary>
 internal sealed class CmaEsGaussianSampler
 { // Keep the implementation and owned state for CmaEsGaussianSampler within this type.
-    private bool _hasSpare;
-    private double _spare;
+    private bool _hasSpare; // Keep the has spare as state owned by this type.
+    private double _spare; // Keep the spare as state owned by this type.
 
     public double Next(IRandomSource random)
     { // Prepare the local state needed to produce the result of Next.

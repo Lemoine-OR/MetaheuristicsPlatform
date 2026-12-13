@@ -58,7 +58,7 @@ public sealed class DeExecutionOptions
         int populationSize, // The number of candidates in the population.
         int dimension) // The number of coordinates in each candidate.
     { // Prepare the local state needed to produce the result of ShouldParallelize.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (populationSize <= 1 || // Take this branch when any of the stated alternatives holds.
             dimension <= 0 ||

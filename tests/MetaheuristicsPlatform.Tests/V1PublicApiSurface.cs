@@ -39,9 +39,9 @@ internal static class V1PublicApiSurface
 
             var flags = // Keep the flags local to the operation that uses it below.
                 BindingFlags.Public | // Provide the initial value for the flags.
-                BindingFlags.Instance |
-                BindingFlags.Static |
-                BindingFlags.DeclaredOnly;
+                BindingFlags.Instance | // Combine the enabled bits from both operands.
+                BindingFlags.Static | // Combine the enabled bits from both operands.
+                BindingFlags.DeclaredOnly; // Combine the enabled bits from both operands.
 
             foreach (var constructor in type.GetConstructors(flags).OrderBy(FormatConstructor, StringComparer.Ordinal)) // Process each constructor from the supplied sequence.
             { // Handle the current constructor from the input sequence.
@@ -154,7 +154,7 @@ internal static class V1PublicApiSurface
         } // Finish the current type before advancing the sequence.
 
         return signatures // Return the result produced by ToArray directly to the caller.
-            .Distinct(StringComparer.Ordinal)
+            .Distinct(StringComparer.Ordinal) // Read or invoke the distinct member on the value produced above.
             .OrderBy(value => value, StringComparer.Ordinal) // Apply the stated ordering key to the sequence.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
     } // End Capture after resolving its result or failure path.
@@ -234,7 +234,7 @@ internal static class V1PublicApiSurface
             var parts = new List<string>(); // Keep the parts local to the operation that uses it below.
             var attributes = // Keep the attributes local to the operation that uses it below.
                 parameter.GenericParameterAttributes & // Provide the initial value for the attributes.
-                GenericParameterAttributes.SpecialConstraintMask;
+                GenericParameterAttributes.SpecialConstraintMask; // Keep only the bits enabled by both operands.
 
             if ((attributes & GenericParameterAttributes.ReferenceTypeConstraint) != 0) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
@@ -314,9 +314,9 @@ internal static class V1PublicApiSurface
             ""; // Supply the fallback when the preferred value is unavailable.
 
         return text // Return the result produced by Replace directly to the caller.
-            .Replace("\\", "\\\\", StringComparison.Ordinal)
-            .Replace("|", "\\|", StringComparison.Ordinal)
-            .Replace("\r", "\\r", StringComparison.Ordinal)
-            .Replace("\n", "\\n", StringComparison.Ordinal);
+            .Replace("\\", "\\\\", StringComparison.Ordinal) // Read or invoke the replace member on the value produced above.
+            .Replace("|", "\\|", StringComparison.Ordinal) // Read or invoke the replace member on the value produced above.
+            .Replace("\r", "\\r", StringComparison.Ordinal) // Read or invoke the replace member on the value produced above.
+            .Replace("\n", "\\n", StringComparison.Ordinal); // Read or invoke the replace member on the value produced above.
     } // End EscapeValue after resolving its result or failure path.
 } // End the fixture scope for V1PublicApiSurface.

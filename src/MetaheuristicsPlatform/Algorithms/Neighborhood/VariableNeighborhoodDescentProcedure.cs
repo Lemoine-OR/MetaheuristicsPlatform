@@ -11,8 +11,8 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
     ILocalSearchProcedure<TSolution> // Provide the ILocalSearchProcedure<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentProcedure within this type.
-    private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods;
-    private readonly int _maximumNeighborhoodRestarts;
+    private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods; // Keep the neighborhoods as state owned by this type.
+    private readonly int _maximumNeighborhoodRestarts; // Keep the maximum neighborhood restarts as state owned by this type.
 
     /// <summary>Creates an ordered VND procedure.</summary>
     public VariableNeighborhoodDescentProcedure( // Creates an ordered VND procedure.
@@ -91,7 +91,7 @@ public sealed class VariableNeighborhoodDescentProcedure<TSolution> :
 
             if (context.Problem.Sense.IsBetter(currentFitness, beforeFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Enter the replacement path only for a better objective under the configured sense.
-                restarts++;
+                restarts++; // Advance the restarts after processing the current value.
 
                 if (restarts >= _maximumNeighborhoodRestarts) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Resolve this case immediately instead of running the rest of the operation.

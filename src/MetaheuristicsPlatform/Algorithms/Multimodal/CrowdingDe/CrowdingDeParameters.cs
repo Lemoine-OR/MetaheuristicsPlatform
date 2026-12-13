@@ -28,8 +28,8 @@ public sealed class CrowdingDeParameters : IMetaheuristicParameters
         if (!double.IsFinite(DifferentialWeight) || DifferentialWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(DifferentialWeight)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            CrossoverProbability < 0.0 ||
-            CrossoverProbability > 1.0)
+            CrossoverProbability < 0.0 || // Include this endpoint in the check that crossover probability stays in the unit interval.
+            CrossoverProbability > 1.0) // Include this endpoint in the check that crossover probability stays in the unit interval.
             throw new ArgumentOutOfRangeException(nameof(CrossoverProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(NicheRadius) || NicheRadius <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(NicheRadius)); // Stop this path and report the exception instead of returning a partial result.

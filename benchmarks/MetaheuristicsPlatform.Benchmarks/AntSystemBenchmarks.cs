@@ -51,7 +51,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
 
         public bool MoveNext(out int component)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
 
             if (_index <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
@@ -74,7 +74,7 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            solution >= 100;
+            solution >= 100; // Produce the result of IsComplete from this expression.
 
         public CandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -85,13 +85,13 @@ public class AntSystemBenchmarks // Keep the benchmark operation with the reusab
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            ((solution % 32) * 10) + component;
+            ((solution % 32) * 10) + component; // Produce the result of GetPheromoneKey from this expression.
 
         public double EvaluateHeuristic(
             in int solution, // Read the integer fixture state without replacing it.
             in int component, // Receive the component through the int contract.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            component;
+            component; // Produce the result of EvaluateHeuristic from this expression.
 
         public void ApplyComponent(
             ref int solution, // Permit the fixture operation to update the integer solution in place.

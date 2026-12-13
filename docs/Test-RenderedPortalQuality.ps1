@@ -13,7 +13,7 @@ function Read-Utf8Path([string]$Path) { # Keep the work and temporary values for
     } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $Path,
+        $Path, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return control to the caller after Read-Utf8Path completes.
 
@@ -22,16 +22,16 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
     $text = Read-Utf8Path $path # Retain the text for rendering or validation.
 
     $section = [regex]::Match( # Set the section for the operations that follow.
-        $text,
-        '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
+        $text, # Pass this argument to Match as part of the current transformation.
+        '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)') # Pass this argument to Match as part of the current transformation.
 
     if (-not $section.Success) { # Check the stated validation precondition.
         throw "Rendered portal quality: '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     $code = [regex]::Match( # Set the code for the operations that follow.
-        $section.Groups["body"].Value,
-        '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
+        $section.Groups["body"].Value, # Pass this argument to Match as part of the current transformation.
+        '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$') # Pass this argument to Match as part of the current transformation.
 
     if (-not $code.Success) { # Check the stated validation precondition.
         throw "Rendered portal quality: '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
@@ -46,8 +46,8 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
 
     $explicit = # Set the explicit for the operations that follow.
         [regex]::Match( # Compute the value assigned to the explicit.
-            $text,
-            '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
+            $text, # Pass this argument to Match as part of the current transformation.
+            '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b') # Pass this argument to Match as part of the current transformation.
 
     if ($explicit.Success) { # Apply this part of the workflow only when its input or state condition holds.
         return $explicit.Groups["id"].Value + ".html" # Return the stated value or end the helper on this control path.
@@ -89,12 +89,12 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
     $expectedProblem = # Set the expected problem for the operations that follow.
         '<div class="math">\[' + # Compute the value assigned to the expected problem.
         [System.Net.WebUtility]::HtmlEncode([string]$algorithm.problem) + # Run the HtmlEncode operation using the supplied arguments.
-        '\]</div>'
+        '\]</div>' # Add this contribution to the accumulated value or output.
 
     $expectedUpdate = # Set the expected update for the operations that follow.
         '<div class="math">\[' + # Compute the value assigned to the expected update.
         [System.Net.WebUtility]::HtmlEncode([string]$algorithm.update) + # Run the HtmlEncode operation using the supplied arguments.
-        '\]</div>'
+        '\]</div>' # Add this contribution to the accumulated value or output.
 
     if (-not $html.Contains($expectedProblem)) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: '$($algorithm.id)' problem formula does not match the catalog." # Report the missing marker so the affected input can be identified.
@@ -106,8 +106,8 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
 
     $blocks = # Set the blocks for the operations that follow.
         [regex]::Matches( # Compute the value assigned to the blocks.
-            $html,
-            '(?s)<div class="math">(?<math>.*?)</div>')
+            $html, # Pass this argument to Matches as part of the current transformation.
+            '(?s)<div class="math">(?<math>.*?)</div>') # Pass this argument to Matches as part of the current transformation.
 
     if ($blocks.Count -ne 2) { # Check the number of matching entries before using the result.
         throw "Rendered portal quality: '$($algorithm.id)' must contain exactly two primary math blocks." # Fail when the result count does not meet the contract.
@@ -149,7 +149,7 @@ foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm
         '../api/' + $doxygenFile # Compute the value assigned to the expected href.
 
     if (-not $html.Contains('class="science-link"') -or
-        -not $html.Contains('href="' + $expectedHref + '"')) {
+        -not $html.Contains('href="' + $expectedHref + '"')) { # Allow this alternative to satisfy the check.
         throw "Rendered portal quality: '$($algorithm.id)' is missing its canonical scientific-documentation link." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
@@ -227,8 +227,8 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
             "math" {
                 $expected = # Set the expected for the operations that follow.
                     '<div class="math">\[' + # Compute the value assigned to the expected.
-                    $encoded +
-                    '\]</div>'
+                    $encoded + # Add this contribution to the accumulated value or output.
+                    '\]</div>' # Add this contribution to the accumulated value or output.
 
                 if (-not $componentHtml.Contains($expected)) { # Check that this source or generated artifact contains the required marker.
                     throw "Rendered portal quality: component '$($entry.id)' math formula is not rendered as display mathematics." # Report the missing marker so the affected input can be identified.
@@ -239,14 +239,14 @@ foreach ($check in $componentChecks) { # Handle each entry in the supplied colle
 
             "prose" {
                 if (-not $componentHtml.Contains('<div class="formula-note">') -or
-                    -not $componentHtml.Contains($encoded)) {
+                    -not $componentHtml.Contains($encoded)) { # Allow this alternative to satisfy the check.
                     throw "Rendered portal quality: component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
                 } # Continue only after the expected content has been found.
 
                 $mathWrapped = # Set the math wrapped for the operations that follow.
                     '<div class="math">\[' + # Compute the value assigned to the math wrapped.
-                    $encoded +
-                    '\]</div>'
+                    $encoded + # Add this contribution to the accumulated value or output.
+                    '\]</div>' # Add this contribution to the accumulated value or output.
 
                 if ($componentHtml.Contains($mathWrapped)) { # Check that this source or generated artifact contains the required marker.
                     throw "Rendered portal quality: prose component '$($entry.id)' is incorrectly wrapped in MathJax." # Report the missing marker so the affected input can be identified.
@@ -277,10 +277,10 @@ if (-not (Test-Path -LiteralPath $thresholdAcceptingDoxygen)) { # Check that the
     throw "Rendered portal quality: canonical Threshold Accepting schedule Doxygen page is missing." # Report the missing path as a validation failure.
 } # Continue only after the required path has been found.
 foreach ($dueckAlgorithm in @(
-    "great-deluge-dueck-1993",
-    "record-to-record-travel-dueck-1993",
-    "late-acceptance-hill-climbing-burke-bykov-2017",
-    "demon-based-acceptance-talbi-2009"
+    "great-deluge-dueck-1993", # Keep this text entry in the order expected by its consumer.
+    "record-to-record-travel-dueck-1993", # Keep this text entry in the order expected by its consumer.
+    "late-acceptance-hill-climbing-burke-bykov-2017", # Keep this text entry in the order expected by its consumer.
+    "demon-based-acceptance-talbi-2009" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $dueckPortal = # Set the dueck portal for the operations that follow.
         Read-Utf8Path (Join-Path $Site ("algorithms\" + $dueckAlgorithm + ".html")) # Compute the value assigned to the dueck portal.
@@ -314,8 +314,8 @@ foreach ($entry in @($pathRelinkingCatalog.implemented)) { # Process the current
 
     $expected = # Set the expected for the operations that follow.
         '<div class="math">\[' + # Compute the value assigned to the expected.
-        $encoded +
-        '\]</div>'
+        $encoded + # Add this contribution to the accumulated value or output.
+        '\]</div>' # Add this contribution to the accumulated value or output.
 
     if (-not $pathRelinkingHtml.Contains($expected)) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: Path Relinking component '$($entry.id)' math formula is not rendered as display mathematics." # Report the missing marker so the affected input can be identified.
@@ -329,14 +329,14 @@ foreach ($entry in @($pathRelinkingCatalog.reviewedDeferred)) { # Process the cu
         [System.Net.WebUtility]::HtmlEncode([string]$entry.formula) # Compute the value assigned to the encoded.
 
     if (-not $pathRelinkingHtml.Contains('<div class="formula-note">') -or
-        -not $pathRelinkingHtml.Contains($encoded)) {
+        -not $pathRelinkingHtml.Contains($encoded)) { # Allow this alternative to satisfy the check.
         throw "Rendered portal quality: Path Relinking component '$($entry.id)' prose model is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
     $mathWrapped = # Set the math wrapped for the operations that follow.
         '<div class="math">\[' + # Compute the value assigned to the math wrapped.
-        $encoded +
-        '\]</div>'
+        $encoded + # Add this contribution to the accumulated value or output.
+        '\]</div>' # Add this contribution to the accumulated value or output.
 
     if ($pathRelinkingHtml.Contains($mathWrapped)) { # Check that this source or generated artifact contains the required marker.
         throw "Rendered portal quality: Path Relinking prose component '$($entry.id)' is incorrectly wrapped in MathJax." # Report the missing marker so the affected input can be identified.
@@ -390,10 +390,10 @@ if (-not (Test-Path -LiteralPath $pathRelinkingDoxygen)) { # Check that the requ
 } # Continue only after the required path has been found.
 $apiHtmlFiles = # Collect the api html files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Site "api") <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> `
             -Filter "*.html" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
@@ -402,14 +402,14 @@ $mathJaxApiPages = 0 # Set the math jax api pages for the operations that follow
 foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collection before moving to the next one.
     $apiHtml = # Retain the api html for rendering or validation.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $apiPage.FullName,
+            $apiPage.FullName, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $mathJaxScriptMatches = # Set the math jax script matches for the operations that follow.
         [regex]::Matches( # Compute the value assigned to the math jax script matches.
-            $apiHtml,
+            $apiHtml, # Pass this argument to Matches as part of the current transformation.
             '<script\b[^>]*\bsrc=["''](?<src>[^"'']*mathjax[^"'']*)["''][^>]*>', # Supply this markup fragment to the generated document.
-            [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+            [System.Text.RegularExpressions.RegexOptions]::IgnoreCase) # Pass this argument to Matches as part of the current transformation.
 
     if ($mathJaxScriptMatches.Count -gt 0) { # Choose this path based on the number of matches.
         $mathJaxApiPages++
@@ -421,7 +421,7 @@ foreach ($apiPage in $apiHtmlFiles) { # Handle each entry in the supplied collec
         foreach ($scriptMatch in $mathJaxScriptMatches) { # Handle each entry in the supplied collection before moving to the next one.
             $src = # Set the src for the operations that follow.
                 [System.Net.WebUtility]::HtmlDecode( # Compute the value assigned to the src.
-                    $scriptMatch.Groups["src"].Value)
+                    $scriptMatch.Groups["src"].Value) # Pass this argument to HtmlDecode as part of the current transformation.
 
             $observedSources.Add($src) # Add the prepared entry to the accumulated results.
 

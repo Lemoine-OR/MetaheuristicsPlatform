@@ -5,8 +5,8 @@ namespace MetaheuristicsPlatform.Evaluation.Delegates; // Keep the following typ
 public sealed class DelegateSolutionRepair<TSolution> :
     ISolutionRepair<TSolution> // Provide the ISolutionRepair<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateSolutionRepair within this type.
-    private readonly SolutionMutationDelegate<TSolution>? _byValueRepair;
-    private readonly RefSolutionMutationDelegate<TSolution>? _byRefRepair;
+    private readonly SolutionMutationDelegate<TSolution>? _byValueRepair; // Keep the by value repair as state owned by this type.
+    private readonly RefSolutionMutationDelegate<TSolution>? _byRefRepair; // Keep the by ref repair as state owned by this type.
 
     /// <summary>
     /// Compatibility constructor for mutable reference-type solutions.

@@ -92,13 +92,13 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                             new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                    DeExecutionMode.Sequential
+                                    DeExecutionMode.Sequential // Use this value for the mode update.
                             }, // Finish setting the selected fields before passing the constructed object onward.
                         EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                    EvaluationExecutionMode.Sequential
+                                    EvaluationExecutionMode.Sequential // Use this value for the mode update.
                             } // Finish setting the selected fields before passing the constructed object onward.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -107,7 +107,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
                     { // Supply the configuration values before the constructed object is used.
                         Seed = seed, // Fix the random stream for repeatable execution of this fixture.
                         RandomSourceFactory = // Set the constructed object's random source factory before using it.
-                            Xoshiro256StarStarRandomSourceFactory.Instance
+                            Xoshiro256StarStarRandomSourceFactory.Instance // Use this value for the random source factory update.
                     }, // Keep the completed fixture settings together as one input.
                     cancellationToken: // Pass the cancellation source explicitly so the run can be interrupted.
                         TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.
@@ -123,7 +123,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         var descriptor = // Keep the descriptor local to the operation that uses it below.
             new JadeOptimizer() // Read the current descriptor into the local descriptor.
-                .Descriptor;
+                .Descriptor; // Read or invoke the descriptor member on the value produced above.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "JADE", // Supply the expected value from the fixture's contract.
@@ -202,7 +202,7 @@ public sealed class JadeOptimizerTests // Group the scenarios that exercise this
              target < populationSize; // Keep this pass within the range ending at populationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            problem.SearchSpace.Sample(
+            problem.SearchSpace.Sample( // Perform the sample operation before continuing with this path.
                 streams.Get(target), // Use the value computed by Get as an input to Sample.
                 candidate); // Use the candidate solution when determining the next selection.
 

@@ -28,7 +28,7 @@ foreach ($requiredPath in @(
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath, # Supply the path to the catalog used by this check.
-        [System.Text.Encoding]::UTF8) |
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
@@ -61,18 +61,18 @@ $page = # Hold the rendered page text for the checks or updates below.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $page.Contains("10.1016/j.advengsoft.2013.12.007") -or
-    -not $page.Contains("grey-wolf-optimizer-mirjalili-mirjalili-lewis-2014") -or
-    -not $page.Contains("### Update equations / iterations")) {
+    -not $page.Contains("grey-wolf-optimizer-mirjalili-mirjalili-lewis-2014") -or # Allow this alternative to satisfy the check.
+    -not $page.Contains("### Update equations / iterations")) { # Allow this alternative to satisfy the check.
     throw "Scientific contract page lacks structured identity/equation sections." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 $source = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $sourcePath,
+        $sourcePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $source.Contains("MetaheuristicAlgorithmIds.GreyWolfOptimizer") -or
-    -not $source.Contains("GreyWolfOptimizerReferences")) {
+    -not $source.Contains("GreyWolfOptimizerReferences")) { # Allow this alternative to satisfy the check.
     throw "Scientific contract source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 

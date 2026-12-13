@@ -16,7 +16,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
         OptimizationSense sense, // Direction in which objective values are compared.
         double candidate, // Candidate considered by the operation.
         double reference) => // The reference objective in the comparison.
-        sense switch
+        sense switch // Produce the result of IsBetter from this expression.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => // Resolve the result for this explicit selection case.
                 candidate < reference,
@@ -37,7 +37,7 @@ public static class TrajectoryObjectiveComparison // Compares trajectory objecti
     public static bool IsEqual(
         double candidate, // Candidate considered by the operation.
         double reference) => // The reference objective in the comparison.
-        candidate == reference;
+        candidate == reference; // Produce the result of IsEqual from this expression.
 
     /// <summary>
     /// Returns the non-negative objective degradation of a candidate relative to

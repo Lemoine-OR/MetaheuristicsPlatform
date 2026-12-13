@@ -16,19 +16,19 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
             new ConstantInitial(), // Construct the value consumed as input 1 to the enclosing constructor.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                     "destroy-a", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     new SyntheticDestroy(0)), // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
-                new AdaptiveLargeNeighborhoodDestroyOperator<int,int>(
+                new AdaptiveLargeNeighborhoodDestroyOperator<int,int>( // Set entry 1 in the ordered data supplied by this initializer.
                     "destroy-b", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
                     new SyntheticDestroy(2)) // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodDestroyOperator<int,int>.
             }, // Complete the ordered fixture data before the next operation.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
+                new AdaptiveLargeNeighborhoodRepairOperator<int,int>( // Set entry 0 in the ordered data supplied by this initializer.
                     "repair-a", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     new SyntheticRepair(0)), // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
-                new AdaptiveLargeNeighborhoodRepairOperator<int,int>(
+                new AdaptiveLargeNeighborhoodRepairOperator<int,int>( // Set entry 1 in the ordered data supplied by this initializer.
                     "repair-b", // Supply this fixed value at argument 1 of AdaptiveLargeNeighborhoodRepairOperator<int,int>.
                     new SyntheticRepair(1)) // Construct the value consumed as input 2 to AdaptiveLargeNeighborhoodRepairOperator<int,int>.
             }, // Complete the ordered fixture data before the next operation.
@@ -68,7 +68,7 @@ public class AdaptiveLargeNeighborhoodSearchBenchmarks // Keep the benchmark ope
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            1000;
+            1000; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitial.
 
     private sealed class SyntheticDestroy :

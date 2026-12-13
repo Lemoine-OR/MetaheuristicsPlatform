@@ -28,20 +28,20 @@ public sealed class ParticleSwarmOptimizer :
             Name = "Particle Swarm Optimization", // Set the constructed object's name before using it.
             Acronym = "PSO", // Set the constructed object's acronym before using it.
             SolutionModel = // Set the constructed object's solution model before using it.
-                MetaheuristicSolutionModel.Population,
+                MetaheuristicSolutionModel.Population, // Use this value for the solution model update.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.SwarmIntelligence,
+                MetaheuristicFamily.SwarmIntelligence, // Use this value for the families update.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.Swarm | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
-                SearchSpaceKind.Continuous,
+                SearchSpaceKind.Continuous, // Use this value for the search spaces update.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = new[] // Set the constructed object's references before using it.
             { // List the values in the order expected by the receiving operation.
-                PsoSocialReferences.KennedyEberhart1995,
-                PsoSocialReferences.ClercKennedy2002,
-                PsoSocialReferences.MendesKennedyNeves2004
+                PsoSocialReferences.KennedyEberhart1995, // Set entry 0 in the ordered data supplied by this initializer.
+                PsoSocialReferences.ClercKennedy2002, // Set entry 1 in the ordered data supplied by this initializer.
+                PsoSocialReferences.MendesKennedyNeves2004 // Set entry 2 in the ordered data supplied by this initializer.
             } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -86,7 +86,7 @@ public sealed class ParticleSwarmOptimizer :
         OptimizationOptions runtimeOptions = // Keep the runtime options local to the operation that uses it below.
             options ?? new OptimizationOptions(); // Provide the initial value for the runtime options.
 
-        runtimeOptions.Validate();
+        runtimeOptions.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         int swarmSize = // Keep the swarm size local to the operation that uses it below.
             parameters.SwarmSize; // Read the current swarm size into the local swarm size.
@@ -145,7 +145,7 @@ public sealed class ParticleSwarmOptimizer :
                 parameters, // Capture the method-specific settings in the state snapshot.
                 dimension); // Capture the number of decision coordinates in the state snapshot.
 
-        context.Start(algorithmState);
+        context.Start(algorithmState); // Perform the start operation before continuing with this path.
 
         InitializeSwarm( // Prepare state through InitializeSwarm before consuming it.
             buffers, // Use the search workspace when building the requested state or component.
@@ -154,7 +154,7 @@ public sealed class ParticleSwarmOptimizer :
             randomStreams, // Use the indexed random streams for this run when building the requested state or component.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-        EvaluateAndInitializePersonalBest(
+        EvaluateAndInitializePersonalBest( // Perform the evaluate and initialize personal best operation before continuing with this path.
             continuousProblem, // Supply the problem definition to the evaluation operation.
             parameters, // Supply the method-specific settings to the evaluation operation.
             buffers, // Supply the search workspace to the evaluation operation.
@@ -191,7 +191,7 @@ public sealed class ParticleSwarmOptimizer :
             if (implicitFullyConnectedCanonical) // Use the implicit fully connected canonical flag to select this path.
             { // Keep the work that requires this condition separate from its alternative.
                 socialContext = // Set the social context for later work on this path.
-                    new PsoSocialContext(
+                    new PsoSocialContext( // Use this value for the social context update.
                         buffers.Positions, // Read the positions value for PsoSocialContext.
                         buffers.PersonalBestPositions, // Read the personal best positions value for PsoSocialContext.
                         buffers.PersonalBestFitness, // Read the personal best fitness value for PsoSocialContext.
@@ -201,7 +201,7 @@ public sealed class ParticleSwarmOptimizer :
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                EnsureGraph(
+                EnsureGraph( // Perform the ensure graph operation before continuing with this path.
                     graphHolder, // Supply graphHolder as input 1 to EnsureGraph.
                     parameters.Topology, // Use the configured topology for this operation.
                     buffers, // Pass the search workspace to EnsureGraph.
@@ -210,19 +210,19 @@ public sealed class ParticleSwarmOptimizer :
                     topologyRandom); // Supply topologyRandom as input 6 to EnsureGraph.
 
                 socialContext = // Set the social context for later work on this path.
-                    new PsoSocialContext(
+                    new PsoSocialContext( // Use this value for the social context update.
                         buffers.Positions, // Read the positions value for PsoSocialContext.
                         buffers.PersonalBestPositions, // Read the personal best positions value for PsoSocialContext.
                         buffers.PersonalBestFitness, // Read the personal best fitness value for PsoSocialContext.
                         swarmSize, // Pass the number of particles in the swarm to PsoSocialContext.
                         dimension, // Pass the number of decision coordinates to PsoSocialContext.
-                        graphHolder.Graph!,
+                        graphHolder.Graph!, // Use the value after applying the operation specified for this argument.
                         problem.Sense); // Pass the configured optimization direction to PsoSocialContext.
             } // Finish the alternative path before continuing.
 
             PsoVelocityCoefficients dynamics = // Keep the dynamics local to the operation that uses it below.
                 parameters.VelocityDynamics // Use the result of GetCoefficients as the dynamics for subsequent work.
-                    .GetCoefficients(
+                    .GetCoefficients( // Read or invoke the get coefficients member on the value produced above.
                         context.State.Iteration); // Read the iteration value for GetCoefficients.
 
             if (parameters.InfluencePolicy is
@@ -236,7 +236,7 @@ public sealed class ParticleSwarmOptimizer :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
             } // Rejoin the enclosing operation after handling this condition.
 
-            MovePopulation(
+            MovePopulation( // Perform the move population operation before continuing with this path.
                 buffers, // Pass the search workspace to MovePopulation.
                 socialContext, // Supply socialContext as input 2 to MovePopulation.
                 parameters, // Pass the method-specific settings to MovePopulation.
@@ -248,7 +248,7 @@ public sealed class ParticleSwarmOptimizer :
                 attractionScratch, // Supply attractionScratch as input 9 to MovePopulation.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            EvaluateAndUpdatePersonalBest(
+            EvaluateAndUpdatePersonalBest( // Perform the evaluate and update personal best operation before continuing with this path.
                 continuousProblem, // Supply the problem definition to the evaluation operation.
                 parameters, // Supply the method-specific settings to the evaluation operation.
                 buffers, // Supply the search workspace to the evaluation operation.
@@ -303,7 +303,7 @@ public sealed class ParticleSwarmOptimizer :
         double[] upper = // Compute the upper bound once for the operations that follow.
             searchSpace.UpperBounds.ToArray(); // Compute the upper bound using the operation and inputs below.
 
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             buffers.SwarmSize, // Use buffers's swarm size as an input to ForParticles.
             buffers.Dimension, // Pass the number of decision coordinates to ForParticles.
             parameters.MovementExecution, // Use the configured movement execution for this operation.
@@ -341,7 +341,7 @@ public sealed class ParticleSwarmOptimizer :
                             maxInitialVelocity; // Use the max initial velocity as a factor in the product.
                     } // Finish the current indexed update before advancing d.
                 } // Finish the current indexed update before advancing particle.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // End initialization after setting up the initial search state.
 
@@ -360,7 +360,7 @@ public sealed class ParticleSwarmOptimizer :
                 problem, // Pass the problem definition to ResolveEvaluationCharacteristics.
                 parameters); // Pass the method-specific settings to ResolveEvaluationCharacteristics.
 
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             buffers.SwarmSize, // Use buffers's swarm size as an input to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             characteristics, // Supply characteristics as input 3 to ForCandidates.
@@ -389,7 +389,7 @@ public sealed class ParticleSwarmOptimizer :
                     buffers.PersonalBestFitness[particle] = // Store this step's value in the selected entry of buffers.PersonalBestFitness.
                         fitness;
                 } // Finish the current indexed update before advancing particle.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
@@ -411,7 +411,7 @@ public sealed class ParticleSwarmOptimizer :
         OptimizationSense sense = // Keep the sense local to the operation that uses it below.
             problem.Sense; // Read the current sense into the local sense.
 
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             buffers.SwarmSize, // Use buffers's swarm size as an input to ForCandidates.
             buffers.Dimension, // Pass the number of decision coordinates to ForCandidates.
             characteristics, // Supply characteristics as input 3 to ForCandidates.
@@ -451,7 +451,7 @@ public sealed class ParticleSwarmOptimizer :
                             fitness;
                     } // Keep the improvement update within the successful comparison branch.
                 } // Finish the current indexed update before advancing particle.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 
@@ -467,7 +467,7 @@ public sealed class ParticleSwarmOptimizer :
         return new EvaluationExecutionOptions // Package this path's result using EvaluationExecutionOptions.
         { // Supply the configuration values before the constructed object is used.
             Mode = // Set the constructed object's mode before using it.
-                MetaheuristicsPlatform.Execution.EvaluationExecutionMode.Sequential
+                MetaheuristicsPlatform.Execution.EvaluationExecutionMode.Sequential // Use this value for the mode update.
         }; // Complete the initialized value before exposing it to subsequent work.
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -507,13 +507,13 @@ public sealed class ParticleSwarmOptimizer :
                             particle) // Pass the index of the particle being processed to GetPositionReadOnly.
                         .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-                context.RegisterOwnedExternalEvaluationSnapshot(
+                context.RegisterOwnedExternalEvaluationSnapshot( // Perform the register owned external evaluation snapshot operation before continuing with this path.
                     snapshot, // Supply snapshot as input 1 to RegisterOwnedExternalEvaluationSnapshot.
                     fitness); // Pass the fitness data to RegisterOwnedExternalEvaluationSnapshot.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                context.RegisterExternalEvaluation(
+                context.RegisterExternalEvaluation( // Update run accounting for an objective that was evaluated outside the context's own evaluator.
                     fitness); // Pass the fitness data to RegisterExternalEvaluation.
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing particle.
@@ -560,7 +560,7 @@ public sealed class ParticleSwarmOptimizer :
         double[] attractionScratch, // Receive the attraction scratch through the double[] contract.
         CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
     { // Limit intermediate state for MovePopulation to the current operation.
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             buffers.SwarmSize, // Use buffers's swarm size as an input to ForParticles.
             buffers.Dimension, // Pass the number of decision coordinates to ForParticles.
             parameters.MovementExecution, // Use the configured movement execution for this operation.
@@ -580,7 +580,7 @@ public sealed class ParticleSwarmOptimizer :
                     velocityLimits, // Carry the computed velocity limits into UpdateRange.
                     parameters.BoundaryHandling, // Use the configured boundary handling for this operation.
                     attractionScratch); // Carry the computed attraction scratch into UpdateRange.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Return control to the caller after MovePopulation completes.
 

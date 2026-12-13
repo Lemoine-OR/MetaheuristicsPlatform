@@ -44,7 +44,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
         List<MoCandidate> personalBest = swarm.Select(MultiobjectiveToolkit.Clone).ToList(); // Compute the particle's historical best state once for the operations that follow.
         List<MoCandidate> archive = new(); // Keep the archive local to the operation that uses it below.
         foreach (MoCandidate candidate in swarm) // Process each candidate from the supplied sequence.
-            MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
+            MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Perform the insert grid archive operation before continuing with this path.
         foreach (MoCandidate candidate in swarm) candidate.Velocity = new double[dimension]; // Process each candidate from the supplied sequence.
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
@@ -62,8 +62,8 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                         random.NextDouble() * (leader.Position[coordinate] - swarm[i].Position[coordinate]); // Draw the stochastic input from the current random source.
                     swarm[i].Position[coordinate] += velocity[coordinate]; // Accumulate the contribution in the selected entry of swarm[i].Position.
                 } // Finish the current indexed update before advancing coordinate.
-                Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate);
-                ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace);
+                Mutate(swarm[i].Position, problem.SearchSpace, random, iteration, parameters.MaximumIterations, parameters.MutationRate); // Perform the mutate operation before continuing with this path.
+                ReflectBounds(swarm[i].Position, velocity, problem.SearchSpace); // Perform the reflect bounds operation before continuing with this path.
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate( // Keep the evaluated local to the operation that uses it below.
                     problem, (double[])swarm[i].Position.Clone(), ref evaluations); // Supply the problem definition to the evaluation operation.
                 evaluated.Velocity = velocity; // Update the velocity on the existing instance.
@@ -72,7 +72,7 @@ public sealed class MopsoOptimizer : IMultiobjectiveOptimizer<MopsoParameters>
                     evaluated.Objectives, personalBest[i].Objectives, problem.ObjectiveSenses); // Use evaluated's objectives as an input to Compare.
                 if (comparison < 0 || (comparison == 0 && random.NextDouble() < 0.5)) // Take this branch when any of the stated alternatives holds.
                     personalBest[i] = MultiobjectiveToolkit.Clone(evaluated); // Write the indexed entry from the particle's historical best state into its indexed slot.
-                MultiobjectiveToolkit.InsertGridArchive(
+                MultiobjectiveToolkit.InsertGridArchive( // Perform the insert grid archive operation before continuing with this path.
                     archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Pass the donor or solution archive to InsertGridArchive.
             } // Finish the current indexed update before advancing i.
         } // Finish the current indexed update before advancing iteration.

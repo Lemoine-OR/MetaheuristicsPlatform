@@ -14,10 +14,10 @@ namespace MetaheuristicsPlatform.Algorithms.LargeNeighborhoodSearch; // Keep the
 public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
     IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution,LargeNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for LargeNeighborhoodSearchOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial;
-    private readonly ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> _destroy;
-    private readonly ILargeNeighborhoodRepairOperator<TSolution,TRemoved> _repair;
-    private readonly ILargeNeighborhoodAcceptancePolicy _acceptance;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
+    private readonly ILargeNeighborhoodDestroyOperator<TSolution,TRemoved> _destroy; // Keep the destroy as state owned by this type.
+    private readonly ILargeNeighborhoodRepairOperator<TSolution,TRemoved> _repair; // Keep the repair as state owned by this type.
+    private readonly ILargeNeighborhoodAcceptancePolicy _acceptance; // Keep the acceptance as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -86,8 +86,8 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                LargeNeighborhoodSearchReferences.Shaw1998,
-                LargeNeighborhoodSearchReferences.PisingerRopke2010
+                LargeNeighborhoodSearchReferences.Shaw1998, // Include this entry in the order expected by the collection's consumer.
+                LargeNeighborhoodSearchReferences.PisingerRopke2010 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -148,7 +148,7 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                 acceptedCandidates, // Carry the computed accepted candidates into LargeNeighborhoodSearchState.
                 rejectedCandidates); // Carry the computed rejected candidates into LargeNeighborhoodSearchState.
 
-        context.Start(initialState);
+        context.Start(initialState); // Publish the initial algorithm state before recording search progress.
 
         TSolution current = // Compute the incumbent solution once for the operations that follow.
             _initial.Create( // Compute the incumbent solution using the operation and inputs below.
@@ -203,15 +203,15 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     problem, // Pass the problem definition to Destroy.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            destroyInvocations++;
+            destroyInvocations++; // Advance the destroy invocations after processing the current value.
 
-            _repair.Repair(
+            _repair.Repair( // Perform the repair operation before continuing with this path.
                 ref candidate, // Pass the candidate solution to the update or repair operation.
                 in removed, // Pass removed by read-only reference to Repair.
                 problem, // Pass the problem definition to the update or repair operation.
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
-            repairInvocations++;
+            repairInvocations++; // Advance the repair invocations after processing the current value.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 CreateState( // Use the result of CreateState to refresh the state.
@@ -271,16 +271,16 @@ public sealed class LargeNeighborhoodSearchOptimizer<TSolution,TRemoved> :
                     context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
             { // Keep the work that requires this condition separate from its alternative.
                 current = // Update the incumbent solution for the current search step.
-                    candidate;
+                    candidate; // Use this value for the current update.
 
                 currentObjective = // Update the incumbent objective for the current search step.
-                    candidateObjective;
+                    candidateObjective; // Use this value for the current objective update.
 
-                acceptedCandidates++;
+                acceptedCandidates++; // Advance the accepted candidates after processing the current value.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                rejectedCandidates++;
+                rejectedCandidates++; // Advance the rejected candidates after processing the current value.
             } // Finish the alternative path before continuing.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.

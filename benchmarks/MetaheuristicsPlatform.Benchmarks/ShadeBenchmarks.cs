@@ -21,7 +21,7 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
     public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -55,7 +55,7 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
                     new JadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
-                            PopulationSize
+                            PopulationSize // Use this value for the population size update.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.
@@ -77,9 +77,9 @@ public class ShadeBenchmarks // Keep the benchmark operation with the reusable i
                     new ShadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
-                            PopulationSize,
+                            PopulationSize, // Use this value for the population size update.
                         MemorySize = // Set the constructed object's memory size before using it.
-                            100
+                            100 // Use this value for the memory size update.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.

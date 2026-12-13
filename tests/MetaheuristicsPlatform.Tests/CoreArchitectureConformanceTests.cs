@@ -34,7 +34,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
 
             current -= 1.0; // Deduct this contribution from the incumbent solution.
             context.Evaluate(current); // Evaluate this input using the supplied objective contract.
-            context.CompleteIteration(current);
+            context.CompleteIteration(current); // Perform the complete iteration operation before continuing with this path.
         } // Return to the condition before attempting another pass.
     } // End the scenario after all assertions have been evaluated.
 
@@ -52,9 +52,9 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
 
         double[][] populations = // Keep the populations local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 10.0, 8.0, 12.0 },
-            new[] { 7.0, 6.0, 9.0 },
-            new[] { 5.0, 4.0, 8.0 }
+            new[] { 10.0, 8.0, 12.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 7.0, 6.0, 9.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 5.0, 4.0, 8.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         foreach (double[] population in populations) // Process each population from the supplied sequence.
@@ -64,7 +64,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
                 context.Evaluate(candidate); // Evaluate this input using the supplied objective contract.
             } // Finish the current candidate before advancing the sequence.
 
-            context.CompleteIteration();
+            context.CompleteIteration(); // Perform the complete iteration operation before continuing with this path.
         } // Finish the current population before advancing the sequence.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
@@ -100,7 +100,7 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
             double rightFitness = context.Evaluate(right); // Keep the right fitness local to the operation that uses it below.
 
             current = leftFitness <= rightFitness ? left : right; // Update the incumbent solution for the current search step.
-            context.CompleteIteration(current);
+            context.CompleteIteration(current); // Perform the complete iteration operation before continuing with this path.
         } // Finish the current indexed update before advancing iteration.
 
         StoppingDecision stop = context.EvaluateStopping(); // Check whether the current evaluation counters or state require termination.
@@ -139,6 +139,6 @@ public sealed class CoreArchitectureConformanceTests // Group the scenarios that
     { // Keep scenario setup and checks for ScalarProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(double solution) => solution;
+        public double Evaluate(double solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for ScalarProblem.
 } // End the fixture scope for CoreArchitectureConformanceTests.

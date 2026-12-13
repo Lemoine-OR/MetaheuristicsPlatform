@@ -13,14 +13,14 @@ public sealed class PsoSocialContextTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0, 0.0 },
-            new[] { 1.0 }
+            new[] { 0.0, 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 1.0 } // Set entry 1 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0, 0.0 },
-            new[] { 1.0, 1.0 }
+            new[] { 0.0, 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 1.0, 1.0 } // Set entry 1 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         var topology = // Keep the topology local to the operation that uses it below.
@@ -38,7 +38,7 @@ public sealed class PsoSocialContextTests // Group the scenarios that exercise t
             new PsoSocialContext(
                 positions, // Pass the particle coordinates to PsoSocialContext.
                 personalBest, // Pass the particle's historical best state to PsoSocialContext.
-                new[] { 1.0, 2.0 },
+                new[] { 1.0, 2.0 }, // Supply the ordered entries as one input to the enclosing operation.
                 graph, // Supply graph as input 4 to PsoSocialContext.
                 OptimizationSense.Minimize)); // Read the minimize value for PsoSocialContext.
     } // End the scenario after all assertions have been evaluated.

@@ -16,7 +16,7 @@ namespace MetaheuristicsPlatform.Algorithms.SA; // Keep the following types in t
 public sealed class TsallisStarioloGeneralizedCoolingSchedule :
     ISimulatedAnnealingCoolingSchedule // Provide the ISimulatedAnnealingCoolingSchedule contract through this implementation.
 { // Keep the implementation and owned state for TsallisStarioloGeneralizedCoolingSchedule within this type.
-    private const double LogarithmicLimitTolerance =
+    private const double LogarithmicLimitTolerance = // Keep the logarithmic limit tolerance as state owned by this type.
         1e-10; // Provide the initial value for the logarithmic limit tolerance.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
@@ -35,7 +35,7 @@ public sealed class TsallisStarioloGeneralizedCoolingSchedule :
         } // Keep the validation failure inside the guard condition.
 
         VisitingQ = // Set the visiting q for later work on this path.
-            visitingQ;
+            visitingQ; // Use this value for the visiting q update.
     } // Complete TsallisStarioloGeneralizedCoolingSchedule construction after its initialization steps.
 
     /// <summary>Generalized visiting coefficient used by the cooling law.</summary>

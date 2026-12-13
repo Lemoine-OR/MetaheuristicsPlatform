@@ -15,34 +15,34 @@ if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path 
 
 $readme = # Set the readme for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $readmePath,
+        $readmePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 # Aggregate algorithm counts intentionally belong to Test-ReadmeQuality.ps1 and are not historical markers.
 $requiredMarkers = @( # Collect the required markers for the next processing step.
-    "public algorithms",
+    "public algorithms", # Keep this text entry in the order expected by its consumer.
     "### Swarm intelligence", # Use this heading to identify and organize the associated documentation section.
     "### Evolutionary methods", # Use this heading to identify and organize the associated documentation section.
     "### Trajectory-based methods", # Use this heading to identify and organize the associated documentation section.
     "### Constructive methods", # Use this heading to identify and organize the associated documentation section.
     "### Hybrid / memetic methods", # Use this heading to identify and organize the associated documentation section.
-    "grasp-feo-resende-1995",
-    "reactive-grasp-prais-ribeiro-2000",
-    "GRASP with Path Relinking",
-    "7 executable strategies",
-    "generational Evolutionary Path Relinking",
-    "Memetic Algorithm - Moscato",
-    "memetic-algorithm-moscato-1989",
-    "Scatter Search",
-    "scatter-search-marti-laguna-glover-2006",
-    "iterated-greedy-ruiz-stutzle-2007",
-    "Advanced Iterated Greedy Strategies",
+    "grasp-feo-resende-1995", # Keep this text entry in the order expected by its consumer.
+    "reactive-grasp-prais-ribeiro-2000", # Keep this text entry in the order expected by its consumer.
+    "GRASP with Path Relinking", # Keep this text entry in the order expected by its consumer.
+    "7 executable strategies", # Keep this text entry in the order expected by its consumer.
+    "generational Evolutionary Path Relinking", # Keep this text entry in the order expected by its consumer.
+    "Memetic Algorithm - Moscato", # Keep this text entry in the order expected by its consumer.
+    "memetic-algorithm-moscato-1989", # Keep this text entry in the order expected by its consumer.
+    "Scatter Search", # Keep this text entry in the order expected by its consumer.
+    "scatter-search-marti-laguna-glover-2006", # Keep this text entry in the order expected by its consumer.
+    "iterated-greedy-ruiz-stutzle-2007", # Keep this text entry in the order expected by its consumer.
+    "Advanced Iterated Greedy Strategies", # Keep this text entry in the order expected by its consumer.
     "components/advanced-iterated-greedy-strategies.html", # Identify the source or generated artifact consumed by this operation.
-    "ig.*",
-    "threshold-accepting-dueck-scheuer-1990",
+    "ig.*", # Keep this text entry in the order expected by its consumer.
+    "threshold-accepting-dueck-scheuer-1990", # Keep this text entry in the order expected by its consumer.
     "components/threshold-accepting-schedules.html", # Identify the source or generated artifact consumed by this operation.
     "## Scientific components", # Use this heading to identify and organize the associated documentation section.
-    "PSO Communication Topology Catalog",
+    "PSO Communication Topology Catalog", # Keep this text entry in the order expected by its consumer.
     "components/pso-communication-topologies.html", # Identify the source or generated artifact consumed by this operation.
     "components/simulated-annealing-cooling-schedules.html", # Identify the source or generated artifact consumed by this operation.
     "components/acceptance-based-trajectory-methods.html", # Identify the source or generated artifact consumed by this operation.
@@ -79,8 +79,8 @@ function Get-FrozenReadmeAggregateCounts(
 
     $readmeBlocks = # Set the readme blocks for the operations that follow.
         [regex]::Matches( # Compute the value assigned to the readme blocks.
-            $ValidatorText,
-            $readmeAssertionPattern)
+            $ValidatorText, # Pass this argument to Matches as part of the current transformation.
+            $readmeAssertionPattern) # Pass this argument to Matches as part of the current transformation.
 
     foreach ($readmeBlock in $readmeBlocks) { # Handle each entry in the supplied collection before moving to the next one.
         $markers = # Collect the markers for the next processing step.
@@ -88,13 +88,13 @@ function Get-FrozenReadmeAggregateCounts(
 
         $countMatches = # Set the count matches for the operations that follow.
             [regex]::Matches( # Compute the value assigned to the count matches.
-                $markers,
-                $aggregateCountPattern,
-                [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+                $markers, # Pass this argument to Matches as part of the current transformation.
+                $aggregateCountPattern, # Pass this argument to Matches as part of the current transformation.
+                [System.Text.RegularExpressions.RegexOptions]::IgnoreCase) # Pass this argument to Matches as part of the current transformation.
 
         foreach ($countMatch in $countMatches) { # Handle each entry in the supplied collection before moving to the next one.
             $found.Add( # Add the prepared entry to the accumulated results.
-                [string]$countMatch.Value)
+                [string]$countMatch.Value) # Pass this argument to Add as part of the current transformation.
         } # Finish the per-entry work before advancing the enumeration.
     } # Finish the per-entry work before advancing the enumeration.
 
@@ -105,8 +105,8 @@ function Get-FrozenReadmeAggregateCounts(
 # confused with a literal count required from README.md.
 $validGuardFixture = # Set the valid guard fixture for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        'if ($algorithms.Count -lt 20) { throw "expected at least 20 public algorithms." }',
-        'Require-Contains "README.md" @("grasp-feo-resende-1995")'
+        'if ($algorithms.Count -lt 20) { throw "expected at least 20 public algorithms." }', # Keep this text entry in the order expected by its consumer.
+        'Require-Contains "README.md" @("grasp-feo-resende-1995")' # Keep this text entry in the order expected by its consumer.
     ) -join [Environment]::NewLine
 
 if (@(Get-FrozenReadmeAggregateCounts $validGuardFixture).Count -ne 0) { # Check the number of matching entries before using the result.
@@ -115,8 +115,8 @@ if (@(Get-FrozenReadmeAggregateCounts $validGuardFixture).Count -ne 0) { # Check
 
 $invalidGuardFixtures = # Set the invalid guard fixtures for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        'Require-Contains "README.md" @("19 trajectory methods","iterated-greedy-ruiz-stutzle-2007")',
-        'C "README.md" @("19 trajectory methods","great-deluge-dueck-1993")'
+        'Require-Contains "README.md" @("19 trajectory methods","iterated-greedy-ruiz-stutzle-2007")', # Keep this text entry in the order expected by its consumer.
+        'C "README.md" @("19 trajectory methods","great-deluge-dueck-1993")' # Keep this text entry in the order expected by its consumer.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($invalidGuardFixture in $invalidGuardFixtures) { # Handle each entry in the supplied collection before moving to the next one.
@@ -124,28 +124,28 @@ foreach ($invalidGuardFixture in $invalidGuardFixtures) { # Handle each entry in
         @(Get-FrozenReadmeAggregateCounts $invalidGuardFixture) # Compute the value assigned to the fixture matches.
 
     if ($fixtureMatches.Count -ne 1 -or
-        [string]$fixtureMatches[0] -ne "19 trajectory methods") {
+        [string]$fixtureMatches[0] -ne "19 trajectory methods") { # Allow this alternative to satisfy the check.
         throw "README historical compatibility self-test: frozen README aggregate count was not detected." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
 $algorithmValidators = # Set the algorithm validators for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Root "docs") <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
             -File # Consider only regular files in this enumeration.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($validator in $algorithmValidators) { # Handle each entry in the supplied collection before moving to the next one.
     if ($validator.Name -eq "Test-ReadmeQuality.ps1" -or
-        $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") {
+        $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") { # Allow this alternative to satisfy the check.
         continue
     } # Return to the common path after the condition-dependent work.
 
     $validatorText = # Retain the validator text for rendering or validation.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $validator.FullName,
+            $validator.FullName, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $frozenCounts = # Set the frozen counts for the operations that follow.
@@ -171,8 +171,8 @@ function Get-FrozenPublicCatalogExactCounts(
 
     return @( # Return the stated value or end the helper on this control path.
         [regex]::Matches( # Run the Matches operation using the supplied arguments.
-            $ValidatorText,
-            $pattern) |
+            $ValidatorText, # Pass this argument to Matches as part of the current transformation.
+            $pattern) | # Pass this argument to Matches as part of the current transformation.
         ForEach-Object { # Apply the following mapping to each pipeline input.
             [string]$_.Value
         }
@@ -195,15 +195,15 @@ if (@(Get-FrozenPublicCatalogExactCounts $invalidPublicCatalogGuardFixture).Coun
 
 foreach ($validator in $algorithmValidators) { # Handle each entry in the supplied collection before moving to the next one.
     if ($validator.Name -eq "Test-DocumentationParity.ps1" -or
-        $validator.Name -eq "Test-ReadmeQuality.ps1" -or
-        $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") {
+        $validator.Name -eq "Test-ReadmeQuality.ps1" -or # Allow this alternative to satisfy the check.
+        $validator.Name -eq "Test-ReadmeHistoricalCompatibility.ps1") { # Allow this alternative to satisfy the check.
 
         continue
     } # Return to the common path after the condition-dependent work.
 
     $validatorText = # Retain the validator text for rendering or validation.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $validator.FullName,
+            $validator.FullName, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     $frozenPublicCounts = # Set the frozen public counts for the operations that follow.
@@ -212,19 +212,19 @@ foreach ($validator in $algorithmValidators) { # Handle each entry in the suppli
     foreach ($frozenPublicCount in $frozenPublicCounts) { # Handle each entry in the supplied collection before moving to the next one.
         throw (
             "Historical validator forward compatibility: algorithm/component validator " +
-            "'$($validator.Name)' freezes the repository-wide public algorithm catalog " +
-            "with '$frozenPublicCount'. Use a historical lower bound plus method-specific " +
-            "identity/component invariants instead.")
+            "'$($validator.Name)' freezes the repository-wide public algorithm catalog " + # Add this contribution to the accumulated value or output.
+            "with '$frozenPublicCount'. Use a historical lower bound plus method-specific " + # Add this contribution to the accumulated value or output.
+            "identity/component invariants instead.") # Add this contribution to the accumulated value or output.
     } # Finish the per-entry work before advancing the enumeration.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Historical-validator public-catalog forward compatibility passed: exact historical global counts are forbidden outside current-product parity/quality validators." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Historical-validator public-catalog forward compatibility passed: exact historical global counts are forbidden outside current-product parity/quality validators." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Historical-validator README aggregate-count isolation passed: catalog lower bounds are allowed; frozen README counts are forbidden." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Historical-validator README aggregate-count isolation passed: catalog lower bounds are allowed; frozen README counts are forbidden." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "README historical compatibility passed: legacy validator markers preserved inside the redesigned public README." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "README historical compatibility passed: legacy validator markers preserved inside the redesigned public README." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

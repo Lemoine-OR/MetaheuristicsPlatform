@@ -15,7 +15,7 @@ public interface INeighborhoodSearchInitialSolutionGenerator<TSolution>
 public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution> :
     INeighborhoodSearchInitialSolutionGenerator<TSolution> // Provide the INeighborhoodSearchInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateNeighborhoodSearchInitialSolutionGenerator within this type.
-    private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory;
+    private readonly Func<IOptimizationProblem<TSolution>, IRandomSource, TSolution> _factory; // Keep the factory as state owned by this type.
 
     /// <summary>Creates a delegate-backed generator.</summary>
     public DelegateNeighborhoodSearchInitialSolutionGenerator( // Creates a delegate-backed generator.
@@ -26,7 +26,7 @@ public sealed class DelegateNeighborhoodSearchInitialSolutionGenerator<TSolution
 
     /// <inheritdoc />
     public TSolution Create(IOptimizationProblem<TSolution> problem, IRandomSource random) => // Construct the  consumed by the caller.
-        _factory(problem, random);
+        _factory(problem, random); // Produce the result of Create from this expression.
 } // End the scope of the members that make up DelegateNeighborhoodSearchInitialSolutionGenerator.
 
 /// <summary>Search policy used inside move-based local search.</summary>
@@ -77,7 +77,7 @@ public delegate void SolutionPerturbationDelegate<TSolution>(
 /// <summary>Delegate-backed solution perturbation.</summary>
 public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbation<TSolution>
 { // Keep the implementation and owned state for DelegateSolutionPerturbation within this type.
-    private readonly SolutionPerturbationDelegate<TSolution> _perturbation;
+    private readonly SolutionPerturbationDelegate<TSolution> _perturbation; // Keep the perturbation as state owned by this type.
 
     /// <summary>Creates a delegate-backed perturbation.</summary>
     public DelegateSolutionPerturbation(SolutionPerturbationDelegate<TSolution> perturbation) // Creates a delegate-backed perturbation.
@@ -90,7 +90,7 @@ public sealed class DelegateSolutionPerturbation<TSolution> : ISolutionPerturbat
         ref TSolution solution, // Allow this operation to update the caller's incumbent solution reference or value.
         IOptimizationProblem<TSolution> problem, // Use the problem definition supplied by the caller.
         IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-        _perturbation(ref solution, problem, random);
+        _perturbation(ref solution, problem, random); // Produce the result of Perturb from this expression.
 } // End the scope of the members that make up DelegateSolutionPerturbation.
 
 /// <summary>Result returned by a reusable local-search procedure.</summary>

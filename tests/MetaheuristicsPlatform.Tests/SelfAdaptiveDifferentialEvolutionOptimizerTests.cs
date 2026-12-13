@@ -71,13 +71,13 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
                             new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                    DeExecutionMode.Sequential
+                                    DeExecutionMode.Sequential // Use this value for the mode update.
                             }, // Finish setting the selected fields before passing the constructed object onward.
                         EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                             { // Supply the configuration values before the constructed object is used.
                                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                    EvaluationExecutionMode.Sequential
+                                    EvaluationExecutionMode.Sequential // Use this value for the mode update.
                             } // Finish setting the selected fields before passing the constructed object onward.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
@@ -99,7 +99,7 @@ public sealed class SelfAdaptiveDifferentialEvolutionOptimizerTests // Group the
     { // Set up the input and exercise the contract under test.
         var descriptor = // Keep the descriptor local to the operation that uses it below.
             new SelfAdaptiveDifferentialEvolutionOptimizer() // Read the current descriptor into the local descriptor.
-                .Descriptor;
+                .Descriptor; // Read or invoke the descriptor member on the value produced above.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             "jDE", // Supply the expected value from the fixture's contract.

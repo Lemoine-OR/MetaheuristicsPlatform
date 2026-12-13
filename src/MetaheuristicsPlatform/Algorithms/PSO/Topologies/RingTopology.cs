@@ -39,8 +39,8 @@ public sealed class RingTopology : IPsoTopology
         IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            PsoTopologyReferences.KennedyMendes2002,
-            PsoTopologyReferences.MendesKennedyNeves2004
+            PsoTopologyReferences.KennedyMendes2002, // Set entry 0 in the ordered data supplied by this initializer.
+            PsoTopologyReferences.MendesKennedyNeves2004 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -59,12 +59,12 @@ public sealed class RingTopology : IPsoTopology
         { // Process the current item selected by the i index.
             for (int d = 1; d <= Radius; d++) // Process the indexed range using d to select the current entry.
             { // Process the current item selected by the d index.
-                builder.AddEdge(i, Mod(i - d, n));
-                builder.AddEdge(i, Mod(i + d, n));
+                builder.AddEdge(i, Mod(i - d, n)); // Perform the add edge operation before continuing with this path.
+                builder.AddEdge(i, Mod(i + d, n)); // Perform the add edge operation before continuing with this path.
             } // Finish the current indexed update before advancing d.
         } // Finish the current indexed update before advancing i.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 

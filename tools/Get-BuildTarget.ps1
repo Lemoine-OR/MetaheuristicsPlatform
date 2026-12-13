@@ -9,10 +9,10 @@ if (Test-Path (Join-Path $root "MetaheuristicsPlatform.slnx")) { # Choose this p
 } # Complete the actions selected by the path existence check.
 
 $project = # Set the project for the operations that follow.
-    Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-        -Path (Join-Path $root "src") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-        -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-        -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+    Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+        -Path (Join-Path $root "src") <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+        -Recurse <# Include nested directories when locating inputs. #> `
+        -File <# Consider only regular files in this enumeration. #> `
         -Filter "*.csproj" | # Limit the enumerated inputs to files matching this filter.
     Select-Object -First 1 # Select the properties or entries needed by the next operation.
 

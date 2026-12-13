@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// </summary>
 public sealed class LShadePopulationSchedule
 { // Keep the implementation and owned state for LShadePopulationSchedule within this type.
-    private readonly LinearDePopulationSizeReductionPolicy _policy =
+    private readonly LinearDePopulationSizeReductionPolicy _policy = // Keep the policy as state owned by this type.
         new(); // Construct the value used for policy before invoking its consumers.
 
     /// <summary>Computes the target size at the current stage of the evaluation budget.</summary>

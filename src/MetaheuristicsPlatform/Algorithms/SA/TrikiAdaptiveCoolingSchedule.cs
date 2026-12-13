@@ -30,7 +30,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
         } // Keep the validation failure inside the guard condition.
 
         TargetMeanObjectiveDecrease = // Set the target mean objective decrease for later work on this path.
-            targetMeanObjectiveDecrease;
+            targetMeanObjectiveDecrease; // Use this value for the target mean objective decrease update.
     } // Complete TrikiAdaptiveCoolingSchedule construction after its initialization steps.
 
     /// <summary>Target mean objective decrease used by the cooling law.</summary>
@@ -64,7 +64,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
 
         if (variance == 0.0) // Apply the case that requires these values to match.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 0.0;
+            return 0.0; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double factor = // Keep the factor local to the operation that uses it below.
@@ -75,7 +75,7 @@ public sealed class TrikiAdaptiveCoolingSchedule :
 
         if (factor <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 0.0;
+            return 0.0; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         return // Return the computed value without retaining local intermediate state.

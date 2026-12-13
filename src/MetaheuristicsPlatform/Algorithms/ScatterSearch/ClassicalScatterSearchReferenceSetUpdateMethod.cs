@@ -24,7 +24,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         } // Keep the validation failure inside the guard condition.
 
         DuplicateDistanceTolerance = // Set the duplicate distance tolerance for later work on this path.
-            duplicateDistanceTolerance;
+            duplicateDistanceTolerance; // Use this value for the duplicate distance tolerance update.
     } // Complete ClassicalScatterSearchReferenceSetUpdateMethod construction after its initialization steps.
 
     /// <summary>Distance tolerance used to detect duplicate solutions.</summary>
@@ -140,10 +140,10 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                 if (minimumDistance > selectedDistance) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that requires this condition separate from its alternative.
                     selectedDistance = // Set the selected distance for later work on this path.
-                        minimumDistance;
+                        minimumDistance; // Use this value for the selected distance update.
 
                     selected = // Set the selected for later work on this path.
-                        candidate;
+                        candidate; // Use this value for the selected update.
                 } // Finish the selected case before the common continuation.
                 else if (minimumDistance == selectedDistance &&
                          selected is not null && // Require this additional condition before taking the guarded path.
@@ -152,7 +152,7 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
                              selected.Objective)) // Use selected's objective as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     selected = // Set the selected for later work on this path.
-                        candidate;
+                        candidate; // Use this value for the selected update.
                 } // Keep the improvement update within the successful comparison branch.
             } // Finish the current candidate before advancing the sequence.
 
@@ -305,11 +305,11 @@ public sealed class ClassicalScatterSearchReferenceSetUpdateMethod<TSolution> :
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareObjectives after resolving its result or failure path.
 } // End the scope of the members that make up ClassicalScatterSearchReferenceSetUpdateMethod.

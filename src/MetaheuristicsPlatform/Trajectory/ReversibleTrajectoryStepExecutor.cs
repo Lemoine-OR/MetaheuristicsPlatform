@@ -22,18 +22,18 @@ public sealed class ReversibleTrajectoryStepExecutor<
     TMove, // Keep the implementation generic over TMove.
     TUndo> // Keep the implementation generic over TUndo.
 { // Keep the implementation and owned state for ReversibleTrajectoryStepExecutor within this type.
-    private readonly IReversibleMoveOperator<
+    private readonly IReversibleMoveOperator< // Keep the move operator as state owned by this type.
         TSolution, // Bind IReversibleMoveOperator's generic slot 1 to TSolution.
         TMove, // Bind IReversibleMoveOperator's generic slot 2 to TMove.
         TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
-    private readonly TrajectoryObjectiveEvaluator<TSolution>
+    private readonly TrajectoryObjectiveEvaluator<TSolution> // Keep the objective evaluator as state owned by this type.
         _objectiveEvaluator;
 
-    private readonly ITrajectoryAcceptancePolicy
+    private readonly ITrajectoryAcceptancePolicy // Keep the acceptance policy as state owned by this type.
         _acceptancePolicy;
 
-    private readonly IMoveObjectiveDeltaEvaluator<
+    private readonly IMoveObjectiveDeltaEvaluator< // Keep the delta evaluator as state owned by this type.
         TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
         TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
@@ -72,7 +72,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
                 nameof(acceptancePolicy)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator = // Set the delta evaluator for later work on this path.
-            deltaEvaluator;
+            deltaEvaluator; // Use this value for the delta evaluator update.
     } // Complete ReversibleTrajectoryStepExecutor construction after its initialization steps.
 
     /// <summary>Evaluates a proposed trajectory move and applies the configured acceptance logic.</summary>
@@ -156,7 +156,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
         bool keepAppliedMove = false; // Keep the keep applied move local to the operation that uses it below.
         bool undoAttempted = false; // Keep the undo attempted local to the operation that uses it below.
 
-        try
+        try // Run the operation under its associated recovery or cleanup policy.
         { // Protect this work with the cleanup that follows.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
@@ -184,7 +184,7 @@ public sealed class ReversibleTrajectoryStepExecutor<
 
             if (!accepted) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
-                _moveOperator.Undo(
+                _moveOperator.Undo( // Perform the undo operation before continuing with this path.
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
                     in undo); // Pass undo by read-only reference to Undo.
@@ -209,12 +209,12 @@ public sealed class ReversibleTrajectoryStepExecutor<
                     Quality: // Set the quality input explicitly for TrajectoryStepResult.
                         fullContext.Quality);
         } // Leave the protected operation through its cleanup path.
-        finally
+        finally // Run this cleanup on both normal exit and exceptional exit.
         { // Enter the cleanup path on both normal and exceptional exit.
             if (!keepAppliedMove && // Require all the stated predicates before taking this branch.
                 !undoAttempted) // Require this additional condition before taking the guarded path.
             { // Keep the work that depends on this condition within the guarded path.
-                _moveOperator.Undo(
+                _moveOperator.Undo( // Perform the undo operation before continuing with this path.
                     ref solution, // Pass the solution representation to Undo.
                     in move, // Pass the existing move by read-only reference without copying its representation.
                     in undo); // Pass undo by read-only reference to Undo.

@@ -23,7 +23,7 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
     public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _problem = // Update the problem definition for the current search step.
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -53,11 +53,11 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double WithoutArchive() =>
-        Run(useArchive: false);
+        Run(useArchive: false); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double WithArchive() =>
-        Run(useArchive: true);
+        Run(useArchive: true); // Execute the configured operation with the inputs provided here.
 
     private double Run(bool useArchive)
     { // Prepare the local state needed to produce the result of Run.
@@ -68,9 +68,9 @@ public class JadeBenchmarks // Keep the benchmark operation with the reusable in
                     new JadeParameters // Construct the value consumed as input 2 to Optimize.
                     { // Supply the configuration values before the constructed object is used.
                         PopulationSize = // Fix the initial population size for this scenario.
-                            PopulationSize,
+                            PopulationSize, // Use this value for the population size update.
                         UseExternalArchive = // Set the constructed object's use external archive before using it.
-                            useArchive
+                            useArchive // Use this value for the use external archive update.
                     }, // Keep the completed fixture settings together as one input.
                     new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.
                     new MaxIterationsStoppingCriterion(30), // Construct the value consumed as input 4 to Optimize.

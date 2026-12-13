@@ -81,11 +81,11 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> Sequential() =>
-        Run(_sequential);
+        Run(_sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> Parallel() =>
-        Run(_parallel);
+        Run(_parallel); // Execute the configured operation with the inputs provided here.
 
     private PsoParameters CreateParameters( // Construct the parameters consumed by the caller.
         PsoExecutionMode mode) => // Receive the mode through the PsoExecutionMode contract.
@@ -94,13 +94,13 @@ public class PsoParallelCalibrationBenchmarks // Keep the benchmark operation wi
             SwarmSize = _swarmSize, // Set the constructed object's swarm size before using it.
             Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
             InfluencePolicy = // Set the constructed object's influence policy before using it.
-                new CanonicalBestInfluencePolicy(
+                new CanonicalBestInfluencePolicy( // Use this value for the influence policy update.
                     2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                     2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
             VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                new ClercKennedyConstrictionDynamics(4.10),
+                new ClercKennedyConstrictionDynamics(4.10), // Use this value for the velocity dynamics update.
             BoundaryHandling = // Set the constructed object's boundary handling before using it.
-                PsoBoundaryHandling.Clamp,
+                PsoBoundaryHandling.Clamp, // Use this value for the boundary handling update.
             VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
             EnableParallelObjectiveEvaluation = true, // Set the constructed object's enable parallel objective evaluation before using it.
             Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.

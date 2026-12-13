@@ -18,10 +18,10 @@ public sealed class GreedyForwardPathRelinkingProcedure<
     TEnumerator> : IPathRelinkingProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for GreedyForwardPathRelinkingProcedure within this type.
-    private readonly IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
-    private readonly IPathRelinkingDistance<TSolution> _distance;
-    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
-    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator;
+    private readonly IPathRelinkingNeighborhood<TSolution, TMove, TEnumerator> _neighborhood; // Keep the neighborhood as state owned by this type.
+    private readonly IPathRelinkingDistance<TSolution> _distance; // Keep the distance as state owned by this type.
+    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator; // Keep the move operator as state owned by this type.
+    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator; // Keep the delta evaluator as state owned by this type.
 
     /// <summary>Creates the canonical greedy forward path-relinking procedure.</summary>
     public GreedyForwardPathRelinkingProcedure( // Creates the canonical greedy forward path-relinking procedure.
@@ -168,14 +168,14 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
             currentDistance = nextDistance; // Set the current distance for later work on this path.
             currentFitness = selectedFitness; // Update the current fitness for the current search step.
-            pathSteps++;
+            pathSteps++; // Advance the path steps after processing the current value.
 
             if (context.WouldImprove(currentFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
                 TSolution globalSnapshot = // Keep the global snapshot local to the operation that uses it below.
                     solutionCloner.Clone(current); // Capture a copy for use independently of subsequent updates.
 
-                context.PromoteOwnedExternalProbeSnapshot(
+                context.PromoteOwnedExternalProbeSnapshot( // Perform the promote owned external probe snapshot operation before continuing with this path.
                     globalSnapshot, // Supply globalSnapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                     currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex); // Use the current selected evaluation index for PromoteOwnedExternalProbeSnapshot.
@@ -188,7 +188,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
                 best = // Update the best solution retained so far for the current search step.
                     solutionCloner.Clone(current); // Capture a copy for use independently of subsequent updates.
                 bestFitness = // Update the best objective recorded so far for the current search step.
-                    currentFitness;
+                    currentFitness; // Use this value for the best fitness update.
             } // Keep the improvement update within the successful comparison branch.
 
             StoppingDecision stepStop = // Keep the step stop local to the operation that uses it below.
@@ -269,7 +269,7 @@ public sealed class GreedyForwardPathRelinkingProcedure<
             ref solution, // Pass the solution representation to the update or repair operation.
             in move); // Pass move by read-only reference to Apply.
 
-        try
+        try // Run the operation under its associated recovery or cleanup policy.
         { // Protect this work with the cleanup that follows.
             double evaluatedFitness = // Keep the evaluated fitness local to the operation that uses it below.
                 problem.Evaluate(solution); // Use the result of Evaluate as the evaluated fitness for subsequent work.
@@ -282,9 +282,9 @@ public sealed class GreedyForwardPathRelinkingProcedure<
 
             return evaluatedFitness; // Pass the resulting evaluated fitness back to the caller.
         } // Leave the protected operation through its cleanup path.
-        finally
+        finally // Run this cleanup on both normal exit and exceptional exit.
         { // Enter the cleanup path on both normal and exceptional exit.
-            _moveOperator.Undo(
+            _moveOperator.Undo( // Perform the undo operation before continuing with this path.
                 ref solution, // Pass the solution representation to Undo.
                 in move, // Pass the existing move by read-only reference without copying its representation.
                 in undo); // Pass undo by read-only reference to Undo.

@@ -10,17 +10,17 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
     IMetaheuristicParameters // Provide the IMetaheuristicParameters contract through this implementation.
 { // Keep the implementation and owned state for SelfAdaptiveGlobalBestHarmonySearchParameters within this type.
     /// <summary>The lower bound for the sampled memory consideration rate.</summary>
-    public const double HarmonyMemoryConsiderationRateMinimum = 0.9;
+    public const double HarmonyMemoryConsiderationRateMinimum = 0.9; // Keep the harmony memory consideration rate minimum as state owned by this type.
     /// <summary>The upper bound for the sampled memory consideration rate.</summary>
-    public const double HarmonyMemoryConsiderationRateMaximum = 1.0;
+    public const double HarmonyMemoryConsiderationRateMaximum = 1.0; // Keep the harmony memory consideration rate maximum as state owned by this type.
     /// <summary>The lower bound for the sampled pitch adjustment rate.</summary>
-    public const double PitchAdjustmentRateMinimum = 0.0;
+    public const double PitchAdjustmentRateMinimum = 0.0; // Keep the pitch adjustment rate minimum as state owned by this type.
     /// <summary>The upper bound for the sampled pitch adjustment rate.</summary>
-    public const double PitchAdjustmentRateMaximum = 1.0;
+    public const double PitchAdjustmentRateMaximum = 1.0; // Keep the pitch adjustment rate maximum as state owned by this type.
     /// <summary>The standard deviation used to sample the memory consideration rate.</summary>
-    public const double HarmonyMemoryConsiderationRateStandardDeviation = 0.01;
+    public const double HarmonyMemoryConsiderationRateStandardDeviation = 0.01; // Keep the harmony memory consideration rate standard deviation as state owned by this type.
     /// <summary>The standard deviation used to sample the pitch adjustment rate.</summary>
-    public const double PitchAdjustmentRateStandardDeviation = 0.05;
+    public const double PitchAdjustmentRateStandardDeviation = 0.05; // Keep the pitch adjustment rate standard deviation as state owned by this type.
 
     /// <summary>Gets Harmony Memory Size (HMS).</summary>
     public int HarmonyMemorySize { get; init; } = 5; // Gets Harmony Memory Size (HMS).
@@ -76,13 +76,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
                 "Learning period must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateInRange(
+        ValidateInRange( // Check the preconditions enforced by ValidateInRange before continuing.
             InitialMeanHarmonyMemoryConsiderationRate, // Use the current initial mean harmony memory consideration rate for ValidateInRange.
             HarmonyMemoryConsiderationRateMinimum, // Supply HarmonyMemoryConsiderationRateMinimum as input 2 to ValidateInRange.
             HarmonyMemoryConsiderationRateMaximum, // Supply HarmonyMemoryConsiderationRateMaximum as input 3 to ValidateInRange.
             nameof(InitialMeanHarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateInRange.
 
-        ValidateInRange(
+        ValidateInRange( // Check the preconditions enforced by ValidateInRange before continuing.
             InitialMeanPitchAdjustmentRate, // Use the current initial mean pitch adjustment rate for ValidateInRange.
             PitchAdjustmentRateMinimum, // Supply PitchAdjustmentRateMinimum as input 2 to ValidateInRange.
             PitchAdjustmentRateMaximum, // Supply PitchAdjustmentRateMaximum as input 3 to ValidateInRange.
@@ -118,7 +118,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchParameters :
         int generation, // Use the current generation index supplied by the caller.
         double coordinateSpan) // Receive the coordinate span through the double contract.
     { // Resolve the requested value from the available inputs and state.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
             generation > MaximumImprovisations)

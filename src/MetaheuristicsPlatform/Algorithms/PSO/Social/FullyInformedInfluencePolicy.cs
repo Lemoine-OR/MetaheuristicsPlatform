@@ -33,7 +33,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         } // Keep the validation failure inside the guard condition.
 
         TotalAccelerationCoefficient = // Set the total acceleration coefficient for later work on this path.
-            totalAccelerationCoefficient;
+            totalAccelerationCoefficient; // Use this value for the total acceleration coefficient update.
     } // Complete FullyInformedInfluencePolicy construction after its initialization steps.
 
     /// <summary>Total acceleration distributed across informers.</summary>
@@ -51,7 +51,7 @@ public sealed class FullyInformedInfluencePolicy : IPsoInfluencePolicy
         Notes = "Equal coefficient allocation across topology-defined informers.", // Set the constructed object's notes before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            PsoSocialReferences.MendesKennedyNeves2004
+            PsoSocialReferences.MendesKennedyNeves2004 // Set entry 0 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 

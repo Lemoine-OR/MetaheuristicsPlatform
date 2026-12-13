@@ -15,7 +15,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
 
         var optimizer = new ReducedVariableNeighborhoodSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
-            new ISolutionPerturbation<int>[] { first, second });
+            new ISolutionPerturbation<int>[] { first, second }); // Supply the ordered entries as one input to the enclosing operation.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
@@ -38,12 +38,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             Initial(0), // Use the value computed by Initial as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int x) => x = 5)
+                Perturb(static (ref int x) => x = 5) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
-            new ILocalSearchProcedure<int>[]
+            new ILocalSearchProcedure<int>[] // Supply the ordered entries as one input to the enclosing operation.
             { // List the values in the order expected by the receiving operation.
-                new ConditionalLocalSearch(5, 8),
-                new ConditionalLocalSearch(8, 10)
+                new ConditionalLocalSearch(5, 8), // Set entry 0 in the ordered data supplied by this initializer.
+                new ConditionalLocalSearch(8, 10) // Set entry 1 in the ordered data supplied by this initializer.
             }); // Complete the initialized argument before invoking the surrounding operation.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -69,12 +69,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(
+                Perturb( // Set entry 0 in the ordered data supplied by this initializer.
                     static (ref int x) => // Supply a callback that the enclosing operation invokes with its current input.
                     { // List the expected fixture values in the order they are consumed.
                         if (x < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
                         { // List the expected fixture values in the order they are consumed.
-                            x++;
+                            x++; // Advance the x after processing the current value.
                         } // Complete the ordered fixture data before the next operation.
                     }) // Complete the ordered fixture data before the next operation.
             }, // Complete the ordered fixture data before the next operation.
@@ -104,7 +104,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int x) => x = 1)
+                Perturb(static (ref int x) => x = 1) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             new IdentityLocalSearch(), // Construct the value consumed as input 3 to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new AbsoluteDistance()); // Construct the value consumed as input 4 to SkewedVariableNeighborhoodSearchOptimizer<int>.
@@ -131,7 +131,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int x) => x = 1)
+                Perturb(static (ref int x) => x = 1) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             new IdentityLocalSearch(), // Construct the value consumed as input 3 to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new InvalidDistance()); // Construct the value consumed as input 4 to SkewedVariableNeighborhoodSearchOptimizer<int>.
@@ -153,25 +153,25 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     public void AdvancedVnsParametersRejectInvalidValues() // Verify the scenario for advanced vns parameters reject invalid values.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ReducedVariableNeighborhoodSearchParameters
+            new ReducedVariableNeighborhoodSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 0 // Set the constructed object's maximum cycles before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GeneralVariableNeighborhoodSearchParameters
+            new GeneralVariableNeighborhoodSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 0 // Set the constructed object's maximum cycles before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GeneralVariableNeighborhoodSearchParameters
+            new GeneralVariableNeighborhoodSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumNeighborhoodRestarts = 0 // Set the constructed object's maximum neighborhood restarts before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new SkewedVariableNeighborhoodSearchParameters
+            new SkewedVariableNeighborhoodSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 Alpha = -0.1 // Set the constructed object's alpha before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -190,7 +190,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
                 Initial(0), // Use the value computed by Initial as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
                 new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
                 { // List the values in the order expected by the receiving operation.
-                    Perturb(static (ref int _) => { })
+                    Perturb(static (ref int _) => { }) // Set entry 0 in the ordered data supplied by this initializer.
                 }, // Complete the ordered fixture data before the next operation.
                 Array.Empty<ILocalSearchProcedure<int>>())); // Use the value computed by Empty as an input to GeneralVariableNeighborhoodSearchOptimizer<int>.
 
@@ -199,10 +199,10 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
                 Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
                 new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
                 { // List the values in the order expected by the receiving operation.
-                    Perturb(static (ref int _) => { })
+                    Perturb(static (ref int _) => { }) // Set entry 0 in the ordered data supplied by this initializer.
                 }, // Complete the ordered fixture data before the next operation.
                 new IdentityLocalSearch(), // Construct the value consumed as input 3 to SkewedVariableNeighborhoodSearchOptimizer<int>.
-                null!));
+                null!)); // Use the value after applying the operation specified for this argument.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -244,14 +244,14 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             Initial(0), // Use the value computed by Initial as an input to ReducedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int _) => { })
+                Perturb(static (ref int _) => { }) // Set entry 0 in the ordered data supplied by this initializer.
             }); // Complete the initialized argument before invoking the surrounding operation.
 
         var svns = new SkewedVariableNeighborhoodSearchOptimizer<int>( // Keep the svns local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int _) => { })
+                Perturb(static (ref int _) => { }) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             new IdentityLocalSearch(), // Construct the value consumed as input 3 to SkewedVariableNeighborhoodSearchOptimizer<int>.
             new AbsoluteDistance()); // Construct the value consumed as input 4 to SkewedVariableNeighborhoodSearchOptimizer<int>.
@@ -266,12 +266,12 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
-        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
+        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
     private delegate void RefIntAction(ref int value);
 
     private static ISolutionPerturbation<int> Perturb(RefIntAction action) =>
-        new DelegateSolutionPerturbation<int>(
+        new DelegateSolutionPerturbation<int>( // Produce the result of Perturb from this expression.
             (ref int solution, // Provide the callback that supplies this argument's behavior when invoked.
              IOptimizationProblem<int> _,
              MetaheuristicsPlatform.Random.IRandomSource __) =>
@@ -290,15 +290,15 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
         { // Limit intermediate state for Perturb to the current operation.
-            Calls++;
-            _action(ref solution);
+            Calls++; // Advance the calls after processing the current value.
+            _action(ref solution); // Perform the action operation before continuing with this path.
         } // Return control to the caller after Perturb completes.
     } // End the fixture scope for CountingPerturbation.
 
     private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for ConditionalLocalSearch together.
         private readonly int _from; // Retain the fixture's from for use across its operations.
-        private readonly int _to;
+        private readonly int _to; // Keep the to as state owned by this type.
 
         public ConditionalLocalSearch(int from, int to)
         { // Establish the initial state of ConditionalLocalSearch.
@@ -378,7 +378,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            (solution - _target) * (double)(solution - _target);
+            (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 
     private sealed class ThreePointValleyProblem : IOptimizationProblem<int>
@@ -386,7 +386,7 @@ public sealed class AdvancedVariableNeighborhoodSearchTests // Group the scenari
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            solution switch
+            solution switch // Produce the result of Evaluate from this expression.
             { // Choose an outcome according to the incoming mode or category.
                 0 => 0.0, // Supply the result associated with this explicit selector value.
                 1 => 1.0, // Supply the result associated with this explicit selector value.

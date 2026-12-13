@@ -23,8 +23,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
-                new GreedyAcceptancePolicy(),
-                new AddMoveDeltaEvaluator());
+                new GreedyAcceptancePolicy(), // Construct the value consumed as argument 3.
+                new AddMoveDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
@@ -86,8 +86,8 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
-                new GreedyAcceptancePolicy(),
-                new AddMoveDeltaEvaluator());
+                new GreedyAcceptancePolicy(), // Construct the value consumed as argument 3.
+                new AddMoveDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
@@ -140,7 +140,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                 static ( // Provide the callback that supplies this argument's behavior when invoked.
                     in IntSolution solution) => // Use the solution representation supplied by the caller.
                     solution.Value,
-                new GreedyAcceptancePolicy());
+                new GreedyAcceptancePolicy()); // Construct the value consumed as argument 3.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
@@ -203,7 +203,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
                     in IntSolution _) =>
                     throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
                         "test"), // Supply this fixed value at argument 1 of InvalidOperationException.
-                new GreedyAcceptancePolicy());
+                new GreedyAcceptancePolicy()); // Construct the value consumed as argument 3.
 
         IntSolution solution = // Keep the solution local to the operation that uses it below.
             new(10); // Construct the value used for the solution representation before invoking its consumers.
@@ -236,9 +236,9 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
     } // End the scenario after all assertions have been evaluated.
 
     private static IRandomSource CreateRandom() => // Construct the random consumed by the caller.
-        Xoshiro256StarStarRandomSourceFactory
-            .Instance
-            .Create(123UL);
+        Xoshiro256StarStarRandomSourceFactory // Produce the result of CreateRandom from this expression.
+            .Instance // Read or invoke the instance member on the value produced above.
+            .Create(123UL); // Read or invoke the create member on the value produced above.
 
     private readonly record struct IntSolution(
         int Value); // Receive the value through the int contract.
@@ -259,7 +259,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
         public int CaptureUndo(
             in IntSolution solution, // Use the solution representation supplied by the caller.
             in AddMove move) => // Receive the move through the AddMove contract.
-            solution.Value;
+            solution.Value; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref IntSolution solution, // Allow this operation to update the solution representation in the caller.
@@ -268,7 +268,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             ApplyCount++; // Advance the apply count before processing the next candidate.
 
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     solution.Value + // Include this value in the accumulated sum.
                     move.Delta); // Include this value in the accumulated sum.
         } // End the update before the surrounding search consumes the resulting state.
@@ -281,7 +281,7 @@ public sealed class ReversibleTrajectoryStepExecutorTests // Group the scenarios
             UndoCount++; // Advance the undo count before processing the next candidate.
 
             solution = // Update the solution representation for the current search step.
-                new IntSolution(
+                new IntSolution( // Use this value for the solution update.
                     undo); // Supply undo as input 1 to IntSolution.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingAddMoveOperator.

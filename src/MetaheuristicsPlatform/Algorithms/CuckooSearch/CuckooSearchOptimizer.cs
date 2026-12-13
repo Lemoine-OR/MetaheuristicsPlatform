@@ -14,7 +14,7 @@ public sealed class CuckooSearchOptimizer :
     IMetaheuristic<double[], CuckooSearchParameters> // Provide the IMetaheuristic<double[], CuckooSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for CuckooSearchOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
-    private const double MantegnaSigmaBeta15 =
+    private const double MantegnaSigmaBeta15 = // Keep the mantegna sigma beta15 as state owned by this type.
         0.6965745025576968; // Provide the initial value for the mantegna sigma beta15.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -140,7 +140,7 @@ public sealed class CuckooSearchOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new CuckooSearchState(
+                new CuckooSearchState( // Use this value for the state update.
                     iteration - 1, // Pass the difference of these values to CuckooSearchState.
                     CuckooSearchPhase.Search, // Read the search value for CuckooSearchState.
                     n, // Carry the computed n into CuckooSearchState.
@@ -159,7 +159,7 @@ public sealed class CuckooSearchOptimizer :
                     LevyStep(context.Random); // Use this value as a factor in the product.
             } // Finish the current indexed update before advancing d.
 
-            searchSpace.Clamp(
+            searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
                 candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
             double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
@@ -167,9 +167,9 @@ public sealed class CuckooSearchOptimizer :
                     candidate, // Evaluate the proposed candidate through the run's accounting context.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            RequireFinite(candidateObjective);
+            RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
 
-            levyFlights++;
+            levyFlights++; // Advance the levy flights after processing the current value.
 
             int target = // Compute the target candidate index once for the operations that follow.
                 context.Random.NextInt32(n); // Compute the target candidate index using the operation and inputs below.
@@ -178,7 +178,7 @@ public sealed class CuckooSearchOptimizer :
                     candidateObjective, // Pass the proposed candidate objective to IsBetter.
                     objectives[target])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
             { // Enter the replacement path only for a better objective under the configured sense.
-                Array.Copy(
+                Array.Copy( // Perform the copy operation before continuing with this path.
                     candidate, // Pass the candidate solution to Copy.
                     nests[target], // Pass the selected entry from nests to Copy.
                     dimension); // Pass the number of decision coordinates to Copy.
@@ -188,7 +188,7 @@ public sealed class CuckooSearchOptimizer :
             } // Keep the improvement update within the successful comparison branch.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                state with
+                state with // Produce the next snapshot by overriding selected fields of the current state.
                 {
                     LevyFlights = levyFlights // Set the constructed object's levy flights before using it.
                 }; // Complete the initialized value before exposing it to subsequent work.
@@ -224,12 +224,12 @@ public sealed class CuckooSearchOptimizer :
                         nests[index], // Pass the selected entry from nests to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                RequireFinite(objectives[index]);
+                RequireFinite(objectives[index]); // Enforce the constraint checked by RequireFinite before using the value below.
 
-                abandonedNests++;
+                abandonedNests++; // Advance the abandoned nests after processing the current value.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    state with
+                    state with // Produce the next snapshot by overriding selected fields of the current state.
                     {
                         AbandonedNests = abandonedNests // Set the constructed object's abandoned nests before using it.
                     }; // Complete the initialized value before exposing it to subsequent work.
@@ -242,7 +242,7 @@ public sealed class CuckooSearchOptimizer :
             } // Finish the current indexed update before advancing k.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new CuckooSearchState(
+                new CuckooSearchState( // Use this value for the state update.
                     iteration, // Capture the current iteration index in the state snapshot.
                     CuckooSearchPhase.CompletedIteration, // Read the completed iteration value for CuckooSearchState.
                     n, // Carry the computed n into CuckooSearchState.

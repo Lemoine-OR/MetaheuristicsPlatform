@@ -12,7 +12,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// </remarks>
 public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
 { // Keep the implementation and owned state for WeightedFullyInformedInfluencePolicy within this type.
-    private readonly IInformerWeightProvider _weightProvider;
+    private readonly IInformerWeightProvider _weightProvider; // Keep the weight provider as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="totalAccelerationCoefficient">Total acceleration assigned across informers.</param>
@@ -31,7 +31,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         } // Keep the validation failure inside the guard condition.
 
         TotalAccelerationCoefficient = // Set the total acceleration coefficient for later work on this path.
-            totalAccelerationCoefficient;
+            totalAccelerationCoefficient; // Use this value for the total acceleration coefficient update.
 
         _weightProvider = weightProvider ?? // Set the weight provider for later work on this path.
             throw new ArgumentNullException( // Report the missing input before using it in this operation.
@@ -53,8 +53,8 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
         Notes = "Reusable weighted informer mechanism. Not the exact SFIPSO algorithm.", // Set the constructed object's notes before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            PsoSocialReferences.MendesKennedyNeves2004,
-            PsoSocialReferences.ZhangYi2011
+            PsoSocialReferences.MendesKennedyNeves2004, // Set entry 0 in the ordered data supplied by this initializer.
+            PsoSocialReferences.ZhangYi2011 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -94,7 +94,7 @@ public sealed class WeightedFullyInformedInfluencePolicy : IPsoInfluencePolicy
                 ? stackalloc double[informers.Length] // Use this value when the preceding condition holds.
                 : new double[informers.Length]; // Use this alternative when the preceding condition fails.
 
-        _weightProvider.GetWeights(
+        _weightProvider.GetWeights( // Perform the get weights operation before continuing with this path.
             particle, // Pass the index of the particle being processed to GetWeights.
             context, // Pass the context carrying run state and services to GetWeights.
             informers, // Supply informers as input 3 to GetWeights.

@@ -28,7 +28,7 @@ $badPatterns = @( # Set the bad patterns for the operations that follow.
 
 $extensions = @( # Set the extensions for the operations that follow.
     ".md", ".json", ".ps1", ".cs", ".yml", ".yaml", ".cff", ".props", # Identify the source or generated artifact consumed by this operation.
-    ".targets", ".sln", ".csproj", ".svg", ".css", ".html", ".txt"
+    ".targets", ".sln", ".csproj", ".svg", ".css", ".html", ".txt" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 $roots = @( # Set the roots for the operations that follow.

@@ -38,13 +38,13 @@ if ($versionText -lt [version]"0.27.0") { # Check the repository version against
     throw "v0.27 advanced VNS validation: expected repository version 0.27.0 or later." # Report that the repository version does not meet the validation requirement.
 } # Continue only for a repository version supported by this check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchContracts.cs" @( # Resolve this input relative to the repository before testing its content.
         "ISolutionDistance", # Require this specific source or documentation marker in the checked file.
         "AdvancedVariableNeighborhoodSearchState" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchParameters.cs" @( # Resolve this input relative to the repository before testing its content.
         "ReducedVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
         "GeneralVariableNeighborhoodSearchParameters", # Require this specific source or documentation marker in the checked file.
@@ -53,13 +53,13 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "MaximumNeighborhoodRestarts" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchReferences.cs" @( # Resolve this input relative to the repository before testing its content.
         "HansenMladenovicTodosijevicHanafi2017", # Require this specific source or documentation marker in the checked file.
         "10.1007/s13675-016-0075-x" # Require the recorded publication DOI to remain present.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "src\MetaheuristicsPlatform\Algorithms\Neighborhood\AdvancedVariableNeighborhoodSearchOptimizers.cs" @( # Resolve this input relative to the repository before testing its content.
         "ReducedVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
         "GeneralVariableNeighborhoodSearchOptimizer", # Require this specific source or documentation marker in the checked file.
@@ -71,7 +71,7 @@ Require-Contains <# Check the specified source or rendered artifact for its requ
         "ISolutionDistance" # Require this specific source or documentation marker in the checked file.
     ) # Finish the markers required for this file before moving to the next check.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "tests\MetaheuristicsPlatform.Tests\AdvancedVariableNeighborhoodSearchTests.cs" @( # Resolve this input relative to the repository before testing its content.
         "RvnsFindsImprovementWithoutLocalSearch", # Require this specific source or documentation marker in the checked file.
         "GvnsUsesVariableNeighborhoodDescentAsImprovementPhase", # Require this specific source or documentation marker in the checked file.
@@ -92,7 +92,7 @@ foreach ($page in @(
     ) # Finish the markers required for this file before moving to the next check.
 } # Finish the per-entry work before advancing the enumeration.
 
-Require-Contains <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> <# Check the specified source or rendered artifact for its required markers. #> `
+Require-Contains <# Check the specified source or rendered artifact for its required markers. #> `
     "docs\pages\components\advanced-variable-neighborhood-search-variants.md" @( # Resolve this input relative to the repository before testing its content.
         "RVNS", # Require this specific source or documentation marker in the checked file.
         "GVNS", # Require this specific source or documentation marker in the checked file.
@@ -127,9 +127,9 @@ $ids = # Set the ids for the operations that follow.
       ForEach-Object { [string]$_.id }) # Apply the following mapping to each pipeline input.
 
 foreach ($id in @(
-    "reduced-variable-neighborhood-search",
-    "general-variable-neighborhood-search",
-    "skewed-variable-neighborhood-search-hansen-mladenovic-2001"
+    "reduced-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
+    "general-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
+    "skewed-variable-neighborhood-search-hansen-mladenovic-2001" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "v0.27 advanced VNS validation: documentation catalog is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
@@ -143,15 +143,15 @@ if (@($catalog.algorithms).Count -lt 19) { # Check the number of matching entrie
 $readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "reduced-variable-neighborhood-search",
-    "general-variable-neighborhood-search",
-    "skewed-variable-neighborhood-search-hansen-mladenovic-2001"
+    "reduced-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
+    "general-variable-neighborhood-search", # Keep this text entry in the order expected by its consumer.
+    "skewed-variable-neighborhood-search-hansen-mladenovic-2001" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "v0.27 advanced VNS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Advanced VNS validation passed: 3 executable variants (RVNS/GVNS/SVNS) + VNDS reviewed/deferred." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Advanced VNS validation passed: 3 executable variants (RVNS/GVNS/SVNS) + VNDS reviewed/deferred." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

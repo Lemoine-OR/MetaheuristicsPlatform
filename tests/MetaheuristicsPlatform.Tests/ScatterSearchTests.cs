@@ -75,9 +75,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             new[] // Build the sequence from the typed elements supplied below.
             { // List the values in the order expected by the receiving operation.
-                new ScatterSearchReferencePoint<int>(0, 0, false),
-                new ScatterSearchReferencePoint<int>(1, 1, false),
-                new ScatterSearchReferencePoint<int>(2, 2, true)
+                new ScatterSearchReferencePoint<int>(0, 0, false), // Set entry 0 in the ordered data supplied by this initializer.
+                new ScatterSearchReferencePoint<int>(1, 1, false), // Set entry 1 in the ordered data supplied by this initializer.
+                new ScatterSearchReferencePoint<int>(2, 2, true) // Set entry 2 in the ordered data supplied by this initializer.
             }; // Complete the ordered fixture data before the next operation.
 
         IReadOnlyList<ScatterSearchSubset<int>> subsets = // Keep the subsets local to the operation that uses it below.
@@ -101,9 +101,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                Point(1),
-                Point(5),
-                Point(9)
+                Point(1), // Set entry 0 in the ordered data supplied by this initializer.
+                Point(5), // Set entry 1 in the ordered data supplied by this initializer.
+                Point(9) // Set entry 2 in the ordered data supplied by this initializer.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         bool accepted = // Keep the accepted local to the operation that uses it below.
@@ -128,9 +128,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                Point(1),
-                Point(5),
-                Point(9)
+                Point(1), // Set entry 0 in the ordered data supplied by this initializer.
+                Point(5), // Set entry 1 in the ordered data supplied by this initializer.
+                Point(9) // Set entry 2 in the ordered data supplied by this initializer.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         bool accepted = // Keep the accepted local to the operation that uses it below.
@@ -153,9 +153,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         var referenceSet = // Keep the reference set local to the operation that uses it below.
             new List<ScatterSearchReferencePoint<int>> // Construct the value used for reference set before invoking its consumers.
             { // Supply the configuration values before the constructed object is used.
-                Point(1),
-                Point(5),
-                Point(9)
+                Point(1), // Set entry 0 in the ordered data supplied by this initializer.
+                Point(5), // Set entry 1 in the ordered data supplied by this initializer.
+                Point(9) // Set entry 2 in the ordered data supplied by this initializer.
             }; // Complete the initialized value before exposing it to subsequent work.
 
         bool accepted = // Keep the accepted local to the operation that uses it below.
@@ -318,7 +318,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
     public void InvalidParametersAreRejected() // Verify the scenario for invalid parameters are rejected.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ScatterSearchParameters
+            new ScatterSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 1, // Set the constructed object's diversification population size before using it.
                 ReferenceSetSize = 2, // Set the constructed object's reference set size before using it.
@@ -326,7 +326,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ScatterSearchParameters
+            new ScatterSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 10, // Set the constructed object's diversification population size before using it.
                 ReferenceSetSize = 4, // Set the constructed object's reference set size before using it.
@@ -334,7 +334,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ScatterSearchParameters
+            new ScatterSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 DiversificationPopulationSize = 10, // Set the constructed object's diversification population size before using it.
                 ReferenceSetSize = 4, // Set the constructed object's reference set size before using it.
@@ -387,7 +387,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
 
     private static int Average(
         ScatterSearchSubset<int> subset) => // Receive the subset through the ScatterSearchSubset<int> contract.
-        (int)Math.Round(
+        (int)Math.Round( // Produce the result of Average from this expression.
             subset.Members.Average( // Use the value computed by Average as an input to Round.
                 static point => point.Solution), // Provide the callback that supplies this argument's behavior when invoked.
             MidpointRounding.AwayFromZero); // Use MidpointRounding's away from zero as an input to Round.
@@ -398,7 +398,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int solution) => // Use the solution representation supplied by the caller.
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for MinProblem.
@@ -411,12 +411,12 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         public QueueDiversification(
             params int[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
-                new Queue<int>(values);
+                new Queue<int>(values); // Use this value for the values update.
 
         public int Generate(
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            _values.Dequeue();
+            _values.Dequeue(); // Produce the result of Generate from this expression.
     } // End the fixture scope for QueueDiversification.
 
     private sealed class TraceDiversification :
@@ -431,7 +431,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         { // Establish the initial state of TraceDiversification.
             _trace = trace; // Set the trace for later work on this path.
             _values = // Update the coordinate values for the current search step.
-                new Queue<int>(values);
+                new Queue<int>(values); // Use this value for the values update.
         } // Complete TraceDiversification construction after its initialization steps.
 
         public int Generate(
@@ -478,7 +478,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         public double Distance(
             in int left, // Receive the left through the int contract.
             in int right) => // Receive the right through the int contract.
-            double.NaN;
+            double.NaN; // Produce the result of Distance from this expression.
     } // End the fixture scope for NonFiniteDistance.
 
     private sealed class MutableBox
@@ -495,9 +495,9 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             MutableBox solution) => // Use the solution representation supplied by the caller.
-            solution.Value;
+            solution.Value; // Produce the result of Evaluate from this expression.
     } // End the fixture scope for BoxMinProblem.
 
     private sealed class BoxCloner :
@@ -505,7 +505,7 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
     { // Keep scenario setup and checks for BoxCloner together.
         public MutableBox Clone(
             MutableBox solution) => // Use the solution representation supplied by the caller.
-            new(solution.Value);
+            new(solution.Value); // Produce the result of Clone from this expression.
     } // End the fixture scope for BoxCloner.
 
     private sealed class BoxDiversification :
@@ -516,12 +516,12 @@ public sealed class ScatterSearchTests // Group the scenarios that exercise this
         public BoxDiversification(
             params MutableBox[] values) => // Use the coordinate values supplied by the caller.
             _values = // Update the coordinate values for the current search step.
-                new Queue<MutableBox>(values);
+                new Queue<MutableBox>(values); // Use this value for the values update.
 
         public MutableBox Generate(
             IOptimizationProblem<MutableBox> problem, // Use the problem definition supplied by the caller.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            _values.Dequeue();
+            _values.Dequeue(); // Produce the result of Generate from this expression.
     } // End the fixture scope for BoxDiversification.
 
     private sealed class BoxDistance :

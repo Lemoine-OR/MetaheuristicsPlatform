@@ -13,8 +13,8 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 public sealed class DeExternalArchive :
     IDeExternalArchive // Provide the IDeExternalArchive contract through this implementation.
 { // Keep the implementation and owned state for DeExternalArchive within this type.
-    private readonly double[] _storage;
-    private int _count;
+    private readonly double[] _storage; // Keep the storage as state owned by this type.
+    private int _count; // Keep the count as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="capacity">Number of entries that the storage can hold.</param>
@@ -81,7 +81,7 @@ public sealed class DeExternalArchive :
             vector.CopyTo( // Transfer the values in source order into the selected destination.
                 GetSlot(_count)); // Write the copied values into this destination while preserving source order.
 
-            _count++;
+            _count++; // Advance the count after processing the current value.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -143,11 +143,11 @@ public sealed class DeExternalArchive :
             if (removedIndex != lastIndex) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
                 GetSlotReadOnly(lastIndex)
-                    .CopyTo(
+                    .CopyTo( // Read or invoke the copy to member on the value produced above.
                         GetSlot(removedIndex)); // Write the copied values into this destination while preserving source order.
             } // Rejoin the enclosing operation after handling this condition.
 
-            _count--;
+            _count--; // Reduce the count after the current step.
         } // Return to the condition before attempting another pass.
     } // Return control to the caller after TrimToCount completes.
 
@@ -178,16 +178,16 @@ public sealed class DeExternalArchive :
                 _count); // Set the exclusive upper endpoint of the integer draw.
 
         GetSlotReadOnly(index)
-            .CopyTo(destination);
+            .CopyTo(destination); // Read or invoke the copy to member on the value produced above.
     } // Finish the transfer before its destination is used by subsequent operations.
 
     private Span<double> GetSlot(int index) =>
-        _storage.AsSpan(
+        _storage.AsSpan( // Produce the result of GetSlot from this expression.
             index * Dimension, // Use the scaled result as input 1 to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
 
     private ReadOnlySpan<double> GetSlotReadOnly(int index) =>
-        _storage.AsSpan(
+        _storage.AsSpan( // Produce the result of GetSlotReadOnly from this expression.
             index * Dimension, // Use the scaled result as input 1 to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
 } // End the scope of the members that make up DeExternalArchive.

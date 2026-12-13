@@ -75,7 +75,7 @@ public sealed class Spea2Optimizer :
             union.AddRange(population); // Append the supplied group of entries in one operation.
             union.AddRange(archive); // Append the supplied group of entries in one operation.
 
-            AssignFitness(
+            AssignFitness( // Perform the assign fitness operation before continuing with this path.
                 union, // Supply union as input 1 to AssignFitness.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -85,7 +85,7 @@ public sealed class Spea2Optimizer :
                     parameters.ArchiveSize, // Use the configured archive size for this operation.
                     problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
-            AssignFitness(
+            AssignFitness( // Perform the assign fitness operation before continuing with this path.
                 archive, // Supply the donor or solution archive to the evaluation operation.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -116,7 +116,7 @@ public sealed class Spea2Optimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.

@@ -72,7 +72,7 @@ public static class DeDistinctIndexSampler
         out int r4, // Receives the fourth donor index.
         out int r5) // Receives the fifth donor index.
     { // Draw the values required by the sampling operation.
-        Sample3(
+        Sample3( // Perform the sample3 operation before continuing with this path.
             random, // Continue sampling from the stream supplied by the caller.
             populationSize, // Use the active population size when determining the next selection.
             excluded, // Supply excluded as input 3 to Sample3.

@@ -12,8 +12,8 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
     IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters> // Provide the IMetaheuristic<TSolution, VariableNeighborhoodDescentParameters> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodDescentOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
-    private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution>[] _neighborhoods; // Keep the neighborhoods as state owned by this type.
 
     /// <summary>Creates a standalone Variable Neighborhood Descent optimizer.</summary>
     public VariableNeighborhoodDescentOptimizer( // Creates a standalone Variable Neighborhood Descent optimizer.
@@ -56,8 +56,8 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
         IsStochastic = false, // Set the constructed object's is stochastic before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            VariableNeighborhoodSearchReferences.MladenovicHansen1997,
-            VariableNeighborhoodSearchReferences.HansenMladenovic2001
+            VariableNeighborhoodSearchReferences.MladenovicHansen1997, // Set entry 0 in the ordered data supplied by this initializer.
+            VariableNeighborhoodSearchReferences.HansenMladenovic2001 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -139,9 +139,9 @@ public sealed class VariableNeighborhoodDescentOptimizer<TSolution> :
 public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
     IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters> // Provide the IMetaheuristic<TSolution, VariableNeighborhoodSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for VariableNeighborhoodSearchOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
-    private readonly ISolutionPerturbation<TSolution>[] _shakingNeighborhoods;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
+    private readonly ISolutionPerturbation<TSolution>[] _shakingNeighborhoods; // Keep the shaking neighborhoods as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates a canonical basic Variable Neighborhood Search composition.</summary>
     public VariableNeighborhoodSearchOptimizer( // Creates a canonical basic Variable Neighborhood Search composition.
@@ -164,7 +164,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         } // Continue into the operation only when the guard permits it.
 
         _shakingNeighborhoods = // Set the shaking neighborhoods for later work on this path.
-            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count];
+            new ISolutionPerturbation<TSolution>[shakingNeighborhoods.Count]; // Use this value for the shaking neighborhoods update.
 
         for (int i = 0; i < shakingNeighborhoods.Count; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
@@ -189,8 +189,8 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            VariableNeighborhoodSearchReferences.MladenovicHansen1997,
-            VariableNeighborhoodSearchReferences.HansenMladenovic2001
+            VariableNeighborhoodSearchReferences.MladenovicHansen1997, // Set entry 0 in the ordered data supplied by this initializer.
+            VariableNeighborhoodSearchReferences.HansenMladenovic2001 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -253,7 +253,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
 
                 TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
 
-                _shakingNeighborhoods[neighborhoodIndex].Perturb(
+                _shakingNeighborhoods[neighborhoodIndex].Perturb( // Perform the perturb operation before continuing with this path.
                     ref candidate, // Pass the candidate solution to Perturb.
                     problem, // Pass the problem definition to Perturb.
                     context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
@@ -276,7 +276,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
                 acceptedLocalMoves += localResult.AcceptedMoves; // Accumulate this contribution in the accepted local moves.
 
-                if (localResult.StoppingDecision.ShouldStop)
+                if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
                 { // Honor the current stop decision before attempting more search work.
                     return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
                 } // Keep the termination handling within the positive stop branch.
@@ -285,7 +285,7 @@ public sealed class VariableNeighborhoodSearchOptimizer<TSolution> :
                 { // Enter the replacement path only for a better objective under the configured sense.
                     current = candidate; // Update the incumbent solution for the current search step.
                     currentFitness = candidateFitness; // Update the current fitness for the current search step.
-                    acceptedCandidates++;
+                    acceptedCandidates++; // Advance the accepted candidates after processing the current value.
                     neighborhoodIndex = 0; // Set the neighborhood index for later work on this path.
                 } // Keep the improvement update within the successful comparison branch.
                 else // Select the alternative path when the preceding guard does not hold.

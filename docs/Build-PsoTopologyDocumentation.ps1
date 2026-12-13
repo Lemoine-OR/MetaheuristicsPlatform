@@ -22,8 +22,8 @@ function Write-Utf8(
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
-        $Path,
-        $Content,
+        $Path, # Pass this argument to WriteAllText as part of the current transformation.
+        $Content, # Pass this argument to WriteAllText as part of the current transformation.
         [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 } # Finish writing the generated text before continuing with downstream checks.
 
@@ -37,7 +37,7 @@ if (-not (Test-Path -LiteralPath $catalogPath)) { # Check that the required path
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath, # Supply the path to the catalog used by this check.
-        [System.Text.Encoding]::UTF8) |
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = @($catalog.entries) # Collect the entries for the next processing step.
@@ -49,15 +49,15 @@ if ($entries.Count -eq 0) { # Check the number of matching entries before using 
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-New-Item <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> <# Prepare the requested file or directory before consumers access it. #> `
-    -ItemType Directory <# Supply the item type option for this command. #> <# Supply the item type option for this command. #> `
-    -Force <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> <# Allow this operation to proceed when the expected destination already exists. #> `
+New-Item <# Prepare the requested file or directory before consumers access it. #> `
+    -ItemType Directory <# Supply the item type option for this command. #> `
+    -Force <# Allow this operation to proceed when the expected destination already exists. #> `
     -Path $componentDirectory | # Use this path as the location for the file operation.
     Out-Null # Discard the success output so only the operation side effect remains.
 
-Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
-    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-    -Destination (Join-Path $Site "pso-topology-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> <# Place the output in this explicit destination. #> `
+Copy-Item <# Stage the source artifact at the destination expected by downstream consumers. #> <# Stage a copy of the input artifact for the next build or validation step. #> `
+    -LiteralPath $catalogPath <# Use this path literally so metacharacters do not change the selected input. #> `
+    -Destination (Join-Path $Site "pso-topology-catalog.json") <# Resolve the path from the specified base and child location. #> <# Place the output in this explicit destination. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $cards = # Accumulate rendered cards before composing the page.
@@ -79,7 +79,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         elseif ([bool]$entry.inDefaultCatalog) { # Apply this part of the workflow only when its input or state condition holds.
             "<span class='badge'>default catalog</span>" # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             ""
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -90,7 +90,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         elseif ([string]$entry.dynamics -eq "RandomStatic") { # Apply this part of the workflow only when its input or state condition holds.
             "<span class='badge'>random-static</span>" # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             ""
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -102,10 +102,10 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
             Html ([string]$reference.text) # Compute the value assigned to the line.
 
         if (-not [string]::IsNullOrWhiteSpace(
-            [string]$reference.doi)) {
+            [string]$reference.doi)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
             $line += # Accumulate this contribution in the line.
                 " &middot; DOI: <code>" + # Compute the value assigned to the line.
-                (Html ([string]$reference.doi)) +
+                (Html ([string]$reference.doi)) + # Add this contribution to the accumulated value or output.
                 "</code>" # Supply this markup fragment to the generated document.
         } # Complete the actions selected by whether the required text is present.
 
@@ -116,7 +116,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         if ($referenceLines.Count -eq 0) { # Choose this path based on the number of matches.
             "User-defined extension; no publication identity is claimed."
         } # Complete the actions selected by the number of matches.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             $referenceLines -join "<br>"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -200,7 +200,7 @@ if (-not (Test-Path -LiteralPath $homePath)) { # Check that the required path ex
 
 $homeContent = # Hold the home page text while updating its navigation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $homePath,
+        $homePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 $homeCard = @"
@@ -233,10 +233,10 @@ elseif ($homeContent.Contains($componentsMarker)) { # Choose this path based on 
 
     $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Insert( # Compute the value assigned to the home content.
-            $insertAt,
-            "`n" + $homeCard)
+            $insertAt, # Pass this argument to Insert as part of the current transformation.
+            "`n" + $homeCard) # Pass this argument to Insert as part of the current transformation.
 } # Complete the actions selected by the expected content check.
-else {
+else { # Use the fallback path when none of the preceding conditions holds.
     if (-not $homeContent.Contains("</main>")) { # Check that this source or generated artifact contains the required marker.
         throw "PSO topology documentation: unable to inject Scientific components." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -251,7 +251,7 @@ $homeCard
     $homeContent = # Hold the home page text while updating its navigation.
         $homeContent.Replace( # Compute the value assigned to the home content.
             "</main>", # Supply this markup fragment to the generated document.
-            $newSection + "`n</main>")
+            $newSection + "`n</main>") # Pass this argument to Replace as part of the current transformation.
 } # Finish the condition-dependent work before resuming the surrounding operation.
 
 Write-Utf8 $homePath $homeContent # Write the prepared text using the agreed UTF-8 encoding.
@@ -265,7 +265,7 @@ if (-not (Test-Path -LiteralPath $psoPath)) { # Check that the required path exi
 
 $psoContent = # Retain the pso content for rendering or validation.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $psoPath,
+        $psoPath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $psoContent.Contains(
@@ -286,7 +286,7 @@ if (-not $psoContent.Contains(
     $psoContent = # Retain the pso content for rendering or validation.
         $psoContent.Replace( # Compute the value assigned to the pso content.
             "</main>", # Supply this markup fragment to the generated document.
-            $psoSection + "`n</main>")
+            $psoSection + "`n</main>") # Pass this argument to Replace as part of the current transformation.
 
     Write-Utf8 $psoPath $psoContent # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.

@@ -72,11 +72,11 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, countries[i]);
+            searchSpace.Sample(context.Random, countries[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(countries[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-            if (stop.ShouldStop) return context.Complete(stop, state);
+            if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
         } // Finish the current indexed update before advancing i.
 
         List<Empire> empires = CreateInitialEmpires(objectives, problem.Sense, parameters.InitialImperialistCount, context.Random); // Keep the empires local to the operation that uses it below.
@@ -93,16 +93,16 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
             { // Handle the current empire from the input sequence.
                 foreach (int colony in empire.Colonies.ToArray()) // Process each colony from the supplied sequence.
                 { // Handle the current colony from the input sequence.
-                    Assimilate(countries[colony], countries[empire.ImperialistIndex], candidate, direction, orthogonal, parameters, context.Random);
-                    searchSpace.Clamp(candidate);
+                    Assimilate(countries[colony], countries[empire.ImperialistIndex], candidate, direction, orthogonal, parameters, context.Random); // Perform the assimilate operation before continuing with this path.
+                    searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                     double value = context.Evaluate(candidate, state); // Keep the value local to the operation that uses it below.
-                    RequireFinite(value);
-                    Array.Copy(candidate, countries[colony], dimension);
+                    RequireFinite(value); // Enforce the constraint checked by RequireFinite before using the value below.
+                    Array.Copy(candidate, countries[colony], dimension); // Perform the copy operation before continuing with this path.
                     objectives[colony] = value; // Write the indexed entry from the objective coordinates into its indexed slot.
                     if (problem.Sense.IsBetter(objectives[colony], objectives[empire.ImperialistIndex])) // Use the predicate's outcome to decide whether to enter the guarded work.
-                        SwapCountries(countries, objectives, colony, empire.ImperialistIndex);
+                        SwapCountries(countries, objectives, colony, empire.ImperialistIndex); // Perform the swap countries operation before continuing with this path.
                     StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-                    if (stop.ShouldStop) return context.Complete(stop, state);
+                    if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
                 } // Finish the current colony before advancing the sequence.
             } // Finish the current empire before advancing the sequence.
 
@@ -112,23 +112,23 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
                 foreach (int colony in empire.Colonies.ToArray()) // Process each colony from the supplied sequence.
                 { // Handle the current colony from the input sequence.
                     if (context.Random.NextDouble() >= parameters.RevolutionRate) continue; // Enter this case when the value reaches the upper side of the comparison boundary.
-                    searchSpace.Sample(context.Random, countries[colony]);
+                    searchSpace.Sample(context.Random, countries[colony]); // Perform the sample operation before continuing with this path.
                     objectives[colony] = context.Evaluate(countries[colony], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-                    RequireFinite(objectives[colony]);
+                    RequireFinite(objectives[colony]); // Enforce the constraint checked by RequireFinite before using the value below.
                     if (problem.Sense.IsBetter(objectives[colony], objectives[empire.ImperialistIndex])) // Use the predicate's outcome to decide whether to enter the guarded work.
-                        SwapCountries(countries, objectives, colony, empire.ImperialistIndex);
+                        SwapCountries(countries, objectives, colony, empire.ImperialistIndex); // Perform the swap countries operation before continuing with this path.
                     StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
-                    if (stop.ShouldStop) return context.Complete(stop, state);
+                    if (stop.ShouldStop) return context.Complete(stop, state); // Finalize with the last search state as soon as the checkpoint requires stopping.
                 } // Finish the current colony before advancing the sequence.
             } // Finish the current empire before advancing the sequence.
 
             state = new ImperialistCompetitiveAlgorithmState(iteration - 1, ImperialistCompetitiveAlgorithmPhase.Competition, empires.Count, null); // Update the current algorithm state for the current search step.
             if (empires.Count > 1) // Enter this case when the value reaches the upper side of the comparison boundary.
-                ImperialisticCompetition(empires, objectives, problem.Sense, parameters.ColonyCostWeight, context.Random);
+                ImperialisticCompetition(empires, objectives, problem.Sense, parameters.ColonyCostWeight, context.Random); // Perform the imperialistic competition operation before continuing with this path.
 
             int bestIndex = BestIndex(objectives, problem.Sense); // Keep the best index available while comparing subsequent candidates.
             state = new ImperialistCompetitiveAlgorithmState(iteration, ImperialistCompetitiveAlgorithmPhase.CompletedIteration, empires.Count, objectives[bestIndex]); // Update the current algorithm state for the current search step.
-            context.CompleteIteration(state.BestFitness, state);
+            context.CompleteIteration(state.BestFitness, state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) return context.Complete(iterationStop, state);
         } // Finish the current indexed update before advancing iteration.
@@ -209,7 +209,7 @@ public sealed class ImperialistCompetitiveAlgorithmOptimizer :
 
     private static double OrientedCost(double value, OptimizationSense sense) => sense == OptimizationSense.Minimize ? value : -value;
     private static void SwapCountries(double[][] x, double[] f, int a, int b) { (x[a], x[b]) = (x[b], x[a]); (f[a], f[b]) = (f[b], f[a]); }
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) { int b=0; for(int i=1;i<values.Length;i++) if(sense.IsBetter(values[i],values[b])) b=i; return b; }
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) { int b=0; for(int i=1;i<values.Length;i++) if(sense.IsBetter(values[i],values[b])) b=i; return b; } // Locate the candidate with the best score under the requested objective direction.
     private static double[][] CreatePopulation(int count, int dimension) { var x=new double[count][]; for(int i=0;i<count;i++) x[i]=new double[dimension]; return x; } // Construct the population consumed by the caller.
     private static void RequireFinite(double value) { if (!double.IsFinite(value)) throw new InvalidOperationException("ICA requires finite objective values."); }
     private sealed class Empire(int imperialistIndex) { public int ImperialistIndex { get; } = imperialistIndex; public List<int> Colonies { get; } = []; }

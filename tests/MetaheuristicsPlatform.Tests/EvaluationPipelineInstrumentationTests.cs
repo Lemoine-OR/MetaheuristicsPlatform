@@ -17,7 +17,7 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
@@ -46,7 +46,7 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
-                                solution.Value;
+                                solution.Value; // Use this value for the candidate update.
                         }), // Finish the fixture input before running or checking the operation.
                 metricsSink: // Set the metrics sink input explicitly for EvaluationPipeline<int, MutableSolution>.
                     metrics);
@@ -76,8 +76,8 @@ public sealed class EvaluationPipelineInstrumentationTests // Group the scenario
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             1, // Supply the expected value from the fixture's contract.
             metrics // Read the observed result to compare against the expectation.
-                .GetTotalLatencyHistogram()
-                .TotalObservations);
+                .GetTotalLatencyHistogram() // Read or invoke the get total latency histogram member on the value produced above.
+                .TotalObservations); // Read or invoke the total observations member on the value produced above.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.

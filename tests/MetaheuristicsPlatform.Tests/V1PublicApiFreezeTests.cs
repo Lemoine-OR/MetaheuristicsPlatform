@@ -44,7 +44,7 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
                         WriteIndented = true // Set the constructed object's write indented before using it.
                     }); // Complete the initialized argument before invoking the surrounding operation.
 
-            File.WriteAllText(
+            File.WriteAllText( // Perform the write all text operation before continuing with this path.
                 baselinePath, // Supply baselinePath as input 1 to WriteAllText.
                 json + Environment.NewLine, // Pass the sum of these contributions to WriteAllText.
                 new UTF8Encoding(false)); // Construct the value consumed as input 3 to WriteAllText.
@@ -71,8 +71,8 @@ public sealed class V1PublicApiFreezeTests // Group the scenarios that exercise 
 
         var baseline = // Keep the baseline local to the operation that uses it below.
             rootElement // Use the result of ToArray as the baseline for subsequent work.
-                .GetProperty("signatures")
-                .EnumerateArray()
+                .GetProperty("signatures") // Read or invoke the get property member on the value produced above.
+                .EnumerateArray() // Read or invoke the enumerate array member on the value produced above.
                 .Select(element => element.GetString() ?? "") // Project each input entry to the form consumed by the next stage.
                 .Where(value => value.Length != 0) // Keep only entries that satisfy the specified predicate.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.

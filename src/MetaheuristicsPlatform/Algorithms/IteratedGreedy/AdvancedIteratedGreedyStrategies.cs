@@ -168,7 +168,7 @@ public interface IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>
 public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> :
     IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> // Provide the IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved> contract through this implementation.
 { // Keep the implementation and owned state for DelegateIteratedGreedyPartialSolutionImprovement within this type.
-    private readonly IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> _improvement;
+    private readonly IteratedGreedyPartialSolutionImprovementDelegate<TSolution,TRemoved> _improvement; // Keep the improvement as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="improvement">Improvement method or callback applied to the candidate.</param>
@@ -193,7 +193,7 @@ public sealed class DelegateIteratedGreedyPartialSolutionImprovement<TSolution,T
         IOptimizationProblem<TSolution> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random, // Run-owned random source available to the operation.
         CancellationToken cancellationToken) => // Token the operation may observe for cancellation.
-        _improvement(
+        _improvement( // Produce the result of Improve from this expression.
             ref partialSolution, // Allow _improvement to update partialSolution in the caller's storage.
             in removedComponents, // Pass removedComponents by read-only reference to _improvement.
             problem, // Pass the problem definition to _improvement.

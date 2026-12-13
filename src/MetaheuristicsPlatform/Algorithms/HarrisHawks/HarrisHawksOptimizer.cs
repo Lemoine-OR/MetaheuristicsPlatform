@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Algorithms.HarrisHawks; // Keep the following t
 public sealed class HarrisHawksOptimizer :
     IMetaheuristic<double[], HarrisHawksOptimizerParameters> // Provide the IMetaheuristic<double[], HarrisHawksOptimizerParameters> contract through this implementation.
 { // Keep the implementation and owned state for HarrisHawksOptimizer within this type.
-    private const double MantegnaSigmaBeta15 =
+    private const double MantegnaSigmaBeta15 = // Keep the mantegna sigma beta15 as state owned by this type.
         0.6965745025576968; // Provide the initial value for the mantegna sigma beta15.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -95,7 +95,7 @@ public sealed class HarrisHawksOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, hawks[i]);
+            searchSpace.Sample(context.Random, hawks[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(hawks[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
@@ -161,7 +161,7 @@ public sealed class HarrisHawksOptimizer :
                     } // Finish the selected case before the common continuation.
                     else // Select the alternative path when the preceding guard does not hold.
                     { // Handle the complementary case after the preceding condition failed.
-                        MeanPosition(hawks, mean);
+                        MeanPosition(hawks, mean); // Perform the mean position operation before continuing with this path.
                         double r3 = context.Random.NextDouble(); // Keep the r3 local to the operation that uses it below.
                         double r4 = context.Random.NextDouble(); // Keep the r4 local to the operation that uses it below.
 
@@ -177,10 +177,10 @@ public sealed class HarrisHawksOptimizer :
                         } // Finish the current indexed update before advancing d.
                     } // Finish the alternative path before continuing.
 
-                    searchSpace.Clamp(candidate);
+                    searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                     candidateObjective = context.Evaluate(candidate, state); // Update the proposed candidate objective for the current search step.
-                    RequireFinite(candidateObjective);
-                    Array.Copy(candidate, hawks[i], dimension);
+                    RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
+                    Array.Copy(candidate, hawks[i], dimension); // Perform the copy operation before continuing with this path.
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
@@ -197,10 +197,10 @@ public sealed class HarrisHawksOptimizer :
                                 Math.Abs(rabbit[d] - hawks[i][d]); // Use the magnitude so the sign does not affect this quantity.
                         } // Finish the current indexed update before advancing d.
 
-                        searchSpace.Clamp(candidate);
+                        searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                         candidateObjective = context.Evaluate(candidate, state); // Update the proposed candidate objective for the current search step.
-                        RequireFinite(candidateObjective);
-                        Array.Copy(candidate, hawks[i], dimension);
+                        RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
+                        Array.Copy(candidate, hawks[i], dimension); // Perform the copy operation before continuing with this path.
                         objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                     } // Finish the selected case before the common continuation.
                     else if (r >= 0.5)
@@ -219,10 +219,10 @@ public sealed class HarrisHawksOptimizer :
                                     hawks[i][d]); // Subtract this value from the first term.
                         } // Finish the current indexed update before advancing d.
 
-                        searchSpace.Clamp(candidate);
+                        searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                         candidateObjective = context.Evaluate(candidate, state); // Update the proposed candidate objective for the current search step.
-                        RequireFinite(candidateObjective);
-                        Array.Copy(candidate, hawks[i], dimension);
+                        RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
+                        Array.Copy(candidate, hawks[i], dimension); // Perform the copy operation before continuing with this path.
                         objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                     } // Finish the selected case before the common continuation.
                     else // Select the alternative path when the preceding guard does not hold.
@@ -245,7 +245,7 @@ public sealed class HarrisHawksOptimizer :
                         } // Finish the selected case before the common continuation.
                         else // Select the alternative path when the preceding guard does not hold.
                         { // Handle the complementary case after the preceding condition failed.
-                            MeanPosition(hawks, mean);
+                            MeanPosition(hawks, mean); // Perform the mean position operation before continuing with this path.
 
                             for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                             { // Process the current item selected by the d index.
@@ -258,10 +258,10 @@ public sealed class HarrisHawksOptimizer :
                             } // Finish the current indexed update before advancing d.
                         } // Finish the alternative path before continuing.
 
-                        searchSpace.Clamp(candidate);
+                        searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                         candidateObjective = context.Evaluate(candidate, state); // Update the proposed candidate objective for the current search step.
-                        RequireFinite(candidateObjective);
-                        rapidDiveEvaluations++;
+                        RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
+                        rapidDiveEvaluations++; // Advance the rapid dive evaluations after processing the current value.
 
                         StoppingDecision firstDiveStop = context.EvaluateStopping( // Keep the first dive stop local to the operation that uses it below.
                             state with { RapidDiveEvaluations = rapidDiveEvaluations });
@@ -271,7 +271,7 @@ public sealed class HarrisHawksOptimizer :
 
                         if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                         { // Enter the replacement path only for a better objective under the configured sense.
-                            Array.Copy(candidate, hawks[i], dimension);
+                            Array.Copy(candidate, hawks[i], dimension); // Perform the copy operation before continuing with this path.
                             objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                         } // Keep the improvement update within the successful comparison branch.
                         else // Select the alternative path when the preceding guard does not hold.
@@ -284,15 +284,15 @@ public sealed class HarrisHawksOptimizer :
                                     LevyStep(context.Random); // Use this value as a factor in the product.
                             } // Finish the current indexed update before advancing d.
 
-                            searchSpace.Clamp(secondCandidate);
+                            searchSpace.Clamp(secondCandidate); // Perform the clamp operation before continuing with this path.
                             double secondObjective = // Keep the second objective local to the operation that uses it below.
                                 context.Evaluate(secondCandidate, state); // Use the result of Evaluate as the second objective for subsequent work.
-                            RequireFinite(secondObjective);
-                            rapidDiveEvaluations++;
+                            RequireFinite(secondObjective); // Enforce the constraint checked by RequireFinite before using the value below.
+                            rapidDiveEvaluations++; // Advance the rapid dive evaluations after processing the current value.
 
                             if (problem.Sense.IsBetter(secondObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                             { // Enter the replacement path only for a better objective under the configured sense.
-                                Array.Copy(secondCandidate, hawks[i], dimension);
+                                Array.Copy(secondCandidate, hawks[i], dimension); // Perform the copy operation before continuing with this path.
                                 objectives[i] = secondObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                             } // Keep the improvement update within the successful comparison branch.
                         } // Finish the alternative path before continuing.
@@ -319,7 +319,7 @@ public sealed class HarrisHawksOptimizer :
                 rapidDiveEvaluations, // Carry the computed rapid dive evaluations into HarrisHawksOptimizerState.
                 objectives[rabbitIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            context.CompleteIteration(state.RabbitFitness, state);
+            context.CompleteIteration(state.RabbitFitness, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
@@ -370,7 +370,7 @@ public sealed class HarrisHawksOptimizer :
         return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

@@ -68,7 +68,7 @@ public sealed class NsgaOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            AssignSharedRankFitness(
+            AssignSharedRankFitness( // Perform the assign shared rank fitness operation before continuing with this path.
                 population, // Supply the parent population to the evaluation operation.
                 problem.ObjectiveSenses, // Use problem's objective senses as an input to AssignSharedRankFitness.
                 parameters.SharingRadius, // Use the configured sharing radius for this operation.
@@ -101,7 +101,7 @@ public sealed class NsgaOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.

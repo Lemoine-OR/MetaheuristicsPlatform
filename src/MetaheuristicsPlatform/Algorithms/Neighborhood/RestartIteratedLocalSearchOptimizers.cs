@@ -13,8 +13,8 @@ namespace MetaheuristicsPlatform.Algorithms.Neighborhood; // Keep the following 
 public sealed class MultiStartLocalSearchOptimizer<TSolution> :
     IMetaheuristic<TSolution, MultiStartLocalSearchParameters> // Provide the IMetaheuristic<TSolution, MultiStartLocalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for MultiStartLocalSearchOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates a multi-start local-search composition.</summary>
     public MultiStartLocalSearchOptimizer( // Creates a multi-start local-search composition.
@@ -39,8 +39,8 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            NeighborhoodSearchReferences.Marti2003,
-            NeighborhoodSearchReferences.Talbi2009
+            NeighborhoodSearchReferences.Marti2003, // Set entry 0 in the ordered data supplied by this initializer.
+            NeighborhoodSearchReferences.Talbi2009 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -101,7 +101,7 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 
             acceptedMoves += localResult.AcceptedMoves; // Accumulate this contribution in the accepted-move count.
 
-            if (localResult.StoppingDecision.ShouldStop)
+            if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.
@@ -129,9 +129,9 @@ public sealed class MultiStartLocalSearchOptimizer<TSolution> :
 public sealed class IteratedLocalSearchOptimizer<TSolution> :
     IMetaheuristic<TSolution, IteratedLocalSearchParameters> // Provide the IMetaheuristic<TSolution, IteratedLocalSearchParameters> contract through this implementation.
 { // Keep the implementation and owned state for IteratedLocalSearchOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
-    private readonly ISolutionPerturbation<TSolution> _perturbation;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initialGenerator; // Keep the initial generator as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
+    private readonly ISolutionPerturbation<TSolution> _perturbation; // Keep the perturbation as state owned by this type.
 
     /// <summary>Creates an Iterated Local Search composition.</summary>
     public IteratedLocalSearchOptimizer( // Creates an Iterated Local Search composition.
@@ -158,8 +158,8 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            NeighborhoodSearchReferences.LourencoMartinStutzle2003,
-            NeighborhoodSearchReferences.Talbi2009
+            NeighborhoodSearchReferences.LourencoMartinStutzle2003, // Set entry 0 in the ordered data supplied by this initializer.
+            NeighborhoodSearchReferences.Talbi2009 // Set entry 1 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -223,7 +223,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             TSolution candidate = solutionCloner.Clone(current); // Compute the candidate solution once for the operations that follow.
-            _perturbation.Perturb(ref candidate, problem, context.Random);
+            _perturbation.Perturb(ref candidate, problem, context.Random); // Perform the perturb operation before continuing with this path.
 
             var state = new IteratedLocalSearchState( // Keep the state local to the operation that uses it below.
                 iteration, // Capture the current iteration index in the state snapshot.
@@ -248,7 +248,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             candidateFitness = localResult.Fitness; // Update the proposed fitness for the current search step.
             acceptedLocalMoves += localResult.AcceptedMoves; // Accumulate this contribution in the accepted local moves.
 
-            if (localResult.StoppingDecision.ShouldStop)
+            if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(localResult.StoppingDecision); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.
@@ -261,7 +261,7 @@ public sealed class IteratedLocalSearchOptimizer<TSolution> :
             { // Keep the work that depends on this condition within the guarded path.
                 current = candidate; // Update the incumbent solution for the current search step.
                 currentFitness = candidateFitness; // Update the current fitness for the current search step.
-                acceptedCandidates++;
+                acceptedCandidates++; // Advance the accepted candidates after processing the current value.
             } // Rejoin the enclosing operation after handling this condition.
 
             state = new IteratedLocalSearchState( // Update the current algorithm state for the current search step.

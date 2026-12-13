@@ -16,7 +16,7 @@ public sealed record ReferenceRandomStreamEntry(
 /// <summary>Records the derivation of named random streams from a common seed.</summary>
 public sealed class ReferenceRandomStreamTrace // Records the derivation of named random streams from a common seed.
 { // Keep the implementation and owned state for ReferenceRandomStreamTrace within this type.
-    private readonly List<ReferenceRandomStreamEntry> _entries = new();
+    private readonly List<ReferenceRandomStreamEntry> _entries = new(); // Keep the entries as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="masterSeed">Seed from which the named random streams are derived.</param>
@@ -50,8 +50,8 @@ public sealed class ReferenceRandomStreamTrace // Records the derivation of name
 
         byte[] nameBytes = Encoding.UTF8.GetBytes(streamName.Trim()); // Keep the name bytes local to the operation that uses it below.
         byte[] payload = new byte[12 + nameBytes.Length]; // Keep the payload local to the operation that uses it below.
-        BinaryPrimitives.WriteUInt64LittleEndian(payload.AsSpan(0, 8), MasterSeed);
-        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(8, 4), ordinal);
+        BinaryPrimitives.WriteUInt64LittleEndian(payload.AsSpan(0, 8), MasterSeed); // Perform the write uint64 little endian operation before continuing with this path.
+        BinaryPrimitives.WriteInt32LittleEndian(payload.AsSpan(8, 4), ordinal); // Perform the write int32 little endian operation before continuing with this path.
         nameBytes.AsSpan().CopyTo(payload.AsSpan(12));
 
         byte[] hash = SHA256.HashData(payload); // Keep the hash local to the operation that uses it below.

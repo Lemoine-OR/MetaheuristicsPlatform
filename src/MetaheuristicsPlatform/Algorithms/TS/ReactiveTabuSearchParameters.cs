@@ -154,7 +154,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// <summary>Resolves the tenure policy used to react to repeated configurations.</summary>
     /// <returns>The selected reactive tenure policy.</returns>
     public IReactiveTabuTenurePolicy CreateReactiveTenurePolicy() => // Resolves the tenure policy used to react to repeated configurations.
-        CustomReactiveTenurePolicy ??
+        CustomReactiveTenurePolicy ?? // Produce the result of CreateReactiveTenurePolicy from this expression.
         new ReactiveTabuTenurePolicy( // Supply the fallback when the preferred value is unavailable.
             InitialTabuTenure, // Supply InitialTabuTenure as input 1 to ReactiveTabuTenurePolicy.
             MinimumTabuTenure, // Supply MinimumTabuTenure as input 2 to ReactiveTabuTenurePolicy.
@@ -170,7 +170,7 @@ public sealed class ReactiveTabuSearchParameters : IMetaheuristicParameters
     /// <summary>Resolves the condition under which a tabu move can be admitted.</summary>
     /// <returns>The aspiration criterion for the search.</returns>
     public ITabuAspirationCriterion CreateAspirationCriterion() => // Resolves the condition under which a tabu move can be admitted.
-        CustomAspirationCriterion ??
+        CustomAspirationCriterion ?? // Produce the result of CreateAspirationCriterion from this expression.
         (AspirationCriterionKind switch // Supply the fallback when the preferred value is unavailable.
         { // Choose an outcome according to the incoming mode or category.
             TabuAspirationCriterionKind.BestSoFar => // Resolve the result for this explicit selection case.

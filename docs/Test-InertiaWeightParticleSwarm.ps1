@@ -19,7 +19,7 @@ foreach ($requiredPath in @($catalogPath, $pagePath, $sourcePath)) { # Check tha
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
         $catalogPath, # Supply the path to the catalog used by this check.
-        [System.Text.Encoding]::UTF8) |
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entry = # Select the catalog entry associated with this documentation target.
@@ -53,7 +53,7 @@ $page = # Hold the rendered page text for the checks or updates below.
 
 foreach ($requiredText in @(
     "10.1109/ICEC.1998.699146", # Provide the recorded publication DOI for the current documentation entry.
-    "inertia-weight-particle-swarm-shi-eberhart-1998",
+    "inertia-weight-particle-swarm-shi-eberhart-1998", # Keep this text entry in the order expected by its consumer.
     "## API example", # Require a usage example in the checked material.
     "### Update equations / iterations" # Use this heading to identify and organize the associated documentation section.
 )) { # Finish collecting the input list before processing its entries.
@@ -64,11 +64,11 @@ foreach ($requiredText in @(
 
 $source = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $sourcePath,
+        $sourcePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if (-not $source.Contains("MetaheuristicAlgorithmIds.InertiaWeightParticleSwarm") -or
-    -not $source.Contains("InertiaWeightPsoReferences")) {
+    -not $source.Contains("InertiaWeightPsoReferences")) { # Allow this alternative to satisfy the check.
     throw "Scientific source is not bound to the canonical ID/reference object." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 

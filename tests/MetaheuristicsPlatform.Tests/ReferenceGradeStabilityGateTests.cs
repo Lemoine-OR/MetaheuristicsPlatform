@@ -15,19 +15,19 @@ public sealed class ReferenceGradeStabilityGateTests // Group the scenarios that
             "algorithm-id", "0.173.0", 7UL, // Supply this fixed value at argument 1 of ReproducibilityManifest.
             "params", "dataset", provenance.ComputeFingerprint(), "net10.0"); // Supply this fixed value at argument 4 of ReproducibilityManifest.
         ParameterSchemaRegistry registry = new(); // Keep the registry local to the operation that uses it below.
-        registry.Register(
+        registry.Register( // Perform the register operation before continuing with this path.
             "algorithm-id", // Supply the fixture text expected by Register.
-            new[] { new ReferenceParameterDescriptor("iterations", "System.Int32", "10", "Maximum iterations.", 1, 100) });
+            new[] { new ReferenceParameterDescriptor("iterations", "System.Int32", "10", "Maximum iterations.", 1, 100) }); // Supply the ordered entries as one input to the enclosing operation.
         var protocol = new BenchmarkProtocol( // Keep the protocol local to the operation that uses it below.
             "protocol", "dataset", new ulong[] { 7 }, 0, 1, TimeSpan.FromSeconds(10)); // Supply this fixed value at argument 1 of BenchmarkProtocol.
         var composition = new CrossFamilyCompositionContract( // Keep the composition local to the operation that uses it below.
-            new[] { new ReferenceCompositionNode("search", "algorithm-id", ReferenceCompositionRole.PrimarySearch) },
+            new[] { new ReferenceCompositionNode("search", "algorithm-id", ReferenceCompositionRole.PrimarySearch) }, // Supply the ordered entries as one input to the enclosing operation.
             Array.Empty<ReferenceCompositionEdge>()); // Use the value computed by Empty as an input to CrossFamilyCompositionContract.
         ReferenceRandomStreamTrace trace = new(7UL); // Keep the trace local to the operation that uses it below.
-        trace.DeriveSeed("main");
+        trace.DeriveSeed("main"); // Perform the derive seed operation before continuing with this path.
         var references = new[] // Keep the references local to the operation that uses it below.
         { // List the values in the order expected by the receiving operation.
-            new LockedScientificReference("algorithm-id", "10.1000/example", "Example reference.")
+            new LockedScientificReference("algorithm-id", "10.1000/example", "Example reference.") // Set entry 0 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         ReferenceGradeGateReport report = ReferenceGradeStabilityGate.Evaluate( // Keep the report local to the operation that uses it below.

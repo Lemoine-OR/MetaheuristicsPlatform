@@ -15,25 +15,25 @@ $page=Read-Utf8File "docs\\pages\\algorithms\\adaptive-harmony-search-differenti
 $science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020",
+    "adaptive-harmony-search-differential-evolution-zhao-li-hao-liu-yuan-2020", # Keep this text entry in the order expected by its consumer.
     "10.3390/app10082916", # Provide the recorded publication DOI for the current documentation entry.
-    "AdaptiveHarmonySearchDifferentialEvolutionOptimizer",
-    "DE/best/2",
-    "WeightedLehmerMean",
-    "MinimumHarmonyMemorySize",
-    "MaximumHarmonyMemorySizePerDimension",
-    "LearningPeriod",
-    "0.99"
+    "AdaptiveHarmonySearchDifferentialEvolutionOptimizer", # Keep this text entry in the order expected by its consumer.
+    "DE/best/2", # Keep this text entry in the order expected by its consumer.
+    "WeightedLehmerMean", # Keep this text entry in the order expected by its consumer.
+    "MinimumHarmonyMemorySize", # Keep this text entry in the order expected by its consumer.
+    "MaximumHarmonyMemorySizePerDimension", # Keep this text entry in the order expected by its consumer.
+    "LearningPeriod", # Keep this text entry in the order expected by its consumer.
+    "0.99" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "aHSDE validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "AdaptiveSampleIsClampedToPublishedRange",
-    "LinearHarmonyMemoryReductionIsDocumented",
-    "MaximizationIsRejected",
-    "FactoryCreatesScientificIdentity"
+    "AdaptiveSampleIsClampedToPublishedRange", # Keep this text entry in the order expected by its consumer.
+    "LinearHarmonyMemoryReductionIsDocumented", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsRejected", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesScientificIdentity" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "aHSDE validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.

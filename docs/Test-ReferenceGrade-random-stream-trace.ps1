@@ -25,7 +25,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "## Stability guarantee", # Use this heading to identify and organize the associated documentation section.
         "## Versioning rule", # Use this heading to identify and organize the associated documentation section.
         "## Validation",        "reference-grade-random-stream-trace", # Use this heading to identify and organize the associated documentation section.
-        "v0.171.0"
+        "v0.171.0" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Reference-grade page marker missing: $marker" # Report the missing marker so the affected input can be identified.
@@ -33,8 +33,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-        "public sealed class ReferenceRandomStreamTrace",
-        "DeriveSeed"
+        "public sealed class ReferenceRandomStreamTrace", # Keep this text entry in the order expected by its consumer.
+        "DeriveSeed" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Reference-grade source marker missing: $marker" # Report the missing marker so the affected input can be identified.

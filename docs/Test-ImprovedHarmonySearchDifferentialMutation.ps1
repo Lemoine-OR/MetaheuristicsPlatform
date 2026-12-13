@@ -15,21 +15,21 @@ $page=Read-Utf8File "docs\\pages\\algorithms\\improved-harmony-search-differenti
 $science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012",
+    "improved-harmony-search-differential-mutation-yong-liu-zhang-feng-2012", # Keep this text entry in the order expected by its consumer.
     "10.1155/2012/147950", # Provide the recorded publication DOI for the current documentation entry.
-    "ImprovedHarmonySearchDifferentialMutationOptimizer",
-    "0.6 + (0.4 * random.NextDouble())",
-    "r2 == j || r2 == r1",
-    "minimization only"
+    "ImprovedHarmonySearchDifferentialMutationOptimizer", # Keep this text entry in the order expected by its consumer.
+    "0.6 + (0.4 * random.NextDouble())", # Keep this text entry in the order expected by its consumer.
+    "r2 == j || r2 == r1", # Keep this text entry in the order expected by its consumer.
+    "minimization only" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "IHSDE validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "ScaleFactorRangeIsPointSixToOne",
-    "MaximizationIsRejected",
-    "FactoryCreatesScientificIdentity"
+    "ScaleFactorRangeIsPointSixToOne", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsRejected", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesScientificIdentity" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "IHSDE validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.

@@ -40,7 +40,7 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
                 System.Globalization.CultureInfo.InvariantCulture); // Read the invariant culture value for Parse.
 
         _problem = // Update the problem definition for the current search step.
-            new ContinuousOptimizationProblem(
+            new ContinuousOptimizationProblem( // Use this value for the problem update.
                 BoundedContinuousSearchSpace.Uniform( // Use the same lower and upper bounds for every decision coordinate.
                     Dimension, // Size this bounded fixture to the required number of coordinates.
                     -5.12, // Apply the same lower endpoint to every decision coordinate.
@@ -70,12 +70,12 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public double SequentialVariation() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Sequential); // Use DeExecutionMode's sequential as an input to Run.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public double ParallelVariation() =>
-        Run(
+        Run( // Execute the configured operation with the inputs provided here.
             DeExecutionMode.Parallel); // Use DeExecutionMode's parallel as an input to Run.
 
     private double Run(
@@ -87,26 +87,26 @@ public class DeVariationShapeSensitivityBenchmarks // Keep the benchmark operati
                 new DifferentialEvolutionParameters // Construct the value consumed as input 2 to Optimize.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = // Fix the initial population size for this scenario.
-                        PopulationSize,
+                        PopulationSize, // Use this value for the population size update.
                     DifferentialWeight = 0.7, // Set the constructed object's differential weight before using it.
                     CrossoverProbability = 0.9, // Set the constructed object's crossover probability before using it.
                     MutationStrategy = // Set the constructed object's mutation strategy before using it.
-                        DeMutationStrategy.Rand1,
+                        DeMutationStrategy.Rand1, // Use this value for the mutation strategy update.
                     CrossoverStrategy = // Set the constructed object's crossover strategy before using it.
-                        DeCrossoverStrategy.Binomial,
+                        DeCrossoverStrategy.Binomial, // Use this value for the crossover strategy update.
                     BoundaryHandling = // Set the constructed object's boundary handling before using it.
-                        DeBoundaryHandling.Reflect,
+                        DeBoundaryHandling.Reflect, // Use this value for the boundary handling update.
                     VariationExecution = // Set the constructed object's variation execution before using it.
                         new DeExecutionOptions // Configure how the differential evolution fixture dispatches its work.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                variationMode
+                                variationMode // Use this value for the mode update.
                         }, // Finish setting the selected fields before passing the constructed object onward.
                     EvaluationExecution = // Set the constructed object's evaluation execution before using it.
                         new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
                         { // Supply the configuration values before the constructed object is used.
                             Mode = // Select the behavior branch that this fixture is intended to exercise.
-                                EvaluationExecutionMode.Sequential
+                                EvaluationExecutionMode.Sequential // Use this value for the mode update.
                         } // Finish setting the selected fields before passing the constructed object onward.
                 }, // Keep the completed fixture settings together as one input.
                 new ArraySolutionCloner<double>(), // Give the run independent snapshots of mutable arrays.

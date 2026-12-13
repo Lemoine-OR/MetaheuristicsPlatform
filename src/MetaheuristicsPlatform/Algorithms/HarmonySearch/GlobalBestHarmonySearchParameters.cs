@@ -41,15 +41,15 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             HarmonyMemoryConsiderationRate, // Use the current harmony memory consideration rate for ValidateProbability.
             nameof(HarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             MinimumPitchAdjustmentRate, // Use the current minimum pitch adjustment rate for ValidateProbability.
             nameof(MinimumPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             MaximumPitchAdjustmentRate, // Use the current maximum pitch adjustment rate for ValidateProbability.
             nameof(MaximumPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -68,7 +68,7 @@ public sealed class GlobalBestHarmonySearchParameters : IMetaheuristicParameters
     /// </summary>
     public double GetPitchAdjustmentRate(int generation)
     { // Resolve the requested value from the available inputs and state.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (generation < 1 || // Reject the invalid input or state before the remaining operation can use it.
             generation > MaximumImprovisations)

@@ -27,7 +27,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
     public void RepetitionMemoryReportsCycleLengthAndVisitCount() // Verify the scenario for repetition memory reports cycle length and visit count.
     { // Set up the input and exercise the contract under test.
         var memory = new ConfigurationRepetitionMemory(); // Keep the memory local to the operation that uses it below.
-        memory.Observe(7UL, iteration: 2);
+        memory.Observe(7UL, iteration: 2); // Perform the observe operation before continuing with this path.
 
         TabuSearchRepetitionObservation observation = // Keep the observation local to the operation that uses it below.
             memory.Observe(7UL, iteration: 9); // Use the result of Observe as the observation for subsequent work.
@@ -266,9 +266,9 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             policy.Observe(in context) // Read the diversification requested value for True.
-                .DiversificationRequested);
+                .DiversificationRequested); // Read or invoke the diversification requested member on the value produced above.
 
-        policy.AcknowledgeDiversification();
+        policy.AcknowledgeDiversification(); // Perform the acknowledge diversification operation before continuing with this path.
 
         TabuSearchRepetitionObservation fresh = // Keep the fresh local to the operation that uses it below.
             new(false, -1, 0, 1); // Construct the value used for fresh before invoking its consumers.
@@ -281,7 +281,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
         Assert.False( // Require the scenario's rejection or negative predicate to hold.
             policy.Observe(in freshContext) // Read the diversification requested value for False.
-                .DiversificationRequested);
+                .DiversificationRequested); // Read or invoke the diversification requested member on the value produced above.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -322,8 +322,8 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
             TabuSearchComponentCatalog.All.Count, // Supply the expected value from the fixture's contract.
             TabuSearchComponentCatalog.All // Read the observed result to compare against the expectation.
                 .Select(static entry => entry.Id) // Project each input entry to the form consumed by the next stage.
-                .Distinct(StringComparer.Ordinal)
-                .Count());
+                .Distinct(StringComparer.Ordinal) // Read or invoke the distinct member on the value produced above.
+                .Count()); // Read or invoke the count member on the value produced above.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -368,11 +368,11 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             (optimizer.Descriptor.Mechanisms &
-             MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive) != 0);
+             MetaheuristicsPlatform.Classification.MetaheuristicMechanism.Adaptive) != 0); // Keep only the bits enabled by both operands.
 
         Assert.True( // Require the predicate below to hold for the resulting state.
             (optimizer.Descriptor.Mechanisms &
-             MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0);
+             MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0); // Keep only the bits enabled by both operands.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -483,14 +483,14 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
                 int, // Bind ReactiveTabuSearchOptimizer's generic slot 3 to int.
                 int, // Bind ReactiveTabuSearchOptimizer's generic slot 4 to int.
                 LineEnumerator>( // Bind ReactiveTabuSearchOptimizer's generic slot 5 to LineEnumerator.
-                new DelegateTabuSearchInitialSolutionGenerator<int>(
+                new DelegateTabuSearchInitialSolutionGenerator<int>( // Construct the value consumed as argument 1.
                     (_, _) => 0), // Provide the callback that supplies this argument's behavior when invoked.
-                new LineNeighborhood(),
+                new LineNeighborhood(), // Construct the value consumed as argument 2.
                 moveOperator,
-                new LineAttributeProvider(),
-                new DelegateTabuSearchSolutionSignatureProvider<int>(
+                new LineAttributeProvider(), // Construct the value consumed as argument 4.
+                new DelegateTabuSearchSolutionSignatureProvider<int>( // Construct the value consumed as argument 5.
                     (in int value) => unchecked((ulong)(long)value)), // Provide the callback that supplies this argument's behavior when invoked.
-                deltaEvaluator: null,
+                deltaEvaluator: null, // Supply no value for argument 6 on this path.
                 memoryFactory: _ => new NeverTabuMemory<int>()); // Provide the callback that supplies this argument's behavior when invoked.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
@@ -710,7 +710,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
 
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
 
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
@@ -753,7 +753,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) => // Receive the move through the StepMove contract.
-            solution;
+            solution; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -788,7 +788,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public int GetAttributeToForbid(
             in int solution, // Read the integer fixture state without replacing it.
             in StepMove move) => // Receive the move through the StepMove contract.
-            solution;
+            solution; // Produce the result of GetAttributeToForbid from this expression.
     } // End the fixture scope for LineAttributeProvider.
 
     private sealed class QuadraticProblem :
@@ -879,7 +879,7 @@ public sealed class ReactiveTabuSearchAdvancedTests // Group the scenarios that 
         public bool IsTabu(
             in T attribute, // Receive the attribute through the T contract.
             long iteration) => // Use the current iteration index supplied by the caller.
-            false;
+            false; // Produce the result of IsTabu from this expression.
 
         public void Register(
             in T attribute, // Receive the attribute through the T contract.

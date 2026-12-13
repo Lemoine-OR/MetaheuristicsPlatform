@@ -77,7 +77,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             AdvancedParameterSettingFreeHarmonySearchIterationParameters // Read the observed result to compare against the expectation.
-                .GetPitchAdjustmentRate(
+                .GetPitchAdjustmentRate( // Read or invoke the get pitch adjustment rate member on the value produced above.
                     hmcr, // Supply hmcr as input 1 to GetPitchAdjustmentRate.
                     dimension), // Pass the number of decision coordinates to GetPitchAdjustmentRate.
             12); // Use this fixed numeric input at argument 3 of Equal.
@@ -135,7 +135,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
     { // Set up the input and exercise the contract under test.
         string[] names = // Keep the names local to the operation that uses it below.
             typeof(AdvancedParameterSettingFreeHarmonySearchIterationParameters) // Use the result of ToArray as the names for subsequent work.
-                .GetProperties()
+                .GetProperties() // Read or invoke the get properties member on the value produced above.
                 .Select(static property => property.Name) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -274,7 +274,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationTests // G
                 MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch).Descriptor.Id, // Use MetaheuristicAlgorithmIds's parameter setting free harmony search as an input to Create.
             MetaheuristicFactory.Create<AdvancedParameterSettingFreeHarmonySearchIterationOptimizer>( // Resolve the registered optimizer through the production catalog to verify its wiring.
                 MetaheuristicAlgorithmIds.AdvancedParameterSettingFreeHarmonySearchIteration) // Use MetaheuristicAlgorithmIds's advanced parameter setting free harmony search iteration as an input to Create.
-                .Descriptor.Id
+                .Descriptor.Id // Read or invoke the descriptor member on the value produced above.
         ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

@@ -68,7 +68,7 @@ public sealed class VaeaOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            MultiobjectiveToolkit.SortFronts(
+            MultiobjectiveToolkit.SortFronts( // Perform the sort fronts operation before continuing with this path.
                 population, // Pass the parent population to SortFronts.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -97,7 +97,7 @@ public sealed class VaeaOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -206,7 +206,7 @@ public sealed class VaeaOptimizer :
                                 candidate, // Pass the candidate solution to NormalizeObjectives.
                                 population, // Pass the parent population to NormalizeObjectives.
                                 senses)[index]) // Pass the directions for the objective coordinates to NormalizeObjectives.
-                    .First();
+                    .First(); // Read or invoke the first member on the value produced above.
 
             if (!chosen.Contains(extreme)) // Handle the case rejected by the predicate.
                 chosen.Add(extreme); // Retain the supplied entry in the destination collection.
@@ -257,7 +257,7 @@ public sealed class VaeaOptimizer :
                         pool[i], // Pass the selected entry from pool to NormalizeObjectives.
                         population, // Pass the parent population to NormalizeObjectives.
                         senses) // Pass the directions for the objective coordinates to NormalizeObjectives.
-                    .Sum();
+                    .Sum(); // Read or invoke the sum member on the value produced above.
 
                 double score = // Keep the score local to the operation that uses it below.
                     minimumAngle - // Use the minimum angle as the starting value of the difference.

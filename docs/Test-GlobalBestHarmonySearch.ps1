@@ -59,19 +59,19 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\global-best-harmony-search-omran-mahdavi-2008.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.GlobalBestHarmonySearch",
-    "HarmonySearchReferences.OmranMahdavi2008",
-    "GetPitchAdjustmentRate(",
-    "FindBestIndex(",
-    "globalBestCoordinate",
-    "random.NextInt32(",
-    "destination.Length",
-    "harmonyMemory[bestIndex][globalBestCoordinate]",
-    "searchSpace.Clamp(",
-    "MaximumGlobalBestHarmonySearchImprovisations"
+    "MetaheuristicAlgorithmIds.GlobalBestHarmonySearch", # Keep this text entry in the order expected by its consumer.
+    "HarmonySearchReferences.OmranMahdavi2008", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentRate(", # Keep this text entry in the order expected by its consumer.
+    "FindBestIndex(", # Keep this text entry in the order expected by its consumer.
+    "globalBestCoordinate", # Keep this text entry in the order expected by its consumer.
+    "random.NextInt32(", # Keep this text entry in the order expected by its consumer.
+    "destination.Length", # Keep this text entry in the order expected by its consumer.
+    "harmonyMemory[bestIndex][globalBestCoordinate]", # Keep this text entry in the order expected by its consumer.
+    "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
+    "MaximumGlobalBestHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
 
         throw "Global-best Harmony Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
@@ -85,13 +85,13 @@ if ($parameters.Contains("Bandwidth") -or
 } # Continue only after the expected content has been found.
 
 foreach ($testMarker in @(
-    "DynamicParScheduleMatchesPublishedEquation",
-    "PublicParametersContainNoBandwidth",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "MaximizationUsesObjectiveSenseSymmetrically",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesThreeDistinctHarmonySearchIdentities"
+    "DynamicParScheduleMatchesPublishedEquation", # Keep this text entry in the order expected by its consumer.
+    "PublicParametersContainNoBandwidth", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "MaximizationUsesObjectiveSenseSymmetrically", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesThreeDistinctHarmonySearchIdentities" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Global-best Harmony Search validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -103,11 +103,11 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($identity in @(
-    "harmony-search-geem-kim-loganathan-2001",
-    "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-    "global-best-harmony-search-omran-mahdavi-2008",
-    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-    "novel-global-harmony-search-zou-gao-wu-li-2010"
+    "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+    "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+    "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+    "novel-global-harmony-search-zou-gao-wu-li-2010" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -127,7 +127,7 @@ $ghs = # Set the ghs for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "global-best-harmony-search-omran-mahdavi-2008"
+                "global-best-harmony-search-omran-mahdavi-2008" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     )[0]
 
@@ -166,16 +166,16 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1016/j.amc.2007.09.004", # Provide the recorded publication DOI for the current documentation entry.
-    "x_i^{new}=x_k^{best}",
-    "randomly selected decision-variable index",
-    "no bandwidth parameter",
-    "platform boundary repair"
+    "x_i^{new}=x_k^{best}", # Keep this text entry in the order expected by its consumer.
+    "randomly selected decision-variable index", # Keep this text entry in the order expected by its consumer.
+    "no bandwidth parameter", # Keep this text entry in the order expected by its consumer.
+    "platform boundary repair" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Global-best Harmony Search validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Global-best Harmony Search validation passed: Omran-Mahdavi 2008 dynamic PAR + bandwidth-free cross-coordinate pitch preserved; SGHS remains a separate catalog identity." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Global-best Harmony Search validation passed: Omran-Mahdavi 2008 dynamic PAR + bandwidth-free cross-coordinate pitch preserved; SGHS remains a separate catalog identity." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

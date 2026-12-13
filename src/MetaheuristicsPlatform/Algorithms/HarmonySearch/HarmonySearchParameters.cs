@@ -43,11 +43,11 @@ public sealed class HarmonySearchParameters : IMetaheuristicParameters
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             HarmonyMemoryConsiderationRate, // Use the current harmony memory consideration rate for ValidateProbability.
             nameof(HarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             PitchAdjustmentRate, // Use the current pitch adjustment rate for ValidateProbability.
             nameof(PitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 

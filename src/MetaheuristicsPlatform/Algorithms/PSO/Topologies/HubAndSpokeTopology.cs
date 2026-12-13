@@ -62,11 +62,11 @@ public sealed class HubAndSpokeTopology : IPsoTopology
         { // Process the current item selected by the i index.
             if (i != HubIndex) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                builder.AddEdge(HubIndex, i);
+                builder.AddEdge(HubIndex, i); // Perform the add edge operation before continuing with this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current indexed update before advancing i.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up HubAndSpokeTopology.

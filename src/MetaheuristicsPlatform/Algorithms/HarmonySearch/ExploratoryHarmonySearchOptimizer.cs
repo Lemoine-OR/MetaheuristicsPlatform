@@ -104,12 +104,12 @@ public sealed class ExploratoryHarmonySearchOptimizer :
 
         for (int i = 0; i < harmonyMemorySize; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, harmonyMemory[i]);
+            searchSpace.Sample(context.Random, harmonyMemory[i]); // Perform the sample operation before continuing with this path.
             objectiveValues[i] = context.Evaluate(harmonyMemory[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
-            RequireFiniteObjective(objectiveValues[i]);
+            RequireFiniteObjective(objectiveValues[i]); // Enforce the constraint checked by RequireFiniteObjective before using the value below.
 
             StoppingDecision initializationStop = context.EvaluateStopping(state); // Keep the initialization stop local to the operation that uses it below.
-            if (initializationStop.ShouldStop)
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete(initializationStop, state); // Finalize optimization through the shared context so its accounting is retained.
             } // Keep the termination handling within the positive stop branch.
@@ -127,7 +127,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
             int bestIndex = FindBestIndex(objectiveValues, problem.Sense); // Keep the best index available while comparing subsequent candidates.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new HarmonySearchState(
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for HarmonySearchState.
                     HarmonyMemorySize: harmonyMemory.Length, // Set the harmony memory size input explicitly for HarmonySearchState.
@@ -139,7 +139,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                     MemoryBestFitness: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                     MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            ImproviseHarmony(
+            ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
                 harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
                 objectiveValues, // Pass the objective coordinates to ImproviseHarmony.
                 candidate, // Pass the candidate solution to ImproviseHarmony.
@@ -149,7 +149,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                 improvisation); // Supply improvisation as input 7 to ImproviseHarmony.
 
             double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
-            RequireFiniteObjective(candidateObjective);
+            RequireFiniteObjective(candidateObjective); // Enforce the constraint checked by RequireFiniteObjective before using the value below.
 
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
             double replacedObjective = objectiveValues[worstIndex]; // Keep the replaced objective local to the operation that uses it below.
@@ -166,7 +166,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
             worstIndex = FindWorstIndex(objectiveValues, problem.Sense); // Refresh the worst index before downstream comparisons or updates.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new HarmonySearchState(
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for HarmonySearchState.
                     HarmonyMemorySize: harmonyMemory.Length, // Set the harmony memory size input explicitly for HarmonySearchState.
@@ -178,7 +178,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
                     MemoryBestFitness: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                     MemoryWorstFitness: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            context.CompleteIteration(objectiveValues[bestIndex], state);
+            context.CompleteIteration(objectiveValues[bestIndex], state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -195,7 +195,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
     } // End the run after its result or stopping path has been resolved.
 
 
-    private static void ImproviseHarmony(
+    private static void ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
         double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         double[] objectiveValues, // Use the objective coordinates supplied by the caller.
         Span<double> destination, // Receive the destination through the Span<double> contract.
@@ -255,11 +255,11 @@ public sealed class ExploratoryHarmonySearchOptimizer :
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing coordinate.
 
-        searchSpace.Clamp(destination);
+        searchSpace.Clamp(destination); // Perform the clamp operation before continuing with this path.
     } // Return control to the caller after ImproviseHarmony completes.
 
 
-    private static int FindBestIndex(
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
@@ -274,7 +274,7 @@ public sealed class ExploratoryHarmonySearchOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.

@@ -25,12 +25,12 @@ Run `pwsh -NoProfile -File tools/Measure-SourceLineComments.ps1` from the reposi
 
 | Source group | Files measured | Code lines | With an inline comment |
 | --- | ---: | ---: | ---: |
-| Library C# | 809 | 66,672 | 61,285 |
-| Test C# | 224 | 30,341 | 28,505 |
-| Benchmark C# | 145 | 10,418 | 9,934 |
+| Library C# | 809 | 66,672 | 63,646 |
+| Test C# | 224 | 30,341 | 29,348 |
+| Benchmark C# | 145 | 10,418 | 10,087 |
 | Tool C# | 2 | 149 | 149 |
-| PowerShell | 196 | 19,470 | 14,565 |
-| **Total** | **1,376** | **127,050** | **114,438**** |
+| PowerShell | 196 | 19,470 | 16,639 |
+| **Total** | **1,376** | **127,050** | **119,869**** |
 
 ### Cross-cutting contracts
 
@@ -113,6 +113,10 @@ This batch adds 9,739 qualifying same-line English annotations across 1,014 C# a
 ### Type contracts, fixture intent, and script data
 
 This batch adds 12,023 qualifying same-line English annotations across 866 C# and PowerShell files. It documents generic slots and interface contracts, search state declarations, benchmark setup, test assertions, script parameters, and generated artifact records. PowerShell here-string payloads remain literal because inserting comments inside them would change the generated text. The audit reports 114,438 of 127,050 code lines with a same-line comment and 12,612 remaining. Roslyn and PowerShell parser checks excluded proposed insertions that changed significant syntax.
+
+### Residual expressions and script continuations
+
+This batch adds 5,431 qualifying same-line English annotations in 650 C# and PowerShell files. It documents search guards and state transitions, argument and expression boundaries, and script transformations and validation checks. It also removes 2,454 duplicate PowerShell continuation annotations without changing non-comment tokens. The audit reports 119,869 of 127,050 code lines with same-line comments and 7,181 remaining. Inline insertions that changed the significant source tokens were excluded.
 
 ## Source equivalence
 

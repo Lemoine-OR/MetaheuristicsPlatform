@@ -13,7 +13,7 @@ public delegate ulong TabuSearchSolutionSignatureFactory<TSolution>(
 public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
     ITabuSearchSolutionSignatureProvider<TSolution> // Provide the ITabuSearchSolutionSignatureProvider<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateTabuSearchSolutionSignatureProvider within this type.
-    private readonly TabuSearchSolutionSignatureFactory<TSolution> _factory;
+    private readonly TabuSearchSolutionSignatureFactory<TSolution> _factory; // Keep the factory as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="factory">Callback or factory used to create the requested run component.</param>
@@ -28,5 +28,5 @@ public sealed class DelegateTabuSearchSolutionSignatureProvider<TSolution> :
     /// <param name="solution">Visited solution whose configuration is represented.</param>
     /// <returns>The stable 64-bit configuration signature.</returns>
     public ulong GetSignature(in TSolution solution) => // Computes the domain-owned repetition key for a solution.
-        _factory(in solution);
+        _factory(in solution); // Produce the result of GetSignature from this expression.
 } // End the scope of the members that make up DelegateTabuSearchSolutionSignatureProvider.

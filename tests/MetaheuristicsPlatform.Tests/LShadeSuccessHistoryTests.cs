@@ -112,7 +112,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                     Improvement: 3.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
-        policy.CompleteGeneration(
+        policy.CompleteGeneration( // Perform the complete generation operation before continuing with this path.
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
             feedback); // Supply feedback as input 3 to CompleteGeneration.
@@ -185,7 +185,7 @@ public sealed class LShadeSuccessHistoryTests // Group the scenarios that exerci
                     Improvement: 1.0) // Set the improvement input explicitly for DeSelectionFeedback.
             }; // Complete the ordered fixture data before the next operation.
 
-        policy.CompleteGeneration(
+        policy.CompleteGeneration( // Perform the complete generation operation before continuing with this path.
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
             feedback); // Supply feedback as input 3 to CompleteGeneration.

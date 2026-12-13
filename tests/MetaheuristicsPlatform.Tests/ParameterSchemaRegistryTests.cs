@@ -10,14 +10,14 @@ public sealed class ParameterSchemaRegistryTests // Group the scenarios that exe
         ParameterSchemaRegistry registry = new(); // Keep the registry local to the operation that uses it below.
         var schema = new[] // Keep the schema local to the operation that uses it below.
         { // List the values in the order expected by the receiving operation.
-            new ReferenceParameterDescriptor("iterations", "System.Int32", "100", "Maximum iterations.", 1, 10000)
+            new ReferenceParameterDescriptor("iterations", "System.Int32", "100", "Maximum iterations.", 1, 10000) // Set entry 0 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
-        registry.Register("algorithm-id", schema);
+        registry.Register("algorithm-id", schema); // Perform the register operation before continuing with this path.
         Assert.Single(registry.Get("algorithm-id")); // Check the expected observation from this scenario.
         Assert.Throws<InvalidOperationException>(() => registry.Register("algorithm-id", schema)); // Check how the operation rejects this invalid input or state.
         Assert.Throws<ArgumentException>(() => registry.Register( // Check how the operation rejects this invalid input or state.
             "other-id", // Supply the fixture text expected by Register.
-            new[] { schema[0], schema[0] }));
+            new[] { schema[0], schema[0] })); // Supply the ordered entries as one input to the enclosing operation.
     } // End the scenario after all assertions have been evaluated.
 } // End the fixture scope for ParameterSchemaRegistryTests.

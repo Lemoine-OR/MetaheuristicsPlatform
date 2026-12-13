@@ -42,19 +42,19 @@ public sealed class SimulatedAnnealingOptimizer<
         TSolution, // Bind IMetaheuristic's generic slot 1 to TSolution.
         SimulatedAnnealingParameters> // Bind IMetaheuristic's generic slot 2 to SimulatedAnnealingParameters.
 { // Keep the implementation and owned state for SimulatedAnnealingOptimizer within this type.
-    private readonly ISimulatedAnnealingInitialSolutionGenerator<TSolution>
+    private readonly ISimulatedAnnealingInitialSolutionGenerator<TSolution> // Keep the initial solution generator as state owned by this type.
         _initialSolutionGenerator;
 
-    private readonly IStochasticNeighborhood<
+    private readonly IStochasticNeighborhood< // Keep the neighborhood as state owned by this type.
         TSolution, // Bind IStochasticNeighborhood's generic slot 1 to TSolution.
         TMove> _neighborhood; // Bind IStochasticNeighborhood's generic slot 2 to TMove.
 
-    private readonly IReversibleMoveOperator<
+    private readonly IReversibleMoveOperator< // Keep the move operator as state owned by this type.
         TSolution, // Bind IReversibleMoveOperator's generic slot 1 to TSolution.
         TMove, // Bind IReversibleMoveOperator's generic slot 2 to TMove.
         TUndo> _moveOperator; // Bind IReversibleMoveOperator's generic slot 3 to TUndo.
 
-    private readonly IMoveObjectiveDeltaEvaluator<
+    private readonly IMoveObjectiveDeltaEvaluator< // Keep the delta evaluator as state owned by this type.
         TSolution, // Bind IMoveObjectiveDeltaEvaluator's generic slot 1 to TSolution.
         TMove>? _deltaEvaluator; // Bind IMoveObjectiveDeltaEvaluator's generic slot 2 to TMove.
 
@@ -94,7 +94,7 @@ public sealed class SimulatedAnnealingOptimizer<
                 nameof(moveOperator)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         _deltaEvaluator = // Set the delta evaluator for later work on this path.
-            deltaEvaluator;
+            deltaEvaluator; // Use this value for the delta evaluator update.
     } // Complete SimulatedAnnealingOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, supported search spaces, and literature for this optimizer.</summary>
@@ -105,7 +105,7 @@ public sealed class SimulatedAnnealingOptimizer<
             Name = "Simulated Annealing", // Set the constructed object's name before using it.
             Acronym = "SA", // Set the constructed object's acronym before using it.
             SolutionModel = // Set the constructed object's solution model before using it.
-                MetaheuristicSolutionModel.SingleSolution,
+                MetaheuristicSolutionModel.SingleSolution, // Use this value for the solution model update.
             Families = // Group the implementation under the scientific families listed below.
                 MetaheuristicFamily.TrajectoryBased | // Compute the next families from the following expression.
                 MetaheuristicFamily.LocalSearch, // Include this flag alongside the other capabilities described by the mask.
@@ -123,8 +123,8 @@ public sealed class SimulatedAnnealingOptimizer<
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    SimulatedAnnealingReferences.MetropolisEtAl1953,
-                    SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983
+                    SimulatedAnnealingReferences.MetropolisEtAl1953, // Set entry 0 in the ordered data supplied by this initializer.
+                    SimulatedAnnealingReferences.KirkpatrickGelattVecchi1983 // Set entry 1 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -299,7 +299,7 @@ public sealed class SimulatedAnnealingOptimizer<
                     out TMove move)) // Receive the move produced by TrySampleMove in this scope.
             { // Keep the work that depends on this condition within the guarded path.
                 // A failed sample consumes neither a transition index nor a cooling-level slot.
-                consecutiveSamplingFailures++;
+                consecutiveSamplingFailures++; // Advance the consecutive sampling failures after processing the current value.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                     CreateState( // Use the result of CreateState to refresh the state.
@@ -341,7 +341,7 @@ public sealed class SimulatedAnnealingOptimizer<
             transitionIndex++; // Advance the transition index before processing the next candidate.
 
             // Use one temperature throughout a level and publish cooling only after its last step.
-            acceptancePolicy.SetTemperature(
+            acceptancePolicy.SetTemperature( // Perform the set temperature operation before continuing with this path.
                 temperature); // Pass the current temperature to SetTemperature.
 
             TrajectoryStepResult step = // Compute the size of the proposed update once for the operations that follow.
@@ -356,14 +356,14 @@ public sealed class SimulatedAnnealingOptimizer<
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             // Account for candidate evaluations before publishing the new trajectory snapshot.
-            TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
+            TrajectoryStepEvaluationAccounting.RegisterVisitedStep( // Perform the register visited step operation before continuing with this path.
                 context, // Pass the context carrying run state and services to RegisterVisitedStep.
                 solutionCloner, // Pass the solution snapshot policy to RegisterVisitedStep.
                 in solution, // Pass the solution representation to RegisterVisitedStep.
                 in step); // Pass the size of the proposed update to RegisterVisitedStep.
 
             currentObjective = // Update the incumbent objective for the current search step.
-                step.ResultingObjective;
+                step.ResultingObjective; // Use this value for the current objective update.
 
             statistics.Record( // Run Record at this point so subsequent work observes the recorded state.
                 in step); // Pass the size of the proposed update to Record.
@@ -375,12 +375,12 @@ public sealed class SimulatedAnnealingOptimizer<
                     currentObjective); // Pass the incumbent objective to Record.
             } // Rejoin the enclosing operation after handling this condition.
 
-            transitionsInLevel++;
+            transitionsInLevel++; // Advance the transitions in level after processing the current value.
 
             if (transitionsInLevel >= // Enter this case when the value reaches the upper side of the comparison boundary.
                 parameters.TransitionsPerTemperatureLevel) // Use this value on the right side of the range comparison.
             { // Keep the work that depends on this condition within the guarded path.
-                temperatureLevel++;
+                temperatureLevel++; // Advance the temperature level after processing the current value.
 
                 // Difference cumulative counters to give adaptive schedules statistics for this level.
                 var coolingContext = // Keep the cooling context local to the operation that uses it below.
@@ -437,9 +437,9 @@ public sealed class SimulatedAnnealingOptimizer<
                 transitionsInLevel = 0; // Set the transitions in level for later work on this path.
                 coolingLevelStatistics.Reset(); // Prepare state through Reset before consuming it.
                 levelAttemptStart = // Set the level attempt start for later work on this path.
-                    statistics.Attempts;
+                    statistics.Attempts; // Use this value for the level attempt start update.
                 levelAcceptedStart = // Set the level accepted start for later work on this path.
-                    statistics.Accepted;
+                    statistics.Accepted; // Use this value for the level accepted start update.
             } // Rejoin the enclosing operation after handling this condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.

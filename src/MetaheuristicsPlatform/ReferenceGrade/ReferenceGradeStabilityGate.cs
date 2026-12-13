@@ -48,10 +48,10 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
         ArgumentNullException.ThrowIfNull(input.RandomTrace); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(input.References); // Apply the ThrowIfNull guard before using the current inputs.
 
-        input.Provenance.Validate();
-        input.Reproducibility.Validate();
-        input.BenchmarkProtocol.Validate();
-        input.Composition.ValidateAcyclic();
+        input.Provenance.Validate(); // Check the preconditions enforced by Validate before continuing.
+        input.Reproducibility.Validate(); // Check the preconditions enforced by Validate before continuing.
+        input.BenchmarkProtocol.Validate(); // Check the preconditions enforced by Validate before continuing.
+        input.Composition.ValidateAcyclic(); // Check the preconditions enforced by ValidateAcyclic before continuing.
 
         if (input.ParameterSchemas.AlgorithmIds.Count == 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new InvalidOperationException( // Report an operational invariant that the current state cannot satisfy.
@@ -69,13 +69,13 @@ public static class ReferenceGradeStabilityGate // Runs consistency checks over 
 
         string[] checks = // Keep the checks local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            "scientific-provenance",
-            "reproducibility-manifest",
-            "parameter-schema-registry",
-            "benchmark-protocol",
-            "cross-family-composition",
-            "random-stream-trace",
-            "scientific-reference-integrity"
+            "scientific-provenance", // Set entry 0 in the ordered data supplied by this initializer.
+            "reproducibility-manifest", // Set entry 1 in the ordered data supplied by this initializer.
+            "parameter-schema-registry", // Set entry 2 in the ordered data supplied by this initializer.
+            "benchmark-protocol", // Set entry 3 in the ordered data supplied by this initializer.
+            "cross-family-composition", // Set entry 4 in the ordered data supplied by this initializer.
+            "random-stream-trace", // Set entry 5 in the ordered data supplied by this initializer.
+            "scientific-reference-integrity" // Set entry 6 in the ordered data supplied by this initializer.
         }; // Complete the initialized value before exposing it to subsequent work.
 
         return new ReferenceGradeGateReport( // Package this path's result using ReferenceGradeGateReport.

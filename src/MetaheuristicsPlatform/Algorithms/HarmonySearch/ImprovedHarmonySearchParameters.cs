@@ -48,15 +48,15 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
                 "Maximum improvisations must be positive."); // Supply this fixed value at argument 3 of ArgumentOutOfRangeException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             HarmonyMemoryConsiderationRate, // Use the current harmony memory consideration rate for ValidateProbability.
             nameof(HarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             MinimumPitchAdjustmentRate, // Use the current minimum pitch adjustment rate for ValidateProbability.
             nameof(MinimumPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             MaximumPitchAdjustmentRate, // Use the current maximum pitch adjustment rate for ValidateProbability.
             nameof(MaximumPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -99,8 +99,8 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     /// </summary>
     public double GetPitchAdjustmentRate(int generation)
     { // Resolve the requested value from the available inputs and state.
-        Validate();
-        ValidateGeneration(generation);
+        Validate(); // Check the preconditions enforced by Validate before continuing.
+        ValidateGeneration(generation); // Check the preconditions enforced by ValidateGeneration before continuing.
 
         double fraction = // Keep the fraction local to the operation that uses it below.
             (double)generation / // Use this value as the numerator.
@@ -118,8 +118,8 @@ public sealed class ImprovedHarmonySearchParameters : IMetaheuristicParameters
     /// </summary>
     public double GetPitchAdjustmentBandwidth(int generation) // Returns bw(t) = bw_max * exp((t/NI) * ln(bw_min/bw_max)).
     { // Resolve the requested value from the available inputs and state.
-        Validate();
-        ValidateGeneration(generation);
+        Validate(); // Check the preconditions enforced by Validate before continuing.
+        ValidateGeneration(generation); // Check the preconditions enforced by ValidateGeneration before continuing.
 
         double fraction = // Keep the fraction local to the operation that uses it below.
             (double)generation / // Use this value as the numerator.

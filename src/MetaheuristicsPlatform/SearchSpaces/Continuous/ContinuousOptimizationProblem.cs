@@ -9,7 +9,7 @@ namespace MetaheuristicsPlatform.SearchSpaces.Continuous; // Keep the following 
 public sealed class ContinuousOptimizationProblem :
     ISpanContinuousOptimizationProblem // Provide the ISpanContinuousOptimizationProblem contract through this implementation.
 { // Keep the implementation and owned state for ContinuousOptimizationProblem within this type.
-    private readonly ContinuousObjective _objective;
+    private readonly ContinuousObjective _objective; // Keep the objective as state owned by this type.
 
     /// <summary>Creates a bounded continuous problem around a span-based objective.</summary>
     /// <param name="searchSpace">Domain and dimension of the continuous candidates.</param>
@@ -42,7 +42,7 @@ public sealed class ContinuousOptimizationProblem :
                 nameof(objective)); // Use the value computed by nameof as an input to ArgumentNullException.
 
         EvaluationCharacteristics = // Set the evaluation characteristics for later work on this path.
-            new EvaluationCharacteristics(
+            new EvaluationCharacteristics( // Use this value for the evaluation characteristics update.
                 supportsParallelEvaluation, // Supply supportsParallelEvaluation as input 1 to EvaluationCharacteristics.
                 evaluationCostHint, // Supply evaluationCostHint as input 2 to EvaluationCharacteristics.
                 evaluationVariabilityHint); // Supply evaluationVariabilityHint as input 3 to EvaluationCharacteristics.
@@ -61,7 +61,7 @@ public sealed class ContinuousOptimizationProblem :
     /// <summary>Gets whether simultaneous objective evaluations were declared safe.</summary>
     public bool SupportsParallelEvaluation => // Expose the supports parallel evaluation through this member.
         EvaluationCharacteristics // Resolve the value returned as the supports parallel evaluation.
-            .SupportsParallelEvaluation;
+            .SupportsParallelEvaluation; // Read or invoke the supports parallel evaluation member on the value produced above.
 
     /// <summary>Evaluates an array through the span overload without copying its coordinates.</summary>
     /// <param name="solution">Array containing exactly one value per search-space dimension.</param>

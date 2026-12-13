@@ -15,13 +15,13 @@ namespace MetaheuristicsPlatform.Algorithms.IteratedGreedy; // Keep the followin
 public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
     IMetaheuristic<TSolution,IteratedGreedyParameters> // Provide the IMetaheuristic<TSolution,IteratedGreedyParameters> contract through this implementation.
 { // Keep the implementation and owned state for IteratedGreedyOptimizer within this type.
-    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial;
-    private readonly IIteratedGreedyDestruction<TSolution,TRemoved> _destruction;
-    private readonly IIteratedGreedyConstruction<TSolution,TRemoved> _construction;
-    private readonly IIteratedGreedyAcceptancePolicy _acceptance;
-    private readonly IIteratedGreedyDestructionSizePolicy _destructionSizePolicy;
-    private readonly IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>? _partialSolutionImprovement;
-    private readonly ILocalSearchProcedure<TSolution>? _localSearch;
+    private readonly INeighborhoodSearchInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
+    private readonly IIteratedGreedyDestruction<TSolution,TRemoved> _destruction; // Keep the destruction as state owned by this type.
+    private readonly IIteratedGreedyConstruction<TSolution,TRemoved> _construction; // Keep the construction as state owned by this type.
+    private readonly IIteratedGreedyAcceptancePolicy _acceptance; // Keep the acceptance as state owned by this type.
+    private readonly IIteratedGreedyDestructionSizePolicy _destructionSizePolicy; // Keep the destruction size policy as state owned by this type.
+    private readonly IIteratedGreedyPartialSolutionImprovement<TSolution,TRemoved>? _partialSolutionImprovement; // Keep the partial solution improvement as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution>? _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -41,7 +41,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             construction,
             acceptance,
             FixedIteratedGreedyDestructionSizePolicy.Instance,
-            partialSolutionImprovement: null,
+            partialSolutionImprovement: null, // Supply no value for argument 6 on this path.
             localSearch: localSearch)
     { // Establish the initial state of IteratedGreedyOptimizer.
     } // Complete IteratedGreedyOptimizer construction after its initialization steps.
@@ -79,10 +79,10 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             throw new ArgumentNullException(nameof(destructionSizePolicy)); // Supply the fallback when the preferred value is unavailable.
 
         _partialSolutionImprovement = // Set the partial solution improvement for later work on this path.
-            partialSolutionImprovement;
+            partialSolutionImprovement; // Use this value for the partial solution improvement update.
 
         _localSearch = // Set the local search for later work on this path.
-            localSearch;
+            localSearch; // Use this value for the local search update.
     } // Complete IteratedGreedyOptimizer construction after its initialization steps.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -100,8 +100,8 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
-            IteratedGreedyReferences.RuizStutzle2007,
-            IteratedGreedyReferences.StutzleRuiz2025
+            IteratedGreedyReferences.RuizStutzle2007, // Include this entry in the order expected by the collection's consumer.
+            IteratedGreedyReferences.StutzleRuiz2025 // Include this entry in the order expected by the collection's consumer.
         ] // Complete the sequence before passing its elements to the next operation.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -156,7 +156,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             parameters.DestructionSize, // Use the configured destruction size for this operation.
             0,0,0,0); // Supply this fixed value at argument 6 of IteratedGreedyState.
 
-        context.Start(initialState);
+        context.Start(initialState); // Publish the initial algorithm state before recording search progress.
 
         TSolution current = // Compute the incumbent solution once for the operations that follow.
             _initial.Create( // Compute the incumbent solution using the operation and inputs below.
@@ -178,12 +178,12 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     solutionCloner, // Pass the solution snapshot policy to Improve.
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            localSearchInvocations++;
+            localSearchInvocations++; // Advance the local search invocations after processing the current value.
             acceptedLocalSearchMoves += // Accumulate this contribution in the accepted local search moves.
-                initialImprovement.AcceptedMoves;
+                initialImprovement.AcceptedMoves; // Use this value for the accepted local search moves update.
 
             currentObjective = // Update the incumbent objective for the current search step.
-                initialImprovement.Fitness;
+                initialImprovement.Fitness; // Use this value for the current objective update.
 
             if (initialImprovement.StoppingDecision.ShouldStop)
             { // Honor the current stop decision before attempting more search work.
@@ -263,7 +263,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                 context.Random,
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            _construction.Reconstruct(
+            _construction.Reconstruct( // Perform the reconstruct operation before continuing with this path.
                 ref candidate, // Pass the candidate solution to Reconstruct.
                 in removed, // Pass removed by read-only reference to Reconstruct.
                 problem, // Pass the problem definition to Reconstruct.
@@ -316,14 +316,14 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                         solutionCloner, // Pass the solution snapshot policy to Improve.
                         cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-                localSearchInvocations++;
+                localSearchInvocations++; // Advance the local search invocations after processing the current value.
                 acceptedLocalSearchMoves += // Accumulate this contribution in the accepted local search moves.
-                    localResult.AcceptedMoves;
+                    localResult.AcceptedMoves; // Use this value for the accepted local search moves update.
 
                 candidateObjective = // Update the proposed candidate objective for the current search step.
-                    localResult.Fitness;
+                    localResult.Fitness; // Use this value for the candidate objective update.
 
-                if (localResult.StoppingDecision.ShouldStop)
+                if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
                 { // Honor the current stop decision before attempting more search work.
                     return context.Complete( // Finalize the run using the stop decision and state supplied below.
                         localResult.StoppingDecision, // Use localResult's stopping decision as an input to Complete.
@@ -353,16 +353,16 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
                     context.Random)) // Use the run-owned random stream instead of drawing from unrelated state.
             { // Keep the work that requires this condition separate from its alternative.
                 current = // Update the incumbent solution for the current search step.
-                    candidate;
+                    candidate; // Use this value for the current update.
 
                 currentObjective = // Update the incumbent objective for the current search step.
-                    candidateObjective;
+                    candidateObjective; // Use this value for the current objective update.
 
-                acceptedCandidates++;
+                acceptedCandidates++; // Advance the accepted candidates after processing the current value.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
-                rejectedCandidates++;
+                rejectedCandidates++; // Advance the rejected candidates after processing the current value.
             } // Finish the alternative path before continuing.
 
             if (context.State.ImprovementCount > // Enter this case when the value reaches the upper side of the comparison boundary.
@@ -373,7 +373,7 @@ public sealed class IteratedGreedyOptimizer<TSolution,TRemoved> :
             else // Select the alternative path when the preceding guard does not hold.
             { // Handle the complementary case after the preceding condition failed.
                 consecutiveNonImprovingIterations = // Set the consecutive non improving iterations for later work on this path.
-                    checked(
+                    checked( // Use this value for the consecutive non improving iterations update.
                         consecutiveNonImprovingIterations + // Include the consecutive non improving iterations in the accumulated sum.
                         1); // Include this value in the accumulated sum.
             } // Finish the alternative path before continuing.

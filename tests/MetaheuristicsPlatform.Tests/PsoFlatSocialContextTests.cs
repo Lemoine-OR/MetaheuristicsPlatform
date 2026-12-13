@@ -16,10 +16,10 @@ public sealed class PsoFlatSocialContextTests // Group the scenarios that exerci
             new PsoSwarmBuffers(3, 2); // Construct the value used for the search workspace before invoking its consumers.
 
         buffers.GetPosition(1) // Access the selected particle's live coordinate storage.
-            .CopyFrom(new[] { 4.0, 5.0 });
+            .CopyFrom(new[] { 4.0, 5.0 }); // Read or invoke the copy from member on the value produced above.
 
         buffers.GetPersonalBestPosition(2)
-            .CopyFrom(new[] { 8.0, 9.0 });
+            .CopyFrom(new[] { 8.0, 9.0 }); // Read or invoke the copy from member on the value produced above.
 
         buffers.PersonalBestFitness[0] = 3.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.
         buffers.PersonalBestFitness[1] = 2.0; // Store this step's value in the selected entry of buffers.PersonalBestFitness.

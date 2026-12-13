@@ -28,9 +28,9 @@ public sealed class FullyConnectedTopology : IPsoTopology
         IsPublishedExactVariant = true, // Set the constructed object's is published exact variant before using it.
         References = new[] // Set the constructed object's references before using it.
         { // List the values in the order expected by the receiving operation.
-            PsoTopologyReferences.KennedyEberhart1995,
-            PsoTopologyReferences.KennedyMendes2002,
-            PsoTopologyReferences.MendesKennedyNeves2004
+            PsoTopologyReferences.KennedyEberhart1995, // Set entry 0 in the ordered data supplied by this initializer.
+            PsoTopologyReferences.KennedyMendes2002, // Set entry 1 in the ordered data supplied by this initializer.
+            PsoTopologyReferences.MendesKennedyNeves2004 // Set entry 2 in the ordered data supplied by this initializer.
         } // Keep the array entries together as one ordered input.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -48,11 +48,11 @@ public sealed class FullyConnectedTopology : IPsoTopology
         { // Process the current item selected by the i index.
             for (int j = i + 1; j < context.SwarmSize; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
-                builder.AddEdge(i, j);
+                builder.AddEdge(i, j); // Perform the add edge operation before continuing with this path.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up FullyConnectedTopology.

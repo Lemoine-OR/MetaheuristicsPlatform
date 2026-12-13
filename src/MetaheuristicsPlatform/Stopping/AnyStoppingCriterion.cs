@@ -5,7 +5,7 @@ namespace MetaheuristicsPlatform.Stopping; // Keep the following types in the Me
 /// <summary>Stops as soon as any child criterion stops.</summary>
 public sealed class AnyStoppingCriterion : IStoppingCriterion
 { // Keep the implementation and owned state for AnyStoppingCriterion within this type.
-    private readonly IReadOnlyList<IStoppingCriterion> _criteria;
+    private readonly IReadOnlyList<IStoppingCriterion> _criteria; // Keep the criteria as state owned by this type.
 
     /// <summary>Groups an ordered collection of child stopping criteria.</summary>
     /// <param name="criteria">Nonempty array of non-null criteria evaluated in array order.</param>

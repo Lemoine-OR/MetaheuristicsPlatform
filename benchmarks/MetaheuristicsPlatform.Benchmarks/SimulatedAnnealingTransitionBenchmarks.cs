@@ -34,13 +34,13 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
     public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _deltaSolution = // Set the delta solution for later work on this path.
-            new double[Dimension];
+            new double[Dimension]; // Use this value for the delta solution update.
 
         _fullSolution = // Set the full solution for later work on this path.
-            new double[Dimension];
+            new double[Dimension]; // Use this value for the full solution update.
 
         _move = // Set the move for later work on this path.
-            new SetComponentMove(
+            new SetComponentMove( // Use this value for the move update.
                 Index: Dimension / 2, // Set the index input explicitly for SetComponentMove.
                 NewValue: 1.0); // Supply this fixed value at argument 2 of SetComponentMove.
 
@@ -48,35 +48,35 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
             new SetComponentMoveOperator(); // Construct the value used for move operator before invoking its consumers.
 
         _deltaExecutor = // Set the delta executor for later work on this path.
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Use this value for the delta executor update.
                 double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
                 SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
                 double>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
                 moveOperator,
                 EvaluateSphere,
-                new MetropolisAcceptancePolicy(
+                new MetropolisAcceptancePolicy( // Construct the value consumed as argument 3.
                     temperature: 1e-9), // Supply this fixed value at argument 1 of MetropolisAcceptancePolicy.
-                new SphereSetDeltaEvaluator());
+                new SphereSetDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         _fullExecutor = // Set the full executor for later work on this path.
-            new ReversibleTrajectoryStepExecutor<
+            new ReversibleTrajectoryStepExecutor< // Use this value for the full executor update.
                 double[], // Bind ReversibleTrajectoryStepExecutor's generic slot 1 to double[].
                 SetComponentMove, // Bind ReversibleTrajectoryStepExecutor's generic slot 2 to SetComponentMove.
                 double>( // Bind ReversibleTrajectoryStepExecutor's generic slot 3 to double.
                 moveOperator,
                 EvaluateSphere,
-                new MetropolisAcceptancePolicy(
+                new MetropolisAcceptancePolicy( // Construct the value consumed as argument 3.
                     temperature: 1e-9)); // Supply this fixed value at argument 1 of MetropolisAcceptancePolicy.
 
         _deltaRandom = // Replace the delta random with the value returned by Create.
             Xoshiro256StarStarRandomSourceFactory // Use the result of Create to refresh the delta random.
-                .Instance
-                .Create(123UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(123UL); // Read or invoke the create member on the value produced above.
 
         _fullRandom = // Replace the full random with the value returned by Create.
             Xoshiro256StarStarRandomSourceFactory // Use the result of Create to refresh the full random.
-                .Instance
-                .Create(456UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(456UL); // Read or invoke the create member on the value produced above.
     } // Leave the timed benchmark with its prepared inputs.
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
@@ -143,7 +143,7 @@ public class SimulatedAnnealingTransitionBenchmarks // Keep the benchmark operat
         public double CaptureUndo(
             in double[] solution, // Use the solution representation supplied by the caller.
             in SetComponentMove move) => // Receive the move through the SetComponentMove contract.
-            solution[move.Index];
+            solution[move.Index]; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref double[] solution, // Allow this operation to update the solution representation in the caller.

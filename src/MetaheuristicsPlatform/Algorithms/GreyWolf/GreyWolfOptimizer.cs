@@ -163,7 +163,7 @@ public sealed class GreyWolfOptimizer :
                       );
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new GreyWolfOptimizerState(
+                new GreyWolfOptimizerState( // Use this value for the state update.
                     iteration - 1, // Pass the difference of these values to GreyWolfOptimizerState.
                     GreyWolfOptimizerPhase.Search, // Read the search value for GreyWolfOptimizerState.
                     n, // Carry the computed n into GreyWolfOptimizerState.
@@ -205,7 +205,7 @@ public sealed class GreyWolfOptimizer :
                         3.0; // Use this denominator to scale the numerator.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(
+                searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
                     next[i].AsSpan()); // Project this proposed value into the permitted interval.
 
                 double nextObjective = // Keep the next objective local to the operation that uses it below.
@@ -213,7 +213,7 @@ public sealed class GreyWolfOptimizer :
                         next[i], // Pass the selected entry from next to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                RequireFinite(nextObjective);
+                RequireFinite(nextObjective); // Enforce the constraint checked by RequireFinite before using the value below.
 
                 objectives[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                     nextObjective;
@@ -234,7 +234,7 @@ public sealed class GreyWolfOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new GreyWolfOptimizerState(
+                new GreyWolfOptimizerState( // Use this value for the state update.
                     iteration, // Capture the current iteration index in the state snapshot.
                     GreyWolfOptimizerPhase.CompletedIteration, // Read the completed iteration value for GreyWolfOptimizerState.
                     n, // Carry the computed n into GreyWolfOptimizerState.
@@ -313,9 +313,9 @@ public sealed class GreyWolfOptimizer :
 
         return
         [ // Provide the following sequence in the order expected by its consumer.
-            order[0],
-            order[1],
-            order[2]
+            order[0], // Include this entry in the order expected by the collection's consumer.
+            order[1], // Include this entry in the order expected by the collection's consumer.
+            order[2] // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
     } // End BestThree after resolving its result or failure path.
 

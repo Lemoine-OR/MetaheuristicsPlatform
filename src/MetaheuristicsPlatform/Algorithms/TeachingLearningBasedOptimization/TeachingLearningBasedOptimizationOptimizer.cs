@@ -80,7 +80,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, learners[i]);
+            searchSpace.Sample(context.Random, learners[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(learners[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -92,9 +92,9 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            ComputeMean(learners, mean);
+            ComputeMean(learners, mean); // Perform the compute mean operation before continuing with this path.
             int teacherIndex = BestIndex(objectives, problem.Sense); // Record the teacher index for later lookup or update.
-            Array.Copy(learners[teacherIndex], teacher, dimension);
+            Array.Copy(learners[teacherIndex], teacher, dimension); // Perform the copy operation before continuing with this path.
 
             state = new TeachingLearningBasedOptimizationState( // Update the current algorithm state for the current search step.
                 iteration - 1, // Pass the difference of these values to TeachingLearningBasedOptimizationState.
@@ -109,13 +109,13 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 for (int d = 0; d < dimension; d++) // Visit each decision coordinate in representation order.
                     candidate[d] = learners[i][d] + r * (teacher[d] - teachingFactor * mean[d]); // Write the indexed entry from the candidate solution into its indexed slot.
 
-                searchSpace.Clamp(candidate);
+                searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                 double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
-                RequireFinite(candidateObjective);
+                RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
 
                 if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    Array.Copy(candidate, learners[i], dimension);
+                    Array.Copy(candidate, learners[i], dimension); // Perform the copy operation before continuing with this path.
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -141,13 +141,13 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                     candidate[d] = learners[i][d] + r * direction; // Write the indexed entry from the candidate solution into its indexed slot.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(candidate);
+                searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
                 double candidateObjective = context.Evaluate(candidate, state); // Compute the proposed candidate objective once for the operations that follow.
-                RequireFinite(candidateObjective);
+                RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
 
                 if (problem.Sense.IsBetter(candidateObjective, objectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    Array.Copy(candidate, learners[i], dimension);
+                    Array.Copy(candidate, learners[i], dimension); // Perform the copy operation before continuing with this path.
                     objectives[i] = candidateObjective; // Write the indexed entry from the objective coordinates into its indexed slot.
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -163,7 +163,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
                 n, // Carry the computed n into TeachingLearningBasedOptimizationState.
                 best); // Capture the best solution retained so far in the state snapshot.
 
-            context.CompleteIteration(best, state);
+            context.CompleteIteration(best, state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.
@@ -192,7 +192,7 @@ public sealed class TeachingLearningBasedOptimizationOptimizer :
         for (int d = 0; d < mean.Length; d++) mean[d] /= population.Length; // Process the indexed range using d to select the current entry.
     } // Complete the calculation before returning to the surrounding algorithm.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

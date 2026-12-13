@@ -36,7 +36,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    KernelSearchMatheuristicOptimizerReferences.Primary
+                    KernelSearchMatheuristicOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -55,7 +55,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        ExactRepairToolkit.ValidateDomain(domain);
+        ExactRepairToolkit.ValidateDomain(domain); // Check the domain before requesting any exact repair operations.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -98,7 +98,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
             HashSet<int> allowed = // Keep the allowed local to the operation that uses it below.
                 new(kernel); // Construct the value used for allowed before invoking its consumers.
 
-            allowed.UnionWith(bucket);
+            allowed.UnionWith(bucket); // Perform the union with operation before continuing with this path.
 
             MatheuristicSolveResult exactResult = // Keep the exact result local to the operation that uses it below.
                 ExactRepairToolkit.SolveExact( // Compute exact result from the inputs supplied in the following call.
@@ -166,7 +166,7 @@ public sealed class KernelSearchMatheuristicOptimizer :
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         kernel = // Set the kernel for later work on this path.
-            new HashSet<int>(
+            new HashSet<int>( // Use this value for the kernel update.
                 ranked.Take( // Use the value computed by Take as an input to HashSet<int>.
                     Math.Min( // Choose the smaller operand, preserving the upper bound encoded by the comparison.
                         kernelSize, // Use this as the first value in the min comparison.

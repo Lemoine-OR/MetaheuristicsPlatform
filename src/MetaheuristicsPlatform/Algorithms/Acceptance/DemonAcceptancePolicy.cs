@@ -84,7 +84,7 @@ public sealed class DemonAcceptancePolicy : ITrajectoryAcceptancePolicy
         OptimizationSense sense, // Interpret objective comparisons using the caller's direction.
         double currentObjective, // Receive the objective already associated with the incumbent solution.
         double candidateObjective) => // Use the proposed candidate objective supplied by the caller.
-        sense switch
+        sense switch // Produce the result of ComputeEnergyChange from this expression.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationSense.Minimize => candidateObjective - currentObjective, // Supply the result associated with this explicit selector value.
             OptimizationSense.Maximize => currentObjective - candidateObjective, // Supply the result associated with this explicit selector value.

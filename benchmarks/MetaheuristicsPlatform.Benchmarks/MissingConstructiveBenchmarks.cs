@@ -42,7 +42,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         new DelegateScatterSearchDiversificationGenerationMethod<int>(static (_, random) => RandomSubset(random)), // Construct the value consumed as input 1 to the enclosing constructor.
         new DelegateScatterSearchSolutionCombinationMethod<int>(static (subset, _, random) => // Construct the value consumed as input 2 to the enclosing constructor.
             [GreedyComplete(subset.Members[0].Solution & subset.Members[1].Solution),
-                CompleteFromMask(subset.Members[0].Solution | subset.Members[1].Solution, random)]),
+                CompleteFromMask(subset.Members[0].Solution | subset.Members[1].Solution, random)]), // Include this entry in the order expected by the collection's consumer.
         new DelegateScatterSearchDistance<int>(static (in int left, in int right) => Hamming(left, right))); // Construct the value consumed as input 3 to the enclosing constructor.
     private readonly IteratedGreedyOptimizer<int, int> _iterated = new( // Retain the fixture's iterated for use across its operations.
         new DelegateNeighborhoodSearchInitialSolutionGenerator<int>(static (_, random) => RandomSubset(random)), // Construct the value consumed as input 1 to the enclosing constructor.
@@ -180,7 +180,7 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
     { // Keep scenario setup and checks for SubsetProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(int subset)
+        public double Evaluate(int subset) // Compute the objective or decision for the state supplied by the caller.
         { // Prepare the local state needed to produce the result of Evaluate.
             if (BitOperations.PopCount((uint)subset) != SelectionSize) // Reject the invalid input or state before the remaining operation can use it.
             { // Stop at the input or state boundary when the preceding guard fails.
@@ -212,16 +212,16 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         public int CreateInitialSolution(IOptimizationProblem<int> problem, IRandomSource random) => 0; // Construct the initial solution consumed by the caller.
 
         public bool IsComplete(in int solution, IOptimizationProblem<int> problem) =>
-            BitOperations.PopCount((uint)solution) == SelectionSize;
+            BitOperations.PopCount((uint)solution) == SelectionSize; // Produce the result of IsComplete from this expression.
 
         public BitEnumerator GetCandidateEnumerator(in int solution, IOptimizationProblem<int> problem) =>
-            new(ItemMask ^ solution);
+            new(ItemMask ^ solution); // Produce the result of GetCandidateEnumerator from this expression.
 
         public double EvaluateGreedyScore(in int solution, in int candidate, IOptimizationProblem<int> problem) =>
-            SubsetProblem.Cost(solution | candidate);
+            SubsetProblem.Cost(solution | candidate); // Produce the result of EvaluateGreedyScore from this expression.
 
         public void ApplyCandidate(ref int solution, in int candidate, IOptimizationProblem<int> problem) =>
-            solution |= candidate;
+            solution |= candidate; // Produce the result of ApplyCandidate from this expression.
     } // End the fixture scope for SubsetConstruction.
 
     private struct BitEnumerator(int available) : IGraspCandidateEnumerator<int>
@@ -267,13 +267,13 @@ public class MissingConstructiveBenchmarks // Keep the benchmark operation with 
         IPathRelinkingDistance<int> // Provide the IPathRelinkingDistance<int> contract through this implementation.
     { // Keep scenario setup and checks for ExchangeNeighborhood together.
         public ExchangeEnumerator GetEnumerator(in int solution) =>
-            new(solution, ItemMask ^ solution);
+            new(solution, ItemMask ^ solution); // Produce the result of GetEnumerator from this expression.
 
         public ExchangeEnumerator GetEnumerator(in int current, in int guiding, IOptimizationProblem<int> problem) =>
-            new(current & ~guiding, guiding & ~current);
+            new(current & ~guiding, guiding & ~current); // Produce the result of GetEnumerator from this expression.
 
         public int GetDistance(in int first, in int second, IOptimizationProblem<int> problem) =>
-            Hamming(first, second);
+            Hamming(first, second); // Produce the result of GetDistance from this expression.
     } // End the fixture scope for ExchangeNeighborhood.
 
     private sealed class ExchangeOperator : IReversibleMoveOperator<int, int, int>

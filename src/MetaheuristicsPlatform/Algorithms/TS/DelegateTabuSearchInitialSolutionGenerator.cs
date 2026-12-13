@@ -17,7 +17,7 @@ public delegate TSolution TabuSearchInitialSolutionFactory<TSolution>(
 public sealed class DelegateTabuSearchInitialSolutionGenerator<TSolution> :
     ITabuSearchInitialSolutionGenerator<TSolution> // Provide the ITabuSearchInitialSolutionGenerator<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for DelegateTabuSearchInitialSolutionGenerator within this type.
-    private readonly TabuSearchInitialSolutionFactory<TSolution> _factory;
+    private readonly TabuSearchInitialSolutionFactory<TSolution> _factory; // Keep the factory as state owned by this type.
 
     /// <summary>Creates an adapter around a caller-supplied callback.</summary>
     /// <param name="factory">Callback or factory used to create the requested run component.</param>

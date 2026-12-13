@@ -28,7 +28,7 @@ public interface IContinuousMultimodalOptimizationProblem // Supplies objective 
 public sealed class ContinuousMultimodalOptimizationProblem :
     IContinuousMultimodalOptimizationProblem // Provide the IContinuousMultimodalOptimizationProblem contract through this implementation.
 { // Keep the implementation and owned state for ContinuousMultimodalOptimizationProblem within this type.
-    private readonly ContinuousMultimodalEvaluator _evaluator;
+    private readonly ContinuousMultimodalEvaluator _evaluator; // Keep the evaluator as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="searchSpace">Bounds and dimensionality of the continuous decision space.</param>
@@ -169,7 +169,7 @@ internal static class MultimodalToolkit
         out ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
-        options.Validate();
+        options.Validate(); // Check the preconditions enforced by Validate before continuing.
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
@@ -191,7 +191,7 @@ internal static class MultimodalToolkit
         return Key(left, sense) < Key(right, sense); // Use the comparison outcome as the method's result.
     } // End Better after resolving its result or failure path.
 
-    public static MultimodalCandidate Evaluate(
+    public static MultimodalCandidate Evaluate( // Compute the objective or decision for the state supplied by the caller.
         IContinuousMultimodalOptimizationProblem problem, // Use the problem definition supplied by the caller.
         double[] position, // Receive the position through the double[] contract.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
@@ -212,7 +212,7 @@ internal static class MultimodalToolkit
         for (int i = 0; i < size; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double[] position = new double[problem.SearchSpace.Dimension]; // Keep the position local to the operation that uses it below.
-            problem.SearchSpace.Sample(random, position);
+            problem.SearchSpace.Sample(random, position); // Perform the sample operation before continuing with this path.
             population.Add(Evaluate(problem, position, ref evaluations)); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing i.
 
@@ -275,7 +275,7 @@ internal static class MultimodalToolkit
         IReadOnlyList<MultimodalCandidate> population) // Use the parent population supplied by the caller.
     { // Prepare the local state needed to produce the result of MedianNearestNeighborDistance.
         if (population.Count < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
-            return 0.0;
+            return 0.0; // Report the fixed numeric outcome for this case.
 
         double[] nearest = new double[population.Count]; // Keep the nearest local to the operation that uses it below.
 
@@ -395,7 +395,7 @@ internal static class MultimodalToolkit
         int[] available = // Keep the available local to the operation that uses it below.
             pool // Use the result of ToArray as the available for subsequent work.
                 .Where(index => index != targetIndex) // Keep only entries that satisfy the specified predicate.
-                .Distinct()
+                .Distinct() // Read or invoke the distinct member on the value produced above.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         if (available.Length < 3) // Reject the invalid input or state before the remaining operation can use it.

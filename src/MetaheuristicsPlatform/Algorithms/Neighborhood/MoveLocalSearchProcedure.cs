@@ -16,12 +16,12 @@ public sealed class MoveLocalSearchProcedure<
     TEnumerator> : ILocalSearchProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, INeighborhoodEnumerator<TMove> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for MoveLocalSearchProcedure within this type.
-    private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood;
-    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator;
-    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator;
-    private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability;
-    private readonly LocalSearchSelectionPolicy _selectionPolicy;
-    private readonly int _maximumAcceptedMoves;
+    private readonly IEnumeratedNeighborhood<TSolution, TMove, TEnumerator> _neighborhood; // Keep the neighborhood as state owned by this type.
+    private readonly IReversibleMoveOperator<TSolution, TMove, TUndo> _moveOperator; // Keep the move operator as state owned by this type.
+    private readonly IMoveObjectiveDeltaEvaluator<TSolution, TMove>? _deltaEvaluator; // Keep the delta evaluator as state owned by this type.
+    private readonly IMoveApplicability<TSolution, TMove>? _moveApplicability; // Keep the move applicability as state owned by this type.
+    private readonly LocalSearchSelectionPolicy _selectionPolicy; // Keep the selection policy as state owned by this type.
+    private readonly int _maximumAcceptedMoves; // Keep the maximum accepted moves as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="neighborhood">Neighborhood used to produce moves from the current solution.</param>
@@ -157,13 +157,13 @@ public sealed class MoveLocalSearchProcedure<
             if (context.WouldImprove(currentFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
                 TSolution snapshot = solutionCloner.Clone(solution); // Keep the snapshot local to the operation that uses it below.
-                context.PromoteOwnedExternalProbeSnapshot(
+                context.PromoteOwnedExternalProbeSnapshot( // Perform the promote owned external probe snapshot operation before continuing with this path.
                     snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                     currentFitness, // Pass the current fitness to PromoteOwnedExternalProbeSnapshot.
                     selectedEvaluationIndex); // Use the current selected evaluation index for PromoteOwnedExternalProbeSnapshot.
             } // Rejoin the enclosing operation after handling this condition.
 
-            context.CompleteIteration(currentFitness);
+            context.CompleteIteration(currentFitness); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision stepStop = context.EvaluateStopping(); // Keep the step stop local to the operation that uses it below.
             if (stepStop.ShouldStop)
@@ -202,13 +202,13 @@ public sealed class MoveLocalSearchProcedure<
         TUndo undo = _moveOperator.CaptureUndo(in solution, in move); // Keep the undo local to the operation that uses it below.
         _moveOperator.Apply(ref solution, in move); // Apply the prepared operation through Apply at this point.
 
-        try
+        try // Run the operation under its associated recovery or cleanup policy.
         { // Protect this work with the cleanup that follows.
             return problem.Evaluate(solution); // Return the result produced by Evaluate directly to the caller.
         } // Leave the protected operation through its cleanup path.
-        finally
+        finally // Run this cleanup on both normal exit and exceptional exit.
         { // Enter the cleanup path on both normal and exceptional exit.
-            _moveOperator.Undo(ref solution, in move, in undo);
+            _moveOperator.Undo(ref solution, in move, in undo); // Perform the undo operation before continuing with this path.
         } // Complete cleanup before control leaves the protected operation.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up MoveLocalSearchProcedure.

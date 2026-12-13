@@ -89,7 +89,7 @@ public sealed class SineCosineAlgorithmOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, agents[i]);
+            searchSpace.Sample(context.Random, agents[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(agents[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
@@ -139,7 +139,7 @@ public sealed class SineCosineAlgorithmOptimizer :
                         r1 * oscillation * distance; // Add this contribution to the preceding terms.
                 } // Finish the current indexed update before advancing d.
 
-                searchSpace.Clamp(next[i]);
+                searchSpace.Clamp(next[i]); // Perform the clamp operation before continuing with this path.
                 objectives[i] = context.Evaluate(next[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
                 RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
@@ -158,7 +158,7 @@ public sealed class SineCosineAlgorithmOptimizer :
                 r1, // Supply r1 as input 4 to SineCosineAlgorithmState.
                 objectives[bestIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-            context.CompleteIteration(state.BestFitness, state);
+            context.CompleteIteration(state.BestFitness, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
@@ -180,7 +180,7 @@ public sealed class SineCosineAlgorithmOptimizer :
         return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

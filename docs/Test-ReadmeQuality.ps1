@@ -15,7 +15,7 @@ if (-not (Test-Path -LiteralPath $readmePath)) { # Check that the required path 
 
 $readme = # Set the readme for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $readmePath,
+        $readmePath, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($readme.Contains("## Documentation contract")) { # Check that this source or generated artifact contains the required marker.
@@ -32,7 +32,7 @@ function Test-HasTrailingWhitespace([string]$Line) { # Keep the work and tempora
 
     return ( # Return the stated value or end the helper on this control path.
         $last -eq ' ' -or
-        $last -eq [char]9)
+        $last -eq [char]9) # Allow this alternative to satisfy the check.
 } # Return control to the caller after Test-HasTrailingWhitespace completes.
 
 if (Test-HasTrailingWhitespace '```') { # Check the stated validation precondition.
@@ -62,29 +62,29 @@ for ($index = 0; $index -lt $readmeLines.Count; $index++) { # Set the index for 
 }
 
 if ([regex]::IsMatch(
-    $readme,
-    '(?is)<td\b[^>]*>\s*</td>')) {
+    $readme, # Pass this argument to IsMatch as part of the current transformation.
+    '(?is)<td\b[^>]*>\s*</td>')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "README quality: empty table cells are forbidden; use balanced cards or colspan." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 if ([regex]::IsMatch(
-    $readme,
-    '(?is)<p>\s*<a\s+href="[^"]*/components/')) {
+    $readme, # Pass this argument to IsMatch as part of the current transformation.
+    '(?is)<p>\s*<a\s+href="[^"]*/components/')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "README quality: scientific component cards must live inside the Scientific components table." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 $algorithmSection = # Set the algorithm section for the operations that follow.
     [regex]::Match( # Compute the value assigned to the algorithm section.
-        $readme,
-        '(?ms)^## All algorithms\s*(?<body>.*?)(?=^## Scientific components\s*$)')
+        $readme, # Pass this argument to Match as part of the current transformation.
+        '(?ms)^## All algorithms\s*(?<body>.*?)(?=^## Scientific components\s*$)') # Pass this argument to Match as part of the current transformation.
 
 if (-not $algorithmSection.Success) { # Check the stated validation precondition.
     throw "README quality: All algorithms section is missing or malformed." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 foreach ($cell in [regex]::Matches(
-    $algorithmSection.Groups["body"].Value,
-    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) {
+    $algorithmSection.Groups["body"].Value, # Pass this argument to Matches as part of the current transformation.
+    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) { # Pass this argument to Matches as part of the current transformation.
 
     if (-not $cell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: every algorithm card must have a clickable title." # Report the missing marker so the affected input can be identified.
@@ -93,16 +93,16 @@ foreach ($cell in [regex]::Matches(
 
 $componentSection = # Set the component section for the operations that follow.
     [regex]::Match( # Compute the value assigned to the component section.
-        $readme,
-        '(?ms)^## Scientific components\s*(?<body>.*)\z')
+        $readme, # Pass this argument to Match as part of the current transformation.
+        '(?ms)^## Scientific components\s*(?<body>.*)\z') # Pass this argument to Match as part of the current transformation.
 
 if (-not $componentSection.Success) { # Check the stated validation precondition.
     throw "README quality: Scientific components section is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 foreach ($cell in [regex]::Matches(
-    $componentSection.Groups["body"].Value,
-    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) {
+    $componentSection.Groups["body"].Value, # Pass this argument to Matches as part of the current transformation.
+    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) { # Pass this argument to Matches as part of the current transformation.
 
     if (-not $cell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README quality: every scientific component card must be clickable." # Report the missing marker so the affected input can be identified.
@@ -110,11 +110,11 @@ foreach ($cell in [regex]::Matches(
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($linkedTitle in @(
-    "GRASP with Path Relinking",
-    "Evolutionary Path Relinking",
-    "CMA-ES Components",
-    "Advanced Ant Colony Optimization",
-    "Memetic Algorithm Components"
+    "GRASP with Path Relinking", # Keep this text entry in the order expected by its consumer.
+    "Evolutionary Path Relinking", # Keep this text entry in the order expected by its consumer.
+    "CMA-ES Components", # Keep this text entry in the order expected by its consumer.
+    "Advanced Ant Colony Optimization", # Keep this text entry in the order expected by its consumer.
+    "Memetic Algorithm Components" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $pattern = # Set the pattern for the operations that follow.
         '<a\s+href="[^"]+"><strong>' + # Compute the value assigned to the pattern.
@@ -122,8 +122,8 @@ foreach ($linkedTitle in @(
         '</strong></a>' # Supply this markup fragment to the generated document.
 
     if (-not [regex]::IsMatch(
-        $readme,
-        $pattern)) {
+        $readme, # Pass this argument to IsMatch as part of the current transformation.
+        $pattern)) { # Pass this argument to IsMatch as part of the current transformation.
         throw "README quality: '$linkedTitle' is not presented as a clickable card." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
@@ -138,8 +138,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "docs\algorithm-catalog.json"),
-        [System.Text.Encoding]::UTF8) |
+        (Join-Path $Root "docs\algorithm-catalog.json"), # Pass this argument to ReadAllText as part of the current transformation.
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $algorithms = # Collect the records to inspect or render in the next stage.
@@ -207,22 +207,22 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
 
     $cardPattern = # Set the card pattern for the operations that follow.
         '(?is)<td\b[^>]*>' + # Compute the value assigned to the card pattern.
-        '(?:(?!</td>).)*' +
+        '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         '<a\s+href="[^"]+"><strong>[^<]+</strong></a>' + # Supply this markup fragment to the generated document.
-        '(?:(?!</td>).)*' +
+        '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         [regex]::Escape($id) + # Run the Escape operation using the supplied arguments.
-        '(?:(?!</td>).)*' +
+        '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         '</td>' # Supply this markup fragment to the generated document.
 
     if (-not [regex]::IsMatch(
-            $readme,
-            $cardPattern)) {
+            $readme, # Pass this argument to IsMatch as part of the current transformation.
+            $cardPattern)) { # Pass this argument to IsMatch as part of the current transformation.
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README quality: stable ID '$id' is not contained " +
-            "in a table card with a clickable title.")
+            "in a table card with a clickable title.") # Add this contribution to the accumulated value or output.
     } # Continue only if this validation guard passes.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "README quality validation passed: all cards clickable, tables balanced, components integrated and internal contract removed." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -14,10 +14,10 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
 { // Keep the implementation and owned state for Xoshiro256StarStarRandomSource within this type.
     private const double DoubleUnit = 1.0 / 9007199254740992.0; // 2^53
 
-    private ulong _s0;
-    private ulong _s1;
-    private ulong _s2;
-    private ulong _s3;
+    private ulong _s0; // Keep the s0 as state owned by this type.
+    private ulong _s1; // Keep the s1 as state owned by this type.
+    private ulong _s2; // Keep the s2 as state owned by this type.
+    private ulong _s3; // Keep the s3 as state owned by this type.
 
     /// <summary>Initializes the generator from a deterministic 64-bit seed.</summary>
     public Xoshiro256StarStarRandomSource(ulong seed) // Initializes the generator from a deterministic 64-bit seed.
@@ -60,7 +60,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
 
     /// <inheritdoc />
     public double NextDouble() =>
-        (NextUInt64() >> 11) * DoubleUnit;
+        (NextUInt64() >> 11) * DoubleUnit; // Produce the result of NextDouble from this expression.
 
     /// <inheritdoc />
     public int NextInt32(int exclusiveMax)
@@ -95,7 +95,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
 
         while (buffer.Length - offset >= sizeof(ulong)) // Recheck the continuation condition before performing another pass.
         { // Perform one pass while the loop condition still permits progress.
-            BinaryPrimitives.WriteUInt64LittleEndian(
+            BinaryPrimitives.WriteUInt64LittleEndian( // Perform the write uint64 little endian operation before continuing with this path.
                 buffer.Slice(offset, sizeof(ulong)), // Use the value computed by Slice as an input to WriteUInt64LittleEndian.
                 NextUInt64()); // Use the value computed by NextUInt64 as an input to WriteUInt64LittleEndian.
             offset += sizeof(ulong); // Accumulate this contribution in the offset.
@@ -108,7 +108,7 @@ public sealed class Xoshiro256StarStarRandomSource : IRandomSource
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         Span<byte> tail = stackalloc byte[sizeof(ulong)]; // Keep the tail local to the operation that uses it below.
-        BinaryPrimitives.WriteUInt64LittleEndian(tail, NextUInt64());
+        BinaryPrimitives.WriteUInt64LittleEndian(tail, NextUInt64()); // Perform the write uint64 little endian operation before continuing with this path.
         tail[..remaining].CopyTo(buffer[offset..]); // Transfer the values in source order into the selected destination.
     } // Return control to the caller after Fill completes.
 

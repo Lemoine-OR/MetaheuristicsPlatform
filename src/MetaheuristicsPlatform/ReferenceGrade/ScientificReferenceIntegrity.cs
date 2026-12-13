@@ -16,7 +16,7 @@ public sealed record LockedScientificReference(
 /// <summary>Normalizes and checks the identifiers used by locked scientific references.</summary>
 public static class ScientificReferenceIntegrity // Normalizes and checks the identifiers used by locked scientific references.
 { // Keep the implementation and owned state for ScientificReferenceIntegrity within this type.
-    private static readonly Regex DoiPattern =
+    private static readonly Regex DoiPattern = // Keep the doi pattern as state owned by this type.
         new( // Construct the value used for doi pattern before invoking its consumers.
             @"^10\.\d{4,9}/\S+$", // Use this fixed value in constructor argument 1.
             RegexOptions.CultureInvariant | RegexOptions.Compiled);
@@ -71,7 +71,7 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                 x.StableId,
                 Doi = NormalizeDoi(x.PrimaryIdentifier),
                 x.Citation
-            })
+            }) // Finish supplying this expression's values before proceeding to its consumer.
             .OrderBy(x => x.StableId, StringComparer.Ordinal) // Apply the stated ordering key to the sequence.
             .Select(x => $"{x.StableId}|{x.Doi}|{x.Citation.Trim()}") // Project each input entry to the form consumed by the next stage.
             .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
@@ -87,6 +87,6 @@ public static class ScientificReferenceIntegrity // Normalizes and checks the id
                 SHA256.HashData( // Use the value computed by HashData as an input to ToHexString.
                     Encoding.UTF8.GetBytes( // Use the value computed by GetBytes as an input to HashData.
                         string.Join("\n", canonical)))) // Use the value computed by Join as an input to GetBytes.
-            .ToLowerInvariant();
+            .ToLowerInvariant(); // Read or invoke the to lower invariant member on the value produced above.
     } // Complete the calculation before returning to the surrounding algorithm.
 } // End the scope of the members that make up ScientificReferenceIntegrity.

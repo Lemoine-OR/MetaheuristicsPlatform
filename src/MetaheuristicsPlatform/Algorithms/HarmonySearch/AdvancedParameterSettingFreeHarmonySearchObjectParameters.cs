@@ -60,11 +60,11 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
                 nameof(TargetObjective)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
         } // Keep the validation failure inside the guard condition.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             RehearsalHarmonyMemoryConsiderationRate, // Use the current rehearsal harmony memory consideration rate for ValidateProbability.
             nameof(RehearsalHarmonyMemoryConsiderationRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             RehearsalPitchAdjustmentRate, // Use the current rehearsal pitch adjustment rate for ValidateProbability.
             nameof(RehearsalPitchAdjustmentRate)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -112,7 +112,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectParameters :
 
         if (dimension == 1) // Apply the case that requires these values to match.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 0.5;
+            return 0.5; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double argument = // Keep the argument local to the operation that uses it below.

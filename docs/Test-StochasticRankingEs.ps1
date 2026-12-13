@@ -20,7 +20,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "stochastic-ranking-es-runarsson-yao-2000",
+        "stochastic-ranking-es-runarsson-yao-2000", # Keep this text entry in the order expected by its consumer.
         "10.1109/4235.873238" # Provide the recorded publication DOI for the current documentation entry.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for stochastic-ranking-es-runarsson-yao-2000: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.

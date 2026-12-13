@@ -14,7 +14,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
@@ -46,7 +46,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
@@ -64,7 +64,7 @@ public sealed class EvaluationPipelineProblemAdapterTests // Group the scenarios
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
-                                solution.Value;
+                                solution.Value; // Use this value for the candidate update.
                         }));
 
         Assert.Throws<ArgumentException>( // Check how the operation rejects this invalid input or state.

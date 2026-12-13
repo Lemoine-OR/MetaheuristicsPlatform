@@ -28,11 +28,11 @@ public sealed class SpeciesConservingGaParameters : IMetaheuristicParameters
         if (MaximumGenerations <= 0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(MaximumGenerations)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            CrossoverProbability < 0.0 ||
-            CrossoverProbability > 1.0)
+            CrossoverProbability < 0.0 || // Include this endpoint in the check that crossover probability stays in the unit interval.
+            CrossoverProbability > 1.0) // Include this endpoint in the check that crossover probability stays in the unit interval.
             throw new ArgumentOutOfRangeException(nameof(CrossoverProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            MutationProbability > 1.0)
+            MutationProbability > 1.0) // Reject mutation probabilities above the upper endpoint of the unit interval.
             throw new ArgumentOutOfRangeException(nameof(MutationProbability)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(DistributionIndex) || // Reject the invalid input or state before the remaining operation can use it.
             DistributionIndex <= 0.0)

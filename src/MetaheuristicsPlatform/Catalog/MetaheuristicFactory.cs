@@ -13,7 +13,7 @@ namespace MetaheuristicsPlatform.Catalog; // Keep the following types in the Met
 /// </remarks>
 public static class MetaheuristicFactory
 { // Keep the implementation and owned state for MetaheuristicFactory within this type.
-    private static readonly ConcurrentDictionary<string, Func<object>>
+    private static readonly ConcurrentDictionary<string, Func<object>> // Keep the registrations as state owned by this type.
         Registrations =
         new(StringComparer.Ordinal); // Construct the value used for registrations before invoking its consumers.
 
@@ -599,8 +599,8 @@ public static class MetaheuristicFactory
     { // Limit intermediate state for RegisterAssemblyType to the current operation.
         Type? type = // Keep the type local to the operation that uses it below.
             typeof(MetaheuristicFactory) // Use the result of GetType as the type for subsequent work.
-                .Assembly
-                .GetType(
+                .Assembly // Read or invoke the assembly member on the value produced above.
+                .GetType( // Read or invoke the get type member on the value produced above.
                     fullTypeName, // Supply fullTypeName as input 1 to GetType.
                     throwOnError: false, // Set the throw on error input explicitly for GetType.
                     ignoreCase: false); // Set the ignore case input explicitly for GetType.
@@ -612,7 +612,7 @@ public static class MetaheuristicFactory
             return; // Exit this path before performing the remaining work of the operation.
         } // Keep the missing-value handling separate from the common path.
 
-        Registrations.TryAdd(
+        Registrations.TryAdd( // Perform the try add operation before continuing with this path.
             id, // Supply id as input 1 to TryAdd.
             () => // Supply a callback that the enclosing operation invokes with its current input.
                 Activator.CreateInstance(type) ??

@@ -15,10 +15,10 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
     IMetaheuristic<TSolution,LateAcceptanceParameters> // Provide the IMetaheuristic<TSolution,LateAcceptanceParameters> contract through this implementation.
 { // Keep the implementation and owned state for LateAcceptanceHillClimbingOptimizer within this type.
-    private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial;
-    private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood;
-    private readonly IReversibleMoveOperator<TSolution,TMove,TUndo> _moveOperator;
-    private readonly IMoveObjectiveDeltaEvaluator<TSolution,TMove>? _delta;
+    private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
+    private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood; // Keep the neighborhood as state owned by this type.
+    private readonly IReversibleMoveOperator<TSolution,TMove,TUndo> _moveOperator; // Keep the move operator as state owned by this type.
+    private readonly IMoveObjectiveDeltaEvaluator<TSolution,TMove>? _delta; // Keep the delta as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -97,7 +97,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
             0, // Supply this fixed value at argument 5 of LateAcceptanceState.
             0,0,0,0,0,0,0,0); // Supply this fixed value at argument 6 of LateAcceptanceState.
 
-        context.Start(initialState);
+        context.Start(initialState); // Publish the initial algorithm state before recording search progress.
         double current = context.Evaluate(solution, initialState); // Compute the incumbent solution once for the operations that follow.
 
         var policy = new LateAcceptancePolicy(parameters.HistoryLength, current); // Keep the policy local to the operation that uses it below.
@@ -126,7 +126,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
 
             if (!_neighborhood.TrySampleMove(in solution, context.Random, out TMove move)) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
-                failures++;
+                failures++; // Advance the failures after processing the current value.
                 state = CreateState( // Update the current algorithm state for the current search step.
                     current, // Capture the incumbent solution in the state snapshot.
                     context.State.BestFitness, // Use the best objective recorded by the shared run context at this checkpoint.
@@ -151,7 +151,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
             } // Rejoin the enclosing operation after handling this condition.
 
             failures = 0; // Set the failures for later work on this path.
-            transition++;
+            transition++; // Advance the transition after processing the current value.
 
             TrajectoryStepResult step = executor.Execute( // Compute the size of the proposed update once for the operations that follow.
                 ref solution, // Pass the solution representation to Execute.
@@ -163,7 +163,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
+            TrajectoryStepEvaluationAccounting.RegisterVisitedStep( // Perform the register visited step operation before continuing with this path.
                 context, // Pass the context carrying run state and services to RegisterVisitedStep.
                 solutionCloner, // Pass the solution snapshot policy to RegisterVisitedStep.
                 in solution, // Pass the solution representation to RegisterVisitedStep.
@@ -174,7 +174,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
 
             // Burke-Bykov final form: update only by strict history improvement,
             // but advance the circular history position after every sampled candidate.
-            policy.CompleteTransition(problem.Sense, current);
+            policy.CompleteTransition(problem.Sense, current); // Perform the complete transition operation before continuing with this path.
 
             state = CreateState( // Update the current algorithm state for the current search step.
                 current, // Capture the incumbent solution in the state snapshot.
@@ -183,7 +183,7 @@ public sealed class LateAcceptanceHillClimbingOptimizer<TSolution,TMove,TUndo> :
                 in statistics, // Pass statistics by read-only reference to CreateState.
                 failures); // Carry the computed failures into CreateState.
 
-            context.CompleteIteration(current, state);
+            context.CompleteIteration(current, state); // Perform the complete iteration operation before continuing with this path.
             stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
                 return context.Complete(stop, state); // Finalize the run with the recorded stop decision and final state.

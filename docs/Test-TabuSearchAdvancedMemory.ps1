@@ -42,8 +42,8 @@ $version = # Read the repository version associated with the documentation.
 $versionText = [string]$version.version # Retain the version text for rendering or validation.
 $versionMatch = # Set the version match for the operations that follow.
     [System.Text.RegularExpressions.Regex]::Match( # Compute the value assigned to the version match.
-        $versionText,
-        '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)')
+        $versionText, # Pass this argument to Match as part of the current transformation.
+        '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)') # Pass this argument to Match as part of the current transformation.
 
 if (-not $versionMatch.Success) { # Check the repository version against the guard used by this validator.
     throw "Tabu Search advanced memory: unsupported repository version '$versionText'." # Report that the repository version does not meet the validation requirement.
@@ -51,9 +51,9 @@ if (-not $versionMatch.Success) { # Check the repository version against the gua
 
 $repositoryVersion = # Set the repository version for the operations that follow.
     [System.Version]::new( # Compute the value assigned to the repository version.
-        [int]$versionMatch.Groups['major'].Value,
-        [int]$versionMatch.Groups['minor'].Value,
-        [int]$versionMatch.Groups['patch'].Value)
+        [int]$versionMatch.Groups['major'].Value, # Pass this argument to new as part of the current transformation.
+        [int]$versionMatch.Groups['minor'].Value, # Pass this argument to new as part of the current transformation.
+        [int]$versionMatch.Groups['patch'].Value) # Pass this argument to new as part of the current transformation.
 
 if ($repositoryVersion -lt [System.Version]::new(0, 22, 0)) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: requires repository version 0.22.0 or later." # Stop before proceeding with invalid or incomplete inputs.
@@ -106,15 +106,15 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
     $ids[$id] = $true
 
     foreach ($field in @(
-        "name",
-        "availability",
-        "category",
-        "scope",
-        "formula",
-        "complexity",
-        "parameters",
-        "reference",
-        "source"
+        "name", # Keep this text entry in the order expected by its consumer.
+        "availability", # Keep this text entry in the order expected by its consumer.
+        "category", # Keep this text entry in the order expected by its consumer.
+        "scope", # Keep this text entry in the order expected by its consumer.
+        "formula", # Keep this text entry in the order expected by its consumer.
+        "complexity", # Keep this text entry in the order expected by its consumer.
+        "parameters", # Keep this text entry in the order expected by its consumer.
+        "reference", # Keep this text entry in the order expected by its consumer.
+        "source" # Keep this text entry in the order expected by its consumer.
     )) { # Finish collecting the input list before processing its entries.
         $property = $entry.PSObject.Properties[$field] # Set the property for the operations that follow.
         if ($null -eq $property -or
@@ -132,12 +132,12 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
         if ($null -eq $doiProperty) { # Choose this path based on whether the optional input is available.
             ""
         } # Complete the actions selected by whether the optional input is available.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             [string]$doiProperty.Value
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     if (-not [string]::IsNullOrWhiteSpace($doi) -and
-        -not $page.Contains($doi)) {
+        -not $page.Contains($doi)) { # Require this condition in addition to the preceding check.
         throw "Tabu Search advanced memory: component page is missing DOI '$doi'." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 
@@ -182,7 +182,7 @@ foreach ($entry in $entries) { # Process the current catalog entry before advanc
                 $entry.PSObject.Properties["sourcePath"] # Compute the value assigned to the source path property.
 
             if ($null -ne $sourcePathProperty -and
-                -not [string]::IsNullOrWhiteSpace([string]$sourcePathProperty.Value)) {
+                -not [string]::IsNullOrWhiteSpace([string]$sourcePathProperty.Value)) { # Require this condition in addition to the preceding check.
                 throw "Tabu Search advanced memory: reviewed component '$id' must not pretend to have a source path." # Stop before proceeding with invalid or incomplete inputs.
             } # Continue only if this validation guard passes.
         } # Finish producing the outcome of this selected case.
@@ -205,12 +205,12 @@ $implementedCountProperty = $catalog.PSObject.Properties["implementedCount"] # S
 $reviewedCountProperty = $catalog.PSObject.Properties["reviewedCompositeCount"] # Set the reviewed count property for the operations that follow.
 
 if ($null -eq $implementedCountProperty -or
-    [int]$implementedCountProperty.Value -ne $implemented) {
+    [int]$implementedCountProperty.Value -ne $implemented) { # Allow this alternative to satisfy the check.
     throw "Tabu Search advanced memory: implementedCount metadata does not match the catalog entries." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 if ($null -eq $reviewedCountProperty -or
-    [int]$reviewedCountProperty.Value -ne $reviewed) {
+    [int]$reviewedCountProperty.Value -ne $reviewed) { # Allow this alternative to satisfy the check.
     throw "Tabu Search advanced memory: reviewedCompositeCount metadata does not match the catalog entries." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -258,14 +258,14 @@ $rtsOptimizer = # Set the rts optimizer for the operations that follow.
     ) -Raw -Encoding UTF8
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ConfigurationRepetitionMemory",
-    "ReactiveTabuTenurePolicy",
-    "AttributeFrequencyMemory",
-    "NextInt32(",
-    "applicableCount",
-    "FrequencyPenaltyWeight",
-    "IntensificationAfterIterationsWithoutImprovement",
-    "reactive-tabu-search-battiti-tecchiolli-1994"
+    "ConfigurationRepetitionMemory", # Keep this text entry in the order expected by its consumer.
+    "ReactiveTabuTenurePolicy", # Keep this text entry in the order expected by its consumer.
+    "AttributeFrequencyMemory", # Keep this text entry in the order expected by its consumer.
+    "NextInt32(", # Keep this text entry in the order expected by its consumer.
+    "applicableCount", # Keep this text entry in the order expected by its consumer.
+    "FrequencyPenaltyWeight", # Keep this text entry in the order expected by its consumer.
+    "IntensificationAfterIterationsWithoutImprovement", # Keep this text entry in the order expected by its consumer.
+    "reactive-tabu-search-battiti-tecchiolli-1994" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $rtsOptimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: RTS optimizer missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -273,24 +273,24 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
-        $rtsOptimizer,
-        '(?s)\?\?\s*static\s+')) {
+        $rtsOptimizer, # Pass this argument to IsMatch as part of the current transformation.
+        '(?s)\?\?\s*static\s+')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Tabu Search advanced memory: a static lambda used as the right operand of ?? must be parenthesized." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 $cancellationChecks = # Set the cancellation checks for the operations that follow.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the cancellation checks.
-        $rtsOptimizer,
-        'cancellationToken\.ThrowIfCancellationRequested\(\)').Count
+        $rtsOptimizer, # Pass this argument to Matches as part of the current transformation.
+        'cancellationToken\.ThrowIfCancellationRequested\(\)').Count # Pass this argument to Matches as part of the current transformation.
 
 if ($cancellationChecks -lt 2) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: normal and diversification neighborhood scans must both remain cancellation-responsive." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 foreach ($fastPathMarker in @(
-    "FrequencyPenaltyWeight > 0.0",
-    "frequencyMemory is not null",
-    "intensificationEnabled"
+    "FrequencyPenaltyWeight > 0.0", # Keep this text entry in the order expected by its consumer.
+    "frequencyMemory is not null", # Keep this text entry in the order expected by its consumer.
+    "intensificationEnabled" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $rtsOptimizer.Contains($fastPathMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: optional-control fast-path marker '$fastPathMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -303,10 +303,10 @@ $reactivePolicy = # Set the reactive policy for the operations that follow.
     ) -Raw -Encoding UTF8
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MovingAverageCycleLength",
-    "AcknowledgeDiversification",
-    "_increaseFactor",
-    "_decreaseFactor"
+    "MovingAverageCycleLength", # Keep this text entry in the order expected by its consumer.
+    "AcknowledgeDiversification", # Keep this text entry in the order expected by its consumer.
+    "_increaseFactor", # Keep this text entry in the order expected by its consumer.
+    "_decreaseFactor" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $reactivePolicy.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: reactive policy missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -319,10 +319,10 @@ $reactiveReaction = # Set the reactive reaction for the operations that follow.
     ) -Raw -Encoding UTF8
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "TabuTenure",
-    "TenureChanged",
-    "DiversificationRequested",
-    "DiversificationMoves"
+    "TabuTenure", # Keep this text entry in the order expected by its consumer.
+    "TenureChanged", # Keep this text entry in the order expected by its consumer.
+    "DiversificationRequested", # Keep this text entry in the order expected by its consumer.
+    "DiversificationMoves" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $reactiveReaction.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Tabu Search advanced memory: reactive reaction contract missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -376,8 +376,8 @@ $builder = # Set the builder for the operations that follow.
     ) -Raw -Encoding UTF8
 
 if ([System.Text.RegularExpressions.Regex]::IsMatch(
-        $builder,
-        '(?im)\$home\b')) {
+        $builder, # Pass this argument to IsMatch as part of the current transformation.
+        '(?im)\$home\b')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Tabu Search advanced memory: documentation builder must not use PowerShell automatic variable HOME." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -396,8 +396,8 @@ $advancedTests = # Set the advanced tests for the operations that follow.
 
 $factCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the fact count.
-        $advancedTests,
-        '\[Fact\]').Count
+        $advancedTests, # Pass this argument to Matches as part of the current transformation.
+        '\[Fact\]').Count # Pass this argument to Matches as part of the current transformation.
 
 if ($factCount -lt 25) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: expected at least 25 focused advanced RTS tests." # Stop before proceeding with invalid or incomplete inputs.
@@ -405,13 +405,13 @@ if ($factCount -lt 25) { # Check the stated validation precondition.
 
 $optimizeCallCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the optimize call count.
-        $advancedTests,
-        'optimizer\.Optimize\(').Count
+        $advancedTests, # Pass this argument to Matches as part of the current transformation.
+        'optimizer\.Optimize\(').Count # Pass this argument to Matches as part of the current transformation.
 
 $testCancellationTokenCount = # Keep the count for the later report or validation condition.
     [System.Text.RegularExpressions.Regex]::Matches( # Compute the value assigned to the test cancellation token count.
-        $advancedTests,
-        'TestContext\.Current\.CancellationToken').Count
+        $advancedTests, # Pass this argument to Matches as part of the current transformation.
+        'TestContext\.Current\.CancellationToken').Count # Pass this argument to Matches as part of the current transformation.
 
 if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
     throw "Tabu Search advanced memory: no RTS integration tests found." # Stop before proceeding with invalid or incomplete inputs.
@@ -420,7 +420,7 @@ if ($optimizeCallCount -eq 0) { # Check the stated validation precondition.
 if ($optimizeCallCount -ne $testCancellationTokenCount) { # Check the stated validation precondition.
     throw ( # Stop before proceeding with invalid or incomplete inputs.
         "Tabu Search advanced memory: every RTS integration test must pass " +
-        "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).")
+        "TestContext.Current.CancellationToken (Optimize calls: $optimizeCallCount; tokens: $testCancellationTokenCount).") # Add this contribution to the accumulated value or output.
 } # Continue only if this validation guard passes.
 
 

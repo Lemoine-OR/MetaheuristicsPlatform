@@ -49,13 +49,13 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.5, // Supply the expected value from the fixture's contract.
             ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
-                .RehearsalHarmonyMemoryConsiderationRate,
+                .RehearsalHarmonyMemoryConsiderationRate, // Read or invoke the rehearsal harmony memory consideration rate member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.5, // Supply the expected value from the fixture's contract.
             ParameterSettingFreeHarmonySearchParameters // Read the observed result to compare against the expectation.
-                .RehearsalPitchAdjustmentRate,
+                .RehearsalPitchAdjustmentRate, // Read or invoke the rehearsal pitch adjustment rate member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
@@ -255,17 +255,17 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ParameterSettingFreeHarmonySearchParameters
+                new ParameterSettingFreeHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     RehearsalMemoryCycles = 0 // Set the constructed object's rehearsal memory cycles before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new ParameterSettingFreeHarmonySearchParameters
+                new ParameterSettingFreeHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     PitchAdjustmentBandwidthFractionOfRange = // Set the constructed object's pitch adjustment bandwidth fraction of range before using it.
-                        double.NaN
+                        double.NaN // Use this value for the pitch adjustment bandwidth fraction of range update.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -274,30 +274,30 @@ public sealed class ParameterSettingFreeHarmonySearchTests // Group the scenario
     { // Set up the input and exercise the contract under test.
         string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            MetaheuristicFactory
-                .Create<HarmonySearchOptimizer>(
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<HarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.HarmonySearch) // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<ImprovedHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<ImprovedHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.ImprovedHarmonySearch) // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<GlobalBestHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<GlobalBestHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.GlobalBestHarmonySearch) // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch) // Use MetaheuristicAlgorithmIds's self adaptive global best harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<NovelGlobalHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<NovelGlobalHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch) // Use MetaheuristicAlgorithmIds's novel global harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<ParameterSettingFreeHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<ParameterSettingFreeHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.ParameterSettingFreeHarmonySearch) // Use MetaheuristicAlgorithmIds's parameter setting free harmony search as an input to Create.
-                .Descriptor.Id
+                .Descriptor.Id // Read or invoke the descriptor member on the value produced above.
         ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

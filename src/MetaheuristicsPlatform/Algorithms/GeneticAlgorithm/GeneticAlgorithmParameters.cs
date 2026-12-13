@@ -41,8 +41,8 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(MaximumGenerations)); // Stop this path and report the exception instead of returning a partial result.
 
         if (!double.IsFinite(CrossoverProbability) || // Reject the invalid input or state before the remaining operation can use it.
-            CrossoverProbability < 0.0 ||
-            CrossoverProbability > 1.0)
+            CrossoverProbability < 0.0 || // Include this endpoint in the check that crossover probability stays in the unit interval.
+            CrossoverProbability > 1.0) // Include this endpoint in the check that crossover probability stays in the unit interval.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(CrossoverProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.
@@ -50,7 +50,7 @@ public sealed class GeneticAlgorithmParameters : IMetaheuristicParameters
 
         if (!double.IsFinite(MutationProbability) || // Reject the invalid input or state before the remaining operation can use it.
             MutationProbability < 0.0 ||
-            MutationProbability > 1.0)
+            MutationProbability > 1.0) // Reject mutation probabilities above the upper endpoint of the unit interval.
         { // Reject values that fail the numeric validity check before further arithmetic.
             throw new ArgumentOutOfRangeException( // Reject the supplied value at the boundary that applies the range constraint.
                 nameof(MutationProbability)); // Use the value computed by nameof as an input to ArgumentOutOfRangeException.

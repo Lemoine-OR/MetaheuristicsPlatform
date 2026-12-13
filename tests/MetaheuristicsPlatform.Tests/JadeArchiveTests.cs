@@ -15,8 +15,8 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
-                .Instance
-                .Create(123UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(123UL); // Read or invoke the create member on the value produced above.
 
         double[] source = // Keep the source local to the operation that uses it below.
             new[] { 1.0, 2.0, 3.0 }; // Reserve the ordered storage for source before its entries are used.
@@ -42,8 +42,8 @@ public sealed class JadeArchiveTests // Group the scenarios that exercise this f
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
-                .Instance
-                .Create(456UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(456UL); // Read or invoke the create member on the value produced above.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
              i < 100; // Keep this pass within the range ending at 100.

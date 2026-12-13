@@ -13,7 +13,7 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
     } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $Path,
+        $Path, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
@@ -24,8 +24,8 @@ function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shar
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
-        $Path,
-        $Text,
+        $Path, # Pass this argument to WriteAllText as part of the current transformation.
+        $Text, # Pass this argument to WriteAllText as part of the current transformation.
         [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 } # Finish writing the generated text before continuing with downstream checks.
 
@@ -50,7 +50,7 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
         if ($status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             "reviewed / deferred"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -62,7 +62,7 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
         if ($formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' + $formulaEncoded + '\]</div>' # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             '<div class="formula-note">' + $formulaEncoded + '</div>' # Supply this markup fragment to the generated document.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -125,16 +125,16 @@ $($cards -join "`n")
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
-    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $componentDirectory "memetic-algorithm-components.html") <# Resolve the path from the specified base and child location. #> `
     $page # Pass the page value to this command.
 
 $catalogTarget = # Set the catalog target for the operations that follow.
     Join-Path $Site "memetic-algorithm-catalog.json" # Resolve the child location relative to the selected base path.
 
-Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
-    $catalogTarget <# Pass the catalog target value to this command. #> <# Pass the catalog target value to this command. #> `
-    (Read-Utf8 $catalogPath)
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    $catalogTarget <# Pass the catalog target value to this command. #> `
+    (Read-Utf8 $catalogPath) # Supply this input to Write-Utf8 before the downstream operation.
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
@@ -158,7 +158,7 @@ if (-not $homeHtml.Contains(
     $gridStart = # Locate the component grid within the target page.
         $homeHtml.IndexOf( # Compute the value assigned to the grid start.
             '<div class="grid">', # Supply this markup fragment to the generated document.
-            $markerIndex)
+            $markerIndex) # Pass this argument to IndexOf as part of the current transformation.
 
     if ($gridStart -lt 0) { # Check the stated validation precondition.
         throw "Memetic documentation: Scientific components grid is missing." # Stop before proceeding with invalid or incomplete inputs.
@@ -174,8 +174,8 @@ if (-not $homeHtml.Contains(
 
     $homeHtml = # Retain the home html for rendering or validation.
         $homeHtml.Insert( # Compute the value assigned to the home html.
-            $insertAt,
-            "`n" + $card)
+            $insertAt, # Pass this argument to Insert as part of the current transformation.
+            "`n" + $card) # Pass this argument to Insert as part of the current transformation.
 
     Write-Utf8 $homePath $homeHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
@@ -205,8 +205,8 @@ if (-not $algorithmHtml.Contains(
 
     $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
         $algorithmHtml.Insert( # Compute the value assigned to the algorithm html.
-            $mainEnd,
-            $componentLink)
+            $mainEnd, # Pass this argument to Insert as part of the current transformation.
+            $componentLink) # Pass this argument to Insert as part of the current transformation.
 
     Write-Utf8 $algorithmPath $algorithmHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.

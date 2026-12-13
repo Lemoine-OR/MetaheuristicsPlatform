@@ -50,7 +50,7 @@ public readonly record struct EvaluationPipelineMetricsSnapshot(
         FromStopwatchTicks(FeedbackTicks); // Resolve the value returned as the feedback time.
 
     private static TimeSpan FromStopwatchTicks(long ticks) =>
-        TimeSpan.FromSeconds(
+        TimeSpan.FromSeconds( // Produce the result of FromStopwatchTicks from this expression.
             (double)ticks / // Use this value as the numerator.
             System.Diagnostics.Stopwatch.Frequency); // Use this denominator to scale the numerator.
 } // End the scope of the members that make up EvaluationPipelineMetricsSnapshot.

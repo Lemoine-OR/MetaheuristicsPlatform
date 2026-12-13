@@ -58,7 +58,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         int improvisation, // Receive the improvisation through the int contract.
         int dimension) // Use the coordinate count of the representation processed by this operation.
     { // Resolve the requested value from the available inputs and state.
-        ValidateScheduleArguments(
+        ValidateScheduleArguments( // Check the preconditions enforced by ValidateScheduleArguments before continuing.
             improvisation, // Supply improvisation as input 1 to ValidateScheduleArguments.
             dimension); // Pass the number of decision coordinates to ValidateScheduleArguments.
 
@@ -66,7 +66,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchIterationParameters
         { // Resolve this case immediately instead of running the rest of the operation.
             // Equation (5) contains log(1)=0. The right-hand limit D -> 1+
             // sends -5/log(D) to -infinity, hence sigmoid(.) -> 0 and HMCR -> 0.5.
-            return 0.5;
+            return 0.5; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double argument = // Keep the argument local to the operation that uses it below.

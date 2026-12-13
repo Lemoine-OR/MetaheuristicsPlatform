@@ -35,7 +35,7 @@ public sealed record ReferenceParameterDescriptor(
 /// <summary>Stores parameter schemas keyed by stable algorithm identifiers.</summary>
 public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by stable algorithm identifiers.
 { // Keep the implementation and owned state for ParameterSchemaRegistry within this type.
-    private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas =
+    private readonly Dictionary<string, IReadOnlyList<ReferenceParameterDescriptor>> _schemas = // Keep the schemas as state owned by this type.
         new(StringComparer.Ordinal); // Construct the value used for schemas before invoking its consumers.
 
     /// <summary>The identifiers for which parameter schemas are registered.</summary>
@@ -57,7 +57,7 @@ public sealed class ParameterSchemaRegistry // Stores parameter schemas keyed by
 
         ReferenceParameterDescriptor[] items = descriptors.ToArray(); // Keep the items local to the operation that uses it below.
         foreach (ReferenceParameterDescriptor item in items) // Process each item from the supplied sequence.
-            item.Validate();
+            item.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (items.Select(x => x.Name).Distinct(StringComparer.Ordinal).Count() != items.Length) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException( // Fail before using arguments that violate the input contract.

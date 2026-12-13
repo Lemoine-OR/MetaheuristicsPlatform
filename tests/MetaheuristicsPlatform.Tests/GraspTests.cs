@@ -215,7 +215,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
 
         public bool MoveNext(out int candidate)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
 
             if (_index <= 3) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
@@ -255,7 +255,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            solution != 0;
+            solution != 0; // Produce the result of IsComplete from this expression.
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -266,7 +266,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            candidate;
+            candidate; // Produce the result of EvaluateGreedyScore from this expression.
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -290,7 +290,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            solution >= 5;
+            solution >= 5; // Produce the result of IsComplete from this expression.
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -302,7 +302,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) // Receive the objective and direction contract for the integer fixture.
         { // Prepare the local state needed to produce the result of EvaluateGreedyScore.
-            ScoreCalls++;
+            ScoreCalls++; // Advance the score calls after processing the current value.
             return Math.Abs(5 - (solution + candidate)); // Return the result produced by Abs directly to the caller.
         } // End EvaluateGreedyScore after resolving its result or failure path.
 
@@ -326,7 +326,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            false;
+            false; // Produce the result of IsComplete from this expression.
 
         public ThreeCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -337,7 +337,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            double.NaN;
+            double.NaN; // Produce the result of EvaluateGreedyScore from this expression.
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -360,7 +360,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public bool IsComplete(
             in int solution, // Read the integer fixture state without replacing it.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            false;
+            false; // Produce the result of IsComplete from this expression.
 
         public EmptyCandidateEnumerator GetCandidateEnumerator(
             in int solution, // Read the integer fixture state without replacing it.
@@ -371,7 +371,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             in int solution, // Read the integer fixture state without replacing it.
             in int candidate, // Use the candidate solution supplied by the caller.
             IOptimizationProblem<int> problem) => // Receive the objective and direction contract for the integer fixture.
-            0.0;
+            0.0; // Produce the result of EvaluateGreedyScore from this expression.
 
         public void ApplyCandidate(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -397,7 +397,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
             double alpha, // Receive the alpha through the double contract.
             int maximumConstructionSteps, // Receive the maximum construction steps through the int contract.
             CancellationToken cancellationToken) => // Receive the cancellation signal owned by the caller.
-            new(_solution, 1, 1);
+            new(_solution, 1, 1); // Produce the result of Construct from this expression.
     } // End the fixture scope for FixedConstructionProcedure.
 
     private sealed class TargetLocalSearchProcedure :
@@ -444,7 +444,7 @@ public sealed class GraspTests // Group the scenarios that exercise this feature
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
-            inclusiveMin;
+            inclusiveMin; // Produce the result of NextInt32 from this expression.
 
         public void Fill(Span<byte> buffer) =>
             buffer.Clear(); // Discard the previous contents before this storage is reused.

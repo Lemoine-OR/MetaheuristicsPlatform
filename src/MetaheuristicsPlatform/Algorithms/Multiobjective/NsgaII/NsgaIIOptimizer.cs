@@ -26,7 +26,7 @@ public sealed class NsgaIIOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    NsgaIIReferences.DebPratapAgarwalMeyarivan2002
+                    NsgaIIReferences.DebPratapAgarwalMeyarivan2002 // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -60,7 +60,7 @@ public sealed class NsgaIIOptimizer :
                 random, // Use the caller's random stream when building the requested state or component.
                 ref evaluations); // Use the objective-evaluation count when building the requested state or component.
 
-        MultiobjectiveToolkit.SortFronts(
+        MultiobjectiveToolkit.SortFronts( // Perform the sort fronts operation before continuing with this path.
             population, // Pass the parent population to SortFronts.
             problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -100,7 +100,7 @@ public sealed class NsgaIIOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.CrossoverDistributionIndex); // Use the configured crossover distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.

@@ -176,14 +176,14 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => solution;
+        public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
     private sealed class RejectPartialProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for RejectPartialProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(int solution)
+        public double Evaluate(int solution) // Compute the objective or decision for the state supplied by the caller.
         { // Prepare the local state needed to produce the result of Evaluate.
             if (solution < 0) // Handle a negative value for the solution representation.
                 throw new InvalidOperationException("A partial solution was evaluated."); // Stop this path and report the exception instead of returning a partial result.
@@ -287,8 +287,8 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            Invocations++;
-            solution--;
+            Invocations++; // Advance the invocations after processing the current value.
+            solution--; // Reduce the solution after the current step.
             double fitness = context.Evaluate(solution); // Compute the fitness data once for the operations that follow.
 
             return new LocalSearchProcedureResult( // Return the local-search outcome and its accounting through the common result contract.
@@ -312,7 +312,7 @@ public sealed class IteratedGreedyTests // Group the scenarios that exercise thi
 
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            NextDoubleCalls++;
+            NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return _nextDouble; // Pass the resulting next double back to the caller.
         } // End NextDouble after resolving its result or failure path.
 

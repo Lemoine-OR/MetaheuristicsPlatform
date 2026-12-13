@@ -108,23 +108,23 @@ public sealed class ParticleSwarmOptimizerTests // Group the scenarios that exer
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 24, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
-                    new RingTopology(
+                    new RingTopology( // Use this value for the topology update.
                         radius: 1, // Set the radius input explicitly for RingTopology.
                         includeSelf: true), // Set the include self input explicitly for RingTopology.
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
-                    new CanonicalBestInfluencePolicy(
+                    new CanonicalBestInfluencePolicy( // Use this value for the influence policy update.
                         2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                         2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                    new ClercKennedyConstrictionDynamics(
+                    new ClercKennedyConstrictionDynamics( // Use this value for the velocity dynamics update.
                         4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 VelocityLimitRangeFraction = 1.0, // Set the constructed object's velocity limit range fraction before using it.
                 BoundaryHandling = // Set the constructed object's boundary handling before using it.
-                    PsoBoundaryHandling.Clamp,
+                    PsoBoundaryHandling.Clamp, // Use this value for the boundary handling update.
                 EnableParallelObjectiveEvaluation = // Set the constructed object's enable parallel objective evaluation before using it.
-                    parallelObjective,
+                    parallelObjective, // Use this value for the enable parallel objective evaluation update.
                 Execution = // Select the execution policy used by this test or benchmark.
-                    new PsoExecutionOptions
+                    new PsoExecutionOptions // Use this value for the execution update.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = executionMode, // Select the behavior branch that this fixture is intended to exercise.
                         MaxDegreeOfParallelism = 4, // Set the constructed object's max degree of parallelism before using it.

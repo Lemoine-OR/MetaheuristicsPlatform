@@ -68,7 +68,7 @@ public sealed class HypeOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            AssignEstimatedHypervolumeFitness(
+            AssignEstimatedHypervolumeFitness( // Perform the assign estimated hypervolume fitness operation before continuing with this path.
                 population, // Supply the parent population to the evaluation operation.
                 parameters.HypervolumeSamples, // Use the configured hypervolume samples for this operation.
                 problem.ObjectiveSenses, // Use problem's objective senses as an input to AssignEstimatedHypervolumeFitness.
@@ -103,7 +103,7 @@ public sealed class HypeOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -171,7 +171,7 @@ public sealed class HypeOptimizer :
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Finish processing the size-dependent case.
 
-            AssignEstimatedHypervolumeFitness(
+            AssignEstimatedHypervolumeFitness( // Perform the assign estimated hypervolume fitness operation before continuing with this path.
                 last, // Supply last as input 1 to AssignEstimatedHypervolumeFitness.
                 samples, // Supply samples as input 2 to AssignEstimatedHypervolumeFitness.
                 senses, // Supply the directions for the objective coordinates to the evaluation operation.
@@ -181,7 +181,7 @@ public sealed class HypeOptimizer :
                 last.OrderBy( // Compute remove from the inputs supplied in the following call.
                         candidate => // Use the candidate solution supplied by the caller.
                             candidate.Fitness)
-                    .First();
+                    .First(); // Read or invoke the first member on the value produced above.
 
             working.Remove(remove); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Return to the condition before attempting another pass.

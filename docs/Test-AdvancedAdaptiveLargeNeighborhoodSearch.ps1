@@ -46,11 +46,11 @@ $optimizer = # Set the optimizer for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs" # Compute the value assigned to the optimizer.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "IAdaptiveLargeNeighborhoodOperatorSelectionStrategy",
-    "IndependentSegmentedRouletteOperatorSelectionStrategy.Instance",
-    "selectionSession.Select(",
-    "selectionSession.RecordOutcome(",
-    "selectionSession.CompleteIteration("
+    "IAdaptiveLargeNeighborhoodOperatorSelectionStrategy", # Keep this text entry in the order expected by its consumer.
+    "IndependentSegmentedRouletteOperatorSelectionStrategy.Instance", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.Select(", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.RecordOutcome(", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.CompleteIteration(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: optimizer extension marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -61,11 +61,11 @@ $selection = # Set the selection for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodSelection.cs" # Compute the value assigned to the selection.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "PairCoupledSegmentedRouletteOperatorSelectionStrategy",
-    "AlphaUcbOperatorPairSelectionStrategy",
-    "Math.Sqrt(",
-    "Math.Log(1.0 + iteration)",
-    "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight("
+    "PairCoupledSegmentedRouletteOperatorSelectionStrategy", # Keep this text entry in the order expected by its consumer.
+    "AlphaUcbOperatorPairSelectionStrategy", # Keep this text entry in the order expected by its consumer.
+    "Math.Sqrt(", # Keep this text entry in the order expected by its consumer.
+    "Math.Log(1.0 + iteration)", # Keep this text entry in the order expected by its consumer.
+    "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $selection.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: selection marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -76,10 +76,10 @@ $acceptance = # Set the acceptance for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdvancedAdaptiveLargeNeighborhoodAcceptance.cs" # Compute the value assigned to the acceptance.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "TrajectoryAcceptanceLargeNeighborhoodAdapter",
-    "ThresholdAcceptancePolicy",
-    "RecordToRecordTravelAcceptancePolicy",
-    "TrajectoryAcceptanceContext"
+    "TrajectoryAcceptanceLargeNeighborhoodAdapter", # Keep this text entry in the order expected by its consumer.
+    "ThresholdAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
+    "RecordToRecordTravelAcceptancePolicy", # Keep this text entry in the order expected by its consumer.
+    "TrajectoryAcceptanceContext" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $acceptance.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: acceptance marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -103,13 +103,13 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedAdaptiveLargeNeighborhoodSearchTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "PairCoupledSegmentedRouletteLearnsJointPairWeight",
-    "AlphaUcbExploresAllPairsBeforeExploitation",
-    "ThresholdAdapterUsesTrajectoryAcceptanceWithoutRandomDraw",
-    "RecordToRecordAdapterUsesBestRecordDeviation",
-    "private sealed class SequenceRandomSource",
-    "public ulong NextUInt64()",
-    "public void Fill("
+    "PairCoupledSegmentedRouletteLearnsJointPairWeight", # Keep this text entry in the order expected by its consumer.
+    "AlphaUcbExploresAllPairsBeforeExploitation", # Keep this text entry in the order expected by its consumer.
+    "ThresholdAdapterUsesTrajectoryAcceptanceWithoutRandomDraw", # Keep this text entry in the order expected by its consumer.
+    "RecordToRecordAdapterUsesBestRecordDeviation", # Keep this text entry in the order expected by its consumer.
+    "private sealed class SequenceRandomSource", # Keep this text entry in the order expected by its consumer.
+    "public ulong NextUInt64()", # Keep this text entry in the order expected by its consumer.
+    "public void Fill(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced ALNS validation: focused test marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -121,7 +121,7 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([int]$catalog.implementedCount -ne 4 -or
-    [int]$catalog.reviewedDeferredCount -ne 2) {
+    [int]$catalog.reviewedDeferredCount -ne 2) { # Allow this alternative to satisfy the check.
     throw "Advanced ALNS validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
@@ -144,6 +144,6 @@ if (@($publicCatalog.algorithms | # Pass the selected output into the pipeline e
     throw "Advanced ALNS validation: canonical v0.53 ALNS identity must remain unique." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Advanced ALNS validation passed: pair-coupled segmented roulette + alpha-UCB pair learning + Threshold/RTR acceptance composition; v0.54 public-algorithm floor preserved." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Advanced ALNS validation passed: pair-coupled segmented roulette + alpha-UCB pair learning + Threshold/RTR acceptance composition; v0.54 public-algorithm floor preserved." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -57,15 +57,15 @@ public class AdvancedAntColonyBenchmarks // Keep the benchmark operation with th
     private sealed class Problem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for Problem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => Math.Abs(100 - solution) + 1.0;
+        public double Evaluate(int solution) => Math.Abs(100 - solution) + 1.0; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for Problem.
 
     private struct Enumerator : IAntColonyCandidateEnumerator<int>
     { // Keep scenario setup and checks for Enumerator together.
-        private int _i;
+        private int _i; // Keep the i as state owned by this type.
         public bool MoveNext(out int component)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _i++;
+            _i++; // Advance the i after processing the current value.
             if (_i <= 4) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
                 component = _i; // Set the component for later work on this path.

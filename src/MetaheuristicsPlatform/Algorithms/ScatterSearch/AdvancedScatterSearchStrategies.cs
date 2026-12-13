@@ -472,12 +472,12 @@ public sealed class TwoTierScatterSearchReferenceSetUpdateMethod<TSolution> :
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareObjectives after resolving its result or failure path.
 } // End the scope of the members that make up TwoTierScatterSearchReferenceSetUpdateMethod.
 
@@ -552,17 +552,17 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
                                     left.Objective, // Use left's objective as an input to IsBetter.
                                     right.Objective)) // Use right's objective as an input to IsBetter.
                             { // Enter the replacement path only for a better objective under the configured sense.
-                                return -1;
+                                return -1; // Return the signed result selected by this branch.
                             } // Keep the improvement update within the successful comparison branch.
 
                             if (sense.IsBetter( // Use the optimization direction to decide whether the proposed value improves the reference.
                                     right.Objective, // Use right's objective as an input to IsBetter.
                                     left.Objective)) // Use left's objective as an input to IsBetter.
                             { // Enter the replacement path only for a better objective under the configured sense.
-                                return 1;
+                                return 1; // Report the fixed numeric outcome for this case.
                             } // Keep the improvement update within the successful comparison branch.
 
-                            return 0;
+                            return 0; // Report the fixed numeric outcome for this case.
                         }))
                 .Take(qualityReferenceSetSize) // Restrict the sequence to the requested number of leading entries.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
@@ -707,7 +707,7 @@ public sealed class MaxMinScatterSearchReferenceSetRebuildingMethod<TSolution> :
 public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
     IScatterSearchSubsetGenerationMethod<TSolution> // Provide the IScatterSearchSubsetGenerationMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for GloverScatterSearchSubsetGenerationMethod within this type.
-    private readonly OptimizationSense _sense;
+    private readonly OptimizationSense _sense; // Keep the sense as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="sense">Direction in which objective values are compared.</param>
@@ -756,7 +756,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
             { // Process the current item selected by the j index.
                 int[] subset = new[] { i, j }; // Keep the subset local to the operation that uses it below.
                 type1.Add(subset); // Retain the supplied entry in the destination collection.
-                AddIfAdmissible(
+                AddIfAdmissible( // Perform the add if admissible operation before continuing with this path.
                     subset, // Supply subset as input 1 to AddIfAdmissible.
                     ranked, // Supply ranked as input 2 to AddIfAdmissible.
                     emitted, // Supply emitted as input 3 to AddIfAdmissible.
@@ -779,13 +779,13 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 
             int[] triple = // Keep the triple local to the operation that uses it below.
                 pair // Use the result of ToArray as the triple for subsequent work.
-                    .Append(bestOutside)
+                    .Append(bestOutside) // Read or invoke the append member on the value produced above.
                     .OrderBy(static value => value) // Apply the stated ordering key to the sequence.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             if (AddUniqueRaw(type2, triple)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
-                AddIfAdmissible(
+                AddIfAdmissible( // Perform the add if admissible operation before continuing with this path.
                     triple, // Supply triple as input 1 to AddIfAdmissible.
                     ranked, // Supply ranked as input 2 to AddIfAdmissible.
                     emitted, // Supply emitted as input 3 to AddIfAdmissible.
@@ -808,13 +808,13 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
 
             int[] quadruple = // Keep the quadruple local to the operation that uses it below.
                 triple // Use the result of ToArray as the quadruple for subsequent work.
-                    .Append(bestOutside)
+                    .Append(bestOutside) // Read or invoke the append member on the value produced above.
                     .OrderBy(static value => value) // Apply the stated ordering key to the sequence.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
             if (AddUniqueRaw(type3, quadruple)) // Use the predicate's outcome to decide whether to enter the guarded work.
             { // Keep the work that depends on this condition within the guarded path.
-                AddIfAdmissible(
+                AddIfAdmissible( // Perform the add if admissible operation before continuing with this path.
                     quadruple, // Supply quadruple as input 1 to AddIfAdmissible.
                     ranked, // Supply ranked as input 2 to AddIfAdmissible.
                     emitted, // Supply emitted as input 3 to AddIfAdmissible.
@@ -826,10 +826,10 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         { // Process the current item selected by the size index.
             int[] bestSubset = // Keep the best subset available while comparing subsequent candidates.
                 Enumerable // Use the result of ToArray as the best subset for subsequent work.
-                    .Range(0, size)
+                    .Range(0, size) // Read or invoke the range member on the value produced above.
                     .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
-            AddIfAdmissible(
+            AddIfAdmissible( // Perform the add if admissible operation before continuing with this path.
                 bestSubset, // Supply bestSubset as input 1 to AddIfAdmissible.
                 ranked, // Supply ranked as input 2 to AddIfAdmissible.
                 emitted, // Supply emitted as input 3 to AddIfAdmissible.
@@ -900,7 +900,7 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
                 return i;
         } // Finish the current indexed update before advancing i.
 
-        return -1;
+        return -1; // Return the signed result selected by this branch.
     } // End FindBestOutside after resolving its result or failure path.
 
     private static int CompareObjectives(
@@ -909,12 +909,12 @@ public sealed class GloverScatterSearchSubsetGenerationMethod<TSolution> :
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of CompareObjectives.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareObjectives after resolving its result or failure path.
 
     private sealed record RankedPoint(

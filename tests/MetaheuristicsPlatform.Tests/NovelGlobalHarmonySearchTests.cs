@@ -53,7 +53,7 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         string[] names = // Keep the names local to the operation that uses it below.
             typeof(NovelGlobalHarmonySearchParameters) // Use the result of ToArray as the names for subsequent work.
-                .GetProperties()
+                .GetProperties() // Read or invoke the get properties member on the value produced above.
                 .Select(static property => property.Name) // Project each input entry to the form consumed by the next stage.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
@@ -263,14 +263,14 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     MutationProbability = -0.01 // Set the constructed object's mutation probability before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new NovelGlobalHarmonySearchParameters
+                new NovelGlobalHarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     MutationProbability = 1.01 // Set the constructed object's mutation probability before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -281,26 +281,26 @@ public sealed class NovelGlobalHarmonySearchTests // Group the scenarios that ex
     { // Set up the input and exercise the contract under test.
         string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            MetaheuristicFactory
-                .Create<HarmonySearchOptimizer>(
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<HarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.HarmonySearch) // Use MetaheuristicAlgorithmIds's harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<ImprovedHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<ImprovedHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.ImprovedHarmonySearch) // Use MetaheuristicAlgorithmIds's improved harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<GlobalBestHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<GlobalBestHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.GlobalBestHarmonySearch) // Use MetaheuristicAlgorithmIds's global best harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<SelfAdaptiveGlobalBestHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch) // Use MetaheuristicAlgorithmIds's self adaptive global best harmony search as an input to Create.
-                .Descriptor.Id,
-            MetaheuristicFactory
-                .Create<NovelGlobalHarmonySearchOptimizer>(
+                .Descriptor.Id, // Read or invoke the descriptor member on the value produced above.
+            MetaheuristicFactory // Include this entry in the order expected by the collection's consumer.
+                .Create<NovelGlobalHarmonySearchOptimizer>( // Read or invoke the create member on the value produced above.
                     MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch) // Use MetaheuristicAlgorithmIds's novel global harmony search as an input to Create.
-                .Descriptor.Id
+                .Descriptor.Id // Read or invoke the descriptor member on the value produced above.
         ]; // Complete the sequence of values supplied as this input.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.

@@ -49,7 +49,7 @@ public sealed class LinearThresholdSchedule :
         } // Keep the validation failure inside the guard condition.
 
         Decrement = // Set the decrement for later work on this path.
-            decrement;
+            decrement; // Use this value for the decrement update.
     } // Complete LinearThresholdSchedule construction after its initialization steps.
 
     /// <summary>The amount subtracted from the acceptance threshold per cooling step.</summary>
@@ -87,7 +87,7 @@ public sealed class GeometricThresholdSchedule :
         } // Keep the validation failure inside the guard condition.
 
         Alpha = // Set the alpha for later work on this path.
-            alpha;
+            alpha; // Use this value for the alpha update.
     } // Complete GeometricThresholdSchedule construction after its initialization steps.
 
     /// <summary>The factor that multiplies the threshold at each cooling step.</summary>
@@ -113,7 +113,7 @@ public sealed class GeometricThresholdSchedule :
 public sealed class ExplicitThresholdSchedule :
     IThresholdAcceptingSchedule // Provide the IThresholdAcceptingSchedule contract through this implementation.
 { // Keep the implementation and owned state for ExplicitThresholdSchedule within this type.
-    private readonly double[] _thresholds;
+    private readonly double[] _thresholds; // Keep the thresholds as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="thresholds">Sequence of threshold values supplied by the caller.</param>
@@ -160,7 +160,7 @@ public sealed class ExplicitThresholdSchedule :
             } // Continue into the operation only when the guard permits it.
 
             previous = // Set the previous for later work on this path.
-                threshold;
+                threshold; // Use this value for the previous update.
         } // Finish the current indexed update before advancing i.
     } // Complete ExplicitThresholdSchedule construction after its initialization steps.
 

@@ -13,7 +13,7 @@ function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this scr
     } # Continue only after the required path has been found.
 
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $Path,
+        $Path, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
@@ -25,9 +25,9 @@ function Write-Utf8([string]$Path,[string]$Text) { # Define the text writer shar
     } # Complete the actions selected by the path existence check.
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
-        $Path,
-        $Text,
-        (New-Object System.Text.UTF8Encoding($false)))
+        $Path, # Pass this argument to WriteAllText as part of the current transformation.
+        $Text, # Pass this argument to WriteAllText as part of the current transformation.
+        (New-Object System.Text.UTF8Encoding($false))) # Pass this argument to WriteAllText as part of the current transformation.
 } # Finish writing the generated text before continuing with downstream checks.
 
 function Html([string]$Value) { # Encode data before inserting it into HTML.
@@ -49,7 +49,7 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
         if ([string]$entry.status -eq "implemented") { # Apply this part of the workflow only when its input or state condition holds.
             "implemented"
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             "reviewed / deferred"
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
@@ -60,19 +60,19 @@ foreach ($entry in @($catalog.entries)) { # Process the current catalog entry be
         if ([string]$entry.formulaMode -eq "math") { # Apply this part of the workflow only when its input or state condition holds.
             '<div class="math">\[' + $formulaEncoded + '\]</div>' # Supply this markup fragment to the generated document.
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             '<div class="formula-note">' + $formulaEncoded + '</div>' # Supply this markup fragment to the generated document.
         } # Finish the condition-dependent work before resuming the surrounding operation.
 
     $cards.Add( # Add the prepared entry to the accumulated results.
         '<div class="card"><h3>' + # Supply this markup fragment to the generated document.
-        (Html ([string]$entry.name)) +
-        ' <span class="badge">' + $badge +
+        (Html ([string]$entry.name)) + # Add this contribution to the accumulated value or output.
+        ' <span class="badge">' + $badge + # Add this contribution to the accumulated value or output.
         '</span></h3><div class="meta">' + # Supply this markup fragment to the generated document.
-        (Html ([string]$entry.reference)) +
+        (Html ([string]$entry.reference)) + # Add this contribution to the accumulated value or output.
         '</div>' + $formulaHtml + # Supply this markup fragment to the generated document.
         '<span class="id">' + # Supply this markup fragment to the generated document.
-        (Html ([string]$entry.id)) +
+        (Html ([string]$entry.id)) + # Add this contribution to the accumulated value or output.
         '</span></div>') # Supply this markup fragment to the generated document.
 } # Complete the work for the current catalog entry before moving to the next item.
 
@@ -107,13 +107,13 @@ window.MathJax = { tex: { inlineMath: [["\\(","\\)"]], displayMath: [["\\[","\\]
 $componentDirectory = # Resolve the destination for generated component documentation.
     Join-Path $Site "components" # Place component pages under the generated site root.
 
-Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
-    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $componentDirectory "advanced-ant-colony-optimization.html") <# Resolve the path from the specified base and child location. #> `
     $page # Pass the page value to this command.
 
-Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> <# Write the prepared text using the agreed UTF-8 encoding. #> `
-    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
-    (Read-Utf8 $catalogPath)
+Write-Utf8 <# Write the prepared text using the agreed UTF-8 encoding. #> `
+    (Join-Path $Site "advanced-ant-colony-optimization-catalog.json") <# Resolve the path from the specified base and child location. #> `
+    (Read-Utf8 $catalogPath) # Supply this input to Write-Utf8 before the downstream operation.
 
 $homePath = # Locate the generated home page before inspecting or updating its links.
     Join-Path $Site "index.html" # Use the generated site root to locate the home page.
@@ -137,7 +137,7 @@ if (-not $homeHtml.Contains(
     $gridStart = # Locate the component grid within the target page.
         $homeHtml.IndexOf( # Compute the value assigned to the grid start.
             '<div class="grid">', # Supply this markup fragment to the generated document.
-            $markerIndex)
+            $markerIndex) # Pass this argument to IndexOf as part of the current transformation.
 
     if ($gridStart -lt 0) { # Check the stated validation precondition.
         throw "Advanced ACO documentation: Scientific components grid is missing." # Stop before proceeding with invalid or incomplete inputs.
@@ -152,16 +152,16 @@ if (-not $homeHtml.Contains(
 
     $homeHtml = # Retain the home html for rendering or validation.
         $homeHtml.Insert( # Compute the value assigned to the home html.
-            $insertAt,
-            [Environment]::NewLine + $card)
+            $insertAt, # Pass this argument to Insert as part of the current transformation.
+            [Environment]::NewLine + $card) # Pass this argument to Insert as part of the current transformation.
 
     Write-Utf8 $homePath $homeHtml # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by the expected content check.
 
 foreach ($algorithmId in @(
-    "ant-system-dorigo-maniezzo-colorni-1996",
-    "ant-colony-system-dorigo-gambardella-1997",
-    "max-min-ant-system-stutzle-hoos-2000"
+    "ant-system-dorigo-maniezzo-colorni-1996", # Keep this text entry in the order expected by its consumer.
+    "ant-colony-system-dorigo-gambardella-1997", # Keep this text entry in the order expected by its consumer.
+    "max-min-ant-system-stutzle-hoos-2000" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $algorithmPath = # Resolve the algorithm path for the file operation that follows.
         Join-Path $Site ("algorithms\" + $algorithmId + ".html") # Resolve the child location relative to the selected base path.
@@ -184,8 +184,8 @@ foreach ($algorithmId in @(
 
         $algorithmHtml = # Hold the rendered algorithm content used to construct or validate the page.
             $algorithmHtml.Insert( # Compute the value assigned to the algorithm html.
-                $mainEnd,
-                $componentLink)
+                $mainEnd, # Pass this argument to Insert as part of the current transformation.
+                $componentLink) # Pass this argument to Insert as part of the current transformation.
 
         Write-Utf8 $algorithmPath $algorithmHtml # Write the prepared text using the agreed UTF-8 encoding.
     } # Complete the actions selected by the expected content check.

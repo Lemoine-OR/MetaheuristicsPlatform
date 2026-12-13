@@ -46,15 +46,15 @@ $kernel = # Set the kernel for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\RestartCmaEsKernel.cs" # Compute the value assigned to the kernel.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "new OptimizationContext<double[]>",
-    "context.Evaluate(",
-    "context.EvaluateStopping(",
-    "context.CompleteIteration(",
-    "ResolveLargePopulation",
-    "ResolveBipopSmallPopulation",
-    "largeBudget <= smallBudget",
-    "uniform *",
-    "sigma0 *"
+    "new OptimizationContext<double[]>", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
+    "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
+    "ResolveLargePopulation", # Keep this text entry in the order expected by its consumer.
+    "ResolveBipopSmallPopulation", # Keep this text entry in the order expected by its consumer.
+    "largeBudget <= smallBudget", # Keep this text entry in the order expected by its consumer.
+    "uniform *", # Keep this text entry in the order expected by its consumer.
+    "sigma0 *" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $kernel.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Restart CMA-ES validation: kernel is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -62,8 +62,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 if (($kernel.Split(
-        [string[]]@("new OptimizationContext<double[]>"),
-        [System.StringSplitOptions]::None).Count - 1) -ne 1) {
+        [string[]]@("new OptimizationContext<double[]>"), # Pass this argument to Split as part of the current transformation.
+        [System.StringSplitOptions]::None).Count - 1) -ne 1) { # Pass this argument to Split as part of the current transformation.
     throw "Restart CMA-ES validation: exactly one global OptimizationContext must be created." # Fail when the result count does not meet the contract.
 } # Continue only with the expected number of matches.
 
@@ -72,15 +72,15 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($id in @(
-    "cma.restart.ipop",
-    "cma.restart.bipop"
+    "cma.restart.ipop", # Keep this text entry in the order expected by its consumer.
+    "cma.restart.bipop" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $entry = # Select the catalog entry associated with this documentation target.
         @($catalog.entries | Where-Object { [string]$_.id -eq $id }) # Compute the value assigned to the entry.
 
     if ($entry.Count -ne 1 -or
-        [string]$entry[0].status -ne "implemented" -or
-        [string]$entry[0].formulaMode -ne "math" -or
+        [string]$entry[0].status -ne "implemented" -or # Allow this alternative to satisfy the check.
+        [string]$entry[0].formulaMode -ne "math" -or # Allow this alternative to satisfy the check.
         [string]::IsNullOrWhiteSpace([string]$entry[0].doi)) { # Run the IsNullOrWhiteSpace operation using the supplied arguments.
         throw "Restart CMA-ES validation: '$id' is not one implemented mathematical component." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
@@ -90,11 +90,11 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\RestartCmaEsTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "IpopDoublesPopulationAcrossRestarts",
-    "BipopBalancesSmallAndLargeBudgets",
-    "GlobalEvaluationBudgetNeverOvershootsAcrossRestarts",
-    "BipopIsDeterministicForSameSeed",
-    "RestartIdsAreRegisteredByFactory"
+    "IpopDoublesPopulationAcrossRestarts", # Keep this text entry in the order expected by its consumer.
+    "BipopBalancesSmallAndLargeBudgets", # Keep this text entry in the order expected by its consumer.
+    "GlobalEvaluationBudgetNeverOvershootsAcrossRestarts", # Keep this text entry in the order expected by its consumer.
+    "BipopIsDeterministicForSameSeed", # Keep this text entry in the order expected by its consumer.
+    "RestartIdsAreRegisteredByFactory" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Restart CMA-ES validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -116,6 +116,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Restart CMA-ES validation passed: IPOP + BIPOP executable under one exact global OptimizationContext and evaluation lifecycle." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Restart CMA-ES validation passed: IPOP + BIPOP executable under one exact global OptimizationContext and evaluation lifecycle." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

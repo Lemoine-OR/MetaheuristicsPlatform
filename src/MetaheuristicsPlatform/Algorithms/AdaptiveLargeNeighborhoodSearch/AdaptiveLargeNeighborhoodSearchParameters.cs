@@ -44,9 +44,9 @@ public sealed class AdaptiveLargeNeighborhoodSearchParameters : IMetaheuristicPa
             throw new ArgumentOutOfRangeException(nameof(ReactionFactor)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(InitialOperatorWeight) || InitialOperatorWeight <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(InitialOperatorWeight)); // Stop this path and report the exception instead of returning a partial result.
-        ValidateReward(GlobalBestReward, nameof(GlobalBestReward));
-        ValidateReward(ImprovingReward, nameof(ImprovingReward));
-        ValidateReward(AcceptedReward, nameof(AcceptedReward));
+        ValidateReward(GlobalBestReward, nameof(GlobalBestReward)); // Check the preconditions enforced by ValidateReward before continuing.
+        ValidateReward(ImprovingReward, nameof(ImprovingReward)); // Check the preconditions enforced by ValidateReward before continuing.
+        ValidateReward(AcceptedReward, nameof(AcceptedReward)); // Check the preconditions enforced by ValidateReward before continuing.
         if (!double.IsFinite(InitialTemperature) || InitialTemperature <= 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(InitialTemperature)); // Stop this path and report the exception instead of returning a partial result.
         if (!double.IsFinite(CoolingRate) || CoolingRate <= 0.0 || CoolingRate > 1.0) // Reject the invalid input or state before the remaining operation can use it.

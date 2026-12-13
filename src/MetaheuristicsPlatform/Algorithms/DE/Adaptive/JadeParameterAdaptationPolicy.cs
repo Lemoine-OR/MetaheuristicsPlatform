@@ -31,11 +31,11 @@ public sealed class JadeParameterAdaptationPolicy :
         double adaptationRate = 0.1, // Weight given to observed feedback in the adaptation update.
         double distributionScale = 0.1) // Scale of the sampling distribution used by the policy.
     { // Establish the initial state of JadeParameterAdaptationPolicy.
-        ValidateUnitInterval(
+        ValidateUnitInterval( // Check the preconditions enforced by ValidateUnitInterval before continuing.
             initialMeanDifferentialWeight, // Supply initialMeanDifferentialWeight as input 1 to ValidateUnitInterval.
             nameof(initialMeanDifferentialWeight)); // Use the value computed by nameof as an input to ValidateUnitInterval.
 
-        ValidateUnitInterval(
+        ValidateUnitInterval( // Check the preconditions enforced by ValidateUnitInterval before continuing.
             initialMeanCrossoverProbability, // Supply initialMeanCrossoverProbability as input 1 to ValidateUnitInterval.
             nameof(initialMeanCrossoverProbability)); // Use the value computed by nameof as an input to ValidateUnitInterval.
 
@@ -61,16 +61,16 @@ public sealed class JadeParameterAdaptationPolicy :
         } // Keep the validation failure inside the guard condition.
 
         MeanDifferentialWeight = // Set the mean differential weight for later work on this path.
-            initialMeanDifferentialWeight;
+            initialMeanDifferentialWeight; // Use this value for the mean differential weight update.
 
         MeanCrossoverProbability = // Set the mean crossover probability for later work on this path.
-            initialMeanCrossoverProbability;
+            initialMeanCrossoverProbability; // Use this value for the mean crossover probability update.
 
         AdaptationRate = // Set the adaptation rate for later work on this path.
-            adaptationRate;
+            adaptationRate; // Use this value for the adaptation rate update.
 
         DistributionScale = // Set the distribution scale for later work on this path.
-            distributionScale;
+            distributionScale; // Use this value for the distribution scale update.
     } // Complete JadeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
@@ -102,7 +102,7 @@ public sealed class JadeParameterAdaptationPolicy :
     { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
@@ -115,7 +115,7 @@ public sealed class JadeParameterAdaptationPolicy :
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            buffers.SetParent(
+            buffers.SetParent( // Perform the set parent operation before continuing with this path.
                 target, // Pass the target candidate index to SetParent.
                 in initial); // Pass initial by read-only reference to SetParent.
 
@@ -137,7 +137,7 @@ public sealed class JadeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -198,7 +198,7 @@ public sealed class JadeParameterAdaptationPolicy :
     { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -238,13 +238,13 @@ public sealed class JadeParameterAdaptationPolicy :
                 buffers.GetTrial( // Compute successful from the inputs supplied in the following call.
                     target); // Pass the target candidate index to GetTrial.
 
-            successes++;
+            successes++; // Advance the successes after processing the current value.
 
             sumCr += // Accumulate this contribution in the sum cr.
-                successful.CrossoverProbability;
+                successful.CrossoverProbability; // Use this value for the sum cr update.
 
             sumF += // Accumulate this contribution in the sum f.
-                successful.DifferentialWeight;
+                successful.DifferentialWeight; // Use this value for the sum f update.
 
             sumFSquared += // Accumulate this contribution in the sum fsquared.
                 successful.DifferentialWeight * // Use this value as a factor in the product.

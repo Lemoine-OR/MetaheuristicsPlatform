@@ -16,7 +16,7 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             expected, // Supply the expected value from the fixture's contract.
             DifferentialEvolutionParameters // Read the observed result to compare against the expectation.
-                .MinimumPopulationSizeFor(
+                .MinimumPopulationSizeFor( // Read or invoke the minimum population size for member on the value produced above.
                     strategy)); // Supply strategy as input 1 to MinimumPopulationSizeFor.
     } // End the scenario after all assertions have been evaluated.
 
@@ -28,7 +28,7 @@ public sealed class DifferentialEvolutionParametersTests // Group the scenarios 
             { // Supply the configuration values before the constructed object is used.
                 PopulationSize = 5, // Fix the initial population size for this scenario.
                 MutationStrategy = // Set the constructed object's mutation strategy before using it.
-                    DeMutationStrategy.Rand2
+                    DeMutationStrategy.Rand2 // Use this value for the mutation strategy update.
             }; // Keep the completed fixture settings together as one input.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.

@@ -35,9 +35,9 @@ C "src\MetaheuristicsPlatform\Algorithms\Acceptance\RecordToRecordTravelOptimize
 C "src\MetaheuristicsPlatform\Algorithms\SA\SimulatedAnnealingOptimizer.cs" @("TrajectoryStepEvaluationAccounting.RegisterVisitedStep")
 C "src\MetaheuristicsPlatform\Algorithms\TA\ThresholdAcceptingOptimizer.cs" @("TrajectoryStepEvaluationAccounting.RegisterVisitedStep")
 C "tests\MetaheuristicsPlatform.Tests\DueckAcceptanceTrajectoryTests.cs" @(
-"GreatDelugeMinimizationUsesAbsoluteWaterLevel","ClassicalGreatDelugeCanRejectCurrentImprovementAboveAdvancedLevel",
-"RecordToRecordTravelUsesBestRecordNotCurrentSolution","GreatDelugeExactDeltaRejectsWithoutApplyingMove",
-"GreatDelugeDoesNotPromoteRejectedImprovingProbe","StableIdsAndCatalogExposeDueckMethods"
+"GreatDelugeMinimizationUsesAbsoluteWaterLevel","ClassicalGreatDelugeCanRejectCurrentImprovementAboveAdvancedLevel", # Keep this text entry in the order expected by its consumer.
+"RecordToRecordTravelUsesBestRecordNotCurrentSolution","GreatDelugeExactDeltaRejectsWithoutApplyingMove", # Keep this text entry in the order expected by its consumer.
+"GreatDelugeDoesNotPromoteRejectedImprovingProbe","StableIdsAndCatalogExposeDueckMethods" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 C "src\MetaheuristicsPlatform\Catalog\MetaheuristicAlgorithmIds.cs" @(
 '"great-deluge-dueck-1993"','"record-to-record-travel-dueck-1993"'
@@ -48,7 +48,7 @@ if(@($c.entries|Where-Object status -eq "implemented").Count-lt2){throw "Dueck a
 if(@($c.entries|Where-Object status -eq "reviewed-deferred").Count-lt2){throw "Dueck acceptance validation: expected at least the two Dueck deferred extensions."}
 
 C "docs\pages\components\acceptance-based-trajectory-methods.md" @(
-"@page acceptance_based_trajectory_methods","## Classical Great Deluge","## Classical Record-to-Record Travel",
+"@page acceptance_based_trajectory_methods","## Classical Great Deluge","## Classical Record-to-Record Travel", # Keep this text entry in the order expected by its consumer.
 "## Extended Great Deluge","## Adaptive Flex-Deluge","10.1006/jcph.1993.1010","10.2298/YJOR0302139B","10.1287/ijoc.2015.0680" # Use this heading to identify and organize the associated documentation section.
 ) # Finish collecting the inputs for the next operation.
 foreach($p in @(
@@ -58,7 +58,7 @@ foreach($p in @(
 C $p @("## General description","## Technical specifications","## Complexity","## Applicability","## Detailed operation",
 "## Parameters","## API example","## Stable factory ID","## Mathematical details","### Problem formulation", # Use this heading to identify and organize the associated documentation section.
 "### Update equations / iterations","### Assumptions","### Convergence conditions","### Scientific references", # Use this heading to identify and organize the associated documentation section.
-"@subpage acceptance_based_trajectory_methods","10.1006/jcph.1993.1010")
+"@subpage acceptance_based_trajectory_methods","10.1006/jcph.1993.1010") # Keep this text entry in the order expected by its consumer.
 } # Finish the per-entry work before advancing the enumeration.
 C "README.md" @("great-deluge-dueck-1993","record-to-record-travel-dueck-1993","components/acceptance-based-trajectory-methods.html")
 

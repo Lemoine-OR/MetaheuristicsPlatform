@@ -45,14 +45,14 @@ $source = # Keep the current input text available for the checks or transformati
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CrossEntropy\ContinuousCrossEntropyOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "eliteStandardDeviation",
-    "ResolveDynamicStandardDeviationSmoothing",
-    "Math.Ceiling(",
-    "context.Evaluate(",
-    "context.EvaluateStopping(",
-    "context.CompleteIteration(",
-    "Never update the sampling distribution from a partial",
-    "CrossEntropyDistributionConverged"
+    "eliteStandardDeviation", # Keep this text entry in the order expected by its consumer.
+    "ResolveDynamicStandardDeviationSmoothing", # Keep this text entry in the order expected by its consumer.
+    "Math.Ceiling(", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
+    "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
+    "Never update the sampling distribution from a partial", # Keep this text entry in the order expected by its consumer.
+    "CrossEntropyDistributionConverged" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Continuous Cross-Entropy validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -76,11 +76,11 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ContinuousCrossEntropyTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "TwoCompleteIterationsUseExactlyTwoSamplePopulations",
-    "EvaluationBudgetStopsInsideIterationWithoutDistributionUpdate",
-    "SameSeedProducesSameResult",
-    "InvalidParametersAreRejected",
-    "FactoryCreatesContinuousCrossEntropy"
+    "TwoCompleteIterationsUseExactlyTwoSamplePopulations", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetStopsInsideIterationWithoutDistributionUpdate", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "InvalidParametersAreRejected", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesContinuousCrossEntropy" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Continuous Cross-Entropy validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -96,7 +96,7 @@ $entry = # Select the catalog entry associated with this documentation target.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "cross-entropy-continuous-kroese-porotsky-rubinstein-2006"
+                "cross-entropy-continuous-kroese-porotsky-rubinstein-2006" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Continuous Cross-Entropy validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Continuous Cross-Entropy validation passed: elite normal updating + dynamic sigma smoothing + exact partial-iteration accounting." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Continuous Cross-Entropy validation passed: elite normal updating + dynamic sigma smoothing + exact partial-iteration accounting." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

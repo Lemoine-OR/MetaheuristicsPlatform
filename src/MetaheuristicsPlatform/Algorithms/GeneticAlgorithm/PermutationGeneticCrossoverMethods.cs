@@ -8,7 +8,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
     where T : notnull // Require T to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for PartiallyMappedGeneticCrossoverMethod within this type.
-    private readonly IEqualityComparer<T> _comparer;
+    private readonly IEqualityComparer<T> _comparer; // Keep the comparer as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="comparer">Equality comparer used by the component.</param>
@@ -31,7 +31,7 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
-        PermutationGeneticCrossoverUtilities.ValidateParents(
+        PermutationGeneticCrossoverUtilities.ValidateParents( // Check the preconditions enforced by ValidateParents before continuing.
             firstParent, // Supply firstParent as input 1 to ValidateParents.
             secondParent, // Supply secondParent as input 2 to ValidateParents.
             random, // Pass the caller's random stream to ValidateParents.
@@ -55,8 +55,8 @@ public sealed class PartiallyMappedGeneticCrossoverMethod<T> :
         T[] firstChild = new T[firstParent.Length]; // Keep the first child local to the operation that uses it below.
         T[] secondChild = new T[firstParent.Length]; // Keep the second child local to the operation that uses it below.
 
-        Array.Copy(firstParent, left, firstChild, left, right - left);
-        Array.Copy(secondParent, left, secondChild, left, right - left);
+        Array.Copy(firstParent, left, firstChild, left, right - left); // Perform the copy operation before continuing with this path.
+        Array.Copy(secondParent, left, secondChild, left, right - left); // Perform the copy operation before continuing with this path.
 
         var firstSegment = // Keep the first segment local to the operation that uses it below.
             new HashSet<T>( // Construct the value used for first segment before invoking its consumers.
@@ -131,7 +131,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
     IGeneticCrossoverMethod<T[]> // Provide the IGeneticCrossoverMethod<T[]> contract through this implementation.
     where T : notnull // Require T to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for OrderGeneticCrossoverMethod within this type.
-    private readonly IEqualityComparer<T> _comparer;
+    private readonly IEqualityComparer<T> _comparer; // Keep the comparer as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="comparer">Equality comparer used by the component.</param>
@@ -154,7 +154,7 @@ public sealed class OrderGeneticCrossoverMethod<T> :
         IOptimizationProblem<T[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Crossover.
-        PermutationGeneticCrossoverUtilities.ValidateParents(
+        PermutationGeneticCrossoverUtilities.ValidateParents( // Check the preconditions enforced by ValidateParents before continuing.
             firstParent, // Supply firstParent as input 1 to ValidateParents.
             secondParent, // Supply secondParent as input 2 to ValidateParents.
             random, // Pass the caller's random stream to ValidateParents.

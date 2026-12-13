@@ -15,12 +15,12 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     { // Set up the input and exercise the contract under test.
         var memory = new ExpirationTabuMemory<int>(); // Keep the memory local to the operation that uses it below.
         int attribute = 7; // Keep the attribute local to the operation that uses it below.
-        memory.Register(in attribute, tabuUntilIteration: 3);
+        memory.Register(in attribute, tabuUntilIteration: 3); // Perform the register operation before continuing with this path.
 
         Assert.True(memory.IsTabu(in attribute, iteration: 1)); // Require the predicate for this scenario to hold.
         Assert.True(memory.IsTabu(in attribute, iteration: 3)); // Require the predicate for this scenario to hold.
 
-        memory.Advance(iteration: 4);
+        memory.Advance(iteration: 4); // Perform the advance operation before continuing with this path.
         Assert.False(memory.IsTabu(in attribute, iteration: 4)); // Require the predicate for this rejection case to be false.
         Assert.Equal(0, memory.Count); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -32,10 +32,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         int longLived = 1; // Keep the long lived local to the operation that uses it below.
         int shortLived = 2; // Keep the short lived local to the operation that uses it below.
 
-        memory.Register(in longLived, tabuUntilIteration: 10);
-        memory.Register(in shortLived, tabuUntilIteration: 5);
+        memory.Register(in longLived, tabuUntilIteration: 10); // Perform the register operation before continuing with this path.
+        memory.Register(in shortLived, tabuUntilIteration: 5); // Perform the register operation before continuing with this path.
 
-        memory.Advance(iteration: 6);
+        memory.Advance(iteration: 6); // Perform the advance operation before continuing with this path.
 
         Assert.True(memory.IsTabu(in longLived, iteration: 6)); // Require the predicate for this scenario to hold.
         Assert.False(memory.IsTabu(in shortLived, iteration: 6)); // Require the predicate for this rejection case to be false.
@@ -47,10 +47,10 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     { // Set up the input and exercise the contract under test.
         var memory = new ExpirationTabuMemory<int>(); // Keep the memory local to the operation that uses it below.
         int attribute = 5; // Keep the attribute local to the operation that uses it below.
-        memory.Register(in attribute, tabuUntilIteration: 2);
-        memory.Register(in attribute, tabuUntilIteration: 5);
+        memory.Register(in attribute, tabuUntilIteration: 2); // Perform the register operation before continuing with this path.
+        memory.Register(in attribute, tabuUntilIteration: 5); // Perform the register operation before continuing with this path.
 
-        memory.Advance(iteration: 3);
+        memory.Advance(iteration: 3); // Perform the advance operation before continuing with this path.
 
         Assert.True(memory.IsTabu(in attribute, iteration: 3)); // Require the predicate for this scenario to hold.
         Assert.Equal(1, memory.Count); // Compare the observed result with the fixture's expectation.
@@ -271,7 +271,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
 
         Assert.Equal("tabu-search-glover", optimizer.Descriptor.Id); // Compare the observed result with the fixture's expectation.
         Assert.True((optimizer.Descriptor.Mechanisms & // Require the predicate for this scenario to hold.
-                     MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0);
+                     MetaheuristicsPlatform.Classification.MetaheuristicMechanism.MemoryBased) != 0); // Keep only the bits enabled by both operands.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -308,7 +308,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
 
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
                 move = new StepMove(-1); // Set the move for later work on this path.
@@ -360,7 +360,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
             solution + move.Delta; // Include the solution representation as an additive contribution.
 
         public int GetAttributeToForbid(in int solution, in StepMove move) =>
-            solution;
+            solution; // Produce the result of GetAttributeToForbid from this expression.
     } // End the fixture scope for LineAttributeProvider.
 
     private sealed class QuadraticProblem : IOptimizationProblem<int>
@@ -369,7 +369,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
         public QuadraticProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            (solution - _target) * (double)(solution - _target);
+            (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 
     private sealed class QuadraticDeltaEvaluator :
@@ -394,7 +394,7 @@ public sealed class TabuSearchFoundationTests // Group the scenarios that exerci
     private sealed class LandscapeProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for LandscapeProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => Landscape(solution);
+        public double Evaluate(int solution) => Landscape(solution); // Compute the objective or decision for the state supplied by the caller.
         public static double Landscape(int x) => x switch
         { // Choose an outcome according to the incoming mode or category.
             -1 => 4.0, // Supply the result associated with this explicit selector value.

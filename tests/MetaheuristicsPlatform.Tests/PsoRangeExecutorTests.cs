@@ -9,7 +9,7 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         int[] visits = new int[100]; // Keep the visits local to the operation that uses it below.
 
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             100, // Use this fixed numeric input at argument 1 of ForParticles.
             10, // Use this fixed numeric input at argument 2 of ForParticles.
             new PsoExecutionOptions // Construct the value consumed as input 3 to ForParticles.
@@ -35,7 +35,7 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         int[] visits = new int[1_000]; // Keep the visits local to the operation that uses it below.
 
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             1_000, // Use this fixed numeric input at argument 1 of ForParticles.
             100, // Use this fixed numeric input at argument 2 of ForParticles.
             new PsoExecutionOptions // Construct the value consumed as input 3 to ForParticles.
@@ -47,7 +47,7 @@ public sealed class PsoRangeExecutorTests // Group the scenarios that exercise t
             { // Keep the callback's work scoped to the current invocation.
                 for (int i = start; i < end; i++) // Process the indexed range using i to select the current entry.
                 { // Process the current item selected by the i index.
-                    Interlocked.Increment(
+                    Interlocked.Increment( // Account for this event atomically across concurrent workers.
                         ref visits[i]); // Pass the selected entry from visits to Increment.
                 } // Finish the current indexed update before advancing i.
             }, // Finish the fixture input before running or checking the operation.

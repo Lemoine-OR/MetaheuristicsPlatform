@@ -27,7 +27,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
     public void FinalFormAlsoAcceptsCandidateThatIsNotWorseThanCurrent() // Verify the scenario for final form also accepts candidate that is not worse than current.
     { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(1, 5.0); // Keep the policy local to the operation that uses it below.
-        policy.CompleteTransition(OptimizationSense.Minimize, 5.0);
+        policy.CompleteTransition(OptimizationSense.Minimize, 5.0); // Perform the complete transition operation before continuing with this path.
 
         var context = new TrajectoryAcceptanceContext( // Keep the context local to the operation that uses it below.
             OptimizationSense.Minimize, 2, 10.0, 9.0, 5.0); // Read the minimize value for TrajectoryAcceptanceContext.
@@ -50,10 +50,10 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         var policy = new LateAcceptancePolicy(1, 10.0); // Keep the policy local to the operation that uses it below.
 
-        policy.CompleteTransition(OptimizationSense.Minimize, 12.0);
+        policy.CompleteTransition(OptimizationSense.Minimize, 12.0); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(10.0, policy.CurrentReference); // Compare the observed result with the fixture's expectation.
 
-        policy.CompleteTransition(OptimizationSense.Minimize, 8.0);
+        policy.CompleteTransition(OptimizationSense.Minimize, 8.0); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(8.0, policy.CurrentReference); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -135,7 +135,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => solution;
+        public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
     private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
@@ -166,13 +166,13 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
 
         public void Apply(ref int solution, in int move)
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCalls++;
+            ApplyCalls++; // Advance the apply calls after processing the current value.
             solution += move; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in int move, in int undo)
         { // Limit intermediate state for Undo to the current operation.
-            UndoCalls++;
+            UndoCalls++; // Advance the undo calls after processing the current value.
             solution = undo; // Update the solution representation for the current search step.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
@@ -198,7 +198,7 @@ public sealed class LateAcceptanceHillClimbingTests // Group the scenarios that 
         public ulong NextUInt64() => 0UL;
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            NextDoubleCalls++;
+            NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return 0.0; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // End NextDouble after resolving its result or failure path.
 

@@ -9,10 +9,10 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// </summary>
 public sealed class DeParameterBuffers
 { // Keep the implementation and owned state for DeParameterBuffers within this type.
-    private readonly double[] _parentF;
-    private readonly double[] _parentCr;
-    private readonly double[] _trialF;
-    private readonly double[] _trialCr;
+    private readonly double[] _parentF; // Keep the parent f as state owned by this type.
+    private readonly double[] _parentCr; // Keep the parent cr as state owned by this type.
+    private readonly double[] _trialF; // Keep the trial f as state owned by this type.
+    private readonly double[] _trialCr; // Keep the trial cr as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="capacity">Number of entries that the storage can hold.</param>
@@ -69,7 +69,7 @@ public sealed class DeParameterBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a parent.
     public DeControlParameters GetParent(int target)
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         return new DeControlParameters( // Package this path's result using DeControlParameters.
             _parentF[target], // Read the selected entry for input 1 to DeControlParameters.
@@ -82,7 +82,7 @@ public sealed class DeParameterBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Reads the control parameters currently associated with a trial.
     public DeControlParameters GetTrial(int target)
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         return new DeControlParameters( // Package this path's result using DeControlParameters.
             _trialF[target], // Read the selected entry for input 1 to DeControlParameters.
@@ -97,7 +97,7 @@ public sealed class DeParameterBuffers
         int target, // The zero-based target index in the population.
         in DeControlParameters parameters) // Settings supplied to the session.
     { // Limit intermediate state for SetParent to the current operation.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         _parentF[target] = // Store this step's value in the selected entry of _parentF.
             parameters.DifferentialWeight;
@@ -114,7 +114,7 @@ public sealed class DeParameterBuffers
         int target, // The zero-based target index in the population.
         in DeControlParameters parameters) // Settings supplied to the session.
     { // Limit intermediate state for SetTrial to the current operation.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         _trialF[target] = // Store this step's value in the selected entry of _trialF.
             parameters.DifferentialWeight;
@@ -128,7 +128,7 @@ public sealed class DeParameterBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Promotes a trial's control parameters to the parent slot.
     public void AcceptTrial(int target)
     { // Limit intermediate state for AcceptTrial to the current operation.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         _parentF[target] = // Store this step's value in the selected entry of _parentF.
             _trialF[target]; // Read the selected indexed value into the selected buffer entry.

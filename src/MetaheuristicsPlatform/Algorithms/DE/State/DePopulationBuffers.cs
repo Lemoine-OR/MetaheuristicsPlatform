@@ -7,10 +7,10 @@ namespace MetaheuristicsPlatform.Algorithms.DE.State; // Keep the following type
 /// </summary>
 public sealed class DePopulationBuffers
 { // Keep the implementation and owned state for DePopulationBuffers within this type.
-    private readonly double[] _population;
-    private readonly double[] _trialPopulation;
-    private readonly double[] _fitness;
-    private readonly double[] _trialFitness;
+    private readonly double[] _population; // Keep the population as state owned by this type.
+    private readonly double[] _trialPopulation; // Keep the trial population as state owned by this type.
+    private readonly double[] _fitness; // Keep the fitness as state owned by this type.
+    private readonly double[] _trialFitness; // Keep the trial fitness as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="populationSize">Number of candidates for which the component is configured.</param>
@@ -82,7 +82,7 @@ public sealed class DePopulationBuffers
     public double GetFitness(
         int target) // The zero-based target index in the population.
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
         return _fitness[target]; // Return the indexed entry from the fitness data to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -94,7 +94,7 @@ public sealed class DePopulationBuffers
         int target, // Index of the target whose state is updated.
         double value) // Value supplied to the operation.
     { // Limit intermediate state for SetFitness to the current operation.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
         _fitness[target] = value; // Write the indexed entry from the fitness data into its indexed slot.
     } // Return control to the caller after SetFitness completes.
 
@@ -105,7 +105,7 @@ public sealed class DePopulationBuffers
     public double GetTrialFitness(
         int target) // The zero-based target index in the population.
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
         return _trialFitness[target]; // Return the indexed entry from the proposed fitness to the caller.
     } // End the lookup after resolving the requested value or its failure path.
 
@@ -117,7 +117,7 @@ public sealed class DePopulationBuffers
         int target, // Index of the target whose state is updated.
         double value) // Value supplied to the operation.
     { // Limit intermediate state for SetTrialFitness to the current operation.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
         _trialFitness[target] = value; // Write the indexed entry from the proposed fitness into its indexed slot.
     } // Return control to the caller after SetTrialFitness completes.
 
@@ -127,7 +127,7 @@ public sealed class DePopulationBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the parent coordinates stored at a target index.
     public Span<double> GetVector(int target)
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         return _population.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
@@ -140,7 +140,7 @@ public sealed class DePopulationBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the parent coordinates without granting writes.
     public ReadOnlySpan<double> GetVectorReadOnly(int target)
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         return _population.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
@@ -153,7 +153,7 @@ public sealed class DePopulationBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the trial coordinates stored at a target index.
     public Span<double> GetTrialVector(int target)
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         return _trialPopulation.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.
@@ -166,7 +166,7 @@ public sealed class DePopulationBuffers
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Exposes the trial coordinates without granting writes.
     public ReadOnlySpan<double> GetTrialVectorReadOnly(int target)
     { // Resolve the requested value from the available inputs and state.
-        ValidateTarget(target);
+        ValidateTarget(target); // Check the target index before accessing its parent or trial storage.
 
         return _trialPopulation.AsSpan( // Return the result of the operation configured by the following arguments.
             target * Dimension, // Use the target candidate index in the multiplicative term.

@@ -113,10 +113,10 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         int nfe = 0; // Keep the nfe local to the operation that uses it below.
         for (int i = 0; i < initialHms; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, memory[i]);
+            searchSpace.Sample(context.Random, memory[i]); // Perform the sample operation before continuing with this path.
             fitness[i] = context.Evaluate(memory[i], state); // Write the indexed entry from the fitness data into its indexed slot.
-            RequireFiniteObjective(fitness[i]);
-            nfe++;
+            RequireFiniteObjective(fitness[i]); // Enforce the constraint checked by RequireFiniteObjective before using the value below.
+            nfe++; // Advance the nfe after processing the current value.
 
             StoppingDecision initStop = context.EvaluateStopping(state); // Keep the init stop local to the operation that uses it below.
             if (initStop.ShouldStop)
@@ -152,7 +152,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             int worst = FindWorstIndex(fitness, activeHms); // Keep the worst local to the operation that uses it below.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new HarmonySearchState(
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for HarmonySearchState.
                     HarmonyMemorySize: activeHms, // Set the harmony memory size input explicitly for HarmonySearchState.
@@ -164,7 +164,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     MemoryBestFitness: fitness[best], // Capture the indexed entry from the fitness data in the state snapshot.
                     MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
-            Improvise(
+            Improvise( // Perform the improvise operation before continuing with this path.
                 memory, // Supply memory as input 1 to Improvise.
                 activeHms, // Supply activeHms as input 2 to Improvise.
                 candidate, // Pass the candidate solution to Improvise.
@@ -177,8 +177,8 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                 context.Random); // Use the run-owned random stream instead of drawing from unrelated state.
 
             double candidateFitness = context.Evaluate(candidate, state); // Compute the proposed fitness once for the operations that follow.
-            RequireFiniteObjective(candidateFitness);
-            nfe++;
+            RequireFiniteObjective(candidateFitness); // Enforce the constraint checked by RequireFiniteObjective before using the value below.
+            nfe++; // Advance the nfe after processing the current value.
 
             worst = FindWorstIndex(fitness, activeHms); // Replace the worst with the value returned by FindWorstIndex.
             double oldWorst = fitness[worst]; // Keep the old worst local to the operation that uses it below.
@@ -224,14 +224,14 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     memory[remove] = memory[last]; // Store this step's value in the selected entry of memory.
                     fitness[remove] = fitness[last]; // Load the indexed entry from the fitness data from the selected buffer position.
                 } // Rejoin the enclosing operation after handling this condition.
-                activeHms--;
+                activeHms--; // Reduce the active hms after the current step.
             } // Return to the condition before attempting another pass.
 
             best = FindBestIndex(fitness, activeHms); // Update the best solution retained so far for the current search step.
             worst = FindWorstIndex(fitness, activeHms); // Replace the worst with the value returned by FindWorstIndex.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new HarmonySearchState(
+                new HarmonySearchState( // Capture the state of the harmony memory and search progress for this checkpoint.
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for HarmonySearchState.
                     HarmonyMemorySize: activeHms, // Set the harmony memory size input explicitly for HarmonySearchState.
@@ -243,7 +243,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
                     MemoryBestFitness: fitness[best], // Capture the indexed entry from the fitness data in the state snapshot.
                     MemoryWorstFitness: fitness[worst]); // Capture the indexed entry from the fitness data in the state snapshot.
 
-            context.CompleteIteration(fitness[best], state);
+            context.CompleteIteration(fitness[best], state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
             { // Take the requested termination path before starting another search step.
@@ -301,7 +301,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             } // Finish the alternative path before continuing.
         } // Finish the current indexed update before advancing i.
 
-        searchSpace.Clamp(candidate);
+        searchSpace.Clamp(candidate); // Project the proposed coordinates into the search space before using them.
     } // Return control to the caller after Improvise completes.
 
     private static int[] SelectFourDistinct(
@@ -355,11 +355,11 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
     { // Prepare the local state needed to produce the result of ClampAdaptiveSample.
         if (value > 1.0) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 1.0;
+            return 1.0; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
         if (value <= 0.0) // Enter this case when the value reaches the lower side of the comparison boundary.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 0.001;
+            return 0.001; // Report the fixed numeric outcome for this case.
         } // Continue into the remaining work only when this early-return condition does not hold.
         return value; // Pass the resulting value back to the caller.
     } // End ClampAdaptiveSample after resolving its result or failure path.
@@ -388,7 +388,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
             : samples.Average(); // Use this alternative when the preceding condition fails.
     } // End WeightedLehmerMean after resolving its result or failure path.
 
-    private static int FindBestIndex(double[] values, int count)
+    private static int FindBestIndex(double[] values, int count) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int index = 0; // Keep the index local to the operation that uses it below.
         for (int i = 1; i < count; i++) // Process the indexed range using i to select the current entry.
@@ -401,7 +401,7 @@ public sealed class AdaptiveHarmonySearchDifferentialEvolutionOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(double[] values, int count)
+    private static int FindWorstIndex(double[] values, int count) // Locate the candidate with the worst score under the requested objective direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int index = 0; // Keep the index local to the operation that uses it below.
         for (int i = 1; i < count; i++) // Process the indexed range using i to select the current entry.

@@ -52,19 +52,19 @@ $source = # Keep the current input text available for the checks or transformati
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "IAdaptiveLargeNeighborhoodOperatorSelectionSession selectionSession",
-    "selectionSession.Select(",
-    "_destroyOperators[destroyIndex]",
-    "_repairOperators[repairIndex]",
-    "visited.Add(",
-    "AdaptiveLargeNeighborhoodAdaptation.DetermineReward(",
-    "selectionSession.RecordOutcome(",
-    "selectionSession.CompleteIteration(",
-    "selectionSession.GetCurrentSelectionMetrics(",
-    "context.Evaluate(",
-    "context.EvaluateStopping(",
-    "context.CompleteIteration(",
-    "MaximumAdaptiveLargeNeighborhoodSearchIterations"
+    "IAdaptiveLargeNeighborhoodOperatorSelectionSession selectionSession", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.Select(", # Keep this text entry in the order expected by its consumer.
+    "_destroyOperators[destroyIndex]", # Keep this text entry in the order expected by its consumer.
+    "_repairOperators[repairIndex]", # Keep this text entry in the order expected by its consumer.
+    "visited.Add(", # Keep this text entry in the order expected by its consumer.
+    "AdaptiveLargeNeighborhoodAdaptation.DetermineReward(", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.RecordOutcome(", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
+    "selectionSession.GetCurrentSelectionMetrics(", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
+    "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
+    "MaximumAdaptiveLargeNeighborhoodSearchIterations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -75,11 +75,11 @@ $selection = # Set the selection for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodOperatorSelection.cs" # Compute the value assigned to the selection.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "IndependentSegmentedRouletteOperatorSelectionStrategy",
-    "AdaptiveLargeNeighborhoodAdaptation.SelectIndex(",
-    "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(",
-    "SegmentUpdateCount",
-    "parameters.SegmentLength"
+    "IndependentSegmentedRouletteOperatorSelectionStrategy", # Keep this text entry in the order expected by its consumer.
+    "AdaptiveLargeNeighborhoodAdaptation.SelectIndex(", # Keep this text entry in the order expected by its consumer.
+    "AdaptiveLargeNeighborhoodAdaptation.UpdateWeight(", # Keep this text entry in the order expected by its consumer.
+    "SegmentUpdateCount", # Keep this text entry in the order expected by its consumer.
+    "parameters.SegmentLength" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $selection.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: canonical selection marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -90,12 +90,12 @@ $adaptation = # Set the adaptation for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodAdaptation.cs" # Compute the value assigned to the adaptation.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "random.NextDouble()",
-    "accumulatedScore /",
-    "(1.0 - reactionFactor) * currentWeight",
-    "parameters.GlobalBestReward",
-    "parameters.ImprovingReward",
-    "parameters.AcceptedReward"
+    "random.NextDouble()", # Keep this text entry in the order expected by its consumer.
+    "accumulatedScore /", # Keep this text entry in the order expected by its consumer.
+    "(1.0 - reactionFactor) * currentWeight", # Keep this text entry in the order expected by its consumer.
+    "parameters.GlobalBestReward", # Keep this text entry in the order expected by its consumer.
+    "parameters.ImprovingReward", # Keep this text entry in the order expected by its consumer.
+    "parameters.AcceptedReward" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $adaptation.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: adaptation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -106,10 +106,10 @@ $acceptance = # Set the acceptance for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AdaptiveLargeNeighborhoodSearch\AdaptiveLargeNeighborhoodSearchAcceptance.cs" # Compute the value assigned to the acceptance.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "TrajectoryObjectiveComparison.ComputeDegradation",
-    "Math.Pow(",
-    "Math.Exp(",
-    "random.NextDouble()"
+    "TrajectoryObjectiveComparison.ComputeDegradation", # Keep this text entry in the order expected by its consumer.
+    "Math.Pow(", # Keep this text entry in the order expected by its consumer.
+    "Math.Exp(", # Keep this text entry in the order expected by its consumer.
+    "random.NextDouble()" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $acceptance.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: acceptance marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -132,17 +132,17 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdaptiveLargeNeighborhoodSearchTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "RouletteSelectionUsesPublishedWeightProportions",
-    "SegmentWeightUpdateMatchesRopkePisingerFormula",
-    "NovelOutcomeRewardTiersAreCanonical",
-    "GeometricMetropolisAcceptanceIsSenseSymmetric",
-    "OneIterationUsesExactlyOneDestroyAndOneRepair",
-    "EvaluationBudgetStopsBeforeIncompleteAdaptiveCycleIsCounted",
-    "SameSeedProducesSameAdaptiveTrajectory",
-    "StableIdCatalogAndTypedFactoryRegistrationAreAvailable",
-    "private sealed class CountingRandomSource",
-    "public ulong NextUInt64()",
-    "public void Fill("
+    "RouletteSelectionUsesPublishedWeightProportions", # Keep this text entry in the order expected by its consumer.
+    "SegmentWeightUpdateMatchesRopkePisingerFormula", # Keep this text entry in the order expected by its consumer.
+    "NovelOutcomeRewardTiersAreCanonical", # Keep this text entry in the order expected by its consumer.
+    "GeometricMetropolisAcceptanceIsSenseSymmetric", # Keep this text entry in the order expected by its consumer.
+    "OneIterationUsesExactlyOneDestroyAndOneRepair", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetStopsBeforeIncompleteAdaptiveCycleIsCounted", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameAdaptiveTrajectory", # Keep this text entry in the order expected by its consumer.
+    "StableIdCatalogAndTypedFactoryRegistrationAreAvailable", # Keep this text entry in the order expected by its consumer.
+    "private sealed class CountingRandomSource", # Keep this text entry in the order expected by its consumer.
+    "public ulong NextUInt64()", # Keep this text entry in the order expected by its consumer.
+    "public void Fill(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Adaptive Large Neighborhood Search validation: focused test marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -162,7 +162,7 @@ $entry = # Select the catalog entry associated with this documentation target.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "adaptive-large-neighborhood-search-ropke-pisinger-2006"
+                "adaptive-large-neighborhood-search-ropke-pisinger-2006" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -187,10 +187,10 @@ $components = # Set the components for the operations that follow.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 if ([int]$components.implementedCount -ne 4 -or
-    [int]$components.reviewedDeferredCount -ne 3) {
+    [int]$components.reviewedDeferredCount -ne 3) { # Allow this alternative to satisfy the check.
     throw "Adaptive Large Neighborhood Search validation: component counts are incorrect." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Adaptive Large Neighborhood Search validation passed: independent roulette pools + novelty-aware sigma rewards + segmented reaction-factor learning + geometric Metropolis acceptance." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Adaptive Large Neighborhood Search validation passed: independent roulette pools + novelty-aware sigma rewards + segmented reaction-factor learning + geometric Metropolis acceptance." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -81,10 +81,10 @@ public sealed class CrowSearchOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, positions[i]);
+            searchSpace.Sample(context.Random, positions[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(positions[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
-            Array.Copy(positions[i], memories[i], dimension);
+            Array.Copy(positions[i], memories[i], dimension); // Perform the copy operation before continuing with this path.
             memoryObjectives[i] = objectives[i]; // Store this step's value in the selected entry of memoryObjectives.
             StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
             if (stop.ShouldStop) // Branch on the stopping decision from the last checkpoint.
@@ -122,17 +122,17 @@ public sealed class CrowSearchOptimizer :
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.
-                    searchSpace.Sample(context.Random, nextPositions[i]);
-                    randomRelocations++;
+                    searchSpace.Sample(context.Random, nextPositions[i]); // Perform the sample operation before continuing with this path.
+                    randomRelocations++; // Advance the random relocations after processing the current value.
                 } // Finish the alternative path before continuing.
 
-                searchSpace.Clamp(nextPositions[i]);
+                searchSpace.Clamp(nextPositions[i]); // Perform the clamp operation before continuing with this path.
                 nextObjectives[i] = context.Evaluate(nextPositions[i], state); // Store this step's value in the selected entry of nextObjectives.
-                RequireFinite(nextObjectives[i]);
+                RequireFinite(nextObjectives[i]); // Enforce the constraint checked by RequireFinite before using the value below.
 
                 if (problem.Sense.IsBetter(nextObjectives[i], memoryObjectives[i])) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    Array.Copy(nextPositions[i], memories[i], dimension);
+                    Array.Copy(nextPositions[i], memories[i], dimension); // Perform the copy operation before continuing with this path.
                     memoryObjectives[i] = nextObjectives[i]; // Store this step's value in the selected entry of memoryObjectives.
                 } // Keep the improvement update within the successful comparison branch.
 
@@ -152,7 +152,7 @@ public sealed class CrowSearchOptimizer :
                 randomRelocations, // Carry the computed random relocations into CrowSearchState.
                 bestMemory); // Carry the computed best memory into CrowSearchState.
 
-            context.CompleteIteration(bestMemory, state);
+            context.CompleteIteration(bestMemory, state); // Perform the complete iteration operation before continuing with this path.
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
                 return context.Complete(iterationStop, state); // Finalize optimization through the shared context so its accounting is retained.

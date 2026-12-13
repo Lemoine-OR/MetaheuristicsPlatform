@@ -113,13 +113,13 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
     private sealed class Session :
         IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
-        private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters;
-        private readonly double[] _destroyWeights;
-        private readonly double[] _repairWeights;
-        private readonly double[] _destroyScores;
-        private readonly double[] _repairScores;
-        private readonly int[] _destroyUsage;
-        private readonly int[] _repairUsage;
+        private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters; // Keep the parameters as state owned by this type.
+        private readonly double[] _destroyWeights; // Keep the destroy weights as state owned by this type.
+        private readonly double[] _repairWeights; // Keep the repair weights as state owned by this type.
+        private readonly double[] _destroyScores; // Keep the destroy scores as state owned by this type.
+        private readonly double[] _repairScores; // Keep the repair scores as state owned by this type.
+        private readonly int[] _destroyUsage; // Keep the destroy usage as state owned by this type.
+        private readonly int[] _repairUsage; // Keep the repair usage as state owned by this type.
 
         public Session(
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
@@ -127,7 +127,7 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
             AdaptiveLargeNeighborhoodSearchParameters parameters) // Use the method-specific settings supplied by the caller.
         { // Establish the initial state of Session.
             _parameters = // Update the method-specific settings for the current search step.
-                parameters;
+                parameters; // Use this value for the parameters update.
 
             _destroyWeights = // Replace the destroy weights with the value returned by CreateUniform.
                 CreateUniform( // Use the result of CreateUniform to refresh the destroy weights.
@@ -140,16 +140,16 @@ public sealed class IndependentSegmentedRouletteOperatorSelectionStrategy :
                     parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
 
             _destroyScores = // Set the destroy scores for later work on this path.
-                new double[destroyOperatorCount];
+                new double[destroyOperatorCount]; // Use this value for the destroy scores update.
 
             _repairScores = // Set the repair scores for later work on this path.
-                new double[repairOperatorCount];
+                new double[repairOperatorCount]; // Use this value for the repair scores update.
 
             _destroyUsage = // Set the destroy usage for later work on this path.
-                new int[destroyOperatorCount];
+                new int[destroyOperatorCount]; // Use this value for the destroy usage update.
 
             _repairUsage = // Set the repair usage for later work on this path.
-                new int[repairOperatorCount];
+                new int[repairOperatorCount]; // Use this value for the repair usage update.
         } // Complete Session construction after its initialization steps.
 
         public string StrategyId => // Expose the strategy id through this member.

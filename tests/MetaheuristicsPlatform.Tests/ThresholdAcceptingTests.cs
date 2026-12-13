@@ -243,10 +243,10 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 int, // Bind ThresholdAcceptingOptimizer's generic slot 1 to int.
                 int, // Bind ThresholdAcceptingOptimizer's generic slot 2 to int.
                 int>( // Bind ThresholdAcceptingOptimizer's generic slot 3 to int.
-                new ConstantInitialSolutionGenerator(0),
-                new ConstantMoveNeighborhood(+10),
+                new ConstantInitialSolutionGenerator(0), // Construct the value consumed as argument 1.
+                new ConstantMoveNeighborhood(+10), // Construct the value consumed as argument 2.
                 moveOperator,
-                new IntDeltaEvaluator());
+                new IntDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -288,10 +288,10 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 int, // Bind ThresholdAcceptingOptimizer's generic slot 1 to int.
                 int, // Bind ThresholdAcceptingOptimizer's generic slot 2 to int.
                 int>( // Bind ThresholdAcceptingOptimizer's generic slot 3 to int.
-                new ConstantInitialSolutionGenerator(5),
-                new ConstantMoveNeighborhood(-1),
-                new CountingIntMoveOperator(),
-                new IntDeltaEvaluator());
+                new ConstantInitialSolutionGenerator(5), // Construct the value consumed as argument 1.
+                new ConstantMoveNeighborhood(-1), // Construct the value consumed as argument 2.
+                new CountingIntMoveOperator(), // Construct the value consumed as argument 3.
+                new IntDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         OptimizationResult<int> result = // Retain the integer optimization result for the assertions that follow.
             optimizer.Optimize( // Exercise the configured search through its usual entry point.
@@ -302,7 +302,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                     MinimumThreshold = 0.0, // Set the constructed object's minimum threshold before using it.
                     TransitionsPerThresholdLevel = 1, // Set the constructed object's transitions per threshold level before using it.
                     ThresholdSchedule = // Set the constructed object's threshold schedule before using it.
-                        ThresholdAcceptingScheduleKind.Linear,
+                        ThresholdAcceptingScheduleKind.Linear, // Use this value for the threshold schedule update.
                     LinearDecrement = 0.5, // Set the constructed object's linear decrement before using it.
                     StopAtMinimumThreshold = true // Set the constructed object's stop at minimum threshold before using it.
                 }, // Keep the completed fixture settings together as one input.
@@ -339,10 +339,10 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
                 int, // Bind ThresholdAcceptingOptimizer's generic slot 1 to int.
                 int, // Bind ThresholdAcceptingOptimizer's generic slot 2 to int.
                 int>( // Bind ThresholdAcceptingOptimizer's generic slot 3 to int.
-                new ConstantInitialSolutionGenerator(0),
-                new ConstantMoveNeighborhood(1),
-                new CountingIntMoveOperator(),
-                new IntDeltaEvaluator());
+                new ConstantInitialSolutionGenerator(0), // Construct the value consumed as argument 1.
+                new ConstantMoveNeighborhood(1), // Construct the value consumed as argument 2.
+                new CountingIntMoveOperator(), // Construct the value consumed as argument 3.
+                new IntDeltaEvaluator()); // Construct the value consumed as argument 4.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             MetaheuristicAlgorithmIds.ThresholdAccepting, // Supply the expected value from the fixture's contract.
@@ -359,29 +359,29 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
     public void ParametersRejectInvalidThresholdControls() // Verify the scenario for parameters reject invalid threshold controls.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ThresholdAcceptingParameters
+            new ThresholdAcceptingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 InitialThreshold = -1.0 // Set the constructed object's initial threshold before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ThresholdAcceptingParameters
+            new ThresholdAcceptingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 InitialThreshold = 1.0, // Set the constructed object's initial threshold before using it.
                 MinimumThreshold = 2.0 // Set the constructed object's minimum threshold before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new ThresholdAcceptingParameters
+            new ThresholdAcceptingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 TransitionsPerThresholdLevel = 0 // Set the constructed object's transitions per threshold level before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<InvalidOperationException>(() => // Check how the operation rejects this invalid input or state.
-            new ThresholdAcceptingParameters
+            new ThresholdAcceptingParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 ThresholdSchedule = // Set the constructed object's threshold schedule before using it.
-                    ThresholdAcceptingScheduleKind.Explicit
+                    ThresholdAcceptingScheduleKind.Explicit // Use this value for the threshold schedule update.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
     } // End the scenario after all assertions have been evaluated.
 
@@ -391,7 +391,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(
+        public double Evaluate( // Compute the objective or decision for the state supplied by the caller.
             int solution) => // Use the solution representation supplied by the caller.
             solution; // Use the supplied integer value directly as the fixture objective.
     } // End the fixture scope for IdentityMinimizationProblem.
@@ -410,7 +410,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public int Create( // Construct the  consumed by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            _value;
+            _value; // Produce the result of Create from this expression.
     } // End the fixture scope for ConstantInitialSolutionGenerator.
 
     private sealed class ConstantMoveNeighborhood :
@@ -430,7 +430,7 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             out int move) // Return the move through this output parameter.
         { // Attempt the operation while keeping an explicit outcome for the caller.
             move = // Set the move for later work on this path.
-                _move;
+                _move; // Use this value for the move update.
 
             return true; // Report that the attempted operation succeeded.
         } // Return the outcome after resolving the method's success and failure paths.
@@ -446,15 +446,15 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
             in int move) => // Receive the move through the int contract.
-            solution;
+            solution; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
             in int move) // Receive the move through the int contract.
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCalls++;
+            ApplyCalls++; // Advance the apply calls after processing the current value.
             solution += // Accumulate this contribution in the solution representation.
-                move;
+                move; // Use this value for the solution update.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(
@@ -462,9 +462,9 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
             in int move, // Receive the move through the int contract.
             in int undo) // Receive the undo through the int contract.
         { // Limit intermediate state for Undo to the current operation.
-            UndoCalls++;
+            UndoCalls++; // Advance the undo calls after processing the current value.
             solution = // Update the solution representation for the current search step.
-                undo;
+                undo; // Use this value for the solution update.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
 
@@ -493,22 +493,22 @@ public sealed class ThresholdAcceptingTests // Group the scenarios that exercise
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
         public ulong NextUInt64() =>
-            0UL;
+            0UL; // Produce the result of NextUInt64 from this expression.
 
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            NextDoubleCalls++;
+            NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return 0.0; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // End NextDouble after resolving its result or failure path.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
-            0;
+            0; // Produce the result of NextInt32 from this expression.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.
             int inclusiveMin, // Receive the inclusive min through the int contract.
             int exclusiveMax) => // Receive the exclusive max through the int contract.
-            inclusiveMin;
+            inclusiveMin; // Produce the result of NextInt32 from this expression.
 
         public void Fill(
             Span<byte> buffer) => // Use the search workspace supplied by the caller.

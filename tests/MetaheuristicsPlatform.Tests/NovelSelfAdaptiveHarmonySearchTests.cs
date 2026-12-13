@@ -59,7 +59,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.8, // Supply the expected value from the fixture's contract.
             NovelSelfAdaptiveHarmonySearchParameters // Read the observed result to compare against the expectation.
-                .GetHarmonyMemoryConsiderationRate(4),
+                .GetHarmonyMemoryConsiderationRate(4), // Read or invoke the get harmony memory consideration rate member on the value produced above.
             12); // Use this fixed numeric input at argument 3 of Equal.
     } // End the scenario after all assertions have been evaluated.
 
@@ -69,7 +69,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             0.0, // Supply the expected value from the fixture's contract.
             new NovelSelfAdaptiveHarmonySearchParameters() // Read the observed result to compare against the expectation.
-                .ReportedPitchAdjustmentRate);
+                .ReportedPitchAdjustmentRate); // Read or invoke the reported pitch adjustment rate member on the value produced above.
     } // End the scenario after all assertions have been evaluated.
 
     [Fact] // Run this scenario once with its fixed fixture.
@@ -96,7 +96,7 @@ public sealed class NovelSelfAdaptiveHarmonySearchTests // Group the scenarios t
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static NovelSelfAdaptiveHarmonySearchParameters CreateShortParameters() => // Construct the short parameters consumed by the caller.
-        new NovelSelfAdaptiveHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
+        new NovelSelfAdaptiveHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 }; // Produce the result of CreateShortParameters from this expression.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.

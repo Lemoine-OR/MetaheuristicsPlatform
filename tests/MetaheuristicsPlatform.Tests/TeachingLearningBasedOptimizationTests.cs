@@ -75,10 +75,10 @@ public sealed class TLBOScientificTests // Group the scenarios that exercise thi
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static ContinuousOptimizationProblem CreateLinearMaximizationProblem(int dimension) => // Construct the linear maximization problem consumed by the caller.
-        new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Maximize, static x => x[0]);
+        new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Maximize, static x => x[0]); // Produce the result of CreateLinearMaximizationProblem from this expression.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
-        new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Minimize, Sphere);
+        new(BoundedContinuousSearchSpace.Uniform(dimension, -5.0, 5.0), OptimizationSense.Minimize, Sphere); // Produce the result of CreateSphere from this expression.
 
     private static double Sphere(ReadOnlySpan<double> x) // Provide the sum-of-squares objective used by the bounded-vector fixture.
     { // Prepare the local state needed to produce the result of Sphere.

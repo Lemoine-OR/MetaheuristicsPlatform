@@ -26,7 +26,7 @@ public sealed class ClearingGaOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    ClearingGaOptimizerReferences.Primary
+                    ClearingGaOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -95,7 +95,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
                     parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                     parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-            MultimodalToolkit.PolynomialMutate(
+            MultimodalToolkit.PolynomialMutate( // Perform the polynomial mutate operation before continuing with this path.
                 child, // Supply child as input 1 to PolynomialMutate.
                 problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                 random, // Pass the caller's random stream to PolynomialMutate.
@@ -168,7 +168,7 @@ public MultimodalOptimizationResult Optimize( // Runs this optimizer for the sup
 
                 if (winners < nicheCapacity) // Enter this case when the value reaches the lower side of the comparison boundary.
                 { // Keep the work that requires this condition separate from its alternative.
-                    winners++;
+                    winners++; // Advance the winners after processing the current value.
                 } // Finish the selected case before the common continuation.
                 else // Select the alternative path when the preceding guard does not hold.
                 { // Handle the complementary case after the preceding condition failed.

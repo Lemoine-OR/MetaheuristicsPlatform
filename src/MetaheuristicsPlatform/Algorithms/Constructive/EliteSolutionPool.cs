@@ -9,13 +9,13 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 /// </summary>
 public sealed class EliteSolutionPool<TSolution>
 { // Keep the implementation and owned state for EliteSolutionPool within this type.
-    private readonly TSolution[] _solutions;
-    private readonly double[] _fitness;
-    private readonly int _minimumDistance;
-    private readonly IPathRelinkingDistance<TSolution> _distance;
-    private readonly IOptimizationProblem<TSolution> _problem;
-    private readonly ISolutionCloner<TSolution> _solutionCloner;
-    private int _count;
+    private readonly TSolution[] _solutions; // Keep the solutions as state owned by this type.
+    private readonly double[] _fitness; // Keep the fitness as state owned by this type.
+    private readonly int _minimumDistance; // Keep the minimum distance as state owned by this type.
+    private readonly IPathRelinkingDistance<TSolution> _distance; // Keep the distance as state owned by this type.
+    private readonly IOptimizationProblem<TSolution> _problem; // Keep the problem as state owned by this type.
+    private readonly ISolutionCloner<TSolution> _solutionCloner; // Keep the solution cloner as state owned by this type.
+    private int _count; // Keep the count as state owned by this type.
 
     /// <summary>Creates a fixed-capacity elite pool.</summary>
     public EliteSolutionPool( // Creates a fixed-capacity elite pool.
@@ -62,7 +62,7 @@ public sealed class EliteSolutionPool<TSolution>
         double fitness, // Use the fitness data supplied by the caller.
         out bool replaced) // Return the replaced through this output parameter.
     { // Attempt the operation while keeping an explicit outcome for the caller.
-        ValidateFitness(fitness);
+        ValidateFitness(fitness); // Check the preconditions enforced by ValidateFitness before continuing.
         replaced = false; // Set the replaced for later work on this path.
 
         int exactDuplicate = // Keep the exact duplicate local to the operation that uses it below.
@@ -86,7 +86,7 @@ public sealed class EliteSolutionPool<TSolution>
                 return false; // Report that this attempt could not produce a usable result.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            AddOwned(in solution, fitness);
+            AddOwned(in solution, fitness); // Perform the add owned operation before continuing with this path.
             return true; // Report that the attempted operation succeeded.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -107,7 +107,7 @@ public sealed class EliteSolutionPool<TSolution>
             return false; // Report that this attempt could not produce a usable result.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        ReplaceOwned(
+        ReplaceOwned( // Perform the replace owned operation before continuing with this path.
             worstIndex, // Use the current worst index for ReplaceOwned.
             in solution, // Pass the solution representation to ReplaceOwned.
             fitness); // Pass the fitness data to ReplaceOwned.
@@ -125,7 +125,7 @@ public sealed class EliteSolutionPool<TSolution>
         double fitness, // Use the fitness data supplied by the caller.
         out bool replaced) // Return the replaced through this output parameter.
     { // Attempt the operation while keeping an explicit outcome for the caller.
-        ValidateFitness(fitness);
+        ValidateFitness(fitness); // Check the preconditions enforced by ValidateFitness before continuing.
         replaced = false; // Set the replaced for later work on this path.
 
         int exactDuplicate = // Keep the exact duplicate local to the operation that uses it below.
@@ -149,7 +149,7 @@ public sealed class EliteSolutionPool<TSolution>
                 return false; // Report that this attempt could not produce a usable result.
             } // Continue into the remaining work only when this early-return condition does not hold.
 
-            AddOwned(in solution, fitness);
+            AddOwned(in solution, fitness); // Perform the add owned operation before continuing with this path.
             return true; // Report that the attempted operation succeeded.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -210,7 +210,7 @@ public sealed class EliteSolutionPool<TSolution>
             return false; // Report that this attempt could not produce a usable result.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
-        ReplaceOwned(
+        ReplaceOwned( // Perform the replace owned operation before continuing with this path.
             replacementIndex, // Use the current replacement index for ReplaceOwned.
             in solution, // Pass the solution representation to ReplaceOwned.
             fitness); // Pass the fitness data to ReplaceOwned.
@@ -264,7 +264,7 @@ public sealed class EliteSolutionPool<TSolution>
         in TSolution initiatingSolution, // Receive the initiating solution through the TSolution contract.
         IRandomSource random, // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
         out TSolution guidingSolution) => // Return the guiding solution through this output parameter.
-        TrySelectGuide(
+        TrySelectGuide( // Produce the result of TrySelectGuide from this expression.
             in initiatingSolution, // Pass initiatingSolution by read-only reference to TrySelectGuide.
             random, // Continue sampling from the stream supplied by the caller.
             out guidingSolution, // Receive guidingSolution as an output of TrySelectGuide.
@@ -293,7 +293,7 @@ public sealed class EliteSolutionPool<TSolution>
                 continue; // Leave this entry out of the remaining work for the current pass.
             } // Process only entries that survive this filter.
 
-            eligible++;
+            eligible++; // Advance the eligible after processing the current value.
 
             if (random.NextInt32(eligible) == 0) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
@@ -334,10 +334,10 @@ public sealed class EliteSolutionPool<TSolution>
             } // Continue into the remaining work only when this early-return condition does not hold.
         } // Finish the current indexed update before advancing i.
 
-        return -1;
+        return -1; // Return the signed result selected by this branch.
     } // End FindExactDuplicate after resolving its result or failure path.
 
-    private int FindBestIndex()
+    private int FindBestIndex() // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int bestIndex = 0; // Keep the best index available while comparing subsequent candidates.
 
@@ -354,7 +354,7 @@ public sealed class EliteSolutionPool<TSolution>
         return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private int FindWorstIndex()
+    private int FindWorstIndex() // Locate the candidate with the worst score under the requested objective direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int worstIndex = 0; // Record the worst index for later lookup or update.
 
@@ -408,7 +408,7 @@ public sealed class EliteSolutionPool<TSolution>
             return false; // Report the negative outcome for this path.
         } // Keep the improvement update within the successful comparison branch.
 
-        ReplaceOwned(
+        ReplaceOwned( // Perform the replace owned operation before continuing with this path.
             duplicateIndex, // Use the current duplicate index for ReplaceOwned.
             in solution, // Pass the solution representation to ReplaceOwned.
             fitness); // Pass the fitness data to ReplaceOwned.
@@ -424,7 +424,7 @@ public sealed class EliteSolutionPool<TSolution>
         _solutions[_count] = // Store this step's value in the selected entry of _solutions.
             _solutionCloner.Clone(solution); // Capture a copy for use independently of subsequent updates.
         _fitness[_count] = fitness; // Write the indexed entry from the fitness data into its indexed slot.
-        _count++;
+        _count++; // Advance the count after processing the current value.
     } // Return control to the caller after AddOwned completes.
 
     private void ReplaceOwned(

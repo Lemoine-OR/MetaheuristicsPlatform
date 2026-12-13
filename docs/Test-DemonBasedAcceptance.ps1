@@ -80,8 +80,8 @@ if([string]$demon[0].formulaMode -ne "math") { # Check the stated validation pre
 } # Continue only if this validation guard passes.
 
 foreach($deferredId in @(
-    "acceptance.demon.credit-reset-ils",
-    "acceptance.demon.zimmermann-salamon-1992"
+    "acceptance.demon.credit-reset-ils", # Keep this text entry in the order expected by its consumer.
+    "acceptance.demon.zimmermann-salamon-1992" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $d=@($catalog.entries|Where-Object { [string]$_.id -eq $deferredId })
     if($d.Count -ne 1 -or [string]$d[0].status -ne "reviewed-deferred") { # Check the number of matching entries before using the result.

@@ -31,7 +31,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                HarmonySearchReferences.PanSuganthanTasgetirenLiang2010
+                HarmonySearchReferences.PanSuganthanTasgetirenLiang2010 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -218,7 +218,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            if (initializationStop.ShouldStop)
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop, // Supply initializationStop as input 1 to Complete.
@@ -240,22 +240,22 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     meanHmcr, // Supply meanHmcr as input 2 to SampleTruncatedNormal.
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's harmony memory consideration rate standard deviation as an input to SampleTruncatedNormal.
-                        .HarmonyMemoryConsiderationRateStandardDeviation,
+                        .HarmonyMemoryConsiderationRateStandardDeviation, // Read or invoke the harmony memory consideration rate standard deviation member on the value produced above.
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's harmony memory consideration rate minimum as an input to SampleTruncatedNormal.
-                        .HarmonyMemoryConsiderationRateMinimum,
+                        .HarmonyMemoryConsiderationRateMinimum, // Read or invoke the harmony memory consideration rate minimum member on the value produced above.
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's harmony memory consideration rate maximum as an input to SampleTruncatedNormal.
-                        .HarmonyMemoryConsiderationRateMaximum);
+                        .HarmonyMemoryConsiderationRateMaximum); // Read or invoke the harmony memory consideration rate maximum member on the value produced above.
 
             double par = // Keep the par local to the operation that uses it below.
                 SampleTruncatedNormal( // Compute par from the inputs supplied in the following call.
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     meanPar, // Supply meanPar as input 2 to SampleTruncatedNormal.
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's pitch adjustment rate standard deviation as an input to SampleTruncatedNormal.
-                        .PitchAdjustmentRateStandardDeviation,
+                        .PitchAdjustmentRateStandardDeviation, // Read or invoke the pitch adjustment rate standard deviation member on the value produced above.
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's pitch adjustment rate minimum as an input to SampleTruncatedNormal.
-                        .PitchAdjustmentRateMinimum,
+                        .PitchAdjustmentRateMinimum, // Read or invoke the pitch adjustment rate minimum member on the value produced above.
                     SelfAdaptiveGlobalBestHarmonySearchParameters // Use SelfAdaptiveGlobalBestHarmonySearchParameters's pitch adjustment rate maximum as an input to SampleTruncatedNormal.
-                        .PitchAdjustmentRateMaximum);
+                        .PitchAdjustmentRateMaximum); // Read or invoke the pitch adjustment rate maximum member on the value produced above.
 
             int bestIndex = // Keep the best index available while comparing subsequent candidates.
                 FindBestIndex( // Compute best index from the inputs supplied in the following call.
@@ -294,7 +294,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             } // Finish the current indexed update before advancing coordinate.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new SelfAdaptiveGlobalBestHarmonySearchState(
+                new SelfAdaptiveGlobalBestHarmonySearchState( // Use this value for the state update.
                     Iteration: improvisation - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.Improvisation, // Set the phase input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
@@ -319,7 +319,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     MemoryWorstFitness: // Capture the indexed entry from the objective coordinates in the state snapshot.
                         objectiveValues[currentWorst]);
 
-            ImproviseHarmony(
+            ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
                 harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
                 bestIndex, // Use the current best index for ImproviseHarmony.
                 improvisedHarmony, // Supply improvisedHarmony as input 3 to ImproviseHarmony.
@@ -364,13 +364,13 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     par); // Supply par as input 1 to Add.
             } // Rejoin the enclosing operation after handling this condition.
 
-            learningPeriodPosition++;
+            learningPeriodPosition++; // Advance the learning period position after processing the current value.
 
             if (learningPeriodPosition == // Apply the case that requires these values to match.
                 parameters.LearningPeriod) // Compare the preceding value against this reference.
             { // Keep the work that depends on this condition within the guarded path.
                 lastCompletedLearningPeriodSuccessfulSamples = // Set the last completed learning period successful samples for later work on this path.
-                    successfulHmcr.Count;
+                    successfulHmcr.Count; // Use this value for the last completed learning period successful samples update.
 
                 if (successfulHmcr.Count > 0) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Apply the case selected by the size of the inputs or current state.
@@ -386,7 +386,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                 successfulHmcr.Clear(); // Discard the previous contents before this storage is reused.
                 successfulPar.Clear(); // Discard the previous contents before this storage is reused.
                 learningPeriodPosition = 0; // Set the learning period position for later work on this path.
-                learningUpdates++;
+                learningUpdates++; // Advance the learning updates after processing the current value.
             } // Rejoin the enclosing operation after handling this condition.
 
             bestIndex = // Refresh the best index before downstream comparisons or updates.
@@ -400,7 +400,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new SelfAdaptiveGlobalBestHarmonySearchState(
+                new SelfAdaptiveGlobalBestHarmonySearchState( // Use this value for the state update.
                     Iteration: improvisation, // Supply the iteration value explicitly at this interface boundary.
                     Phase: HarmonySearchPhase.CompletedImprovisation, // Set the phase input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
                     HarmonyMemorySize: harmonyMemorySize, // Set the harmony memory size input explicitly for SelfAdaptiveGlobalBestHarmonySearchState.
@@ -448,7 +448,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             state); // Supply the algorithm's state snapshot for this lifecycle operation.
     } // End the run after its result or stopping path has been resolved.
 
-    private static void ImproviseHarmony(
+    private static void ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
         double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         int bestIndex, // Use the caller's best index to scope this operation.
         Span<double> destination, // Receive the destination through the Span<double> contract.
@@ -533,7 +533,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
 
         // The literature defines SGHS for bounded continuous test problems.
         // Final clamping is the platform's explicit boundary-repair policy.
-        searchSpace.Clamp(
+        searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
             destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
@@ -599,7 +599,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
             values.Count; // Use this denominator to scale the numerator.
     } // End Average after resolving its result or failure path.
 
-    private static int FindBestIndex(
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindBestIndex.
@@ -618,7 +618,7 @@ public sealed class SelfAdaptiveGlobalBestHarmonySearchOptimizer :
         return bestIndex; // Pass the resulting best index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
         ReadOnlySpan<double> objectiveValues, // Use the objective coordinates supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of FindWorstIndex.

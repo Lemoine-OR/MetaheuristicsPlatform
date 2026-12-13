@@ -27,10 +27,10 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             Id = // Set the id for later work on this path.
-                MetaheuristicAlgorithmIds
-                    .AdvancedParameterSettingFreeHarmonySearchObject,
+                MetaheuristicAlgorithmIds // Use this value for the id update.
+                    .AdvancedParameterSettingFreeHarmonySearchObject, // Read or invoke the advanced parameter setting free harmony search object member on the value produced above.
             Name = // Set the constructed object's name before using it.
-                "Advanced Parameter-Setting-Free Harmony Search - Object Scheme",
+                "Advanced Parameter-Setting-Free Harmony Search - Object Scheme", // Use this value for the name update.
             Acronym = "APSF-HS-O", // Set the constructed object's acronym before using it.
             SolutionModel = MetaheuristicSolutionModel.Population, // Classify the algorithm by its use of a population of candidates.
             Families = MetaheuristicFamily.Other, // Set the constructed object's families before using it.
@@ -41,8 +41,8 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                HarmonySearchReferences
-                    .JeongParkGeemSim2020AdvancedParameterSettingFree
+                HarmonySearchReferences // Include this entry in the order expected by the collection's consumer.
+                    .JeongParkGeemSim2020AdvancedParameterSettingFree // Read or invoke the jeong park geem sim2020 advanced parameter setting free member on the value produced above.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -102,7 +102,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 "Object Advanced PSF-HS requires positive dimension."); // Supply this fixed value at argument 1 of InvalidOperationException.
         } // Continue into the operation only when the guard permits it.
 
-        ValidateFinitePositiveSpans(
+        ValidateFinitePositiveSpans( // Check the preconditions enforced by ValidateFinitePositiveSpans before continuing.
             searchSpace); // Pass the search-space representation and bounds to ValidateFinitePositiveSpans.
 
         int hms = // Keep the hms local to the operation that uses it below.
@@ -190,7 +190,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 context.EvaluateStopping( // Consult the run's stop policy at this checkpoint.
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-            if (initializationStop.ShouldStop)
+            if (initializationStop.ShouldStop) // Honor the stopping decision from initialization before attempting a search update.
             { // Honor the current stop decision before attempting more search work.
                 return context.Complete( // Finalize the run using the stop decision and state supplied below.
                     initializationStop, // Supply initializationStop as input 1 to Complete.
@@ -209,7 +209,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
              totalImprovisations < parameters.MaximumImprovisations;
              rehearsal++) // Advance the traversal index only after processing the current entry.
         { // Process the current item selected by the rehearsal index.
-            totalImprovisations++;
+            totalImprovisations++; // Advance the total improvisations after processing the current value.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 RunOneImprovisation( // Use the result of RunOneImprovisation to refresh the state.
@@ -300,12 +300,12 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
 
             double par = // Keep the par local to the operation that uses it below.
                 AdvancedParameterSettingFreeHarmonySearchObjectParameters // Use the result of GetPitchAdjustmentRate as the par for subsequent work.
-                    .GetPitchAdjustmentRate(
+                    .GetPitchAdjustmentRate( // Read or invoke the get pitch adjustment rate member on the value produced above.
                         hmcr, // Supply hmcr as input 1 to GetPitchAdjustmentRate.
                         dimension); // Pass the number of decision coordinates to GetPitchAdjustmentRate.
 
-            totalImprovisations++;
-            positionInBlock++;
+            totalImprovisations++; // Advance the total improvisations after processing the current value.
+            positionInBlock++; // Advance the position in block after processing the current value.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
                 RunOneImprovisation( // Use the result of RunOneImprovisation to refresh the state.
@@ -357,19 +357,19 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 } // Keep the validation failure inside the guard condition.
 
                 previousBlockMean = // Set the previous block mean for later work on this path.
-                    blockMean;
+                    blockMean; // Use this value for the previous block mean update.
 
                 positionInBlock = 0; // Set the position in block for later work on this path.
-                completedBandwidthBlocks++;
+                completedBandwidthBlocks++; // Advance the completed bandwidth blocks after processing the current value.
             } // Rejoin the enclosing operation after handling this condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                state with
+                state with // Produce the next snapshot by overriding selected fields of the current state.
                 {
                     CompletedAdaptiveBandwidthBlocks = // Set the constructed object's completed adaptive bandwidth blocks before using it.
-                        completedBandwidthBlocks,
+                        completedBandwidthBlocks, // Use this value for the completed adaptive bandwidth blocks update.
                     CurrentBandwidthFractionOfRange = // Set the constructed object's current bandwidth fraction of range before using it.
-                        bandwidthFraction,
+                        bandwidthFraction, // Use this value for the current bandwidth fraction of range update.
                     CurrentHarmonyMemoryMean = // Set the constructed object's current harmony memory mean before using it.
                         Mean(objectiveValues) // Use the result of Mean to refresh the current harmony memory mean.
                 }; // Complete the initialized value before exposing it to subsequent work.
@@ -443,7 +443,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 best: objectiveValues[bestIndex], // Capture the indexed entry from the objective coordinates in the state snapshot.
                 worst: objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
 
-        ImproviseHarmony(
+        ImproviseHarmony( // Construct a new harmony from the configured memory and variation rules.
             harmonyMemory, // Supply harmonyMemory as input 1 to ImproviseHarmony.
             candidate, // Pass the candidate solution to ImproviseHarmony.
             hmcr, // Supply hmcr as input 3 to ImproviseHarmony.
@@ -504,7 +504,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 objectiveValues[worstIndex]); // Capture the indexed entry from the objective coordinates in the state snapshot.
     } // End RunOneImprovisation after resolving its result or failure path.
 
-    private static void ImproviseHarmony(
+    private static void ImproviseHarmony( // Construct a new harmony using the current memory and candidate-generation rules.
         double[][] harmonyMemory, // Receive the harmony memory through the double[][] contract.
         Span<double> destination, // Receive the destination through the Span<double> contract.
         double hmcr, // Receive the hmcr through the double contract.
@@ -561,7 +561,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
                 value;
         } // Finish the current indexed update before advancing coordinate.
 
-        searchSpace.Clamp(
+        searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
             destination); // Project this proposed value into the permitted interval.
     } // Return control to the caller after ImproviseHarmony completes.
 
@@ -617,7 +617,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
             values.Length; // Use this denominator to scale the numerator.
     } // End Mean after resolving its result or failure path.
 
-    private static int FindBestIndex(
+    private static int FindBestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> values) // Use the coordinate values supplied by the caller.
     { // Prepare the local state needed to produce the result of FindBestIndex.
         int index = 0; // Keep the index local to the operation that uses it below.
@@ -636,7 +636,7 @@ public sealed class AdvancedParameterSettingFreeHarmonySearchObjectOptimizer :
         return index; // Pass the resulting index back to the caller.
     } // End FindBestIndex after resolving its result or failure path.
 
-    private static int FindWorstIndex(
+    private static int FindWorstIndex( // Locate the candidate with the worst score under the requested objective direction.
         ReadOnlySpan<double> values) // Use the coordinate values supplied by the caller.
     { // Prepare the local state needed to produce the result of FindWorstIndex.
         int index = 0; // Keep the index local to the operation that uses it below.

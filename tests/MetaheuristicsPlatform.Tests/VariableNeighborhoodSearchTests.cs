@@ -15,7 +15,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
 
         var optimizer = new VariableNeighborhoodDescentOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodDescentOptimizer<int>.
-            new ILocalSearchProcedure<int>[] { first, second });
+            new ILocalSearchProcedure<int>[] { first, second }); // Supply the ordered entries as one input to the enclosing operation.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
             new QuadraticProblem(10), // Construct the value consumed as input 1 to Optimize.
@@ -38,17 +38,17 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
     public void ReusableVndProcedureCanBeComposedInsideVns() // Verify the scenario for reusable vnd procedure can be composed inside vns.
     { // Set up the input and exercise the contract under test.
         var vnd = new VariableNeighborhoodDescentProcedure<int>( // Keep the vnd local to the operation that uses it below.
-            new ILocalSearchProcedure<int>[]
+            new ILocalSearchProcedure<int>[] // Supply the ordered entries as one input to the enclosing operation.
             { // List the values in the order expected by the receiving operation.
-                new ConditionalLocalSearch(from: 6, to: 10),
-                new IdentityLocalSearch()
+                new ConditionalLocalSearch(from: 6, to: 10), // Set entry 0 in the ordered data supplied by this initializer.
+                new IdentityLocalSearch() // Set entry 1 in the ordered data supplied by this initializer.
             }); // Complete the initialized argument before invoking the surrounding operation.
 
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int x) => x = 6)
+                Perturb(static (ref int x) => x = 6) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             vnd); // Supply vnd as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
@@ -71,7 +71,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
 
         var optimizer = new VariableNeighborhoodSearchOptimizer<int>( // Keep the optimizer local to the operation that uses it below.
             Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
-            new ISolutionPerturbation<int>[] { first, second },
+            new ISolutionPerturbation<int>[] { first, second }, // Supply the ordered entries as one input to the enclosing operation.
             new TwoBasinLocalSearch()); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
         OptimizationResult<int> result = optimizer.Optimize( // Retain the integer optimization result for the assertions that follow.
@@ -95,7 +95,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             Initial(10), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int x) => x = 0)
+                Perturb(static (ref int x) => x = 0) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             new IdentityLocalSearch()); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
@@ -114,13 +114,13 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
     public void VariableNeighborhoodParametersRejectInvalidCaps() // Verify the scenario for variable neighborhood parameters reject invalid caps.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new VariableNeighborhoodDescentParameters
+            new VariableNeighborhoodDescentParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumNeighborhoodRestarts = 0 // Set the constructed object's maximum neighborhood restarts before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new VariableNeighborhoodSearchParameters
+            new VariableNeighborhoodSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumCycles = 0 // Set the constructed object's maximum cycles before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -175,7 +175,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             Initial(0), // Use the value computed by Initial as an input to VariableNeighborhoodSearchOptimizer<int>.
             new ISolutionPerturbation<int>[] // Provide the integer perturbations that the fixture makes available to the search.
             { // List the values in the order expected by the receiving operation.
-                Perturb(static (ref int _) => { })
+                Perturb(static (ref int _) => { }) // Set entry 0 in the ordered data supplied by this initializer.
             }, // Complete the ordered fixture data before the next operation.
             new IdentityLocalSearch()); // Construct the value consumed as input 3 to VariableNeighborhoodSearchOptimizer<int>.
 
@@ -189,12 +189,12 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
-        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
+        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
     private delegate void RefIntAction(ref int value);
 
     private static ISolutionPerturbation<int> Perturb(RefIntAction action) =>
-        new DelegateSolutionPerturbation<int>(
+        new DelegateSolutionPerturbation<int>( // Produce the result of Perturb from this expression.
             (ref int solution, IOptimizationProblem<int> _, MetaheuristicsPlatform.Random.IRandomSource __) => // Supply a callback that the enclosing operation invokes with its current input.
                 action(ref solution));
 
@@ -211,15 +211,15 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
         { // Limit intermediate state for Perturb to the current operation.
-            Calls++;
-            _action(ref solution);
+            Calls++; // Advance the calls after processing the current value.
+            _action(ref solution); // Perform the action operation before continuing with this path.
         } // Return control to the caller after Perturb completes.
     } // End the fixture scope for CountingPerturbation.
 
     private sealed class ConditionalLocalSearch : ILocalSearchProcedure<int>
     { // Keep scenario setup and checks for ConditionalLocalSearch together.
         private readonly int _from; // Retain the fixture's from for use across its operations.
-        private readonly int _to;
+        private readonly int _to; // Keep the to as state owned by this type.
 
         public ConditionalLocalSearch(int from, int to)
         { // Establish the initial state of ConditionalLocalSearch.
@@ -236,7 +236,7 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
             ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
-            Calls++;
+            Calls++; // Advance the calls after processing the current value.
 
             if (solution != _from) // Handle the case where the compared values differ.
             { // Resolve this case immediately instead of running the rest of the operation.
@@ -321,6 +321,6 @@ public sealed class VariableNeighborhoodSearchTests // Group the scenarios that 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            (solution - _target) * (double)(solution - _target);
+            (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 } // End the fixture scope for VariableNeighborhoodSearchTests.

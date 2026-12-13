@@ -20,7 +20,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "deb-feasibility-rules-ga-2000",
+        "deb-feasibility-rules-ga-2000", # Keep this text entry in the order expected by its consumer.
         "10.1016/S0045-7825(99)00389-8" # Provide the recorded publication DOI for the current documentation entry.
 )) { if (-not $page.Contains($marker)) { throw ("Scientific page marker missing for deb-feasibility-rules-ga-2000: {0}" -f $marker) } }
 $catalog=[System.IO.File]::ReadAllText((Join-Path $Root "docs\algorithm-catalog.json"),[System.Text.Encoding]::UTF8)|ConvertFrom-Json # Set the catalog for the operations that follow.

@@ -59,22 +59,22 @@ $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs" # Compute the value assigned to the references.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch",
-    "HarmonySearchReferences.PanSuganthanTasgetirenLiang2010",
-    "SampleTruncatedNormal(",
-    "HarmonyMemoryConsiderationRateStandardDeviation",
-    "PitchAdjustmentRateStandardDeviation",
-    "successfulHmcr.Add(",
-    "successfulPar.Add(",
-    "learningPeriodPosition ==",
-    "Average(",
-    "GetPitchAdjustmentBandwidth(",
-    "harmonyMemory[bestIndex][coordinate]",
-    "searchSpace.Clamp(",
-    "MaximumSelfAdaptiveGlobalBestHarmonySearchImprovisations"
+    "MetaheuristicAlgorithmIds.SelfAdaptiveGlobalBestHarmonySearch", # Keep this text entry in the order expected by its consumer.
+    "HarmonySearchReferences.PanSuganthanTasgetirenLiang2010", # Keep this text entry in the order expected by its consumer.
+    "SampleTruncatedNormal(", # Keep this text entry in the order expected by its consumer.
+    "HarmonyMemoryConsiderationRateStandardDeviation", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentRateStandardDeviation", # Keep this text entry in the order expected by its consumer.
+    "successfulHmcr.Add(", # Keep this text entry in the order expected by its consumer.
+    "successfulPar.Add(", # Keep this text entry in the order expected by its consumer.
+    "learningPeriodPosition ==", # Keep this text entry in the order expected by its consumer.
+    "Average(", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentBandwidth(", # Keep this text entry in the order expected by its consumer.
+    "harmonyMemory[bestIndex][coordinate]", # Keep this text entry in the order expected by its consumer.
+    "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
+    "MaximumSelfAdaptiveGlobalBestHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "SGHS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
@@ -92,17 +92,17 @@ if ($optimizer.IndexOf("value +=") -lt 0 -or
 } # Continue only if this validation guard passes.
 
 foreach ($constantMarker in @(
-    "HarmonyMemoryConsiderationRateMinimum = 0.9",
-    "HarmonyMemoryConsiderationRateMaximum = 1.0",
-    "PitchAdjustmentRateMinimum = 0.0",
-    "PitchAdjustmentRateMaximum = 1.0",
-    "HarmonyMemoryConsiderationRateStandardDeviation = 0.01",
-    "PitchAdjustmentRateStandardDeviation = 0.05",
-    "InitialMeanHarmonyMemoryConsiderationRate { get; init; } = 0.98",
-    "InitialMeanPitchAdjustmentRate { get; init; } = 0.9",
-    "LearningPeriod { get; init; } = 100",
-    "MinimumPitchAdjustmentBandwidth { get; init; } = 0.0005",
-    "MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1"
+    "HarmonyMemoryConsiderationRateMinimum = 0.9", # Keep this text entry in the order expected by its consumer.
+    "HarmonyMemoryConsiderationRateMaximum = 1.0", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentRateMinimum = 0.0", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentRateMaximum = 1.0", # Keep this text entry in the order expected by its consumer.
+    "HarmonyMemoryConsiderationRateStandardDeviation = 0.01", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentRateStandardDeviation = 0.05", # Keep this text entry in the order expected by its consumer.
+    "InitialMeanHarmonyMemoryConsiderationRate { get; init; } = 0.98", # Keep this text entry in the order expected by its consumer.
+    "InitialMeanPitchAdjustmentRate { get; init; } = 0.9", # Keep this text entry in the order expected by its consumer.
+    "LearningPeriod { get; init; } = 100", # Keep this text entry in the order expected by its consumer.
+    "MinimumPitchAdjustmentBandwidth { get; init; } = 0.0005", # Keep this text entry in the order expected by its consumer.
+    "MaximumPitchAdjustmentBandwidthFractionOfRange { get; init; } = 0.1" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $parameters.Contains($constantMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "SGHS validation: canonical setting marker '$constantMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -110,16 +110,16 @@ foreach ($constantMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
-    "DefaultsMatchPublishedSghsLearningSettings",
-    "BandwidthScheduleMatchesPublishedPiecewiseRule",
-    "SampledRatesRemainInsidePublishedRanges",
-    "EmptySuccessfulLearningPeriodPreservesMeans",
-    "OptimizationCallbackEvents Events",
-    "OptimizationCallbackEvents.IterationCompleted",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesFourDistinctHarmonySearchIdentities"
+    "DefaultsMatchPublishedSghsLearningSettings", # Keep this text entry in the order expected by its consumer.
+    "BandwidthScheduleMatchesPublishedPiecewiseRule", # Keep this text entry in the order expected by its consumer.
+    "SampledRatesRemainInsidePublishedRanges", # Keep this text entry in the order expected by its consumer.
+    "EmptySuccessfulLearningPeriodPreservesMeans", # Keep this text entry in the order expected by its consumer.
+    "OptimizationCallbackEvents Events", # Keep this text entry in the order expected by its consumer.
+    "OptimizationCallbackEvents.IterationCompleted", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesFourDistinctHarmonySearchIdentities" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "SGHS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -127,13 +127,13 @@ foreach ($testMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 if ($tests.Contains("OptimizationCallbackEvents.All") -or
-    -not $tests.Contains(
-        "OptimizationCallbackEvents.IterationCompleted")) {
+    -not $tests.Contains( # Allow this alternative to satisfy the check.
+        "OptimizationCallbackEvents.IterationCompleted")) { # Pass this argument to Contains as part of the current transformation.
 
     throw ( # Report the missing marker so the affected input can be identified.
         "SGHS validation: state-capture callback must subscribe only to " +
-        "IterationCompleted so the final Completed lifecycle event cannot " +
-        "duplicate the same algorithm state.")
+        "IterationCompleted so the final Completed lifecycle event cannot " + # Add this contribution to the accumulated value or output.
+        "duplicate the same algorithm state.") # Add this contribution to the accumulated value or output.
 } # Continue only after the expected content has been found.
 
 if (-not $references.Contains("10.1016/j.amc.2010.01.088")) { # Check that this source or generated artifact contains the required marker.
@@ -145,11 +145,11 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($identity in @(
-    "harmony-search-geem-kim-loganathan-2001",
-    "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-    "global-best-harmony-search-omran-mahdavi-2008",
-    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-    "novel-global-harmony-search-zou-gao-wu-li-2010"
+    "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+    "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+    "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+    "novel-global-harmony-search-zou-gao-wu-li-2010" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -169,7 +169,7 @@ $sghs = # Set the sghs for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010"
+                "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     )[0]
 
@@ -207,19 +207,19 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1016/j.amc.2010.01.088", # Provide the recorded publication DOI for the current documentation entry.
-    "HMCR_t",
-    "PAR_t",
-    "BW_i(t)",
-    "x_i^{new}=x_i^{best}",
-    "successful improvisations",
-    "rejection sampling",
-    "defensive completion"
+    "HMCR_t", # Keep this text entry in the order expected by its consumer.
+    "PAR_t", # Keep this text entry in the order expected by its consumer.
+    "BW_i(t)", # Keep this text entry in the order expected by its consumer.
+    "x_i^{new}=x_i^{best}", # Keep this text entry in the order expected by its consumer.
+    "successful improvisations", # Keep this text entry in the order expected by its consumer.
+    "rejection sampling", # Keep this text entry in the order expected by its consumer.
+    "defensive completion" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "SGHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "SGHS validation passed: Pan-Suganthan-Tasgetiren-Liang 2010 adaptive HMCR/PAR learning, piecewise BW and corresponding-coordinate global-best pitch executable." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "SGHS validation passed: Pan-Suganthan-Tasgetiren-Liang 2010 adaptive HMCR/PAR learning, piecewise BW and corresponding-coordinate global-best pitch executable." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

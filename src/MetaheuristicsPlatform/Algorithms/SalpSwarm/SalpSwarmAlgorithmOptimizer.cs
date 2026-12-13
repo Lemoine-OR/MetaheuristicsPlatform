@@ -90,7 +90,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
 
         for (int i = 0; i < n; i++) // Process all n indexed items in order.
         { // Process the current item selected by the i index.
-            searchSpace.Sample(context.Random, salps[i]);
+            searchSpace.Sample(context.Random, salps[i]); // Perform the sample operation before continuing with this path.
             objectives[i] = context.Evaluate(salps[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
             RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
@@ -171,14 +171,14 @@ public sealed class SalpSwarmAlgorithmOptimizer :
             // distinct second pass in the canonical source.
             for (int i = 0; i < n; i++) // Process all n indexed items in order.
             { // Process the current item selected by the i index.
-                searchSpace.Clamp(salps[i]);
+                searchSpace.Clamp(salps[i]); // Perform the clamp operation before continuing with this path.
                 objectives[i] = context.Evaluate(salps[i], state); // Write the indexed entry from the objective coordinates into its indexed slot.
                 RequireFinite(objectives[i]); // Validate the current objective before it can affect ranking or selection.
 
                 if (problem.Sense.IsBetter(objectives[i], foodFitness)) // Use the predicate's outcome to decide whether to enter the guarded work.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     foodFitness = objectives[i]; // Refresh the food fitness from the selected indexed value.
-                    Array.Copy(salps[i], food, dimension);
+                    Array.Copy(salps[i], food, dimension); // Perform the copy operation before continuing with this path.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision stop = context.EvaluateStopping(state); // Check whether the current evaluation counters or state require termination.
@@ -193,7 +193,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
                 c1, // Supply c1 as input 4 to SalpSwarmAlgorithmState.
                 foodFitness); // Carry the computed food fitness into SalpSwarmAlgorithmState.
 
-            context.CompleteIteration(state.FoodFitness, state);
+            context.CompleteIteration(state.FoodFitness, state); // Perform the complete iteration operation before continuing with this path.
 
             StoppingDecision iterationStop = context.EvaluateStopping(state); // Check the stopping policy against the state reached at this iteration boundary.
             if (iterationStop.ShouldStop) // Honor the stopping decision before starting another iteration.
@@ -215,7 +215,7 @@ public sealed class SalpSwarmAlgorithmOptimizer :
         return population; // Return the parent population to the caller.
     } // Finish construction before returning the requested component or value.
 
-    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense)
+    private static int BestIndex(ReadOnlySpan<double> values, OptimizationSense sense) // Locate the candidate with the best score under the requested objective direction.
     { // Prepare the local state needed to produce the result of BestIndex.
         int best = 0; // Initialize the best solution retained so far before accumulating contributions.
         for (int i = 1; i < values.Length; i++) // Process the indexed range using i to select the current entry.

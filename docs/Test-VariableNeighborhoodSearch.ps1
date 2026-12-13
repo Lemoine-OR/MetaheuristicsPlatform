@@ -94,8 +94,8 @@ Require-Contains "src\MetaheuristicsPlatform\Catalog\MetaheuristicCatalog.cs" @(
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
 $ids = @($catalog.algorithms | ForEach-Object { [string]$_.id }) # Set the ids for the operations that follow.
 foreach ($id in @(
-    "variable-neighborhood-descent",
-    "variable-neighborhood-search-mladenovic-hansen"
+    "variable-neighborhood-descent", # Keep this text entry in the order expected by its consumer.
+    "variable-neighborhood-search-mladenovic-hansen" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($ids -notcontains $id) { # Check the stated validation precondition.
         throw "v0.25 VNS validation: docs/algorithm-catalog.json is missing '$id'." # Stop before proceeding with invalid or incomplete inputs.
@@ -108,8 +108,8 @@ if (@($catalog.algorithms).Count -lt 15) { # Check the number of matching entrie
 
 $readme = Read-Utf8 "README.md" # Set the readme for the operations that follow.
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "variable-neighborhood-descent",
-    "variable-neighborhood-search-mladenovic-hansen"
+    "variable-neighborhood-descent", # Keep this text entry in the order expected by its consumer.
+    "variable-neighborhood-search-mladenovic-hansen" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $readme.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "v0.25 VNS validation: README is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -119,8 +119,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 $futureTokens = @( # Set the future tokens for the operations that follow.
 
 ) # Finish collecting the inputs for the next operation.
-$neighborhoodFiles = Get-ChildItem <# Collect the neighborhood files for the next processing step. #> <# Collect the neighborhood files for the next processing step. #> <# Collect the neighborhood files for the next processing step. #> `
-    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> `
+$neighborhoodFiles = Get-ChildItem <# Collect the neighborhood files for the next processing step. #> `
+    (Join-Path $Root "src\MetaheuristicsPlatform\Algorithms\Neighborhood") <# Resolve the path from the specified base and child location. #> `
     -Filter "*.cs" -File # Limit the enumerated inputs to files matching this filter.
 
 foreach ($file in $neighborhoodFiles) { # Process the current file before advancing the input collection.

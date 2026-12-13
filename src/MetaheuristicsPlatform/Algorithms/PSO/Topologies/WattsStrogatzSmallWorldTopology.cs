@@ -130,15 +130,15 @@ public sealed class WattsStrogatzSmallWorldTopology : IPsoTopology
         var builder = new UndirectedGraphBuilder(n); // Keep the builder local to the operation that uses it below.
         foreach (ulong encoded in edges) // Process each encoded from the supplied sequence.
         { // Handle the current encoded from the input sequence.
-            UndirectedGraphBuilder.Decode(
+            UndirectedGraphBuilder.Decode( // Perform the decode operation before continuing with this path.
                 encoded, // Supply encoded as input 1 to Decode.
                 out int first, // Receive the first produced by Decode in this scope.
                 out int second); // Receive the second produced by Decode in this scope.
 
-            builder.AddEdge(first, second);
+            builder.AddEdge(first, second); // Perform the add edge operation before continuing with this path.
         } // Finish the current encoded before advancing the sequence.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 } // End the scope of the members that make up WattsStrogatzSmallWorldTopology.

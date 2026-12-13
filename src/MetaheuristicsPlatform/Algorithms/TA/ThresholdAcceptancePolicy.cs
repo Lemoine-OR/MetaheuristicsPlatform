@@ -40,7 +40,7 @@ public sealed class ThresholdAcceptancePolicy :
         } // Keep the validation failure inside the guard condition.
 
         Threshold = // Set the threshold for later work on this path.
-            threshold;
+            threshold; // Use this value for the threshold update.
     } // Return control to the caller after SetThreshold completes.
 
     /// <inheritdoc />

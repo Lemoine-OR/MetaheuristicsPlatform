@@ -11,7 +11,7 @@ internal static class PsoTopologyUtilities
     { // Limit intermediate state for AddOptionalSelfLoops to the current operation.
         if (includeSelf) // Use the include self flag to select this path.
         { // Keep the work that depends on this condition within the guarded path.
-            builder.AddSelfLoops();
+            builder.AddSelfLoops(); // Perform the add self loops operation before continuing with this path.
         } // Rejoin the enclosing operation after handling this condition.
     } // Return control to the caller after AddOptionalSelfLoops completes.
 

@@ -45,16 +45,16 @@ $source = # Keep the current input text available for the checks or transformati
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\ArtificialBeeColony\ArtificialBeeColonyOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ArtificialBeeColonyPhase.EmployedBees",
-    "ArtificialBeeColonyPhase.OnlookerBees",
-    "ArtificialBeeColonyPhase.Scout",
-    "BuildNeighborCandidate",
-    "CanonicalFitness",
-    "SelectSource",
-    "FindAbandonedSource",
-    "context.Evaluate(",
-    "context.EvaluateStopping(",
-    "context.CompleteIteration("
+    "ArtificialBeeColonyPhase.EmployedBees", # Keep this text entry in the order expected by its consumer.
+    "ArtificialBeeColonyPhase.OnlookerBees", # Keep this text entry in the order expected by its consumer.
+    "ArtificialBeeColonyPhase.Scout", # Keep this text entry in the order expected by its consumer.
+    "BuildNeighborCandidate", # Keep this text entry in the order expected by its consumer.
+    "CanonicalFitness", # Keep this text entry in the order expected by its consumer.
+    "SelectSource", # Keep this text entry in the order expected by its consumer.
+    "FindAbandonedSource", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
+    "context.CompleteIteration(" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Artificial Bee Colony validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -77,11 +77,11 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\ArtificialBeeColonyTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "OneCycleUsesInitializationEmployedAndOnlookerEvaluations",
-    "EvaluationBudgetStopsInsideCycleWithoutOvershoot",
-    "ConstantObjectiveTriggersOneScoutAtLimit",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesArtificialBeeColony"
+    "OneCycleUsesInitializationEmployedAndOnlookerEvaluations", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetStopsInsideCycleWithoutOvershoot", # Keep this text entry in the order expected by its consumer.
+    "ConstantObjectiveTriggersOneScoutAtLimit", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesArtificialBeeColony" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Artificial Bee Colony validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -99,6 +99,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Artificial Bee Colony validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Artificial Bee Colony validation passed: canonical employed/onlooker/scout lifecycle, exact evaluation accounting and peer-reviewed provenance." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

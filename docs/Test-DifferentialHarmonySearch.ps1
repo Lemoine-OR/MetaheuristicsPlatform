@@ -15,23 +15,23 @@ $page=Read-Utf8File "docs\\pages\\algorithms\\differential-harmony-search-chakra
 $science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "differential-harmony-search-chakraborty-roy-das-jain-abraham-2009",
+    "differential-harmony-search-chakraborty-roy-das-jain-abraham-2009", # Keep this text entry in the order expected by its consumer.
     "10.3233/FI-2009-157", # Provide the recorded publication DOI for the current documentation entry.
-    "DifferentialHarmonySearchOptimizer",
-    "Eq. (5)",
-    "DE/rand/1",
-    "scaleFactor = random.NextDouble()",
-    "Minimize",
-    "maximization"
+    "DifferentialHarmonySearchOptimizer", # Keep this text entry in the order expected by its consumer.
+    "Eq. (5)", # Keep this text entry in the order expected by its consumer.
+    "DE/rand/1", # Keep this text entry in the order expected by its consumer.
+    "scaleFactor = random.NextDouble()", # Keep this text entry in the order expected by its consumer.
+    "Minimize", # Keep this text entry in the order expected by its consumer.
+    "maximization" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "DHS validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "SupportsPublishedMinimizeOrMaximize",
-    "ScaleFactorIsUniformUnitInterval",
-    "FactoryCreatesScientificIdentity"
+    "SupportsPublishedMinimizeOrMaximize", # Keep this text entry in the order expected by its consumer.
+    "ScaleFactorIsUniformUnitInterval", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesScientificIdentity" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "DHS validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.

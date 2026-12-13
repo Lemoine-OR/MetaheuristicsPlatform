@@ -12,26 +12,26 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
     } # Continue only if this validation guard passes.
 
     $Root = # Resolve the root for the file operation that follows.
-        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
-            -Parent <# Supply the parent option for this command. #> <# Supply the parent option for this command. #> `
+        Split-Path <# Separate the requested part of the path for the next file operation. #> `
+            -Parent <# Supply the parent option for this command. #> `
             $PSScriptRoot # Pass the psscript root value to this command.
 } # Complete the actions selected by whether the required text is present.
 
 $Root = # Resolve the root for the file operation that follows.
     [System.IO.Path]::GetFullPath( # Compute the value assigned to the root.
-        $Root)
+        $Root) # Pass this argument to GetFullPath as part of the current transformation.
 
 # CANONICAL-TEXT-SHA256-CONTRACT
 function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and temporary values for Get-CanonicalTextSha256FromText local to this helper.
     $canonical = # Set the canonical for the operations that follow.
         $Text.Replace( # Compute the value assigned to the canonical.
-            "`r`n",
-            "`n")
+            "`r`n", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $canonical = # Set the canonical for the operations that follow.
         $canonical.Replace( # Compute the value assigned to the canonical.
-            "`r",
-            "`n")
+            "`r", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $encoding = # Set the encoding for the operations that follow.
         New-Object System.Text.UTF8Encoding( # Compute the value assigned to the encoding.
@@ -39,7 +39,7 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
 
     $bytes = # Set the bytes for the operations that follow.
         $encoding.GetBytes( # Compute the value assigned to the bytes.
-            $canonical)
+            $canonical) # Pass this argument to GetBytes as part of the current transformation.
 
     $sha256 = # Set the sha256 for the operations that follow.
         [System.Security.Cryptography.SHA256]::Create() # Compute the value assigned to the sha256.
@@ -47,7 +47,7 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
     try { # Keep this operation under the cleanup that follows.
         $hashBytes = # Set the hash bytes for the operations that follow.
             $sha256.ComputeHash( # Compute the value assigned to the hash bytes.
-                $bytes)
+                $bytes) # Pass this argument to ComputeHash as part of the current transformation.
     } # Finish this protected step before applying the associated handlers.
     finally {
         $sha256.Dispose() # Run the Dispose operation using the supplied arguments.
@@ -55,20 +55,20 @@ function Get-CanonicalTextSha256FromText([string]$Text) { # Keep the work and te
 
     return ( # Return the stated value or end the helper on this control path.
         [System.BitConverter]::ToString( # Run the ToLowerInvariant operation using the supplied arguments.
-            $hashBytes
+            $hashBytes # Pass this argument to ToString as part of the current transformation.
         ).Replace(
-            "-",
-            ""
+            "-", # Pass this argument to Replace as part of the current transformation.
+            "" # Pass this argument to Replace as part of the current transformation.
         ).ToLowerInvariant())
 } # Return control to the caller after Get-CanonicalTextSha256FromText completes.
 
 function Get-CanonicalTextSha256([string]$Path) { # Keep the work and temporary values for Get-CanonicalTextSha256 local to this helper.
     $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $Path,
+            $Path, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
-    return Get-CanonicalTextSha256FromText <# Return the stated value or end the helper on this control path. #> <# Return the stated value or end the helper on this control path. #> <# Return the stated value or end the helper on this control path. #> `
+    return Get-CanonicalTextSha256FromText <# Return the stated value or end the helper on this control path. #> `
         -Text $text # Supply the text option for this command.
 } # Return control to the caller after Get-CanonicalTextSha256 completes.
 
@@ -82,19 +82,19 @@ $canonicalCrProbe = # Set the canonical cr probe for the operations that follow.
     "alpha`rbeta`r" # Compute the value assigned to the canonical cr probe.
 
 $canonicalLfHash = # Retain the canonical lf hash for the later comparison.
-    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical lf hash. #> <# Compute the value assigned to the canonical lf hash. #> `
+    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical lf hash. #> `
         -Text $canonicalLfProbe # Supply the text option for this command.
 
 $canonicalCrlfHash = # Retain the canonical crlf hash for the later comparison.
-    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical crlf hash. #> <# Compute the value assigned to the canonical crlf hash. #> `
+    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical crlf hash. #> `
         -Text $canonicalCrlfProbe # Supply the text option for this command.
 
 $canonicalCrHash = # Retain the canonical cr hash for the later comparison.
-    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical cr hash. #> <# Compute the value assigned to the canonical cr hash. #> `
+    Get-CanonicalTextSha256FromText <# Compute the value assigned to the canonical cr hash. #> `
         -Text $canonicalCrProbe # Supply the text option for this command.
 
 if ($canonicalLfHash -ne $canonicalCrlfHash -or
-    $canonicalLfHash -ne $canonicalCrHash) {
+    $canonicalLfHash -ne $canonicalCrHash) { # Allow this alternative to satisfy the check.
 
     throw "Canonical text SHA-256 contract failed across LF/CRLF/CR." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -106,46 +106,46 @@ function Read-Json([string]$Path) { # Keep the work and temporary values for Rea
 
     return ( # Return the stated value or end the helper on this control path.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $Path,
-            [System.Text.Encoding]::UTF8) |
+            $Path, # Pass this argument to ReadAllText as part of the current transformation.
+            [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
         ConvertFrom-Json # Decode the serialized input into objects for field-based access.
     )
 } # Return control to the caller after Read-Json completes.
 
 $manifestPath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> `
         "docs\v1-compatibility-freeze-manifest.json" # Identify the source or generated artifact consumed by this operation.
 
 $catalogBaselinePath = # Resolve the catalog baseline path for the file operation that follows.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> `
         "docs\v1-scientific-catalog-baseline.json" # Identify the source or generated artifact consumed by this operation.
 
 $apiBaselinePath = # Resolve the api baseline path for the file operation that follows.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> `
         "docs\v1-public-api-baseline.json" # Identify the source or generated artifact consumed by this operation.
 
 $currentCatalogPath = # Resolve the current catalog path for the file operation that follows.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> `
         "docs\algorithm-catalog.json" # Identify the source or generated artifact consumed by this operation.
 
 $manifest = # Set the manifest for the operations that follow.
-    Read-Json <# Compute the value assigned to the manifest. #> <# Compute the value assigned to the manifest. #> `
+    Read-Json <# Compute the value assigned to the manifest. #> `
         -Path $manifestPath # Use this path as the location for the file operation.
 
 $catalogBaseline = # Set the catalog baseline for the operations that follow.
-    Read-Json <# Compute the value assigned to the catalog baseline. #> <# Compute the value assigned to the catalog baseline. #> `
+    Read-Json <# Compute the value assigned to the catalog baseline. #> `
         -Path $catalogBaselinePath # Use this path as the location for the file operation.
 
 $apiBaseline = # Set the api baseline for the operations that follow.
-    Read-Json <# Compute the value assigned to the api baseline. #> <# Compute the value assigned to the api baseline. #> `
+    Read-Json <# Compute the value assigned to the api baseline. #> `
         -Path $apiBaselinePath # Use this path as the location for the file operation.
 
 $currentCatalog = # Set the current catalog for the operations that follow.
-    Read-Json <# Compute the value assigned to the current catalog. #> <# Compute the value assigned to the current catalog. #> `
+    Read-Json <# Compute the value assigned to the current catalog. #> `
         -Path $currentCatalogPath # Use this path as the location for the file operation.
 
 if ([string]$manifest.baselineRelease -ne "1.0.0") { # Check the stated validation precondition.
@@ -161,7 +161,7 @@ $hashSemanticsProperty = # Set the hash semantics property for the operations th
     $manifest.PSObject.Properties["hashSemantics"] # Compute the value assigned to the hash semantics property.
 
 if ($null -eq $hashSemanticsProperty -or
-    [string]$hashSemanticsProperty.Value -ne
+    [string]$hashSemanticsProperty.Value -ne # Allow this alternative to satisfy the check.
     "canonical-utf8-lf-no-bom") {
 
     throw "Unexpected v1 freeze hash semantics." # Stop before proceeding with invalid or incomplete inputs.
@@ -242,7 +242,7 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
             $currentAlgorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
-                [string]$baseline.id
+                [string]$baseline.id # Use this comparison value for the selection.
             } # Finish matching the requested catalog identity.
         ) # Finish collecting the inputs for the next operation.
 
@@ -256,11 +256,11 @@ foreach ($baseline in $baselineAlgorithms) { # Handle each entry in the supplied
         $matches[0] # Compute the value assigned to the current.
 
     foreach ($propertyName in @(
-        "class",
-        "doi",
-        "category",
-        "factoryMode",
-        "page"
+        "class", # Keep this text entry in the order expected by its consumer.
+        "doi", # Keep this text entry in the order expected by its consumer.
+        "category", # Keep this text entry in the order expected by its consumer.
+        "factoryMode", # Keep this text entry in the order expected by its consumer.
+        "page" # Keep this text entry in the order expected by its consumer.
     )) { # Finish collecting the input list before processing its entries.
         $baselineValue = # Set the baseline value for the operations that follow.
             [string]$baseline.$propertyName # Compute the value assigned to the baseline value.
@@ -287,7 +287,7 @@ foreach ($baselineFamily in $baselineFamilies) { # Handle each entry in the supp
             $currentFamilies | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Filter the catalog records using their stable identifiers.
                 [string]$_.id -eq
-                [string]$baselineFamily.id
+                [string]$baselineFamily.id # Use this comparison value for the selection.
             } # Finish matching the requested catalog identity.
         ) # Finish collecting the inputs for the next operation.
 
@@ -323,22 +323,22 @@ if ([int]$manifest.publicApiSignatureCount -ne
 
 $apiStability = # Set the api stability for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "API-STABILITY.md"),
+        (Join-Path $Root "API-STABILITY.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 $readme = # Set the readme for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "README.md"),
+        (Join-Path $Root "README.md"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 foreach ($markerText in @(
     "## v1.0.0 - stable compatibility baseline", # Use this heading to identify and organize the associated documentation section.
-    "155 scientific catalog identities",
-    "Semantic Versioning"
+    "155 scientific catalog identities", # Keep this text entry in the order expected by its consumer.
+    "Semantic Versioning" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($apiStability.IndexOf(
-            $markerText,
-            [System.StringComparison]::Ordinal) -lt 0) {
+            $markerText, # Pass this argument to IndexOf as part of the current transformation.
+            [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "API-STABILITY v1 marker missing: '{0}'." -f
@@ -348,19 +348,19 @@ foreach ($markerText in @(
 
 if ($readme.IndexOf(
         "## v1.0 stability contract", # Use this heading to identify and organize the associated documentation section.
-        [System.StringComparison]::Ordinal) -lt 0) {
+        [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw "README v1 stability section is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 $documentationParity = # Set the documentation parity for the operations that follow.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "docs\Test-DocumentationParity.ps1"),
+        (Join-Path $Root "docs\Test-DocumentationParity.ps1"), # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 if ($documentationParity.IndexOf(
         "# CURRENT-RELEASE-VERSION-CONTRACT", # Use this heading to identify and organize the associated documentation section.
-        [System.StringComparison]::Ordinal) -lt 0) {
+        [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw "Documentation parity current-release version contract is missing." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -372,11 +372,11 @@ $legacyParityMessage = # Set the legacy parity message for the operations that f
     "version.json must be 0.173.0 for this release" # Compute the value assigned to the legacy parity message.
 
 if ($documentationParity.IndexOf(
-        $legacyParityLock,
-        [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+        $legacyParityLock, # Pass this argument to IndexOf as part of the current transformation.
+        [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
     $documentationParity.IndexOf( # Locate the marker used to anchor the next operation.
-        $legacyParityMessage,
-        [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+        $legacyParityMessage, # Pass this argument to IndexOf as part of the current transformation.
+        [System.StringComparison]::OrdinalIgnoreCase) -ge 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw "Documentation parity regressed to a release-specific current-version literal." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.

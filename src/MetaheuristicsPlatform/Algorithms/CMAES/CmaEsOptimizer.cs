@@ -22,20 +22,20 @@ public sealed class CmaEsOptimizer :
             Name = "Covariance Matrix Adaptation Evolution Strategy", // Set the constructed object's name before using it.
             Acronym = "CMA-ES", // Set the constructed object's acronym before using it.
             SolutionModel = // Set the constructed object's solution model before using it.
-                MetaheuristicSolutionModel.Population,
+                MetaheuristicSolutionModel.Population, // Use this value for the solution model update.
             Families = // Group the implementation under the scientific families listed below.
-                MetaheuristicFamily.Evolutionary,
+                MetaheuristicFamily.Evolutionary, // Use this value for the families update.
             Mechanisms = // Record the operational mechanisms exposed in the descriptor.
                 MetaheuristicMechanism.EvolutionaryOperators | // Compute the next mechanisms from the following expression.
                 MetaheuristicMechanism.Adaptive | // Advertise the algorithm's adaptive update mechanism.
                 MetaheuristicMechanism.MemoryBased, // Include this flag alongside the other capabilities described by the mask.
             SearchSpaces = // Declare the search-space representations supported by this catalog descriptor.
-                SearchSpaceKind.Continuous,
+                SearchSpaceKind.Continuous, // Use this value for the search spaces update.
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                CmaEsReferences.HansenOstermeier2001,
-                CmaEsReferences.HansenMullerKoumoutsakos2003
+                CmaEsReferences.HansenOstermeier2001, // Include this entry in the order expected by the collection's consumer.
+                CmaEsReferences.HansenMullerKoumoutsakos2003 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -279,7 +279,7 @@ public sealed class CmaEsOptimizer :
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     z); // Supply z as input 2 to Fill.
 
-                CmaEsSymmetricEigenSolver.Transform(
+                CmaEsSymmetricEigenSolver.Transform( // Perform the transform operation before continuing with this path.
                     eigenvectors, // Supply eigenvectors as input 1 to Transform.
                     axisScales, // Supply axisScales as input 2 to Transform.
                     z, // Supply z as input 3 to Transform.
@@ -295,7 +295,7 @@ public sealed class CmaEsOptimizer :
                         (sigma * transformed[i]); // Include this value in the accumulated sum.
                 } // Finish the current indexed update before advancing i.
 
-                continuousProblem.SearchSpace.Clamp(
+                continuousProblem.SearchSpace.Clamp( // Perform the clamp operation before continuing with this path.
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
@@ -310,7 +310,7 @@ public sealed class CmaEsOptimizer :
                 } // Finish the current indexed update before advancing i.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    new CmaEsState(
+                    new CmaEsState( // Use this value for the state update.
                         Generation: generation - 1, // Set the generation input explicitly for CmaEsState.
                         PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
                         ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
@@ -338,7 +338,7 @@ public sealed class CmaEsOptimizer :
                         generationBest.Value)) // Use generationBest's value as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     generationBest = // Set the generation best for later work on this path.
-                        objective;
+                        objective; // Use this value for the generation best update.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision partialStop = // Keep the partial stop local to the operation that uses it below.
@@ -540,7 +540,7 @@ public sealed class CmaEsOptimizer :
                     eigenvectors, // Supply eigenvectors as input 4 to Decompose.
                     axisScales); // Supply axisScales as input 5 to Decompose.
 
-            CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite(
+            CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite( // Perform the reconstruct positive definite operation before continuing with this path.
                 eigenvectors, // Supply eigenvectors as input 1 to ReconstructPositiveDefinite.
                 axisScales, // Supply axisScales as input 2 to ReconstructPositiveDefinite.
                 covariance); // Supply covariance as input 3 to ReconstructPositiveDefinite.
@@ -553,7 +553,7 @@ public sealed class CmaEsOptimizer :
             } // Keep the validation failure inside the guard condition.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new CmaEsState(
+                new CmaEsState( // Use this value for the state update.
                     Generation: generation, // Capture the current generation index in the state snapshot.
                     PopulationSize: lambda, // Set the population size input explicitly for CmaEsState.
                     ParentCount: mu, // Set the parent count input explicitly for CmaEsState.
@@ -604,7 +604,7 @@ public sealed class CmaEsOptimizer :
                 weight;
 
             sum += // Accumulate this contribution in the running sum.
-                weight;
+                weight; // Use this value for the sum update.
         } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0; // Process the indexed range using rank to select the current entry.
@@ -734,14 +734,14 @@ public sealed class CmaEsOptimizer :
     { // Prepare the local state needed to produce the result of CompareFitness.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
         } // Keep the improvement update within the successful comparison branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
         } // Keep the improvement update within the successful comparison branch.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareFitness after resolving its result or failure path.
 } // End the scope of the members that make up CmaEsOptimizer.

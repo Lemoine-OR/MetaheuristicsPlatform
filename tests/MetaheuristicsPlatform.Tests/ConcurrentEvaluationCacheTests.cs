@@ -16,16 +16,16 @@ public sealed class ConcurrentEvaluationCacheTests // Group the scenarios that e
             Enumerable.Range(0, 32) // Use the result of ToArray as the tasks for subsequent work.
                 .Select( // Project each input entry to the form consumed by the next stage.
                     _ => // Supply a callback that the enclosing operation invokes with its current input.
-                        Task.Run(
+                        Task.Run( // Execute the configured operation with the inputs provided here.
                             () => // Supply a callback that the enclosing operation invokes with its current input.
                                 cache.GetOrAdd(
                                     7, // Use this fixed numeric input at argument 1 of GetOrAdd.
                                     _ => // Supply a callback that the enclosing operation invokes with its current input.
                                     { // Keep the callback's work scoped to the current invocation.
-                                        Interlocked.Increment(
+                                        Interlocked.Increment( // Account for this event atomically across concurrent workers.
                                             ref factoryCalls); // Allow Increment to update factoryCalls in the caller's storage.
 
-                                        Thread.Sleep(10);
+                                        Thread.Sleep(10); // Perform the sleep operation before continuing with this path.
 
                                         return 49; // Use this fixed outcome to exercise the caller's handling of the fixture.
                                     }).Value))

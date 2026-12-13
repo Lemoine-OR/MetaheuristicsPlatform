@@ -38,7 +38,7 @@ public sealed class TruncationGeneticParentSelectionMethod<TSolution> :
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        GeneticSelectionUtilities.ValidatePopulation(population, random);
+        GeneticSelectionUtilities.ValidatePopulation(population, random); // Check the preconditions enforced by ValidatePopulation before continuing.
 
         int[] ranked = // Keep the ranked local to the operation that uses it below.
             GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
@@ -91,10 +91,10 @@ public sealed class LinearRankingGeneticParentSelectionMethod<TSolution> :
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        GeneticSelectionUtilities.ValidatePopulation(population, random);
+        GeneticSelectionUtilities.ValidatePopulation(population, random); // Check the preconditions enforced by ValidatePopulation before continuing.
 
         if (population.Count == 1) // Apply the case that requires these values to match.
-            return 0;
+            return 0; // Report the fixed numeric outcome for this case.
 
         int[] ranked = // Keep the ranked local to the operation that uses it below.
             GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
@@ -154,7 +154,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        GeneticSelectionUtilities.ValidatePopulation(population, random);
+        GeneticSelectionUtilities.ValidatePopulation(population, random); // Check the preconditions enforced by ValidatePopulation before continuing.
 
         int[] ranked = // Keep the ranked local to the operation that uses it below.
             GeneticSelectionUtilities.RankBestFirst( // Compute ranked from the inputs supplied in the following call.
@@ -188,7 +188,7 @@ public sealed class ExponentialRankingGeneticParentSelectionMethod<TSolution> :
 public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSolution> :
     IGeneticParentSelectionMethod<TSolution> // Provide the IGeneticParentSelectionMethod<TSolution> contract through this implementation.
 { // Keep the implementation and owned state for ExplicitFitnessProportionateGeneticParentSelectionMethod within this type.
-    private readonly Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> _weightSelector;
+    private readonly Func<GeneticPopulationMember<TSolution>,OptimizationSense,double> _weightSelector; // Keep the weight selector as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="weightSelector">Function used to obtain a selection weight for a candidate.</param>
@@ -211,7 +211,7 @@ public sealed class ExplicitFitnessProportionateGeneticParentSelectionMethod<TSo
         OptimizationSense sense, // Direction in which objective values are compared.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Keep the selection criteria and candidate bookkeeping local to this decision.
-        GeneticSelectionUtilities.ValidatePopulation(population, random);
+        GeneticSelectionUtilities.ValidatePopulation(population, random); // Check the preconditions enforced by ValidatePopulation before continuing.
 
         double[] weights = // Allocate storage for the configured weight data before filling its entries.
             new double[population.Count]; // Allocate the array that will hold the configured weight data.
@@ -263,7 +263,7 @@ internal static class GeneticSelectionUtilities
     { // Prepare the local state needed to produce the result of RankBestFirst.
         int[] indices = // Compute the selected indices once for the operations that follow.
             Enumerable // Compute the selected indices using the operation and inputs below.
-                .Range(0, population.Count)
+                .Range(0, population.Count) // Read or invoke the range member on the value produced above.
                 .ToArray(); // Materialize the sequence so later use reads a stable array of its current elements.
 
         Array.Sort( // Order the supplied entries before the next selection or lookup.
@@ -276,10 +276,10 @@ internal static class GeneticSelectionUtilities
                     population[right].Objective; // Read the current objective into the local right objective.
 
                 if (sense.IsBetter(leftObjective, rightObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
-                    return -1;
+                    return -1; // Return the signed result selected by this branch.
 
                 if (sense.IsBetter(rightObjective, leftObjective)) // Use the predicate's outcome to decide whether to enter the guarded work.
-                    return 1;
+                    return 1; // Report the fixed numeric outcome for this case.
 
                 return left.CompareTo(right); // Return the result produced by CompareTo directly to the caller.
             }); // Finish supplying the callback before returning from the enclosing call.

@@ -11,13 +11,13 @@ function Get-DocumentationTextWithoutCodeFences(
 
     $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $Path,
+            $Path, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     return [regex]::Replace( # Return the stated value or end the helper on this control path.
-        $text,
-        '(?ms)```.*?```',
-        '')
+        $text, # Pass this argument to Replace as part of the current transformation.
+        '(?ms)```.*?```', # Pass this argument to Replace as part of the current transformation.
+        '') # Pass this argument to Replace as part of the current transformation.
 } # Return control to the caller after Get-DocumentationTextWithoutCodeFences completes.
 
 function Get-InvalidDoxygenMathEscapes(
@@ -26,12 +26,12 @@ function Get-InvalidDoxygenMathEscapes(
     $patterns = # Set the patterns for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
             # Doxygen inline/display math delimiters must be \f$, \f[, \f].
-            '\\\\f(?:\$|\[|\])',
+            '\\\\f(?:\$|\[|\])', # Keep this text entry in the order expected by its consumer.
 
             # TeX commands inside those formulas use one command backslash.
             # Two backslashes are reserved for TeX line breaks and are valid
             # only when they are not immediately starting another command.
-            '\\\\(?:begin|end|min|max|argmin|argmax|mathcal|mathbb|operatorname|text|prod|sum|quad|qquad|sim|in|subseteq|supseteq|prec|ge|le|ldots|cdot|frac|sqrt)\b'
+            '\\\\(?:begin|end|min|max|argmin|argmax|mathcal|mathbb|operatorname|text|prod|sum|quad|qquad|sim|in|subseteq|supseteq|prec|ge|le|ldots|cdot|frac|sqrt)\b' # Keep this text entry in the order expected by its consumer.
         ) # Finish collecting the inputs for the next operation.
 
     $found = # Set the found for the operations that follow.
@@ -39,11 +39,11 @@ function Get-InvalidDoxygenMathEscapes(
 
     foreach ($pattern in $patterns) { # Handle each entry in the supplied collection before moving to the next one.
         foreach ($match in [regex]::Matches(
-            $Text,
-            $pattern)) {
+            $Text, # Pass this argument to Matches as part of the current transformation.
+            $pattern)) { # Pass this argument to Matches as part of the current transformation.
 
             $found.Add( # Add the prepared entry to the accumulated results.
-                [string]$match.Value)
+                [string]$match.Value) # Pass this argument to Add as part of the current transformation.
         } # Finish the per-entry work before advancing the enumeration.
     } # Finish the per-entry work before advancing the enumeration.
 
@@ -71,10 +71,10 @@ $files = # Collect the files for the next processing step.
         Join-Path $Root "docs\mainpage.md" # Resolve the child location relative to the selected base path.
     ) +
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> `
             -Filter "*.md" | # Limit the enumerated inputs to files matching this filter.
         ForEach-Object { # Apply the following mapping to each pipeline input.
             $_.FullName
@@ -87,7 +87,7 @@ foreach ($path in $files) { # Process the current source or artifact path before
     } # Complete the actions selected by the path existence check.
 
     $text = # Keep the current input text available for the checks or transformations below.
-        Get-DocumentationTextWithoutCodeFences <# Compute the value assigned to the text. #> <# Compute the value assigned to the text. #> `
+        Get-DocumentationTextWithoutCodeFences <# Compute the value assigned to the text. #> `
             -Path $path # Use this path as the location for the file operation.
 
     $invalid = # Set the invalid for the operations that follow.
@@ -100,14 +100,14 @@ foreach ($path in $files) { # Process the current source or artifact path before
         throw (
             (
                 "Doxygen markup safety: '{0}' contains doubled Doxygen/TeX command escaping: {1}. " +
-                "PowerShell here-strings preserve backslashes literally; use one backslash for commands " +
-                "and two only for TeX line breaks."
+                "PowerShell here-strings preserve backslashes literally; use one backslash for commands " + # Add this contribution to the accumulated value or output.
+                "and two only for TeX line breaks." # Add this contribution to the accumulated value or output.
             ) -f
             $relative,
             (($invalid | Sort-Object -Unique) -join ", "))
     } # Complete the actions selected by the number of matches.
 } # Complete the work for the current source or artifact path before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Doxygen markup safety passed: command backslashes are canonical and TeX line breaks remain valid." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

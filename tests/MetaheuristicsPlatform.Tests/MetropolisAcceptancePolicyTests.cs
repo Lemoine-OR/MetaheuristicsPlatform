@@ -62,13 +62,13 @@ public sealed class MetropolisAcceptancePolicyTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         double temperature = // Compute the current temperature once for the operations that follow.
             SimulatedAnnealingTemperature // Compute the current temperature using the operation and inputs below.
-                .FromWorseningAcceptanceProbability(
+                .FromWorseningAcceptanceProbability( // Read or invoke the from worsening acceptance probability member on the value produced above.
                     degradation: 5.0, // Set the degradation input explicitly for FromWorseningAcceptanceProbability.
                     targetAcceptanceProbability: 0.8); // Set the target acceptance probability input explicitly for FromWorseningAcceptanceProbability.
 
         double recovered = // Keep the recovered local to the operation that uses it below.
             MetropolisAcceptancePolicy // Use the result of AcceptanceProbability as the recovered for subsequent work.
-                .AcceptanceProbability(
+                .AcceptanceProbability( // Read or invoke the acceptance probability member on the value produced above.
                     degradation: 5.0, // Set the degradation input explicitly for AcceptanceProbability.
                     temperature); // Pass the current temperature to AcceptanceProbability.
 

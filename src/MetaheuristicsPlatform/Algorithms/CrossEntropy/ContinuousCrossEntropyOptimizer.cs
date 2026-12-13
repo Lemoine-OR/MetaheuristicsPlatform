@@ -32,9 +32,9 @@ public sealed class ContinuousCrossEntropyOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                CrossEntropyReferences.KroesePorotskyRubinstein2006,
-                CrossEntropyReferences.Rubinstein1999,
-                CrossEntropyReferences.DeBoerKroeseMannorRubinstein2005
+                CrossEntropyReferences.KroesePorotskyRubinstein2006, // Include this entry in the order expected by the collection's consumer.
+                CrossEntropyReferences.Rubinstein1999, // Include this entry in the order expected by the collection's consumer.
+                CrossEntropyReferences.DeBoerKroeseMannorRubinstein2005 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -170,7 +170,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                state with
+                state with // Produce the next snapshot by overriding selected fields of the current state.
                 {
                     Iteration = iteration - 1, // Set the constructed object's iteration before using it.
                     Phase = CrossEntropyPhase.Sampling, // Set the constructed object's phase before using it.
@@ -197,7 +197,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                          gaussian.Next(context.Random)); // Use this value as a factor in the product.
                 } // Finish the current indexed update before advancing coordinate.
 
-                searchSpace.Clamp(
+                searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
                     sample.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double objective = // Keep the candidate's scalar objective for the comparison or update below.
@@ -205,7 +205,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                         sample, // Supply sample as input 1 to Evaluate.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                RequireFinite(
+                RequireFinite( // Enforce the constraint checked by RequireFinite before using the value below.
                     objective); // Pass the objective value to RequireFinite.
 
                 objectiveValues[sampleIndex] = // Write the indexed entry from the objective coordinates into its indexed slot.
@@ -217,7 +217,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                         iterationBest.Value)) // Use iterationBest's value as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     iterationBest = // Set the iteration best for later work on this path.
-                        objective;
+                        objective; // Use this value for the iteration best update.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision partialStop = // Keep the partial stop local to the operation that uses it below.
@@ -314,7 +314,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     iteration); // Pass the current iteration index to ResolveDynamicStandardDeviationSmoothing.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                state with
+                state with // Produce the next snapshot by overriding selected fields of the current state.
                 {
                     Phase = CrossEntropyPhase.DistributionUpdate, // Set the constructed object's phase before using it.
                     DynamicStandardDeviationSmoothing = betaT, // Set the constructed object's dynamic standard deviation smoothing before using it.
@@ -355,7 +355,7 @@ public sealed class ContinuousCrossEntropyOptimizer :
                     standardDeviation); // Supply standardDeviation as input 1 to GetSigmaRange.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new ContinuousCrossEntropyState(
+                new ContinuousCrossEntropyState( // Use this value for the state update.
                     Iteration: iteration, // Capture the current iteration index in the state snapshot.
                     Phase: CrossEntropyPhase.CompletedIteration, // Set the phase input explicitly for ContinuousCrossEntropyState.
                     SampleCount: sampleCount, // Set the sample count input explicitly for ContinuousCrossEntropyState.
@@ -554,15 +554,15 @@ public sealed class ContinuousCrossEntropyOptimizer :
     { // Prepare the local state needed to produce the result of CompareFitness.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
         } // Keep the improvement update within the successful comparison branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
         } // Keep the improvement update within the successful comparison branch.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareFitness after resolving its result or failure path.
 
     private static void RequireFinite(
@@ -577,8 +577,8 @@ public sealed class ContinuousCrossEntropyOptimizer :
 
     private sealed class GaussianSampler
     { // Keep the implementation and owned state for GaussianSampler within this type.
-        private bool _hasSpare;
-        private double _spare;
+        private bool _hasSpare; // Keep the has spare as state owned by this type.
+        private double _spare; // Keep the spare as state owned by this type.
 
         public double Next(
             IRandomSource random) // Use the supplied random stream so this operation participates in the caller's stochastic sequence.

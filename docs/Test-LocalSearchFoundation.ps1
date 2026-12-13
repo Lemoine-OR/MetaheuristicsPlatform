@@ -35,9 +35,9 @@ $version = Get-Content (Join-Path $Root "version.json") -Raw | ConvertFrom-Json 
 $match = [System.Text.RegularExpressions.Regex]::Match([string]$version.version, '^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)') # Set the match for the operations that follow.
 if (-not $match.Success) { throw "Local Search core: unsupported repository version." }
 $repoVersion = [System.Version]::new( # Set the repo version for the operations that follow.
-    [int]$match.Groups['major'].Value,
-    [int]$match.Groups['minor'].Value,
-    [int]$match.Groups['patch'].Value)
+    [int]$match.Groups['major'].Value, # Pass this argument to new as part of the current transformation.
+    [int]$match.Groups['minor'].Value, # Pass this argument to new as part of the current transformation.
+    [int]$match.Groups['patch'].Value) # Pass this argument to new as part of the current transformation.
 if ($repoVersion -lt [System.Version]::new(0, 23, 0)) { # Check the stated validation precondition.
     throw "Local Search core: requires repository version 0.23.0 or later." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
@@ -55,14 +55,14 @@ if (-not $parameters.Contains("LocalSearchParameters")) { # Check that this sour
 
 $engine = Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Neighborhood\MoveLocalSearchProcedure.cs" # Set the engine for the operations that follow.
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "IEnumeratedNeighborhood",
-    "IReversibleMoveOperator",
-    "LocalSearchSelectionPolicy.FirstImprovement",
-    "RegisterExternalProbeEvaluation",
-    "PromoteOwnedExternalProbeSnapshot",
-    "TryEvaluateCandidateObjective",
-    "CaptureUndo",
-    "ThrowIfCancellationRequested"
+    "IEnumeratedNeighborhood", # Keep this text entry in the order expected by its consumer.
+    "IReversibleMoveOperator", # Keep this text entry in the order expected by its consumer.
+    "LocalSearchSelectionPolicy.FirstImprovement", # Keep this text entry in the order expected by its consumer.
+    "RegisterExternalProbeEvaluation", # Keep this text entry in the order expected by its consumer.
+    "PromoteOwnedExternalProbeSnapshot", # Keep this text entry in the order expected by its consumer.
+    "TryEvaluateCandidateObjective", # Keep this text entry in the order expected by its consumer.
+    "CaptureUndo", # Keep this text entry in the order expected by its consumer.
+    "ThrowIfCancellationRequested" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $engine.Contains($marker)) { throw "Local Search core: move engine missing '$marker'." }
 } # Finish checking this marker before advancing the required list.
@@ -137,8 +137,8 @@ $factCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\[Fact\]')
 if ($factCount -lt 13) { throw "Local Search core: expected at least 13 focused tests; found $factCount." }
 $optimizeCount = [System.Text.RegularExpressions.Regex]::Matches($tests, '\.Optimize\(').Count # Record the optimize count for later validation or reporting.
 $tokenCount = [System.Text.RegularExpressions.Regex]::Matches( # Keep the count for the later report or validation condition.
-    $tests,
-    'cancellationToken:\s*TestContext\.Current\.CancellationToken').Count
+    $tests, # Pass this argument to Matches as part of the current transformation.
+    'cancellationToken:\s*TestContext\.Current\.CancellationToken').Count # Pass this argument to Matches as part of the current transformation.
 if ($optimizeCount -ne $tokenCount) { # Check the stated validation precondition.
     throw "Local Search core: every Optimize call must pass the xUnit cancellation token. Optimize=$optimizeCount token=$tokenCount." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.

@@ -37,7 +37,7 @@ public static class TrajectoryStepEvaluationAccounting
         { // Keep the work that depends on this condition within the guarded path.
             TSolution snapshot = solutionCloner.Clone(currentSolution); // Keep the snapshot local to the operation that uses it below.
 
-            context.PromoteOwnedExternalProbeSnapshot(
+            context.PromoteOwnedExternalProbeSnapshot( // Perform the promote owned external probe snapshot operation before continuing with this path.
                 snapshot, // Supply snapshot as input 1 to PromoteOwnedExternalProbeSnapshot.
                 step.CandidateObjective, // Use step's candidate objective as an input to PromoteOwnedExternalProbeSnapshot.
                 evaluationIndex, // Use the current evaluation index for PromoteOwnedExternalProbeSnapshot.

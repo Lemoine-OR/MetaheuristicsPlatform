@@ -21,12 +21,12 @@ public sealed class TabuSearchHyperHeuristicParameters : IMetaheuristicParameter
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
 
         if (!double.IsFinite(LearningRate) || // Reject the invalid input or state before the remaining operation can use it.
-            LearningRate <= 0.0 ||
-            LearningRate > 1.0)
+            LearningRate <= 0.0 || // Enforce a positive learning rate no greater than one.
+            LearningRate > 1.0) // Enforce a positive learning rate no greater than one.
             throw new ArgumentOutOfRangeException(nameof(LearningRate)); // Stop this path and report the exception instead of returning a partial result.
 
         if (!double.IsFinite(Exploration) || // Reject the invalid input or state before the remaining operation can use it.
-            Exploration < 0.0)
+            Exploration < 0.0) // Reject a negative exploration coefficient.
             throw new ArgumentOutOfRangeException(nameof(Exploration)); // Stop this path and report the exception instead of returning a partial result.
 
         if (TabuTenure <= 0) throw new ArgumentOutOfRangeException(nameof(TabuTenure)); // Reject the invalid input or state before the remaining operation can use it.

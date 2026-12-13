@@ -59,18 +59,18 @@ $references = # Set the references for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\HarmonySearch\HarmonySearchReferences.cs" # Compute the value assigned to the references.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch",
-    "HarmonySearchReferences.ZouGaoWuLi2010NovelGlobal",
-    "2.0 * bestHarmony[coordinate]",
-    "worstHarmony[coordinate]",
-    "reflectedBest > upper",
-    "reflectedBest < lower",
-    "worstHarmony[coordinate] +",
-    "mutationProbability",
-    "random.NextDouble() <=",
-    "improvisedHarmony.AsSpan().CopyTo(",
-    "UnconditionallyReplacedWorstHarmony: true",
-    "MaximumNovelGlobalHarmonySearchImprovisations"
+    "MetaheuristicAlgorithmIds.NovelGlobalHarmonySearch", # Keep this text entry in the order expected by its consumer.
+    "HarmonySearchReferences.ZouGaoWuLi2010NovelGlobal", # Keep this text entry in the order expected by its consumer.
+    "2.0 * bestHarmony[coordinate]", # Keep this text entry in the order expected by its consumer.
+    "worstHarmony[coordinate]", # Keep this text entry in the order expected by its consumer.
+    "reflectedBest > upper", # Keep this text entry in the order expected by its consumer.
+    "reflectedBest < lower", # Keep this text entry in the order expected by its consumer.
+    "worstHarmony[coordinate] +", # Keep this text entry in the order expected by its consumer.
+    "mutationProbability", # Keep this text entry in the order expected by its consumer.
+    "random.NextDouble() <=", # Keep this text entry in the order expected by its consumer.
+    "improvisedHarmony.AsSpan().CopyTo(", # Keep this text entry in the order expected by its consumer.
+    "UnconditionallyReplacedWorstHarmony: true", # Keep this text entry in the order expected by its consumer.
+    "MaximumNovelGlobalHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "NGHS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -85,8 +85,8 @@ if ($parameters.Contains("HarmonyMemoryConsiderationRate") -or
 } # Continue only after the expected content has been found.
 
 foreach ($parameterMarker in @(
-    "HarmonyMemorySize { get; init; } = 5",
-    "MutationProbability { get; init; } = 0.005"
+    "HarmonyMemorySize { get; init; } = 5", # Keep this text entry in the order expected by its consumer.
+    "MutationProbability { get; init; } = 0.005" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $parameters.Contains($parameterMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "NGHS validation: canonical parameter marker '$parameterMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -94,16 +94,16 @@ foreach ($parameterMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
-    "DefaultsMatchCanonicalContinuousNghsSettings",
-    "PublicParametersExcludeHmcrParAndBandwidth",
-    "ReplacementIsUnconditionalEvenWithoutStrictImprovement",
-    "MutationProbabilityOneMutatesEveryCoordinate",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "MaximizationIsSupported",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesFiveDistinctHarmonySearchIdentities",
-    "OptimizationCallbackEvents.IterationCompleted"
+    "DefaultsMatchCanonicalContinuousNghsSettings", # Keep this text entry in the order expected by its consumer.
+    "PublicParametersExcludeHmcrParAndBandwidth", # Keep this text entry in the order expected by its consumer.
+    "ReplacementIsUnconditionalEvenWithoutStrictImprovement", # Keep this text entry in the order expected by its consumer.
+    "MutationProbabilityOneMutatesEveryCoordinate", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsSupported", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesFiveDistinctHarmonySearchIdentities", # Keep this text entry in the order expected by its consumer.
+    "OptimizationCallbackEvents.IterationCompleted" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "NGHS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -111,7 +111,7 @@ foreach ($testMarker in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 if (-not $references.Contains("10.1016/j.cie.2009.11.003") -or
-    -not $references.Contains("10.1016/j.neucom.2010.07.010")) {
+    -not $references.Contains("10.1016/j.neucom.2010.07.010")) { # Allow this alternative to satisfy the check.
 
     throw "NGHS validation: original and supporting 2010 provenance are incomplete." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
@@ -121,11 +121,11 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 foreach ($identity in @(
-    "harmony-search-geem-kim-loganathan-2001",
-    "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-    "global-best-harmony-search-omran-mahdavi-2008",
-    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-    "novel-global-harmony-search-zou-gao-wu-li-2010"
+    "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+    "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+    "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+    "novel-global-harmony-search-zou-gao-wu-li-2010" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $matches = # Set the matches for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
@@ -145,7 +145,7 @@ $nghs = # Set the nghs for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "novel-global-harmony-search-zou-gao-wu-li-2010"
+                "novel-global-harmony-search-zou-gao-wu-li-2010" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     )[0]
 
@@ -185,15 +185,15 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
     "10.1016/j.cie.2009.11.003", # Provide the recorded publication DOI for the current documentation entry.
     "10.1016/j.neucom.2010.07.010", # Provide the recorded publication DOI for the current documentation entry.
-    "unconditionally",
-    "no HMCR, PAR or BW",
-    "2x_i^{best}-x_i^{worst}"
+    "unconditionally", # Keep this text entry in the order expected by its consumer.
+    "no HMCR, PAR or BW", # Keep this text entry in the order expected by its consumer.
+    "2x_i^{best}-x_i^{worst}" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "NGHS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "NGHS validation passed: Zou-Gao-Wu-Li 2010 bounded reflected-best position update, low-probability mutation and unconditional worst-harmony replacement executable." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "NGHS validation passed: Zou-Gao-Wu-Li 2010 bounded reflected-best position update, low-probability mutation and unconditional worst-harmony replacement executable." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

@@ -13,14 +13,14 @@ public sealed class CachedEvaluationPipeline<TCandidate, TSolution, TKey> :
     IEvaluationPipeline<TCandidate, TSolution> // Provide the IEvaluationPipeline<TCandidate, TSolution> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CachedEvaluationPipeline within this type.
-    private readonly IEvaluationPipeline<TCandidate, TSolution> _inner;
-    private readonly IEvaluationCacheKeySelector<TCandidate, TKey> _keySelector;
-    private readonly IEvaluationCache<
+    private readonly IEvaluationPipeline<TCandidate, TSolution> _inner; // Keep the inner as state owned by this type.
+    private readonly IEvaluationCacheKeySelector<TCandidate, TKey> _keySelector; // Keep the key selector as state owned by this type.
+    private readonly IEvaluationCache< // Keep the cache as state owned by this type.
         TKey, // Bind IEvaluationCache's generic slot 1 to TKey.
         EvaluationCacheEntry<TCandidate, TSolution>> _cache; // Bind IEvaluationCache's generic slot 2 to EvaluationCacheEntry<TCandidate, TSolution>.
-    private readonly IEvaluationSnapshotCloner<TSolution> _solutionCloner;
-    private readonly IEvaluationSnapshotCloner<TCandidate>? _candidateCloner;
-    private readonly IEvaluationPipelineMetricsSink? _metricsSink;
+    private readonly IEvaluationSnapshotCloner<TSolution> _solutionCloner; // Keep the solution cloner as state owned by this type.
+    private readonly IEvaluationSnapshotCloner<TCandidate>? _candidateCloner; // Keep the candidate cloner as state owned by this type.
+    private readonly IEvaluationPipelineMetricsSink? _metricsSink; // Keep the metrics sink as state owned by this type.
 
     /// <summary>Wraps a pipeline with outcome caching and ownership-safe snapshots.</summary>
     /// <param name="inner">Pipeline used on a cache miss.</param>

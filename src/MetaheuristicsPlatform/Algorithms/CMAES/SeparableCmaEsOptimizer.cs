@@ -30,8 +30,8 @@ public sealed class SeparableCmaEsOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                CmaEsReferences.RosHansen2008,
-                CmaEsReferences.HansenOstermeier2001
+                CmaEsReferences.RosHansen2008, // Include this entry in the order expected by the collection's consumer.
+                CmaEsReferences.HansenOstermeier2001 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 

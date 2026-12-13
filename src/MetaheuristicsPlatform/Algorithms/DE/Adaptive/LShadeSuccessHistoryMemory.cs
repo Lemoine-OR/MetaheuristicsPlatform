@@ -14,9 +14,9 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// </remarks>
 public sealed class LShadeSuccessHistoryMemory
 { // Keep the implementation and owned state for LShadeSuccessHistoryMemory within this type.
-    private readonly double[] _differentialWeights;
-    private readonly double[] _crossoverProbabilities;
-    private readonly bool[] _terminalCrossover;
+    private readonly double[] _differentialWeights; // Keep the differential weights as state owned by this type.
+    private readonly double[] _crossoverProbabilities; // Keep the crossover probabilities as state owned by this type.
+    private readonly bool[] _terminalCrossover; // Keep the terminal crossover as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="capacity">Number of entries that the storage can hold.</param>
@@ -51,7 +51,7 @@ public sealed class LShadeSuccessHistoryMemory
                 capacity); // Supply capacity as input 1 to AllocateUninitializedArray.
 
         _terminalCrossover = // Set the terminal crossover for later work on this path.
-            new bool[capacity];
+            new bool[capacity]; // Use this value for the terminal crossover update.
 
         Array.Fill( // Initialize the selected region with a uniform value.
             _differentialWeights, // Supply _differentialWeights as input 1 to Fill.
@@ -78,7 +78,7 @@ public sealed class LShadeSuccessHistoryMemory
     public double GetDifferentialWeight( // Reads the differential weight associated with a stored index.
         int index) // Index of the entry to read.
     { // Resolve the requested value from the available inputs and state.
-        ValidateIndex(index);
+        ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
         return _differentialWeights[index];
     } // End the lookup after resolving the requested value or its failure path.
@@ -89,7 +89,7 @@ public sealed class LShadeSuccessHistoryMemory
     public bool IsCrossoverTerminal( // Checks whether a memory slot uses terminal crossover handling.
         int index) // Index of the entry to read.
     { // Prepare the local state needed to produce the result of IsCrossoverTerminal.
-        ValidateIndex(index);
+        ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
         return _terminalCrossover[index];
     } // End IsCrossoverTerminal after resolving its result or failure path.
@@ -100,7 +100,7 @@ public sealed class LShadeSuccessHistoryMemory
     public double GetCrossoverProbability( // Reads the crossover probability associated with a stored index.
         int index) // Index of the entry to read.
     { // Resolve the requested value from the available inputs and state.
-        ValidateIndex(index);
+        ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
         return _terminalCrossover[index] // Choose the caller-visible result according to the condition below.
             ? 0.0 // Use this value when the preceding condition holds.
@@ -113,7 +113,7 @@ public sealed class LShadeSuccessHistoryMemory
         _terminalCrossover[Position] = // Store this step's value in the selected entry of _terminalCrossover.
             true;
 
-        Advance();
+        Advance(); // Perform the advance operation before continuing with this path.
     } // Finish the update before the next search step observes the resulting state.
 
     /// <summary>Stores the successful-parameter means in history and advances the write position.</summary>
@@ -125,7 +125,7 @@ public sealed class LShadeSuccessHistoryMemory
     { // Keep the intermediate state for Update local to this update.
         if (_terminalCrossover[Position])
         { // Keep the work that depends on this condition within the guarded path.
-            Advance();
+            Advance(); // Perform the advance operation before continuing with this path.
             return; // Exit this path before performing the remaining work of the operation.
         } // Rejoin the enclosing operation after handling this condition.
 
@@ -151,12 +151,12 @@ public sealed class LShadeSuccessHistoryMemory
         _differentialWeights[Position] = // Store this step's value in the selected entry of _differentialWeights.
             weightedLehmerMeanF;
 
-        Advance();
+        Advance(); // Perform the advance operation before continuing with this path.
     } // Finish the update before the next search step observes the resulting state.
 
     private void Advance()
     { // Limit intermediate state for Advance to the current operation.
-        Position++;
+        Position++; // Advance the position after processing the current value.
 
         if (Position == Capacity) // Apply the case that requires these values to match.
         { // Keep the work that depends on this condition within the guarded path.

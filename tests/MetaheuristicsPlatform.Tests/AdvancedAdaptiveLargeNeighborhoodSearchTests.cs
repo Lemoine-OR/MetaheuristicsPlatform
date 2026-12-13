@@ -20,7 +20,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
 
         IAdaptiveLargeNeighborhoodOperatorSelectionSession session = // Keep the session local to the operation that uses it below.
             new PairCoupledSegmentedRouletteOperatorSelectionStrategy() // Use the result of CreateSession as the session for subsequent work.
-                .CreateSession(
+                .CreateSession( // Read or invoke the create session member on the value produced above.
                     2, // Use this fixed numeric input at argument 1 of CreateSession.
                     2, // Use this fixed numeric input at argument 2 of CreateSession.
                     parameters); // Use the method-specific settings when building the requested state or component.
@@ -41,7 +41,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             in first, // Pass first by read-only reference to RecordOutcome.
             20.0); // Use this fixed numeric input at argument 2 of RecordOutcome.
 
-        session.CompleteIteration(1);
+        session.CompleteIteration(1); // Perform the complete iteration operation before continuing with this path.
 
         var secondRandom = // Keep the second random local to the operation that uses it below.
             new SequenceRandomSource( // Construct the value used for second random before invoking its consumers.
@@ -98,7 +98,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
                 in selection, // Pass selection by read-only reference to RecordOutcome.
                 reward); // Supply reward as input 2 to RecordOutcome.
 
-            session.CompleteIteration(
+            session.CompleteIteration( // Perform the complete iteration operation before continuing with this path.
                 iteration); // Carry the current iteration index across the search step boundary.
         } // Finish the current indexed update before advancing iteration.
 
@@ -216,11 +216,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
             IEnumerable<int>? ints = null) // Receive the ints through the IEnumerable<int>? contract.
         { // Establish the initial state of SequenceRandomSource.
             _doubles = // Set the doubles for later work on this path.
-                new Queue<double>(
+                new Queue<double>( // Use this value for the doubles update.
                     doubles ?? Array.Empty<double>());
 
             _ints = // Set the ints for later work on this path.
-                new Queue<int>(
+                new Queue<int>( // Use this value for the ints update.
                     ints ?? Array.Empty<int>());
         } // Complete SequenceRandomSource construction after its initialization steps.
 
@@ -230,11 +230,11 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
         public int NextDoubleCalls { get; private set; } // Expose the next double calls through this member.
 
         public ulong NextUInt64() =>
-            0UL;
+            0UL; // Produce the result of NextUInt64 from this expression.
 
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            NextDoubleCalls++;
+            NextDoubleCalls++; // Advance the next double calls after processing the current value.
 
             return // Choose the caller-visible result according to the condition below.
                 _doubles.Count > 0 // Compute the value returned to the caller at this exit point.
@@ -255,7 +255,7 @@ public sealed class AdvancedAdaptiveLargeNeighborhoodSearchTests // Group the sc
 
             return
                 Math.Abs(value) % // Use the magnitude so the sign does not affect this quantity.
-                exclusiveMax;
+                exclusiveMax; // Use this divisor to determine the remainder.
         } // End NextInt32 after resolving its result or failure path.
 
         public int NextInt32( // Implement the integer draw contract used by the controlled random fixture.

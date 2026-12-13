@@ -37,7 +37,7 @@ public sealed class CaseBasedHyperHeuristicOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    CaseBasedHyperHeuristicOptimizerReferences.Primary
+                    CaseBasedHyperHeuristicOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -56,7 +56,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        HyperHeuristicToolkit.ValidateDomain(domain);
+        HyperHeuristicToolkit.ValidateDomain(domain); // Check that the supplied domain can support low-level operator selection.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             HyperHeuristicToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -90,7 +90,7 @@ public HyperHeuristicOptimizationResult Optimize( // Runs the optimizer for the 
                     best.Objective, // Use best's objective as an input to Better.
                     domain.Sense)) // Pass the configured optimization direction to Better.
                 best = // Update the best solution retained so far for the current search step.
-                    new HyperHeuristicCandidate(
+                    new HyperHeuristicCandidate( // Package candidate state and its evaluation for the hyper-heuristic.
                         current.Solution.Clone(), // Capture a copy for use independently of subsequent updates.
                         current.Objective); // Read the objective value for HyperHeuristicCandidate.
 

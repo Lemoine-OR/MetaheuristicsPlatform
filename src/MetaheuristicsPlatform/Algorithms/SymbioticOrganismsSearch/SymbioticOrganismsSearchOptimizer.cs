@@ -55,7 +55,7 @@ public sealed class SymbioticOrganismsSearchOptimizer : IMetaheuristic<double[],
         return context.Complete(StoppingDecision.Stop("MaximumSOSIterations","The configured SOS iteration limit was reached."),state); // Finalize optimization through the shared context so its accounting is retained.
     } // End the run after its result or stopping path has been resolved.
     private static int OtherIndex(int i,int n,int draw)=>draw>=i?draw+1:draw;
-    private static int BestIndex(ReadOnlySpan<double> f,OptimizationSense sense){int b=0;for(int i=1;i<f.Length;i++)if(sense.IsBetter(f[i],f[b]))b=i;return b;}
+    private static int BestIndex(ReadOnlySpan<double> f,OptimizationSense sense){int b=0;for(int i=1;i<f.Length;i++)if(sense.IsBetter(f[i],f[b]))b=i;return b;} // Locate the candidate with the best score under the requested objective direction.
     private static double[][] CreatePopulation(int n,int d){var x=new double[n][];for(int i=0;i<n;i++)x[i]=new double[d];return x;} // Construct the population consumed by the caller.
     private static void RequireFinite(double v){if(!double.IsFinite(v))throw new InvalidOperationException("SOS requires finite objective values.");}
 } // End the scope of the members that make up SymbioticOrganismsSearchOptimizer.

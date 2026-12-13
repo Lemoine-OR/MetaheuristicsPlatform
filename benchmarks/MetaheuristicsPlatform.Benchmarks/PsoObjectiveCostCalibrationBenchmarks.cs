@@ -106,19 +106,19 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
 
     [Benchmark(Baseline = true)] // Use this workload as the benchmark ratio reference.
     public OptimizationResult<double[]> CheapSequential() =>
-        Run(_cheapProblem, _sequential);
+        Run(_cheapProblem, _sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> CheapParallel() =>
-        Run(_cheapProblem, _parallel);
+        Run(_cheapProblem, _parallel); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> MediumSequential() =>
-        Run(_mediumProblem, _sequential);
+        Run(_mediumProblem, _sequential); // Execute the configured operation with the inputs provided here.
 
     [Benchmark] // Include this operation in the benchmark workload.
     public OptimizationResult<double[]> MediumParallel() =>
-        Run(_mediumProblem, _parallel);
+        Run(_mediumProblem, _parallel); // Execute the configured operation with the inputs provided here.
 
     private PsoParameters CreateParameters( // Construct the parameters consumed by the caller.
         PsoExecutionMode mode) => // Receive the mode through the PsoExecutionMode contract.
@@ -127,11 +127,11 @@ public class PsoObjectiveCostCalibrationBenchmarks // Keep the benchmark operati
             SwarmSize = SwarmSize, // Set the constructed object's swarm size before using it.
             Topology = new FullyConnectedTopology(), // Set the constructed object's topology before using it.
             InfluencePolicy = // Set the constructed object's influence policy before using it.
-                new CanonicalBestInfluencePolicy(
+                new CanonicalBestInfluencePolicy( // Use this value for the influence policy update.
                     2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                     2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
             VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                new ClercKennedyConstrictionDynamics(4.10),
+                new ClercKennedyConstrictionDynamics(4.10), // Use this value for the velocity dynamics update.
             Execution = new PsoExecutionOptions // Select the execution policy used by this test or benchmark.
             { // Supply the configuration values before the constructed object is used.
                 Mode = mode, // Select the behavior branch that this fixture is intended to exercise.

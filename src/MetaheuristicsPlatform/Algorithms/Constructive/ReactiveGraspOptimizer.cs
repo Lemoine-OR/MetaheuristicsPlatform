@@ -14,8 +14,8 @@ namespace MetaheuristicsPlatform.Algorithms.Constructive; // Keep the following 
 public sealed class ReactiveGraspOptimizer<TSolution> :
     IMetaheuristic<TSolution, ReactiveGraspParameters> // Provide the IMetaheuristic<TSolution, ReactiveGraspParameters> contract through this implementation.
 { // Keep the implementation and owned state for ReactiveGraspOptimizer within this type.
-    private readonly IGraspConstructionProcedure<TSolution> _construction;
-    private readonly ILocalSearchProcedure<TSolution> _localSearch;
+    private readonly IGraspConstructionProcedure<TSolution> _construction; // Keep the construction as state owned by this type.
+    private readonly ILocalSearchProcedure<TSolution> _localSearch; // Keep the local search as state owned by this type.
 
     /// <summary>Creates a Reactive GRASP composition.</summary>
     public ReactiveGraspOptimizer( // Creates a Reactive GRASP composition.
@@ -52,8 +52,8 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
         IsStochastic = true, // Indicate that the algorithm consumes a random stream.
         References = // Associate the descriptor with its existing scientific reference records.
         [ // Provide the following sequence in the order expected by its consumer.
-            GraspReferences.FeoResende1995,
-            GraspReferences.PraisRibeiro2000
+            GraspReferences.FeoResende1995, // Include this entry in the order expected by the collection's consumer.
+            GraspReferences.PraisRibeiro2000 // Include this entry in the order expected by the collection's consumer.
         ] // Complete the sequence before passing its elements to the next operation.
     }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -128,9 +128,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
             totalConstructionSteps += // Accumulate this contribution in the total construction steps.
-                constructionResult.ConstructionSteps;
+                constructionResult.ConstructionSteps; // Use this value for the total construction steps update.
             totalGreedyScoreEvaluations += // Accumulate this contribution in the total greedy score evaluations.
-                constructionResult.GreedyScoreEvaluations;
+                constructionResult.GreedyScoreEvaluations; // Use this value for the total greedy score evaluations update.
 
             state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
                 outerIteration - 1, // Pass the difference of these values to ReactiveGraspState.
@@ -167,9 +167,9 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
 
             fitness = localResult.Fitness; // Update the fitness data for the current search step.
             totalAcceptedLocalMoves += // Accumulate this contribution in the total accepted local moves.
-                localResult.AcceptedMoves;
+                localResult.AcceptedMoves; // Use this value for the total accepted local moves update.
 
-            if (localResult.StoppingDecision.ShouldStop)
+            if (localResult.StoppingDecision.ShouldStop) // Propagate a stop reported by local improvement to the enclosing search.
             { // Honor the current stop decision before attempting more search work.
                 state = new ReactiveGraspState( // Update the current algorithm state for the current search step.
                     outerIteration - 1, // Pass the difference of these values to ReactiveGraspState.
@@ -185,7 +185,7 @@ public sealed class ReactiveGraspOptimizer<TSolution> :
                     state); // Supply the algorithm's state snapshot for this lifecycle operation.
             } // Keep the termination handling within the positive stop branch.
 
-            controller.Observe(
+            controller.Observe( // Perform the observe operation before continuing with this path.
                 alphaIndex, // Use the current alpha index for Observe.
                 fitness); // Pass the fitness data to Observe.
 

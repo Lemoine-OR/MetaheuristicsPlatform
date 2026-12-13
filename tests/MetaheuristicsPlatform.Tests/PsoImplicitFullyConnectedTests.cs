@@ -80,16 +80,16 @@ public sealed class PsoImplicitFullyConnectedTests // Group the scenarios that e
             { // Supply the configuration values before the constructed object is used.
                 SwarmSize = 64, // Set the constructed object's swarm size before using it.
                 Topology = // Set the constructed object's topology before using it.
-                    new FullyConnectedTopology(),
+                    new FullyConnectedTopology(), // Use this value for the topology update.
                 InfluencePolicy = // Set the constructed object's influence policy before using it.
-                    new CanonicalBestInfluencePolicy(
+                    new CanonicalBestInfluencePolicy( // Use this value for the influence policy update.
                         2.05, // Supply this fixed value at argument 1 of CanonicalBestInfluencePolicy.
                         2.05), // Supply this fixed value at argument 2 of CanonicalBestInfluencePolicy.
                 VelocityDynamics = // Set the constructed object's velocity dynamics before using it.
-                    new ClercKennedyConstrictionDynamics(
+                    new ClercKennedyConstrictionDynamics( // Use this value for the velocity dynamics update.
                         4.10), // Supply this fixed value at argument 1 of ClercKennedyConstrictionDynamics.
                 Execution = // Select the execution policy used by this test or benchmark.
-                    new PsoExecutionOptions
+                    new PsoExecutionOptions // Use this value for the execution update.
                     { // Supply the configuration values before the constructed object is used.
                         Mode = mode, // Select the behavior branch that this fixture is intended to exercise.
                         MaxDegreeOfParallelism = 4, // Set the constructed object's max degree of parallelism before using it.

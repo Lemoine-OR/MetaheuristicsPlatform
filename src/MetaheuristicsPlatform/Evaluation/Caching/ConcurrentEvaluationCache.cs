@@ -12,7 +12,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
     IEvaluationCache<TKey, TValue> // Provide the IEvaluationCache<TKey, TValue> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for ConcurrentEvaluationCache within this type.
-    private readonly ConcurrentDictionary<TKey, Lazy<TValue>> _entries;
+    private readonly ConcurrentDictionary<TKey, Lazy<TValue>> _entries; // Keep the entries as state owned by this type.
 
     /// <summary>Creates an empty concurrent evaluation cache.</summary>
     /// <param name="comparer">Optional equality comparer for lookup keys. The default comparer is used when omitted.</param>
@@ -20,7 +20,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         IEqualityComparer<TKey>? comparer = null) // Optional equality comparer for lookup keys. The default comparer is used when omitted.
     { // Establish the initial state of ConcurrentEvaluationCache.
         _entries = // Set the entries for later work on this path.
-            new ConcurrentDictionary<TKey, Lazy<TValue>>(
+            new ConcurrentDictionary<TKey, Lazy<TValue>>( // Use this value for the entries update.
                 comparer ??
                 EqualityComparer<TKey>.Default); // Supply the fallback when the preferred value is unavailable.
     } // Complete ConcurrentEvaluationCache construction after its initialization steps.
@@ -43,14 +43,14 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 key, // Supply key as input 1 to TryGetValue.
                 out Lazy<TValue>? lazy)) // Receive the lazy produced by TryGetValue in this scope.
         { // Use the lookup result only on the path that found a stored value.
-            try
+            try // Run the operation under its associated recovery or cleanup policy.
             { // Enter the operation covered by the following error handling.
                 value = lazy.Value; // Set the value for later work on this path.
                 return true; // Report that the attempted operation succeeded.
             } // Leave the protected operation before applying its handlers.
-            catch
+            catch // Handle only the failure accepted by this exception clause.
             { // Enter the recovery path for the handled failure.
-                RemoveIfCurrent(
+                RemoveIfCurrent( // Perform the remove if current operation before continuing with this path.
                     key, // Supply key as input 1 to RemoveIfCurrent.
                     lazy); // Supply lazy as input 2 to RemoveIfCurrent.
 
@@ -121,13 +121,13 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
         TKey key, // Receive the key through the TKey contract.
         Lazy<TValue> lazy) // Receive the lazy through the Lazy<TValue> contract.
     { // Resolve the requested value from the available inputs and state.
-        try
+        try // Run the operation under its associated recovery or cleanup policy.
         { // Enter the operation covered by the following error handling.
             return lazy.Value; // Expose the resulting value to the caller.
         } // Leave the protected operation before applying its handlers.
-        catch
+        catch // Handle only the failure accepted by this exception clause.
         { // Enter the recovery path for the handled failure.
-            RemoveIfCurrent(
+            RemoveIfCurrent( // Perform the remove if current operation before continuing with this path.
                 key, // Supply key as input 1 to RemoveIfCurrent.
                 lazy); // Supply lazy as input 2 to RemoveIfCurrent.
 
@@ -147,7 +147,7 @@ public sealed class ConcurrentEvaluationCache<TKey, TValue> :
                 current, // Pass the incumbent solution to ReferenceEquals.
                 lazy)) // Supply lazy as input 2 to ReferenceEquals.
         { // Keep the work that depends on this condition within the guarded path.
-            _entries.TryRemove(
+            _entries.TryRemove( // Perform the try remove operation before continuing with this path.
                 key, // Supply key as input 1 to TryRemove.
                 out _); // Supply _ as input 2 to TryRemove.
         } // Rejoin the enclosing operation after handling this condition.

@@ -13,7 +13,7 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateContext( // Compute the context carrying run state and services once for the operations that follow.
             OptimizationSense.Minimize, // Treat lower objective values as preferable.
-            new[] { 5.0, 2.0, 7.0 });
+            new[] { 5.0, 2.0, 7.0 }); // Supply the ordered entries as one input to the enclosing operation.
 
         int selected = // Keep the selected local to the operation that uses it below.
             BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
@@ -28,7 +28,7 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
     { // Set up the input and exercise the contract under test.
         PsoSocialContext context = CreateContext( // Compute the context carrying run state and services once for the operations that follow.
             OptimizationSense.Maximize, // Treat higher objective values as preferable.
-            new[] { 5.0, 2.0, 7.0 });
+            new[] { 5.0, 2.0, 7.0 }); // Supply the ordered entries as one input to the enclosing operation.
 
         int selected = // Keep the selected local to the operation that uses it below.
             BestNeighborhoodGuideSelector.Select( // Compute selected from the inputs supplied in the following call.
@@ -44,16 +44,16 @@ public sealed class BestNeighborhoodGuideSelectorTests // Group the scenarios th
     { // Assemble the fixture supplied by CreateContext.
         double[][] positions = // Keep the positions local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0 },
-            new[] { 1.0 },
-            new[] { 2.0 }
+            new[] { 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 1.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 2.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         double[][] personalBest = // Keep the personal best local to the operation that uses it below.
         { // Initialize array storage in representation order.
-            new[] { 0.0 },
-            new[] { 1.0 },
-            new[] { 2.0 }
+            new[] { 0.0 }, // Set entry 0 in the ordered data supplied by this initializer.
+            new[] { 1.0 }, // Set entry 1 in the ordered data supplied by this initializer.
+            new[] { 2.0 } // Set entry 2 in the ordered data supplied by this initializer.
         }; // Complete the ordered fixture data before the next operation.
 
         var topology = // Keep the topology local to the operation that uses it below.

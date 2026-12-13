@@ -29,11 +29,11 @@ public sealed class ComprehensiveLearningPsoParameters : IMetaheuristicParameter
     { // Check the preconditions handled by Validate.
         if (SwarmSize < 3) throw new ArgumentOutOfRangeException(nameof(SwarmSize)); // Reject the invalid input or state before the remaining operation can use it.
         if (MaximumIterations <= 0) throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Reject the invalid input or state before the remaining operation can use it.
-        RequirePositive(InitialInertiaWeight, nameof(InitialInertiaWeight));
-        RequirePositive(FinalInertiaWeight, nameof(FinalInertiaWeight));
-        RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient));
+        RequirePositive(InitialInertiaWeight, nameof(InitialInertiaWeight)); // Enforce the constraint checked by RequirePositive before using the value below.
+        RequirePositive(FinalInertiaWeight, nameof(FinalInertiaWeight)); // Enforce the constraint checked by RequirePositive before using the value below.
+        RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient)); // Enforce the constraint checked by RequirePositive before using the value below.
         if (RefreshingGap <= 0) throw new ArgumentOutOfRangeException(nameof(RefreshingGap)); // Reject the invalid input or state before the remaining operation can use it.
-        RequirePositive(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction));
+        RequirePositive(InitialVelocityRangeFraction, nameof(InitialVelocityRangeFraction)); // Enforce the constraint checked by RequirePositive before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)

@@ -7,13 +7,13 @@ namespace MetaheuristicsPlatform.Algorithms.AntColony; // Keep the following typ
 internal sealed class AntSystemPheromoneMemory<TKey>
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for AntSystemPheromoneMemory within this type.
-    private readonly Dictionary<TKey, Entry> _entries;
-    private readonly double _initialPheromone;
-    private readonly double _retention;
-    private readonly double _minimum;
-    private readonly double _maximum;
+    private readonly Dictionary<TKey, Entry> _entries; // Keep the entries as state owned by this type.
+    private readonly double _initialPheromone; // Keep the initial pheromone as state owned by this type.
+    private readonly double _retention; // Keep the retention as state owned by this type.
+    private readonly double _minimum; // Keep the minimum as state owned by this type.
+    private readonly double _maximum; // Keep the maximum as state owned by this type.
 
-    private int _evaporationRounds;
+    private int _evaporationRounds; // Keep the evaporation rounds as state owned by this type.
 
     public AntSystemPheromoneMemory(
         double initialPheromone, // Receive the initial pheromone through the double contract.
@@ -78,7 +78,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     } // End the lookup after resolving the requested value or its failure path.
 
     public void Evaporate() =>
-        _evaporationRounds++;
+        _evaporationRounds++; // Produce the result of Evaporate from this expression.
 
     public void Deposit(TKey key, double amount)
     { // Limit intermediate state for Deposit to the current operation.
@@ -88,7 +88,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
         } // Keep the validation failure inside the guard condition.
 
         double current = Get(key); // Compute the incumbent solution once for the operations that follow.
-        Set(key, current + amount);
+        Set(key, current + amount); // Perform the set operation before continuing with this path.
     } // Return control to the caller after Deposit completes.
 
     public void Set(TKey key, double value)
@@ -139,7 +139,7 @@ internal sealed class AntSystemPheromoneMemory<TKey>
     } // End Decay after resolving its result or failure path.
 
     private double Bound(double value) =>
-        Clamp(
+        Clamp( // Produce the result of Bound from this expression.
             Math.Max(double.Epsilon, value), // Project this proposed value into the permitted interval.
             _minimum, // Supply the smallest value admitted by the projection.
             _maximum); // Supply the largest value admitted by the projection.

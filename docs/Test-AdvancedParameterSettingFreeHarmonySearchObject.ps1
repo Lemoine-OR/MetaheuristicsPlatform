@@ -36,31 +36,31 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "10.0 -",
-    "lossMean - TargetObjective",
-    "lossStart -",
-    "5.0 / Math.Log(dimension)",
-    "GetPitchAdjustmentRate(",
-    "GetAdaptiveBandwidthFraction(",
-    "candidate >= 0.0001",
-    "previousBlockMean -",
-    "currentBlockMean",
-    "0.1;",
-    "problem.Sense !=",
-    "OptimizationSense.Minimize",
-    "searchSpace.Clamp(",
-    "AdvancedParameterSettingFreeHarmonySearchObjectTarget"
+    "10.0 -", # Keep this text entry in the order expected by its consumer.
+    "lossMean - TargetObjective", # Keep this text entry in the order expected by its consumer.
+    "lossStart -", # Keep this text entry in the order expected by its consumer.
+    "5.0 / Math.Log(dimension)", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentRate(", # Keep this text entry in the order expected by its consumer.
+    "GetAdaptiveBandwidthFraction(", # Keep this text entry in the order expected by its consumer.
+    "candidate >= 0.0001", # Keep this text entry in the order expected by its consumer.
+    "previousBlockMean -", # Keep this text entry in the order expected by its consumer.
+    "currentBlockMean", # Keep this text entry in the order expected by its consumer.
+    "0.1;", # Keep this text entry in the order expected by its consumer.
+    "problem.Sense !=", # Keep this text entry in the order expected by its consumer.
+    "OptimizationSense.Minimize", # Keep this text entry in the order expected by its consumer.
+    "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
+    "AdvancedParameterSettingFreeHarmonySearchObjectTarget" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "Object APSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($forbidden in @(
-    "operationTypeMemory",
-    "ParameterSettingFreeHarmonySearchOperationType",
-    "10.0 * improvisation /"
+    "operationTypeMemory", # Keep this text entry in the order expected by its consumer.
+    "ParameterSettingFreeHarmonySearchOperationType", # Keep this text entry in the order expected by its consumer.
+    "10.0 * improvisation /" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($optimizer.Contains($forbidden) -or
         $parameters.Contains($forbidden)) { # Look for the expected text or key in the selected input.
@@ -69,15 +69,15 @@ foreach ($forbidden in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
-    "PublishedObjectHmcrEquationIsMatched",
-    "PublishedParEquationIsMatched",
-    "EquationNineUsesImprovementBranchAtThreshold",
-    "EquationNineUsesFallbackWhenImprovementIsTooSmall",
-    "OneDimensionUsesDocumentedRightHandLimit",
-    "MaximizationIsRejectedBecausePublishedEquationIsForMinimum",
-    "TargetCanStopDuringInitialization",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesEightDistinctHarmonySearchIdentities"
+    "PublishedObjectHmcrEquationIsMatched", # Keep this text entry in the order expected by its consumer.
+    "PublishedParEquationIsMatched", # Keep this text entry in the order expected by its consumer.
+    "EquationNineUsesImprovementBranchAtThreshold", # Keep this text entry in the order expected by its consumer.
+    "EquationNineUsesFallbackWhenImprovementIsTooSmall", # Keep this text entry in the order expected by its consumer.
+    "OneDimensionUsesDocumentedRightHandLimit", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsRejectedBecausePublishedEquationIsForMinimum", # Keep this text entry in the order expected by its consumer.
+    "TargetCanStopDuringInitialization", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesEightDistinctHarmonySearchIdentities" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Object APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -86,14 +86,14 @@ foreach ($testMarker in @(
 
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
 $ids = @( # Set the ids for the operations that follow.
-    "harmony-search-geem-kim-loganathan-2001",
-    "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-    "global-best-harmony-search-omran-mahdavi-2008",
-    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-    "novel-global-harmony-search-zou-gao-wu-li-2010",
-    "parameter-setting-free-harmony-search-geem-sim-2010",
-    "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020",
-    "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020"
+    "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+    "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+    "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+    "novel-global-harmony-search-zou-gao-wu-li-2010", # Keep this text entry in the order expected by its consumer.
+    "parameter-setting-free-harmony-search-geem-sim-2010", # Keep this text entry in the order expected by its consumer.
+    "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020", # Keep this text entry in the order expected by its consumer.
+    "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
@@ -107,7 +107,7 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
 $entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms | Where-Object { # Compute the value assigned to the entry.
         [string]$_.id -eq
-            "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020"
+            "advanced-parameter-setting-free-harmony-search-object-jeong-park-geem-sim-2020" # Use this comparison value for the selection.
     })[0]
 
 if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validation precondition.
@@ -115,18 +115,18 @@ if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validatio
 } # Continue only if this validation guard passes.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "Equation (7)",
-    "Equation (8)",
-    "Equation (9)",
-    "minimization-only",
-    "Loss_{mean}",
-    "Loss_{start}",
-    "Loss_{obj}",
-    "0.0001",
-    "0.1",
-    "specific",
-    "0.1% full-range",
-    "coordinate-wise",
+    "Equation (7)", # Keep this text entry in the order expected by its consumer.
+    "Equation (8)", # Keep this text entry in the order expected by its consumer.
+    "Equation (9)", # Keep this text entry in the order expected by its consumer.
+    "minimization-only", # Keep this text entry in the order expected by its consumer.
+    "Loss_{mean}", # Keep this text entry in the order expected by its consumer.
+    "Loss_{start}", # Keep this text entry in the order expected by its consumer.
+    "Loss_{obj}", # Keep this text entry in the order expected by its consumer.
+    "0.0001", # Keep this text entry in the order expected by its consumer.
+    "0.1", # Keep this text entry in the order expected by its consumer.
+    "specific", # Keep this text entry in the order expected by its consumer.
+    "0.1% full-range", # Keep this text entry in the order expected by its consumer.
+    "coordinate-wise", # Keep this text entry in the order expected by its consumer.
     "10.3390/app10072586" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
@@ -140,6 +140,6 @@ if ($page.Contains('\\f') -or
     throw "Object APSF-HS validation: doubled Doxygen/TeX escaping detected." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Object APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (7),(8),(9), minimization target semantics and object-only adaptive bandwidth executable." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Object APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (7),(8),(9), minimization target semantics and object-only adaptive bandwidth executable." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

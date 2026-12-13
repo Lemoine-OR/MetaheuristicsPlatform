@@ -13,18 +13,18 @@ if ([string]::IsNullOrWhiteSpace($Root)) { # Choose this path based on whether t
     } # Continue only if this validation guard passes.
 
     $Root = # Resolve the root for the file operation that follows.
-        Split-Path <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> <# Separate the requested part of the path for the next file operation. #> `
-            -Parent <# Supply the parent option for this command. #> <# Supply the parent option for this command. #> `
+        Split-Path <# Separate the requested part of the path for the next file operation. #> `
+            -Parent <# Supply the parent option for this command. #> `
             $PSScriptRoot # Pass the psscript root value to this command.
 } # Complete the actions selected by whether the required text is present.
 
 $Root = # Resolve the root for the file operation that follows.
     [System.IO.Path]::GetFullPath( # Compute the value assigned to the root.
-        $Root)
+        $Root) # Pass this argument to GetFullPath as part of the current transformation.
 
 function Read-Utf8([string]$Path) { # Define the UTF-8 reader shared by this script.
     return [System.IO.File]::ReadAllText( # Return the complete decoded text to the caller.
-        $Path,
+        $Path, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 } # Return to the caller after decoding the requested file.
 
@@ -34,22 +34,22 @@ function Write-Utf8NoBomLf(
 
     $canonical = # Set the canonical for the operations that follow.
         $Text.Replace( # Compute the value assigned to the canonical.
-            "`r`n",
-            "`n")
+            "`r`n", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $canonical = # Set the canonical for the operations that follow.
         $canonical.Replace( # Compute the value assigned to the canonical.
-            "`r",
-            "`n")
+            "`r", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $encoding = # Set the encoding for the operations that follow.
         New-Object System.Text.UTF8Encoding( # Compute the value assigned to the encoding.
             $false)
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
-        $Path,
-        $canonical,
-        $encoding)
+        $Path, # Pass this argument to WriteAllText as part of the current transformation.
+        $canonical, # Pass this argument to WriteAllText as part of the current transformation.
+        $encoding) # Pass this argument to WriteAllText as part of the current transformation.
 } # Return control to the caller after Write-Utf8NoBomLf completes.
 
 function Html([string]$Text) { # Encode data before inserting it into HTML.
@@ -58,7 +58,7 @@ function Html([string]$Text) { # Encode data before inserting it into HTML.
     } # Complete the actions selected by whether the optional input is available.
 
     return [System.Net.WebUtility]::HtmlEncode( # Return the stated value or end the helper on this control path.
-        [string]$Text)
+        [string]$Text) # Pass this argument to HtmlEncode as part of the current transformation.
 } # Keep the HTML encoding local to this helper.
 
 function Shorten(
@@ -78,10 +78,10 @@ function Shorten(
 
     return ( # Return the stated value or end the helper on this control path.
         $value.Substring( # Run the TrimEnd operation using the supplied arguments.
-            0,
-            $Maximum - 3
+            0, # Pass this argument to Substring as part of the current transformation.
+            $Maximum - 3 # Pass this argument to Substring as part of the current transformation.
         ).TrimEnd() +
-        "...")
+        "...") # Add this contribution to the accumulated value or output.
 } # Return control to the caller after Shorten completes.
 
 function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary values for Algorithm-Url local to this helper.
@@ -92,11 +92,11 @@ function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary value
         "docs/pages/algorithms/" # Compute the value assigned to the prefix.
 
     if (-not $page.StartsWith(
-            $prefix,
-            [System.StringComparison]::Ordinal) -or
-        -not $page.EndsWith(
+            $prefix, # Pass this argument to StartsWith as part of the current transformation.
+            [System.StringComparison]::Ordinal) -or # Pass this argument to StartsWith as part of the current transformation.
+        -not $page.EndsWith( # Allow this alternative to satisfy the check.
             ".md", # Identify the source or generated artifact consumed by this operation.
-            [System.StringComparison]::OrdinalIgnoreCase)) {
+            [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: unexpected algorithm page path '{0}'." -f
@@ -105,18 +105,18 @@ function Algorithm-Url([object]$Algorithm) { # Keep the work and temporary value
 
     $slug = # Set the slug for the operations that follow.
         [System.IO.Path]::GetFileNameWithoutExtension( # Compute the value assigned to the slug.
-            $page)
+            $page) # Pass this argument to GetFileNameWithoutExtension as part of the current transformation.
 
     return ( # Return the stated value or end the helper on this control path.
         "https://lemoine-or.github.io/MetaheuristicsPlatform/algorithms/" +
-        $slug +
+        $slug + # Add this contribution to the accumulated value or output.
         ".html") # Identify the source or generated artifact consumed by this operation.
 } # Return control to the caller after Algorithm-Url completes.
 
 function Family-Url([string]$FamilyId) { # Keep the work and temporary values for Family-Url local to this helper.
     return ( # Return the stated value or end the helper on this control path.
         "docs/pages/families/" +
-        $FamilyId +
+        $FamilyId + # Add this contribution to the accumulated value or output.
         ".md") # Identify the source or generated artifact consumed by this operation.
 } # Return control to the caller after Family-Url completes.
 
@@ -126,17 +126,17 @@ function Add-Line(
 
     $safeText = # Retain the safe text for rendering or validation.
         [regex]::Replace( # Compute the value assigned to the safe text.
-            [string]$Text,
-            '[ \t]+$',
-            "")
+            [string]$Text, # Pass this argument to Replace as part of the current transformation.
+            '[ \t]+$', # Pass this argument to Replace as part of the current transformation.
+            "") # Pass this argument to Replace as part of the current transformation.
 
     $null = # Set the null for the operations that follow.
         $Builder.Append( # Compute the value assigned to the null.
-            $safeText)
+            $safeText) # Pass this argument to Append as part of the current transformation.
 
     $null = # Set the null for the operations that follow.
         $Builder.Append( # Compute the value assigned to the null.
-            "`n")
+            "`n") # Pass this argument to Append as part of the current transformation.
 } # Return control to the caller after Add-Line completes.
 
 function Add-TwoColumnTextRow(
@@ -147,12 +147,12 @@ function Add-TwoColumnTextRow(
     Add-Line $Builder "<tr>" # Append the selected line to the document being assembled.
     Add-Line $Builder ( # Append the selected line to the document being assembled.
         '<td width="50%" valign="top">' + # Supply this markup fragment to the generated document.
-        $Left +
+        $Left + # Add this contribution to the accumulated value or output.
         '</td>') # Supply this markup fragment to the generated document.
 
     Add-Line $Builder ( # Append the selected line to the document being assembled.
         '<td width="50%" valign="top">' + # Supply this markup fragment to the generated document.
-        $Right +
+        $Right + # Add this contribution to the accumulated value or output.
         '</td>') # Supply this markup fragment to the generated document.
 
     Add-Line $Builder "</tr>" # Append the selected line to the document being assembled.
@@ -160,38 +160,38 @@ function Add-TwoColumnTextRow(
 
 function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary values for New-AlgorithmCard local to this helper.
     $url = # Set the url for the operations that follow.
-        Algorithm-Url <# Compute the value assigned to the url. #> <# Compute the value assigned to the url. #> `
+        Algorithm-Url <# Compute the value assigned to the url. #> `
             -Algorithm $Algorithm # Supply the algorithm option for this command.
 
     $displayName = # Set the display name for the operations that follow.
         [string]$Algorithm.name # Compute the value assigned to the display name.
 
     if ([string]::Equals(
-            [string]$Algorithm.id,
-            "grasp-path-relinking",
-            [System.StringComparison]::Ordinal)) {
+            [string]$Algorithm.id, # Pass this argument to Equals as part of the current transformation.
+            "grasp-path-relinking", # Pass this argument to Equals as part of the current transformation.
+            [System.StringComparison]::Ordinal)) { # Pass this argument to Equals as part of the current transformation.
 
         $displayName = # Set the display name for the operations that follow.
             "GRASP with Path Relinking" # Compute the value assigned to the display name.
     } # Return to the common path after the condition-dependent work.
 
     $name = # Set the name for the operations that follow.
-        Html <# Compute the value assigned to the name. #> <# Compute the value assigned to the name. #> `
+        Html <# Compute the value assigned to the name. #> `
             -Text $displayName # Supply the text option for this command.
 
     $id =
-        Html <# Invoke Html with the inputs selected on this path. #> <# Invoke Html with the inputs selected on this path. #> `
+        Html <# Invoke Html with the inputs selected on this path. #> `
             -Text ([string]$Algorithm.id) # Supply the text option for this command.
 
     $class = # Set the class for the operations that follow.
-        Html <# Compute the value assigned to the class. #> <# Compute the value assigned to the class. #> `
+        Html <# Compute the value assigned to the class. #> `
             -Text ([string]$Algorithm.class) # Supply the text option for this command.
 
     $summary = # Set the summary for the operations that follow.
-        Html <# Compute the value assigned to the summary. #> <# Compute the value assigned to the summary. #> `
+        Html <# Compute the value assigned to the summary. #> `
             -Text ( # Supply the text option for this command.
-                Shorten <# Invoke Shorten with the inputs selected on this path. #> <# Invoke Shorten with the inputs selected on this path. #> `
-                    -Text ([string]$Algorithm.applicability) <# Supply the text option for this command. #> <# Supply the text option for this command. #> `
+                Shorten <# Invoke Shorten with the inputs selected on this path. #> `
+                    -Text ([string]$Algorithm.applicability) <# Supply the text option for this command. #> `
                     -Maximum 190 # Supply the maximum option for this command.
             ) # Finish assembling the assigned value before the subsequent operations use it.
 
@@ -199,35 +199,35 @@ function New-AlgorithmCard([object]$Algorithm) { # Keep the work and temporary v
         [string]$Algorithm.doi # Compute the value assigned to the doi.
 
     $encodedDoi = # Set the encoded doi for the operations that follow.
-        Html <# Compute the value assigned to the encoded doi. #> <# Compute the value assigned to the encoded doi. #> `
+        Html <# Compute the value assigned to the encoded doi. #> `
             -Text $doi # Supply the text option for this command.
 
     $factoryMode = # Set the factory mode for the operations that follow.
-        Html <# Compute the value assigned to the factory mode. #> <# Compute the value assigned to the factory mode. #> `
+        Html <# Compute the value assigned to the factory mode. #> `
             -Text ([string]$Algorithm.factoryMode) # Supply the text option for this command.
 
     return ( # Return the stated value or end the helper on this control path.
         '<td width="50%" valign="top" data-stable-id="' + # Supply this markup fragment to the generated document.
-        $id +
-        '">' +
+        $id + # Add this contribution to the accumulated value or output.
+        '">' + # Add this contribution to the accumulated value or output.
         '<a href="' + # Supply this markup fragment to the generated document.
-        $url +
-        '"><strong>' +
-        $name +
+        $url + # Add this contribution to the accumulated value or output.
+        '"><strong>' + # Add this contribution to the accumulated value or output.
+        $name + # Add this contribution to the accumulated value or output.
         '</strong></a>' + # Supply this markup fragment to the generated document.
         '<br><sub>' + # Supply this markup fragment to the generated document.
-        $summary +
+        $summary + # Add this contribution to the accumulated value or output.
         '</sub>' + # Supply this markup fragment to the generated document.
         '<br><code>' + # Supply this markup fragment to the generated document.
-        $id +
+        $id + # Add this contribution to the accumulated value or output.
         '</code>' + # Supply this markup fragment to the generated document.
         '<br><sub><code>' + # Supply this markup fragment to the generated document.
-        $class +
+        $class + # Add this contribution to the accumulated value or output.
         '</code>  |  ' + # Supply this markup fragment to the generated document.
-        $factoryMode +
-        '  |  <a href="https://doi.org/' +
-        $encodedDoi +
-        '">DOI</a></sub>' +
+        $factoryMode + # Add this contribution to the accumulated value or output.
+        '  |  <a href="https://doi.org/' + # Add this contribution to the accumulated value or output.
+        $encodedDoi + # Add this contribution to the accumulated value or output.
+        '">DOI</a></sub>' + # Add this contribution to the accumulated value or output.
         '</td>') # Supply this markup fragment to the generated document.
 } # Return control to the caller after New-AlgorithmCard completes.
 
@@ -244,7 +244,7 @@ function Add-AlgorithmTable(
         Add-Line $Builder "<tr>" # Append the selected line to the document being assembled.
 
         $left = # Set the left for the operations that follow.
-            New-AlgorithmCard <# Compute the value assigned to the left. #> <# Compute the value assigned to the left. #> `
+            New-AlgorithmCard <# Compute the value assigned to the left. #> `
                 -Algorithm $Algorithms[$index] # Supply the algorithm option for this command.
 
         Add-Line $Builder $left # Append the selected line to the document being assembled.
@@ -256,26 +256,26 @@ function Add-AlgorithmTable(
             @($Algorithms).Length) {
 
             $right = # Set the right for the operations that follow.
-                New-AlgorithmCard <# Compute the value assigned to the right. #> <# Compute the value assigned to the right. #> `
+                New-AlgorithmCard <# Compute the value assigned to the right. #> `
                     -Algorithm $Algorithms[$rightIndex] # Supply the algorithm option for this command.
 
             Add-Line $Builder $right # Append the selected line to the document being assembled.
         } # Return to the common path after the condition-dependent work.
-        else {
+        else { # Use the fallback path when none of the preceding conditions holds.
             $familyId = # Set the family id for the operations that follow.
                 [string]$Algorithms[0].category # Compute the value assigned to the family id.
 
             $familyLink = # Set the family link for the operations that follow.
-                Family-Url <# Compute the value assigned to the family link. #> <# Compute the value assigned to the family link. #> `
+                Family-Url <# Compute the value assigned to the family link. #> `
                     -FamilyId $familyId # Supply the family id option for this command.
 
             Add-Line $Builder ( # Append the selected line to the document being assembled.
                 '<td width="50%" valign="top" data-family-filler="' + # Supply this markup fragment to the generated document.
-                (Html $familyId) +
-                '">' +
+                (Html $familyId) + # Add this contribution to the accumulated value or output.
+                '">' + # Add this contribution to the accumulated value or output.
                 '<a href="' + # Supply this markup fragment to the generated document.
-                (Html $familyLink) +
-                '"><strong>Explore this family</strong></a>' +
+                (Html $familyLink) + # Add this contribution to the accumulated value or output.
+                '"><strong>Explore this family</strong></a>' + # Add this contribution to the accumulated value or output.
                 '<br><sub>Open the family documentation for additional scientific context and navigation.</sub>' + # Supply this markup fragment to the generated document.
                 '</td>') # Supply this markup fragment to the generated document.
         } # Finish the condition-dependent work before resuming the surrounding operation.
@@ -294,19 +294,19 @@ function Add-CompactLinks(
 
     foreach ($algorithm in @($Algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
         $url = # Set the url for the operations that follow.
-            Algorithm-Url <# Compute the value assigned to the url. #> <# Compute the value assigned to the url. #> `
+            Algorithm-Url <# Compute the value assigned to the url. #> `
                 -Algorithm $algorithm # Supply the algorithm option for this command.
 
         $name = # Set the name for the operations that follow.
-            Html <# Compute the value assigned to the name. #> <# Compute the value assigned to the name. #> `
+            Html <# Compute the value assigned to the name. #> `
                 -Text ([string]$algorithm.name) # Supply the text option for this command.
 
         $links += # Accumulate this contribution in the links.
             ( # Compute the value assigned to the links.
                 '<a href="' + # Supply this markup fragment to the generated document.
-                $url +
-                '">' +
-                $name +
+                $url + # Add this contribution to the accumulated value or output.
+                '">' + # Add this contribution to the accumulated value or output.
+                $name + # Add this contribution to the accumulated value or output.
                 '</a>') # Supply this markup fragment to the generated document.
     } # Complete the work for the current algorithm descriptor before moving to the next item.
 
@@ -316,15 +316,15 @@ function Add-CompactLinks(
 
 function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the work and temporary values for Get-HistoricalReadmeRequirements local to this helper.
     $docsRoot = # Resolve the docs root for the file operation that follows.
-        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-            $RepositoryRoot <# Pass the repository root value to this command. #> <# Pass the repository root value to this command. #> `
-            "docs"
+        Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+            $RepositoryRoot <# Pass the repository root value to this command. #> `
+            "docs" # Supply this input to Join-Path before the downstream operation.
 
     $testScripts = # Set the test scripts for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> <# Limit the enumerated inputs to files matching this filter. #> `
+            Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+                -LiteralPath $docsRoot <# Use this path literally so metacharacters do not change the selected input. #> `
+                -Filter "Test-*.ps1" <# Limit the enumerated inputs to files matching this filter. #> `
                 -File | # Consider only regular files in this enumeration.
             Sort-Object FullName # Make the result order deterministic for display or downstream comparison.
         ) # Finish collecting the inputs for the next operation.
@@ -341,9 +341,9 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
         $ast = # Set the ast for the operations that follow.
             [System.Management.Automation.Language.Parser]::ParseFile( # Compute the value assigned to the ast.
-                [string]$testScript.FullName,
-                [ref]$tokens,
-                [ref]$parseErrors)
+                [string]$testScript.FullName, # Pass this argument to ParseFile as part of the current transformation.
+                [ref]$tokens, # Pass this argument to ParseFile as part of the current transformation.
+                [ref]$parseErrors) # Pass this argument to ParseFile as part of the current transformation.
 
         if (@($parseErrors).Length -ne 0) { # Check the stated validation precondition.
             throw ( # Stop before proceeding with invalid or incomplete inputs.
@@ -372,7 +372,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             $node -is
                             [System.Management.Automation.Language.CommandAst])
                     },
-                    $true)
+                    $true) # Pass this argument to FindAll as part of the current transformation.
             ) # Finish collecting the inputs for the next operation.
 
         foreach ($command in $commands) { # Handle each entry in the supplied collection before moving to the next one.
@@ -385,10 +385,10 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             return ( # Return the stated value or end the helper on this control path.
                                 $node -is
                                 [System.Management.Automation.Language.StringConstantExpressionAst] -or
-                                $node -is
+                                $node -is # Allow this alternative to satisfy the check.
                                 [System.Management.Automation.Language.ExpandableStringExpressionAst])
                         },
-                        $true) |
+                        $true) | # Pass this argument to FindAll as part of the current transformation.
                     Sort-Object { # Make the result order deterministic for display or downstream comparison.
                         $_.Extent.StartOffset
                     }
@@ -399,9 +399,9 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     $stringNodes | # Pass the selected output into the pipeline ending in Where-Object.
                     Where-Object { # Keep only the entries matching the following predicate.
                         [string]::Equals( # Run the Equals operation using the supplied arguments.
-                            [string]$_.Value,
+                            [string]$_.Value, # Pass this argument to Equals as part of the current transformation.
                             "README.md", # Identify the source or generated artifact consumed by this operation.
-                            [System.StringComparison]::OrdinalIgnoreCase)
+                            [System.StringComparison]::OrdinalIgnoreCase) # Pass this argument to Equals as part of the current transformation.
                     }
                 ) # Finish collecting the inputs for the next operation.
 
@@ -426,7 +426,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                     [string]$stringNode.Value # Compute the value assigned to the value.
 
                 if ([string]::IsNullOrWhiteSpace(
-                        $value)) {
+                        $value)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
 
                     continue
                 } # Complete the actions selected by whether the required text is present.
@@ -449,7 +449,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                             $node -is
                             [System.Management.Automation.Language.HashtableAst])
                     },
-                    $true)
+                    $true) # Pass this argument to FindAll as part of the current transformation.
             ) # Finish collecting the inputs for the next operation.
 
         foreach ($hashtable in $hashtables) { # Handle each entry in the supplied collection before moving to the next one.
@@ -473,9 +473,9 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                 } # Return to the common path after the condition-dependent work.
 
                 if (-not [string]::Equals(
-                        $keyValue,
+                        $keyValue, # Pass this argument to Equals as part of the current transformation.
                         "README.md", # Identify the source or generated artifact consumed by this operation.
-                        [System.StringComparison]::OrdinalIgnoreCase)) {
+                        [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to Equals as part of the current transformation.
 
                     continue
                 } # Return to the common path after the condition-dependent work.
@@ -489,10 +489,10 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                                 return ( # Return the stated value or end the helper on this control path.
                                     $node -is
                                     [System.Management.Automation.Language.StringConstantExpressionAst] -or
-                                    $node -is
+                                    $node -is # Allow this alternative to satisfy the check.
                                     [System.Management.Automation.Language.ExpandableStringExpressionAst])
                             },
-                            $true) |
+                            $true) | # Pass this argument to FindAll as part of the current transformation.
                         Sort-Object { # Make the result order deterministic for display or downstream comparison.
                             $_.Extent.StartOffset
                         }
@@ -503,7 +503,7 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
                         [string]$stringNode.Value # Compute the value assigned to the value.
 
                     if ([string]::IsNullOrWhiteSpace(
-                            $value)) {
+                            $value)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
 
                         continue
                     } # Complete the actions selected by whether the required text is present.
@@ -521,42 +521,42 @@ function Get-HistoricalReadmeRequirements([string]$RepositoryRoot) { # Keep the 
 
 function New-ScientificComponentCard([object]$Component) { # Keep the work and temporary values for New-ScientificComponentCard local to this helper.
     $url = # Set the url for the operations that follow.
-        Html <# Compute the value assigned to the url. #> <# Compute the value assigned to the url. #> `
+        Html <# Compute the value assigned to the url. #> `
             -Text ([string]$Component.Url) # Supply the text option for this command.
 
     $title = # Set the title for the operations that follow.
-        Html <# Compute the value assigned to the title. #> <# Compute the value assigned to the title. #> `
+        Html <# Compute the value assigned to the title. #> `
             -Text ([string]$Component.Title) # Supply the text option for this command.
 
     $summary = # Set the summary for the operations that follow.
-        Html <# Compute the value assigned to the summary. #> <# Compute the value assigned to the summary. #> `
+        Html <# Compute the value assigned to the summary. #> `
             -Text ([string]$Component.Summary) # Supply the text option for this command.
 
     $code = # Set the code for the operations that follow.
-        Html <# Compute the value assigned to the code. #> <# Compute the value assigned to the code. #> `
+        Html <# Compute the value assigned to the code. #> `
             -Text ([string]$Component.Code) # Supply the text option for this command.
 
     return ( # Return the stated value or end the helper on this control path.
         '<a href="' + # Supply this markup fragment to the generated document.
-        $url +
-        '"><strong>' +
-        $title +
+        $url + # Add this contribution to the accumulated value or output.
+        '"><strong>' + # Add this contribution to the accumulated value or output.
+        $title + # Add this contribution to the accumulated value or output.
         '</strong></a>' + # Supply this markup fragment to the generated document.
         '<br><sub>' + # Supply this markup fragment to the generated document.
-        $summary +
+        $summary + # Add this contribution to the accumulated value or output.
         '</sub>' + # Supply this markup fragment to the generated document.
         '<br><code>' + # Supply this markup fragment to the generated document.
-        $code +
+        $code + # Add this contribution to the accumulated value or output.
         '</code>') # Supply this markup fragment to the generated document.
 } # Return control to the caller after New-ScientificComponentCard completes.
 
 $catalogPath = # Resolve the catalog path before reading its records.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> `
         "docs\algorithm-catalog.json" # Identify the source or generated artifact consumed by this operation.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
-    Read-Utf8 <# Compute the value assigned to the catalog. #> <# Compute the value assigned to the catalog. #> `
+    Read-Utf8 <# Compute the value assigned to the catalog. #> `
         -Path $catalogPath | # Use this path as the location for the file operation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
@@ -584,14 +584,14 @@ if (@($families).Length -ne 8) { # Check the stated validation precondition.
 
 $familyOrder = # Set the family order for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        "swarm-intelligence",
-        "evolutionary-methods",
-        "trajectory-based-methods",
-        "constructive-methods",
-        "hybrid-methods",
-        "other-metaheuristics",
-        "hyper-heuristics",
-        "matheuristics-exact-repair"
+        "swarm-intelligence", # Keep this text entry in the order expected by its consumer.
+        "evolutionary-methods", # Keep this text entry in the order expected by its consumer.
+        "trajectory-based-methods", # Keep this text entry in the order expected by its consumer.
+        "constructive-methods", # Keep this text entry in the order expected by its consumer.
+        "hybrid-methods", # Keep this text entry in the order expected by its consumer.
+        "other-metaheuristics", # Keep this text entry in the order expected by its consumer.
+        "hyper-heuristics", # Keep this text entry in the order expected by its consumer.
+        "matheuristics-exact-repair" # Keep this text entry in the order expected by its consumer.
     ) # Finish collecting the inputs for the next operation.
 
 $familyById = # Set the family by id for the operations that follow.
@@ -602,7 +602,7 @@ foreach ($family in $families) { # Process the current scientific family before 
         [string]$family.id # Compute the value assigned to the family id.
 
     if ($familyById.ContainsKey(
-            $familyId)) {
+            $familyId)) { # Pass this argument to ContainsKey as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: duplicate family ID '{0}'." -f
@@ -615,7 +615,7 @@ foreach ($family in $families) { # Process the current scientific family before 
 
 foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collection before moving to the next one.
     if (-not $familyById.ContainsKey(
-            $familyId)) {
+            $familyId)) { # Pass this argument to ContainsKey as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: required family '{0}' is missing." -f
@@ -631,13 +631,13 @@ foreach ($algorithm in $algorithms) { # Process the current algorithm descriptor
         [string]$algorithm.id # Compute the value assigned to the algorithm id.
 
     if ([string]::IsNullOrWhiteSpace(
-            $algorithmId)) {
+            $algorithmId)) { # Pass this argument to IsNullOrWhiteSpace as part of the current transformation.
 
         throw "README generator: blank stable algorithm ID." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
 
     if ($algorithmById.ContainsKey(
-            $algorithmId)) {
+            $algorithmId)) { # Pass this argument to ContainsKey as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator: duplicate stable algorithm ID '{0}'." -f
@@ -660,7 +660,7 @@ foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collec
             $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
                 [string]$_.category -eq
-                $familyId
+                $familyId # Use this comparison value for the selection.
             }
         ).Length
 
@@ -685,11 +685,11 @@ $multiobjective = # Set the multiobjective for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             ([string]$_.sourcePath).IndexOf( # Locate the marker used to anchor the next operation.
-                "/Multiobjective/",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                "/Multiobjective/", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
             ([string]$_.problem).IndexOf( # Locate the marker used to anchor the next operation.
-                "ParetoMin",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+                "ParetoMin", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -699,13 +699,13 @@ $manyObjective = # Set the many objective for the operations that follow.
         Where-Object { # Keep only the entries matching the following predicate.
             ( # Locate the marker used to anchor the next operation.
                 ([string]$_.name) +
-                " " +
-                ([string]$_.publication) +
-                " " +
-                ([string]$_.applicability)
+                " " + # Add this contribution to the accumulated value or output.
+                ([string]$_.publication) + # Add this contribution to the accumulated value or output.
+                " " + # Add this contribution to the accumulated value or output.
+                ([string]$_.applicability) # Add this contribution to the accumulated value or output.
             ).IndexOf(
-                "many-objective",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+                "many-objective", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -714,8 +714,8 @@ $constrained = # Set the constrained for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             ([string]$_.sourcePath).IndexOf( # Locate the marker used to anchor the next operation.
-                "/Constraints/",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+                "/Constraints/", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -724,14 +724,14 @@ $multimodal = # Set the multimodal for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             ([string]$_.sourcePath).IndexOf( # Locate the marker used to anchor the next operation.
-                "/Multimodal/",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                "/Multimodal/", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
             ([string]$_.applicability).IndexOf( # Locate the marker used to anchor the next operation.
-                "multimodal",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+                "multimodal", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
             ([string]$_.applicability).IndexOf( # Locate the marker used to anchor the next operation.
-                "multi-extremal",
-                [System.StringComparison]::OrdinalIgnoreCase) -ge 0
+                "multi-extremal", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::OrdinalIgnoreCase) -ge 0 # Pass this argument to IndexOf as part of the current transformation.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -740,7 +740,7 @@ $hyperHeuristics = # Set the hyper heuristics for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
-            "hyper-heuristics"
+            "hyper-heuristics" # Use this comparison value for the selection.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -749,7 +749,7 @@ $matheuristics = # Set the matheuristics for the operations that follow.
         $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
-            "matheuristics-exact-repair"
+            "matheuristics-exact-repair" # Use this comparison value for the selection.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -771,7 +771,7 @@ $direct = # Set the direct for the operations that follow.
 
 $historicalReadmeRequirements = # Set the historical readme requirements for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-HistoricalReadmeRequirements <# Invoke Get-HistoricalReadmeRequirements with the inputs selected on this path. #> <# Invoke Get-HistoricalReadmeRequirements with the inputs selected on this path. #> `
+        Get-HistoricalReadmeRequirements <# Invoke Get-HistoricalReadmeRequirements with the inputs selected on this path. #> `
             -RepositoryRoot $Root # Supply the repository root option for this command.
     ) # Finish collecting the inputs for the next operation.
 
@@ -781,7 +781,7 @@ if (@($historicalReadmeRequirements).Length -eq 0) { # Check the stated validati
 
 $knownThresholdRequirements = # Set the known threshold requirements for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        "threshold-accepting-dueck-scheuer-1990",
+        "threshold-accepting-dueck-scheuer-1990", # Keep this text entry in the order expected by its consumer.
         "components/threshold-accepting-schedules.html" # Identify the source or generated artifact consumed by this operation.
     ) # Finish collecting the inputs for the next operation.
 
@@ -791,9 +791,9 @@ foreach ($knownThresholdRequirement in $knownThresholdRequirements) { # Handle e
             $historicalReadmeRequirements | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
                 [string]::Equals( # Run the Equals operation using the supplied arguments.
-                    [string]$_,
-                    $knownThresholdRequirement,
-                    [System.StringComparison]::Ordinal)
+                    [string]$_, # Pass this argument to Equals as part of the current transformation.
+                    $knownThresholdRequirement, # Pass this argument to Equals as part of the current transformation.
+                    [System.StringComparison]::Ordinal) # Pass this argument to Equals as part of the current transformation.
             }
         ) # Finish collecting the inputs for the next operation.
 
@@ -951,31 +951,31 @@ Add-Line $builder # Separate generated documentation sections with an empty line
 Add-Line $builder 'MetaheuristicsPlatform is a scientific optimization library built around one reusable lifecycle, deterministic random-stream ownership, stable catalog IDs, explicit literature provenance and machine-checked documentation parity.' # Append the selected line to the document being assembled.
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>' # Append the selected line to the document being assembled.
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Left ( # Supply the left option for this command.
         '<strong>Scientific catalog</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($algorithms).Length +
-        ' literature-backed algorithms across ' +
-        @($families).Length +
-        ' scientific families, each with a stable ID, DOI and dedicated technical page.</sub>'
+        @($algorithms).Length + # Add this contribution to the accumulated value or output.
+        ' literature-backed algorithms across ' + # Add this contribution to the accumulated value or output.
+        @($families).Length + # Add this contribution to the accumulated value or output.
+        ' scientific families, each with a stable ID, DOI and dedicated technical page.</sub>' # Add this contribution to the accumulated value or output.
     ) `
     -Right ( # Supply the right option for this command.
         '<strong>Optimization scope</strong><br><sub>Single-objective, ' + # Supply this markup fragment to the generated document.
-        @($multiobjective).Length +
-        ' native multi-objective entries, ' +
-        @($manyObjective).Length +
-        ' explicitly many-objective entries, constrained and multimodal search.</sub>'
+        @($multiobjective).Length + # Add this contribution to the accumulated value or output.
+        ' native multi-objective entries, ' + # Add this contribution to the accumulated value or output.
+        @($manyObjective).Length + # Add this contribution to the accumulated value or output.
+        ' explicitly many-objective entries, constrained and multimodal search.</sub>' # Add this contribution to the accumulated value or output.
     ) # Finish providing the inputs to this command.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Left ( # Supply the left option for this command.
         '<strong>Reusable architecture</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($direct).Length +
-        ' directly usable identities and ' +
-        @($composed).Length +
-        ' composition-oriented identities share one generic optimization lifecycle.</sub>'
+        @($direct).Length + # Add this contribution to the accumulated value or output.
+        ' directly usable identities and ' + # Add this contribution to the accumulated value or output.
+        @($composed).Length + # Add this contribution to the accumulated value or output.
+        ' composition-oriented identities share one generic optimization lifecycle.</sub>' # Add this contribution to the accumulated value or output.
     ) `
     -Right ( # Supply the right option for this command.
         '<strong>Reference-grade reproducibility</strong><br><sub>Stable v1 API, deterministic seed ownership, provenance records, versioned releases, canonical hashes and validated scientific documentation.</sub>' # Supply this markup fragment to the generated document.
@@ -985,62 +985,62 @@ Add-Line $builder '</table>' # Append the selected line to the document being as
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder ( # Append the selected line to the document being assembled.
     '<p align="center"><strong>' + # Supply this markup fragment to the generated document.
-    @($algorithms).Length +
-    ' public algorithms  |  ' +
-    [string]$familyCounts["swarm-intelligence"] +
-    ' swarm methods  |  ' +
-    [string]$familyCounts["evolutionary-methods"] +
-    ' evolutionary methods  |  ' +
-    [string]$familyCounts["trajectory-based-methods"] +
-    ' trajectory methods  |  ' +
-    @($families).Length +
-    ' scientific families</strong></p>')
+    @($algorithms).Length + # Add this contribution to the accumulated value or output.
+    ' public algorithms  |  ' + # Add this contribution to the accumulated value or output.
+    [string]$familyCounts["swarm-intelligence"] + # Add this contribution to the accumulated value or output.
+    ' swarm methods  |  ' + # Add this contribution to the accumulated value or output.
+    [string]$familyCounts["evolutionary-methods"] + # Add this contribution to the accumulated value or output.
+    ' evolutionary methods  |  ' + # Add this contribution to the accumulated value or output.
+    [string]$familyCounts["trajectory-based-methods"] + # Add this contribution to the accumulated value or output.
+    ' trajectory methods  |  ' + # Add this contribution to the accumulated value or output.
+    @($families).Length + # Add this contribution to the accumulated value or output.
+    ' scientific families</strong></p>') # Add this contribution to the accumulated value or output.
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '## Optimization capabilities' # Append the selected line to the document being assembled.
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>' # Append the selected line to the document being assembled.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Left ( # Supply the left option for this command.
         '<strong>Single-objective optimization</strong><br><sub>Trajectory, population, constructive, hybrid and solver-assisted methods for minimization or maximization under the platform objective-sense contract.</sub>' # Supply this markup fragment to the generated document.
     ) `
     -Right ( # Supply the right option for this command.
         '<strong>Multi-objective and Pareto optimization</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($multiobjective).Length +
-        ' catalog entries including NSGA-II, PAES, PESA-II, IBEA, MOEA/D, MOPSO, SMPSO, SPEA/SPEA2 and MO-CMA-ES.</sub>'
+        @($multiobjective).Length + # Add this contribution to the accumulated value or output.
+        ' catalog entries including NSGA-II, PAES, PESA-II, IBEA, MOEA/D, MOPSO, SMPSO, SPEA/SPEA2 and MO-CMA-ES.</sub>' # Add this contribution to the accumulated value or output.
     ) # Finish providing the inputs to this command.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Left ( # Supply the left option for this command.
         '<strong>Many-objective optimization</strong><br><sub>Reference directions, vectors, decomposition, indicators, grids, angles and knee-point pressure through NSGA-III, RVEA, GrEA, HypE, MOEA/DD, Theta-DEA, KnEA, VaEA and Two_Arch2.</sub>' # Supply this markup fragment to the generated document.
     ) `
     -Right ( # Supply the right option for this command.
         '<strong>Constraint handling</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($constrained).Length +
-        ' dedicated constrained-optimization identities: feasibility rules, stochastic ranking, dominance, penalties, epsilon constraints, repair/mapping and ensembles.</sub>'
+        @($constrained).Length + # Add this contribution to the accumulated value or output.
+        ' dedicated constrained-optimization identities: feasibility rules, stochastic ranking, dominance, penalties, epsilon constraints, repair/mapping and ensembles.</sub>' # Add this contribution to the accumulated value or output.
     ) # Finish providing the inputs to this command.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Left ( # Supply the left option for this command.
         '<strong>Multimodal and niching optimization</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($multimodal).Length +
-        ' catalog entries expose clearing, species conservation, crowding, neighborhood mutation, niching PSO, multimodal CMA-ES/restarts and related mechanisms.</sub>'
+        @($multimodal).Length + # Add this contribution to the accumulated value or output.
+        ' catalog entries expose clearing, species conservation, crowding, neighborhood mutation, niching PSO, multimodal CMA-ES/restarts and related mechanisms.</sub>' # Add this contribution to the accumulated value or output.
     ) `
     -Right ( # Supply the right option for this command.
         '<strong>Hyper-heuristics and algorithm selection</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($hyperHeuristics).Length +
-        ' methods for cross-domain heuristic selection, adaptive operator selection, bandits, choice functions, reinforcement learning and adaptive acceptance.</sub>'
+        @($hyperHeuristics).Length + # Add this contribution to the accumulated value or output.
+        ' methods for cross-domain heuristic selection, adaptive operator selection, bandits, choice functions, reinforcement learning and adaptive acceptance.</sub>' # Add this contribution to the accumulated value or output.
     ) # Finish providing the inputs to this command.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Left ( # Supply the left option for this command.
         '<strong>Matheuristics and exact repair</strong><br><sub>' + # Supply this markup fragment to the generated document.
-        @($matheuristics).Length +
-        ' solver-assisted methods including Local Branching, RINS, Feasibility Pump, DINS, Kernel Search, MIP-ALNS, RENS, Proximity Search, CMSA and Kernel Pump.</sub>'
+        @($matheuristics).Length + # Add this contribution to the accumulated value or output.
+        ' solver-assisted methods including Local Branching, RINS, Feasibility Pump, DINS, Kernel Search, MIP-ALNS, RENS, Proximity Search, CMSA and Kernel Pump.</sub>' # Add this contribution to the accumulated value or output.
     ) `
     -Right ( # Supply the right option for this command.
         '<strong>Generic and composable search</strong><br><sub>Neighborhoods, move/undo contracts, local-search procedures, destroy/repair operators, construction engines, decoders and exact-repair backends are reusable across domains.</sub>' # Supply this markup fragment to the generated document.
@@ -1059,7 +1059,7 @@ $moLeft = # Set the mo left for the operations that follow.
         $multiobjective | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
-            "evolutionary-methods"
+            "evolutionary-methods" # Use this comparison value for the selection.
         }
     ) # Finish collecting the inputs for the next operation.
 
@@ -1068,19 +1068,19 @@ $moRight = # Set the mo right for the operations that follow.
         $multiobjective | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             [string]$_.category -eq
-            "swarm-intelligence"
+            "swarm-intelligence" # Use this comparison value for the selection.
         }
     ) # Finish collecting the inputs for the next operation.
 
 Add-Line $builder '<tr>' # Append the selected line to the document being assembled.
 Add-Line $builder '<td width="50%" valign="top"><strong>Evolutionary / decomposition / indicator methods</strong><br><sub>' # Append the selected line to the document being assembled.
-Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Algorithms $moLeft # Supply the algorithms option for this command.
 Add-Line $builder '</sub></td>' # Append the selected line to the document being assembled.
 Add-Line $builder '<td width="50%" valign="top"><strong>Multi-objective swarm methods</strong><br><sub>' # Append the selected line to the document being assembled.
-Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Algorithms $moRight # Supply the algorithms option for this command.
 Add-Line $builder '</sub></td>' # Append the selected line to the document being assembled.
 Add-Line $builder '</tr>' # Append the selected line to the document being assembled.
@@ -1091,13 +1091,13 @@ Add-Line $builder # Separate generated documentation sections with an empty line
 Add-Line $builder '<table>' # Append the selected line to the document being assembled.
 Add-Line $builder '<tr>' # Append the selected line to the document being assembled.
 Add-Line $builder '<td width="50%" valign="top"><strong>Constraint handling</strong><br><sub>' # Append the selected line to the document being assembled.
-Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Algorithms $constrained # Supply the algorithms option for this command.
 Add-Line $builder '</sub></td>' # Append the selected line to the document being assembled.
 Add-Line $builder '<td width="50%" valign="top"><strong>Multimodal and niching</strong><br><sub>' # Append the selected line to the document being assembled.
-Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Algorithms $multimodal # Supply the algorithms option for this command.
 Add-Line $builder '</sub></td>' # Append the selected line to the document being assembled.
 Add-Line $builder '</tr>' # Append the selected line to the document being assembled.
@@ -1108,13 +1108,13 @@ Add-Line $builder # Separate generated documentation sections with an empty line
 Add-Line $builder '<table>' # Append the selected line to the document being assembled.
 Add-Line $builder '<tr>' # Append the selected line to the document being assembled.
 Add-Line $builder '<td width="50%" valign="top"><strong>Hyper-heuristics / adaptive operator selection</strong><br><sub>' # Append the selected line to the document being assembled.
-Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Algorithms $hyperHeuristics # Supply the algorithms option for this command.
 Add-Line $builder '</sub></td>' # Append the selected line to the document being assembled.
 Add-Line $builder '<td width="50%" valign="top"><strong>Matheuristics / mathematical-programming integration</strong><br><sub>' # Append the selected line to the document being assembled.
-Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+Add-CompactLinks <# Invoke Add-CompactLinks with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
     -Algorithms $matheuristics # Supply the algorithms option for this command.
 Add-Line $builder '</sub></td>' # Append the selected line to the document being assembled.
 Add-Line $builder '</tr>' # Append the selected line to the document being assembled.
@@ -1144,31 +1144,31 @@ for ($index = 0; # Set the index for the operations that follow.
 
     $left = # Set the left for the operations that follow.
         '<a href="' + # Compute the value assigned to the left.
-        (Family-Url $leftId) +
-        '"><strong>' +
-        (Html ([string]$leftFamily.name)) +
+        (Family-Url $leftId) + # Add this contribution to the accumulated value or output.
+        '"><strong>' + # Add this contribution to the accumulated value or output.
+        (Html ([string]$leftFamily.name)) + # Add this contribution to the accumulated value or output.
         '</strong></a>' + # Supply this markup fragment to the generated document.
         '<br><sub><strong>' + # Supply this markup fragment to the generated document.
-        [string]$familyCounts[$leftId] +
-        ' algorithms.</strong> ' +
-        (Html ([string]$leftFamily.description)) +
+        [string]$familyCounts[$leftId] + # Add this contribution to the accumulated value or output.
+        ' algorithms.</strong> ' + # Add this contribution to the accumulated value or output.
+        (Html ([string]$leftFamily.description)) + # Add this contribution to the accumulated value or output.
         '</sub>' # Supply this markup fragment to the generated document.
 
     $right = # Set the right for the operations that follow.
         '<a href="' + # Compute the value assigned to the right.
-        (Family-Url $rightId) +
-        '"><strong>' +
-        (Html ([string]$rightFamily.name)) +
+        (Family-Url $rightId) + # Add this contribution to the accumulated value or output.
+        '"><strong>' + # Add this contribution to the accumulated value or output.
+        (Html ([string]$rightFamily.name)) + # Add this contribution to the accumulated value or output.
         '</strong></a>' + # Supply this markup fragment to the generated document.
         '<br><sub><strong>' + # Supply this markup fragment to the generated document.
-        [string]$familyCounts[$rightId] +
-        ' algorithms.</strong> ' +
-        (Html ([string]$rightFamily.description)) +
+        [string]$familyCounts[$rightId] + # Add this contribution to the accumulated value or output.
+        ' algorithms.</strong> ' + # Add this contribution to the accumulated value or output.
+        (Html ([string]$rightFamily.description)) + # Add this contribution to the accumulated value or output.
         '</sub>' # Supply this markup fragment to the generated document.
 
-    Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-        -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
-        -Left $left <# Supply the left option for this command. #> <# Supply the left option for this command. #> `
+    Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+        -Builder $builder <# Supply the builder option for this command. #> `
+        -Left $left <# Supply the left option for this command. #> `
         -Right $right # Supply the right option for this command.
 }
 
@@ -1178,14 +1178,14 @@ Add-Line $builder '## Why MetaheuristicsPlatform?' # Append the selected line to
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<table>' # Append the selected line to the document being assembled.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
-    -Left '<strong>Scientific fidelity</strong><br><sub>Named algorithms are separated by literature identity; DOI, assumptions, equations, applicability, convergence statements and platform adaptations are documented explicitly.</sub>' <# Supply the left option for this command. #> <# Supply the left option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
+    -Left '<strong>Scientific fidelity</strong><br><sub>Named algorithms are separated by literature identity; DOI, assumptions, equations, applicability, convergence statements and platform adaptations are documented explicitly.</sub>' <# Supply the left option for this command. #> `
     -Right '<strong>High-performance implementation</strong><br><sub>Flat buffers, deterministic RNG streams, exact-delta fast paths, reusable move/undo contracts and calibrated coarse parallelism where scientifically appropriate.</sub>' # Supply the right option for this command.
 
-Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
-    -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
-    -Left '<strong>Stable and searchable catalog</strong><br><sub>Every public algorithm has a stable ID, canonical class/factory mapping and dedicated documentation page. The v1 baseline prevents silent remapping.</sub>' <# Supply the left option for this command. #> <# Supply the left option for this command. #> `
+Add-TwoColumnTextRow <# Invoke Add-TwoColumnTextRow with the inputs selected on this path. #> `
+    -Builder $builder <# Supply the builder option for this command. #> `
+    -Left '<strong>Stable and searchable catalog</strong><br><sub>Every public algorithm has a stable ID, canonical class/factory mapping and dedicated documentation page. The v1 baseline prevents silent remapping.</sub>' <# Supply the left option for this command. #> `
     -Right '<strong>Reproducible engineering</strong><br><sub>Build, tests, documentation parity, reference-grade checks, versioned documentation, release artifacts and canonical SHA-256 evidence are automated.</sub>' # Supply the right option for this command.
 
 Add-Line $builder '</table>' # Append the selected line to the document being assembled.
@@ -1250,8 +1250,8 @@ Add-Line $builder '## All algorithms' # Append the selected line to the document
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder ( # Append the selected line to the document being assembled.
     'The catalog below contains all ' +
-    @($algorithms).Length +
-    ' public algorithms. Every title opens dedicated scientific documentation; every card exposes the stable catalog ID, implementation class, factory mode and DOI. The catalog is generated deterministically from `docs/algorithm-catalog.json`.')
+    @($algorithms).Length + # Add this contribution to the accumulated value or output.
+    ' public algorithms. Every title opens dedicated scientific documentation; every card exposes the stable catalog ID, implementation class, factory mode and DOI. The catalog is generated deterministically from `docs/algorithm-catalog.json`.') # Add this contribution to the accumulated value or output.
 Add-Line $builder # Separate generated documentation sections with an empty line.
 Add-Line $builder '<!-- PROFESSIONAL-ALGORITHM-CATALOG-BEGIN -->' # Append the selected line to the document being assembled.
 
@@ -1264,23 +1264,23 @@ foreach ($familyId in $familyOrder) { # Handle each entry in the supplied collec
             $algorithms | # Pass the selected output into the pipeline ending in Where-Object.
             Where-Object { # Keep only the entries matching the following predicate.
                 [string]$_.category -eq
-                $familyId
+                $familyId # Use this comparison value for the selection.
             }
         ) # Finish collecting the inputs for the next operation.
 
     Add-Line $builder # Separate generated documentation sections with an empty line.
     Add-Line $builder ( # Append the selected line to the document being assembled.
         "### " + # Use this heading to identify and organize the associated documentation section.
-        [string]$family.name +
-        " (" +
-        @($familyAlgorithms).Length +
-        ")"
+        [string]$family.name + # Add this contribution to the accumulated value or output.
+        " (" + # Add this contribution to the accumulated value or output.
+        @($familyAlgorithms).Length + # Add this contribution to the accumulated value or output.
+        ")" # Add this contribution to the accumulated value or output.
     ) # Finish providing the inputs to this command.
 
     Add-Line $builder # Separate generated documentation sections with an empty line.
 
-    Add-AlgorithmTable <# Invoke Add-AlgorithmTable with the inputs selected on this path. #> <# Invoke Add-AlgorithmTable with the inputs selected on this path. #> `
-        -Builder $builder <# Supply the builder option for this command. #> <# Supply the builder option for this command. #> `
+    Add-AlgorithmTable <# Invoke Add-AlgorithmTable with the inputs selected on this path. #> `
+        -Builder $builder <# Supply the builder option for this command. #> `
         -Algorithms $familyAlgorithms # Supply the algorithms option for this command.
 } # Finish the per-entry work before advancing the enumeration.
 
@@ -1300,26 +1300,26 @@ for ($index = 0; # Set the index for the operations that follow.
      $index += 2) { # Accumulate this contribution in the index.
 
     $left = # Set the left for the operations that follow.
-        New-ScientificComponentCard <# Compute the value assigned to the left. #> <# Compute the value assigned to the left. #> `
+        New-ScientificComponentCard <# Compute the value assigned to the left. #> `
             -Component $scientificComponents[$index] # Supply the component option for this command.
 
     $right = # Set the right for the operations that follow.
-        New-ScientificComponentCard <# Compute the value assigned to the right. #> <# Compute the value assigned to the right. #> `
+        New-ScientificComponentCard <# Compute the value assigned to the right. #> `
             -Component $scientificComponents[$index + 1] # Supply the component option for this command.
 
     Add-Line $builder '<tr>' # Append the selected line to the document being assembled.
     Add-Line $builder ( # Append the selected line to the document being assembled.
         '<td width="50%" valign="top" data-component-url="' + # Supply this markup fragment to the generated document.
-        (Html ([string]$scientificComponents[$index].Url)) +
-        '">' +
-        $left +
+        (Html ([string]$scientificComponents[$index].Url)) + # Add this contribution to the accumulated value or output.
+        '">' + # Add this contribution to the accumulated value or output.
+        $left + # Add this contribution to the accumulated value or output.
         '</td>') # Supply this markup fragment to the generated document.
 
     Add-Line $builder ( # Append the selected line to the document being assembled.
         '<td width="50%" valign="top" data-component-url="' + # Supply this markup fragment to the generated document.
-        (Html ([string]$scientificComponents[$index + 1].Url)) +
-        '">' +
-        $right +
+        (Html ([string]$scientificComponents[$index + 1].Url)) + # Add this contribution to the accumulated value or output.
+        '">' + # Add this contribution to the accumulated value or output.
+        $right + # Add this contribution to the accumulated value or output.
         '</td>') # Supply this markup fragment to the generated document.
 
     Add-Line $builder '</tr>' # Append the selected line to the document being assembled.
@@ -1335,8 +1335,8 @@ $missingHistoricalRequirements = @() # Set the missing historical requirements f
 
 foreach ($requirement in $historicalReadmeRequirements) { # Handle each entry in the supplied collection before moving to the next one.
     if ($preCompatibilityContent.IndexOf(
-            [string]$requirement,
-            [System.StringComparison]::Ordinal) -lt 0) {
+            [string]$requirement, # Pass this argument to IndexOf as part of the current transformation.
+            [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
         $missingHistoricalRequirements += # Accumulate this contribution in the missing historical requirements.
             [string]$requirement # Compute the value assigned to the missing historical requirements.
@@ -1358,18 +1358,18 @@ if (@($missingHistoricalRequirements).Length -ne 0) { # Apply this part of the w
         Sort-Object -Unique # Make the result order deterministic for display or downstream comparison.
     )) { # Finish collecting the input list before processing its entries.
         if ($requirement.IndexOf(
-                "`r",
-                [System.StringComparison]::Ordinal) -ge 0 -or
+                "`r", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::Ordinal) -ge 0 -or # Pass this argument to IndexOf as part of the current transformation.
             $requirement.IndexOf( # Locate the marker used to anchor the next operation.
-                "`n",
-                [System.StringComparison]::Ordinal) -ge 0) {
+                "`n", # Pass this argument to IndexOf as part of the current transformation.
+                [System.StringComparison]::Ordinal) -ge 0) { # Pass this argument to IndexOf as part of the current transformation.
 
             throw "README generator: historical requirement contains a line break and cannot be retained safely." # Stop before proceeding with invalid or incomplete inputs.
         } # Continue only if this validation guard passes.
 
         Add-Line $compatibilityBuilder ( # Append the selected line to the document being assembled.
             "- " +
-            [string]$requirement)
+            [string]$requirement) # Add this contribution to the accumulated value or output.
     } # Finish the per-entry work before advancing the enumeration.
 
     Add-Line $compatibilityBuilder # Append the selected line to the document being assembled.
@@ -1384,10 +1384,10 @@ $compatibilityText = # Retain the compatibility text for rendering or validation
 
 $content = # Keep the current input text available for the checks or transformations below.
     $preCompatibilityContent.Replace( # Compute the value assigned to the content.
-        $compatibilityToken,
+        $compatibilityToken, # Pass this argument to Replace as part of the current transformation.
         $compatibilityText.TrimEnd( # Run the TrimEnd operation using the supplied arguments.
-            [char]"`r",
-            [char]"`n"))
+            [char]"`r", # Pass this argument to TrimEnd as part of the current transformation.
+            [char]"`n")) # Pass this argument to TrimEnd as part of the current transformation.
 
 # README-quality preflight by construction: the generator itself must never
 # emit trailing spaces/tabs, and the exact historical quality validator is
@@ -1402,8 +1402,8 @@ for ($lineIndex = 0; # Set the line index for the operations that follow.
      $lineIndex++) {
 
     if ([regex]::IsMatch(
-            [string]$contentLines[$lineIndex],
-            '[ \t]+$')) {
+            [string]$contentLines[$lineIndex], # Pass this argument to IsMatch as part of the current transformation.
+            '[ \t]+$')) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: trailing whitespace at generated line {0}." -f
@@ -1413,23 +1413,23 @@ for ($lineIndex = 0; # Set the line index for the operations that follow.
 
 if ($content.IndexOf(
         "## Documentation contract", # Use this heading to identify and organize the associated documentation section.
-        [System.StringComparison]::Ordinal) -ge 0) {
+        [System.StringComparison]::Ordinal) -ge 0) { # Pass this argument to IndexOf as part of the current transformation.
 
     throw "README generator quality preflight: internal Documentation contract section is forbidden." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 $qualityAlgorithmSection = # Set the quality algorithm section for the operations that follow.
     [regex]::Match( # Compute the value assigned to the quality algorithm section.
-        $content,
-        '(?ms)^## All algorithms\s*(?<body>.*?)(?=^## Scientific components\s*$)')
+        $content, # Pass this argument to Match as part of the current transformation.
+        '(?ms)^## All algorithms\s*(?<body>.*?)(?=^## Scientific components\s*$)') # Pass this argument to Match as part of the current transformation.
 
 if (-not $qualityAlgorithmSection.Success) { # Check the stated validation precondition.
     throw "README generator quality preflight: All algorithms section is missing or malformed." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 foreach ($qualityCell in [regex]::Matches(
-    $qualityAlgorithmSection.Groups["body"].Value,
-    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) {
+    $qualityAlgorithmSection.Groups["body"].Value, # Pass this argument to Matches as part of the current transformation.
+    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) { # Pass this argument to Matches as part of the current transformation.
 
     if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README generator quality preflight: every algorithm-section table cell must contain a clickable link." # Report the missing marker so the affected input can be identified.
@@ -1438,16 +1438,16 @@ foreach ($qualityCell in [regex]::Matches(
 
 $qualityComponentSection = # Set the quality component section for the operations that follow.
     [regex]::Match( # Compute the value assigned to the quality component section.
-        $content,
-        '(?ms)^## Scientific components\s*(?<body>.*)\z')
+        $content, # Pass this argument to Match as part of the current transformation.
+        '(?ms)^## Scientific components\s*(?<body>.*)\z') # Pass this argument to Match as part of the current transformation.
 
 if (-not $qualityComponentSection.Success) { # Check the stated validation precondition.
     throw "README generator quality preflight: Scientific components must be the final H2 section." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 foreach ($qualityCell in [regex]::Matches(
-    $qualityComponentSection.Groups["body"].Value,
-    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) {
+    $qualityComponentSection.Groups["body"].Value, # Pass this argument to Matches as part of the current transformation.
+    '(?is)<td\b[^>]*>(?<body>.*?)</td>')) { # Pass this argument to Matches as part of the current transformation.
 
     if (-not $qualityCell.Groups["body"].Value.Contains('<a href=')) { # Check that this source or generated artifact contains the required marker.
         throw "README generator quality preflight: every scientific-component table cell must contain a clickable link." # Report the missing marker so the affected input can be identified.
@@ -1455,25 +1455,25 @@ foreach ($qualityCell in [regex]::Matches(
 } # Finish the per-entry work before advancing the enumeration.
 
 if ([regex]::IsMatch(
-        $content,
-        '(?is)<td\b[^>]*>\s*</td>')) {
+        $content, # Pass this argument to IsMatch as part of the current transformation.
+        '(?is)<td\b[^>]*>\s*</td>')) { # Pass this argument to IsMatch as part of the current transformation.
 
     throw "README generator quality preflight: empty table cells are forbidden." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 if ([regex]::IsMatch(
-        $content,
-        '(?is)<p>\s*<a\s+href="[^"]*/components/')) {
+        $content, # Pass this argument to IsMatch as part of the current transformation.
+        '(?is)<p>\s*<a\s+href="[^"]*/components/')) { # Pass this argument to IsMatch as part of the current transformation.
 
     throw "README generator quality preflight: scientific-component links must remain inside the Scientific components table." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 foreach ($qualityLinkedTitle in @(
-    "GRASP with Path Relinking",
-    "Evolutionary Path Relinking",
-    "CMA-ES Components",
-    "Advanced Ant Colony Optimization",
-    "Memetic Algorithm Components"
+    "GRASP with Path Relinking", # Keep this text entry in the order expected by its consumer.
+    "Evolutionary Path Relinking", # Keep this text entry in the order expected by its consumer.
+    "CMA-ES Components", # Keep this text entry in the order expected by its consumer.
+    "Advanced Ant Colony Optimization", # Keep this text entry in the order expected by its consumer.
+    "Memetic Algorithm Components" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $qualityLinkedPattern = # Set the quality linked pattern for the operations that follow.
         '<a\s+href="[^"]+"><strong>' + # Compute the value assigned to the quality linked pattern.
@@ -1481,8 +1481,8 @@ foreach ($qualityLinkedTitle in @(
         '</strong></a>' # Supply this markup fragment to the generated document.
 
     if (-not [regex]::IsMatch(
-            $content,
-            $qualityLinkedPattern)) {
+            $content, # Pass this argument to IsMatch as part of the current transformation.
+            $qualityLinkedPattern)) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: required clickable title is missing: '{0}'." -f
@@ -1495,11 +1495,11 @@ foreach ($qualityMarker in @(
     ("{0} swarm methods" -f [int]$familyCounts["swarm-intelligence"]),
     ("{0} evolutionary methods" -f [int]$familyCounts["evolutionary-methods"]),
     ("{0} trajectory methods" -f [int]$familyCounts["trajectory-based-methods"]),
-    "artificial-bee-colony-karaboga-basturk-2007"
+    "artificial-bee-colony-karaboga-basturk-2007" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($content.IndexOf(
-            $qualityMarker,
-            [System.StringComparison]::Ordinal) -lt 0) {
+            $qualityMarker, # Pass this argument to IndexOf as part of the current transformation.
+            [System.StringComparison]::Ordinal) -lt 0) { # Pass this argument to IndexOf as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: required quality marker is missing: '{0}'." -f
@@ -1513,16 +1513,16 @@ foreach ($qualityAlgorithm in $algorithms) { # Handle each entry in the supplied
 
     $qualityCardPattern = # Set the quality card pattern for the operations that follow.
         '(?is)<td\b[^>]*>' + # Compute the value assigned to the quality card pattern.
-        '(?:(?!</td>).)*' +
+        '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         '<a\s+href="[^"]+"><strong>[^<]+</strong></a>' + # Supply this markup fragment to the generated document.
-        '(?:(?!</td>).)*' +
+        '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         [regex]::Escape($qualityId) + # Run the Escape operation using the supplied arguments.
-        '(?:(?!</td>).)*' +
+        '(?:(?!</td>).)*' + # Add this contribution to the accumulated value or output.
         '</td>' # Supply this markup fragment to the generated document.
 
     if (-not [regex]::IsMatch(
-            $qualityAlgorithmSection.Groups["body"].Value,
-            $qualityCardPattern)) {
+            $qualityAlgorithmSection.Groups["body"].Value, # Pass this argument to IsMatch as part of the current transformation.
+            $qualityCardPattern)) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "README generator quality preflight: stable ID '{0}' is not contained in a clickable algorithm card." -f
@@ -1534,47 +1534,47 @@ Write-Host ( # Emit the operation status to the runner log.
     "README GENERATOR QUALITY PREFLIGHT GREEN: exact historical structure, 155 clickable algorithm identities, five mandatory clickable titles, dynamic counts, zero trailing whitespace and final Scientific components section are all satisfied.") -ForegroundColor Green
 
 $readmePath = # Resolve the input path used for the subsequent read or validation.
-    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
-        $Root <# Pass the root value to this command. #> <# Pass the root value to this command. #> `
+    Join-Path <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
+        $Root <# Pass the root value to this command. #> `
         "README.md" # Identify the source or generated artifact consumed by this operation.
 
 if ($Check) { # Apply this part of the workflow only when its input or state condition holds.
     if (-not (
-        Test-Path <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> <# Check for the expected path before reading or writing it. #> `
-            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+        Test-Path <# Check for the expected path before reading or writing it. #> `
+            -LiteralPath $readmePath <# Use this path literally so metacharacters do not change the selected input. #> `
             -PathType Leaf # Supply the path type option for this command.
     )) {
         throw "README generator check: README.md is missing." # Report the missing path as a validation failure.
     } # Continue only after the required path has been found.
 
     $actual = # Set the actual for the operations that follow.
-        Read-Utf8 <# Compute the value assigned to the actual. #> <# Compute the value assigned to the actual. #> `
+        Read-Utf8 <# Compute the value assigned to the actual. #> `
             -Path $readmePath # Use this path as the location for the file operation.
 
     $actual = # Set the actual for the operations that follow.
         $actual.Replace( # Compute the value assigned to the actual.
-            "`r`n",
-            "`n")
+            "`r`n", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $actual = # Set the actual for the operations that follow.
         $actual.Replace( # Compute the value assigned to the actual.
-            "`r",
-            "`n")
+            "`r", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $expected = # Set the expected for the operations that follow.
         $content.Replace( # Compute the value assigned to the expected.
-            "`r`n",
-            "`n")
+            "`r`n", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     $expected = # Set the expected for the operations that follow.
         $expected.Replace( # Compute the value assigned to the expected.
-            "`r",
-            "`n")
+            "`r", # Pass this argument to Replace as part of the current transformation.
+            "`n") # Pass this argument to Replace as part of the current transformation.
 
     if (-not [string]::Equals(
-            $actual,
-            $expected,
-            [System.StringComparison]::Ordinal)) {
+            $actual, # Pass this argument to Equals as part of the current transformation.
+            $expected, # Pass this argument to Equals as part of the current transformation.
+            [System.StringComparison]::Ordinal)) { # Pass this argument to Equals as part of the current transformation.
 
         throw "README generator check failed: README.md is not the deterministic output of Build-ProfessionalReadme.ps1." # Stop before proceeding with invalid or incomplete inputs.
     } # Continue only if this validation guard passes.
@@ -1585,8 +1585,8 @@ if ($Check) { # Apply this part of the workflow only when its input or state con
     return # Return the stated value or end the helper on this control path.
 } # Return to the common path after the condition-dependent work.
 
-Write-Utf8NoBomLf <# Invoke Write-Utf8NoBomLf with the inputs selected on this path. #> <# Invoke Write-Utf8NoBomLf with the inputs selected on this path. #> `
-    -Path $readmePath <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+Write-Utf8NoBomLf <# Invoke Write-Utf8NoBomLf with the inputs selected on this path. #> `
+    -Path $readmePath <# Use this path as the location for the file operation. #> `
     -Text $content # Supply the text option for this command.
 
 Write-Host ( # Emit the operation status to the runner log.

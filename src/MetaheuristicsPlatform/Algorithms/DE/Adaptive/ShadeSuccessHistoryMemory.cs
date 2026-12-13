@@ -12,8 +12,8 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 /// </remarks>
 public sealed class ShadeSuccessHistoryMemory
 { // Keep the implementation and owned state for ShadeSuccessHistoryMemory within this type.
-    private readonly double[] _differentialWeights;
-    private readonly double[] _crossoverProbabilities;
+    private readonly double[] _differentialWeights; // Keep the differential weights as state owned by this type.
+    private readonly double[] _crossoverProbabilities; // Keep the crossover probabilities as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="capacity">Number of entries that the storage can hold.</param>
@@ -76,7 +76,7 @@ public sealed class ShadeSuccessHistoryMemory
     public double GetDifferentialWeight( // Reads the differential weight associated with a stored index.
         int index) // Index of the entry to read.
     { // Resolve the requested value from the available inputs and state.
-        ValidateIndex(index);
+        ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
         return _differentialWeights[index];
     } // End the lookup after resolving the requested value or its failure path.
@@ -87,7 +87,7 @@ public sealed class ShadeSuccessHistoryMemory
     public double GetCrossoverProbability( // Reads the crossover probability associated with a stored index.
         int index) // Index of the entry to read.
     { // Resolve the requested value from the available inputs and state.
-        ValidateIndex(index);
+        ValidateIndex(index); // Check the preconditions enforced by ValidateIndex before continuing.
 
         return _crossoverProbabilities[index];
     } // End the lookup after resolving the requested value or its failure path.
@@ -121,7 +121,7 @@ public sealed class ShadeSuccessHistoryMemory
         _differentialWeights[Position] = // Store this step's value in the selected entry of _differentialWeights.
             weightedLehmerMeanF;
 
-        Position++;
+        Position++; // Advance the position after processing the current value.
 
         if (Position == Capacity) // Apply the case that requires these values to match.
         { // Keep the work that depends on this condition within the guarded path.

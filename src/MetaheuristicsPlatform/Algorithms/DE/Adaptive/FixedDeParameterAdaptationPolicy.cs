@@ -8,7 +8,7 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 public sealed class FixedDeParameterAdaptationPolicy :
     IDeParameterAdaptationPolicy // Provide the IDeParameterAdaptationPolicy contract through this implementation.
 { // Keep the implementation and owned state for FixedDeParameterAdaptationPolicy within this type.
-    private readonly DeControlParameters _parameters;
+    private readonly DeControlParameters _parameters; // Keep the parameters as state owned by this type.
 
     /// <summary>Creates the policy with the supplied configuration.</summary>
     /// <param name="differentialWeight">Scale applied to the difference vector during mutation.</param>
@@ -18,11 +18,11 @@ public sealed class FixedDeParameterAdaptationPolicy :
         double crossoverProbability) // Probability used by the crossover decision.
     { // Establish the initial state of FixedDeParameterAdaptationPolicy.
         _parameters = // Update the method-specific settings for the current search step.
-            new DeControlParameters(
+            new DeControlParameters( // Use this value for the parameters update.
                 differentialWeight, // Supply differentialWeight as input 1 to DeControlParameters.
                 crossoverProbability); // Supply crossoverProbability as input 2 to DeControlParameters.
 
-        _parameters.Validate();
+        _parameters.Validate(); // Check the preconditions enforced by Validate before continuing.
     } // Complete FixedDeParameterAdaptationPolicy construction after its initialization steps.
 
     /// <summary>Gets the stable identifier of the adaptation policy.</summary>
@@ -42,7 +42,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
     { // Prepare the state consumed by the first search update.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             activePopulationSize); // Use the current active population size for ValidateActivePopulation.
 
@@ -50,7 +50,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
              target < activePopulationSize; // Keep this pass within the range ending at activePopulationSize.
              target++) // Advance the target candidate index after accounting for the current item.
         { // Process the current item selected by the target index.
-            buffers.SetParent(
+            buffers.SetParent( // Perform the set parent operation before continuing with this path.
                 target, // Pass the target candidate index to SetParent.
                 in _parameters); // Pass the method-specific settings to SetParent.
 
@@ -72,7 +72,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
         ArgumentNullException.ThrowIfNull(randomStreams); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 
@@ -97,7 +97,7 @@ public sealed class FixedDeParameterAdaptationPolicy :
     { // Resolve the final state and accounting for this operation.
         ArgumentNullException.ThrowIfNull(buffers); // Apply the ThrowIfNull guard before using the current inputs.
 
-        ValidateActivePopulation(
+        ValidateActivePopulation( // Check that the current generation has enough active candidates for its operators.
             buffers, // Pass the search workspace to ValidateActivePopulation.
             context.ActivePopulationSize); // Use context's active population size as an input to ValidateActivePopulation.
 

@@ -28,7 +28,7 @@ public static class EvaluationExecutionPolicy
             return false; // Report the negative outcome for this path.
         } // Finish processing the size-dependent case.
 
-        options.Validate();
+        options.Validate(); // Check the preconditions enforced by Validate before continuing.
 
         return options.Mode switch
         { // Choose an outcome according to the incoming mode or category.

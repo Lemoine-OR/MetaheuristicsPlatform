@@ -29,7 +29,7 @@ public sealed class MaxIterationsStoppingCriterion : IStoppingCriterion
     /// <param name="sense">Optimization direction. No objective comparison is needed.</param>
     /// <returns>A stop decision when the limit is reached, otherwise a continue decision.</returns>
     public StoppingDecision Evaluate(in OptimizationState state, OptimizationSense sense) => // Stops when the completed iteration count reaches the limit.
-        state.Iteration >= MaxIterations
+        state.Iteration >= MaxIterations // Produce the result of Evaluate from this expression.
             ? StoppingDecision.Stop(Name, $"Maximum number of iterations ({MaxIterations}) reached.") // Use this value when the preceding condition holds.
             : StoppingDecision.Continue(Name); // Use this alternative when the preceding condition fails.
 } // End the scope of the members that make up MaxIterationsStoppingCriterion.

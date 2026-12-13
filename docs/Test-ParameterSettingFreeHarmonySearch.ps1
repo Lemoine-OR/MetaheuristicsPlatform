@@ -43,44 +43,44 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\parameter-setting-free-harmony-search-geem-sim-2010.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ParameterSettingFreeHarmonySearchOperationType.RandomSelection",
-    "ParameterSettingFreeHarmonySearchOperationType.MemoryConsideration",
-    "ParameterSettingFreeHarmonySearchOperationType.PitchAdjustment",
-    "RehearsalHarmonyMemoryConsiderationRate",
-    "RehearsalPitchAdjustmentRate",
-    "CalculateAdaptiveRates(",
-    "memoryOrPitch",
-    "(double)memoryOrPitch /",
-    "(double)pitchCount /",
-    "operationTypeMemory[worstIndex, coordinate]",
-    "PitchAdjustmentBandwidthFractionOfRange",
-    "MaximumParameterSettingFreeHarmonySearchImprovisations"
+    "ParameterSettingFreeHarmonySearchOperationType.RandomSelection", # Keep this text entry in the order expected by its consumer.
+    "ParameterSettingFreeHarmonySearchOperationType.MemoryConsideration", # Keep this text entry in the order expected by its consumer.
+    "ParameterSettingFreeHarmonySearchOperationType.PitchAdjustment", # Keep this text entry in the order expected by its consumer.
+    "RehearsalHarmonyMemoryConsiderationRate", # Keep this text entry in the order expected by its consumer.
+    "RehearsalPitchAdjustmentRate", # Keep this text entry in the order expected by its consumer.
+    "CalculateAdaptiveRates(", # Keep this text entry in the order expected by its consumer.
+    "memoryOrPitch", # Keep this text entry in the order expected by its consumer.
+    "(double)memoryOrPitch /", # Keep this text entry in the order expected by its consumer.
+    "(double)pitchCount /", # Keep this text entry in the order expected by its consumer.
+    "operationTypeMemory[worstIndex, coordinate]", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustmentBandwidthFractionOfRange", # Keep this text entry in the order expected by its consumer.
+    "MaximumParameterSettingFreeHarmonySearchImprovisations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker) -and
-        -not $state.Contains($marker)) {
+        -not $parameters.Contains($marker) -and # Require this condition in addition to the preceding check.
+        -not $state.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "PSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 if (-not $optimizer.Contains(
-        "memoryOrPitch == 0") -or
-    -not $optimizer.Contains(
-        "? 0.0")) {
+        "memoryOrPitch == 0") -or # Pass this argument to Contains as part of the current transformation.
+    -not $optimizer.Contains( # Allow this alternative to satisfy the check.
+        "? 0.0")) { # Pass this argument to Contains as part of the current transformation.
 
     throw "PSF-HS validation: zero-denominator defensive PAR completion is missing." # Report the missing marker so the affected input can be identified.
 } # Continue only after the expected content has been found.
 
 foreach ($testMarker in @(
-    "DefaultsPreserveConventionalRehearsalSettings",
-    "RehearsalCountIsMemoryCyclesTimesHmsCappedByNi",
-    "ConstantProblemLeavesInitialRandomOtmAndYieldsZeroAdaptiveRates",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "MaximizationIsSupported",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesSixDistinctHarmonySearchIdentities",
-    "OptimizationCallbackEvents.IterationCompleted"
+    "DefaultsPreserveConventionalRehearsalSettings", # Keep this text entry in the order expected by its consumer.
+    "RehearsalCountIsMemoryCyclesTimesHmsCappedByNi", # Keep this text entry in the order expected by its consumer.
+    "ConstantProblemLeavesInitialRandomOtmAndYieldsZeroAdaptiveRates", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsSupported", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesSixDistinctHarmonySearchIdentities", # Keep this text entry in the order expected by its consumer.
+    "OptimizationCallbackEvents.IterationCompleted" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "PSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -93,12 +93,12 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 $ids = # Set the ids for the operations that follow.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        "harmony-search-geem-kim-loganathan-2001",
-        "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-        "global-best-harmony-search-omran-mahdavi-2008",
-        "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-        "novel-global-harmony-search-zou-gao-wu-li-2010",
-        "parameter-setting-free-harmony-search-geem-sim-2010"
+        "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+        "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+        "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+        "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+        "novel-global-harmony-search-zou-gao-wu-li-2010", # Keep this text entry in the order expected by its consumer.
+        "parameter-setting-free-harmony-search-geem-sim-2010" # Keep this text entry in the order expected by its consumer.
     ) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
@@ -117,7 +117,7 @@ $psf = # Set the psf for the operations that follow.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "parameter-setting-free-harmony-search-geem-sim-2010"
+                "parameter-setting-free-harmony-search-geem-sim-2010" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     )[0]
 
@@ -132,16 +132,16 @@ if ($page.Contains('\\f') -or
 } # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "Operation Type Matrix",
-    "RandomSelection",
-    "MemoryConsideration",
-    "PitchAdjustment",
-    "HMCR_i",
-    "PAR_i",
-    "rehearsal HMCR = 0.5",
-    "rehearsal PAR = 0.5",
-    "strictly better candidate",
-    "0/0",
+    "Operation Type Matrix", # Keep this text entry in the order expected by its consumer.
+    "RandomSelection", # Keep this text entry in the order expected by its consumer.
+    "MemoryConsideration", # Keep this text entry in the order expected by its consumer.
+    "PitchAdjustment", # Keep this text entry in the order expected by its consumer.
+    "HMCR_i", # Keep this text entry in the order expected by its consumer.
+    "PAR_i", # Keep this text entry in the order expected by its consumer.
+    "rehearsal HMCR = 0.5", # Keep this text entry in the order expected by its consumer.
+    "rehearsal PAR = 0.5", # Keep this text entry in the order expected by its consumer.
+    "strictly better candidate", # Keep this text entry in the order expected by its consumer.
+    "0/0", # Keep this text entry in the order expected by its consumer.
     "10.1016/j.amc.2010.09.049" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
@@ -149,6 +149,6 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "PSF-HS validation passed: Geem-Sim 2010 OTM rehearsal/performance HMCR-PAR adaptation executable; zero-denominator corner case explicit." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "PSF-HS validation passed: Geem-Sim 2010 OTM rehearsal/performance HMCR-PAR adaptation executable; zero-denominator corner case explicit." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

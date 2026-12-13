@@ -18,7 +18,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
         var trial = // Keep the trial local to the operation that uses it below.
             new DeControlParameters(0.8, 0.9); // Construct the value used for the proposed trial representation before invoking its consumers.
 
-        buffers.SetParent(
+        buffers.SetParent( // Perform the set parent operation before continuing with this path.
             1, // Use this fixed numeric input at argument 1 of SetParent.
             in parent); // Pass parent by read-only reference to SetParent.
 
@@ -26,7 +26,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             1, // Use this fixed numeric input at argument 1 of SetTrial.
             in trial); // Pass the proposed trial representation to SetTrial.
 
-        buffers.AcceptTrial(1);
+        buffers.AcceptTrial(1); // Perform the accept trial operation before continuing with this path.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
             trial, // Supply the expected value from the fixture's contract.
@@ -97,7 +97,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
                 FunctionEvaluations: 8, // Supply the objective-call accounting for this operation or result.
                 MaximumFunctionEvaluations: 100); // Supply the objective-call accounting for this operation or result.
 
-        policy.PrepareGeneration(
+        policy.PrepareGeneration( // Perform the prepare generation operation before continuing with this path.
             in context, // Carry the context carrying run state and services across the search step boundary.
             buffers, // Pass the storage that separates current candidates from generation work.
             streams); // Supply streams as input 3 to PrepareGeneration.
@@ -159,8 +159,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
-                .Instance
-                .Create(99UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(99UL); // Read or invoke the create member on the value produced above.
 
         double[] source = // Keep the source local to the operation that uses it below.
             new[] { 1.0, 2.0 }; // Reserve the ordered storage for source before its entries are used.
@@ -174,7 +174,7 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
         double[] sampled = // Keep the sampled local to the operation that uses it below.
             new double[2]; // Reserve the ordered storage for sampled before its entries are used.
 
-        archive.CopyRandomTo(
+        archive.CopyRandomTo( // Perform the copy random to operation before continuing with this path.
             random, // Pass the caller's random stream to CopyRandomTo.
             sampled); // Supply sampled as input 2 to CopyRandomTo.
 
@@ -193,8 +193,8 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             Xoshiro256StarStarRandomSourceFactory // Compute the caller's random stream using the operation and inputs below.
-                .Instance
-                .Create(1234UL);
+                .Instance // Read or invoke the instance member on the value produced above.
+                .Create(1234UL); // Read or invoke the create member on the value produced above.
 
         for (int i = 0; // Process the indexed range using i to select the current entry.
              i < 100; // Keep this pass within the range ending at 100.
@@ -203,9 +203,9 @@ public sealed class DeAdaptiveArchitectureTests // Group the scenarios that exer
             double[] vector = // Keep the vector local to the operation that uses it below.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    (double)i,
-                    i + 1.0,
-                    i + 2.0
+                    (double)i, // Set entry 0 in the ordered data supplied by this initializer.
+                    i + 1.0, // Set entry 1 in the ordered data supplied by this initializer.
+                    i + 2.0 // Set entry 2 in the ordered data supplied by this initializer.
                 }; // Complete the ordered fixture data before the next operation.
 
             archive.Add( // Retain the supplied entry in the destination collection.

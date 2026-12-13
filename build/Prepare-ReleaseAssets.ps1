@@ -14,10 +14,10 @@ function Resolve-NativeExecutable(
 ) {
     $commandObjects = # Set the command objects for the operations that follow.
         @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-            Get-Command <# Invoke Get-Command with the inputs selected on this path. #> <# Invoke Get-Command with the inputs selected on this path. #> `
-                -Name $CommandName <# Supply the name option for this command. #> <# Supply the name option for this command. #> `
-                -CommandType Application <# Supply the command type option for this command. #> <# Supply the command type option for this command. #> `
-                -All <# Supply the all option for this command. #> <# Supply the all option for this command. #> `
+            Get-Command <# Invoke Get-Command with the inputs selected on this path. #> `
+                -Name $CommandName <# Supply the name option for this command. #> `
+                -CommandType Application <# Supply the command type option for this command. #> `
+                -All <# Supply the all option for this command. #> `
                 -ErrorAction Stop # Supply the error action option for this command.
         ) # Finish collecting the inputs for the next operation.
 
@@ -63,7 +63,7 @@ function Resolve-RepositoryCommit(
     [string]$RepositoryRoot
 ) {
     $gitExe = # Set the git exe for the operations that follow.
-        Resolve-NativeExecutable <# Compute the value assigned to the git exe. #> <# Compute the value assigned to the git exe. #> `
+        Resolve-NativeExecutable <# Compute the value assigned to the git exe. #> `
             -CommandName "git.exe" # Supply the command name option for this command.
 
     $gitStartInfo = # Set the git start info for the operations that follow.
@@ -124,8 +124,8 @@ function Resolve-RepositoryCommit(
         } # Continue only if this validation guard passes.
 
         if (-not [regex]::IsMatch(
-                $gitOutput,
-                '^[0-9a-fA-F]{40}$')) {
+                $gitOutput, # Pass this argument to IsMatch as part of the current transformation.
+                '^[0-9a-fA-F]{40}$')) { # Pass this argument to IsMatch as part of the current transformation.
 
             throw ( # Stop before proceeding with invalid or incomplete inputs.
                 "git rev-parse HEAD returned an invalid commit id: '{0}'." -f
@@ -174,14 +174,14 @@ $binaryZip = # Set the binary zip for the operations that follow.
 $documentationZip = # Set the documentation zip for the operations that follow.
     Join-Path $release "MetaheuristicsPlatform-$releaseVersion-documentation.zip" # Resolve the child location relative to the selected base path.
 
-Compress-Archive <# Invoke Compress-Archive with the inputs selected on this path. #> <# Invoke Compress-Archive with the inputs selected on this path. #> `
-    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-    -DestinationPath $binaryZip <# Supply the destination path option for this command. #> <# Supply the destination path option for this command. #> `
+Compress-Archive <# Invoke Compress-Archive with the inputs selected on this path. #> `
+    -Path (Join-Path $binaryRoot "*") <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+    -DestinationPath $binaryZip <# Supply the destination path option for this command. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
-Compress-Archive <# Invoke Compress-Archive with the inputs selected on this path. #> <# Invoke Compress-Archive with the inputs selected on this path. #> `
-    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
-    -DestinationPath $documentationZip <# Supply the destination path option for this command. #> <# Supply the destination path option for this command. #> `
+Compress-Archive <# Invoke Compress-Archive with the inputs selected on this path. #> `
+    -Path (Join-Path $rootFull "Documentation\site\*") <# Resolve the path from the specified base and child location. #> <# Use this path as the location for the file operation. #> `
+    -DestinationPath $documentationZip <# Supply the destination path option for this command. #> `
     -Force # Allow this operation to proceed when the expected destination already exists.
 
 $files = # Collect the files for the next processing step.
@@ -194,20 +194,20 @@ foreach ($file in $files) { # Process the current file before advancing the inpu
         (Get-FileHash $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant() # Compute the value assigned to the hash.
 
     "$hash  $($file.Name)" | # Pass the selected output into the pipeline ending in Set-Content.
-        Set-Content <# Write the prepared text as the destination content. #> <# Write the prepared text as the destination content. #> <# Write the prepared text as the destination content. #> `
-            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> <# Use this path as the location for the file operation. #> `
+        Set-Content <# Write the prepared text as the destination content. #> `
+            -Path "$($file.FullName).sha256" <# Use this path as the location for the file operation. #> `
             -Encoding utf8 # Use the selected text encoding for this transfer.
 } # Complete the work for the current file before moving to the next item.
 
 if ([string]::IsNullOrWhiteSpace($CommitId)) { # Choose this path based on whether the required text is present.
     $commit = # Set the commit for the operations that follow.
-        Resolve-RepositoryCommit <# Compute the value assigned to the commit. #> <# Compute the value assigned to the commit. #> `
+        Resolve-RepositoryCommit <# Compute the value assigned to the commit. #> `
             -RepositoryRoot $rootFull # Supply the repository root option for this command.
 } # Complete the actions selected by whether the required text is present.
-else {
+else { # Use the fallback path when none of the preceding conditions holds.
     if (-not [regex]::IsMatch(
-            $CommitId,
-            '^[0-9a-fA-F]{40}$')) {
+            $CommitId, # Pass this argument to IsMatch as part of the current transformation.
+            '^[0-9a-fA-F]{40}$')) { # Pass this argument to IsMatch as part of the current transformation.
 
         throw ( # Stop before proceeding with invalid or incomplete inputs.
             "Prepare-ReleaseAssets CommitId must be exactly 40 hexadecimal characters; found '{0}'." -f

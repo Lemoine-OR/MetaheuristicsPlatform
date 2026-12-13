@@ -44,18 +44,18 @@ $kernel = # Set the kernel for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\CMAES\AdvancedCmaEsKernel.cs" # Compute the value assigned to the kernel.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ActiveFullCovariance",
-    "SeparableCovariance",
-    "BuildActiveWeights",
-    "zeroCrossing",
-    "(populationSize + 1.0)",
-    "ApplyInverseSquareRoot",
-    "ResolveSeparableCovarianceLearningRate",
-    "double retention",
-    "hSigma",
-    "Never update the distribution from a partial generation",
-    "MaximumActiveCmaEsGenerations",
-    "MaximumSeparableCmaEsGenerations"
+    "ActiveFullCovariance", # Keep this text entry in the order expected by its consumer.
+    "SeparableCovariance", # Keep this text entry in the order expected by its consumer.
+    "BuildActiveWeights", # Keep this text entry in the order expected by its consumer.
+    "zeroCrossing", # Keep this text entry in the order expected by its consumer.
+    "(populationSize + 1.0)", # Keep this text entry in the order expected by its consumer.
+    "ApplyInverseSquareRoot", # Keep this text entry in the order expected by its consumer.
+    "ResolveSeparableCovarianceLearningRate", # Keep this text entry in the order expected by its consumer.
+    "double retention", # Keep this text entry in the order expected by its consumer.
+    "hSigma", # Keep this text entry in the order expected by its consumer.
+    "Never update the distribution from a partial generation", # Keep this text entry in the order expected by its consumer.
+    "MaximumActiveCmaEsGenerations", # Keep this text entry in the order expected by its consumer.
+    "MaximumSeparableCmaEsGenerations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $kernel.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced CMA-ES validation: kernel is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -83,15 +83,15 @@ $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
 
 
 foreach ($id in @(
-    "cma.covariance.active",
-    "cma.variant.separable"
+    "cma.covariance.active", # Keep this text entry in the order expected by its consumer.
+    "cma.variant.separable" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $entry = # Select the catalog entry associated with this documentation target.
         @($catalog.entries | Where-Object { [string]$_.id -eq $id }) # Compute the value assigned to the entry.
 
     if ($entry.Count -ne 1 -or
-        [string]$entry[0].status -ne "implemented" -or
-        [string]$entry[0].formulaMode -ne "math") {
+        [string]$entry[0].status -ne "implemented" -or # Allow this alternative to satisfy the check.
+        [string]$entry[0].formulaMode -ne "math") { # Allow this alternative to satisfy the check.
         throw "Advanced CMA-ES validation: '$id' is not one executable mathematical component." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Complete the work for the current stable identifier before moving to the next item.
@@ -101,11 +101,11 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AdvancedCmaEsTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "EvaluationBudgetStopsInsideGenerationWithoutOvershoot",
-    "ActiveDefaultOddPopulationCompletesOneGeneration",
-    "ActiveSameSeedProducesSameResult",
-    "SeparableSameSeedProducesSameResult",
-    "AdvancedIdsAreRegisteredByFactory"
+    "EvaluationBudgetStopsInsideGenerationWithoutOvershoot", # Keep this text entry in the order expected by its consumer.
+    "ActiveDefaultOddPopulationCompletesOneGeneration", # Keep this text entry in the order expected by its consumer.
+    "ActiveSameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "SeparableSameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "AdvancedIdsAreRegisteredByFactory" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Advanced CMA-ES validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -127,6 +127,6 @@ foreach ($pageRelative in @(
     } # Continue only if this validation guard passes.
 } # Finish the per-entry work before advancing the enumeration.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Advanced CMA-ES validation passed: weighted Active CMA-ES + linear-memory sep-CMA-ES executable with stable v0.47 identities." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Advanced CMA-ES validation passed: weighted Active CMA-ES + linear-memory sep-CMA-ES executable with stable v0.47 identities." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

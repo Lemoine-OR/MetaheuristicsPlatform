@@ -70,11 +70,11 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
         double variance = // Keep the variance local to the operation that uses it below.
             coordinate // Use the result of Average as the variance for subsequent work.
                 .Select(value => (value - mean) * (value - mean)) // Project each input entry to the form consumed by the next stage.
-                .Average();
+                .Average(); // Read or invoke the average member on the value produced above.
 
         double expected = // Keep the expected local to the operation that uses it below.
             new ExploratoryHarmonySearchParameters() // Use this value as a factor in the product.
-                .StandardDeviationMultiplier *
+                .StandardDeviationMultiplier * // Read or invoke the standard deviation multiplier member on the value produced above.
             Math.Sqrt(variance); // Take the square root after computing the supplied expression.
 
         Assert.Equal(1.17 * Math.Sqrt(1.25), expected, 12); // Compare the observed result with the fixture's expectation.
@@ -91,7 +91,7 @@ public sealed class ExploratoryHarmonySearchTests // Group the scenarios that ex
             cancellationToken: TestContext.Current.CancellationToken); // Allow the test runner to cancel the optimization.
 
     private static ExploratoryHarmonySearchParameters CreateShortParameters() => // Construct the short parameters consumed by the caller.
-        new ExploratoryHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 };
+        new ExploratoryHarmonySearchParameters { HarmonyMemorySize = 10, MaximumImprovisations = 1 }; // Produce the result of CreateShortParameters from this expression.
 
     private static ContinuousOptimizationProblem CreateSphere(int dimension) => // Build a fixed bounded search space and a sum-of-squares objective.
         new( // Assemble the target-typed result using the ordered inputs below.

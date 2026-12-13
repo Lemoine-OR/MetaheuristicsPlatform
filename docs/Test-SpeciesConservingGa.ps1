@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         "docs\pages\algorithms\species-conserving-ga-li-balazs-parks-clarkson-2002.md" # Identify the source or generated artifact consumed by this operation.
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
@@ -34,7 +34,7 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
     "### Assumptions", # Require explicit assumptions for applying the method.
     "### Convergence conditions", # Require a section covering convergence conditions and their limits.
     "### Scientific references", # Require a section that identifies the supporting scientific sources.
-    "species-conserving-ga-li-balazs-parks-clarkson-2002",
+    "species-conserving-ga-li-balazs-parks-clarkson-2002", # Keep this text entry in the order expected by its consumer.
     "10.1162/106365602760234081" # Provide the recorded publication DOI for the current documentation entry.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
@@ -46,8 +46,8 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $catalog = # Hold the parsed catalog used to resolve the requested algorithm.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        (Join-Path $Root "docs\algorithm-catalog.json"),
-        [System.Text.Encoding]::UTF8) |
+        (Join-Path $Root "docs\algorithm-catalog.json"), # Pass this argument to ReadAllText as part of the current transformation.
+        [System.Text.Encoding]::UTF8) | # Pass this argument to ReadAllText as part of the current transformation.
     ConvertFrom-Json # Decode the serialized input into objects for field-based access.
 
 $entries = # Collect the records to inspect or render in the next stage.

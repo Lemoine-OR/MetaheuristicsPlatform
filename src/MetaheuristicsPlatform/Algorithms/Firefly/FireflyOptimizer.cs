@@ -29,8 +29,8 @@ public sealed class FireflyOptimizer :
             IsStochastic = true, // Indicate that the algorithm consumes a random stream.
             References = // Associate the descriptor with its existing scientific reference records.
             [ // Provide the following sequence in the order expected by its consumer.
-                FireflyReferences.Yang2009,
-                FireflyReferences.Yang2010
+                FireflyReferences.Yang2009, // Include this entry in the order expected by the collection's consumer.
+                FireflyReferences.Yang2010 // Include this entry in the order expected by the collection's consumer.
             ] // Complete the sequence before passing its elements to the next operation.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -172,7 +172,7 @@ public sealed class FireflyOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new FireflyState(
+                new FireflyState( // Use this value for the state update.
                     Iteration: iteration - 1, // Supply the iteration value explicitly at this interface boundary.
                     Phase: FireflyPhase.AttractionMoves, // Set the phase input explicitly for FireflyState.
                     PopulationSize: populationSize, // Capture the active population size in the state snapshot.
@@ -195,7 +195,7 @@ public sealed class FireflyOptimizer :
                         continue; // Leave this entry out of the remaining work for the current pass.
                     } // Keep the improvement update within the successful comparison branch.
 
-                    MoveTowardBrighterFirefly(
+                    MoveTowardBrighterFirefly( // Perform the move toward brighter firefly operation before continuing with this path.
                         fireflies[i], // Pass the selected entry from fireflies to MoveTowardBrighterFirefly.
                         fireflies[j], // Pass the selected entry from fireflies to MoveTowardBrighterFirefly.
                         parameters, // Pass the method-specific settings to MoveTowardBrighterFirefly.
@@ -213,8 +213,8 @@ public sealed class FireflyOptimizer :
                     objectiveValues[i] = // Write the indexed entry from the objective coordinates into its indexed slot.
                         movedObjective;
 
-                    totalMoves++;
-                    iterationMoves++;
+                    totalMoves++; // Advance the total moves after processing the current value.
+                    iterationMoves++; // Advance the iteration moves after processing the current value.
 
                     iterationBest = // Replace the iteration best with the value returned by UpdateBest.
                         UpdateBest( // Use the result of UpdateBest to refresh the iteration best.
@@ -223,7 +223,7 @@ public sealed class FireflyOptimizer :
                             movedObjective); // Carry the computed moved objective into UpdateBest.
 
                     state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                        state with
+                        state with // Produce the next snapshot by overriding selected fields of the current state.
                         {
                             TotalMoves = totalMoves, // Set the constructed object's total moves before using it.
                             IterationMoves = iterationMoves, // Set the constructed object's iteration moves before using it.
@@ -246,7 +246,7 @@ public sealed class FireflyOptimizer :
             } // Finish the current indexed update before advancing i.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new FireflyState(
+                new FireflyState( // Use this value for the state update.
                     Iteration: iteration, // Capture the current iteration index in the state snapshot.
                     Phase: FireflyPhase.CompletedIteration, // Set the phase input explicitly for FireflyState.
                     PopulationSize: populationSize, // Capture the active population size in the state snapshot.
@@ -340,7 +340,7 @@ public sealed class FireflyOptimizer :
                 updated;
         } // Finish the current indexed update before advancing coordinate.
 
-        searchSpace.Clamp(
+        searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
             current.AsSpan()); // Project this proposed value into the permitted interval.
     } // Return control to the caller after MoveTowardBrighterFirefly completes.
 

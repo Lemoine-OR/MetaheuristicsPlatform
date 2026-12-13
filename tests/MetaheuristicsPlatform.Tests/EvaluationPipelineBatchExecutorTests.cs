@@ -21,7 +21,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value * solution.Value),
@@ -46,7 +46,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
-                                solution.Value;
+                                solution.Value; // Use this value for the candidate update.
                         }));
 
         EvaluationPipelineBatchExecutor.Evaluate( // Evaluate this input using the supplied objective contract.
@@ -57,7 +57,7 @@ public sealed class EvaluationPipelineBatchExecutorTests // Group the scenarios 
             new EvaluationExecutionOptions // Configure evaluation scheduling for the scenario.
             { // Supply the configuration values before the constructed object is used.
                 Mode = // Select the behavior branch that this fixture is intended to exercise.
-                    EvaluationExecutionMode.Parallel,
+                    EvaluationExecutionMode.Parallel, // Use this value for the mode update.
                 MaxDegreeOfParallelism = 4 // Set the constructed object's max degree of parallelism before using it.
             }, // Keep the completed fixture settings together as one input.
             TestContext.Current.CancellationToken); // Allow the fixture to respond to cancellation from the test runner.

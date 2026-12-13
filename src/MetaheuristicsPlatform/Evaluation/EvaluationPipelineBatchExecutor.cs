@@ -43,7 +43,7 @@ public static class EvaluationPipelineBatchExecutor
                 nameof(fitness)); // Use the value computed by nameof as an input to ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        EvaluationExecutor.ForCandidates(
+        EvaluationExecutor.ForCandidates( // Dispatch the evaluation work using the requested execution policy.
             candidates.Length, // Use candidates's length as an input to ForCandidates.
             representationDimension, // Supply representationDimension as input 2 to ForCandidates.
             pipeline.EvaluationCharacteristics, // Use pipeline's evaluation characteristics as an input to ForCandidates.
@@ -65,7 +65,7 @@ public static class EvaluationPipelineBatchExecutor
                     fitness[candidateIndex] = // Write the indexed entry from the fitness data into its indexed slot.
                         result.Fitness;
                 } // Finish the current indexed update before advancing candidateIndex.
-            },
+            }, // Finish supplying this expression's values before proceeding to its consumer.
             cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
     } // Finish this evaluation path before returning control to the caller.
 } // End the scope of the members that make up EvaluationPipelineBatchExecutor.

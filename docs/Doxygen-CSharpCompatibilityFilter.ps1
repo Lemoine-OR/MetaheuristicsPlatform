@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest # Surface missing variables and other invalid ope
 
 $text = # Keep the current input text available for the checks or transformations below.
     [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-        $InputFile,
+        $InputFile, # Pass this argument to ReadAllText as part of the current transformation.
         [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
 # Doxygen 1.17 currently mis-scopes a small set of modern C# record/property
@@ -17,21 +17,21 @@ $text = # Keep the current input text available for the checks or transformation
 # The compiled C# source remains untouched.
 $text = # Keep the current input text available for the checks or transformations below.
     [regex]::Replace( # Compute the value assigned to the text.
-        $text,
-        '\brecord(?!\s+struct\b)\b',
-        'class')
+        $text, # Pass this argument to Replace as part of the current transformation.
+        '\brecord(?!\s+struct\b)\b', # Pass this argument to Replace as part of the current transformation.
+        'class') # Pass this argument to Replace as part of the current transformation.
 
 $text = # Keep the current input text available for the checks or transformations below.
     [regex]::Replace( # Compute the value assigned to the text.
-        $text,
-        '\brequired\s+',
-        '')
+        $text, # Pass this argument to Replace as part of the current transformation.
+        '\brequired\s+', # Pass this argument to Replace as part of the current transformation.
+        '') # Pass this argument to Replace as part of the current transformation.
 
 $text = # Keep the current input text available for the checks or transformations below.
     [regex]::Replace( # Compute the value assigned to the text.
-        $text,
-        '\binit\s*;',
-        'set;')
+        $text, # Pass this argument to Replace as part of the current transformation.
+        '\binit\s*;', # Pass this argument to Replace as part of the current transformation.
+        'set;') # Pass this argument to Replace as part of the current transformation.
 
 # Doxygen 1.17 mis-associates members of the private nested GuidedDescentResult
 # helper with the enclosing generic GLS optimizer. The helper is private,
@@ -40,16 +40,16 @@ $text = # Keep the current input text available for the checks or transformation
 # the real compiled C# source unchanged.
 if ($InputFile.EndsWith(
     "GuidedLocalSearchOptimizer.cs", # Identify the source or generated artifact consumed by this operation.
-    [System.StringComparison]::OrdinalIgnoreCase)) {
+    [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
 
     $nestedHelperPattern = # Set the nested helper pattern for the operations that follow.
         '(?s)\r?\n    private readonly struct GuidedDescentResult\s*\{.*?\r?\n    \}[ \t]*(?://[^\r\n]*)?\r?\n\}[ \t]*(?://[^\r\n]*)?\s*$' # Compute the value assigned to the nested helper pattern.
 
     $filtered = # Set the filtered for the operations that follow.
         [regex]::Replace( # Compute the value assigned to the filtered.
-            $text,
-            $nestedHelperPattern,
-            "`n}")
+            $text, # Pass this argument to Replace as part of the current transformation.
+            $nestedHelperPattern, # Pass this argument to Replace as part of the current transformation.
+            "`n}") # Pass this argument to Replace as part of the current transformation.
 
     if ($filtered -eq $text) { # Check the stated validation precondition.
         throw "Doxygen C# filter could not isolate private GuidedDescentResult helper." # Stop before proceeding with invalid or incomplete inputs.

@@ -10,8 +10,8 @@ namespace MetaheuristicsPlatform.Algorithms.DE.Adaptive; // Keep adaptive differ
 internal sealed class DeFitnessIndexComparer :
     IComparer<int> // Provide the IComparer<int> contract through this implementation.
 { // Keep the implementation and owned state for DeFitnessIndexComparer within this type.
-    private readonly DePopulationBuffers _population;
-    private readonly OptimizationSense _sense;
+    private readonly DePopulationBuffers _population; // Keep the population as state owned by this type.
+    private readonly OptimizationSense _sense; // Keep the sense as state owned by this type.
 
     internal DeFitnessIndexComparer(
         DePopulationBuffers population, // Use the parent population supplied by the caller.
@@ -31,7 +31,7 @@ internal sealed class DeFitnessIndexComparer :
     { // Prepare the local state needed to produce the result of Compare.
         if (left == right) // Apply the case that requires these values to match.
         { // Resolve this case immediately instead of running the rest of the operation.
-            return 0;
+            return 0; // Return the ordering result selected by the comparison above.
         } // Continue into the remaining work only when this early-return condition does not hold.
 
         double leftFitness = // Keep the left fitness local to the operation that uses it below.
@@ -44,14 +44,14 @@ internal sealed class DeFitnessIndexComparer :
                 leftFitness, // Supply leftFitness as input 1 to IsBetter.
                 rightFitness)) // Supply rightFitness as input 2 to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
         } // Keep the improvement update within the successful comparison branch.
 
         if (_sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                 rightFitness, // Supply rightFitness as input 1 to IsBetter.
                 leftFitness)) // Supply leftFitness as input 2 to IsBetter.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
         } // Keep the improvement update within the successful comparison branch.
 
         return left.CompareTo(right); // Return the result produced by CompareTo directly to the caller.

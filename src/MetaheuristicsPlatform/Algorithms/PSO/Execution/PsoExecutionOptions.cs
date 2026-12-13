@@ -54,7 +54,7 @@ public sealed class PsoExecutionOptions
         int particleCount, // The number of particles in the swarm.
         int dimension) // The number of coordinates in each candidate.
     { // Prepare the local state needed to produce the result of ShouldParallelize.
-        Validate();
+        Validate(); // Check the preconditions enforced by Validate before continuing.
 
         if (particleCount <= 1 || // Take this branch when any of the stated alternatives holds.
             Environment.ProcessorCount <= 1)

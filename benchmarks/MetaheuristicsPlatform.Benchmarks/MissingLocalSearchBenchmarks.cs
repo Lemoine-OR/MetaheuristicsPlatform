@@ -44,15 +44,15 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             moveApplicability: _bounds); // Pass the applicable variable bounds to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
         _localNeighborhoods = // Set the local neighborhoods for later work on this path.
         [ // Provide the following sequence in the order expected by its consumer.
-            _descent,
-            new MoveLocalSearchProcedure<int, int, int, StepEnumerator>(
+            _descent, // Include this entry in the order expected by the collection's consumer.
+            new MoveLocalSearchProcedure<int, int, int, StepEnumerator>( // Include this entry in the order expected by the collection's consumer.
                 new StepNeighborhood(BasinWidth), MoveOperator, // Construct the value consumed as input 1 to MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
                 LocalSearchSelectionPolicy.BestImprovement, moveApplicability: _bounds) // Read the best improvement value for MoveLocalSearchProcedure<int, int, int, StepEnumerator>.
         ]; // Complete the sequence of values supplied as this input.
         _shakingNeighborhoods = // Set the shaking neighborhoods for later work on this path.
         [ // Provide the following sequence in the order expected by its consumer.
-            new BoundedShake(BasinWidth, Capacity),
-            new BoundedShake(BasinWidth * 4, Capacity)
+            new BoundedShake(BasinWidth, Capacity), // Include this entry in the order expected by the collection's consumer.
+            new BoundedShake(BasinWidth * 4, Capacity) // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
     } // Leave the timed benchmark with its prepared inputs.
 
@@ -129,7 +129,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
     { // Keep scenario setup and checks for MultiBasinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
-        public double Evaluate(int solution)
+        public double Evaluate(int solution) // Compute the objective or decision for the state supplied by the caller.
         { // Prepare the local state needed to produce the result of Evaluate.
             // The periodic term creates local optima; the distance term orders the basins.
             int phase = solution % BasinWidth; // Keep the phase local to the operation that uses it below.
@@ -152,7 +152,7 @@ public class MissingLocalSearchBenchmarks // Keep the benchmark operation with t
             move = _index == 0 ? -step : step; // Set the move for later work on this path.
             if (_index < 2) // Enter this case when the value reaches the lower side of the comparison boundary.
             { // Keep the work that depends on this condition within the guarded path.
-                _index++;
+                _index++; // Advance the index after processing the current value.
                 return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 

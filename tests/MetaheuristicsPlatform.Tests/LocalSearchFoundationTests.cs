@@ -169,8 +169,8 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     { // Set up the input and exercise the contract under test.
         string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            "local-search-best-improvement",
-            "local-search-first-improvement"
+            "local-search-best-improvement", // Include this entry in the order expected by the collection's consumer.
+            "local-search-first-improvement" // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
 
         foreach (string id in ids) // Process each id from the supplied sequence.
@@ -206,7 +206,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
-        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
+        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
     private readonly struct StepMove
     { // Keep scenario setup and checks for StepMove together.
@@ -220,7 +220,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
                 move = new StepMove(-1); // Set the move for later work on this path.
@@ -247,7 +247,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
 
         public bool MoveNext(out StepMove move)
         { // Prepare the local state needed to produce the result of MoveNext.
-            _index++;
+            _index++; // Advance the index after processing the current value.
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
                 move = new StepMove(1); // Set the move for later work on this path.
@@ -311,7 +311,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         public QuadraticProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            (solution - _target) * (double)(solution - _target);
+            (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 
     private sealed class PeakProblem : IOptimizationProblem<int>
@@ -320,7 +320,7 @@ public sealed class LocalSearchFoundationTests // Group the scenarios that exerc
         public PeakProblem(int target) => _target = target;
         public OptimizationSense Sense => OptimizationSense.Maximize; // Define the fixture objective so larger values are preferred.
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            -(solution - _target) * (double)(solution - _target);
+            -(solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for PeakProblem.
 
     private sealed class PeakDelta : IMoveObjectiveDeltaEvaluator<int, StepMove>

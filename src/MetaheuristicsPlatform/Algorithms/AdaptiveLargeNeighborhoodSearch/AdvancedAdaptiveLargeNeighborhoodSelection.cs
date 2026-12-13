@@ -39,11 +39,11 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
     private sealed class Session :
         IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
-        private readonly int _repairOperatorCount;
-        private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters;
-        private readonly double[] _pairWeights;
-        private readonly double[] _pairScores;
-        private readonly int[] _pairUsage;
+        private readonly int _repairOperatorCount; // Keep the repair operator count as state owned by this type.
+        private readonly AdaptiveLargeNeighborhoodSearchParameters _parameters; // Keep the parameters as state owned by this type.
+        private readonly double[] _pairWeights; // Keep the pair weights as state owned by this type.
+        private readonly double[] _pairScores; // Keep the pair scores as state owned by this type.
+        private readonly int[] _pairUsage; // Keep the pair usage as state owned by this type.
 
         public Session(
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
@@ -51,10 +51,10 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
             AdaptiveLargeNeighborhoodSearchParameters parameters) // Use the method-specific settings supplied by the caller.
         { // Establish the initial state of Session.
             _repairOperatorCount = // Set the repair operator count for later work on this path.
-                repairOperatorCount;
+                repairOperatorCount; // Use this value for the repair operator count update.
 
             _parameters = // Update the method-specific settings for the current search step.
-                parameters;
+                parameters; // Use this value for the parameters update.
 
             int pairCount = // Track the pair count separately from the candidate data.
                 checked( // Provide the initial value for the pair count.
@@ -62,17 +62,17 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
                     repairOperatorCount); // Use the repair operator count as a factor in the product.
 
             _pairWeights = // Set the pair weights for later work on this path.
-                new double[pairCount];
+                new double[pairCount]; // Use this value for the pair weights update.
 
             Array.Fill( // Initialize the selected region with a uniform value.
                 _pairWeights, // Supply _pairWeights as input 1 to Fill.
                 parameters.InitialOperatorWeight); // Use the configured initial operator weight for this operation.
 
             _pairScores = // Set the pair scores for later work on this path.
-                new double[pairCount];
+                new double[pairCount]; // Use this value for the pair scores update.
 
             _pairUsage = // Set the pair usage for later work on this path.
-                new int[pairCount];
+                new int[pairCount]; // Use this value for the pair usage update.
         } // Complete Session construction after its initialization steps.
 
         public string StrategyId => // Expose the strategy id through this member.
@@ -100,7 +100,7 @@ public sealed class PairCoupledSegmentedRouletteOperatorSelectionStrategy :
 
             int repairIndex = // Record the repair index for later lookup or update.
                 pairIndex % // Provide the initial value for the repair index.
-                _repairOperatorCount;
+                _repairOperatorCount; // Use this divisor to determine the remainder.
 
             double pairWeight = // Keep the pair weight local to the operation that uses it below.
                 _pairWeights[pairIndex]; // Provide the initial value for the pair weight.
@@ -210,10 +210,10 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
         } // Keep the validation failure inside the guard condition.
 
         Alpha = // Set the alpha for later work on this path.
-            alpha;
+            alpha; // Use this value for the alpha update.
 
         InitialAverageReward = // Set the initial average reward for later work on this path.
-            initialAverageReward;
+            initialAverageReward; // Use this value for the initial average reward update.
     } // Complete AlphaUcbOperatorPairSelectionStrategy construction after its initialization steps.
 
     /// <summary>Gets the component identifier reported as <c>alns.advanced.selection.alpha-ucb-hendel-2022</c>.</summary>
@@ -254,10 +254,10 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
     private sealed class Session :
         IAdaptiveLargeNeighborhoodOperatorSelectionSession // Provide the IAdaptiveLargeNeighborhoodOperatorSelectionSession contract through this implementation.
     { // Keep the implementation and owned state for Session within this type.
-        private readonly int _repairOperatorCount;
-        private readonly double _alpha;
-        private readonly double[] _averageReward;
-        private readonly int[] _plays;
+        private readonly int _repairOperatorCount; // Keep the repair operator count as state owned by this type.
+        private readonly double _alpha; // Keep the alpha as state owned by this type.
+        private readonly double[] _averageReward; // Keep the average reward as state owned by this type.
+        private readonly int[] _plays; // Keep the plays as state owned by this type.
 
         public Session(
             int destroyOperatorCount, // Use the caller's destroy operator count to scope this operation.
@@ -266,10 +266,10 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
             double initialAverageReward) // Receive the initial average reward through the double contract.
         { // Establish the initial state of Session.
             _repairOperatorCount = // Set the repair operator count for later work on this path.
-                repairOperatorCount;
+                repairOperatorCount; // Use this value for the repair operator count update.
 
             _alpha = // Set the alpha for later work on this path.
-                alpha;
+                alpha; // Use this value for the alpha update.
 
             int pairCount = // Track the pair count separately from the candidate data.
                 checked( // Provide the initial value for the pair count.
@@ -277,14 +277,14 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                     repairOperatorCount); // Use the repair operator count as a factor in the product.
 
             _averageReward = // Set the average reward for later work on this path.
-                new double[pairCount];
+                new double[pairCount]; // Use this value for the average reward update.
 
             Array.Fill( // Initialize the selected region with a uniform value.
                 _averageReward, // Supply _averageReward as input 1 to Fill.
                 initialAverageReward); // Supply initialAverageReward as input 2 to Fill.
 
             _plays = // Set the plays for later work on this path.
-                new int[pairCount];
+                new int[pairCount]; // Use this value for the plays update.
         } // Complete Session construction after its initialization steps.
 
         public string StrategyId => // Expose the strategy id through this member.
@@ -313,7 +313,7 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
 
             int repairIndex = // Record the repair index for later lookup or update.
                 pairIndex % // Provide the initial value for the repair index.
-                _repairOperatorCount;
+                _repairOperatorCount; // Use this divisor to determine the remainder.
 
             double score = // Keep the score local to the operation that uses it below.
                 ComputeScore( // Compute score from the inputs supplied in the following call.
@@ -419,10 +419,10 @@ public sealed class AlphaUcbOperatorPairSelectionStrategy :
                 if (score > bestScore) // Enter this case when the value reaches the upper side of the comparison boundary.
                 { // Keep the work that depends on this condition within the guarded path.
                     bestScore = // Set the best score for later work on this path.
-                        score;
+                        score; // Use this value for the best score update.
 
                     bestIndex = // Set the best index for later work on this path.
-                        i;
+                        i; // Use this value for the best index update.
                 } // Rejoin the enclosing operation after handling this condition.
             } // Finish the current indexed update before advancing i.
 

@@ -33,7 +33,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
         new() // Construct the target-typed value before applying the settings below.
         { // Supply the configuration values before the constructed object is used.
             GeneticAlgorithm = // Set the constructed object's genetic algorithm before using it.
-                new GeneticAlgorithmParameters
+                new GeneticAlgorithmParameters // Use this value for the genetic algorithm update.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 32, // Fix the initial population size for this scenario.
                     MaximumGenerations = 5, // Bound the number of generations used by this verification workload.
@@ -106,7 +106,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
     private sealed class LinearProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for LinearProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => solution;
+        public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for LinearProblem.
 
     private sealed class RandomInitializer : IGeneticPopulationInitializer<int>
@@ -124,7 +124,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             int secondParent, // Receive the second parent through the int contract.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            new(firstParent, secondParent);
+            new(firstParent, secondParent); // Produce the result of Crossover from this expression.
     } // End the fixture scope for IdentityCrossover.
 
     private sealed class NoOpMutation : IGeneticMutationMethod<int>
@@ -133,7 +133,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             int solution, // Use the solution representation supplied by the caller.
             IOptimizationProblem<int> problem, // Pass the shared objective contract for the integer fixture.
             IRandomSource random) => // Use the supplied random stream so this operation participates in the caller's stochastic sequence.
-            solution;
+            solution; // Produce the result of Mutate from this expression.
     } // End the fixture scope for NoOpMutation.
 
     private sealed class OneStepLocalSearch : ILocalSearchProcedure<int>
@@ -145,7 +145,7 @@ public class MemeticAlgorithmBenchmarks // Keep the benchmark operation with the
             ISolutionCloner<int> solutionCloner, // Use the solution snapshot policy supplied by the caller.
             CancellationToken cancellationToken) // Receive the cancellation signal owned by the caller.
         { // Prepare the local state needed to produce the result of Improve.
-            solution--;
+            solution--; // Reduce the solution after the current step.
 
             double objective = // Keep the candidate's scalar objective for the comparison or update below.
                 context.Evaluate(solution); // Compute the objective value using the operation and inputs below.

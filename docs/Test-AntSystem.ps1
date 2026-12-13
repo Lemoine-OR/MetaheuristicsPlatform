@@ -44,14 +44,14 @@ $optimizer = # Set the optimizer for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemOptimizer.cs" # Compute the value assigned to the optimizer.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "MetaheuristicAlgorithmIds.AntSystem",
-    "MetaheuristicFamily.SwarmIntelligence",
-    "MetaheuristicFamily.Constructive",
-    "pheromones.Evaporate()",
-    "_depositPolicy.GetDeposit",
-    "context.Evaluate(",
-    "context.EvaluateStopping",
-    "MaximumAntSystemIterations"
+    "MetaheuristicAlgorithmIds.AntSystem", # Keep this text entry in the order expected by its consumer.
+    "MetaheuristicFamily.SwarmIntelligence", # Keep this text entry in the order expected by its consumer.
+    "MetaheuristicFamily.Constructive", # Keep this text entry in the order expected by its consumer.
+    "pheromones.Evaporate()", # Keep this text entry in the order expected by its consumer.
+    "_depositPolicy.GetDeposit", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping", # Keep this text entry in the order expected by its consumer.
+    "MaximumAntSystemIterations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: optimizer is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -62,12 +62,12 @@ $engine = # Set the engine for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemConstructionEngine.cs" # Compute the value assigned to the engine.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "Gumbel-max",
-    "Math.Log(tau)",
-    "Math.Log(eta)",
-    "GetPheromoneKey",
-    "EvaluateHeuristic",
-    "MaximumConstructionSteps"
+    "Gumbel-max", # Keep this text entry in the order expected by its consumer.
+    "Math.Log(tau)", # Keep this text entry in the order expected by its consumer.
+    "Math.Log(eta)", # Keep this text entry in the order expected by its consumer.
+    "GetPheromoneKey", # Keep this text entry in the order expected by its consumer.
+    "EvaluateHeuristic", # Keep this text entry in the order expected by its consumer.
+    "MaximumConstructionSteps" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $engine.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: construction engine is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -78,10 +78,10 @@ $memory = # Set the memory for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemPheromoneMemory.cs" # Compute the value assigned to the memory.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "Evaporate()",
-    "_evaporationRounds++",
-    "Math.Pow(_retention, rounds)",
-    "double.Epsilon"
+    "Evaporate()", # Keep this text entry in the order expected by its consumer.
+    "_evaporationRounds++", # Keep this text entry in the order expected by its consumer.
+    "Math.Pow(_retention, rounds)", # Keep this text entry in the order expected by its consumer.
+    "double.Epsilon" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $memory.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: pheromone memory is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -92,10 +92,10 @@ $deposit = # Set the deposit for the operations that follow.
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\AntColony\AntSystemDepositPolicies.cs" # Compute the value assigned to the deposit.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "ConstantAntSystemDepositPolicy",
-    "PositiveInverseObjectiveAntSystemDepositPolicy",
-    "OptimizationSense.Minimize",
-    "_q / objective"
+    "ConstantAntSystemDepositPolicy", # Keep this text entry in the order expected by its consumer.
+    "PositiveInverseObjectiveAntSystemDepositPolicy", # Keep this text entry in the order expected by its consumer.
+    "OptimizationSense.Minimize", # Keep this text entry in the order expected by its consumer.
+    "_q / objective" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $deposit.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: deposit policies are missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -106,11 +106,11 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\AntSystemTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "FullIterationsUseExactlyOneObjectiveEvaluationPerAnt",
-    "GlobalEvaluationBudgetStopsInsideColonyWithoutOvershoot",
-    "SameSeedProducesSameResult",
-    "PositiveInverseDepositRejectsUnsupportedObjectiveScales",
-    "StableIdSupportsTypedFactoryRegistration"
+    "FullIterationsUseExactlyOneObjectiveEvaluationPerAnt", # Keep this text entry in the order expected by its consumer.
+    "GlobalEvaluationBudgetStopsInsideColonyWithoutOvershoot", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "PositiveInverseDepositRejectsUnsupportedObjectiveScales", # Keep this text entry in the order expected by its consumer.
+    "StableIdSupportsTypedFactoryRegistration" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Ant System validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -126,27 +126,27 @@ $entries = @($catalog.entries) # Collect the entries for the next processing ste
 # Historical validators validate their own foundation identities only.
 # They must not freeze future family-wide entry counts or statuses.
 foreach ($foundationId in @(
-    "aco.transition.ant-system-proportional",
-    "aco.update.all-ants",
-    "aco.deposit.constant",
-    "aco.deposit.inverse-positive-objective"
+    "aco.transition.ant-system-proportional", # Keep this text entry in the order expected by its consumer.
+    "aco.update.all-ants", # Keep this text entry in the order expected by its consumer.
+    "aco.deposit.constant", # Keep this text entry in the order expected by its consumer.
+    "aco.deposit.inverse-positive-objective" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     $foundation = # Set the foundation for the operations that follow.
         @($entries | Where-Object { [string]$_.id -eq $foundationId }) # Compute the value assigned to the foundation.
 
     if ($foundation.Count -ne 1 -or
-        [string]$foundation[0].status -ne "implemented") {
+        [string]$foundation[0].status -ne "implemented") { # Allow this alternative to satisfy the check.
         throw "Ant System validation: foundation identity '$foundationId' is missing, duplicated or not implemented." # Fail when the result count does not meet the contract.
     } # Continue only with the expected number of matches.
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($id in @(
-    "aco.transition.ant-system-proportional",
-    "aco.update.all-ants",
-    "aco.deposit.constant",
-    "aco.deposit.inverse-positive-objective",
-    "aco.variant.ant-colony-system",
-    "aco.variant.max-min-ant-system"
+    "aco.transition.ant-system-proportional", # Keep this text entry in the order expected by its consumer.
+    "aco.update.all-ants", # Keep this text entry in the order expected by its consumer.
+    "aco.deposit.constant", # Keep this text entry in the order expected by its consumer.
+    "aco.deposit.inverse-positive-objective", # Keep this text entry in the order expected by its consumer.
+    "aco.variant.ant-colony-system", # Keep this text entry in the order expected by its consumer.
+    "aco.variant.max-min-ant-system" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (@($entries | Where-Object { [string]$_.id -eq $id }).Count -ne 1) { # Check the number of matching entries before using the result.
         throw "Ant System validation: catalog identity '$id' is missing or duplicated." # Fail when the result count does not meet the contract.
@@ -157,7 +157,7 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\ant-system-dorigo-maniezzo-colorni-1996.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "@page ant_system_dorigo_maniezzo_colorni_1996",
+    "@page ant_system_dorigo_maniezzo_colorni_1996", # Keep this text entry in the order expected by its consumer.
     "## General description", # Require an overview of the algorithm.
     "## Technical specifications", # Require the implementation's technical details as a distinct section.
     "## Complexity", # Require an account of computational cost.
@@ -184,20 +184,20 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 # ACO Markdown/Doxygen delimiter regression guard
 if ([regex]::IsMatch(
-        $page,
-        '\\\([^\r\n]*?\\\)')) {
+        $page, # Pass this argument to IsMatch as part of the current transformation.
+        '\\\([^\r\n]*?\\\)')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Ant System validation: scientific page contains legacy inline Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
 if ([regex]::IsMatch(
-        $page,
-        '(?m)^[ \t]*\\\[[ \t]*$') -or
+        $page, # Pass this argument to IsMatch as part of the current transformation.
+        '(?m)^[ \t]*\\\[[ \t]*$') -or # Pass this argument to IsMatch as part of the current transformation.
     [regex]::IsMatch( # Run the IsMatch operation using the supplied arguments.
-        $page,
-        '(?m)^[ \t]*\\\][ \t]*$')) {
+        $page, # Pass this argument to IsMatch as part of the current transformation.
+        '(?m)^[ \t]*\\\][ \t]*$')) { # Pass this argument to IsMatch as part of the current transformation.
     throw "Ant System validation: scientific page contains legacy display Doxygen math delimiters." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Ant System validation passed: generic proportional construction + lazy exact evaporation + all-ant reinforcement + stable v0.44 foundation identities." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

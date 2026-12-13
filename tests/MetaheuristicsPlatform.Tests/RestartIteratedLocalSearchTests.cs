@@ -89,7 +89,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             new IteratedLocalSearchParameters { MaximumIterations = 0 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new IteratedLocalSearchParameters
+            new IteratedLocalSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 Acceptance = (NeighborhoodAcceptanceKind)999 // Set the constructed object's acceptance before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -100,8 +100,8 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     { // Set up the input and exercise the contract under test.
         string[] ids = // Keep the ids local to the operation that uses it below.
         [ // Provide the following sequence in the order expected by its consumer.
-            "multi-start-local-search",
-            "iterated-local-search-lourenco-martin-stutzle"
+            "multi-start-local-search", // Include this entry in the order expected by the collection's consumer.
+            "iterated-local-search-lourenco-martin-stutzle" // Include this entry in the order expected by the collection's consumer.
         ]; // Complete the sequence of values supplied as this input.
 
         foreach (string id in ids) // Process each id from the supplied sequence.
@@ -139,7 +139,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
     } // End the scenario after all assertions have been evaluated.
 
     private static INeighborhoodSearchInitialSolutionGenerator<int> Initial(int value) =>
-        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value);
+        new DelegateNeighborhoodSearchInitialSolutionGenerator<int>((_, _) => value); // Produce the result of Initial from this expression.
 
     private sealed class SequenceGenerator : INeighborhoodSearchInitialSolutionGenerator<int>
     { // Keep scenario setup and checks for SequenceGenerator together.
@@ -153,7 +153,7 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
             MetaheuristicsPlatform.Random.IRandomSource random) // Use the caller's random stream supplied by the caller.
         { // Assemble the fixture supplied by Create.
             int index = Math.Min(_index, _values.Length - 1); // Keep the index local to the operation that uses it below.
-            _index++;
+            _index++; // Advance the index after processing the current value.
             return _values[index]; // Return the indexed entry from the coordinate values to the caller.
         } // Keep fixture construction outside the assertions so the test can focus on the outcome.
     } // End the fixture scope for SequenceGenerator.
@@ -211,6 +211,6 @@ public sealed class RestartIteratedLocalSearchTests // Group the scenarios that 
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            (solution - _target) * (double)(solution - _target);
+            (solution - _target) * (double)(solution - _target); // Produce the result of Evaluate from this expression.
     } // End the fixture scope for QuadraticProblem.
 } // End the fixture scope for RestartIteratedLocalSearchTests.

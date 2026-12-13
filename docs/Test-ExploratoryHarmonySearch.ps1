@@ -15,23 +15,23 @@ $page=Read-Utf8File "docs\\pages\\algorithms\\exploratory-harmony-search-das-muk
 $science=$optimizer+$parameters+$page # Set the science for the operations that follow.
 
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011",
+    "exploratory-harmony-search-das-mukhopadhyay-roy-abraham-panigrahi-2011", # Keep this text entry in the order expected by its consumer.
     "10.1109/TSMCB.2010.2046035", # Provide the recorded publication DOI for the current documentation entry.
-    "ExploratoryHarmonySearchOptimizer",
-    "StandardDeviationMultiplier",
-    "Math.Sqrt(variance)",
-    "1.17",
-    "0.99",
-    "0.33"
+    "ExploratoryHarmonySearchOptimizer", # Keep this text entry in the order expected by its consumer.
+    "StandardDeviationMultiplier", # Keep this text entry in the order expected by its consumer.
+    "Math.Sqrt(variance)", # Keep this text entry in the order expected by its consumer.
+    "1.17", # Keep this text entry in the order expected by its consumer.
+    "0.99", # Keep this text entry in the order expected by its consumer.
+    "0.33" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $science.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "EHS validation: scientific marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 foreach($marker in @( # Check each required content marker against the generated documentation.
-    "PublishedDefaultKIsOnePointOneSeven",
-    "FineTuningWidthUsesHarmonyMemoryStandardDeviation",
-    "FactoryCreatesScientificIdentity"
+    "PublishedDefaultKIsOnePointOneSeven", # Keep this text entry in the order expected by its consumer.
+    "FineTuningWidthUsesHarmonyMemoryStandardDeviation", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesScientificIdentity" # Keep this text entry in the order expected by its consumer.
 )){
     if(-not $tests.Contains([string]$marker)){ # Check that this source or generated artifact contains the required marker.
         throw "EHS validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.

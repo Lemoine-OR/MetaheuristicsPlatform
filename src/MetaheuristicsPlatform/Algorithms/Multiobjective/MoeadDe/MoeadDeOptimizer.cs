@@ -178,7 +178,7 @@ public sealed class MoeadDeOptimizer :
                             MultiobjectiveToolkit.Clone( // Capture a copy for use independently of subsequent updates.
                                 candidate); // Pass the candidate solution to Clone.
 
-                        replacements++;
+                        replacements++; // Advance the replacements after processing the current value.
                     } // Rejoin the enclosing operation after handling this condition.
                 } // Finish the current neighbor before advancing the sequence.
             } // Finish the current indexed update before advancing subproblem.
@@ -214,8 +214,8 @@ public sealed class MoeadDeOptimizer :
                 weights[i] = // Write the indexed entry from the configured weight data into its indexed slot.
                     new[] // Build the sequence from the typed elements supplied below.
                     { // List the values in the order expected by the receiving operation.
-                        first,
-                        1.0 - first
+                        first, // Set entry 0 in the ordered data supplied by this initializer.
+                        1.0 - first // Set entry 1 in the ordered data supplied by this initializer.
                     }; // Complete the initialized value before exposing it to subsequent work.
             } // Finish the selected case before the common continuation.
             else // Select the alternative path when the preceding guard does not hold.

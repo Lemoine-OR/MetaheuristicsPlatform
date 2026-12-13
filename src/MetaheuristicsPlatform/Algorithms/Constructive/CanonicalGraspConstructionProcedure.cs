@@ -14,7 +14,7 @@ public sealed class CanonicalGraspConstructionProcedure<
     TEnumerator> : IGraspConstructionProcedure<TSolution> // Keep the implementation generic over TEnumerator.
     where TEnumerator : struct, IGraspCandidateEnumerator<TCandidate> // Require TEnumerator to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for CanonicalGraspConstructionProcedure within this type.
-    private readonly IGraspConstructionModel<TSolution, TCandidate, TEnumerator> _model;
+    private readonly IGraspConstructionModel<TSolution, TCandidate, TEnumerator> _model; // Keep the model as state owned by this type.
 
     /// <summary>Creates the canonical construction engine.</summary>
     public CanonicalGraspConstructionProcedure( // Creates the canonical construction engine.
@@ -84,7 +84,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                         in candidate, // Supply the candidate solution to the evaluation operation.
                         problem); // Supply the problem definition to the evaluation operation.
 
-                scoreEvaluations++;
+                scoreEvaluations++; // Advance the score evaluations after processing the current value.
 
                 if (!double.IsFinite(score)) // Reject the invalid input or state before the remaining operation can use it.
                 { // Reject values that fail the numeric validity check before further arithmetic.
@@ -141,7 +141,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                         in candidate, // Supply the candidate solution to the evaluation operation.
                         problem); // Supply the problem definition to the evaluation operation.
 
-                scoreEvaluations++;
+                scoreEvaluations++; // Advance the score evaluations after processing the current value.
 
                 if (!double.IsFinite(score)) // Reject the invalid input or state before the remaining operation can use it.
                 { // Reject values that fail the numeric validity check before further arithmetic.
@@ -177,7 +177,7 @@ public sealed class CanonicalGraspConstructionProcedure<
                 in selectedCandidate, // Pass selectedCandidate by read-only reference to ApplyCandidate.
                 problem); // Pass the problem definition to the update or repair operation.
 
-            constructionSteps++;
+            constructionSteps++; // Advance the construction steps after processing the current value.
         } // Return to the condition before attempting another pass.
 
         return new GraspConstructionResult<TSolution>( // Package this path's result using GraspConstructionResult<TSolution>.
@@ -190,7 +190,7 @@ public sealed class CanonicalGraspConstructionProcedure<
         double left, // Receive the left through the double contract.
         double right, // Receive the right through the double contract.
         GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
-        sense switch
+        sense switch // Produce the result of IsBetter from this expression.
         { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => left < right, // Supply the result associated with this explicit selector value.
             GraspGreedyScoreSense.Maximize => left > right, // Supply the result associated with this explicit selector value.
@@ -202,7 +202,7 @@ public sealed class CanonicalGraspConstructionProcedure<
         double worst, // Receive the worst through the double contract.
         double alpha, // Receive the alpha through the double contract.
         GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
-        sense switch
+        sense switch // Produce the result of ComputeThreshold from this expression.
         { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => // Resolve the result for this explicit selection case.
                 best + alpha * (worst - best), // Include the best solution retained so far as an additive contribution.
@@ -215,7 +215,7 @@ public sealed class CanonicalGraspConstructionProcedure<
         double score, // Receive the score through the double contract.
         double threshold, // Use the decision threshold supplied by the caller.
         GraspGreedyScoreSense sense) => // Use the objective direction supplied by the caller.
-        sense switch
+        sense switch // Produce the result of Qualifies from this expression.
         { // Choose an outcome according to the incoming mode or category.
             GraspGreedyScoreSense.Minimize => score <= threshold, // Supply the result associated with this explicit selector value.
             GraspGreedyScoreSense.Maximize => score >= threshold, // Supply the result associated with this explicit selector value.

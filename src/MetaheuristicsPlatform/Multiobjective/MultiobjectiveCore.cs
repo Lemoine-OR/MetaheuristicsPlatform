@@ -31,8 +31,8 @@ public interface IContinuousMultiobjectiveOptimizationProblem // Supplies the bo
 public sealed class ContinuousMultiobjectiveOptimizationProblem :
     IContinuousMultiobjectiveOptimizationProblem // Provide the IContinuousMultiobjectiveOptimizationProblem contract through this implementation.
 { // Keep the implementation and owned state for ContinuousMultiobjectiveOptimizationProblem within this type.
-    private readonly OptimizationSense[] _senses;
-    private readonly ContinuousMultiobjectiveEvaluator _evaluator;
+    private readonly OptimizationSense[] _senses; // Keep the senses as state owned by this type.
+    private readonly ContinuousMultiobjectiveEvaluator _evaluator; // Keep the evaluator as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="searchSpace">Bounds and dimensionality of the continuous decision space.</param>
@@ -80,7 +80,7 @@ public sealed class ContinuousMultiobjectiveOptimizationProblem :
                 "Objective vector has the wrong dimension.", // Supply this fixed value at argument 1 of ArgumentException.
                 nameof(objectives)); // Use the value computed by nameof as an input to ArgumentException.
 
-        _evaluator(solution, objectives);
+        _evaluator(solution, objectives); // Perform the evaluator operation before continuing with this path.
 
         for (int i = 0; i < objectives.Length; i++) // Visit each element of objectives in index order.
             if (!double.IsFinite(objectives[i])) // Reject the invalid input or state before the remaining operation can use it.
@@ -197,7 +197,7 @@ public static class ParetoDominance // Compares objective vectors using their co
             } // Finish the alternative path before continuing.
 
             if (leftBetter && rightBetter) // Require all the stated predicates before taking this branch.
-                return 0;
+                return 0; // Return the ordering result selected by the comparison above.
         } // Finish the current indexed update before advancing i.
 
         if (leftBetter == rightBetter) return 0; // Apply the case that requires these values to match.
@@ -228,12 +228,12 @@ internal static class MultiobjectiveToolkit
         out ulong seed) // Use the seed controlling the stochastic sequence supplied by the caller.
     { // Prepare the inputs and configuration assembled by CreateRandom.
         options ??= new OptimizationOptions();
-        options.Validate();
+        options.Validate(); // Check the preconditions enforced by Validate before continuing.
         seed = options.Seed; // Update the seed controlling the stochastic sequence for the current search step.
         return options.RandomSourceFactory.Create(seed); // Return the result produced by Create directly to the caller.
     } // Finish construction before returning the requested component or value.
 
-    public static MoCandidate Evaluate(
+    public static MoCandidate Evaluate( // Compute the objective or decision for the state supplied by the caller.
         IContinuousMultiobjectiveOptimizationProblem problem, // Use the problem definition supplied by the caller.
         double[] position, // Receive the position through the double[] contract.
         ref int evaluations) // Allow this operation to update the objective-evaluation count in the caller.
@@ -256,7 +256,7 @@ internal static class MultiobjectiveToolkit
         for (int i = 0; i < size; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
             double[] x = new double[dimension]; // Keep the x local to the operation that uses it below.
-            problem.SearchSpace.Sample(random, x);
+            problem.SearchSpace.Sample(random, x); // Perform the sample operation before continuing with this path.
             population.Add(Evaluate(problem, x, ref evaluations)); // Retain the supplied entry in the destination collection.
         } // Finish the current indexed update before advancing i.
 
@@ -323,10 +323,10 @@ internal static class MultiobjectiveToolkit
                 } // Finish the current dominated before advancing the sequence.
             } // Finish the current index before advancing the sequence.
 
-            AssignCrowding(front, senses);
+            AssignCrowding(front, senses); // Perform the assign crowding operation before continuing with this path.
             fronts.Add(front); // Retain the supplied entry in the destination collection.
             current = next; // Update the incumbent solution for the current search step.
-            rank++;
+            rank++; // Advance the rank after processing the current value.
         } // Return to the condition before attempting another pass.
 
         return fronts; // Pass the resulting fronts back to the caller.
@@ -416,7 +416,7 @@ internal static class MultiobjectiveToolkit
             break;
         } // Finish the current front before advancing the sequence.
 
-        SortFronts(selected, senses);
+        SortFronts(selected, senses); // Perform the sort fronts operation before continuing with this path.
         return selected; // Pass the resulting selected back to the caller.
     } // End NsgaEnvironmentalSelection after resolving its result or failure path.
 
@@ -660,14 +660,14 @@ internal static class MultiobjectiveToolkit
 
         if (archive.Count > capacity) // Enter this case when the value reaches the upper side of the comparison boundary.
         { // Apply the case selected by the size of the inputs or current state.
-            AssignCrowding(archive, senses);
+            AssignCrowding(archive, senses); // Perform the assign crowding operation before continuing with this path.
 
             int removeIndex = // Record the remove index for later lookup or update.
                 Enumerable.Range(0, archive.Count) // Use the result of First as the remove index for subsequent work.
                     .OrderBy( // Apply the stated ordering key to the sequence.
                         index => // Supply a callback that the enclosing operation invokes with its current input.
                             archive[index].Crowding)
-                    .First();
+                    .First(); // Read or invoke the first member on the value produced above.
 
             archive.RemoveAt(removeIndex); // Exclude the selected entry from the collection before later consumers inspect it.
         } // Finish processing the size-dependent case.
@@ -928,7 +928,7 @@ internal static class MultiobjectiveToolkit
             } // Rejoin the enclosing operation after handling this condition.
 
         if (candidateIndex < 0) // Enter this case when the value reaches the lower side of the comparison boundary.
-            return 0;
+            return 0; // Report the fixed numeric outcome for this case.
 
         return grid.Densities[
             grid.CellIds[ // Resolve the indexed position before reading or writing this collection entry.
@@ -1047,7 +1047,7 @@ internal static class MultiobjectiveToolkit
         int divisions) // Receive the divisions through the int contract.
     { // Prepare the local state needed to produce the result of Cell.
         if (maximum <= minimum) // Enter this case when the value reaches the lower side of the comparison boundary.
-            return 0;
+            return 0; // Report the fixed numeric outcome for this case.
 
         double scaled = // Keep the scaled local to the operation that uses it below.
             (value - minimum) / // Use this value as the numerator.

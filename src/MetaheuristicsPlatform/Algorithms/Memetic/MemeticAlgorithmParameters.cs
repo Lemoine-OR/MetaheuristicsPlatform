@@ -17,6 +17,6 @@ public sealed class MemeticAlgorithmParameters : IMetaheuristicParameters
     public void Validate() // Keep parameter checks at the configuration boundary.
     { // Check the preconditions handled by Validate.
         ArgumentNullException.ThrowIfNull(GeneticAlgorithm); // Apply the ThrowIfNull guard before using the current inputs.
-        GeneticAlgorithm.Validate();
+        GeneticAlgorithm.Validate(); // Check the preconditions enforced by Validate before continuing.
     } // Return normally once the applicable validation checks have passed.
 } // End the scope of the members that make up MemeticAlgorithmParameters.

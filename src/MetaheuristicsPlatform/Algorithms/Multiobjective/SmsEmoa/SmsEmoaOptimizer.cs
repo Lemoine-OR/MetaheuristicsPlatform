@@ -43,11 +43,11 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
         for (int iteration = 0; iteration < parameters.MaximumIterations; iteration++) // Index this pass using the configured iteration limit as its boundary.
         { // Process the current item selected by the iteration index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
+            MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses); // Perform the sort fronts operation before continuing with this path.
             MoCandidate first = MultiobjectiveToolkit.Tournament(population, random); // Keep the first local to the operation that uses it below.
             MoCandidate second = MultiobjectiveToolkit.Tournament(population, random); // Keep the second local to the operation that uses it below.
             double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
-            MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
+            MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex); // Perform the polynomial mutate operation before continuing with this path.
             problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
             population.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
             List<List<MoCandidate>> fronts = MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses); // Keep the fronts local to the operation that uses it below.
@@ -59,7 +59,7 @@ public sealed class SmsEmoaOptimizer : IMultiobjectiveOptimizer<SmsEmoaParameter
             { // Handle the complementary case after the preceding condition failed.
                 int local = Enumerable.Range(0, worstFront.Count) // Keep the local local to the operation that uses it below.
                     .OrderBy(index => HypervolumeUtilities.Contribution(worstFront, index, problem.ObjectiveSenses)) // Apply the stated ordering key to the sequence.
-                    .First();
+                    .First(); // Read or invoke the first member on the value produced above.
                 removeIndex = population.IndexOf(worstFront[local]); // Refresh the remove index before downstream comparisons or updates.
             } // Finish the alternative path before continuing.
             population.RemoveAt(removeIndex); // Exclude the selected entry from the collection before later consumers inspect it.

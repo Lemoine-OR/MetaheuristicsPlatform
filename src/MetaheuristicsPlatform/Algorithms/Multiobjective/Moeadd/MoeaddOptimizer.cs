@@ -74,7 +74,7 @@ public sealed class MoeaddOptimizer :
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
 
-            MultiobjectiveToolkit.SortFronts(
+            MultiobjectiveToolkit.SortFronts( // Perform the sort fronts operation before continuing with this path.
                 population, // Pass the parent population to SortFronts.
                 problem.ObjectiveSenses); // Compare each objective in the direction specified by the problem.
 
@@ -103,7 +103,7 @@ public sealed class MoeaddOptimizer :
                         parameters.CrossoverProbability, // Use the configured crossover probability for this operation.
                         parameters.DistributionIndex); // Use the configured distribution index for this operation.
 
-                MultiobjectiveToolkit.PolynomialMutate(
+                MultiobjectiveToolkit.PolynomialMutate( // Perturb the offspring using the bounded polynomial mutation operator.
                     child, // Supply child as input 1 to PolynomialMutate.
                     problem.SearchSpace, // Use the representation and bounds attached to this problem instance.
                     random, // Pass the caller's random stream to PolynomialMutate.
@@ -250,7 +250,7 @@ public sealed class MoeaddOptimizer :
                 int best = // Compute the best solution retained so far once for the operations that follow.
                     Enumerable.Range(0, list.Count) // Compute the best solution retained so far using the operation and inputs below.
                         .OrderBy(index => list[index].Value) // Apply the stated ordering key to the sequence.
-                        .First();
+                        .First(); // Read or invoke the first member on the value produced above.
 
                 chosen.Add( // Retain the supplied entry in the destination collection.
                     list[best].Candidate); // Read the candidate value for Add.

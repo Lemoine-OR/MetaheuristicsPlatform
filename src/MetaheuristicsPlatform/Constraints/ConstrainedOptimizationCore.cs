@@ -42,8 +42,8 @@ public interface IContinuousConstrainedOptimizationProblem // Provides the bound
 /// <summary>Wraps continuous objective and constraint callbacks in the platform&apos;s constrained problem contract.</summary>
 public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstrainedOptimizationProblem
 { // Keep the implementation and owned state for ContinuousConstrainedOptimizationProblem within this type.
-    private readonly ContinuousConstrainedObjective _objective;
-    private readonly ContinuousConstraintEvaluator _constraints;
+    private readonly ContinuousConstrainedObjective _objective; // Keep the objective as state owned by this type.
+    private readonly ContinuousConstraintEvaluator _constraints; // Keep the constraints as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="searchSpace">Bounds and dimensionality of the continuous decision space.</param>
@@ -96,7 +96,7 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     /// <returns>The objective value of the candidate.</returns>
     public double EvaluateObjective(ReadOnlySpan<double> solution) // Evaluates the objective for one candidate solution.
     { // Keep the evaluation state and temporary results scoped to this call.
-        RequireDimension(solution);
+        RequireDimension(solution); // Enforce the constraint checked by RequireDimension before using the value below.
         double value = _objective(solution); // Keep the value local to the operation that uses it below.
         if (!double.IsFinite(value)) throw new InvalidOperationException("Objective evaluation must be finite."); // Reject the invalid input or state before the remaining operation can use it.
         return value; // Pass the resulting value back to the caller.
@@ -108,10 +108,10 @@ public sealed class ContinuousConstrainedOptimizationProblem : IContinuousConstr
     /// <param name="equalities">Caller-owned buffer receiving equality constraint values.</param>
     public void EvaluateConstraints(ReadOnlySpan<double> solution, Span<double> inequalities, Span<double> equalities) // Evaluates constraint values for a candidate into caller-supplied buffers.
     { // Keep the evaluation state and temporary results scoped to this call.
-        RequireDimension(solution);
+        RequireDimension(solution); // Enforce the constraint checked by RequireDimension before using the value below.
         if (inequalities.Length != InequalityCount || equalities.Length != EqualityCount) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentException("Constraint vector dimensions do not match the problem."); // Stop this path and report the exception instead of returning a partial result.
-        _constraints(solution, inequalities, equalities);
+        _constraints(solution, inequalities, equalities); // Perform the constraints operation before continuing with this path.
         for (int i = 0; i < inequalities.Length; i++) if (!double.IsFinite(inequalities[i])) throw new InvalidOperationException("Inequality evaluation must be finite."); // Process the indexed range using i to select the current entry.
         for (int i = 0; i < equalities.Length; i++) if (!double.IsFinite(equalities[i])) throw new InvalidOperationException("Equality evaluation must be finite."); // Process the indexed range using i to select the current entry.
     } // Finish this evaluation path before returning control to the caller.
@@ -238,12 +238,12 @@ internal static class ConstraintToolkit
         options ??= new OptimizationOptions(); options.Validate(); seed = options.Seed; return options.RandomSourceFactory.Create(seed);
     } // Finish construction before returning the requested component or value.
     public static double ObjectiveKey(double objective, OptimizationSense sense) => sense == OptimizationSense.Minimize ? objective : -objective;
-    public static ConstrainedCandidate Evaluate(IContinuousConstrainedOptimizationProblem problem, double[] position, ref int evaluations)
+    public static ConstrainedCandidate Evaluate(IContinuousConstrainedOptimizationProblem problem, double[] position, ref int evaluations) // Compute the objective or decision for the state supplied by the caller.
     { // Keep the evaluation state and temporary results scoped to this call.
         double objective = problem.EvaluateObjective(position); // Compute the objective value once for the operations that follow.
         double[] inequalities = new double[problem.InequalityCount]; // Keep the inequalities local to the operation that uses it below.
         double[] equalities = new double[problem.EqualityCount]; // Keep the equalities local to the operation that uses it below.
-        problem.EvaluateConstraints(position, inequalities, equalities);
+        problem.EvaluateConstraints(position, inequalities, equalities); // Perform the evaluate constraints operation before continuing with this path.
         evaluations++; // Advance the objective-evaluation count after accounting for the current item.
         return new ConstrainedCandidate(position, objective, new ConstraintEvaluation(inequalities, equalities, problem.EqualityTolerance)); // Package this path's result using ConstrainedCandidate.
     } // Finish this evaluation path before returning control to the caller.

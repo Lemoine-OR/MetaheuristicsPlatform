@@ -80,7 +80,7 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
         { // Process the current item selected by the i index.
             for (int j = i + 1; j < InitialCliqueSize; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
-                builder.AddEdge(i, j);
+                builder.AddEdge(i, j); // Perform the add edge operation before continuing with this path.
                 degrees[i]++;
                 degrees[j]++;
             } // Finish the current indexed update before advancing j.
@@ -104,13 +104,13 @@ public sealed class BarabasiAlbertScaleFreeTopology : IPsoTopology
 
             foreach (int target in selected) // Process each target from the supplied sequence.
             { // Handle the current target from the input sequence.
-                builder.AddEdge(node, target);
+                builder.AddEdge(node, target); // Perform the add edge operation before continuing with this path.
                 degrees[node]++;
                 degrees[target]++;
             } // Finish the current target before advancing the sequence.
         } // Finish the current indexed update before advancing node.
 
-        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf);
+        PsoTopologyUtilities.AddOptionalSelfLoops(builder, IncludeSelf); // Perform the add optional self loops operation before continuing with this path.
         return builder.Build(); // Return the result produced by Build directly to the caller.
     } // Finish construction before returning the requested component or value.
 

@@ -7,7 +7,7 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     IEvaluationCacheKeySelector<TCandidate, TKey> // Provide the IEvaluationCacheKeySelector<TCandidate, TKey> contract through this implementation.
     where TKey : notnull // Require TKey to satisfy the operations used by this generic implementation.
 { // Keep the implementation and owned state for DelegateEvaluationCacheKeySelector within this type.
-    private readonly Func<TCandidate, TKey> _selector;
+    private readonly Func<TCandidate, TKey> _selector; // Keep the selector as state owned by this type.
 
     /// <summary>Stores the function used for candidate lookup keys.</summary>
     /// <param name="selector">Function that maps each candidate to its cache identity.</param>
@@ -25,5 +25,5 @@ public sealed class DelegateEvaluationCacheKeySelector<TCandidate, TKey> :
     /// <param name="candidate">Candidate passed to the function.</param>
     /// <returns>The function's cache key for this candidate.</returns>
     public TKey GetKey(TCandidate candidate) => // Invokes the configured key function.
-        _selector(candidate);
+        _selector(candidate); // Produce the result of GetKey from this expression.
 } // End the scope of the members that make up DelegateEvaluationCacheKeySelector.

@@ -12,7 +12,7 @@ public sealed class BitFlipGeneticMutationMethod :
     public BitFlipGeneticMutationMethod( // Initializes the component with the supplied settings.
         double perBitProbability) // Probability of attempting to flip each bit.
     { // Establish the initial state of BitFlipGeneticMutationMethod.
-        ValidateProbability(
+        ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             perBitProbability, // Supply perBitProbability as input 1 to ValidateProbability.
             nameof(perBitProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -66,8 +66,8 @@ public sealed class BitFlipGeneticMutationMethod :
 public sealed class IntegerRandomResetGeneticMutationMethod :
     IGeneticMutationMethod<int[]> // Provide the IGeneticMutationMethod<int[]> contract through this implementation.
 { // Keep the implementation and owned state for IntegerRandomResetGeneticMutationMethod within this type.
-    private readonly int[] _inclusiveLowerBounds;
-    private readonly int[] _exclusiveUpperBounds;
+    private readonly int[] _inclusiveLowerBounds; // Keep the inclusive lower bounds as state owned by this type.
+    private readonly int[] _exclusiveUpperBounds; // Keep the exclusive upper bounds as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="inclusiveLowerBounds">Inclusive lower bounds for the integer coordinates.</param>
@@ -88,7 +88,7 @@ public sealed class IntegerRandomResetGeneticMutationMethod :
                 "Integer mutation bound vectors must have equal lengths."); // Supply this fixed value at argument 1 of ArgumentException.
         } // Continue into the operation only when the guard permits it.
 
-        BitFlipGeneticMutationMethod.ValidateProbability(
+        BitFlipGeneticMutationMethod.ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             perGeneProbability, // Supply perGeneProbability as input 1 to ValidateProbability.
             nameof(perGeneProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -204,7 +204,7 @@ public sealed class SwapGeneticMutationMethod<T> :
         int second = random.NextInt32(solution.Length - 1); // Keep the second local to the operation that uses it below.
 
         if (second >= first) // Enter this case when the value reaches the upper side of the comparison boundary.
-            second++;
+            second++; // Advance the second after processing the current value.
 
         (solution[first], solution[second]) =
             (solution[second], solution[first]);
@@ -246,8 +246,8 @@ public sealed class InversionGeneticMutationMethod<T> :
         { // Perform one pass while the loop condition still permits progress.
             (solution[low], solution[high]) =
                 (solution[high], solution[low]);
-            low++;
-            high--;
+            low++; // Advance the low after processing the current value.
+            high--; // Reduce the high after the current step.
         } // Return to the condition before attempting another pass.
 
         return solution; // Return the solution representation to the caller.
@@ -260,8 +260,8 @@ public sealed class InversionGeneticMutationMethod<T> :
 public sealed class BoundedGaussianGeneticMutationMethod :
     IGeneticMutationMethod<double[]> // Provide the IGeneticMutationMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedGaussianGeneticMutationMethod within this type.
-    private readonly double[] _lowerBounds;
-    private readonly double[] _upperBounds;
+    private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
+    private readonly double[] _upperBounds; // Keep the upper bounds as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="lowerBounds">Lower bounds for the candidate coordinates.</param>
@@ -283,7 +283,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         if (!double.IsFinite(standardDeviation) || standardDeviation < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(standardDeviation)); // Stop this path and report the exception instead of returning a partial result.
 
-        BitFlipGeneticMutationMethod.ValidateProbability(
+        BitFlipGeneticMutationMethod.ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             perGeneProbability, // Supply perGeneProbability as input 1 to ValidateProbability.
             nameof(perGeneProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -306,7 +306,7 @@ public sealed class BoundedGaussianGeneticMutationMethod :
         IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Mutate.
-        RealMutationUtilities.ValidateSolution(
+        RealMutationUtilities.ValidateSolution( // Check the preconditions enforced by ValidateSolution before continuing.
             solution, // Pass the solution representation to ValidateSolution.
             _lowerBounds, // Supply _lowerBounds as input 2 to ValidateSolution.
             _upperBounds, // Supply _upperBounds as input 3 to ValidateSolution.
@@ -343,8 +343,8 @@ public sealed class BoundedGaussianGeneticMutationMethod :
 public sealed class BoundedPolynomialGeneticMutationMethod :
     IGeneticMutationMethod<double[]> // Provide the IGeneticMutationMethod<double[]> contract through this implementation.
 { // Keep the implementation and owned state for BoundedPolynomialGeneticMutationMethod within this type.
-    private readonly double[] _lowerBounds;
-    private readonly double[] _upperBounds;
+    private readonly double[] _lowerBounds; // Keep the lower bounds as state owned by this type.
+    private readonly double[] _upperBounds; // Keep the upper bounds as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="lowerBounds">Lower bounds for the candidate coordinates.</param>
@@ -366,7 +366,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         if (!double.IsFinite(distributionIndex) || distributionIndex < 0.0) // Reject the invalid input or state before the remaining operation can use it.
             throw new ArgumentOutOfRangeException(nameof(distributionIndex)); // Stop this path and report the exception instead of returning a partial result.
 
-        BitFlipGeneticMutationMethod.ValidateProbability(
+        BitFlipGeneticMutationMethod.ValidateProbability( // Check the preconditions enforced by ValidateProbability before continuing.
             perGeneProbability, // Supply perGeneProbability as input 1 to ValidateProbability.
             nameof(perGeneProbability)); // Use the value computed by nameof as an input to ValidateProbability.
 
@@ -389,7 +389,7 @@ public sealed class BoundedPolynomialGeneticMutationMethod :
         IOptimizationProblem<double[]> problem, // Problem supplying the objective and any domain-specific constraints.
         IRandomSource random) // Run-owned random source available to the operation.
     { // Prepare the local state needed to produce the result of Mutate.
-        RealMutationUtilities.ValidateSolution(
+        RealMutationUtilities.ValidateSolution( // Check the preconditions enforced by ValidateSolution before continuing.
             solution, // Pass the solution representation to ValidateSolution.
             _lowerBounds, // Supply _lowerBounds as input 2 to ValidateSolution.
             _upperBounds, // Supply _upperBounds as input 3 to ValidateSolution.

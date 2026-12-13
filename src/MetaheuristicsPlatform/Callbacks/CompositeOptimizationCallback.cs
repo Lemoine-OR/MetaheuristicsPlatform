@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Callbacks; // Keep the following types in the M
 /// <typeparam name="TSolution">Solution representation.</typeparam>
 public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCallback<TSolution>
 { // Keep the implementation and owned state for CompositeOptimizationCallback within this type.
-    private readonly IReadOnlyList<IOptimizationCallback<TSolution>> _callbacks;
+    private readonly IReadOnlyList<IOptimizationCallback<TSolution>> _callbacks; // Keep the callbacks as state owned by this type.
 
     /// <summary>Initializes the composite callback.</summary>
     public CompositeOptimizationCallback(params IOptimizationCallback<TSolution>[] callbacks) // Initializes the composite callback.
@@ -40,7 +40,7 @@ public sealed class CompositeOptimizationCallback<TSolution> : IOptimizationCall
         { // Handle the current callback from the input sequence.
             if ((callback.Events & eventFlag) != 0) // Handle the case where the compared values differ.
             { // Keep the work that depends on this condition within the guarded path.
-                callback.OnEvent(in optimizationEvent);
+                callback.OnEvent(in optimizationEvent); // Perform the on event operation before continuing with this path.
             } // Rejoin the enclosing operation after handling this condition.
         } // Finish the current callback before advancing the sequence.
     } // Return control to the caller after OnEvent completes.

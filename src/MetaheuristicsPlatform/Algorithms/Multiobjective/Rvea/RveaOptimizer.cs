@@ -46,14 +46,14 @@ public sealed class RveaOptimizer : IMultiobjectiveOptimizer<RveaParameters>
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
             cancellationToken.ThrowIfCancellationRequested(); // Observe cancellation before doing more work at this checkpoint.
-            MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses);
+            MultiobjectiveToolkit.SortFronts(population, problem.ObjectiveSenses); // Perform the sort fronts operation before continuing with this path.
             List<MoCandidate> children = new(parameters.PopulationSize); // Keep the children local to the operation that uses it below.
             while (children.Count < parameters.PopulationSize) // Recheck the continuation condition before performing another pass.
             { // Perform one pass while the loop condition still permits progress.
                 MoCandidate first = MultiobjectiveToolkit.Tournament(population, random); // Keep the first local to the operation that uses it below.
                 MoCandidate second = MultiobjectiveToolkit.Tournament(population, random); // Keep the second local to the operation that uses it below.
                 double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
-                MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
+                MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex); // Perform the polynomial mutate operation before continuing with this path.
                 problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
                 children.Add(MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations)); // Retain the supplied entry in the destination collection.
             } // Return to the condition before attempting another pass.

@@ -14,7 +14,7 @@ public sealed class FlowerPollinationOptimizer :
     IMetaheuristic<double[], FlowerPollinationParameters> // Provide the IMetaheuristic<double[], FlowerPollinationParameters> contract through this implementation.
 { // Keep the implementation and owned state for FlowerPollinationOptimizer within this type.
     // Fixed numerical realization of the published Levy-flight operator.
-    private const double MantegnaSigmaBeta15 =
+    private const double MantegnaSigmaBeta15 = // Keep the mantegna sigma beta15 as state owned by this type.
         0.6965745025576968; // Provide the initial value for the mantegna sigma beta15.
 
     /// <summary>Gets the catalog identity, scientific references, and supported capabilities of this implementation.</summary>
@@ -148,7 +148,7 @@ public sealed class FlowerPollinationOptimizer :
                 (double[])flowers[bestIndex].Clone(); // Provide the initial value for the best.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new FlowerPollinationState(
+                new FlowerPollinationState( // Use this value for the state update.
                     iteration - 1, // Pass the difference of these values to FlowerPollinationState.
                     FlowerPollinationPhase.Search, // Read the search value for FlowerPollinationState.
                     n, // Carry the computed n into FlowerPollinationState.
@@ -209,7 +209,7 @@ public sealed class FlowerPollinationOptimizer :
                     localCount++; // Advance the local count before processing the next candidate.
                 } // Finish the alternative path before continuing.
 
-                searchSpace.Clamp(
+                searchSpace.Clamp( // Project the proposed coordinates into the search space before using them.
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double candidateObjective = // Compute the proposed candidate objective once for the operations that follow.
@@ -217,13 +217,13 @@ public sealed class FlowerPollinationOptimizer :
                         candidate, // Evaluate the proposed candidate through the run's accounting context.
                         state); // Supply the algorithm's state snapshot for this lifecycle operation.
 
-                RequireFinite(candidateObjective);
+                RequireFinite(candidateObjective); // Exclude nonfinite scores before they enter selection and accounting.
 
                 if (problem.Sense.IsBetter( // Use the predicate's outcome to decide whether to enter the guarded work.
                         candidateObjective, // Pass the proposed candidate objective to IsBetter.
                         objectives[i])) // Interpret the indexed entry from the objective coordinates in the comparison without recomputing it.
                 { // Enter the replacement path only for a better objective under the configured sense.
-                    Array.Copy(
+                    Array.Copy( // Perform the copy operation before continuing with this path.
                         candidate, // Pass the candidate solution to Copy.
                         flowers[i], // Pass the selected entry from flowers to Copy.
                         dimension); // Pass the number of decision coordinates to Copy.
@@ -233,7 +233,7 @@ public sealed class FlowerPollinationOptimizer :
                 } // Keep the improvement update within the successful comparison branch.
 
                 state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                    state with
+                    state with // Produce the next snapshot by overriding selected fields of the current state.
                     {
                         GlobalPollinations = globalCount, // Set the constructed object's global pollinations before using it.
                         LocalPollinations = localCount // Set the constructed object's local pollinations before using it.
@@ -252,7 +252,7 @@ public sealed class FlowerPollinationOptimizer :
                     problem.Sense); // Carry the problem's minimize or maximize direction into this operation.
 
             state = // Replace the previous progress snapshot with the state prepared for this checkpoint.
-                new FlowerPollinationState(
+                new FlowerPollinationState( // Use this value for the state update.
                     iteration, // Capture the current iteration index in the state snapshot.
                     FlowerPollinationPhase.CompletedIteration, // Read the completed iteration value for FlowerPollinationState.
                     n, // Carry the computed n into FlowerPollinationState.
@@ -317,7 +317,7 @@ public sealed class FlowerPollinationOptimizer :
                 2.0 * Math.PI * u2); // Use the scaled result as input 1 to Cos.
     } // End StandardNormal after resolving its result or failure path.
 
-    private static int BestIndex(
+    private static int BestIndex( // Locate the candidate with the best score under the requested objective direction.
         ReadOnlySpan<double> values, // Use the coordinate values supplied by the caller.
         OptimizationSense sense) // Interpret objective comparisons using the caller's direction.
     { // Prepare the local state needed to produce the result of BestIndex.

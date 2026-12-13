@@ -41,7 +41,7 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
         List<MoCandidate> population = MultiobjectiveToolkit.Initialize(problem, parameters.PopulationSize, random, ref evaluations); // Compute the parent population once for the operations that follow.
         List<MoCandidate> archive = new(); // Keep the archive local to the operation that uses it below.
         foreach (MoCandidate candidate in population) // Process each candidate from the supplied sequence.
-            MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
+            MultiobjectiveToolkit.InsertGridArchive(archive, candidate, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Perform the insert grid archive operation before continuing with this path.
         double pm = parameters.MutationProbability < 0 ? 1.0 / problem.SearchSpace.Dimension : parameters.MutationProbability; // Keep the pm local to the operation that uses it below.
         for (int generation = 0; generation < parameters.MaximumGenerations; generation++) // Index this pass using the configured generation limit as its boundary.
         { // Process the current item selected by the generation index.
@@ -52,11 +52,11 @@ public sealed class PesaIIOptimizer : IMultiobjectiveOptimizer<PesaIIParameters>
                 MoCandidate first = MultiobjectiveToolkit.SelectAdaptiveGridLeader(archive, parameters.GridDivisions, problem.ObjectiveSenses, random); // Keep the first local to the operation that uses it below.
                 MoCandidate second = MultiobjectiveToolkit.SelectAdaptiveGridLeader(archive, parameters.GridDivisions, problem.ObjectiveSenses, random); // Keep the second local to the operation that uses it below.
                 double[] child = MultiobjectiveToolkit.SbxChild(first.Position, second.Position, problem.SearchSpace, random, parameters.CrossoverProbability, parameters.DistributionIndex); // Keep the child local to the operation that uses it below.
-                MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex);
+                MultiobjectiveToolkit.PolynomialMutate(child, problem.SearchSpace, random, pm, parameters.DistributionIndex); // Perform the polynomial mutate operation before continuing with this path.
                 problem.SearchSpace.Clamp(child); // Project the offspring coordinates back into the allowed representation.
                 MoCandidate evaluated = MultiobjectiveToolkit.Evaluate(problem, child, ref evaluations); // Keep the evaluated local to the operation that uses it below.
                 next.Add(evaluated); // Retain the supplied entry in the destination collection.
-                MultiobjectiveToolkit.InsertGridArchive(archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random);
+                MultiobjectiveToolkit.InsertGridArchive(archive, evaluated, parameters.ArchiveSize, parameters.GridDivisions, problem.ObjectiveSenses, random); // Perform the insert grid archive operation before continuing with this path.
             } // Return to the condition before attempting another pass.
             population = next; // Update the parent population for the current search step.
         } // Finish the current indexed update before advancing generation.

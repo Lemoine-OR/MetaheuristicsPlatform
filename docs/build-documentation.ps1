@@ -19,7 +19,7 @@ function Write-Utf8([string]$path, [string]$content) { # Define the text writer 
 
     [System.IO.File]::WriteAllText( # Write the complete generated content to its destination.
         $path, # Supply the already resolved file path to the read operation.
-        $content,
+        $content, # Pass this argument to WriteAllText as part of the current transformation.
         [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 } # Finish writing the generated text before continuing with downstream checks.
 
@@ -37,8 +37,8 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
 
     $section = # Set the section for the operations that follow.
         [regex]::Match( # Compute the value assigned to the section.
-            $text,
-            '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)')
+            $text, # Pass this argument to Match as part of the current transformation.
+            '(?ms)^##[ \t]+API example[ \t]*\r?\n(?<body>.*?)(?=^##[ \t]+|\z)') # Pass this argument to Match as part of the current transformation.
 
     if (-not $section.Success) { # Check the stated validation precondition.
         throw "Canonical algorithm page '$RelativePage' has no API example section." # Stop before proceeding with invalid or incomplete inputs.
@@ -46,8 +46,8 @@ function Get-MarkdownApiExample([string]$RelativePage) { # Keep the work and tem
 
     $code = # Set the code for the operations that follow.
         [regex]::Match( # Compute the value assigned to the code.
-            $section.Groups["body"].Value,
-            '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$')
+            $section.Groups["body"].Value, # Pass this argument to Match as part of the current transformation.
+            '(?ms)```(?:csharp)?[ \t]*\r?\n(?<code>.*?)\r?\n```[ \t]*$') # Pass this argument to Match as part of the current transformation.
 
     if (-not $code.Success) { # Check the stated validation precondition.
         throw "Canonical algorithm page '$RelativePage' has no fenced C# API example." # Stop before proceeding with invalid or incomplete inputs.
@@ -69,8 +69,8 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
 
     $explicit = # Set the explicit for the operations that follow.
         [regex]::Match( # Compute the value assigned to the explicit.
-            $text,
-            '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b')
+            $text, # Pass this argument to Match as part of the current transformation.
+            '(?m)^[ \t]*@page[ \t]+(?<id>[A-Za-z0-9_]+)\b') # Pass this argument to Match as part of the current transformation.
 
     if ($explicit.Success) { # Apply this part of the workflow only when its input or state condition holds.
         return $explicit.Groups["id"].Value + ".html" # Return the stated value or end the helper on this control path.
@@ -80,14 +80,14 @@ function Get-DoxygenPageFile([string]$RelativePage) { # Keep the work and tempor
         $RelativePage.Replace('\','/') # Compute the value assigned to the relative.
 
     if ($relative.StartsWith(
-            'docs/',
-            [System.StringComparison]::OrdinalIgnoreCase)) {
+            'docs/', # Pass this argument to StartsWith as part of the current transformation.
+            [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to StartsWith as part of the current transformation.
         $relative = $relative.Substring(5) # Set the relative for the operations that follow.
     } # Return to the common path after the condition-dependent work.
 
     if ($relative.EndsWith(
             '.md', # Identify the source or generated artifact consumed by this operation.
-            [System.StringComparison]::OrdinalIgnoreCase)) {
+            [System.StringComparison]::OrdinalIgnoreCase)) { # Pass this argument to EndsWith as part of the current transformation.
         $relative = $relative.Substring(0, $relative.Length - 3) # Set the relative for the operations that follow.
     } # Return to the common path after the condition-dependent work.
 
@@ -167,19 +167,19 @@ foreach ($family in @($catalog.families)) { # Process the current scientific fam
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             $_.category -eq $family.id -or
-            ($_.PSObject.Properties.Name -contains "additionalCategories" -and
-             @($_.additionalCategories) -contains $family.id)
+            ($_.PSObject.Properties.Name -contains "additionalCategories" -and # Allow this alternative to satisfy the check.
+             @($_.additionalCategories) -contains $family.id) # Require this condition in addition to the preceding check.
         }
     ).Count
     $familyCards.Add( # Add the prepared entry to the accumulated results.
-        "<div class='family'><h3><a href='families/$($family.id).html'>$(Html $family.name)</a></h3><div class='meta'>$(Html $family.description)<br><strong>$count public method(s)</strong></div></div>")
+        "<div class='family'><h3><a href='families/$($family.id).html'>$(Html $family.name)</a></h3><div class='meta'>$(Html $family.description)<br><strong>$count public method(s)</strong></div></div>") # Pass this argument to Add as part of the current transformation.
 } # Complete the work for the current scientific family before moving to the next item.
 
 $algorithmCards = New-Object System.Collections.Generic.List[string] # Set the algorithm cards for the operations that follow.
 foreach ($algorithm in @($catalog.algorithms)) { # Process the current algorithm descriptor before advancing the input collection.
     $composition = if ($algorithm.requiresComposition) { "<span class='badge'>composition</span>" } else { "" } # Set the composition for the operations that follow.
     $algorithmCards.Add( # Add the prepared entry to the accumulated results.
-        "<div class='card'><h3><a href='algorithms/$($algorithm.id).html'>$(Html $algorithm.name)</a>$composition</h3><div class='meta'>$(Html $algorithm.family)<br>$(Html $algorithm.time)<br>$(Html $algorithm.space)</div><span class='id'>$(Html $algorithm.id)</span></div>")
+        "<div class='card'><h3><a href='algorithms/$($algorithm.id).html'>$(Html $algorithm.name)</a>$composition</h3><div class='meta'>$(Html $algorithm.family)<br>$(Html $algorithm.time)<br>$(Html $algorithm.space)</div><span class='id'>$(Html $algorithm.id)</span></div>") # Pass this argument to Add as part of the current transformation.
 } # Complete the work for the current algorithm descriptor before moving to the next item.
 
 $homeBody = @"
@@ -202,15 +202,15 @@ foreach ($family in @($catalog.families)) { # Process the current scientific fam
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Keep only the entries matching the following predicate.
             $_.category -eq $family.id -or
-            ($_.PSObject.Properties.Name -contains "additionalCategories" -and
-             @($_.additionalCategories) -contains $family.id)
+            ($_.PSObject.Properties.Name -contains "additionalCategories" -and # Allow this alternative to satisfy the check.
+             @($_.additionalCategories) -contains $family.id) # Require this condition in addition to the preceding check.
         }
     ) # Finish collecting the inputs for the next operation.
     $cards = New-Object System.Collections.Generic.List[string] # Accumulate rendered cards before composing the page.
 
     foreach ($algorithm in $items) { # Process the current algorithm descriptor before advancing the input collection.
         $cards.Add( # Add the prepared entry to the accumulated results.
-            "<div class='card'><h3><a href='../algorithms/$($algorithm.id).html'>$(Html $algorithm.name)</a></h3><div class='meta'>$(Html $algorithm.time)<br>$(Html $algorithm.applicability)</div><span class='id'>$(Html $algorithm.id)</span></div>")
+            "<div class='card'><h3><a href='../algorithms/$($algorithm.id).html'>$(Html $algorithm.name)</a></h3><div class='meta'>$(Html $algorithm.time)<br>$(Html $algorithm.applicability)</div><span class='id'>$(Html $algorithm.id)</span></div>") # Pass this argument to Add as part of the current transformation.
     } # Complete the work for the current algorithm descriptor before moving to the next item.
 
     if ($cards.Count -eq 0) { # Choose this path based on the number of matches.
@@ -286,7 +286,7 @@ if ($null -eq $doxygen) { # Choose this path based on whether the optional input
     New-Item -ItemType Directory -Force -Path (Join-Path $site "api") | Out-Null # Prepare the requested file or directory before consumers access it.
     Write-Utf8 (Join-Path $site "api\index.html") (PageShell "API unavailable" "<h1>Generated API</h1><p>Doxygen was not available during this local build.</p>" "../") # Write the prepared text using the agreed UTF-8 encoding.
 } # Complete the actions selected by whether the optional input is available.
-else {
+else { # Use the fallback path when none of the preceding conditions holds.
     $doxygenBuildLog = # Set the doxygen build log for the operations that follow.
         Join-Path $Root "Documentation\doxygen-build.log" # Resolve the child location relative to the selected base path.
 
@@ -313,8 +313,8 @@ else {
           ForEach-Object { [string]$_ }) # Apply the following mapping to each pipeline input.
 
     [System.IO.File]::WriteAllLines( # Run the WriteAllLines operation using the supplied arguments.
-        $doxygenBuildLog,
-        $doxygenText,
+        $doxygenBuildLog, # Pass this argument to WriteAllLines as part of the current transformation.
+        $doxygenText, # Pass this argument to WriteAllLines as part of the current transformation.
         [System.Text.UTF8Encoding]::new($false)) # Run the new operation using the supplied arguments.
 
     $doxygenDiagnostics = # Set the doxygen diagnostics for the operations that follow.

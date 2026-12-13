@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// </summary>
 public sealed class FixedInformerWeightProvider : IInformerWeightProvider
 { // Keep the implementation and owned state for FixedInformerWeightProvider within this type.
-    private readonly Func<int, int, double> _weight;
+    private readonly Func<int, int, double> _weight; // Keep the weight as state owned by this type.
 
     /// <summary>Initializes the component with the supplied settings.</summary>
     /// <param name="weight">Fixed weight supplied by the informer policy.</param>

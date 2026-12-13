@@ -5,7 +5,7 @@ public static class OptimizationEventKindExtensions // Maps lifecycle event kind
 { // Keep the implementation and owned state for OptimizationEventKindExtensions within this type.
     /// <summary>Gets the corresponding callback flag.</summary>
     public static OptimizationCallbackEvents ToCallbackFlag(this OptimizationEventKind kind) => // Gets the corresponding callback flag.
-        kind switch
+        kind switch // Produce the result of ToCallbackFlag from this expression.
         { // Choose an outcome according to the incoming mode or category.
             OptimizationEventKind.Started => OptimizationCallbackEvents.Started, // Supply the result associated with this explicit selector value.
             OptimizationEventKind.EvaluationCompleted => OptimizationCallbackEvents.EvaluationCompleted, // Supply the result associated with this explicit selector value.

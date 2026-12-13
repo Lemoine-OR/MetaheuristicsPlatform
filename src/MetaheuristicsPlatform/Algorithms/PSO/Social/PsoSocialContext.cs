@@ -10,9 +10,9 @@ namespace MetaheuristicsPlatform.Algorithms.PSO.Social; // Keep the following ty
 /// </summary>
 public sealed class PsoSocialContext
 { // Keep the implementation and owned state for PsoSocialContext within this type.
-    private readonly double[] _positions;
-    private readonly double[] _personalBestPositions;
-    private readonly double[] _personalBestFitness;
+    private readonly double[] _positions; // Keep the positions as state owned by this type.
+    private readonly double[] _personalBestPositions; // Keep the personal best positions as state owned by this type.
+    private readonly double[] _personalBestFitness; // Keep the personal best fitness as state owned by this type.
 
     /// <summary>
     /// Initializes a no-copy social view over flat particle-major buffers.
@@ -192,7 +192,7 @@ public sealed class PsoSocialContext
                 vectorLength); // Supply vectorLength as input 1 to AllocateUninitializedArray.
 
         _personalBestFitness = // Set the personal best fitness for later work on this path.
-            (double[])personalBestFitness.Clone();
+            (double[])personalBestFitness.Clone(); // Use this value for the personal best fitness update.
 
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
@@ -231,7 +231,7 @@ public sealed class PsoSocialContext
     public int SwarmSize { get; } // Number of particles represented by the swarm.
     /// <summary>Number of coordinates in the candidate representation.</summary>
     public int Dimension { get; } // Number of coordinates in the candidate representation.
-    private NeighborhoodGraph? _graph;
+    private NeighborhoodGraph? _graph; // Keep the graph as state owned by this type.
 
     /// <summary>
     /// Gets whether an explicit materialized neighborhood graph is available.
@@ -256,7 +256,7 @@ public sealed class PsoSocialContext
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Obtains the current position of a particle.
     public ReadOnlySpan<double> GetPosition(
         int particle) => // Index of the particle being processed.
-        _positions.AsSpan(
+        _positions.AsSpan( // Produce the result of GetPosition from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
 
@@ -267,7 +267,7 @@ public sealed class PsoSocialContext
     public ReadOnlySpan<double>
         GetPersonalBestPosition(
             int particle) => // Index of the particle being processed.
-        _personalBestPositions.AsSpan(
+        _personalBestPositions.AsSpan( // Produce the result of GetPersonalBestPosition from this expression.
             Offset(particle), // Use the value computed by Offset as an input to AsSpan.
             Dimension); // Supply Dimension as input 2 to AsSpan.
 
@@ -278,14 +278,14 @@ public sealed class PsoSocialContext
     public double GetPersonalBestFitness(
         int particle) // Index of the particle being processed.
     { // Resolve the requested value from the available inputs and state.
-        ValidateParticle(particle);
+        ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
         return _personalBestFitness[particle];
     } // End the lookup after resolving the requested value or its failure path.
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)] // Specify the runtime implementation policy for this operation.
     private int Offset(int particle)
     { // Prepare the local state needed to produce the result of Offset.
-        ValidateParticle(particle);
+        ValidateParticle(particle); // Check the preconditions enforced by ValidateParticle before continuing.
         return particle * Dimension; // Return the computed value without retaining local intermediate state.
     } // End Offset after resolving its result or failure path.
 

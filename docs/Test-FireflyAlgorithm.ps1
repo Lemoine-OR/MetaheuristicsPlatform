@@ -45,14 +45,14 @@ $source = # Keep the current input text available for the checks or transformati
     Read-Utf8 "src\MetaheuristicsPlatform\Algorithms\Firefly\FireflyOptimizer.cs" # Compute the value assigned to the source.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "SquaredDistance(",
-    "Math.Exp(exponent)",
-    "random.NextDouble() - 0.5",
-    "context.Evaluate(",
-    "context.EvaluateStopping(",
-    "context.CompleteIteration(",
-    "partial pairwise sweep",
-    "MaximumFireflyIterations"
+    "SquaredDistance(", # Keep this text entry in the order expected by its consumer.
+    "Math.Exp(exponent)", # Keep this text entry in the order expected by its consumer.
+    "random.NextDouble() - 0.5", # Keep this text entry in the order expected by its consumer.
+    "context.Evaluate(", # Keep this text entry in the order expected by its consumer.
+    "context.EvaluateStopping(", # Keep this text entry in the order expected by its consumer.
+    "context.CompleteIteration(", # Keep this text entry in the order expected by its consumer.
+    "partial pairwise sweep", # Keep this text entry in the order expected by its consumer.
+    "MaximumFireflyIterations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $source.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Firefly validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -75,12 +75,12 @@ $tests = # Set the tests for the operations that follow.
     Read-Utf8 "tests\MetaheuristicsPlatform.Tests\FireflyAlgorithmTests.cs" # Compute the value assigned to the tests.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "TwoFirefliesWithPureAttractionPerformExactlyOneMove",
-    "EvaluationBudgetStopsInsidePairwiseSweepWithoutCountingIteration",
-    "ConstantBrightnessCompletesIterationWithoutAttractionEvaluations",
-    "MaximizationUsesObjectiveSenseSymmetrically",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesFireflyAlgorithm"
+    "TwoFirefliesWithPureAttractionPerformExactlyOneMove", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetStopsInsidePairwiseSweepWithoutCountingIteration", # Keep this text entry in the order expected by its consumer.
+    "ConstantBrightnessCompletesIterationWithoutAttractionEvaluations", # Keep this text entry in the order expected by its consumer.
+    "MaximizationUsesObjectiveSenseSymmetrically", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesFireflyAlgorithm" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $tests.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Firefly validation: focused test '$marker' is missing." # Report the missing marker so the affected input can be identified.
@@ -96,7 +96,7 @@ $entry = # Select the catalog entry associated with this documentation target.
         $catalog.algorithms | # Pass the selected output into the pipeline ending in Where-Object.
         Where-Object { # Filter the catalog records using their stable identifiers.
             [string]$_.id -eq
-                "firefly-algorithm-yang-2009"
+                "firefly-algorithm-yang-2009" # Use this comparison value for the selection.
         } # Finish matching the requested catalog identity.
     ) # Finish collecting the inputs for the next operation.
 
@@ -123,6 +123,6 @@ if ([regex]::IsMatch($page, '(?m)^[ \t]*\\(?:\[|\])[ \t]*$')) { # Check the stat
     throw "Firefly validation: page contains legacy display Doxygen math." # Stop before proceeding with invalid or incomplete inputs.
 } # Continue only if this validation guard passes.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Firefly validation passed: distance-decaying attraction + canonical randomization + exact partial-sweep accounting." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Firefly validation passed: distance-decaying attraction + canonical randomization + exact partial-sweep accounting." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

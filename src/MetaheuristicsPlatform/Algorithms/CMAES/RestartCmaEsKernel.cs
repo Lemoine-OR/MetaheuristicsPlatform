@@ -134,7 +134,7 @@ internal static class RestartCmaEsKernel
                 SmallPopulationEvaluationBudget: 0, // Set the small population evaluation budget input explicitly for the target-typed constructor.
                 GenerationBestFitness: null); // Set the generation best fitness input explicitly for the target-typed constructor.
 
-        context.Start(initialState);
+        context.Start(initialState); // Publish the initial algorithm state before recording search progress.
 
         for (int run = 0; run < totalRuns; run++) // Process the indexed range using run to select the current entry.
         { // Process the current item selected by the run index.
@@ -145,7 +145,7 @@ internal static class RestartCmaEsKernel
             if (run == 0) // Apply the case that requires these values to match.
             { // Keep the work that requires this condition separate from its alternative.
                 plan = // Set the plan for later work on this path.
-                    new RunPlan(
+                    new RunPlan( // Use this value for the plan update.
                         RestartIndex: 0, // Set the restart index input explicitly for RunPlan.
                         Regime: RestartCmaEsRegime.Initial, // Set the regime input explicitly for RunPlan.
                         PopulationSize: lambda0, // Set the population size input explicitly for RunPlan.
@@ -157,7 +157,7 @@ internal static class RestartCmaEsKernel
                 largeRestartIndex++; // Advance the large restart index before processing the next candidate.
 
                 plan = // Set the plan for later work on this path.
-                    new RunPlan(
+                    new RunPlan( // Use this value for the plan update.
                         RestartIndex: run, // Set the restart index input explicitly for RunPlan.
                         Regime: RestartCmaEsRegime.LargePopulation, // Set the regime input explicitly for RunPlan.
                         PopulationSize: // Set the population size input explicitly for RunPlan.
@@ -181,7 +181,7 @@ internal static class RestartCmaEsKernel
                     largeRestartIndex++; // Advance the large restart index before processing the next candidate.
 
                     plan = // Set the plan for later work on this path.
-                        new RunPlan(
+                        new RunPlan( // Use this value for the plan update.
                             RestartIndex: run, // Set the restart index input explicitly for RunPlan.
                             Regime: RestartCmaEsRegime.LargePopulation, // Set the regime input explicitly for RunPlan.
                             PopulationSize: // Set the population size input explicitly for RunPlan.
@@ -204,7 +204,7 @@ internal static class RestartCmaEsKernel
                             parameters.PopulationMultiplier); // Use the configured population multiplier for this operation.
 
                     plan = // Set the plan for later work on this path.
-                        new RunPlan(
+                        new RunPlan( // Use this value for the plan update.
                             RestartIndex: run, // Set the restart index input explicitly for RunPlan.
                             Regime: RestartCmaEsRegime.SmallPopulation, // Set the regime input explicitly for RunPlan.
                             PopulationSize: // Set the population size input explicitly for RunPlan.
@@ -489,7 +489,7 @@ internal static class RestartCmaEsKernel
                     context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                     z); // Supply z as input 2 to Fill.
 
-                CmaEsSymmetricEigenSolver.Transform(
+                CmaEsSymmetricEigenSolver.Transform( // Perform the transform operation before continuing with this path.
                     eigenvectors, // Supply eigenvectors as input 1 to Transform.
                     axisScales, // Supply axisScales as input 2 to Transform.
                     z, // Supply z as input 3 to Transform.
@@ -505,7 +505,7 @@ internal static class RestartCmaEsKernel
                         (sigma * transformed[i]); // Include this value in the accumulated sum.
                 } // Finish the current indexed update before advancing i.
 
-                continuousProblem.SearchSpace.Clamp(
+                continuousProblem.SearchSpace.Clamp( // Perform the clamp operation before continuing with this path.
                     candidate.AsSpan()); // Project this proposed value into the permitted interval.
 
                 double[] step = // Read the size of the proposed update from the relevant indexed position.
@@ -552,7 +552,7 @@ internal static class RestartCmaEsKernel
                         generationBest.Value)) // Use generationBest's value as an input to IsBetter.
                 { // Enter the replacement path only for a better objective under the configured sense.
                     generationBest = // Set the generation best for later work on this path.
-                        objective;
+                        objective; // Use this value for the generation best update.
                 } // Keep the improvement update within the successful comparison branch.
 
                 StoppingDecision partialStop = // Keep the partial stop local to the operation that uses it below.
@@ -761,7 +761,7 @@ internal static class RestartCmaEsKernel
                     eigenvectors, // Supply eigenvectors as input 4 to Decompose.
                     axisScales); // Supply axisScales as input 5 to Decompose.
 
-            CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite(
+            CmaEsSymmetricEigenSolver.ReconstructPositiveDefinite( // Perform the reconstruct positive definite operation before continuing with this path.
                 eigenvectors, // Supply eigenvectors as input 1 to ReconstructPositiveDefinite.
                 axisScales, // Supply axisScales as input 2 to ReconstructPositiveDefinite.
                 covariance); // Supply covariance as input 3 to ReconstructPositiveDefinite.
@@ -1041,7 +1041,7 @@ internal static class RestartCmaEsKernel
                 weight;
 
             sum += // Accumulate this contribution in the running sum.
-                weight;
+                weight; // Use this value for the sum update.
         } // Finish the current indexed update before advancing rank.
 
         for (int rank = 0; // Process the indexed range using rank to select the current entry.
@@ -1077,14 +1077,14 @@ internal static class RestartCmaEsKernel
     { // Prepare the local state needed to produce the result of CompareFitness.
         if (sense.IsBetter(left, right)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return -1;
+            return -1; // Return the signed result selected by this branch.
         } // Keep the improvement update within the successful comparison branch.
 
         if (sense.IsBetter(right, left)) // Use the predicate's outcome to decide whether to enter the guarded work.
         { // Enter the replacement path only for a better objective under the configured sense.
-            return 1;
+            return 1; // Return the ordering result selected by the comparison above.
         } // Keep the improvement update within the successful comparison branch.
 
-        return 0;
+        return 0; // Return the ordering result selected by the comparison above.
     } // End CompareFitness after resolving its result or failure path.
 } // End the scope of the members that make up RestartCmaEsKernel.

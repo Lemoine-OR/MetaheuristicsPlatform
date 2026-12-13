@@ -31,24 +31,24 @@ if ($versionText -lt [version]"0.27.1") { # Check the repository version against
 $doxyfile = Read-Utf8 "docs\Doxyfile" # Set the doxyfile for the operations that follow.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    'FILTER_PATTERNS',
+    'FILTER_PATTERNS', # Keep this text entry in the order expected by its consumer.
     'Doxygen-CSharpCompatibilityFilter.ps1', # Identify the source or generated artifact consumed by this operation.
-    'WARN_AS_ERROR',
-    'FAIL_ON_WARNINGS',
-    'WARN_LOGFILE',
-    'MATHJAX_FORMAT',
-    'MATHJAX_RELPATH',
-    'mathjax@3.2.2',
-    'NUM_PROC_THREADS',
-    'CLASS_GRAPH',
-    'COLLABORATION_GRAPH',
-    'GROUP_GRAPHS',
-    'INCLUDE_GRAPH',
-    'INCLUDED_BY_GRAPH',
-    'DIRECTORY_GRAPH',
-    'GRAPHICAL_HIERARCHY',
-    'DOT_GRAPH_MAX_NODES',
-    'MAX_DOT_GRAPH_DEPTH'
+    'WARN_AS_ERROR', # Keep this text entry in the order expected by its consumer.
+    'FAIL_ON_WARNINGS', # Keep this text entry in the order expected by its consumer.
+    'WARN_LOGFILE', # Keep this text entry in the order expected by its consumer.
+    'MATHJAX_FORMAT', # Keep this text entry in the order expected by its consumer.
+    'MATHJAX_RELPATH', # Keep this text entry in the order expected by its consumer.
+    'mathjax@3.2.2', # Keep this text entry in the order expected by its consumer.
+    'NUM_PROC_THREADS', # Keep this text entry in the order expected by its consumer.
+    'CLASS_GRAPH', # Keep this text entry in the order expected by its consumer.
+    'COLLABORATION_GRAPH', # Keep this text entry in the order expected by its consumer.
+    'GROUP_GRAPHS', # Keep this text entry in the order expected by its consumer.
+    'INCLUDE_GRAPH', # Keep this text entry in the order expected by its consumer.
+    'INCLUDED_BY_GRAPH', # Keep this text entry in the order expected by its consumer.
+    'DIRECTORY_GRAPH', # Keep this text entry in the order expected by its consumer.
+    'GRAPHICAL_HIERARCHY', # Keep this text entry in the order expected by its consumer.
+    'DOT_GRAPH_MAX_NODES', # Keep this text entry in the order expected by its consumer.
+    'MAX_DOT_GRAPH_DEPTH' # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $doxyfile.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: Doxyfile is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -56,17 +56,17 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($graphPolicyMarker in @(
-    'CLASS_GRAPH            = BUILTIN',
-    'COLLABORATION_GRAPH    = NO',
-    'GROUP_GRAPHS           = NO',
-    'INCLUDE_GRAPH          = NO',
-    'INCLUDED_BY_GRAPH      = NO',
-    'DIRECTORY_GRAPH        = NO',
-    'GRAPHICAL_HIERARCHY    = NO',
-    'CALL_GRAPH             = NO',
-    'CALLER_GRAPH           = NO',
-    'DOT_GRAPH_MAX_NODES    = 40',
-    'MAX_DOT_GRAPH_DEPTH    = 2'
+    'CLASS_GRAPH            = BUILTIN', # Keep this text entry in the order expected by its consumer.
+    'COLLABORATION_GRAPH    = NO', # Keep this text entry in the order expected by its consumer.
+    'GROUP_GRAPHS           = NO', # Keep this text entry in the order expected by its consumer.
+    'INCLUDE_GRAPH          = NO', # Keep this text entry in the order expected by its consumer.
+    'INCLUDED_BY_GRAPH      = NO', # Keep this text entry in the order expected by its consumer.
+    'DIRECTORY_GRAPH        = NO', # Keep this text entry in the order expected by its consumer.
+    'GRAPHICAL_HIERARCHY    = NO', # Keep this text entry in the order expected by its consumer.
+    'CALL_GRAPH             = NO', # Keep this text entry in the order expected by its consumer.
+    'CALLER_GRAPH           = NO', # Keep this text entry in the order expected by its consumer.
+    'DOT_GRAPH_MAX_NODES    = 40', # Keep this text entry in the order expected by its consumer.
+    'MAX_DOT_GRAPH_DEPTH    = 2' # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $doxyfile.Contains($graphPolicyMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: scalable graph policy is missing '$graphPolicyMarker'." # Report the missing marker so the affected input can be identified.
@@ -86,10 +86,10 @@ $filter = # Set the filter for the operations that follow.
     Read-Utf8 "docs\Doxygen-CSharpCompatibilityFilter.ps1" # Compute the value assigned to the filter.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    'record(?!\s+struct\b)',
-    'required\s+',
-    'init\s*;',
-    'GuidedDescentResult'
+    'record(?!\s+struct\b)', # Keep this text entry in the order expected by its consumer.
+    'required\s+', # Keep this text entry in the order expected by its consumer.
+    'init\s*;', # Keep this text entry in the order expected by its consumer.
+    'GuidedDescentResult' # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $filter.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: C# compatibility filter is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -100,9 +100,9 @@ $build = # Set the build for the operations that follow.
     Read-Utf8 "docs\build-documentation.ps1" # Compute the value assigned to the build.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    'doxygen-build.log',
-    'Doxygen emitted diagnostics',
-    '(?i)(^|:\s)(warning|error):'
+    'doxygen-build.log', # Keep this text entry in the order expected by its consumer.
+    'Doxygen emitted diagnostics', # Keep this text entry in the order expected by its consumer.
+    '(?i)(^|:\s)(warning|error):' # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $build.Contains($marker)) { # Check that this source or generated artifact contains the required marker.
         throw "Doxygen quality validation: documentation build is missing '$marker'." # Report the missing marker so the affected input can be identified.
@@ -111,10 +111,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
 
 $markdownFiles = # Collect the markdown files for the next processing step.
     @( # Collect these pipeline results as an explicit array, including empty and single-item results.
-        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> <# Collect the matching file-system entries before applying downstream filters. #> `
-            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> <# Use this path literally so metacharacters do not change the selected input. #> `
-            -Recurse <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> <# Include nested directories when locating inputs. #> `
-            -File <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> <# Consider only regular files in this enumeration. #> `
+        Get-ChildItem <# Collect the matching file-system entries before applying downstream filters. #> `
+            -LiteralPath (Join-Path $Root "docs\pages") <# Resolve the path from the specified base and child location. #> <# Use this path literally so metacharacters do not change the selected input. #> `
+            -Recurse <# Include nested directories when locating inputs. #> `
+            -File <# Consider only regular files in this enumeration. #> `
             -Filter "*.md" # Limit the enumerated inputs to files matching this filter.
     ) # Finish collecting the inputs for the next operation.
 
@@ -137,7 +137,7 @@ $legacyInline = # Set the legacy inline for the operations that follow.
 foreach ($file in $markdownFiles) { # Process the current file before advancing the input collection.
     $text = # Keep the current input text available for the checks or transformations below.
         [System.IO.File]::ReadAllText( # Read the full input into memory before processing its contents.
-            $file.FullName,
+            $file.FullName, # Pass this argument to ReadAllText as part of the current transformation.
             [System.Text.Encoding]::UTF8) # Use UTF-8 so non-ASCII names and scientific notation are read consistently.
 
     if ($bareDisplayOpen.IsMatch($text) -or
@@ -154,6 +154,6 @@ foreach ($file in $markdownFiles) { # Process the current file before advancing 
     } # Continue only if this validation guard passes.
 } # Complete the work for the current file before moving to the next item.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Doxygen quality validation passed: compatibility filter wired, strict diagnostics enabled, Markdown math normalized." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Doxygen quality validation passed: compatibility filter wired, strict diagnostics enabled, Markdown math normalized." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

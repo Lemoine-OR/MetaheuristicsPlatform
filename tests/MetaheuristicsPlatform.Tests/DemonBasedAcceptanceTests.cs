@@ -43,7 +43,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             10.0, 7.0, 7.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
 
-        policy.CompleteTransition(OptimizationSense.Minimize, in step);
+        policy.CompleteTransition(OptimizationSense.Minimize, in step); // Perform the complete transition operation before continuing with this path.
 
         Assert.Equal(5.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -57,7 +57,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             10.0, 13.0, 13.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
 
-        policy.CompleteTransition(OptimizationSense.Minimize, in step);
+        policy.CompleteTransition(OptimizationSense.Minimize, in step); // Perform the complete transition operation before continuing with this path.
 
         Assert.Equal(2.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -71,7 +71,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             10.0, 13.0, 10.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
 
-        policy.CompleteTransition(OptimizationSense.Minimize, in step);
+        policy.CompleteTransition(OptimizationSense.Minimize, in step); // Perform the complete transition operation before continuing with this path.
 
         Assert.Equal(2.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
@@ -86,14 +86,14 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 8.0, 8.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
-        policy.CompleteTransition(OptimizationSense.Minimize, in improve);
+        policy.CompleteTransition(OptimizationSense.Minimize, in improve); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(initialTotal, 8.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
 
         var worsen = new TrajectoryStepResult( // Keep the worsen local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             8.0, 11.0, 11.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
-        policy.CompleteTransition(OptimizationSense.Minimize, in worsen);
+        policy.CompleteTransition(OptimizationSense.Minimize, in worsen); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(initialTotal, 11.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -113,7 +113,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 8.0, 8.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
-        policy.CompleteTransition(OptimizationSense.Maximize, in step);
+        policy.CompleteTransition(OptimizationSense.Maximize, in step); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(1.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -127,14 +127,14 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 12.0, 12.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
-        policy.CompleteTransition(OptimizationSense.Maximize, in improve);
+        policy.CompleteTransition(OptimizationSense.Maximize, in improve); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(initialTotal, -12.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
 
         var worsen = new TrajectoryStepResult( // Keep the worsen local to the operation that uses it below.
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             12.0, 9.0, 9.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Worsening); // Read the worsening value for TrajectoryStepResult.
-        policy.CompleteTransition(OptimizationSense.Maximize, in worsen);
+        policy.CompleteTransition(OptimizationSense.Maximize, in worsen); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(initialTotal, -9.0 + policy.Credit, 12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -151,7 +151,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
             true, true, true, false, // Supply this fixed value at argument 1 of TrajectoryStepResult.
             10.0, 7.0, 7.0, // Supply this fixed value at argument 5 of TrajectoryStepResult.
             TrajectoryTransitionQuality.Improving); // Read the improving value for TrajectoryStepResult.
-        policy.CompleteTransition(OptimizationSense.Minimize, in step);
+        policy.CompleteTransition(OptimizationSense.Minimize, in step); // Perform the complete transition operation before continuing with this path.
         Assert.Equal(3.0, policy.Credit); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -205,7 +205,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => solution;
+        public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
     private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>
@@ -236,13 +236,13 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
 
         public void Apply(ref int solution, in int move)
         { // Apply the proposed operation to the supplied candidate or state.
-            ApplyCalls++;
+            ApplyCalls++; // Advance the apply calls after processing the current value.
             solution += move; // Accumulate this contribution in the solution representation.
         } // End the update before the surrounding search consumes the resulting state.
 
         public void Undo(ref int solution, in int move, in int undo)
         { // Limit intermediate state for Undo to the current operation.
-            UndoCalls++;
+            UndoCalls++; // Advance the undo calls after processing the current value.
             solution = undo; // Update the solution representation for the current search step.
         } // Return control to the caller after Undo completes.
     } // End the fixture scope for CountingIntMoveOperator.
@@ -268,7 +268,7 @@ public sealed class DemonBasedAcceptanceTests // Group the scenarios that exerci
         public ulong NextUInt64() => 0UL;
         public double NextDouble()
         { // Prepare the local state needed to produce the result of NextDouble.
-            NextDoubleCalls++;
+            NextDoubleCalls++; // Advance the next double calls after processing the current value.
             return 0.0; // Use this fixed outcome to exercise the caller's handling of the fixture.
         } // End NextDouble after resolving its result or failure path.
 

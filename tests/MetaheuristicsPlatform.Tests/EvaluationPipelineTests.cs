@@ -13,7 +13,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
             new EvaluationPipeline<int, MutableSolution>( // Construct the value used for pipeline before invoking its consumers.
                 new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                     static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                        new MutableSolution(candidate)),
+                        new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                 new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                     static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                         solution.Value),
@@ -96,7 +96,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                 new EvaluationPipeline<int, MutableSolution>(
                     new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to EvaluationPipeline<int, MutableSolution>.
                         static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                            new MutableSolution(candidate)),
+                            new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
                     new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to EvaluationPipeline<int, MutableSolution>.
                         static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                             solution.Value),
@@ -114,7 +114,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
         new( // Assemble the target-typed result using the ordered inputs below.
             new DelegateSolutionDecoder<int, MutableSolution>( // Construct the value consumed as input 1 to the enclosing constructor.
                 static (candidate, _) => // Supply a callback that the enclosing operation invokes with its current input.
-                    new MutableSolution(candidate)),
+                    new MutableSolution(candidate)), // Wrap the candidate in the mutable fixture representation before passing it on.
             new DelegateSolutionEvaluator<MutableSolution>( // Construct the value consumed as input 2 to the enclosing constructor.
                 static (solution, _) => // Supply a callback that the enclosing operation invokes with its current input.
                     solution.Value),
@@ -141,7 +141,7 @@ public sealed class EvaluationPipelineTests // Group the scenarios that exercise
                             CancellationToken _) => // Receive the cancellation signal owned by the caller.
                         { // Keep the callback's work scoped to the current invocation.
                             candidate = // Update the candidate solution for the current search step.
-                                solution.Value;
+                                solution.Value; // Use this value for the candidate update.
                         }) // Finish the fixture input before running or checking the operation.
                     : null); // Use this alternative when the preceding condition fails.
 

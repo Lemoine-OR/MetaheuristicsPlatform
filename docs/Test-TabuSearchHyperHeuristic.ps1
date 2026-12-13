@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop" # Stop the script when a command reports an erro
 Set-StrictMode -Version Latest # Surface missing variables and other invalid operations during script execution.
 
 $pagePath = # Resolve the documentation page in the configured checkout.
-    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> <# Resolve the child location relative to the selected base path. #> `
+    Join-Path $Root <# Resolve the path from the specified base and child location. #> <# Resolve the child location relative to the selected base path. #> `
         "docs\pages\algorithms\tabu-search-hyperheuristic-burke-kendall-soubeiga-2003.md" # Identify the source or generated artifact consumed by this operation.
 
 if (-not (Test-Path -LiteralPath $pagePath -PathType Leaf)) { # Require the expected rendered page before inspecting its contents.
@@ -32,10 +32,10 @@ foreach ($marker in @( # Check the required documentation markers one at a time.
         "### Assumptions", # Require explicit assumptions for applying the method.
         "### Convergence conditions", # Require a section covering convergence conditions and their limits.
         "### Scientific references", # Require a section that identifies the supporting scientific sources.
-        "tabu-search-hyperheuristic-burke-kendall-soubeiga-2003",
+        "tabu-search-hyperheuristic-burke-kendall-soubeiga-2003", # Keep this text entry in the order expected by its consumer.
         "10.1023/B:HEUR.0000012446.94732.B6", # Provide the recorded publication DOI for the current documentation entry.
         "## Reproduction mode", # Require the documentation to state how the result can be reproduced.
-        "mechanism-preserving-platform-adaptation"
+        "mechanism-preserving-platform-adaptation" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw ( # Report the missing marker so the affected input can be identified.

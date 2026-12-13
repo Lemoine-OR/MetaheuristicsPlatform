@@ -47,11 +47,11 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     public void GreatDelugeLevelAdvancesLinearlyInBothSenses() // Verify the scenario for great deluge level advances linearly in both senses.
     { // Set up the input and exercise the contract under test.
         var min = new GreatDelugeAcceptancePolicy(10.0); // Keep the min local to the operation that uses it below.
-        min.AdvanceLevel(OptimizationSense.Minimize,0.25);
+        min.AdvanceLevel(OptimizationSense.Minimize,0.25); // Perform the advance level operation before continuing with this path.
         Assert.Equal(9.75,min.WaterLevel,12); // Compare the observed result with the fixture's expectation.
 
         var max = new GreatDelugeAcceptancePolicy(10.0); // Keep the max local to the operation that uses it below.
-        max.AdvanceLevel(OptimizationSense.Maximize,0.25);
+        max.AdvanceLevel(OptimizationSense.Maximize,0.25); // Perform the advance level operation before continuing with this path.
         Assert.Equal(10.25,max.WaterLevel,12); // Compare the observed result with the fixture's expectation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -190,7 +190,7 @@ public sealed class DueckAcceptanceTrajectoryTests // Group the scenarios that e
     private sealed class MinProblem : IOptimizationProblem<int>
     { // Keep scenario setup and checks for MinProblem together.
         public OptimizationSense Sense => OptimizationSense.Minimize; // Define the fixture objective so smaller values are preferred.
-        public double Evaluate(int solution) => solution;
+        public double Evaluate(int solution) => solution; // Compute the objective or decision for the state supplied by the caller.
     } // End the fixture scope for MinProblem.
 
     private sealed class ConstantInitial : IAcceptanceTrajectoryInitialSolutionGenerator<int>

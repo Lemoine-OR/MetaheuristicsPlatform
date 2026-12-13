@@ -155,14 +155,14 @@ public sealed class FireflyAlgorithmTests // Group the scenarios that exercise t
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new FireflyParameters
+                new FireflyParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     PopulationSize = 1 // Fix the initial population size for this scenario.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new FireflyParameters
+                new FireflyParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     LightAbsorptionCoefficient = -1.0 // Set the constructed object's light absorption coefficient before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.

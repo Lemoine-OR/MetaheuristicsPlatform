@@ -114,25 +114,25 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     public void GlsParametersRejectInvalidValues() // Verify the scenario for gls parameters reject invalid values.
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GuidedLocalSearchParameters
+            new GuidedLocalSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 PenaltyWeight = 0.0 // Set the constructed object's penalty weight before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GuidedLocalSearchParameters
+            new GuidedLocalSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumPenaltyUpdates = 0 // Set the constructed object's maximum penalty updates before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GuidedLocalSearchParameters
+            new GuidedLocalSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 MaximumAcceptedMovesPerPenaltyPhase = 0 // Set the constructed object's maximum accepted moves per penalty phase before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>(() => // Require the API to reject the out-of-range configuration.
-            new GuidedLocalSearchParameters
+            new GuidedLocalSearchParameters // Check the preconditions enforced by Validate before continuing.
             { // Supply the configuration values before the constructed object is used.
                 SelectionPolicy = (LocalSearchSelectionPolicy)999 // Set the constructed object's selection policy before using it.
             }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
@@ -218,14 +218,14 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         { // Prepare the local state needed to produce the result of MoveNext.
             if (_index == 0) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                _index++;
+                _index++; // Advance the index after processing the current value.
                 move = -1; // Set the move for later work on this path.
                 return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             if (_index == 1) // Apply the case that requires these values to match.
             { // Keep the work that depends on this condition within the guarded path.
-                _index++;
+                _index++; // Advance the index after processing the current value.
                 move = 1; // Set the move for later work on this path.
                 return true; // Report the affirmative outcome for this path.
             } // Rejoin the enclosing operation after handling this condition.
@@ -253,7 +253,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public int CaptureUndo(
             in int solution, // Read the integer fixture state without replacing it.
             in int move) => // Receive the move through the int contract.
-            solution;
+            solution; // Produce the result of CaptureUndo from this expression.
 
         public void Apply(
             ref int solution, // Permit the fixture operation to update the integer solution in place.
@@ -275,12 +275,12 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Keep scenario setup and checks for SingleFeatureModel together.
         public SingleFeatureEnumerator GetEnumerator(
             in int solution) => // Use the solution representation supplied by the caller.
-            new(FeatureFor(solution));
+            new(FeatureFor(solution)); // Produce the result of GetEnumerator from this expression.
 
         public double GetFeatureCost(
             in int solution, // Read the integer fixture state without replacing it.
             in int feature) => // Receive the feature through the int contract.
-            feature == 0 ? 10.0 : 1.0;
+            feature == 0 ? 10.0 : 1.0; // Produce the result of GetFeatureCost from this expression.
     } // End the fixture scope for SingleFeatureModel.
 
     private sealed class TiedFeatureModel :
@@ -291,14 +291,14 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     { // Keep scenario setup and checks for TiedFeatureModel together.
         public SingleFeatureEnumerator GetEnumerator(
             in int solution) => // Use the solution representation supplied by the caller.
-            solution == 0
+            solution == 0 // Produce the result of GetEnumerator from this expression.
                 ? new SingleFeatureEnumerator(0, 1) // Use this value when the preceding condition holds.
                 : new SingleFeatureEnumerator(2); // Use this alternative when the preceding condition fails.
 
         public double GetFeatureCost(
             in int solution, // Read the integer fixture state without replacing it.
             in int feature) => // Receive the feature through the int contract.
-            feature is 0 or 1 ? 10.0 : 1.0;
+            feature is 0 or 1 ? 10.0 : 1.0; // Produce the result of GetFeatureCost from this expression.
     } // End the fixture scope for TiedFeatureModel.
 
     private struct SingleFeatureEnumerator :
@@ -336,7 +336,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             } // Rejoin the enclosing operation after handling this condition.
 
             feature = _index == 0 ? _first : _second; // Set the feature for later work on this path.
-            _index++;
+            _index++; // Advance the index after processing the current value.
             return true; // Report the affirmative outcome for this path.
         } // End MoveNext after resolving its result or failure path.
     } // End the fixture scope for SingleFeatureEnumerator.
@@ -384,10 +384,10 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            Value(solution);
+            Value(solution); // Produce the result of Evaluate from this expression.
 
         public static double Value(int solution) =>
-            solution switch
+            solution switch // Produce the result of Value from this expression.
             { // Choose an outcome according to the incoming mode or category.
                 0 => 5.0, // Supply the result associated with this explicit selector value.
                 1 => 6.0, // Supply the result associated with this explicit selector value.
@@ -404,9 +404,9 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(int solution)
+        public double Evaluate(int solution) // Compute the objective or decision for the state supplied by the caller.
         { // Prepare the local state needed to produce the result of Evaluate.
-            FullEvaluations++;
+            FullEvaluations++; // Advance the full evaluations after processing the current value.
             return PiecewiseMinProblem.Value(solution); // Return the result produced by Value directly to the caller.
         } // End Evaluate after resolving its result or failure path.
     } // End the fixture scope for CountingPiecewiseMinProblem.
@@ -418,7 +418,7 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
             OptimizationSense.Maximize; // Resolve the value returned as the sense.
 
         public double Evaluate(int solution) => // Score the fixture's integer representation through its objective contract.
-            solution switch
+            solution switch // Produce the result of Evaluate from this expression.
             { // Choose an outcome according to the incoming mode or category.
                 0 => 5.0, // Supply the result associated with this explicit selector value.
                 1 => 4.0, // Supply the result associated with this explicit selector value.
@@ -428,5 +428,5 @@ public sealed class GuidedLocalSearchTests // Group the scenarios that exercise 
     } // End the fixture scope for PiecewiseMaxProblem.
 
     private static int FeatureFor(int solution) =>
-        solution == 0 ? 0 : 1;
+        solution == 0 ? 0 : 1; // Produce the result of FeatureFor from this expression.
 } // End the fixture scope for GuidedLocalSearchTests.

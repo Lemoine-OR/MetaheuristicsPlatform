@@ -6,7 +6,7 @@ namespace MetaheuristicsPlatform.Graphs; // Keep the following types in the Meta
 /// </summary>
 public sealed class UndirectedGraphBuilder
 { // Keep the implementation and owned state for UndirectedGraphBuilder within this type.
-    private readonly HashSet<ulong> _edges = [];
+    private readonly HashSet<ulong> _edges = []; // Keep the edges as state owned by this type.
 
     /// <summary>Initializes a graph builder.</summary>
     public UndirectedGraphBuilder(int nodeCount) // Initializes a graph builder.
@@ -25,8 +25,8 @@ public sealed class UndirectedGraphBuilder
     /// <summary>Adds an undirected edge. Duplicate edges are ignored.</summary>
     public void AddEdge(int first, int second) // Adds an undirected edge. Duplicate edges are ignored.
     { // Limit intermediate state for AddEdge to the current operation.
-        ValidateNode(first);
-        ValidateNode(second);
+        ValidateNode(first); // Check the preconditions enforced by ValidateNode before continuing.
+        ValidateNode(second); // Check the preconditions enforced by ValidateNode before continuing.
         _edges.Add(Encode(first, second)); // Retain the supplied entry in the destination collection.
     } // Return control to the caller after AddEdge completes.
 
@@ -35,7 +35,7 @@ public sealed class UndirectedGraphBuilder
     { // Limit intermediate state for AddSelfLoops to the current operation.
         for (int i = 0; i < NodeCount; i++) // Process the indexed range using i to select the current entry.
         { // Process the current item selected by the i index.
-            AddEdge(i, i);
+            AddEdge(i, i); // Perform the add edge operation before continuing with this path.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AddSelfLoops completes.
 
@@ -44,16 +44,16 @@ public sealed class UndirectedGraphBuilder
     { // Limit intermediate state for AddClique to the current operation.
         for (int i = 0; i < nodes.Length; i++) // Visit each element of nodes in index order.
         { // Process the current item selected by the i index.
-            ValidateNode(nodes[i]);
+            ValidateNode(nodes[i]); // Check the preconditions enforced by ValidateNode before continuing.
 
             if (includeSelf) // Use the include self flag to select this path.
             { // Keep the work that depends on this condition within the guarded path.
-                AddEdge(nodes[i], nodes[i]);
+                AddEdge(nodes[i], nodes[i]); // Perform the add edge operation before continuing with this path.
             } // Rejoin the enclosing operation after handling this condition.
 
             for (int j = i + 1; j < nodes.Length; j++) // Process the indexed range using j to select the current entry.
             { // Process the current item selected by the j index.
-                AddEdge(nodes[i], nodes[j]);
+                AddEdge(nodes[i], nodes[j]); // Perform the add edge operation before continuing with this path.
             } // Finish the current indexed update before advancing j.
         } // Finish the current indexed update before advancing i.
     } // Return control to the caller after AddClique completes.
@@ -71,7 +71,7 @@ public sealed class UndirectedGraphBuilder
 
         foreach (ulong encoded in _edges) // Process each encoded from the supplied sequence.
         { // Handle the current encoded from the input sequence.
-            Decode(encoded, out int first, out int second);
+            Decode(encoded, out int first, out int second); // Perform the decode operation before continuing with this path.
 
             adjacency[first].Add(second); // Retain the supplied entry in the destination collection.
 

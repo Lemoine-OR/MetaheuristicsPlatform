@@ -179,28 +179,28 @@ public sealed class HarmonySearchTests // Group the scenarios that exercise this
     { // Set up the input and exercise the contract under test.
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new HarmonySearchParameters
+                new HarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemorySize = 0 // Fix the number of retained harmonies in the fixture.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new HarmonySearchParameters
+                new HarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     HarmonyMemoryConsiderationRate = 1.01 // Set the constructed object's harmony memory consideration rate before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new HarmonySearchParameters
+                new HarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     PitchAdjustmentRate = -0.01 // Set the constructed object's pitch adjustment rate before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.
 
         Assert.Throws<ArgumentOutOfRangeException>( // Require the API to reject the out-of-range configuration.
             () => // Defer the invalid call until the assertion can observe its exception.
-                new HarmonySearchParameters
+                new HarmonySearchParameters // Check the preconditions enforced by Validate before continuing.
                 { // Supply the configuration values before the constructed object is used.
                     PitchAdjustmentBandwidth = -1.0 // Set the constructed object's pitch adjustment bandwidth before using it.
                 }.Validate()); // Apply validation within the assertion so rejection is checked by exception type.

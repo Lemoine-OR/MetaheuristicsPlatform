@@ -15,10 +15,10 @@ namespace MetaheuristicsPlatform.Algorithms.Acceptance; // Keep the following ty
 public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
     IMetaheuristic<TSolution,RecordToRecordTravelParameters> // Provide the IMetaheuristic<TSolution,RecordToRecordTravelParameters> contract through this implementation.
 { // Keep the implementation and owned state for RecordToRecordTravelOptimizer within this type.
-    private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial;
-    private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood;
-    private readonly IReversibleMoveOperator<TSolution,TMove,TUndo> _moveOperator;
-    private readonly IMoveObjectiveDeltaEvaluator<TSolution,TMove>? _delta;
+    private readonly IAcceptanceTrajectoryInitialSolutionGenerator<TSolution> _initial; // Keep the initial as state owned by this type.
+    private readonly IStochasticNeighborhood<TSolution,TMove> _neighborhood; // Keep the neighborhood as state owned by this type.
+    private readonly IReversibleMoveOperator<TSolution,TMove,TUndo> _moveOperator; // Keep the move operator as state owned by this type.
+    private readonly IMoveObjectiveDeltaEvaluator<TSolution,TMove>? _delta; // Keep the delta as state owned by this type.
 
     /// <summary>Creates the optimizer with the components it will use to execute a run.</summary>
     /// <param name="initialSolutionGenerator">Generator that supplies the initial solution for a run.</param>
@@ -100,7 +100,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             double.NaN,problem.Sense.WorstValue(),parameters.Deviation, // Read the na n value for RecordToRecordTravelState.
             0,0,0,0,0,0,0,0); // Supply this fixed value at argument 4 of RecordToRecordTravelState.
 
-        context.Start(initialState);
+        context.Start(initialState); // Publish the initial algorithm state before recording search progress.
         double current = context.Evaluate(solution,initialState); // Compute the incumbent solution once for the operations that follow.
 
         RecordToRecordTravelState state = CreateState( // Compute the current algorithm state once for the operations that follow.
@@ -117,7 +117,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
 
             if (!_neighborhood.TrySampleMove(in solution,context.Random,out TMove move)) // Handle the case rejected by the predicate.
             { // Keep the work that depends on this condition within the guarded path.
-                failures++;
+                failures++; // Advance the failures after processing the current value.
                 state = CreateState( // Update the current algorithm state for the current search step.
                     current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
@@ -133,7 +133,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             } // Rejoin the enclosing operation after handling this condition.
 
             failures = 0; // Set the failures for later work on this path.
-            transition++;
+            transition++; // Advance the transition after processing the current value.
 
             TrajectoryStepResult step = executor.Execute( // Compute the size of the proposed update once for the operations that follow.
                 ref solution, // Pass the solution representation to Execute.
@@ -145,7 +145,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
                 context.Random, // Use the run-owned random stream instead of drawing from unrelated state.
                 cancellationToken); // Propagate the cancellation signal to the operation instead of starting an independent cancellation scope.
 
-            TrajectoryStepEvaluationAccounting.RegisterVisitedStep(
+            TrajectoryStepEvaluationAccounting.RegisterVisitedStep( // Perform the register visited step operation before continuing with this path.
                 context,solutionCloner,in solution,in step); // Pass the context carrying run state and services to RegisterVisitedStep.
 
             current = step.ResultingObjective; // Update the incumbent solution for the current search step.
@@ -154,7 +154,7 @@ public sealed class RecordToRecordTravelOptimizer<TSolution,TMove,TUndo> :
             state = CreateState( // Update the current algorithm state for the current search step.
                 current,context.State.BestFitness,parameters.Deviation,in statistics,failures); // Capture the incumbent solution in the state snapshot.
 
-            context.CompleteIteration(current,state);
+            context.CompleteIteration(current,state); // Perform the complete iteration operation before continuing with this path.
             stop = context.EvaluateStopping(state); // Update the checkpoint decision for the current search step.
             if (stop.ShouldStop) return context.Complete(stop,state);
         } // Return to the condition before attempting another pass.

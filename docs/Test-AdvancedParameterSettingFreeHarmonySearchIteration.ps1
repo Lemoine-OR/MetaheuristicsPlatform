@@ -32,28 +32,28 @@ $page = # Hold the rendered page text for the checks or updates below.
     Read-Utf8 "docs\pages\algorithms\advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020.md" # Compute the value assigned to the page.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "10.0 * improvisation /",
-    "5.0 / Math.Log(dimension)",
-    "0.5 +",
-    "GetPitchAdjustmentRate(",
-    "(4.0 / dimension) -",
-    "dimension == 1",
-    "return 0.5",
-    "searchSpace.Clamp(",
-    "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations"
+    "10.0 * improvisation /", # Keep this text entry in the order expected by its consumer.
+    "5.0 / Math.Log(dimension)", # Keep this text entry in the order expected by its consumer.
+    "0.5 +", # Keep this text entry in the order expected by its consumer.
+    "GetPitchAdjustmentRate(", # Keep this text entry in the order expected by its consumer.
+    "(4.0 / dimension) -", # Keep this text entry in the order expected by its consumer.
+    "dimension == 1", # Keep this text entry in the order expected by its consumer.
+    "return 0.5", # Keep this text entry in the order expected by its consumer.
+    "searchSpace.Clamp(", # Keep this text entry in the order expected by its consumer.
+    "MaximumAdvancedParameterSettingFreeHarmonySearchIterationImprovisations" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $optimizer.Contains($marker) -and
-        -not $parameters.Contains($marker)) {
+        -not $parameters.Contains($marker)) { # Require this condition in addition to the preceding check.
         throw "Iteration APSF-HS validation: implementation marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
 foreach ($forbidden in @(
-    "ParameterSettingFreeHarmonySearchOperationType",
-    "operationTypeMemory",
-    "TargetObjective",
-    "LossStart",
-    "LossObjective"
+    "ParameterSettingFreeHarmonySearchOperationType", # Keep this text entry in the order expected by its consumer.
+    "operationTypeMemory", # Keep this text entry in the order expected by its consumer.
+    "TargetObjective", # Keep this text entry in the order expected by its consumer.
+    "LossStart", # Keep this text entry in the order expected by its consumer.
+    "LossObjective" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if ($optimizer.Contains($forbidden) -or
         $parameters.Contains($forbidden)) { # Look for the expected text or key in the selected input.
@@ -62,16 +62,16 @@ foreach ($forbidden in @(
 } # Finish the per-entry work before advancing the enumeration.
 
 foreach ($testMarker in @(
-    "PublishedHmcrEquationIsMatched",
-    "PublishedParEquationIsMatched",
-    "HmcrIncreasesWithIteration",
-    "OneDimensionUsesDocumentedRightHandLimit",
-    "PublicParametersDoNotExposeHmcrParOrOperationTypeMemory",
-    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization",
-    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization",
-    "MaximizationIsSupported",
-    "SameSeedProducesSameResult",
-    "FactoryCreatesSevenDistinctHarmonySearchIdentities"
+    "PublishedHmcrEquationIsMatched", # Keep this text entry in the order expected by its consumer.
+    "PublishedParEquationIsMatched", # Keep this text entry in the order expected by its consumer.
+    "HmcrIncreasesWithIteration", # Keep this text entry in the order expected by its consumer.
+    "OneDimensionUsesDocumentedRightHandLimit", # Keep this text entry in the order expected by its consumer.
+    "PublicParametersDoNotExposeHmcrParOrOperationTypeMemory", # Keep this text entry in the order expected by its consumer.
+    "OneImprovisationUsesOneEvaluationAfterHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "EvaluationBudgetMayStopDuringHarmonyMemoryInitialization", # Keep this text entry in the order expected by its consumer.
+    "MaximizationIsSupported", # Keep this text entry in the order expected by its consumer.
+    "SameSeedProducesSameResult", # Keep this text entry in the order expected by its consumer.
+    "FactoryCreatesSevenDistinctHarmonySearchIdentities" # Keep this text entry in the order expected by its consumer.
 )) { # Finish collecting the input list before processing its entries.
     if (-not $tests.Contains($testMarker)) { # Check that this source or generated artifact contains the required marker.
         throw "Iteration APSF-HS validation: focused test '$testMarker' is missing." # Report the missing marker so the affected input can be identified.
@@ -80,13 +80,13 @@ foreach ($testMarker in @(
 
 $catalog = (Read-Utf8 "docs\algorithm-catalog.json") | ConvertFrom-Json # Set the catalog for the operations that follow.
 $ids = @( # Set the ids for the operations that follow.
-    "harmony-search-geem-kim-loganathan-2001",
-    "improved-harmony-search-mahdavi-fesanghary-damangir-2007",
-    "global-best-harmony-search-omran-mahdavi-2008",
-    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010",
-    "novel-global-harmony-search-zou-gao-wu-li-2010",
-    "parameter-setting-free-harmony-search-geem-sim-2010",
-    "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
+    "harmony-search-geem-kim-loganathan-2001", # Keep this text entry in the order expected by its consumer.
+    "improved-harmony-search-mahdavi-fesanghary-damangir-2007", # Keep this text entry in the order expected by its consumer.
+    "global-best-harmony-search-omran-mahdavi-2008", # Keep this text entry in the order expected by its consumer.
+    "self-adaptive-global-best-harmony-search-pan-suganthan-tasgetiren-liang-2010", # Keep this text entry in the order expected by its consumer.
+    "novel-global-harmony-search-zou-gao-wu-li-2010", # Keep this text entry in the order expected by its consumer.
+    "parameter-setting-free-harmony-search-geem-sim-2010", # Keep this text entry in the order expected by its consumer.
+    "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020" # Keep this text entry in the order expected by its consumer.
 ) # Finish collecting the inputs for the next operation.
 
 foreach ($identity in $ids) { # Handle each entry in the supplied collection before moving to the next one.
@@ -98,7 +98,7 @@ foreach ($identity in $ids) { # Handle each entry in the supplied collection bef
 $entry = # Select the catalog entry associated with this documentation target.
     @($catalog.algorithms | Where-Object { # Compute the value assigned to the entry.
         [string]$_.id -eq
-            "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020"
+            "advanced-parameter-setting-free-harmony-search-iteration-jeong-park-geem-sim-2020" # Use this comparison value for the selection.
     })[0]
 
 if ([string]$entry.doi -ne "10.3390/app10072586") { # Check the stated validation precondition.
@@ -112,19 +112,19 @@ if ($page.Contains('\\f') -or
 } # Continue only after the expected content has been found.
 
 foreach ($marker in @( # Check the required documentation markers one at a time.
-    "iteration PSF scheme",
+    "iteration PSF scheme", # Keep this text entry in the order expected by its consumer.
     "10.3390/app10072586", # Provide the recorded publication DOI for the current documentation entry.
-    "HMCR(t)",
-    "PAR(t)",
-    "right-hand dimensional limit",
-    "object-dependent adaptive bandwidth method is possible only",
-    "no Operation Type Matrix"
+    "HMCR(t)", # Keep this text entry in the order expected by its consumer.
+    "PAR(t)", # Keep this text entry in the order expected by its consumer.
+    "right-hand dimensional limit", # Keep this text entry in the order expected by its consumer.
+    "object-dependent adaptive bandwidth method is possible only", # Keep this text entry in the order expected by its consumer.
+    "no Operation Type Matrix" # Keep this text entry in the order expected by its consumer.
 )) {
     if (-not $page.Contains($marker)) { # Treat a missing required marker as a validation failure.
         throw "Iteration APSF-HS validation: page marker '$marker' is missing." # Report the missing marker so the affected input can be identified.
     } # Continue only after the expected content has been found.
 } # Finish checking this marker before advancing the required list.
 
-Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> <# Emit the operation status to the runner log. #> `
-    "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." `
+Write-Host <# Emit the validation or build status after its checks complete. #> <# Emit the operation status to the runner log. #> `
+    "Iteration APSF-HS validation passed: Jeong-Park-Geem-Sim 2020 Equations (5),(6),(8) executable; object scheme excluded." <# Supply this input to Write-Host before the downstream operation. #> `
     -ForegroundColor Green # Make the success message easy to distinguish in console output.

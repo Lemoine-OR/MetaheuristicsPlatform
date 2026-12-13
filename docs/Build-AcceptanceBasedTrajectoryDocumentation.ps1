@@ -66,10 +66,10 @@ if(-not $homeContent.Contains("components/acceptance-based-trajectory-methods.ht
 } # Complete the actions selected by the expected content check.
 
 foreach($id in @(
-    "great-deluge-dueck-1993",
-    "record-to-record-travel-dueck-1993",
-    "late-acceptance-hill-climbing-burke-bykov-2017",
-    "demon-based-acceptance-talbi-2009"
+    "great-deluge-dueck-1993", # Keep this text entry in the order expected by its consumer.
+    "record-to-record-travel-dueck-1993", # Keep this text entry in the order expected by its consumer.
+    "late-acceptance-hill-climbing-burke-bykov-2017", # Keep this text entry in the order expected by its consumer.
+    "demon-based-acceptance-talbi-2009" # Keep this text entry in the order expected by its consumer.
 )){ # Finish collecting the input list before processing its entries.
     $algorithmPath=Join-Path $Site ("algorithms\"+$id+".html") # Resolve the algorithm path for the file operation that follows.
     $algorithmContent=[System.IO.File]::ReadAllText($algorithmPath,[System.Text.Encoding]::UTF8) # Retain the algorithm content for rendering or validation.

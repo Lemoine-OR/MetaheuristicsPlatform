@@ -21,7 +21,7 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
     /// <param name="dimension">The number of coordinates in each candidate.</param>
     /// <returns>The configured or default particle count.</returns>
     public int ResolveSwarmSize(int dimension) => // Resolves the swarm size for the representation dimension.
-        SwarmSize ?? (10 + (int)Math.Floor(2.0 * Math.Sqrt(dimension)));
+        SwarmSize ?? (10 + (int)Math.Floor(2.0 * Math.Sqrt(dimension))); // Produce the result of ResolveSwarmSize from this expression.
 
     /// <summary>Checks algorithm-specific parameter constraints before the configuration is used.</summary>
     public void Validate() // Keep parameter checks at the configuration boundary.
@@ -32,8 +32,8 @@ public sealed class StandardPso2007Parameters : IMetaheuristicParameters
             throw new ArgumentOutOfRangeException(nameof(ExpectedInformerCount)); // Stop this path and report the exception instead of returning a partial result.
         if (MaximumIterations <= 0) // Reject configurations that permit no search iteration.
             throw new ArgumentOutOfRangeException(nameof(MaximumIterations)); // Identify the invalid iteration limit in the validation error.
-        RequirePositive(InertiaWeight, nameof(InertiaWeight));
-        RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient));
+        RequirePositive(InertiaWeight, nameof(InertiaWeight)); // Enforce the constraint checked by RequirePositive before using the value below.
+        RequirePositive(AccelerationCoefficient, nameof(AccelerationCoefficient)); // Enforce the constraint checked by RequirePositive before using the value below.
     } // Return normally once the applicable validation checks have passed.
 
     private static void RequirePositive(double value, string name)

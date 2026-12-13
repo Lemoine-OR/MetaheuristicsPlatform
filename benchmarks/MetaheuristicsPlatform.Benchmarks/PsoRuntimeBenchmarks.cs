@@ -20,12 +20,12 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     public void Setup() // Prepare reusable input outside the measured workload.
     { // Prepare reusable inputs outside the timed benchmark iterations.
         _buffers = // Update the search workspace for the current search step.
-            new PsoSwarmBuffers(
+            new PsoSwarmBuffers( // Use this value for the buffers update.
                 SwarmSize, // Use the current swarm size for PsoSwarmBuffers.
                 Dimension); // Supply Dimension as input 2 to PsoSwarmBuffers.
 
         _result = // Set the result for later work on this path.
-            new double[SwarmSize];
+            new double[SwarmSize]; // Use this value for the result update.
 
         for (int particle = 0; // Process the particle at the current swarm index.
              particle < SwarmSize; // Keep this pass within the range ending at SwarmSize.
@@ -72,7 +72,7 @@ public class PsoRuntimeBenchmarks // Keep the benchmark operation with the reusa
     [Benchmark] // Include this operation in the benchmark workload.
     public void ParallelRangeTraversal()
     { // Enter the measured operation after fixture setup.
-        PsoRangeExecutor.ForParticles(
+        PsoRangeExecutor.ForParticles( // Perform the for particles operation before continuing with this path.
             SwarmSize, // Use the current swarm size for ForParticles.
             Dimension, // Supply Dimension as input 2 to ForParticles.
             new PsoExecutionOptions // Construct the value consumed as input 3 to ForParticles.

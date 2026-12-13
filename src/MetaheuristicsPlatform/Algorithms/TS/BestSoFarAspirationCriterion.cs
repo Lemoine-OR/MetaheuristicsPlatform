@@ -17,7 +17,7 @@ public sealed class BestSoFarAspirationCriterion : ITabuAspirationCriterion
     public bool IsAspirational( // Determines whether this candidate may override its tabu status.
         in TabuAspirationContext context, // Candidate and trajectory state available to the aspiration rule.
         OptimizationSense sense) => // Optimization direction used for objective comparisons.
-        sense.IsBetter(
+        sense.IsBetter( // Produce the result of IsAspirational from this expression.
             context.CandidateObjective, // Use context's candidate objective as an input to IsBetter.
             context.BestObjective); // Pass the best recorded objective to IsBetter.
 } // End the scope of the members that make up BestSoFarAspirationCriterion.

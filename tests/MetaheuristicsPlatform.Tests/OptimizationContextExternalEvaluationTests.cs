@@ -14,11 +14,11 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
 
         context.Start(); // Publish the start of the run before its search steps proceed.
 
-        context.RegisterExternalEvaluation(
-            new[] { 1.0 },
+        context.RegisterExternalEvaluation( // Update run accounting for an objective that was evaluated outside the context's own evaluator.
+            new[] { 1.0 }, // Supply the ordered entries as one input to the enclosing operation.
             1.0); // Use this fixed numeric input at argument 2 of RegisterExternalEvaluation.
 
-        context.RegisterExternalEvaluation(
+        context.RegisterExternalEvaluation( // Update run accounting for an objective that was evaluated outside the context's own evaluator.
             2.0); // Use this fixed numeric input at argument 1 of RegisterExternalEvaluation.
 
         Assert.Equal( // Compare the observed result with the value required by this scenario.
@@ -40,7 +40,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
 
         Assert.Throws<InvalidOperationException>( // Check how the operation rejects this invalid input or state.
             () => // Defer the invalid call until the assertion can observe its exception.
-                context.RegisterExternalEvaluation(
+                context.RegisterExternalEvaluation( // Update run accounting for an objective that was evaluated outside the context's own evaluator.
                     1.0)); // Use this fixed numeric input at argument 1 of RegisterExternalEvaluation.
     } // End the scenario after all assertions have been evaluated.
 
@@ -53,7 +53,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
                 Id = "test", // Set the id for later work on this path.
                 Name = "Test", // Set the constructed object's name before using it.
                 SolutionModel = // Set the constructed object's solution model before using it.
-                    MetaheuristicSolutionModel.Population
+                    MetaheuristicSolutionModel.Population // Use this value for the solution model update.
             }; // Keep the completed fixture settings together as one input.
 
         return new OptimizationContext<double[]>( // Package this path's result using OptimizationContext<double[]>.
@@ -69,7 +69,7 @@ public sealed class OptimizationContextExternalEvaluationTests // Group the scen
         public OptimizationSense Sense => // Expose the sense through this member.
             OptimizationSense.Minimize; // Resolve the value returned as the sense.
 
-        public double Evaluate(double[] solution) =>
-            solution[0];
+        public double Evaluate(double[] solution) => // Compute the objective or decision for the state supplied by the caller.
+            solution[0]; // Produce the result of Evaluate from this expression.
     } // End the fixture scope for ArrayProblem.
 } // End the fixture scope for OptimizationContextExternalEvaluationTests.

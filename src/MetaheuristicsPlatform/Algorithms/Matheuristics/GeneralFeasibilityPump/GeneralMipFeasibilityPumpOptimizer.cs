@@ -36,7 +36,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
             References = // Associate the descriptor with its existing scientific reference records.
                 new[] // Build the sequence from the typed elements supplied below.
                 { // List the values in the order expected by the receiving operation.
-                    GeneralMipFeasibilityPumpOptimizerReferences.Primary
+                    GeneralMipFeasibilityPumpOptimizerReferences.Primary // Set entry 0 in the ordered data supplied by this initializer.
                 } // Keep the array entries together as one ordered input.
         }; // Complete the initialized value before exposing it to subsequent work.
 
@@ -55,7 +55,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
         ArgumentNullException.ThrowIfNull(domain); // Require a domain before obtaining its objective, operators, or representation.
         ArgumentNullException.ThrowIfNull(parameters); // Require an algorithm configuration before validating or reading its settings.
         parameters.Validate(); // Reject inconsistent search settings before using them.
-        ExactRepairToolkit.ValidateDomain(domain);
+        ExactRepairToolkit.ValidateDomain(domain); // Check the domain before requesting any exact repair operations.
 
         IRandomSource random = // Resolve the random source used by the operations that follow.
             ExactRepairToolkit.CreateRandom(options, out ulong seed); // Compute the caller's random stream using the operation and inputs below.
@@ -108,7 +108,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
 
             if (lastTarget is not null && // Require all the stated predicates before taking this branch.
                 EqualTargets(lastTarget, target)) // Require this additional condition before taking the guarded path.
-                PerturbTarget(
+                PerturbTarget( // Perform the perturb target operation before continuing with this path.
                     domain, // Supply domain as input 1 to PerturbTarget.
                     target, // Pass the target candidate index to PerturbTarget.
                     parameters.PerturbationFraction, // Use the configured perturbation fraction for this operation.
@@ -224,7 +224,7 @@ public sealed class GeneralMipFeasibilityPumpOptimizer :
     private static bool EqualTargets(
         IReadOnlyList<double> left, // Receive the left through the IReadOnlyList<double> contract.
         IReadOnlyList<double> right) => // Receive the right through the IReadOnlyList<double> contract.
-        left.Count == right.Count &&
+        left.Count == right.Count && // Produce the result of EqualTargets from this expression.
         !left.Where( // Require this additional condition before taking the guarded path.
             (value, index) => // Supply a callback that the enclosing operation invokes with its current input.
                 value != right[index]).Any();
